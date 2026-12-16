@@ -1,10 +1,13 @@
 import { setRequestLocale } from "next-intl/server";
 import { LegalPage, legalPageMetadata } from "~/components/legal-page";
 import { localeOf } from "~/lib/institutional";
+import { type ModulesParams, modulesOf } from "~/lib/public-modules";
 
 export const ensureStatic = "navigation";
 
-export function generateMetadata({ params }: PageProps<"/[locale]/confidentialite">) {
+type Props = { params: ModulesParams };
+
+export function generateMetadata({ params }: Props) {
 	return legalPageMetadata(params, "privacy");
 }
 
@@ -13,8 +16,9 @@ export function generateMetadata({ params }: PageProps<"/[locale]/confidentialit
  * controller, each processing, its sources, recipients, transfers, rights and the objection
  * process. Draft until the legal review; the facts come from `LEGAL_*`.
  */
-export default async function PrivacyPage({ params }: PageProps<"/[locale]/confidentialite">) {
+export default async function PrivacyPage({ params }: Props) {
 	const locale = await localeOf(params);
 	setRequestLocale(locale);
-	return <LegalPage locale={locale} kind="privacy" />;
+	const modules = modulesOf((await params).modules);
+	return <LegalPage locale={locale} kind="privacy" modules={modules} />;
 }

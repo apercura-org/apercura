@@ -28,12 +28,39 @@ repository, to open as an issue.
 - [ ] **[review]** Lawyer review of the legal notice, privacy policy and terms (French is
       binding: `apps/web/messages/fr.json`, namespaces `LegalPage`, `PrivacyPage`,
       `TermsPage`), then the same changes in `en`, `de`, `es`, `it`. Set
-      `LEGAL_TEXTS_REVIEWED = true` in `apps/web/src/lib/legal.ts` in the same change: it
+      `LEGAL_TEXTS_REVIEWED = true` in `apps/web/src/lib/legal/index.ts` in the same change: it
       removes the draft marks.
+- [ ] **[review]** What the privacy notice and the terms say of each module of the practitioner
+      space, before its flag is turned on (`apps/web/messages/fr.json`, namespace `LegalModules`,
+      then `en`, `de`, `es`, `it`; the order and the conditions are in
+      `apps/web/src/lib/legal/markets/fr-modules.ts`):
+  - the [legal basis of each purpose](legal/records-of-processing.md#legal-basis-of-each-purpose-for-the-lawyer),
+    with its key; none is confirmed yet;
+  - `FEATURE_LOCUM`: `privacy.locum` and `terms.locum` (neither a party, an employer, an agent nor
+    an employment agency; what each side commits to; what closing an account cancels);
+    `privacy.locum.handover` for the access to the agenda under the replaced practitioner's
+    responsibility; `privacy.locum.retention` for the names a past replacement keeps;
+  - `FEATURE_LOCUM_CONTRACTS`: `privacy.contracts` and `terms.contracts` (templates no council
+    approved, simple electronic signature, each side sends the contract itself);
+  - `FEATURE_OPENINGS`: `privacy.openings` and `terms.openings` (no negotiation, no valuation, no
+    paid intermediation);
+  - `FEATURE_MESSAGING`: `privacy.messaging` and `terms.messaging` (not a secure health messaging
+    service, no patient data; everyone can be written to until they say otherwise; an author is not
+    told of a refusal);
+  - `FEATURE_NOTIFICATIONS` with the `VAPID_*` keys: `privacy.push`, `privacy.recipients.push` and
+    `privacy.transfers` (Google, Mozilla, Apple and Microsoft, on what basis);
+  - `FEATURE_CALENDAR_SYNC`: `privacy.calendar` and `privacy.transfers.calendar`;
+  - `FEATURE_WAITLIST`: `privacy.waitlist`; `FEATURE_STRUCTURES`: `privacy.structures`;
+    `FEATURE_PRACTICE_SITES`: `privacy.sites`;
+  - always printed: `privacy.owner`, `privacy.figures` and `terms.account` (everything is free, how
+    an account is closed, when the publisher blocks one).
+- [ ] **[review]** The guide to the replacements, for what it says of each Ordre's rules
+      (`apps/web/content/guides/remplacement-entre-professionnels.md`, listed while `FEATURE_LOCUM`
+      is on).
 - [ ] **[review]** The verbatim conventionnement notice of the order of 30 May 2018 (art. 5):
       replace `fees.regulatoryNotice` (`PractitionerPage`, every locale; see the comment in
       `apps/web/src/components/owner-sections.tsx`) and the `{{CONVENTIONNEMENT_WORDING}}`
-      placeholder of the terms (`LEGAL_REVIEW_PLACEHOLDERS` in `apps/web/src/lib/legal.ts`).
+      placeholder of the terms (`LEGAL_REVIEW_PLACEHOLDERS` in `apps/web/src/lib/legal/index.ts`).
 - [ ] **[review]** Retention of error reports and removal requests (the privacy page says it
       is still to be set), consumer mediation and competent courts (terms).
 - [ ] **[founder]** Appoint the DPO and declare them to the CNIL

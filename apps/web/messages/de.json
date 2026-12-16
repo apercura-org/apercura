@@ -1378,8 +1378,7 @@
 					"Daten: Vorname, Name, E-Mail-Adresse, Telefon, ob es sich um eine Erstkonsultation handelt, aus den Vorgaben der Gesundheitsfachkraft gewählter Terminanlass, Datum und Uhrzeit des Termins. Die Gesundheitsfachkraft kann weniger abfragen; es wird kein Patientenkonto angelegt.",
 					"Zwecke: den Termin buchen, den Bestätigungscode, die Bestätigung und die Erinnerung senden und das Absagen oder Verschieben des Termins ermöglichen. Die Gesundheitsfachkraft legt als Verantwortliche die Rechtsgrundlage fest; diese Daten sind Gesundheitsdaten (Artikel 9 DSGVO).",
 					"Schutz: Diese Daten werden auf Anwendungsebene verschlüsselt, mit einem eigenen Schlüssel für jede Praxis, und jeder Lesezugriff wird protokolliert. Die E-Mails enthalten weder Fachgebiet noch Terminanlass.",
-					"Speicherdauer: Eine nicht bestätigte Buchung wird nach 24 Stunden gelöscht; die Daten eines Termins werden standardmäßig 90 Tage nach dessen Datum gelöscht (je nach Einstellung der Gesundheitsfachkraft 30 bis 365 Tage).",
-					"Warteliste, wenn eine Praxis sie anbietet: Eine Person ohne Konto gibt ihre E-Mail-Adresse, den Terminanlass, das späteste passende Datum und die passenden Tage an, um benachrichtigt zu werden, wenn früher ein Termin frei wird. Die Adresse wird wie die eines Termins verschlüsselt; die Praxis sieht nur, wie viele Personen warten. Alles wird innerhalb von 24 Stunden gelöscht, sobald die Person einen Termin bucht, die Liste verlässt, fünf Nachrichten erhalten hat oder ihr Datum vorbei ist; es bleibt nur eine Anzahl."
+					"Speicherdauer: Eine nicht bestätigte Buchung wird nach 24 Stunden gelöscht; die Daten eines Termins werden standardmäßig 90 Tage nach dessen Datum gelöscht (je nach Einstellung der Gesundheitsfachkraft 30 bis 365 Tage)."
 				]
 			},
 			"reports": {
@@ -19251,6 +19250,240 @@
 			"body": "Geantwortet und veröffentlicht wird von einer geprüften Seite eines dieser fünf Berufe aus. Das ist kostenlos, und die E-Mail-Adresse der Praxis wird erst mitgeteilt, wenn sie den Kontakt annimmt.",
 			"claim": "Ihre Seite finden und übernehmen",
 			"open": "Ihre Seite ist bereits geprüft: Angebote öffnen"
+		}
+	},
+	"LegalModules": {
+		"privacy": {
+			"owner": {
+				"heading": "Was die Inhaberin oder der Inhaber auf der Seite angibt",
+				"body": [
+					"Daten: für jeden Praxisort die üblichen Sprechzeiten, die Angabe „nur nach Vereinbarung“, eine kurze Notiz und ob neue Patientinnen und Patienten angenommen werden, mit dem Datum der letzten Bestätigung; Abwesenheiten mit ihren Daten und einer freiwilligen Notiz. Nichts davon ist Pflicht, und nach dem Grund einer Abwesenheit wird nicht gefragt.",
+					"Empfänger: die Öffentlichkeit, auf der Seite der Gesundheitsfachkraft und, für einen Teil dieser Angaben, in den Suchergebnissen und in den Daten, die anderer Software offenstehen. Eine Abwesenheit wird erst in den 30 Tagen davor angekündigt.",
+					"Zweck: den Patientinnen und Patienten sagen, wann und wo die Gesundheitsfachkraft sie empfängt. Rechtsgrundlage: die Erfüllung der Nutzungsbedingungen (Artikel 6 Abs. 1 lit. b).",
+					"Speicherdauer: Diese Angaben lassen sich jederzeit ändern oder entfernen. Eine Abwesenheit wird 90 Tage nach ihrem letzten Tag gelöscht. Die Angabe zu neuen Patientinnen und Patienten wird nicht mehr angezeigt, wenn sie 90 Tage lang nicht bestätigt wurde; 14 Tage vorher wird daran erinnert. Alles wird mit dem Konto gelöscht."
+				]
+			},
+			"waitlist": {
+				"body": [
+					"Warteliste, wenn eine Praxis sie anbietet: Eine Person ohne Konto gibt ihre E-Mail-Adresse, den Terminanlass, das späteste passende Datum und die passenden Tage an, um benachrichtigt zu werden, wenn früher ein Termin frei wird. Die Adresse wird wie die eines Termins verschlüsselt; die Praxis sieht nur, wie viele Personen warten. Alles wird innerhalb von 24 Stunden gelöscht, sobald die Person einen Termin bucht, die Liste verlässt, fünf Nachrichten erhalten hat oder ihr Datum vorbei ist; es bleibt nur eine Anzahl."
+				]
+			},
+			"notifications": {
+				"heading": "Benachrichtigungen der Gesundheitsfachkräfte",
+				"body": [
+					"Daten: das Ereignis und sein Datum (ein Termin, eine Beanspruchung, eine Antwort …), gegebenenfalls der öffentliche Name einer Gesundheitsfachkraft, ob die Benachrichtigung gelesen wurde, und die gewählten Wege. Eine Benachrichtigung nennt nie eine Patientin oder einen Patienten und nie einen Terminanlass.",
+					"Zweck: den Gesundheitsfachkräften und ihrem Team mitteilen, was auf ihrer Seite und in ihrem Terminkalender geschieht, auf der Website und per E-Mail. Rechtsgrundlage: die Erfüllung der Nutzungsbedingungen (Artikel 6 Abs. 1 lit. b). Jede Person wählt Thema für Thema, was sie per E-Mail erhält, und meldet sich mit einem Klick ab.",
+					"Speicherdauer: Benachrichtigungen werden nach 90 Tagen gelöscht, die Aufzeichnung ihres Versands 30 Tage nach dessen Ende."
+				]
+			},
+			"push": {
+				"body": [
+					"Benachrichtigungen auf einem Gerät: Sie werden nur verschickt, wenn die Person sie in ihrem Browser einschaltet; diese Einwilligung ist die Rechtsgrundlage (Artikel 6 Abs. 1 lit. a) und wird auf demselben Weg oder in den Einstellungen widerrufen. Gespeichert werden die Zustelladresse und die Schlüssel, die der Browser liefert, sowie die Namen von Browser und System. Ein Gerät wird gelöscht, sobald es entfernt wird oder wenn es 180 Tage lang keine Nachricht erreicht hat."
+				]
+			},
+			"calendar": {
+				"heading": "Verknüpfter persönlicher Kalender",
+				"body": [
+					"Eine Gesundheitsfachkraft kann den Kalender, den sie bereits benutzt, mit Apercura verknüpfen. Daten: die Adresse dieses Kalenders und, falls nötig, Server, Benutzername und Passwort, verschlüsselt und nie wieder angezeigt; für belegte Zeiten nur Beginn und Ende, nie Titel, Ort oder Teilnehmende.",
+					"Zweck: keine bereits belegte Zeit online anbieten und, wenn die Gesundheitsfachkraft es wünscht, ihre bestätigten Termine in ihren Kalender schreiben. Eingetragen werden die Uhrzeit und das Wort „Termin“, der Anlass nur, wenn die Gesundheitsfachkraft es so wählt, nie der Name der Patientin oder des Patienten. Rechtsgrundlage gegenüber der Gesundheitsfachkraft: die Erfüllung der Nutzungsbedingungen (Artikel 6 Abs. 1 lit. b). Für die Termine der Patientinnen und Patienten ist die Gesundheitsfachkraft verantwortlich.",
+					"Speicherdauer: Eine belegte Zeit wird gelöscht, sobald sie vorbei ist. Entfernt die Gesundheitsfachkraft die Verknüpfung, werden die Adresse, die Zugangsdaten und alle belegten Zeiten gelöscht."
+				]
+			},
+			"locum": {
+				"heading": "Vertretungen zwischen Gesundheitsfachkräften",
+				"body": [
+					"Zweck: Gesundheitsfachkräften mit geprüfter Seite und Studierenden mit geprüfter Lizenz ermöglichen, Vertretungen anzubieten und zu übernehmen. Rechtsgrundlage: die Erfüllung der Nutzungsbedingungen (Artikel 6 Abs. 1 lit. b). Daten über Patientinnen und Patienten dürfen dort nicht stehen: Jedes Freitextfeld weist darauf hin.",
+					"Keine Entscheidung wird automatisch getroffen: Einsätze und Vertretungen werden nach Beruf, Entfernung und Daten zusammengeführt, ohne Bewertung oder Rangfolge von Personen."
+				],
+				"missions": {
+					"heading": "Profile, Einsätze und Bewerbungen",
+					"body": [
+						"Daten der vertretenden Person: ihre Seite oder Lizenz, ihr Ausgangsort, die akzeptierte Entfernung, ihre Software, ihre Vorstellung, eine freiwillige Telefonnummer und ihre verfügbaren Tage. Daten der Praxis: Ort, Tage, Honoraranteil und Beschreibung des Einsatzes. Hinzu kommen Bewerbungen, direkte Anfragen, Favoriten und Antworten.",
+						"Wer sie sieht: einen offenen Einsatz die Fachkräfte desselben Berufs mit einem Vertretungsprofil; eine Bewerbung die Mitglieder der betreffenden Praxis. In der Suche der Praxen erscheint eine vertretende Person nur, wenn sie es wünscht. Beide Seiten sehen die Kontaktdaten der anderen, sobald die Vertretung bestätigt ist und bis 30 Tage nach dem letzten Tag."
+					]
+				},
+				"messages": {
+					"heading": "Nachrichten",
+					"body": [
+						"Die Nachrichten zwischen einer Praxis und einer vertretenden Person werden auf Anwendungsebene verschlüsselt. Nur die vertretende Person und die Mitglieder der Praxis, die deren Vertretungen verwalten, lesen sie. Die Administratoren der Website haben keinen Zugriff darauf: Wird eine Unterhaltung gemeldet, erhalten sie, was die Person in ihrer Meldung schreibt. Wer eine Nachricht verfasst hat, kann sie löschen."
+					]
+				},
+				"statements": {
+					"heading": "Abrechnungen und Honorarnoten",
+					"body": [
+						"Daten: die Summen der Honorare und Vergütungen pro Tag, nie pro Patientin oder Patient, der Anteil jeder Seite, ein Buchungsvermerk oder der Grund einer Unstimmigkeit und, für eine Honorarnote, Name, Adresse und SIREN-Nummer. Nur die beiden Seiten haben Zugriff darauf. Eine angenommene Abrechnung kann nicht mehr geändert werden."
+					]
+				},
+				"handover": {
+					"heading": "Name auf der Seite und Übergabe",
+					"body": [
+						"Mit Einwilligung der vertretenden Person (Artikel 6 Abs. 1 lit. a) wird ihr Name, bei Studierenden auch der studierte Beruf, auf der Seite der vertretenen Gesundheitsfachkraft und den Personen angezeigt, die einen Termin buchen. Sie kann die Einwilligung jederzeit widerrufen: Der Name verschwindet sofort.",
+						"Die Praxis kann der vertretenden Person praktische Hinweise hinterlassen, ohne Code, Passwort oder Patientendaten; sie werden gelöscht, wenn die Vertretung abgesagt wird. Sie kann ihr auch ihren Terminkalender für die Tage der Vertretung öffnen, mit höchstens 7 Tagen davor und danach. Die vertretende Person liest die Termine der Patientinnen und Patienten dann unter der Verantwortung der vertretenen Gesundheitsfachkraft, und jeder Zugriff wird protokolliert."
+					]
+				},
+				"students": {
+					"heading": "Lizenzen der Studierenden",
+					"body": [
+						"Daten: Name, Vorname, Beruf, Fachgebiet, der Rat der Kammer (Ordre), der die Lizenz ausgestellt hat, ihr letzter Tag, eine freiwillige RPPS-Nummer und die Lizenz selbst. Eine Administratorin oder ein Administrator liest sie und bittet den Rat um Bestätigung. Praxen sehen den Namen, dass die Person studiert, den Rat und den letzten Tag, nie das Dokument.",
+						"Rechtsgrundlagen: die Erfüllung der Nutzungsbedingungen (Artikel 6 Abs. 1 lit. b) und das berechtigte Interesse, Praxen sowie Patientinnen und Patienten vor falschen Identitäten zu schützen (Artikel 6 Abs. 1 lit. f). Das verschlüsselte Dokument wird 30 Tage nach der Entscheidung gelöscht; die Angaben einer abgelaufenen Lizenz nach 24 Monaten."
+					]
+				},
+				"retention": {
+					"heading": "Speicherdauer",
+					"body": [
+						"Eine Vertretung wird mit ihren Abrechnungen und Honorarnoten 24 Monate nach ihrem letzten Tag gelöscht, außer wenn eine Seite eine längere Aufbewahrung verlangt. Nachrichten werden 24 Monate nach der letzten der Unterhaltung gelöscht. Profil, Bewerbungen und Favoriten werden spätestens mit dem Konto gelöscht; eine vergangene Vertretung behält dann bis zum Ende dieser Frist die Namen beider Seiten, für die jeweils andere."
+					]
+				}
+			},
+			"contracts": {
+				"heading": "Vertretungsverträge",
+				"body": [
+					"Daten: Namen, RPPS-Nummern, Adressen und zuständige Räte der Kammer (Ordre) beider Seiten, Ort, Tage und Bedingungen; für jede Unterschrift das Konto, die Uhrzeit, der eingegebene Name und der Hashwert des Dokuments. Weder die IP-Adresse noch der Browser werden mit der Unterschrift gespeichert.",
+					"Zweck: den schriftlichen Vertrag einer Vertretung erstellen und unterschreiben und einen Nachweis des Unterschriebenen aufbewahren. Rechtsgrundlage: die Erfüllung der Nutzungsbedingungen (Artikel 6 Abs. 1 lit. b). Nur die beiden Seiten haben Zugriff darauf; das Dokument ist verschlüsselt. Wir senden es an keinen Rat der Kammer.",
+					"Speicherdauer: die der Vertretung. Der öffentliche Vertragsgenerator, der ohne Konto zugänglich ist, speichert nichts von dem, was dort eingegeben wird."
+				]
+			},
+			"openings": {
+				"heading": "Zusammenarbeit, Gemeinschaftspraxis und Praxisübergabe",
+				"body": [
+					"Daten: bei einer Anzeige ihre Art, der Ort, der Beginn, die Zahl der Tage pro Woche, die Beschreibung, die Software, das Sekretariat, Hausbesuche und, wenn die Praxis ihn angibt, der verlangte Betrag oder Anteil; bei einer Antwort die Seite der Person, ihre Nachricht, die Entscheidung und die Daten. Die Nachrichten werden verschlüsselt.",
+					"Wer sie sieht: angemeldete Gesundheitsfachkräfte mit geprüfter Seite und, wenn die Praxis es so wählt, die Öffentlichkeit, ohne ihren Namen, es sei denn, sie wünscht es. Bei einer Praxisübergabe sehen die Fachkräfte Name und Adresse nur, wenn die Praxis es so wählt. Eine Antwort liest nur die betreffende Praxis. Beide Seiten sehen die E-Mail-Adresse der anderen, sobald der Kontakt angenommen ist.",
+					"Zweck: eine Praxis und Gesundheitsfachkräfte für eine dauerhafte Niederlassung zusammenbringen. Rechtsgrundlage: die Erfüllung der Nutzungsbedingungen (Artikel 6 Abs. 1 lit. b). Speicherdauer: Eine Anzeige wird nicht mehr angezeigt, wenn sie 90 Tage lang nicht bestätigt wurde; sie wird mit ihren Antworten 12 Monate nach ihrem Ende gelöscht."
+				]
+			},
+			"messaging": {
+				"heading": "Nachrichten zwischen Gesundheitsfachkräften",
+				"body": [
+					"Daten: die beiden Personen einer Unterhaltung, wer sie angefragt hat, die Antwort und eine etwaige Blockierung; die Nachrichten, ihr Datum und was jede Person gelesen hat; ob man angeschrieben werden kann. Daten über Patientinnen und Patienten dürfen dort nicht stehen: Zwischen Fachkräften gehören sie in einen sicheren Nachrichtendienst des Gesundheitswesens, MSSanté.",
+					"Wer sie sieht: Die Nachrichten werden auf Anwendungsebene verschlüsselt, und nur die beiden Personen lesen sie, nicht ihr Team. Was eine Person gelesen hat, wird niemandem sonst gezeigt. Die Administratoren der Website haben keinen Zugriff auf die Nachrichten: Wird eine Unterhaltung gemeldet, erhalten sie, was die Person in ihrer Meldung schreibt. Eine angemeldete Fachkraft, die jemanden sucht, sieht Name, Fachgebiet und Ort der Personen, die angeschrieben werden können, wie auf deren öffentlicher Seite. Anfangs gilt das für alle; jede Person kann es jederzeit abstellen.",
+					"Zweck: Gesundheitsfachkräften mit geprüfter Seite ermöglichen, einander zu schreiben. Rechtsgrundlage: die Erfüllung der Nutzungsbedingungen (Artikel 6 Abs. 1 lit. b).",
+					"Speicherdauer: Eine Unterhaltung wird 24 Monate nach ihrer letzten Nachricht gelöscht; eine Blockierung bleibt gespeichert, bis eines der beiden Konten gelöscht ist. Wer eine Nachricht verfasst hat, kann sie löschen. Mit einem Konto werden seine Texte und sein Name gelöscht; die andere Person behält ihre eigenen."
+				]
+			},
+			"structures": {
+				"heading": "Von einer Einrichtung verwaltete Seiten",
+				"body": [
+					"Daten: das Dokument, das die für die Einrichtung verantwortliche Person oder ihre Vollmacht nennt, das Ergebnis der Prüfung, die Teammitglieder und, für jede eingeladene Gesundheitsfachkraft, ihre Antwort und deren Datum.",
+					"Zweck: einem Gesundheitszentrum oder einer Maison de santé ermöglichen, ihre Seite zu pflegen und dort ihre Fachkräfte vorzustellen. Rechtsgrundlagen: die Erfüllung der Nutzungsbedingungen (Artikel 6 Abs. 1 lit. b) und, für die vorgestellte Gesundheitsfachkraft, ihre Einwilligung (Artikel 6 Abs. 1 lit. a), die sie jederzeit in ihrem Bereich widerruft. Die Öffentlichkeit sieht nur die Fachkräfte, die zugestimmt haben; die Einrichtung hat keinen Zugriff auf deren Seite, Terminkalender oder Zahlen.",
+					"Speicherdauer: Das Dokument wird 30 Tage nach der Entscheidung gelöscht; eine unbeantwortete, abgelehnte oder beendete Einladung nach 90 Tagen."
+				]
+			},
+			"sites": {
+				"heading": "Websites der Praxen",
+				"body": [
+					"Daten: die Adresse der Website, ihr Aussehen, ihre Rubriken und ihr Begrüßungstext sowie Name, Adresse und, falls angegeben, die SIRET-Nummer, die für das Impressum dieser Website angegeben werden.",
+					"Zweck: eine Website aus der Seite der Gesundheitsfachkraft veröffentlichen. Rechtsgrundlage: die Erfüllung der Nutzungsbedingungen (Artikel 6 Abs. 1 lit. b). Die Website ist öffentlich, solange sie online ist; sie setzt keine Cookies und ruft keinen Dienst Dritter auf.",
+					"Speicherdauer: bis zur Löschung des Kontos, zur Schließung der Praxis oder zur Entfernung der Seite. Eine zurückgezogene Website bleibt ein Entwurf, den nur ihre Inhaberin oder ihr Inhaber sieht."
+				]
+			},
+			"figures": {
+				"heading": "Zahlen zur Nutzung des Dienstes",
+				"body": [
+					"Die Administratoren der Website lesen Summen, insgesamt und pro Woche für die letzten 12 Wochen: die Zahl der Konten, der Beanspruchungen, der Termine und der Nutzungen der anderen Dienste. Es sind Zahlen ohne Namen, Ort oder Patientendaten. Sie werden beim Aufruf aus den hier beschriebenen Daten berechnet, und darüber hinaus wird nichts gespeichert.",
+					"Zweck: die Nutzung des Dienstes verfolgen und ihn betreiben. Rechtsgrundlage: das berechtigte Interesse des Herausgebers (Artikel 6 Abs. 1 lit. f)."
+				]
+			},
+			"recipients": {
+				"locum": {
+					"body": [
+						"Bei Vertretungen kommen die andere Seite und, zur Prüfung der Lizenz von Studierenden, der Rat der Kammer (Ordre) hinzu, der sie ausgestellt hat."
+					]
+				},
+				"openings": {
+					"body": [
+						"Bei Anzeigen zu Zusammenarbeit, Gemeinschaftspraxis und Praxisübergabe kommen die Gesundheitsfachkräfte, die sie lesen, und die Praxis hinzu, an die eine Antwort geht."
+					]
+				},
+				"messaging": {
+					"body": [
+						"Bei Nachrichten zwischen Gesundheitsfachkräften kommt die angeschriebene Person hinzu."
+					]
+				},
+				"push": {
+					"body": [
+						"Eine Benachrichtigung auf einem Gerät läuft über den Zustelldienst des verwendeten Browsers: Google (Chrome und die meisten Browser unter Android), Mozilla (Firefox), Apple (Safari und alle Browser auf iPhone und iPad) oder Microsoft (Edge unter Windows). Die Nachricht ist für das Gerät verschlüsselt: Dieser Dienst kennt die Zustelladresse, die Uhrzeit und die Größe, nicht den Inhalt."
+					]
+				},
+				"calendar": {
+					"body": [
+						"Der Anbieter des Kalenders, den eine Gesundheitsfachkraft verknüpft, erhält unsere Leseanfragen und, wenn die Gesundheitsfachkraft es wünscht, die Zeiten ihrer Termine. Diesen Anbieter wählt die Gesundheitsfachkraft."
+					]
+				}
+			},
+			"transfers": {
+				"hosting": "Alle Daten, einschließlich der Gesundheitsdaten, werden im Europäischen Wirtschaftsraum gehostet. Nur die unten beschriebenen Übermittlungen verlassen ihn, auf Wunsch der Gesundheitsfachkraft.",
+				"hostingHds": "Die Daten werden im Europäischen Wirtschaftsraum gehostet, die Gesundheitsdaten in Frankreich. Nur die unten beschriebenen Übermittlungen verlassen ihn, auf Wunsch der Gesundheitsfachkraft.",
+				"push": "Benachrichtigungen auf einem Gerät: Google, Mozilla, Apple und Microsoft sind US-amerikanische Unternehmen, die die Zustelladresse des Geräts sowie Uhrzeit und Größe der Nachricht außerhalb der Europäischen Union verarbeiten können. Der Inhalt ist verschlüsselt, sie können ihn nicht lesen. Wer diese Benachrichtigungen nicht einschaltet, ist nicht betroffen.",
+				"calendar": "Verknüpfter persönlicher Kalender: Hat die Gesundheitsfachkraft einen Anbieter außerhalb der Europäischen Union gewählt, werden die Zeiten, die wir auf ihren Wunsch dort eintragen, an ihn gesendet, ohne den Namen der Patientin oder des Patienten.",
+				"changes": "Jeder Wechsel eines Auftragsverarbeiters wird hier angekündigt, bevor er wirksam wird."
+			}
+		},
+		"terms": {
+			"account": {
+				"heading": "Konto der Gesundheitsfachkraft: kostenlos, und wie es geschlossen wird",
+				"body": [
+					"Alles, was Apercura Gesundheitsfachkräften anbietet, ist kostenlos: kein Abonnement, keine Provision, und niemand kann für einen besseren Platz bezahlen.",
+					"Die Inhaberin oder der Inhaber schließt das Konto selbst, im eigenen Bereich. Die Seite zeigt dann wieder nur die Angaben des Registers. Bevorstehende Termine werden abgesagt und die Patientinnen und Patienten benachrichtigt, außer wenn die Praxis einem anderen Teammitglied übergeben wird. Der Export der eigenen Daten ist vorher herunterzuladen.",
+					"Der Herausgeber sperrt ein Konto, wenn nach einer Anfechtung eine Administratorin oder ein Administrator feststellt, dass die beanspruchte Seite einer anderen Gesundheitsfachkraft gehört."
+				]
+			},
+			"locum": {
+				"heading": "Vertretungen",
+				"body": [
+					"Apercura bringt Gesundheitsfachkräfte, die eine Vertretung suchen, mit anderen zusammen, die sie vertreten können. Der Herausgeber ist weder Partei der Vertretung noch Arbeitgeber, Beauftragter oder Vermittlungsagentur. Er legt den Honoraranteil nicht fest, erhält keinen Teil der Honorare und garantiert weder, dass ein Einsatz besetzt wird, noch, dass er wie geplant verläuft.",
+					"Zugang haben Gesundheitsfachkräfte mit geprüfter Seite und Studierende, deren Vertretungslizenz geprüft wurde. Diese Prüfung ersetzt nicht die Nachweise und Schritte, die das Gesetz und die Kammer (Ordre) von jeder Seite verlangen."
+				],
+				"practice": {
+					"heading": "Die Praxis verpflichtet sich",
+					"body": [
+						"Nur tatsächliche Einsätze mit den genauen Tagen, dem genauen Ort und dem genauen Honoraranteil zu veröffentlichen; vor der Vertretung die Schritte zu erledigen, die ihr Beruf verlangt, einschließlich der Genehmigung des Rates der Kammer, wenn die vertretende Person studiert; ihr den Terminkalender nur für das zu öffnen, was der Versorgung ihrer Patientinnen und Patienten dient, für deren Daten sie verantwortlich bleibt."
+					]
+				},
+				"substitute": {
+					"heading": "Die vertretende Person verpflichtet sich",
+					"body": [
+						"Sich nur für Tage zu bewerben, an denen sie kommen kann und ihren Beruf ausüben darf; genaue Angaben über sich zu machen und alles zu melden, was sie an der Ausübung hindert; die Daten der Patientinnen und Patienten nur für die Vertretung zu verwenden."
+					]
+				},
+				"conduct": {
+					"heading": "Beide verpflichten sich",
+					"body": [
+						"Das Vereinbarte einzuhalten: Wird eine Bewerbung oder eine Anfrage angenommen, ist die Vertretung allein zwischen ihnen bestätigt, zu den angezeigten Tagen und Bedingungen. Jede Seite kann sie unter Angabe eines Grundes absagen und benachrichtigt die andere direkt; die Folgen regeln sie unter sich.",
+						"Den schriftlichen Vertrag zu schließen, den ihr Beruf verlangt. Keine Patientendaten in einen Einsatz, eine Nachricht, einen Hinweis, eine Begründung oder eine Abrechnung zu schreiben und keine Codes oder Passwörter in die Hinweise."
+					]
+				},
+				"statements": {
+					"heading": "Abrechnungen, Aufbewahrung und Schließung des Kontos",
+					"body": [
+						"Abrechnungen und Honorarnoten entstehen aus dem, was die beiden Seiten eingeben: Sie prüfen sie und bleiben für ihre Steuer- und Sozialabgabenerklärungen verantwortlich. Über Apercura läuft keine Zahlung.",
+						"Eine Vertretung und ihre Dokumente werden 24 Monate nach ihrem letzten Tag gelöscht: Jede Seite lädt herunter, was sie nach ihren Buchführungspflichten länger aufbewahren muss.",
+						"Wer sein Konto schließt, sagt damit die bestätigten, noch nicht beendeten Vertretungen ab und zieht die Einsätze der Praxis zurück, außer wenn sie einem anderen Teammitglied übergeben wird."
+					]
+				}
+			},
+			"contracts": {
+				"heading": "Vertretungsverträge",
+				"body": [
+					"Die Vertragsmuster sind eine Hilfe. Kein Rat der Kammer (Ordre) hat sie genehmigt, und sie sind keine Rechtsberatung. Bei Zahnärztinnen und Zahnärzten muss der Vertrag dem Mustervertrag der Kammer entsprechen. Die Parteien lesen den Text und passen ihn an, bevor sie unterschreiben.",
+					"Angeboten wird eine einfache elektronische Signatur (eIDAS-Verordnung, Artikel 25), keine qualifizierte. Die Parteien können stattdessen auf Papier unterschreiben. Der Herausgeber ist nicht Vertragspartei und sendet den Vertrag an keinen Rat: Jede Seite erledigt das bei ihrem eigenen."
+				]
+			},
+			"openings": {
+				"heading": "Zusammenarbeit, Gemeinschaftspraxis und Praxisübergabe",
+				"body": [
+					"Auch bei diesen Anzeigen ist der Herausgeber weder Partei noch Arbeitgeber, Beauftragter oder bezahlter Vermittler. Er verhandelt nicht, bewertet weder eine Praxis noch einen Patientenstamm und verfasst keinen Vertrag.",
+					"Die Praxis veröffentlicht tatsächliche und aktuelle Anzeigen und zieht sie zurück, sobald sie besetzt sind; die angezeigten Beträge sind allein ihre Angaben. Wer antwortet, macht genaue Angaben über sich. In einer Anzeige oder Nachricht dürfen keine Patientendaten stehen.",
+					"Einen Kontakt anzunehmen verpflichtet niemanden: Jede Seite sieht die E-Mail-Adresse der anderen, und sie entscheiden unter sich, wie es weitergeht. Eine Anzeige, die nach 90 Tagen nicht bestätigt ist, wird nicht mehr angezeigt. Wird die Praxis geschlossen, werden ihre Anzeigen zurückgezogen; wird ein Konto geschlossen, werden seine Antworten gelöscht."
+				]
+			},
+			"messaging": {
+				"heading": "Nachrichten zwischen Gesundheitsfachkräften",
+				"body": [
+					"Eine Gesundheitsfachkraft mit geprüfter Seite kann einer anderen schreiben. Die erste Nachricht ist eine Anfrage: Wer sie schreibt, kann keine weitere senden, solange sie nicht angenommen ist, und erfährt nichts von einer Ablehnung. Beide können die andere Person jederzeit blockieren oder festlegen, keine Anfragen mehr zu erhalten.",
+					"Dieser Dienst ist kein sicherer Nachrichtendienst des Gesundheitswesens: Es ist verboten, dort Patientendaten zu schreiben. Zwischen Fachkräften gehören Gesundheitsdaten in MSSanté.",
+					"Jede Person ist für das verantwortlich, was sie schreibt. Der Herausgeber liest und prüft die Nachrichten nicht. Eine Unterhaltung kann den Administratoren gemeldet werden."
+				]
+			}
 		}
 	},
 	"Messaging": {

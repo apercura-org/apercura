@@ -1378,8 +1378,7 @@
 					"Data: first name, last name, email address, phone, whether it is a first visit, the reason chosen among the practitioner’s, date and time of the appointment. The practitioner may ask for less; no patient account is created.",
 					"Purposes: booking the appointment, sending the confirmation code, the confirmation and the reminder, and letting the patient cancel or move it. The practitioner, as controller, sets the legal basis; this data is health data (GDPR article 9).",
 					"Protection: this data is encrypted at the application level, with a key of its own for each practice, and every reading is logged. Emails contain neither the specialty nor the reason.",
-					"Retention: an unconfirmed booking is erased after 24 hours; the data of an appointment is erased 90 days after its date by default (30 to 365 days, as the practitioner sets it).",
-					"Waiting list, where a practice offers it: a person without an account gives their email address, the reason, the latest useful date and the days that suit them, to be told when an earlier time comes free. The address is encrypted like that of an appointment; the practice only sees how many people are waiting. Everything is erased within 24 hours once the person books, leaves the list, has received five messages or their date has passed; only a count remains."
+					"Retention: an unconfirmed booking is erased after 24 hours; the data of an appointment is erased 90 days after its date by default (30 to 365 days, as the practitioner sets it)."
 				]
 			},
 			"reports": {
@@ -19247,6 +19246,238 @@
 			"body": "Openings are answered and published from a verified page of one of these five professions. It is free, and the practice’s e-mail address is given only once it accepts the contact.",
 			"claim": "Find and claim your page",
 			"open": "Your page is already verified: open the openings"
+		}
+	},
+	"LegalModules": {
+		"privacy": {
+			"owner": {
+				"heading": "What the owner states on their page",
+				"body": [
+					"Data: for each place of practice, the usual hours, “by appointment only”, a short note, and whether the practitioner takes new patients, with the date they last confirmed it; absences, with their dates and an optional note. None of this is required, and no reason for an absence is asked.",
+					"Recipients: the public, on the practitioner’s page and, for part of it, in search results and in the data open to other software. An absence is only announced in the 30 days before it.",
+					"Purpose: telling patients when and where the practitioner sees them. Legal basis: performance of the terms of use (article 6.1.b).",
+					"Retention: the owner changes or removes this information at any time. An absence is erased 90 days after its last day. The answer about new patients is no longer shown once it has gone 90 days without being confirmed; the owner gets a reminder 14 days before. Everything is erased with the account."
+				]
+			},
+			"waitlist": {
+				"body": [
+					"Waiting list, where a practice offers it: a person without an account gives their email address, the reason, the latest useful date and the days that suit them, to be told when an earlier time comes free. The address is encrypted like that of an appointment; the practice only sees how many people are waiting. Everything is erased within 24 hours once the person books, leaves the list, has received five messages or their date has passed; only a count remains."
+				]
+			},
+			"notifications": {
+				"heading": "Practitioners’ notifications",
+				"body": [
+					"Data: the event and its date (an appointment, a claim, an answer…), a practitioner’s public name where there is one, whether the notification was read, and how the person chose to be told. A notification never names a patient and never gives the reason for an appointment.",
+					"Purpose: telling practitioners and their teams what happens on their page and in their agenda, on the site and by email. Legal basis: performance of the terms of use (article 6.1.b). Each person chooses, topic by topic, what they get by email, and unsubscribes in one click.",
+					"Retention: notifications are erased after 90 days, the record of their sending 30 days after it ended."
+				]
+			},
+			"push": {
+				"body": [
+					"Notifications on a device: they are only sent if the person turns them on in their browser; this consent is the legal basis (article 6.1.a), and it is withdrawn the same way or in their settings. We store the delivery address and the keys the browser gives, and the names of the browser and system. A device is erased as soon as it is removed, or when no message has reached it for 180 days."
+				]
+			},
+			"calendar": {
+				"heading": "Linked personal calendar",
+				"body": [
+					"A practitioner can link the calendar they already use to Apercura. Data: the address of that calendar and, where needed, the server, user name and password, encrypted and never shown again; for busy times, the start and the end only, never the title, the place or the participants.",
+					"Purpose: not offering online a time that is already taken and, if the practitioner asks for it, writing their confirmed appointments to their calendar. What is written is the time and the word “Appointment”, with the reason only if the practitioner chooses so, never the patient’s name. Legal basis for the practitioner: performance of the terms of use (article 6.1.b). For patients’ appointments, the practitioner is the controller.",
+					"Retention: a busy time is erased once it is over. When the practitioner removes the link, the address, the credentials and all busy times are erased."
+				]
+			},
+			"locum": {
+				"heading": "Replacements between practitioners",
+				"body": [
+					"Purpose: letting practitioners whose page is verified, and students whose licence was checked, offer and take replacements. Legal basis: performance of the terms of use (article 6.1.b). No data about a patient may appear there: every free text field says so.",
+					"No decision is taken automatically: missions and locums are matched on profession, distance and dates, with no score or ranking of people."
+				],
+				"missions": {
+					"heading": "Profiles, missions and applications",
+					"body": [
+						"The locum’s data: their page or licence, the town they start from, the distance they accept, their software, their presentation, an optional phone number and the days they are free. The practice’s data: the place, the days, the fee share and the description of the mission. Applications, direct proposals, favourites and answers are added to these.",
+						"Who sees them: an open mission, the practitioners of the same profession who have a locum profile; an application, the members of the practice concerned. A locum only appears in practices’ searches if they asked to. Both sides see each other’s contact details once the replacement is confirmed and until 30 days after the last day."
+					]
+				},
+				"messages": {
+					"heading": "Messages",
+					"body": [
+						"Messages between a practice and a locum are encrypted at the application level. Only the locum and the members of the practice who manage its replacements read them. The site’s administrators have no access to them: if a conversation is reported, they receive what the person writes in the report. The author of a message can erase it."
+					]
+				},
+				"statements": {
+					"heading": "Statements and fee notes",
+					"body": [
+						"Data: the totals of fees and allowances per day, never per patient, each side’s share, an accounting note or the reason for a disagreement and, for a fee note, the name, address and SIREN number. Only the two sides have access to them. An accepted statement can no longer be changed."
+					]
+				},
+				"handover": {
+					"heading": "Name on the page and handover",
+					"body": [
+						"With the locum’s consent (article 6.1.a), their name, and for a student the profession they study, is shown on the page of the practitioner they replace and to the patients who book. They can withdraw this consent at any time: their name goes at once.",
+						"The practice can leave the locum practical notes, with no code, password or patient data; they are erased if the replacement is cancelled. It can also open its agenda to them for the days of the replacement, with 7 days around them at most. The locum then reads patients’ appointments under the responsibility of the practitioner they replace, and every reading is logged."
+					]
+				},
+				"students": {
+					"heading": "Students’ licences",
+					"body": [
+						"Data: last name, first name, profession, specialty, the council of the Ordre that issued the licence, its last day, an optional RPPS number, and the licence itself. An administrator reads it and asks the council to confirm it. Practices see the name, that the person is a student, the council and the last day, never the document.",
+						"Legal bases: performance of the terms of use (article 6.1.b) and the legitimate interest of protecting practices and patients from impostors (article 6.1.f). The document, encrypted, is erased 30 days after the decision; the details of a licence that has ended, after 24 months."
+					]
+				},
+				"retention": {
+					"heading": "Retention",
+					"body": [
+						"A replacement, with its statements and fee notes, is erased 24 months after its last day, unless one side asks to keep it longer. Messages are erased 24 months after the last one of the conversation. The profile, applications and favourites are erased with the account at the latest; a past replacement then keeps the names of both sides, for the other one, until the end of that period."
+					]
+				}
+			},
+			"contracts": {
+				"heading": "Replacement contracts",
+				"body": [
+					"Data: the names, RPPS numbers, addresses and councils of the Ordre of both sides, the place, the days and the terms; for each signature, the account, the time, the name typed and the fingerprint of the document. Neither the IP address nor the browser is recorded with the signature.",
+					"Purpose: drawing up and signing the written contract of a replacement, and keeping proof of what was signed. Legal basis: performance of the terms of use (article 6.1.b). Only the two sides have access to it; the document is encrypted. We send it to no council of the Ordre.",
+					"Retention: that of the replacement. The public contract generator, open without an account, stores nothing of what is typed there."
+				]
+			},
+			"openings": {
+				"heading": "Collaborations, associations and successions",
+				"body": [
+					"Data: for an opening, its kind, the place, the start date, the number of days a week, the description, the software, reception staff, home visits and, if the practice states it, the amount or share asked for; for an answer, the person’s page, their message, the decision and the dates. Messages are encrypted.",
+					"Who sees them: signed-in practitioners whose page is verified and, if the practice chooses so, the public, without its name unless it asks for it. For a succession, practitioners only see the name and address if the practice chooses so. An answer is only read by the practice concerned. Both sides see each other’s email address once the contact is accepted.",
+					"Purpose: putting a practice and practitioners in touch for a lasting arrangement. Legal basis: performance of the terms of use (article 6.1.b). Retention: an opening is no longer shown once it has gone 90 days without being confirmed; it is erased with its answers 12 months after it ended."
+				]
+			},
+			"messaging": {
+				"heading": "Messages between professionals",
+				"body": [
+					"Data: the two people of a conversation, who asked for it, the answer and any block; the messages, their date and what each person has read; whether the person can be written to. No data about a patient may appear there: between professionals, it goes through a secure health messaging service, MSSanté.",
+					"Who sees them: messages are encrypted at the application level and only the two people read them, not their teams. What each person has read is shown to nobody else. The site’s administrators have no access to the messages: if a conversation is reported, they receive what the person writes in the report. A signed-in practitioner who looks for a colleague sees the name, specialty and town of those who can be written to, as on their public page. Everyone can be at first, and may stop it at any time.",
+					"Purpose: letting practitioners whose page is verified write to each other. Legal basis: performance of the terms of use (article 6.1.b).",
+					"Retention: a conversation is erased 24 months after its last message; a block stays on record until one of the two accounts is deleted. The author of a message can erase it. Deleting an account erases its texts and its name; the other person keeps their own."
+				]
+			},
+			"structures": {
+				"heading": "Pages managed by an establishment",
+				"body": [
+					"Data: the document naming the person in charge of the establishment or their mandate, the result of the check, the members of the team and, for each practitioner invited, their answer and its date.",
+					"Purpose: letting a health centre or a maison de santé keep its page and present its practitioners there. Legal bases: performance of the terms of use (article 6.1.b) and, for the practitioner presented, their consent (article 6.1.a), which they withdraw at any time from their space. The public only sees the practitioners who accepted; the establishment has no access to their page, their agenda or their figures.",
+					"Retention: the document is erased 30 days after the decision; an invitation that was not answered, was declined or was left, after 90 days."
+				]
+			},
+			"sites": {
+				"heading": "Practice websites",
+				"body": [
+					"Data: the site’s address, its look, its sections and its welcome text, and the name, address and, if stated, the SIRET number the owner gives for their site’s legal notice.",
+					"Purpose: publishing a website from the practitioner’s page. Legal basis: performance of the terms of use (article 6.1.b). The site is public while it is online; it sets no cookie and calls no third-party service.",
+					"Retention: until the account is deleted, the practice closes or the page is removed. A site taken offline stays a draft that only its owner sees."
+				]
+			},
+			"figures": {
+				"heading": "Figures on the use of the service",
+				"body": [
+					"The site’s administrators read totals, overall and per week over the last 12 weeks: the number of accounts, claims, appointments and uses of the other services. They are numbers, with no name, place or data about a patient. They are computed when read, from the data described here, and nothing more is stored.",
+					"Purpose: following the use of the service and keeping it running. Legal basis: the publisher’s legitimate interest (article 6.1.f)."
+				]
+			},
+			"recipients": {
+				"locum": {
+					"body": [
+						"For replacements, add the other side and, to check a student’s licence, the council of the Ordre that issued it."
+					]
+				},
+				"openings": {
+					"body": [
+						"For collaborations, associations and successions, add the practitioners who read the openings and the practice an answer is sent to."
+					]
+				},
+				"messaging": {
+					"body": ["For messages between professionals, add the person written to."]
+				},
+				"push": {
+					"body": [
+						"A notification on a device goes through the delivery service of the browser in use: Google (Chrome and most browsers on Android), Mozilla (Firefox), Apple (Safari, and every browser on iPhone and iPad) or Microsoft (Edge on Windows). The message is encrypted for the device: that service knows its delivery address, the time and the size, not the content."
+					]
+				},
+				"calendar": {
+					"body": [
+						"The provider of the calendar a practitioner links receives our requests to read it and, if the practitioner asks for it, the times of their appointments. The practitioner chooses that provider."
+					]
+				}
+			},
+			"transfers": {
+				"hosting": "All data, health data included, is hosted in the European Economic Area. Only the exchanges described below leave it, at the practitioner’s request.",
+				"hostingHds": "Data is hosted in the European Economic Area, and health data in France. Only the exchanges described below leave it, at the practitioner’s request.",
+				"push": "Notifications on a device: Google, Mozilla, Apple and Microsoft are American companies, which may process the device’s delivery address and the time and size of the message outside the European Union. The content is encrypted and they cannot read it. Anyone who does not turn these notifications on is not concerned.",
+				"calendar": "Linked personal calendar: if the practitioner chose a provider established outside the European Union, the times they ask us to write there are sent to it, without the patient’s name.",
+				"changes": "Any change of processor will be announced here before it takes effect."
+			}
+		},
+		"terms": {
+			"account": {
+				"heading": "Practitioner accounts: free of charge, and closing",
+				"body": [
+					"Everything Apercura offers practitioners is free: no subscription, no commission, and nobody can pay for a better place.",
+					"Owners close their account themselves, from their space. Their page then goes back to the information of the register. Upcoming appointments are cancelled and the patients told, unless the practice is handed to another member of the team. The export of their data is to be downloaded before.",
+					"The publisher blocks an account when, after a claim is contested, an administrator establishes that the claimed page is another practitioner’s."
+				]
+			},
+			"locum": {
+				"heading": "Replacements",
+				"body": [
+					"Apercura puts practitioners looking for a locum in touch with others who can replace them. The publisher is neither a party to the replacement, nor an employer, nor an agent, nor an employment agency. It does not set the fee share, receives no part of the fees, and guarantees neither that a mission will be filled nor that it will go as planned.",
+					"It is open to practitioners whose page is verified and to students whose replacement licence was checked. That check does not replace the verifications and formalities the law and the Ordre ask of each side."
+				],
+				"practice": {
+					"heading": "The practice undertakes to",
+					"body": [
+						"Publish only real missions, with the exact days, place and fee share; complete before the replacement the formalities its profession requires, including the council’s authorisation when the locum is a student; open its agenda to the locum only for what serves to care for its patients, for whose data it remains responsible."
+					]
+				},
+				"substitute": {
+					"heading": "The locum undertakes to",
+					"body": [
+						"Apply only for days when they can come and are entitled to practise; give exact information about themselves and report anything that prevents them from practising; use patients’ data only for the replacement."
+					]
+				},
+				"conduct": {
+					"heading": "Both undertake to",
+					"body": [
+						"Keep to what is agreed: when an application or a proposal is accepted, the replacement is confirmed between the two of them alone, on the days and terms shown. Either can cancel it by giving a reason, and tells the other directly; the consequences are settled between them.",
+						"Draw up the written contract their profession requires. Write no data about a patient in a mission, a message, a note, a reason or a statement, and no code or password in the notes."
+					]
+				},
+				"statements": {
+					"heading": "Statements, retention and closing the account",
+					"body": [
+						"Statements and fee notes are drawn up from what the two sides enter: they check them and remain responsible for their tax and social declarations. No payment goes through Apercura.",
+						"A replacement and its documents are erased 24 months after its last day: each side downloads what its accounting duties require it to keep longer.",
+						"Closing an account cancels the confirmed replacements that are not over and withdraws the practice’s missions, unless it is handed to another member of the team."
+					]
+				}
+			},
+			"contracts": {
+				"heading": "Replacement contracts",
+				"body": [
+					"The contract templates are offered as a help. No council of the Ordre has approved them and they are not legal advice. For dentists, the contract must conform to the Ordre’s standard contract. The parties read the text and adapt it before signing it.",
+					"The signature offered is a simple electronic signature (eIDAS regulation, article 25), not a qualified one. The parties may prefer to sign on paper. The publisher is not a party to the contract and sends it to no council: each side does so with its own."
+				]
+			},
+			"openings": {
+				"heading": "Collaborations, associations and successions",
+				"body": [
+					"For these openings too, the publisher is neither a party, nor an employer, nor an agent, nor a paid intermediary. It does not negotiate, values neither a practice nor its patient base, and drafts no contract.",
+					"The practice publishes real and current openings, and withdraws them once filled; the amounts shown are its own statements alone. Whoever answers gives exact information about themselves. No data about a patient may appear in an opening or a message.",
+					"Accepting a contact commits nobody: each side sees the other’s email address, and they decide what follows between them. An opening not confirmed after 90 days is no longer shown. Closing the practice withdraws its openings; closing an account erases its answers."
+				]
+			},
+			"messaging": {
+				"heading": "Messages between professionals",
+				"body": [
+					"A practitioner whose page is verified can write to a colleague. The first message is a request: its author cannot write another until it is accepted, and is not told of a refusal. Either person can block the other at any time, or choose to receive no more requests.",
+					"This service is not a secure health messaging service: writing any data about a patient there is forbidden. Between professionals, health data goes through MSSanté.",
+					"Each person is responsible for what they write. The publisher does not read or check the messages. A conversation can be reported to the administrators."
+				]
+			}
 		}
 	},
 	"Messaging": {

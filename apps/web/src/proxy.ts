@@ -37,7 +37,7 @@ import {
 	practiceSitesEnabled,
 } from "./server/practice-site/config";
 import { PRACTICE_SITE_ROBOTS, practiceSiteHostAnswer } from "./server/practice-site/paths";
-import { pageWithModules } from "./server/public-modules";
+import { isSwitchedOffGuide, pageWithModules } from "./server/public-modules";
 import { SEARCH_CHECKED_HEADER, searchRedirect } from "./server/search-redirect";
 import { timed, withServerTiming } from "./server/server-timing";
 import { structuresOffered } from "./server/structures/config";
@@ -361,9 +361,9 @@ const STRUCTURE_PAGES = /^\/[^/]+\/pro\/structures(?:\/|$)/;
 /**
  * Replacements (FEATURE_LOCUM), their contracts (FEATURE_LOCUM_CONTRACTS), openings
  * (FEATURE_OPENINGS), messages (FEATURE_MESSAGING) or establishments' pages (FEATURE_STRUCTURES,
- * France) switched off: their addresses are those of pages that do not exist, a real 404 decided
- * here, before the practitioner space starts streaming its own frame. So are, always, the routes
- * `pageWithModules` serves.
+ * France) switched off, and the guide to a module that is (`isSwitchedOffGuide`): their addresses
+ * are those of pages that do not exist, a real 404 decided here, before the practitioner space
+ * starts streaming its own frame. So are, always, the routes `pageWithModules` serves.
  */
 function switchedOffPage(request: NextRequest): NextResponse | null {
 	const { pathname } = request.nextUrl;
@@ -375,7 +375,8 @@ function switchedOffPage(request: NextRequest): NextResponse | null {
 		(contract ? !contractsEnabled() : LOCUM_PAGES.test(pathname) && !locumEnabled()) ||
 		((OPENING_PAGES.test(pathname) || PUBLIC_OPENINGS_PAGES.has(pathname)) && !openingsEnabled()) ||
 		(MESSAGING_PAGES.test(pathname) && !messagingEnabled()) ||
-		(STRUCTURE_PAGES.test(pathname) && !structuresOffered(locale));
+		(STRUCTURE_PAGES.test(pathname) && !structuresOffered(locale)) ||
+		isSwitchedOffGuide(pathname);
 	if (!off) return null;
 	const target = request.nextUrl.clone();
 	target.pathname = notFoundPath(locale);
@@ -459,8 +460,8 @@ const LOCALE_PREFIX = new RegExp(`^/(?:${LOCALE_SEGMENTS.join("|")})(?:/|$)`, "i
  *    `hiddenPracticeSitePage`).
  * 6c. Replacements between practitioners and the establishments' pages when they are switched
  *    off: a 404 (`switchedOffPage`).
- * 6d. France's static pages that link to the tools of a module: served from their copy for the
- *    modules switched on (`pageWithModules`).
+ * 6d. France's static pages that speak of a module (its tools, the privacy notice, the terms, the
+ *    guides): served from their copy for the modules switched on (`pageWithModules`).
  * 7. Locale routing (next-intl): every locale under its prefix (`/fr`, `/fr-en`, `/fr-de`…).
  *    Its redirects of a localized path in the wrong form (`/fr-en/annuaire` →
  *    `/fr-en/directory`) are permanent.

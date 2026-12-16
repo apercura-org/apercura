@@ -9,9 +9,10 @@ import { Trail } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
 import { getPathname } from "~/i18n/navigation";
 import { editorialFor } from "~/lib/editorial/catalog";
-import { GUIDES, guidesIn } from "~/lib/guides/catalog";
+import { guidesIn, listedGuides } from "~/lib/guides/catalog";
 import { GUIDE_CATEGORIES } from "~/lib/guides/guide";
 import { localeOf } from "~/lib/institutional";
+import { type ModulesParams, modulesOf } from "~/lib/public-modules";
 import { sectionTitle } from "~/lib/rhythm";
 import { pageMetadata } from "~/lib/seo";
 import { siteOrigin } from "~/lib/site-url";
@@ -21,7 +22,7 @@ export const ensureStatic = "navigation";
 
 const HREF = "/guides" as const;
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/guides">) {
+export async function generateMetadata({ params }: { params: ModulesParams }) {
 	const locale = await localeOf(params);
 	// French articles about France's health system: France's pages only.
 	if (marketOf(locale) !== "FR") {
@@ -39,7 +40,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/guides">
 }
 
 /** The guides, by audience: patients first, then health practitioners. */
-export default async function GuidesIndex({ params }: PageProps<"/[locale]/guides">) {
+export default async function GuidesIndex({ params }: { params: ModulesParams }) {
+	const modules = modulesOf((await params).modules);
 	const locale = await localeOf(params);
 	if (marketOf(locale) !== "FR") {
 		if (editorialFor(locale).length === 0) notFound();
@@ -74,7 +76,7 @@ export default async function GuidesIndex({ params }: PageProps<"/[locale]/guide
 						itemListNode({
 							url,
 							name: t("title"),
-							items: [...editorialFor(locale), ...GUIDES].map((guide) => ({
+							items: [...editorialFor(locale), ...listedGuides(modules)].map((guide) => ({
 								name: guide.title,
 								url: `${origin}${getPathname({
 									href: { pathname: "/guides/[slug]", params: { slug: guide.slug } },
@@ -98,7 +100,7 @@ export default async function GuidesIndex({ params }: PageProps<"/[locale]/guide
 							</h2>
 							<p className="max-w-[45ch] text-body text-ink">{t(`categories.${category}.intro`)}</p>
 						</div>
-						<GuideList locale={locale} guides={guidesIn(category)} />
+						<GuideList locale={locale} guides={guidesIn(category, modules)} />
 					</section>
 				))}
 			</PageFrame>

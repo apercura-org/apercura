@@ -10,6 +10,7 @@ import { MARKET_STATIC_PATHS, marketPagePath, urlSetXml, xmlResponse } from "~/l
 import { hasDatabaseUrl } from "~/server/db";
 import { contractsEnabled } from "~/server/locum/config";
 import { openingsEnabled } from "~/server/openings/config";
+import { publicModules } from "~/server/public-modules";
 import {
 	getSitemapEntries,
 	SITEMAP_KINDS,
@@ -49,7 +50,7 @@ export async function GET(
 		];
 		const articles = new Map<string, string>();
 		for (const entry of [
-			...(segment === FRANCE_SEGMENT ? guidePaths() : []),
+			...(segment === FRANCE_SEGMENT ? guidePaths(publicModules()) : []),
 			...editorialPaths(segment),
 		]) {
 			const previous = articles.get(entry.path);

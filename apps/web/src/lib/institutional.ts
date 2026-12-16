@@ -21,6 +21,7 @@ export type InstitutionalNamespace =
 	| "PrivacyPage"
 	| "LegalPage"
 	| "TermsPage"
+	| "LegalModules"
 	| "ImpressumAt"
 	| "PrivacyAt"
 	| "TermsAt"

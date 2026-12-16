@@ -125,7 +125,8 @@ guide decides which listing and practitioner pages show it under "Guides utiles"
 
 ## First batch
 
-Ten articles. Slugs are fixed: they are the file names in `apps/web/content/guides/`.
+Eleven articles. Slugs are fixed: they are the file names in `apps/web/content/guides/`. The last one
+explains a module (`apps/web/src/lib/guides/modules.ts`): it is published while `FEATURE_LOCUM` is on.
 
 | Slug                                 | French title                                                      | Category       | Main official sources                                                                                                                                |
 | ------------------------------------ | ----------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -139,6 +140,7 @@ Ten articles. Slugs are fixed: they are the file names in `apps/web/content/guid
 | `comment-fonctionne-apercura`        | Comment fonctionne Apercura                                       | patients       | data.gouv.fr (Annuaire Santé RPPS, FINESS, Annuaire santé Ameli), esante.gouv.fr (Annuaire Santé, RPPS), arrêté du 23 septembre 2022, R4127-19-1 CSP |
 | `revendiquer-sa-page-praticien`      | Revendiquer sa page praticien                                     | professionnels | esante.gouv.fr (Pro Santé Connect, e-CPS terms, RPPS), R4127-19-1, R4127-53, R4127-215-1, R4127-349 (décret n° 2025-1426), R4312-68-1 CSP            |
 | `retrait-et-droits-rgpd`             | Retrait de votre page et droits RGPD                              | professionnels | arrêté du 23 septembre 2022 (art. 7 and 10), Annuaire Santé terms of use, cnil.fr (opposition, accès, rectification, effacement, plainte)            |
+| `remplacement-entre-professionnels`  | Se faire remplacer et remplacer un confrère avec Apercura         | professionnels | Ordre des médecins (R4127-65, R4127-91), Ordre des infirmiers (R4312-83, R4312-84), Ordre des sages-femmes, Ordre des chirurgiens-dentistes          |
 
 Titles are working titles. The writer may shorten them but must keep the subject.
 

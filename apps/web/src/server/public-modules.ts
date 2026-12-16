@@ -1,35 +1,91 @@
 import { marketOf } from "~/i18n/locales";
 import { getPathname } from "~/i18n/navigation";
 import { routing } from "~/i18n/routing";
+import { GUIDE_MODULES } from "~/lib/guides/modules";
 import { CONTRACT_GENERATOR_PATH } from "~/lib/locum-contract-path";
-import { MODULES_SEGMENT, modulesParam, type PublicModule } from "~/lib/public-modules";
+import {
+	MODULES_SEGMENT,
+	modulesParam,
+	PUBLIC_MODULES,
+	type PublicModule,
+	TOOL_MODULES,
+} from "~/lib/public-modules";
 import { FEE_SPLIT_PATH } from "~/lib/retrocession-path";
-import { contractsEnabled } from "./locum/config";
+import { calendarSyncEnabled } from "./booking/calendar-sync/config";
+import { waitlistEnabled } from "./booking/config";
+import { contractsEnabled, locumEnabled } from "./locum/config";
+import { messagingEnabled } from "./messaging/config";
+import { notificationsEnabled, vapidKeys } from "./notifications/config";
 import { openingsEnabled } from "./openings/config";
+import { practiceSitesEnabled } from "./practice-site/config";
+import { structuresEnabled } from "./structures/config";
 
-/** The modules whose public page is served. Read for each request, never by a static page. */
+const SWITCHED_ON: Readonly<Record<PublicModule, () => boolean>> = {
+	contracts: () => contractsEnabled(),
+	openings: () => openingsEnabled(),
+	locum: () => locumEnabled(),
+	structures: () => structuresEnabled(),
+	sites: () => practiceSitesEnabled(),
+	waitlist: () => waitlistEnabled(),
+	calendar: () => calendarSyncEnabled(),
+	messaging: () => messagingEnabled(),
+	notifications: () => notificationsEnabled(),
+	push: () => notificationsEnabled() && vapidKeys() !== null,
+};
+
+/** The modules switched on. Read for each request, never by a static page. */
 export function publicModules(): PublicModule[] {
-	return [
-		...(contractsEnabled() ? (["contracts"] as const) : []),
-		...(openingsEnabled() ? (["openings"] as const) : []),
-	];
+	return PUBLIC_MODULES.filter((module) => SWITCHED_ON[module]());
 }
 
-/** The static pages with a copy per set of modules, by public path: their locale and route. */
+const FRANCE = routing.locales.filter((locale) => marketOf(locale) === "FR");
+
+/** The pages with a copy per set of modules, and the modules each one speaks of. */
+const COPIED = [
+	...(["/pro", FEE_SPLIT_PATH, CONTRACT_GENERATOR_PATH] as const).map(
+		(href) => ({ href, modules: TOOL_MODULES }) as const,
+	),
+	...(["/confidentialite", "/conditions"] as const).map(
+		(href) => ({ href, modules: PUBLIC_MODULES }) as const,
+	),
+	// The index of the guides, some of which explain a module.
+	{ href: "/guides", modules: Object.values(GUIDE_MODULES) } as const,
+];
+
+/** Those pages by public path: their locale, route and modules. */
 const PAGES = new Map(
-	routing.locales
-		.filter((locale) => marketOf(locale) === "FR")
-		.flatMap((locale) =>
-			(["/pro", FEE_SPLIT_PATH, CONTRACT_GENERATOR_PATH] as const).map(
-				(href) => [getPathname({ locale, href }), { locale, href }] as const,
-			),
+	FRANCE.flatMap((locale) =>
+		COPIED.map(
+			({ href, modules }) => [getPathname({ locale, href }), { locale, href, modules }] as const,
 		),
+	),
 );
 
 /** The route that serves a public path with the modules switched on; null for its own route. */
 export function pageWithModules(pathname: string): string | null {
 	const page = PAGES.get(pathname);
-	const modules = page ? publicModules() : [];
-	if (!page || modules.length === 0) return null;
+	if (!page) return null;
+	const spokenOf: readonly PublicModule[] = page.modules;
+	const modules = publicModules().filter((module) => spokenOf.includes(module));
+	if (modules.length === 0) return null;
 	return `/${page.locale}/${MODULES_SEGMENT}/${modulesParam(modules)}${page.href}`;
+}
+
+/** The guides that explain a module, by public path. */
+const MODULE_GUIDES = new Map(
+	FRANCE.flatMap((locale) =>
+		Object.entries(GUIDE_MODULES).map(
+			([slug, module]) =>
+				[
+					getPathname({ locale, href: { pathname: "/guides/[slug]", params: { slug } } }),
+					module,
+				] as const,
+		),
+	),
+);
+
+/** Whether a path is a guide to a module that is switched off: there is nothing to explain. */
+export function isSwitchedOffGuide(pathname: string): boolean {
+	const module = MODULE_GUIDES.get(pathname);
+	return module !== undefined && !SWITCHED_ON[module]();
 }

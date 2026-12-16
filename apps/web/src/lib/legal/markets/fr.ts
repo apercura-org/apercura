@@ -1,8 +1,16 @@
 import { FR_COG_PASSAGE_DATE, FR_COG_PASSAGE_URL } from "@apercura/core/country";
-import { LEGAL_REVIEW_PLACEHOLDERS, transfersSection } from "~/lib/legal";
+import { LEGAL_REVIEW_PLACEHOLDERS } from "~/lib/legal";
 import type { MarketLegal, SourceRow } from "~/lib/legal/pages";
 import { LINKS } from "~/lib/links";
 import { getRegistryStatus, type RegistryFile } from "~/server/queries/registry";
+import {
+	ownerStatements,
+	privacyModules,
+	recipientParts,
+	termsModules,
+	transfers,
+	waitlistPart,
+} from "./fr-modules";
 import { audienceSection, errorLogsSection, noTrackingSection, postcodesRow } from "./shared";
 
 /*
@@ -112,8 +120,10 @@ export const franceLegal: MarketLegal = {
 					],
 				},
 				{ id: "professionnels", prose: "practitioners" },
+				ownerStatements,
 				{ id: "comptes", prose: "accounts" },
-				{ id: "patients", prose: "patients" },
+				{ id: "patients", prose: "patients", blocks: [waitlistPart] },
+				...privacyModules,
 				{ id: "signalements", prose: "reports" },
 				{ id: "securite", prose: "security" },
 				{
@@ -132,10 +142,10 @@ export const franceLegal: MarketLegal = {
 								{ label: "fields.smtp", fact: "smtpProvider" },
 							],
 						},
+						...recipientParts,
 					],
 				},
-				// Where health data is hosted is only said with an HDS-certified host.
-				{ id: "transferts", prose: (ctx) => transfersSection(ctx.env.hdsHost) },
+				transfers,
 				{ id: "cookies", prose: "cookies" },
 				noTrackingSection("sans-pistage"),
 				audienceSection("mesure-audience"),
@@ -197,6 +207,7 @@ export const franceLegal: MarketLegal = {
 				{ id: "rendez-vous", prose: "booking" },
 				{ id: "avis-medical", prose: "health" },
 				{ id: "professionnels", prose: "practitioners" },
+				...termsModules,
 				{ id: "retrait", prose: "removal" },
 				{ id: "responsabilite", prose: "liability" },
 				{ id: "code-et-donnees", prose: "ip" },

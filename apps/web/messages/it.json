@@ -1378,8 +1378,7 @@
 					"Dati: nome, cognome, indirizzo e-mail, telefono, se si tratta o meno della prima visita, motivo scelto tra quelli del professionista, data e ora dell’appuntamento. Il professionista può chiedere meno dati; non viene creato alcun account paziente.",
 					"Finalità: prenotare l’appuntamento, inviare il codice di conferma, la conferma e il promemoria, e permettere di annullare o spostare l’appuntamento. Il professionista, titolare del trattamento, ne stabilisce la base giuridica; questi dati sono dati relativi alla salute (articolo 9 del GDPR).",
 					"Protezione: questi dati sono cifrati a livello applicativo, con una chiave propria per ogni studio, e ogni lettura viene registrata. Le e-mail non contengono né la specialità né il motivo.",
-					"Durate: una prenotazione non confermata viene cancellata dopo 24 ore; i dati di un appuntamento vengono cancellati per impostazione predefinita 90 giorni dopo la sua data (da 30 a 365 giorni secondo l’impostazione del professionista).",
-					"Lista d’attesa, quando uno studio la propone: una persona senza account indica il proprio indirizzo e-mail, il motivo, l’ultima data utile e i giorni che le vanno bene, per ricevere un avviso quando si libera prima un orario. L’indirizzo è cifrato come quello di un appuntamento; lo studio vede solo quante persone attendono. Tutto viene cancellato entro 24 ore quando la persona prenota, esce dalla lista, ha ricevuto cinque messaggi o la sua data è passata; resta solo un numero."
+					"Durate: una prenotazione non confermata viene cancellata dopo 24 ore; i dati di un appuntamento vengono cancellati per impostazione predefinita 90 giorni dopo la sua data (da 30 a 365 giorni secondo l’impostazione del professionista)."
 				]
 			},
 			"reports": {
@@ -19249,6 +19248,238 @@
 			"body": "Si risponde e si pubblica da una pagina verificata di una di queste cinque professioni. È gratuito, e l’indirizzo e-mail dello studio è dato solo dopo che ha accettato il contatto.",
 			"claim": "Trovare e rivendicare la sua pagina",
 			"open": "La sua pagina è già verificata: aprire gli annunci"
+		}
+	},
+	"LegalModules": {
+		"privacy": {
+			"owner": {
+				"heading": "Ciò che il titolare indica sulla propria pagina",
+				"body": [
+					"Dati: per ogni luogo di esercizio, gli orari abituali, l’indicazione «solo su appuntamento», una breve nota e se il professionista accetta nuovi pazienti, con la data dell’ultima conferma; le assenze, con le loro date e una nota facoltativa. Nulla di tutto ciò è obbligatorio e non viene chiesto il motivo di un’assenza.",
+					"Destinatari: il pubblico, sulla pagina del professionista e, per una parte di queste informazioni, nei risultati di ricerca e nei dati aperti ad altri software. Un’assenza è annunciata solo nei 30 giorni che la precedono.",
+					"Finalità: dire ai pazienti quando e dove il professionista riceve. Base giuridica: l’esecuzione delle condizioni d’uso (articolo 6.1.b).",
+					"Durate: il titolare modifica o toglie queste informazioni in qualsiasi momento. Un’assenza è cancellata 90 giorni dopo il suo ultimo giorno. La risposta sui nuovi pazienti non è più mostrata se non è stata confermata da 90 giorni; il titolare riceve un promemoria 14 giorni prima. Tutto è cancellato con l’account."
+				]
+			},
+			"waitlist": {
+				"body": [
+					"Lista d’attesa, quando uno studio la propone: una persona senza account indica il proprio indirizzo e-mail, il motivo, l’ultima data utile e i giorni che le vanno bene, per ricevere un avviso quando si libera prima un orario. L’indirizzo è cifrato come quello di un appuntamento; lo studio vede solo quante persone attendono. Tutto viene cancellato entro 24 ore quando la persona prenota, esce dalla lista, ha ricevuto cinque messaggi o la sua data è passata; resta solo un numero."
+				]
+			},
+			"notifications": {
+				"heading": "Notifiche dei professionisti",
+				"body": [
+					"Dati: l’evento e la sua data (un appuntamento, una rivendicazione, una risposta…), l’eventuale nome pubblico di un professionista, se la notifica è stata letta e le scelte di ricezione. Una notifica non nomina mai un paziente e non indica mai il motivo di un appuntamento.",
+					"Finalità: avvisare i professionisti e il loro team di ciò che accade sulla loro pagina e nella loro agenda, sul sito e per e-mail. Base giuridica: l’esecuzione delle condizioni d’uso (articolo 6.1.b). Ciascuno sceglie, argomento per argomento, che cosa ricevere per e-mail e annulla l’iscrizione con un clic.",
+					"Durate: le notifiche sono cancellate dopo 90 giorni, la traccia del loro invio 30 giorni dopo la fine di questo."
+				]
+			},
+			"push": {
+				"body": [
+					"Notifiche su un dispositivo: partono solo se la persona le attiva nel proprio browser; questo consenso è la base giuridica (articolo 6.1.a) e si revoca allo stesso modo o dalle impostazioni. Memorizziamo l’indirizzo di invio e le chiavi forniti dal browser, e il nome del browser e del sistema. Un dispositivo è cancellato appena viene tolto, o quando nessun messaggio lo raggiunge da 180 giorni."
+				]
+			},
+			"calendar": {
+				"heading": "Calendario personale collegato",
+				"body": [
+					"Un professionista può collegare ad Apercura il calendario che già usa. Dati: l’indirizzo di quel calendario e, se serve, il server, il nome utente e la password, cifrati e mai più mostrati; per i momenti occupati, solo l’inizio e la fine, mai il titolo, il luogo o i partecipanti.",
+					"Finalità: non proporre online un orario già occupato e, se il professionista lo chiede, scrivere i suoi appuntamenti confermati nel suo calendario. Vi si scrivono l’orario e la parola «Appuntamento», con il motivo solo se il professionista lo sceglie, mai il nome del paziente. Base giuridica per il professionista: l’esecuzione delle condizioni d’uso (articolo 6.1.b). Per gli appuntamenti dei pazienti, il professionista è titolare del trattamento.",
+					"Durate: un momento occupato è cancellato una volta passato. Quando il professionista toglie il collegamento, sono cancellati l’indirizzo, le credenziali e tutti i momenti occupati."
+				]
+			},
+			"locum": {
+				"heading": "Sostituzioni tra professionisti",
+				"body": [
+					"Finalità: permettere a professionisti con la pagina verificata, e a studenti con la licenza controllata, di proporre e svolgere sostituzioni. Base giuridica: l’esecuzione delle condizioni d’uso (articolo 6.1.b). Non deve comparirvi alcun dato su un paziente: ogni campo di testo libero lo ricorda.",
+					"Nessuna decisione è presa automaticamente: incarichi e sostituti sono abbinati in base a professione, distanza e date, senza punteggi né classifiche di persone."
+				],
+				"missions": {
+					"heading": "Profili, incarichi e candidature",
+					"body": [
+						"Dati del sostituto: la sua pagina o la sua licenza, la città di partenza, la distanza accettata, i suoi software, la sua presentazione, un telefono facoltativo e i suoi giorni disponibili. Dati dello studio: il luogo, i giorni, la quota di onorario e la descrizione dell’incarico. Si aggiungono le candidature, le proposte dirette, i preferiti e le risposte.",
+						"Chi li vede: un incarico aperto, i professionisti della stessa professione con un profilo di sostituto; una candidatura, i membri dello studio interessato. Un sostituto compare nelle ricerche degli studi solo se lo ha chiesto. Le due parti vedono i rispettivi recapiti una volta confermata la sostituzione e fino a 30 giorni dopo l’ultimo giorno."
+					]
+				},
+				"messages": {
+					"heading": "Messaggi",
+					"body": [
+						"I messaggi tra uno studio e un sostituto sono cifrati a livello dell’applicazione. Li leggono solo il sostituto e i membri dello studio che ne gestiscono le sostituzioni. Gli amministratori del sito non vi hanno accesso: se una conversazione è segnalata, ricevono ciò che la persona scrive nella segnalazione. L’autore di un messaggio può cancellarlo."
+					]
+				},
+				"statements": {
+					"heading": "Rendiconti e note di onorario",
+					"body": [
+						"Dati: i totali di onorari e indennità per giorno, mai per paziente, la quota di ciascuno, una nota contabile o il motivo di un disaccordo e, per una nota di onorario, il nome, l’indirizzo e il numero SIREN. Solo le due parti vi hanno accesso. Un rendiconto accettato non può più essere modificato."
+					]
+				},
+				"handover": {
+					"heading": "Nome sulla pagina e passaggio di consegne",
+					"body": [
+						"Con il consenso del sostituto (articolo 6.1.a), il suo nome, e per uno studente la professione che studia, è mostrato sulla pagina del professionista sostituito e ai pazienti che prenotano. Può revocare il consenso in qualsiasi momento: il suo nome scompare subito.",
+						"Lo studio può lasciare al sostituto indicazioni pratiche, senza codici, password né dati di pazienti; sono cancellate se la sostituzione è annullata. Può anche aprirgli la propria agenda per i giorni della sostituzione, con un margine di 7 giorni al massimo. Il sostituto vi legge allora gli appuntamenti dei pazienti sotto la responsabilità del professionista sostituito, e ogni lettura è registrata."
+					]
+				},
+				"students": {
+					"heading": "Licenze degli studenti",
+					"body": [
+						"Dati: cognome, nome, professione, specialità, consiglio dell’Ordine (Ordre) che ha rilasciato la licenza, ultimo giorno di validità, numero RPPS facoltativo e la licenza stessa. Un amministratore la legge e chiede al consiglio di confermarla. Gli studi vedono il nome, che la persona è studente, il consiglio e l’ultimo giorno, mai il documento.",
+						"Basi giuridiche: l’esecuzione delle condizioni d’uso (articolo 6.1.b) e il legittimo interesse a proteggere gli studi e i pazienti da chi si spaccia per un altro (articolo 6.1.f). Il documento, cifrato, è cancellato 30 giorni dopo la decisione; i dati di una licenza terminata, dopo 24 mesi."
+					]
+				},
+				"retention": {
+					"heading": "Durate",
+					"body": [
+						"Una sostituzione, con i suoi rendiconti e le sue note di onorario, è cancellata 24 mesi dopo l’ultimo giorno, salvo se una parte chiede di conservarla più a lungo. I messaggi sono cancellati 24 mesi dopo l’ultimo della conversazione. Il profilo, le candidature e i preferiti sono cancellati al più tardi con l’account; una sostituzione passata conserva allora i nomi delle parti, per l’altra, fino alla fine di questo periodo."
+					]
+				}
+			},
+			"contracts": {
+				"heading": "Contratti di sostituzione",
+				"body": [
+					"Dati: i nomi, i numeri RPPS, gli indirizzi e i consigli dell’Ordine (Ordre) delle due parti, il luogo, i giorni e le condizioni; per ogni firma, l’account, l’ora, il nome digitato e l’impronta del documento. Con la firma non sono registrati né l’indirizzo IP né il browser.",
+					"Finalità: redigere e firmare il contratto scritto di una sostituzione e conservare la prova di ciò che è stato firmato. Base giuridica: l’esecuzione delle condizioni d’uso (articolo 6.1.b). Solo le due parti vi hanno accesso; il documento è cifrato. Non lo inviamo ad alcun consiglio dell’Ordine.",
+					"Durata: quella della sostituzione. Il generatore pubblico di contratti, aperto senza account, non registra nulla di ciò che vi si scrive."
+				]
+			},
+			"openings": {
+				"heading": "Collaborazioni, associazioni e cessioni",
+				"body": [
+					"Dati: per un annuncio, il tipo, il luogo, la data di inizio, il numero di giorni a settimana, la descrizione, i software, la segreteria, le visite a domicilio e, se lo studio lo indica, l’importo o la quota richiesti; per una risposta, la pagina della persona, il suo messaggio, la decisione e le date. I messaggi sono cifrati.",
+					"Chi li vede: i professionisti connessi con la pagina verificata e, se lo studio lo sceglie, il pubblico, senza il suo nome salvo che lo chieda. Per una cessione, i professionisti vedono il nome e l’indirizzo solo se lo studio lo sceglie. Una risposta è letta solo dallo studio interessato. Le due parti vedono l’indirizzo e-mail dell’altra una volta accettato il contatto.",
+					"Finalità: mettere in contatto uno studio e dei professionisti per una collaborazione duratura. Base giuridica: l’esecuzione delle condizioni d’uso (articolo 6.1.b). Durate: un annuncio non è più mostrato se non è stato confermato da 90 giorni; è cancellato con le sue risposte 12 mesi dopo la sua fine."
+				]
+			},
+			"messaging": {
+				"heading": "Messaggi tra professionisti",
+				"body": [
+					"Dati: le due persone di una conversazione, chi l’ha richiesta, la risposta e un eventuale blocco; i messaggi, la loro data e ciò che ciascuno ha letto; se si può essere contattati o no. Non deve comparirvi alcun dato su un paziente: tra professionisti passano da un servizio di messaggistica sanitaria sicura, MSSanté.",
+					"Chi li vede: i messaggi sono cifrati a livello dell’applicazione e li leggono solo le due persone, non i loro team. Ciò che ciascuno ha letto non è mostrato a nessun altro. Gli amministratori del sito non hanno accesso ai messaggi: se una conversazione è segnalata, ricevono ciò che la persona scrive nella segnalazione. Un professionista connesso che cerca un collega vede il nome, la specialità e la città di chi può essere contattato, come sulla sua pagina pubblica. All’inizio lo sono tutti, e ciascuno può disattivarlo in qualsiasi momento.",
+					"Finalità: permettere ai professionisti con la pagina verificata di scriversi. Base giuridica: l’esecuzione delle condizioni d’uso (articolo 6.1.b).",
+					"Durate: una conversazione è cancellata 24 mesi dopo il suo ultimo messaggio; un blocco resta registrato fino alla cancellazione di uno dei due account. L’autore di un messaggio può cancellarlo. Cancellare l’account cancella i suoi testi e il suo nome; l’altra persona conserva i propri."
+				]
+			},
+			"structures": {
+				"heading": "Pagine gestite da una struttura",
+				"body": [
+					"Dati: il documento che nomina la persona responsabile della struttura o la sua delega, l’esito della verifica, i membri del team e, per ogni professionista invitato, la sua risposta e la data.",
+					"Finalità: permettere a un centro di salute o a una maison de santé di curare la propria pagina e di presentarvi i propri professionisti. Basi giuridiche: l’esecuzione delle condizioni d’uso (articolo 6.1.b) e, per il professionista presentato, il suo consenso (articolo 6.1.a), che revoca in qualsiasi momento dal proprio spazio. Il pubblico vede solo i professionisti che hanno accettato; la struttura non ha accesso alla loro pagina, alla loro agenda né ai loro dati statistici.",
+					"Durate: il documento è cancellato 30 giorni dopo la decisione; un invito senza risposta, rifiutato o lasciato, dopo 90 giorni."
+				]
+			},
+			"sites": {
+				"heading": "Siti degli studi",
+				"body": [
+					"Dati: l’indirizzo del sito, il suo aspetto, le sue sezioni e il suo testo di benvenuto, nonché il nome, l’indirizzo e, se indicato, il numero SIRET che il titolare fornisce per le note legali del proprio sito.",
+					"Finalità: pubblicare un sito a partire dalla pagina del professionista. Base giuridica: l’esecuzione delle condizioni d’uso (articolo 6.1.b). Il sito è pubblico finché è online; non installa alcun cookie e non chiama alcun servizio di terzi.",
+					"Durata: fino alla cancellazione dell’account, alla chiusura dello studio o alla rimozione della pagina. Un sito messo offline resta una bozza che solo il titolare vede."
+				]
+			},
+			"figures": {
+				"heading": "Dati sull’uso del servizio",
+				"body": [
+					"Gli amministratori del sito leggono dei totali, complessivi e per settimana nelle ultime 12 settimane: il numero di account, di rivendicazioni, di appuntamenti e di usi degli altri servizi. Sono numeri, senza nomi, luoghi né dati su un paziente. Sono calcolati alla lettura, a partire dai dati descritti qui, e non viene registrato altro.",
+					"Finalità: seguire l’uso del servizio e farlo funzionare. Base giuridica: il legittimo interesse dell’editore (articolo 6.1.f)."
+				]
+			},
+			"recipients": {
+				"locum": {
+					"body": [
+						"Per le sostituzioni si aggiungono l’altra parte e, per verificare la licenza di uno studente, il consiglio dell’Ordine (Ordre) che l’ha rilasciata."
+					]
+				},
+				"openings": {
+					"body": [
+						"Per gli annunci di collaborazione, associazione e cessione si aggiungono i professionisti che li consultano e lo studio a cui è inviata una risposta."
+					]
+				},
+				"messaging": {
+					"body": ["Per i messaggi tra professionisti si aggiunge la persona a cui si scrive."]
+				},
+				"push": {
+					"body": [
+						"Una notifica su un dispositivo passa per il servizio di invio del browser usato: Google (Chrome e la maggior parte dei browser su Android), Mozilla (Firefox), Apple (Safari e tutti i browser su iPhone e iPad) o Microsoft (Edge su Windows). Il messaggio è cifrato per il dispositivo: quel servizio ne conosce l’indirizzo di invio, l’ora e la dimensione, non il contenuto."
+					]
+				},
+				"calendar": {
+					"body": [
+						"Il fornitore del calendario che un professionista collega riceve le nostre richieste di lettura e, se il professionista lo chiede, gli orari dei suoi appuntamenti. È il professionista a scegliere quel fornitore."
+					]
+				}
+			},
+			"transfers": {
+				"hosting": "Tutti i dati, compresi i dati sanitari, sono ospitati nello Spazio economico europeo. Ne escono solo gli scambi descritti di seguito, su richiesta del professionista.",
+				"hostingHds": "I dati sono ospitati nello Spazio economico europeo, e i dati sanitari in Francia. Ne escono solo gli scambi descritti di seguito, su richiesta del professionista.",
+				"push": "Notifiche su un dispositivo: Google, Mozilla, Apple e Microsoft sono aziende statunitensi, che possono trattare fuori dall’Unione europea l’indirizzo di invio del dispositivo, l’ora e la dimensione del messaggio. Il contenuto è cifrato e non possono leggerlo. Chi non attiva queste notifiche non è interessato.",
+				"calendar": "Calendario personale collegato: se il professionista ha scelto un fornitore stabilito fuori dall’Unione europea, gli vengono inviati gli orari che ci chiede di scrivervi, senza il nome del paziente.",
+				"changes": "Qualsiasi cambio di responsabile del trattamento sarà annunciato qui prima di entrare in vigore."
+			}
+		},
+		"terms": {
+			"account": {
+				"heading": "Account professionale: gratuità e chiusura",
+				"body": [
+					"Tutto ciò che Apercura offre ai professionisti è gratuito: nessun abbonamento, nessuna commissione, e nessuno può pagare per avere una posizione migliore.",
+					"Il titolare chiude da sé il proprio account, dal proprio spazio. La sua pagina torna allora alle informazioni del registro. Gli appuntamenti futuri sono annullati e i pazienti avvisati, salvo se lo studio è affidato a un altro membro del team. L’esportazione dei propri dati va scaricata prima.",
+					"L’editore blocca un account quando, dopo una contestazione, un amministratore accerta che la pagina rivendicata è quella di un altro professionista."
+				]
+			},
+			"locum": {
+				"heading": "Sostituzioni",
+				"body": [
+					"Apercura mette in contatto professionisti che cercano un sostituto e altri che possono sostituirli. L’editore non è parte della sostituzione, né datore di lavoro, né mandatario, né agenzia di collocamento. Non stabilisce la quota di onorario, non riceve alcuna parte degli onorari e non garantisce né che un incarico sarà coperto, né che si svolgerà come previsto.",
+					"Vi hanno accesso i professionisti con la pagina verificata e gli studenti la cui licenza di sostituzione è stata controllata. Questo controllo non sostituisce le verifiche e gli adempimenti che la legge e l’Ordine (Ordre) chiedono a ciascuno."
+				],
+				"practice": {
+					"heading": "Lo studio si impegna a",
+					"body": [
+						"Pubblicare solo incarichi reali, con i giorni, il luogo e la quota di onorario esatti; compiere prima della sostituzione gli adempimenti che la sua professione impone, compresa l’autorizzazione del consiglio dell’Ordine quando il sostituto è uno studente; aprire la propria agenda al sostituto solo per ciò che serve a curare i suoi pazienti, dei cui dati resta responsabile."
+					]
+				},
+				"substitute": {
+					"heading": "Il sostituto si impegna a",
+					"body": [
+						"Candidarsi solo per giorni in cui può venire e ha il diritto di esercitare; dare informazioni esatte su di sé e segnalare tutto ciò che gli impedisce di esercitare; usare i dati dei pazienti solo per la sostituzione."
+					]
+				},
+				"conduct": {
+					"heading": "Entrambi si impegnano a",
+					"body": [
+						"Rispettare quanto concordato: quando una candidatura o una proposta è accettata, la sostituzione è confermata soltanto tra loro, nei giorni e alle condizioni mostrati. Ciascuno può annullarla indicando un motivo, e avvisa direttamente l’altro; le conseguenze si regolano tra loro.",
+						"Redigere il contratto scritto che la loro professione richiede. Non scrivere alcun dato su un paziente in un incarico, un messaggio, un’indicazione, un motivo o un rendiconto, né alcun codice o password nelle indicazioni."
+					]
+				},
+				"statements": {
+					"heading": "Rendiconti, conservazione e chiusura dell’account",
+					"body": [
+						"I rendiconti e le note di onorario sono redatti a partire da ciò che le parti inseriscono: esse li verificano e restano responsabili delle proprie dichiarazioni fiscali e previdenziali. Nessun pagamento passa per Apercura.",
+						"Una sostituzione e i suoi documenti sono cancellati 24 mesi dopo l’ultimo giorno: ciascuno scarica ciò che i suoi obblighi contabili gli impongono di conservare più a lungo.",
+						"Chiudere il proprio account annulla le sostituzioni confermate che non sono terminate e ritira gli incarichi dello studio, salvo se è affidato a un altro membro del team."
+					]
+				}
+			},
+			"contracts": {
+				"heading": "Contratti di sostituzione",
+				"body": [
+					"I modelli di contratto sono offerti come aiuto. Nessun consiglio dell’Ordine (Ordre) li ha approvati e non sono una consulenza legale. Per i dentisti, il contratto deve essere conforme al contratto tipo dell’Ordine. Le parti rileggono il testo e lo adattano prima di firmarlo.",
+					"La firma proposta è una firma elettronica semplice (regolamento eIDAS, articolo 25), non una firma qualificata. Le parti possono preferire firmare su carta. L’editore non è parte del contratto e non lo invia ad alcun consiglio: ciascuno provvede presso il proprio."
+				]
+			},
+			"openings": {
+				"heading": "Collaborazioni, associazioni e cessioni",
+				"body": [
+					"Anche per questi annunci l’editore non è parte, né datore di lavoro, né mandatario, né intermediario retribuito. Non negozia, non valuta né uno studio né la sua clientela, e non redige alcun contratto.",
+					"Lo studio pubblica annunci reali e aggiornati, e li ritira una volta coperti; gli importi mostrati sono soltanto sue dichiarazioni. Chi risponde dà informazioni esatte su di sé. Nessun dato su un paziente deve comparire in un annuncio o in un messaggio.",
+					"Accettare un contatto non impegna nessuno: ciascuna parte vede l’indirizzo e-mail dell’altra, e il seguito si decide tra loro. Un annuncio non confermato dopo 90 giorni non è più mostrato. Chiudere lo studio ritira i suoi annunci; chiudere l’account cancella le sue risposte."
+				]
+			},
+			"messaging": {
+				"heading": "Messaggi tra professionisti",
+				"body": [
+					"Un professionista con la pagina verificata può scrivere a un collega. Il primo messaggio è una richiesta: il suo autore non può scriverne un altro finché non è accettata, e non è avvisato di un rifiuto. Ciascuno può bloccare l’altro in qualsiasi momento, o scegliere di non ricevere più richieste.",
+					"Questo servizio non è una messaggistica sanitaria sicura: è vietato scrivervi qualsiasi dato su un paziente. Tra professionisti, i dati sanitari passano da MSSanté.",
+					"Ciascuno è responsabile di ciò che scrive. L’editore non legge né controlla i messaggi. Una conversazione può essere segnalata agli amministratori."
+				]
+			}
 		}
 	},
 	"Messaging": {

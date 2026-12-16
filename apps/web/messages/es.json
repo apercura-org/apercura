@@ -1378,8 +1378,7 @@
 					"Datos: nombre, apellidos, correo electrónico, teléfono, si es o no la primera consulta, motivo elegido entre los del profesional, fecha y hora de la cita. El profesional puede pedir menos; no se crea ninguna cuenta de paciente.",
 					"Finalidades: reservar la cita, enviar el código de confirmación, la confirmación y el recordatorio, y permitir anular o cambiar la cita. El profesional, responsable del tratamiento, determina su base jurídica; estos datos son datos de salud (artículo 9 del RGPD).",
 					"Protección: estos datos se cifran a nivel de la aplicación, con una clave propia de cada consulta, y cada lectura queda registrada. Los correos electrónicos no contienen ni la especialidad ni el motivo.",
-					"Plazos: una reserva no confirmada se borra al cabo de 24 horas; los datos de una cita se borran por defecto 90 días después de su fecha (de 30 a 365 días según la configuración del profesional).",
-					"Lista de espera, cuando una consulta la ofrece: una persona sin cuenta indica su correo electrónico, el motivo, la última fecha útil y los días que le convienen, para recibir un aviso cuando queda libre una hora antes. La dirección se cifra como la de una cita; la consulta solo ve cuántas personas esperan. Todo se borra en un plazo de 24 horas cuando la persona reserva, sale de la lista, ha recibido cinco mensajes o ha pasado su fecha; solo queda un número."
+					"Plazos: una reserva no confirmada se borra al cabo de 24 horas; los datos de una cita se borran por defecto 90 días después de su fecha (de 30 a 365 días según la configuración del profesional)."
 				]
 			},
 			"reports": {
@@ -19245,6 +19244,238 @@
 			"body": "Se responde y se publica desde una página verificada de una de estas cinco profesiones. Es gratis, y el correo electrónico de la consulta solo se da una vez aceptado el contacto.",
 			"claim": "Encontrar y reclamar su página",
 			"open": "Su página ya está verificada: abrir los anuncios"
+		}
+	},
+	"LegalModules": {
+		"privacy": {
+			"owner": {
+				"heading": "Lo que el titular indica en su página",
+				"body": [
+					"Datos: para cada lugar de ejercicio, el horario habitual, la mención «solo con cita previa», una nota breve y si el profesional acepta nuevos pacientes, con la fecha de su última confirmación; las ausencias, con sus fechas y una nota opcional. Nada de esto es obligatorio y no se pide el motivo de una ausencia.",
+					"Destinatarios: el público, en la página del profesional y, para una parte de esta información, en los resultados de búsqueda y en los datos abiertos a otros programas. Una ausencia solo se anuncia en los 30 días anteriores.",
+					"Finalidad: decir a los pacientes cuándo y dónde atiende el profesional. Base jurídica: la ejecución de las condiciones de uso (artículo 6.1.b).",
+					"Plazos: el titular modifica o retira esta información en cualquier momento. Una ausencia se borra 90 días después de su último día. La respuesta sobre los nuevos pacientes deja de mostrarse si no se ha confirmado en 90 días; el titular recibe un recordatorio 14 días antes. Todo se borra con la cuenta."
+				]
+			},
+			"waitlist": {
+				"body": [
+					"Lista de espera, cuando una consulta la ofrece: una persona sin cuenta indica su correo electrónico, el motivo, la última fecha útil y los días que le convienen, para recibir un aviso cuando queda libre una hora antes. La dirección se cifra como la de una cita; la consulta solo ve cuántas personas esperan. Todo se borra en un plazo de 24 horas cuando la persona reserva, sale de la lista, ha recibido cinco mensajes o ha pasado su fecha; solo queda un número."
+				]
+			},
+			"notifications": {
+				"heading": "Notificaciones de los profesionales",
+				"body": [
+					"Datos: el hecho y su fecha (una cita, una reclamación de página, una respuesta…), el nombre público de un profesional si lo hay, si la notificación se ha leído y cómo quiere recibirlas cada persona. Una notificación nunca nombra a un paciente ni indica el motivo de una cita.",
+					"Finalidad: avisar a los profesionales y a su equipo de lo que ocurre en su página y en su agenda, en el sitio y por correo electrónico. Base jurídica: la ejecución de las condiciones de uso (artículo 6.1.b). Cada persona elige, tema por tema, lo que recibe por correo y se da de baja con un clic.",
+					"Plazos: las notificaciones se borran a los 90 días, y el registro de su envío 30 días después de que este termine."
+				]
+			},
+			"push": {
+				"body": [
+					"Notificaciones en un dispositivo: solo se envían si la persona las activa en su navegador; ese consentimiento es la base jurídica (artículo 6.1.a) y se retira del mismo modo o desde sus ajustes. Guardamos la dirección de envío y las claves que da el navegador, y el nombre del navegador y del sistema. Un dispositivo se borra en cuanto se retira, o cuando ningún mensaje llega a él en 180 días."
+				]
+			},
+			"calendar": {
+				"heading": "Calendario personal vinculado",
+				"body": [
+					"Un profesional puede vincular a Apercura el calendario que ya utiliza. Datos: la dirección de ese calendario y, si hace falta, el servidor, el usuario y la contraseña, cifrados y que no vuelven a mostrarse; de los momentos ocupados, solo el inicio y el final, nunca el título, el lugar ni los participantes.",
+					"Finalidad: no ofrecer en línea una hora ya ocupada y, si el profesional lo pide, escribir sus citas confirmadas en su calendario. Lo que se escribe es la hora y la palabra «Cita», con el motivo solo si el profesional lo elige, nunca el nombre del paciente. Base jurídica para el profesional: la ejecución de las condiciones de uso (artículo 6.1.b). Para las citas de los pacientes, el profesional es el responsable del tratamiento.",
+					"Plazos: un momento ocupado se borra una vez pasado. Cuando el profesional retira el vínculo, se borran la dirección, las credenciales y todos los momentos ocupados."
+				]
+			},
+			"locum": {
+				"heading": "Sustituciones entre profesionales",
+				"body": [
+					"Finalidad: permitir a profesionales con la página verificada, y a estudiantes con la licencia comprobada, ofrecer y realizar sustituciones. Base jurídica: la ejecución de las condiciones de uso (artículo 6.1.b). No debe figurar ningún dato sobre un paciente: cada campo de texto libre lo recuerda.",
+					"Ninguna decisión se toma automáticamente: las ofertas y los sustitutos se relacionan por profesión, distancia y fechas, sin puntuar ni clasificar a las personas."
+				],
+				"missions": {
+					"heading": "Perfiles, ofertas y candidaturas",
+					"body": [
+						"Datos del sustituto: su página o su licencia, su ciudad de base, la distancia aceptada, sus programas, su presentación, un teléfono opcional y sus días disponibles. Datos de la consulta: el lugar, los días, la parte de los honorarios y la descripción de la oferta. Se añaden las candidaturas, las propuestas directas, los favoritos y las respuestas.",
+						"Quién los ve: una oferta abierta, los profesionales de la misma profesión que tienen un perfil de sustituto; una candidatura, los miembros de la consulta correspondiente. Un sustituto solo aparece en las búsquedas de las consultas si lo ha pedido. Las dos partes ven sus datos de contacto una vez confirmada la sustitución y hasta 30 días después del último día."
+					]
+				},
+				"messages": {
+					"heading": "Mensajes",
+					"body": [
+						"Los mensajes entre una consulta y un sustituto se cifran en la aplicación. Solo los leen el sustituto y los miembros de la consulta que gestionan sus sustituciones. Los administradores del sitio no tienen acceso a ellos: si se señala una conversación, reciben lo que la persona escribe en su aviso. El autor de un mensaje puede borrarlo."
+					]
+				},
+				"statements": {
+					"heading": "Liquidaciones y notas de honorarios",
+					"body": [
+						"Datos: los totales de honorarios y dietas por día, nunca por paciente, la parte de cada uno, una nota contable o el motivo de un desacuerdo y, para una nota de honorarios, el nombre, la dirección y el número SIREN. Solo las dos partes tienen acceso. Una liquidación aceptada ya no puede modificarse."
+					]
+				},
+				"handover": {
+					"heading": "Nombre en la página y relevo",
+					"body": [
+						"Con el consentimiento del sustituto (artículo 6.1.a), su nombre, y para un estudiante la profesión que estudia, se muestra en la página del profesional sustituido y a los pacientes que reservan. Puede retirar ese consentimiento en cualquier momento: su nombre desaparece de inmediato.",
+						"La consulta puede dejar al sustituto indicaciones prácticas, sin códigos, contraseñas ni datos de pacientes; se borran si la sustitución se cancela. También puede abrirle su agenda para los días de la sustitución, con 7 días de margen como máximo. El sustituto lee entonces las citas de los pacientes bajo la responsabilidad del profesional sustituido, y cada lectura queda registrada."
+					]
+				},
+				"students": {
+					"heading": "Licencias de los estudiantes",
+					"body": [
+						"Datos: apellidos, nombre, profesión, especialidad, consejo del Colegio (Ordre) que expidió la licencia, último día de validez, número RPPS opcional y la propia licencia. Un administrador la lee y pide al consejo que la confirme. Las consultas ven el nombre, que la persona es estudiante, el consejo y el último día, nunca el documento.",
+						"Bases jurídicas: la ejecución de las condiciones de uso (artículo 6.1.b) y el interés legítimo de proteger a las consultas y a los pacientes frente a una suplantación (artículo 6.1.f). El documento, cifrado, se borra 30 días después de la decisión; los datos de una licencia terminada, a los 24 meses."
+					]
+				},
+				"retention": {
+					"heading": "Plazos",
+					"body": [
+						"Una sustitución, con sus liquidaciones y sus notas de honorarios, se borra 24 meses después de su último día, salvo que una parte pida conservarla más tiempo. Los mensajes se borran 24 meses después del último de la conversación. El perfil, las candidaturas y los favoritos se borran a más tardar con la cuenta; una sustitución pasada conserva entonces el nombre de las partes, para la otra, hasta el final de ese plazo."
+					]
+				}
+			},
+			"contracts": {
+				"heading": "Contratos de sustitución",
+				"body": [
+					"Datos: los nombres, los números RPPS, las direcciones y los consejos del Colegio (Ordre) de las dos partes, el lugar, los días y las condiciones; para cada firma, la cuenta, la hora, el nombre escrito y la huella del documento. Con la firma no se guarda ni la dirección IP ni el navegador.",
+					"Finalidad: preparar y firmar el contrato escrito de una sustitución y conservar la prueba de lo firmado. Base jurídica: la ejecución de las condiciones de uso (artículo 6.1.b). Solo las dos partes tienen acceso; el documento está cifrado. No lo enviamos a ningún consejo del Colegio.",
+					"Plazo: el de la sustitución. El generador público de contratos, abierto sin cuenta, no guarda nada de lo que se escribe en él."
+				]
+			},
+			"openings": {
+				"heading": "Colaboraciones, asociaciones y traspasos",
+				"body": [
+					"Datos: de un anuncio, su tipo, el lugar, la fecha de inicio, el número de días por semana, la descripción, los programas, la secretaría, las visitas a domicilio y, si la consulta lo indica, el importe o la parte que se pide; de una respuesta, la página de la persona, su mensaje, la decisión y las fechas. Los mensajes se cifran.",
+					"Quién los ve: los profesionales conectados con la página verificada y, si la consulta lo elige, el público, sin su nombre salvo que lo pida. En un traspaso, los profesionales solo ven el nombre y la dirección si la consulta lo elige. Una respuesta solo la lee la consulta correspondiente. Las dos partes ven el correo electrónico de la otra una vez aceptado el contacto.",
+					"Finalidad: poner en contacto a una consulta y a profesionales para una instalación duradera. Base jurídica: la ejecución de las condiciones de uso (artículo 6.1.b). Plazos: un anuncio deja de mostrarse si no se ha confirmado en 90 días; se borra con sus respuestas 12 meses después de terminar."
+				]
+			},
+			"messaging": {
+				"heading": "Mensajes entre profesionales",
+				"body": [
+					"Datos: las dos personas de una conversación, quién la solicitó, la respuesta y un posible bloqueo; los mensajes, su fecha y lo que cada persona ha leído; si se le puede escribir o no. No debe figurar ningún dato sobre un paciente: entre profesionales, se envían por un servicio de mensajería sanitaria segura, MSSanté.",
+					"Quién los ve: los mensajes se cifran en la aplicación y solo los leen las dos personas, no sus equipos. Lo que cada una ha leído no se muestra a nadie más. Los administradores del sitio no tienen acceso a los mensajes: si se señala una conversación, reciben lo que la persona escribe en su aviso. Un profesional conectado que busca a un colega ve el nombre, la especialidad y la ciudad de aquellos a quienes se puede escribir, como en su página pública. Al principio se puede escribir a todos, y cada uno puede desactivarlo en cualquier momento.",
+					"Finalidad: permitir que se escriban los profesionales con la página verificada. Base jurídica: la ejecución de las condiciones de uso (artículo 6.1.b).",
+					"Plazos: una conversación se borra 24 meses después de su último mensaje; un bloqueo queda registrado hasta que se suprime una de las dos cuentas. El autor de un mensaje puede borrarlo. Suprimir la cuenta borra sus textos y su nombre; la otra persona conserva los suyos."
+				]
+			},
+			"structures": {
+				"heading": "Páginas gestionadas por un centro",
+				"body": [
+					"Datos: el documento que nombra a la persona responsable del centro o su mandato, el resultado de la verificación, los miembros del equipo y, para cada profesional invitado, su respuesta y la fecha.",
+					"Finalidad: permitir a un centro de salud o a una maison de santé mantener su página y presentar en ella a sus profesionales. Bases jurídicas: la ejecución de las condiciones de uso (artículo 6.1.b) y, para el profesional presentado, su consentimiento (artículo 6.1.a), que retira en cualquier momento desde su espacio. El público solo ve a los profesionales que han aceptado; el centro no tiene acceso a su página, a su agenda ni a sus cifras.",
+					"Plazos: el documento se borra 30 días después de la decisión; una invitación sin respuesta, rechazada o abandonada, a los 90 días."
+				]
+			},
+			"sites": {
+				"heading": "Sitios web de las consultas",
+				"body": [
+					"Datos: la dirección del sitio, su aspecto, sus secciones y su texto de bienvenida, así como el nombre, la dirección y, si se indica, el número SIRET que el titular da para el aviso legal de su sitio.",
+					"Finalidad: publicar un sitio web a partir de la página del profesional. Base jurídica: la ejecución de las condiciones de uso (artículo 6.1.b). El sitio es público mientras está en línea; no instala ninguna cookie ni llama a ningún servicio de terceros.",
+					"Plazo: hasta la supresión de la cuenta, el cierre de la consulta o la retirada de la página. Un sitio retirado queda como borrador que solo ve su titular."
+				]
+			},
+			"figures": {
+				"heading": "Cifras de uso del servicio",
+				"body": [
+					"Los administradores del sitio leen totales, en conjunto y por semana en las últimas 12 semanas: el número de cuentas, de reclamaciones de páginas, de citas y de usos de los demás servicios. Son números, sin nombre, lugar ni datos de pacientes. Se calculan al leerlos, a partir de los datos descritos aquí, y no se guarda nada más.",
+					"Finalidad: seguir el uso del servicio y hacerlo funcionar. Base jurídica: el interés legítimo del editor (artículo 6.1.f)."
+				]
+			},
+			"recipients": {
+				"locum": {
+					"body": [
+						"En las sustituciones se añaden la otra parte y, para comprobar la licencia de un estudiante, el consejo del Colegio (Ordre) que la expidió."
+					]
+				},
+				"openings": {
+					"body": [
+						"En los anuncios de colaboración, asociación y traspaso se añaden los profesionales que los consultan y la consulta a la que se envía una respuesta."
+					]
+				},
+				"messaging": {
+					"body": ["En los mensajes entre profesionales se añade la persona a la que se escribe."]
+				},
+				"push": {
+					"body": [
+						"Una notificación en un dispositivo pasa por el servicio de envío del navegador utilizado: Google (Chrome y la mayoría de los navegadores en Android), Mozilla (Firefox), Apple (Safari y todos los navegadores en iPhone y iPad) o Microsoft (Edge en Windows). El mensaje va cifrado para el dispositivo: ese servicio conoce su dirección de envío, la hora y el tamaño, no el contenido."
+					]
+				},
+				"calendar": {
+					"body": [
+						"El proveedor del calendario que un profesional vincula recibe nuestras peticiones de lectura y, si el profesional lo pide, las horas de sus citas. Es el profesional quien elige a ese proveedor."
+					]
+				}
+			},
+			"transfers": {
+				"hosting": "Todos los datos, incluidos los datos de salud, se alojan en el Espacio Económico Europeo. Solo salen de él los intercambios descritos a continuación, a petición del profesional.",
+				"hostingHds": "Los datos se alojan en el Espacio Económico Europeo, y los datos de salud en Francia. Solo salen de él los intercambios descritos a continuación, a petición del profesional.",
+				"push": "Notificaciones en un dispositivo: Google, Mozilla, Apple y Microsoft son empresas estadounidenses, que pueden tratar fuera de la Unión Europea la dirección de envío del dispositivo y la hora y el tamaño del mensaje. El contenido está cifrado y no pueden leerlo. A quien no activa estas notificaciones no le afecta.",
+				"calendar": "Calendario personal vinculado: si el profesional ha elegido un proveedor establecido fuera de la Unión Europea, se le envían las horas que nos pide escribir en él, sin el nombre del paciente.",
+				"changes": "Cualquier cambio de encargado del tratamiento se anunciará aquí antes de que surta efecto."
+			}
+		},
+		"terms": {
+			"account": {
+				"heading": "Cuenta profesional: gratuidad y cierre",
+				"body": [
+					"Todo lo que Apercura ofrece a los profesionales es gratuito: ninguna suscripción, ninguna comisión, y nadie puede pagar por aparecer mejor situado.",
+					"El titular cierra su cuenta él mismo, desde su espacio. Su página vuelve entonces a la información del registro. Las citas futuras se cancelan y se avisa a los pacientes, salvo que la consulta se confíe a otro miembro del equipo. La exportación de sus datos debe descargarse antes.",
+					"El editor bloquea una cuenta cuando, tras una impugnación, un administrador establece que la página reclamada es la de otro profesional."
+				]
+			},
+			"locum": {
+				"heading": "Sustituciones",
+				"body": [
+					"Apercura pone en contacto a profesionales que buscan un sustituto con otros que pueden sustituirlos. El editor no es parte en la sustitución, ni empleador, ni mandatario, ni agencia de colocación. No fija la parte de los honorarios, no recibe nada de ellos y no garantiza que una oferta se cubra ni que se desarrolle según lo previsto.",
+					"Tienen acceso los profesionales con la página verificada y los estudiantes cuya licencia de sustitución se ha comprobado. Esta comprobación no reemplaza las verificaciones ni los trámites que la ley y el Colegio (Ordre) exigen a cada uno."
+				],
+				"practice": {
+					"heading": "La consulta se compromete a",
+					"body": [
+						"Publicar solo ofertas reales, con los días, el lugar y la parte de honorarios exactos; hacer antes de la sustitución los trámites que exige su profesión, incluida la autorización del consejo del Colegio cuando el sustituto es estudiante; abrir su agenda al sustituto solo para lo que sirve para atender a sus pacientes, de cuyos datos sigue siendo responsable."
+					]
+				},
+				"substitute": {
+					"heading": "El sustituto se compromete a",
+					"body": [
+						"Presentarse solo para días en los que puede acudir y tiene derecho a ejercer; dar información exacta sobre sí mismo y comunicar todo lo que le impida ejercer; utilizar los datos de los pacientes solo para la sustitución."
+					]
+				},
+				"conduct": {
+					"heading": "Ambos se comprometen a",
+					"body": [
+						"Cumplir lo acordado: cuando se acepta una candidatura o una propuesta, la sustitución queda confirmada solo entre ellos, en los días y condiciones mostrados. Cualquiera puede cancelarla indicando un motivo, y avisa directamente al otro; las consecuencias se resuelven entre ellos.",
+						"Redactar el contrato escrito que exige su profesión. No escribir ningún dato sobre un paciente en una oferta, un mensaje, una indicación, un motivo o una liquidación, ni ningún código o contraseña en las indicaciones."
+					]
+				},
+				"statements": {
+					"heading": "Liquidaciones, conservación y cierre de la cuenta",
+					"body": [
+						"Las liquidaciones y las notas de honorarios se elaboran con lo que introducen las partes: ellas las comprueban y siguen siendo responsables de sus declaraciones fiscales y sociales. Ningún pago pasa por Apercura.",
+						"Una sustitución y sus documentos se borran 24 meses después de su último día: cada parte descarga lo que sus obligaciones contables le exigen conservar más tiempo.",
+						"Cerrar la cuenta cancela las sustituciones confirmadas que no han terminado y retira las ofertas de la consulta, salvo que se confíe a otro miembro del equipo."
+					]
+				}
+			},
+			"contracts": {
+				"heading": "Contratos de sustitución",
+				"body": [
+					"Los modelos de contrato se ofrecen como ayuda. Ningún consejo del Colegio (Ordre) los ha aprobado y no son asesoramiento jurídico. Para los dentistas, el contrato debe ajustarse al contrato tipo del Colegio. Las partes leen el texto y lo adaptan antes de firmarlo.",
+					"La firma que se ofrece es una firma electrónica simple (Reglamento eIDAS, artículo 25), no una firma cualificada. Las partes pueden preferir firmar en papel. El editor no es parte en el contrato y no lo envía a ningún consejo: cada parte lo hace ante el suyo."
+				]
+			},
+			"openings": {
+				"heading": "Colaboraciones, asociaciones y traspasos",
+				"body": [
+					"Tampoco en estos anuncios es el editor parte, empleador, mandatario ni intermediario remunerado. No negocia, no valora ni una consulta ni su clientela, y no redacta ningún contrato.",
+					"La consulta publica anuncios reales y actuales, y los retira una vez cubiertos; los importes mostrados son solo declaraciones suyas. Quien responde da información exacta sobre sí mismo. Ningún dato sobre un paciente debe figurar en un anuncio o en un mensaje.",
+					"Aceptar un contacto no compromete a nadie: cada parte ve el correo electrónico de la otra y deciden entre ellas cómo seguir. Un anuncio que no se confirma a los 90 días deja de mostrarse. Cerrar la consulta retira sus anuncios; cerrar la cuenta borra sus respuestas."
+				]
+			},
+			"messaging": {
+				"heading": "Mensajes entre profesionales",
+				"body": [
+					"Un profesional con la página verificada puede escribir a un colega. El primer mensaje es una solicitud: su autor no puede escribir otro hasta que se acepte, y no recibe aviso de un rechazo. Cada uno puede bloquear al otro en cualquier momento, o elegir no recibir más solicitudes.",
+					"Este servicio no es una mensajería sanitaria segura: está prohibido escribir en él cualquier dato sobre un paciente. Entre profesionales, los datos de salud se envían por MSSanté.",
+					"Cada persona es responsable de lo que escribe. El editor no lee ni controla los mensajes. Una conversación puede señalarse a los administradores."
+				]
+			}
 		}
 	},
 	"Messaging": {
