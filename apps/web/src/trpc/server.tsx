@@ -5,6 +5,7 @@ import { createTRPCOptionsProxy, type TRPCQueryOptions } from "@trpc/tanstack-re
 import { headers } from "next/headers";
 import { cache, type ReactNode } from "react";
 import { createTRPCContext } from "./context";
+import { countUserOncePerRender } from "./init";
 import { makeQueryClient } from "./query-client";
 import { appRouter } from "./routers/_app";
 
@@ -14,7 +15,8 @@ export const getQueryClient = cache(makeQueryClient);
 const createContext = cache(async () => {
 	const requestHeaders = new Headers(await headers());
 	requestHeaders.set("x-trpc-source", "rsc");
-	return createTRPCContext({ headers: requestHeaders });
+	const context = await createTRPCContext({ headers: requestHeaders });
+	return { ...context, rateLimit: countUserOncePerRender(context.rateLimit) };
 });
 
 /** Query options factory for prefetching in Server Components. */

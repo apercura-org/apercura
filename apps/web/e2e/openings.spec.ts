@@ -280,9 +280,9 @@ test("an expired opening is confirmed in one press, then filled", async () => {
 		await sql.end();
 	}
 	await theirs.goto(HUB);
-	await expect(
-		main(theirs).getByText("Aucune annonce publiée ne correspond à cette recherche."),
-	).toBeVisible();
+	// Another spec may publish an opening of its own meanwhile: this one alone is looked for.
+	await expect(main(theirs).getByRole("button", { name: "Rechercher" })).toBeVisible();
+	await expect(theirs.getByRole("link", { name: TITLE })).toHaveCount(0);
 	await page.goto(openingPath);
 	await expect(main(page).getByText(/^Elle n’est plus affichée\s: personne/)).toBeVisible();
 	await expectAccessible(page, "opening-practice-expired");

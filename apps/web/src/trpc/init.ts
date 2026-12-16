@@ -81,13 +81,31 @@ export const publicProcedure = t.procedure.meta({ access: "public" });
  */
 export const USER_RATE_LIMIT: RateLimitRule = { max: 300, windowSeconds: 60 };
 
+const userLimitKey = (userId: string) => `user:${userId}`;
+
+/**
+ * For Server Components: rendering one page is one use of the site, however many procedures it
+ * reads. Each of them counted, a person going quickly from page to page reached the limit, and
+ * pages that turn a failed read into "not found" said that their own content did not exist.
+ * Every other limit counts each call, as over HTTP.
+ */
+export function countUserOncePerRender(rateLimit: Context["rateLimit"]): Context["rateLimit"] {
+	const counted = new Map<string, Promise<boolean>>();
+	return (key, rule) => {
+		if (!key.startsWith(userLimitKey(""))) return rateLimit(key, rule);
+		const answer = counted.get(key) ?? rateLimit(key, rule);
+		counted.set(key, answer);
+		return answer;
+	};
+}
+
 /** Signed in (any session, even without a second factor). */
 export const authedProcedure = t.procedure.meta({ access: "authed" }).use(async ({ ctx, next }) => {
 	const current = await ctx.getSession();
 	if (!current) {
 		throw new TRPCError({ code: "UNAUTHORIZED" });
 	}
-	if (!(await ctx.rateLimit(`user:${current.user.id}`, USER_RATE_LIMIT))) {
+	if (!(await ctx.rateLimit(userLimitKey(current.user.id), USER_RATE_LIMIT))) {
 		throw new TRPCError({ code: "TOO_MANY_REQUESTS" });
 	}
 	return next({ ctx: { session: current.session, user: current.user } });

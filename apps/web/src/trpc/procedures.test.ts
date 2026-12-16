@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
 	authedProcedure,
 	type Context,
+	countUserOncePerRender,
 	createCallerFactory,
 	createTRPCRouter,
 	memberProcedure,
@@ -73,6 +74,27 @@ describe("authed", () => {
 			"TOO_MANY_REQUESTS",
 		);
 		expect(rateLimit).toHaveBeenCalledWith("user:user-1", USER_RATE_LIMIT);
+	});
+
+	it("counts a page once for the user, and every call against the other limits", async () => {
+		const consume = vi.fn(async (key: string) => !key.endsWith("user-2"));
+		const rateLimit = countUserOncePerRender(consume);
+		const caller = createCaller(context(sessionFixture(), rateLimit));
+		expect(await Promise.all([caller.whoami(), caller.whoami()])).toEqual(["user-1", "user-1"]);
+		expect(consume).toHaveBeenCalledTimes(1);
+
+		// Over the limit, every read of the page is refused; another user has a count of their own.
+		expect(await rateLimit("user:user-2", USER_RATE_LIMIT)).toBe(false);
+		expect(await rateLimit("user:user-2", USER_RATE_LIMIT)).toBe(false);
+		expect(consume).toHaveBeenCalledTimes(2);
+
+		await rateLimit("messages:user-1", USER_RATE_LIMIT);
+		await rateLimit("messages:user-1", USER_RATE_LIMIT);
+		expect(consume).toHaveBeenCalledTimes(4);
+
+		// The next page counts again.
+		await countUserOncePerRender(consume)("user:user-1", USER_RATE_LIMIT);
+		expect(consume).toHaveBeenCalledTimes(5);
 	});
 
 	it("accepts any session, even without a second factor", async () => {
