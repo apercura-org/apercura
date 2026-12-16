@@ -7,7 +7,7 @@ import { buttonClass } from "@apercura/ui";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
-import { CONTRACT_FIELDS } from "~/lib/locum-contract-fields";
+import { CONTRACT_FIELDS, licenceEndsBefore, mayBeStudent } from "~/lib/locum-contract-fields";
 import type { AltchaHandle } from "../booking/altcha-check";
 import { DaysField } from "./days-field";
 import { FieldGroup, SelectBox, TextBox } from "./fields";
@@ -66,6 +66,8 @@ export function ContractGenerator({
 	const [people, setPeople] = useState({ replaced: NOBODY, locum: NOBODY });
 	const [place, setPlace] = useState("");
 	const [days, setDays] = useState<LocumDay[]>([]);
+	const [quality, setQuality] = useState<"registered" | "student">("registered");
+	const [licenceUntil, setLicenceUntil] = useState("");
 	const [terms, setTerms] = useState(() => termsValues({}));
 	const [attempt, setAttempt] = useState(0);
 	const [used, setUsed] = useState(false);
@@ -74,11 +76,14 @@ export function ContractGenerator({
 
 	const read = profession === "40" ? null : readTerms(profession, terms);
 	const placeProblem = textProblem(place);
+	const student = profession !== "40" && mayBeStudent(profession) && quality === "student";
+	const licenceShort = student && licenceEndsBefore(licenceUntil, days);
 	const shown = (problem: Problem | null | undefined) =>
 		attempt > 0 ? problemText(problem) : undefined;
 	const valid =
 		read?.terms &&
 		!placeProblem &&
+		!licenceShort &&
 		days.length > 0 &&
 		SIDES.every((side) =>
 			PERSON_FIELDS.every((field) => !personProblem(field, people[side][field])),
@@ -101,7 +106,14 @@ export function ContractGenerator({
 			method: "POST",
 			headers: { "content-type": "application/json" },
 			body: JSON.stringify({
-				contract: { profession, ...people, place, days, terms: read?.terms },
+				contract: {
+					profession,
+					replaced: people.replaced,
+					locum: student ? { ...people.locum, licenceUntil } : people.locum,
+					place,
+					days,
+					terms: read?.terms,
+				},
 				altcha: proof,
 			}),
 		});
@@ -153,11 +165,27 @@ export function ContractGenerator({
 				<>
 					{SIDES.map((side) => (
 						<FieldGroup key={side} legend={t(side)} hint={t("personHint")}>
+							{side === "locum" && mayBeStudent(profession) ? (
+								<SelectBox
+									id={`${id}-quality`}
+									label={t("quality")}
+									value={quality}
+									onChange={setQuality}
+									options={(["registered", "student"] as const).map((value) => ({
+										value,
+										label: t(`qualities.${value}`),
+									}))}
+								/>
+							) : null}
 							{PERSON_FIELDS.map((field) => (
 								<TextBox
 									key={field}
 									id={`${id}-${side}-${field}`}
-									label={t(`person.${field}`)}
+									label={t(
+										side === "locum" && student && field !== "name"
+											? `student.${field}`
+											: `person.${field}`,
+									)}
 									hint={field === "council" ? tForm("councilHint") : undefined}
 									error={shown(personProblem(field, people[side][field]))}
 									inputMode={field === "rpps" ? "numeric" : undefined}
@@ -168,6 +196,18 @@ export function ContractGenerator({
 									}
 								/>
 							))}
+							{side === "locum" && student ? (
+								<TextBox
+									id={`${id}-licence`}
+									label={t("student.until")}
+									hint={t("student.untilHint")}
+									error={attempt > 0 && licenceShort ? t("student.untilShort") : undefined}
+									type="date"
+									className="w-56"
+									value={licenceUntil}
+									onChange={setLicenceUntil}
+								/>
+							) : null}
 						</FieldGroup>
 					))}
 					<FieldGroup legend={t("daysLegend")}>

@@ -1,6 +1,6 @@
 "use client";
 
-import { type ContractProfession, isConcluded } from "@apercura/core/locum/contract";
+import { type ContractProfession, isConcluded, isStudent } from "@apercura/core/locum/contract";
 import { Badge, Button, ChevronDownIcon, Dialog, Notice } from "@apercura/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "next-intl";
@@ -34,6 +34,7 @@ const KNOWN_ERRORS = [
 	"CONTRACT_INCOMPLETE",
 	"CONTRACT_OUTDATED",
 	"NOT_THE_SIGNER",
+	"LICENCE_ENDS",
 	"SIGNER_NAME",
 	"PRACTICE_NOT_ELIGIBLE",
 ] as const;
@@ -308,6 +309,7 @@ function ContractRecord({
 				<CouncilSection
 					contract={contract}
 					council={contract.council}
+					side={data.side}
 					profession={profession}
 					startsOn={data.startsOn}
 					today={data.today}
@@ -451,9 +453,15 @@ function NextSteps({
 					<p className="text-body text-ink">{t("sign.waiting")}</p>
 				) : contract.incomplete ? (
 					<p className="max-w-[65ch] text-body text-ink">
-						{t(practice ? "sign.incompletePractice" : "sign.incompleteLocum")}
+						{t(
+							practice
+								? isStudent(content.locum)
+									? "sign.incompleteStudent"
+									: "sign.incompletePractice"
+								: "sign.incompleteLocum",
+						)}
 					</p>
-				) : data.maySign ? (
+				) : data.signatureRefusal === null ? (
 					<SignContract
 						key={contract.documentSha256}
 						contract={contract}
@@ -466,7 +474,9 @@ function NextSteps({
 					/>
 				) : (
 					<p className="max-w-[65ch] text-body text-ink">
-						{t("sign.notYou", { name: signer.name })}
+						{data.signatureRefusal === "LICENCE_ENDS"
+							? t("errors.LICENCE_ENDS")
+							: t("sign.notYou", { name: signer.name })}
 					</p>
 				)}
 				<div className="flex max-w-[65ch] flex-col items-start gap-3">
@@ -517,7 +527,13 @@ function NextSteps({
 }
 
 /** The locum's address and council, asked first when they are missing, then open to correct. */
-function LocumDetails({ contract, details, api, act, pending }: Shared & { details: Details }) {
+function LocumDetails({
+	contract,
+	details,
+	api,
+	act,
+	pending,
+}: Shared & { details: NonNullable<Contract["content"]>["locum"] }) {
 	const t = useTranslations("LocumContract.view.details");
 	const { form, focusInvalid } = useFocusInvalid();
 	const [values, setValues] = useState<Details>(details);
@@ -542,11 +558,16 @@ function LocumDetails({ contract, details, api, act, pending }: Shared & { detai
 				{t("heading")}
 			</h3>
 			<p className="max-w-[65ch] text-body text-ink">
-				{t(contract.incomplete ? "missing" : "correct")}
+				{t(contract.incomplete ? (isStudent(details) ? "missingStudent" : "missing") : "correct")}
 			</p>
 			<div ref={form}>
 				<form noValidate onSubmit={onSubmit} className="flex flex-col gap-5">
-					<DetailsFields values={values} onChange={setValues} submitted={submitted} />
+					<DetailsFields
+						values={values}
+						onChange={setValues}
+						submitted={submitted}
+						student={isStudent(details)}
+					/>
 					<div>
 						<Button
 							intent={contract.incomplete ? "stamp" : "ink"}

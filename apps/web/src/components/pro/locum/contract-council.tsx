@@ -1,6 +1,6 @@
 "use client";
 
-import type { ContractProfession } from "@apercura/core/locum/contract";
+import type { ContractProfession, ContractSide } from "@apercura/core/locum/contract";
 import { Button } from "@apercura/ui";
 import { useTranslations } from "next-intl";
 import { type FormEvent, useId, useState } from "react";
@@ -14,6 +14,7 @@ import type { Act, Contract, ContractApi } from "./contract-shared";
 export function CouncilSection({
 	contract,
 	council,
+	side,
 	profession,
 	startsOn,
 	today,
@@ -25,6 +26,7 @@ export function CouncilSection({
 }: {
 	contract: Contract;
 	council: NonNullable<Contract["council"]>;
+	side: ContractSide;
 	profession: ContractProfession;
 	startsOn: string;
 	today: string;
@@ -39,6 +41,8 @@ export function CouncilSection({
 	const [address, setAddress] = useState("");
 	const [sentOn, setSentOn] = useState(today);
 	const [problem, setProblem] = useState(false);
+	/** A student reads what the other side does: they have no council of their own. */
+	const asStudent = council.student && side === "locum";
 	const { subject, body } = council.message;
 	const mailto = `mailto:${encodeURIComponent(address.trim())}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
@@ -57,15 +61,18 @@ export function CouncilSection({
 			</h3>
 			<div className="flex max-w-[65ch] flex-col gap-3 text-body text-ink">
 				<p>{t(`who.${profession}`)}</p>
+				{council.student ? <p>{t(`student.${side}`)}</p> : null}
 				<p>
-					{startsOn > today ? t("before", { date: longDate(startsOn) }) : null}{" "}
+					{startsOn > today && !asStudent ? t("before", { date: longDate(startsOn) }) : null}{" "}
 					{t("deadline", { date: longDate(council.deadline) })}
 				</p>
-				<p>
-					{council.other ? t("otherSent", { date: longDate(council.other) }) : t("otherNotSent")}
-				</p>
+				{council.student && side === "practice" ? null : (
+					<p>
+						{council.other ? t("otherSent", { date: longDate(council.other) }) : t("otherNotSent")}
+					</p>
+				)}
 			</div>
-			{council.mine ? (
+			{asStudent ? null : council.mine ? (
 				<div className="flex flex-wrap items-center gap-3">
 					<p className="text-body text-ink">{t("mineSent", { date: longDate(council.mine) })}</p>
 					{canAct ? (

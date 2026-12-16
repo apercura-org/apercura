@@ -15,6 +15,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
+import { marketOf } from "~/i18n/locales";
 import { Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { getTaxonomyLabels } from "~/lib/labels";
@@ -22,6 +23,7 @@ import { NO_INDEX, resolveLocale } from "~/lib/locale";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { ORGANIZATION_ROLES, type OrganizationRole } from "~/server/auth/access";
 import { requireProAccess } from "~/server/auth/guard";
+import { locumEnabled } from "~/server/locum/config";
 import { getProContext } from "~/server/pro-context";
 import { caller } from "~/trpc/server";
 
@@ -222,6 +224,19 @@ async function Home({ locale }: { locale: Locale }) {
 							</li>
 						))}
 					</ul>
+				</section>
+			) : null}
+			{!editable && marketOf(locale) === "FR" && locumEnabled() ? (
+				<section aria-labelledby="home-licence" className="flex max-w-[65ch] flex-col gap-3">
+					<h2 id="home-licence" className="type-title text-ink">
+						{t("licence.heading")}
+					</h2>
+					<p className="text-body text-ink">{t("licence.body")}</p>
+					<p>
+						<Link href={PRO_ROUTES.locumLicence} className="link">
+							{t("licence.link")}
+						</Link>
+					</p>
 				</section>
 			) : null}
 			{practice ? (

@@ -117,13 +117,22 @@ export async function readCode(request: APIRequestContext, email: string) {
 /** Reason (when asked) → first free time → details → code → confirmation. */
 export async function bookThroughPanel(
 	page: Page,
-	options: { slug: string; who: ReturnType<typeof patient>; reason?: string },
+	options: {
+		slug: string;
+		who: ReturnType<typeof patient>;
+		reason?: string;
+		/** The first free time is in the second fortnight. */
+		nextFortnight?: boolean;
+	},
 ) {
 	await openPanel(page, options.slug);
 	const dialog = panel(page);
 	if (options.reason) {
 		await dialog.getByText(options.reason, { exact: true }).click();
 		await dialog.getByRole("button", { name: "Continuer" }).click();
+	}
+	if (options.nextFortnight) {
+		await dialog.getByRole("button", { name: "14 jours suivants" }).first().click();
 	}
 	const slot = await pickFirstSlot(page);
 	await dialog.getByRole("button", { name: "Continuer" }).click();

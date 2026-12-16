@@ -17,7 +17,7 @@ import { createProAccount, expectNoAxeViolations, resetPractitioner, testDb } fr
  * that no other spec uses, with an agenda open every day.
  */
 
-const PRACTITIONER = { rpps: "19999991060", slug: "gaelle-essaiag-19999991060" };
+const PRACTITIONER = { rpps: "19999991268", slug: "gaelle-essaiba-19999991268" };
 const PUBLIC = `/fr/praticien/${PRACTITIONER.slug}`;
 const LISTING = "/fr/medecin-generaliste/75-paris/paris-7e-arrondissement";
 
@@ -64,7 +64,7 @@ async function seedOwnedPage(ownerEmail: string) {
 	await sql.begin(async (tx) => {
 		await tx`
 			INSERT INTO directory.organization (id, name, slug)
-			VALUES (${organizationId}, 'Gaelle Essaiag', ${`schedule-${organizationId}`})
+			VALUES (${organizationId}, 'Gaelle Essaiba', ${`schedule-${organizationId}`})
 		`;
 		await tx`
 			INSERT INTO directory.member (id, organization_id, user_id, role)
@@ -177,7 +177,7 @@ test.beforeAll(async ({ browser, request, baseURL }) => {
 	page = await context.newPage();
 	await ownClientAddress(page);
 	const account = await createProAccount(page, request, {
-		name: "Gaelle Essaiag",
+		name: "Gaelle Essaiba",
 		baseURL: baseURL as string,
 	});
 	await seedOwnedPage(account.email);
@@ -280,8 +280,8 @@ test("an absence shows on the public pages and closes its days to booking until 
 	const back = day(5);
 
 	// Cached before the absence, as every visitor has seen them.
-	const listed = page.getByRole("listitem").filter({ hasText: "Essaiag" });
-	for (const url of ["/fr/recherche?quoi=Gaelle+Essaiag", LISTING]) {
+	const listed = page.getByRole("listitem").filter({ hasText: "Essaiba" });
+	for (const url of ["/fr/recherche?quoi=Gaelle+Essaiba", LISTING]) {
 		await page.goto(url);
 		await expect(listed.first()).toBeVisible();
 		await expect(page.getByText(/Absence jusqu’au/)).toHaveCount(0);
@@ -333,7 +333,7 @@ test("an absence shows on the public pages and closes its days to booking until 
 		validThrough: until.iso,
 	});
 	for (const [url, name] of [
-		["/fr/recherche?quoi=Gaelle+Essaiag", "search"],
+		["/fr/recherche?quoi=Gaelle+Essaiba", "search"],
 		[LISTING, "listing"],
 	] as const) {
 		await page.goto(url);

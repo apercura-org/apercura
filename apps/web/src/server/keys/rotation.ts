@@ -4,6 +4,7 @@ import {
 	claimDocuments,
 	locumContracts,
 	locumMessages,
+	locumStudentLicences,
 	practitionerContactRequests,
 	removalRequests,
 	reports,
@@ -23,7 +24,7 @@ export interface RotationResult {
 	 * re-encrypted with the active key.
 	 */
 	texts: number;
-	/** Claim documents and contracts re-encrypted in object storage (null: no storage configured). */
+	/** Claim documents, student licences and contracts re-encrypted in the storage (null: none configured). */
 	documents: number | null;
 }
 
@@ -35,7 +36,8 @@ export interface RotationResult {
  *    with them and does not change);
  * 2. the platform-key texts of reports, removal requests, contact requests and messages about
  *    replacements are re-encrypted;
- * 3. claim documents and replacement contracts held in object storage are re-encrypted.
+ * 3. claim documents, student licences and replacement contracts held in object storage are
+ *    re-encrypted.
  *
  * Idempotent: a second run finds nothing to do. Once `dataKeys.remaining` is 0
  * and the run touched nothing, the old master key can leave ENCRYPTION_KEYS.
@@ -134,16 +136,22 @@ export async function rotateKeys(
 				if (key && (await resealDocument(storage, key, row.id))) documents += 1;
 			}
 		}
-		for (const row of await db
-			.select({ id: claimDocuments.id, storageKey: claimDocuments.storageKey })
-			.from(claimDocuments)
-			.where(isNull(claimDocuments.purgedAt))) {
-			const object = await storage.get(row.storageKey);
-			if (!object) continue;
-			const sealed = resealBytes(object.body, "claim_documents", "object", row.id);
-			if (!sealed) continue;
-			await storage.put(row.storageKey, sealed, "application/octet-stream");
-			documents += 1;
+		const held = [
+			{ table: "claim_documents", rows: claimDocuments },
+			{ table: "student_licences", rows: locumStudentLicences },
+		] as const;
+		for (const { table, rows } of held) {
+			for (const row of await db
+				.select({ id: rows.id, storageKey: rows.storageKey })
+				.from(rows)
+				.where(isNull(rows.purgedAt))) {
+				const object = await storage.get(row.storageKey);
+				if (!object) continue;
+				const sealed = resealBytes(object.body, table, "object", row.id);
+				if (!sealed) continue;
+				await storage.put(row.storageKey, sealed, "application/octet-stream");
+				documents += 1;
+			}
 		}
 	}
 	return { dataKeys, texts, documents };

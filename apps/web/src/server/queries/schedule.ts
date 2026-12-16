@@ -65,9 +65,9 @@ export async function getPageSchedule(
 		cacheTags.coarse.practitioner,
 	);
 	const [schedule] = await readSchedules(getSql(), [practitionerId], Date.now());
-	// The link to a locum's page follows that page: online, taken down or moved.
+	// The link to a locum's page follows that page: online, taken down or moved. A student has none.
 	const locums = (schedule?.absences ?? []).flatMap(({ replacement }) =>
-		replacement ? [cacheTags.practitioner(replacement.practitionerId)] : [],
+		replacement?.practitionerId ? [cacheTags.practitioner(replacement.practitionerId)] : [],
 	);
 	if (locums.length > 0) cacheTag(...locums);
 	cacheUntilChange(schedule ? [schedule] : [], "max");

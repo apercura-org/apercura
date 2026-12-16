@@ -1,7 +1,7 @@
 import { TRPCError } from "@trpc/server";
 import type { Permissions } from "~/server/auth/access";
 import { locumEnabled } from "~/server/locum/config";
-import { type Context, memberProcedure, mfaProcedure } from "./init";
+import { type Context, memberProcedure, mfaProcedure, platformAdminProcedure } from "./init";
 
 /*
  * What every router of the replacements starts from (FEATURE_LOCUM, docs/locum.md).
@@ -27,6 +27,12 @@ export const practiceProcedure = (
 		assertEnabled();
 		return next();
 	});
+
+/** A platform administrator on the licences that let students replace. */
+export const licenceReviewProcedure = platformAdminProcedure.use(({ next }) => {
+	assertEnabled();
+	return next();
+});
 
 export const nowOf = (ctx: Context) => (ctx.now ?? Date.now)();
 

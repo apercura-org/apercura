@@ -3277,7 +3277,8 @@
 				"date": "Date",
 				"time": "Heure",
 				"patient": "Patient",
-				"replacement": "Absence de {practitioner} ce jour-là : {locum} vous recevra."
+				"replacement": "Absence de {practitioner} ce jour-là : {locum} vous recevra.",
+				"replacementStudent": "{name} fait des études {profession, select, 10 {de médecine} 40 {de chirurgie dentaire} other {de sage-femme}}."
 			},
 			"reason": {
 				"heading": "Pour quel motif ?",
@@ -3710,7 +3711,8 @@
 				"share": "Partager",
 				"adminContacts": "Demandes de contact",
 				"adminSection": "Administration",
-				"structures": "Structures"
+				"structures": "Structures",
+				"adminLicences": "Licences d’étudiant"
 			},
 			"practicesHeading": "Vos cabinets",
 			"columns": {
@@ -3739,7 +3741,12 @@
 			"pageHeading": "Votre page",
 			"pageSummary": "{views, plural, =0 {Aucune consultation} one {# consultation} many {# consultations} other {# consultations}} ces 30 derniers jours ; page complétée à {score} %.",
 			"statsLink": "Voir les statistiques et ce qui manque",
-			"shareLink": "Partager la page : lien, QR code, affiche"
+			"shareLink": "Partager la page : lien, QR code, affiche",
+			"licence": {
+				"heading": "Étudiant avec une licence de remplacement ?",
+				"body": "Les étudiants en médecine, en odontologie et en maïeutique peuvent prendre des remplacements sans avoir de page, une fois leur licence contrôlée.",
+				"link": "Envoyer ma licence"
+			}
 		},
 		"roles": {
 			"owner": "Titulaire",
@@ -3933,6 +3940,55 @@
 				"Cette invitation est valable 48 heures.",
 				"Vous ne l’attendiez pas ? Ignorez cet e-mail : rien ne se passe sans vous."
 			]
+		},
+		"licenceApproved": {
+			"subject": "Votre licence de remplacement est approuvée",
+			"title": "Votre licence de remplacement est approuvée",
+			"body": [
+				"Bonjour {name},",
+				"Le conseil qui l’a délivrée a confirmé votre licence. Vous pouvez postuler à des remplacements jusqu’au {until} inclus.",
+				"Chaque remplacement demande aussi l’autorisation du conseil, demandée par le praticien remplacé."
+			],
+			"action": "Ouvrir ma licence"
+		},
+		"licenceRefused": {
+			"subject": "Votre licence de remplacement n’a pas été approuvée",
+			"title": "Votre licence de remplacement n’a pas été approuvée",
+			"body": [
+				"Bonjour {name},",
+				"Motif indiqué : {reason}",
+				"Vous pouvez corriger votre demande et la renvoyer depuis votre espace."
+			],
+			"action": "Ouvrir ma licence"
+		},
+		"licenceRevoked": {
+			"subject": "Votre licence de remplacement n’est plus prise en compte sur Apercura",
+			"title": "Votre licence de remplacement n’est plus prise en compte sur Apercura",
+			"body": [
+				"Bonjour {name},",
+				"Motif indiqué : {reason}",
+				"Vous ne pouvez plus postuler à des remplacements. Ceux qui sont déjà confirmés ne sont pas annulés : l’autre partie a été prévenue, convenez de la suite avec elle."
+			],
+			"action": "Ouvrir ma licence"
+		},
+		"licenceReminder": {
+			"subject": "Votre licence de remplacement se termine le {until}",
+			"title": "Votre licence de remplacement se termine le {until}",
+			"body": [
+				"Bonjour {name},",
+				"Le dernier jour de votre licence est le {until}. Ensuite, vous ne pourrez plus postuler à des remplacements.",
+				"Si votre conseil l’a renouvelée, envoyez la nouvelle : l’actuelle reste valable jusqu’à l’approbation de la nouvelle."
+			],
+			"action": "Ouvrir ma licence"
+		},
+		"adminLicences": {
+			"subject": "{count, plural, one {# licence d’étudiant à contrôler} many {# licences d’étudiant à contrôler} other {# licences d’étudiant à contrôler}}",
+			"title": "{count, plural, one {Une licence d’étudiant attend une décision} many {# licences d’étudiant attendent une décision} other {# licences d’étudiant attendent une décision}}",
+			"body": [
+				"{count, plural, one {Une licence a été envoyée pour contrôle} many {# licences ont été envoyées pour contrôle} other {# licences ont été envoyées pour contrôle}} depuis la dernière alerte.",
+				"Le détail est dans la file d’attente de l’espace praticien, derrière votre second facteur."
+			],
+			"action": "Ouvrir les licences"
 		}
 	},
 	"Profile": {
@@ -4522,7 +4578,8 @@
 		"replaced": "Remplacement assuré par <who>{name}</who>.",
 		"replacedDay": "Remplacement assuré par <who>{name}</who> le {from}.",
 		"replacedDates": "Remplacement assuré par <who>{name}</who> du {from} au {until}.",
-		"replacedSome": "Remplacement assuré par <who>{name}</who> certains jours, du {from} au {until}."
+		"replacedSome": "Remplacement assuré par <who>{name}</who> certains jours, du {from} au {until}.",
+		"replacedByStudent": "{name} fait des études {profession, select, 10 {de médecine} 40 {de chirurgie dentaire} other {de sage-femme}}."
 	},
 	"PracticeSite": {
 		"skip": "Aller au contenu",
@@ -4827,6 +4884,90 @@
 				"contacted": "Marquer comme recontactée",
 				"closed": "Clore"
 			}
+		},
+		"licences": {
+			"metaTitle": "Licences d’étudiant · Administration · Apercura",
+			"title": "Licences d’étudiant",
+			"lead": "Les licences de remplacement envoyées par des étudiants, la plus ancienne d’abord. Chacune est comparée à son document et confirmée par son conseil.",
+			"pendingHeading": "{count, plural, =0 {Aucune licence en attente} one {# licence en attente} many {# licences en attente} other {# licences en attente}}",
+			"approvedHeading": "{count, plural, one {# licence approuvée} many {# licences approuvées} other {# licences approuvées}}",
+			"emptyTitle": "Rien à contrôler",
+			"emptyBody": "Les licences envoyées pour contrôle apparaissent ici.",
+			"columns": {
+				"person": "Personne",
+				"council": "Conseil",
+				"expiresOn": "Dernier jour",
+				"sent": "Envoyée"
+			}
+		},
+		"licence": {
+			"metaTitle": "Licence d’étudiant · Administration · Apercura",
+			"title": "Licence de {name}",
+			"back": "Retour aux licences",
+			"typed": "Ce que la personne a saisi",
+			"fields": {
+				"empty": "Non renseigné",
+				"status": "Statut",
+				"firstName": "Prénom",
+				"lastName": "Nom",
+				"occupation": "Profession et spécialité",
+				"council": "Conseil qui l’a délivrée",
+				"expiresOn": "Dernier jour",
+				"rpps": "Numéro RPPS",
+				"sent": "Envoyée le",
+				"account": "E-mail du compte",
+				"accountCreated": "Compte créé le",
+				"check": "Confirmée par le conseil",
+				"reason": "Motif indiqué"
+			},
+			"status": {
+				"pending": "En attente",
+				"approved": "Approuvée",
+				"refused": "Refusée",
+				"withdrawn": "Retirée",
+				"revoked": "Révoquée",
+				"replaced": "Remplacée par son renouvellement",
+				"expired": "Expirée"
+			},
+			"checked": "{channel}, le {date}",
+			"channels": {
+				"phone": "Par téléphone",
+				"email": "Par e-mail",
+				"letter": "Par courrier",
+				"online": "Sur un service en ligne du conseil"
+			},
+			"renews": "C’est un renouvellement : la licence actuelle reste valable jusqu’au {date}, ou jusqu’à ce que vous approuviez celle-ci.",
+			"document": "Le document",
+			"purged": "Le document a été supprimé.",
+			"openDocument": "Ouvrir la licence",
+			"newTab": "s’ouvre dans un nouvel onglet",
+			"auditNote": "Ouvrir le document le déchiffre ; c’est inscrit au journal d’audit, avec votre compte et l’heure.",
+			"decisionTitle": "Décision",
+			"decisionLead": "Approuver permet à cette personne de prendre des remplacements jusqu’au dernier jour de la licence. Refuser lui envoie le motif. Joignez le conseil à une adresse ou un numéro que vous avez trouvé vous-même, jamais à celui que la personne donnerait.",
+			"own": "C’est votre propre licence : un autre administrateur décide.",
+			"frozen": "Ce compte est gelé : la licence ne peut pas être approuvée.",
+			"over": "Le dernier jour de cette licence est passé : elle ne peut pas être approuvée.",
+			"decision": "Décision",
+			"approve": "Approuver la licence",
+			"refuse": "Refuser la licence",
+			"documentCheck": "Le nom, la profession et les dates sont ceux du document",
+			"councilCheck": "Le conseil qui l’a délivrée me l’a confirmée",
+			"checkRequired": "Cochez une fois le contrôle fait.",
+			"choose": "Choisir",
+			"channel": "Comment il l’a confirmée",
+			"channelRequired": "Choisissez comment le conseil a confirmé.",
+			"confirmedOn": "Jour de la confirmation",
+			"confirmedOnRequired": "Indiquez le jour où le conseil a confirmé, aujourd’hui au plus tard.",
+			"reason": "Motif (envoyé à la personne)",
+			"reasonHint": "Dites simplement ce qui manque ou ne va pas.",
+			"reasonInvalid": "Indiquez un motif, en quelques mots.",
+			"approveAction": "Approuver",
+			"refuseAction": "Refuser",
+			"revokeTitle": "Révoquer",
+			"revokeLead": "Pour une licence retirée par le conseil, ou approuvée par erreur. La personne ne peut plus postuler ; ses remplacements confirmés restent, et les deux parties de chacun sont prévenues.",
+			"revokeAction": "Révoquer la licence",
+			"decisionFailed": "La décision n’a pas pu être enregistrée. Rechargez la page et réessayez.",
+			"saving": "Enregistrement"
 		}
 	},
 	"Gdpr": {
@@ -5469,11 +5610,12 @@
 		"hub": {
 			"metaTitle": "Remplacements",
 			"title": "Remplacements",
-			"lead": "Remplacez un confrère, ou trouvez quelqu’un pour vous remplacer. Gratuit, entre praticiens dont la page est vérifiée.",
+			"lead": "Remplacez un confrère, ou trouvez quelqu’un pour vous remplacer. Gratuit, entre praticiens dont la page est vérifiée et étudiants dont la licence est contrôlée.",
 			"notEligible": {
-				"title": "Pas disponible pour votre page",
-				"body": "Les remplacements sont ouverts aux médecins, chirurgiens-dentistes, sages-femmes, infirmiers et masseurs-kinésithérapeutes de France dont la page est vérifiée et en ligne.",
-				"action": "Retour à votre espace"
+				"title": "Pas encore disponible pour votre compte",
+				"body": "Les remplacements sont ouverts aux médecins, chirurgiens-dentistes, sages-femmes, infirmiers et masseurs-kinésithérapeutes de France dont la page est vérifiée et en ligne, et aux étudiants en médecine, en odontologie et en maïeutique titulaires d’une licence de remplacement.",
+				"action": "Retour à votre espace",
+				"licence": "J’ai une licence d’étudiant"
 			},
 			"sidesLabel": "Vos deux rôles",
 			"shown": "Affiché",
@@ -5498,7 +5640,9 @@
 				"inactive": "Votre profil de remplaçant n’est pas actif. Il vous permet de voir les missions proposées et d’y postuler.",
 				"editProfile": "Modifier votre profil de remplaçant",
 				"activate": "Activer votre profil de remplaçant",
-				"availability": "Indiquer vos disponibilités"
+				"availability": "Indiquer vos disponibilités",
+				"noStanding": "Vous ne pouvez pas prendre de nouveau remplacement pour le moment : votre page ou votre licence ne le permet plus. Ce que vous avez déjà accepté reste ici.",
+				"licence": "Votre licence d’étudiant"
 			},
 			"statements": "Relevés et notes d’honoraires",
 			"tabsLabel": "Remplacements",
@@ -5516,7 +5660,8 @@
 			"title": "Votre profil de remplaçant",
 			"lead": "Il n’est pas publié. Un cabinet voit votre ville de base, vos logiciels et votre présentation si vous postulez à l’une de ses missions : avec votre candidature, et encore après, même close ou retirée. Si vous laissez les cabinets vous trouver, ceux dont une mission est à votre portée voient votre ville de base et vos logiciels. Personne d’autre ne les voit.",
 			"fromPage": "Votre nom et votre profession viennent de votre page Apercura.",
-			"back": "Retour aux remplacements"
+			"back": "Retour aux remplacements",
+			"fromLicence": "Votre nom et votre profession viennent de votre licence d’étudiant approuvée."
 		},
 		"newMission": {
 			"metaTitle": "Proposer un remplacement",
@@ -5542,9 +5687,9 @@
 			"locumLead": "Ce dont vous êtes convenus, et comment vous joindre."
 		},
 		"errors": {
-			"NOT_ELIGIBLE": "Votre page ne permet pas de remplacement en ce moment. Elle doit être vérifiée, en ligne et relever de l’une des cinq professions concernées.",
+			"NOT_ELIGIBLE": "Vous ne pouvez pas prendre de remplacement en ce moment : il faut une page vérifiée, en ligne et relevant de l’une des cinq professions concernées, ou une licence d’étudiant approuvée.",
 			"PRACTICE_NOT_ELIGIBLE": "La page du cabinet ne permet pas de remplacement en ce moment. Elle doit être vérifiée et en ligne.",
-			"LOCUM_NOT_ELIGIBLE": "Cette personne ne peut plus prendre de remplacement : sa page ou son profil n’est plus actif.",
+			"LOCUM_NOT_ELIGIBLE": "Cette personne ne peut plus prendre de remplacement : sa page, sa licence ou son profil n’est plus actif.",
 			"PROFILE_REQUIRED": "Activez d’abord votre profil de remplaçant.",
 			"UNKNOWN_SITE": "Ce lieu ne fait plus partie des lieux visibles du praticien. Choisissez-en un autre.",
 			"SITE_NOT_LOCATED": "Ce lieu n’a pas d’adresse exploitable. Corrigez-la sur la page, ou choisissez un autre lieu.",
@@ -5565,7 +5710,14 @@
 			"PROPOSAL_CLOSED": "Cette demande est terminée : elle a reçu une réponse, ou le délai est passé.",
 			"PROPOSAL_LIMIT": "Votre cabinet peut envoyer 20 demandes directes par jour, et celle-ci dépasserait ce nombre. Choisissez moins de personnes, ou réessayez demain.",
 			"FAVOURITES_FULL": "Votre liste est pleine. Retirez quelqu’un, puis réessayez.",
-			"CONVERSATION_CLOSED": "Cette conversation est close : plus personne ne peut y écrire."
+			"CONVERSATION_CLOSED": "Cette conversation est close : plus personne ne peut y écrire.",
+			"STUDENTS_REFUSED": "Le cabinet n’accepte pas d’étudiant pour cette mission.",
+			"LICENCE_ENDS": "La licence de l’étudiant est valable jusqu’au {date} : elle ne couvre pas tous les jours de cette mission. Rien n’a été envoyé ni confirmé.",
+			"LICENCE_PENDING": "Une licence que vous avez envoyée attend déjà une réponse.",
+			"LICENCE_OVER": "Le dernier jour de cette licence est passé.",
+			"LICENCE_INVALID": "La spécialité, le conseil ou le dernier jour ne peut pas être exact. Vérifiez-les, puis renvoyez la demande.",
+			"BAD_DOCUMENT": "Ce document n’est pas lisible. Envoyez un fichier PDF, JPEG, PNG ou WebP de 10 Mo au plus.",
+			"PAGE_HELD": "Votre page vérifiée vous permet déjà de prendre des remplacements : aucune licence n’est nécessaire."
 		},
 		"common": {
 			"generatedTitle": "{occupation}, {town}",
@@ -5705,7 +5857,12 @@
 			"publishHint": "Une fois publiée, la mission est visible des praticiens de la même profession dont le profil de remplaçant est actif, avec le nom du praticien remplacé.",
 			"save": "Enregistrer les modifications",
 			"saving": "Enregistrement",
-			"close": "Fermer sans enregistrer"
+			"close": "Fermer sans enregistrer",
+			"students": {
+				"heading": "Étudiants",
+				"hint": "Des étudiants dont la licence de remplacement a été contrôlée auprès du conseil qui l’a délivrée. Vous lisez toujours que la personne est étudiante, et le dernier jour de sa licence, avant de répondre.",
+				"accept": "Les étudiants titulaires d’une licence de remplacement peuvent postuler"
+			}
 		},
 		"facts": {
 			"heading": "Le remplacement",
@@ -5723,7 +5880,10 @@
 			"onCall": "Gardes",
 			"yes": "Oui",
 			"no": "Non",
-			"days": "{count, plural, one {# jour} many {# jours} other {# jours}}"
+			"days": "{count, plural, one {# jour} many {# jours} other {# jours}}",
+			"students": "Étudiants",
+			"studentsYes": "Acceptés, avec une licence valable pour tous les jours",
+			"studentsNo": "Non acceptés pour cette mission"
 		},
 		"search": {
 			"town": "Autour de",
@@ -5756,7 +5916,9 @@
 			"refusal": {
 				"own_practice": "Votre cabinet",
 				"profession": "Autre profession",
-				"specialty": "Autre spécialité"
+				"specialty": "Autre spécialité",
+				"students": "Étudiants non acceptés",
+				"licence": "Finit après votre licence"
 			},
 			"noDistance": "Inconnue",
 			"km": "{km} km"
@@ -5875,7 +6037,9 @@
 			"refusal": {
 				"own_practice": "Cette mission est proposée par votre propre cabinet : vous ne pouvez pas y postuler.",
 				"profession": "Cette mission concerne une autre profession.",
-				"specialty": "Cette mission concerne une autre spécialité : vous ne pouvez pas y postuler."
+				"specialty": "Cette mission concerne une autre spécialité : vous ne pouvez pas y postuler.",
+				"students": "Le cabinet n’accepte pas d’étudiant pour cette mission.",
+				"licence": "Votre licence est valable jusqu’au {date} : elle ne couvre pas tous les jours de cette mission, vous ne pouvez donc pas y postuler."
 			},
 			"message": "Message au cabinet",
 			"messageHint": "Facultatif. Jamais de donnée de patient.",
@@ -5883,7 +6047,8 @@
 			"shared": "Le cabinet voit votre nom, votre page, votre ville de base, vos logiciels, votre présentation et votre message. Il ne voit votre e-mail et votre téléphone que s’il vous accepte.",
 			"submit": "Envoyer ma candidature",
 			"sending": "Envoi",
-			"sent": "Votre candidature est envoyée. La réponse apparaîtra ici."
+			"sent": "Votre candidature est envoyée. La réponse apparaîtra ici.",
+			"sharedStudent": "Le cabinet voit votre nom, que vous êtes étudiant, le dernier jour de votre licence et le conseil qui l’a délivrée, votre ville de base, vos logiciels, votre présentation et votre message. Il ne voit jamais la licence elle-même. Il ne voit votre e-mail et votre téléphone que s’il vous accepte."
 		},
 		"engagement": {
 			"stateLabel": "État du remplacement",
@@ -5921,7 +6086,11 @@
 				"confirm": "Annuler le remplacement"
 			},
 			"handoverPractice": "Passation : page publique, agenda, notes pratiques",
-			"handoverLocum": "Passation : votre nom, l’agenda, les notes du cabinet"
+			"handoverLocum": "Passation : votre nom, l’agenda, les notes du cabinet",
+			"licenceEnded": {
+				"title": "La licence de l’étudiant ne couvre plus ce remplacement",
+				"body": "Le remplacement n’est pas annulé d’office. Une licence renouvelée le couvre à nouveau, une fois approuvée ici. Sinon, convenez ensemble de la suite, avec le conseil qui a donné l’autorisation, et annulez-le ci-dessous s’il ne peut pas avoir lieu."
+			}
 		},
 		"forYou": {
 			"intro": "Les missions à votre portée, sur des jours que vous n’avez pas déjà pris : les plus proches dans le temps d’abord, puis les plus proches de chez vous. Personne ne peut payer pour passer devant.",
@@ -6409,6 +6578,104 @@
 					"hint": "Les honoraires versés à une même personne au-delà de {amount} par an sont déclarés par celui qui les verse (DAS2 ; BOI-BIC-DECLA-30-70-20, § 140). La déclaration compte les paiements faits dans l’année, y compris hors d’Apercura. Ces chiffres sont une aide, pas une déclaration."
 				}
 			}
+		},
+		"student": {
+			"valid": "Étudiant, licence de remplacement valable jusqu’au {date}, délivrée par le conseil départemental de l’Ordre ({council}).",
+			"ended": "Étudiant, licence de remplacement qui n’est plus valable. Elle a été délivrée par le conseil départemental de l’Ordre ({council}), jusqu’au {date}."
+		},
+		"licence": {
+			"metaTitle": "Licence d’étudiant",
+			"title": "Votre licence de remplacement",
+			"lead": "Pour les étudiants en médecine, en odontologie et en maïeutique à qui leur conseil de l’Ordre a délivré une licence de remplacement. Une fois approuvée, elle vous permet de postuler à des remplacements jusqu’à son dernier jour.",
+			"pageHeld": {
+				"title": "Aucune licence nécessaire",
+				"body": "Votre page vérifiée vous permet déjà de prendre des remplacements.",
+				"action": "Ouvrir les remplacements"
+			},
+			"facts": {
+				"name": "Nom",
+				"occupation": "Profession",
+				"council": "Conseil qui l’a délivrée",
+				"expiresOn": "Dernier jour",
+				"rpps": "Numéro RPPS",
+				"notGiven": "Non communiqué"
+			},
+			"approved": {
+				"heading": "Licence approuvée",
+				"body": "Vous pouvez prendre des remplacements jusqu’au {date} inclus.",
+				"seen": "Les cabinets auxquels vous postulez lisent que vous êtes étudiant, le dernier jour de votre licence et le conseil qui l’a délivrée. Chaque remplacement demande aussi l’autorisation du conseil, demandée par le praticien remplacé.",
+				"action": "Voir les remplacements"
+			},
+			"pending": {
+				"heading": "Licence en cours de contrôle",
+				"title": "Votre demande est bien reçue",
+				"body": "Envoyée le {date}. Un administrateur la compare au document et interroge le conseil qui l’a délivrée. La réponse vous sera envoyée par e-mail.",
+				"renewal": "En attendant, votre licence actuelle reste valable, jusqu’au {date}."
+			},
+			"withdraw": {
+				"action": "Retirer la demande",
+				"pending": "Retrait",
+				"title": "Retirer cette demande ?",
+				"body": "Personne ne la contrôlera, et le document est supprimé. Vous pourrez ensuite en envoyer une autre.",
+				"confirm": "Retirer la demande"
+			},
+			"ended": {
+				"refused": {
+					"title": "Votre licence n’a pas été approuvée",
+					"body": "Vous pouvez corriger votre demande et la renvoyer ci-dessous."
+				},
+				"revoked": {
+					"title": "Votre licence n’est plus prise en compte",
+					"body": "Vous ne pouvez plus postuler à des remplacements. Ceux qui sont déjà confirmés ne sont pas annulés : les deux parties ont été prévenues."
+				},
+				"expired": {
+					"title": "Votre licence est arrivée à son terme",
+					"body": "Son dernier jour était le {date}. Envoyez la licence renouvelée pour reprendre des remplacements."
+				},
+				"reason": "Motif indiqué : {reason}"
+			},
+			"disabled": {
+				"title": "L’envoi d’une licence n’est pas possible ici",
+				"body": "Cette instance d’Apercura ne reçoit pas de documents : une licence ne peut donc pas y être contrôlée."
+			},
+			"handling": {
+				"heading": "Ce qu’elle devient",
+				"review": "Un administrateur de ce site lit la licence et demande au conseil qui l’a délivrée de la confirmer. Aucune licence n’est approuvée automatiquement.",
+				"document": "Le document est chiffré, et supprimé 30 jours après la décision, ou dès que vous retirez la demande ou supprimez votre compte.",
+				"practices": "Les cabinets ne voient jamais le document : seulement votre nom, que vous êtes étudiant, le dernier jour et le conseil."
+			},
+			"form": {
+				"heading": "Envoyer votre licence",
+				"intro": "Recopiez ce qui est imprimé sur la licence.",
+				"renewHeading": "Renouveler votre licence",
+				"renewIntro": "Envoyez la nouvelle licence dès que vous l’avez : l’actuelle reste valable jusqu’à l’approbation de la nouvelle, ou jusqu’à son dernier jour.",
+				"profession": "Profession",
+				"choose": "Choisir",
+				"professionInvalid": "Choisissez la profession de la licence.",
+				"registeredOnly": "Seul un confrère inscrit à l’Ordre peut remplacer dans cette profession",
+				"specialty": "Spécialité de la licence",
+				"specialtyHint": "Médecine générale, ou la spécialité imprimée sur la licence.",
+				"specialtyInvalid": "Choisissez la spécialité de la licence.",
+				"firstName": "Prénom",
+				"lastName": "Nom",
+				"nameInvalid": "Saisissez-le tel qu’il est imprimé sur la licence, en texte simple.",
+				"council": "Conseil qui l’a délivrée",
+				"councilHint": "Le département du conseil de l’Ordre.",
+				"councilInvalid": "Choisissez le conseil qui a délivré la licence.",
+				"expiresOn": "Dernier jour de la licence",
+				"expiresOnHint": "Le dernier jour où elle est valable.",
+				"expiresOnInvalid": "Indiquez le dernier jour, aujourd’hui ou plus tard.",
+				"rpps": "Numéro RPPS (facultatif)",
+				"rppsHint": "11 chiffres, si vous en avez déjà un.",
+				"rppsInvalid": "Ce n’est pas un numéro RPPS. Vérifiez les 11 chiffres, ou laissez le champ vide.",
+				"file": "La licence",
+				"fileChoose": "Choisir le fichier",
+				"fileChange": "Choisir un autre fichier",
+				"fileHint": "PDF, JPEG, PNG ou WebP, 10 Mo au plus. La licence seulement : aucune pièce d’identité.",
+				"fileInvalid": "Choisissez le fichier de la licence.",
+				"submit": "Envoyer pour contrôle",
+				"sending": "Envoi"
+			}
 		}
 	},
 	"LocumHandover": {
@@ -6446,6 +6713,7 @@
 		"consent": {
 			"heading": "Votre nom sur la page publique",
 			"lead": "Si vous l’acceptez, le cabinet peut indiquer sur la page de {name} que vous assurez son remplacement, avec les dates et un lien vers votre page si elle est en ligne. Les patients le lisent aussi avant de prendre rendez-vous.",
+			"student": "La page dit aussi que vous êtes étudiant.",
 			"label": "J’accepte que mon nom soit affiché",
 			"hint": "Vous pouvez changer d’avis à tout moment : votre nom est retiré aussitôt.",
 			"printed": "Votre nom est affiché pour ces jours :",
@@ -6461,6 +6729,7 @@
 			"state": {
 				"none": "Aucun accès n’est ouvert.",
 				"open": "Ouvert",
+				"closed": "Fermé : licence",
 				"planned": "Prévu"
 			},
 			"window": "Du {from} au {until} inclus.",
@@ -6481,7 +6750,9 @@
 			},
 			"openAgenda": "Ouvrir l’agenda",
 			"locumRule": "Vous y lisez des données de santé : ne consultez que ce qui est utile aux soins du jour. Chaque lecture est inscrite au journal des accès du cabinet.",
-			"locumNone": "Le cabinet ne vous a pas ouvert son agenda."
+			"locumNone": "Le cabinet ne vous a pas ouvert son agenda.",
+			"licenceEnded": "La licence de l’étudiant n’est plus valable : son accès à l’agenda est fermé, même si le remplacement reste confirmé. Il rouvre si une licence renouvelée est approuvée.",
+			"locumLicenceEnded": "Votre licence n’est plus valable : l’agenda vous est fermé. Il rouvre si une licence renouvelée est approuvée."
 		},
 		"appointments": {
 			"heading": "Rendez-vous déjà pris",
@@ -6598,7 +6869,13 @@
 			"nurseContract": "Un contrat écrit est obligatoire au-delà de 24 heures, ou pour des remplacements plus courts mais répétés. Les deux infirmiers le transmettent à leur conseil départemental de l’Ordre.",
 			"nurseFund": "Le remplaçant dépose son dossier auprès de sa caisse d’assurance maladie avant le début.",
 			"physioCouncil": "Le masseur-kinésithérapeute remplacé informe au préalable son conseil départemental de l’Ordre. Il cesse tout soin pendant le remplacement.",
-			"physioContract": "Le contrat écrit est transmis au conseil dans le mois qui suit sa signature. L’Ordre le demande avant le début."
+			"physioContract": "Le contrat écrit est transmis au conseil dans le mois qui suit sa signature. L’Ordre le demande avant le début.",
+			"doctorStudentAuthorisation": "Le remplaçant est étudiant : le médecin remplacé demande d’abord l’autorisation de son conseil départemental de l’Ordre. Elle est donnée pour ce remplacement, pour trois mois au plus, et peut être renouvelée.",
+			"doctorStudentLicence": "La licence de remplacement ne suffit pas : sans cette autorisation, l’étudiant ne peut pas remplacer.",
+			"dentistStudentAuthorisation": "Le remplaçant est étudiant : le chirurgien-dentiste remplacé demande d’abord l’autorisation du conseil départemental de l’Ordre de son lieu d’exercice. Elle est donnée pour ce remplacement, pour trois mois au plus, et peut être renouvelée.",
+			"midwifeStudentAuthorisation": "Le remplaçant est étudiant : la sage-femme remplacée demande d’abord l’autorisation du conseil départemental de l’Ordre du lieu du remplacement. Elle est donnée pour ce remplacement, pour trois mois au plus, et peut être renouvelée.",
+			"nurseRegisteredOnly": "Un infirmier se fait remplacer par un confrère inscrit à l’Ordre. Les règles de la profession ne prévoient pas de licence pour les étudiants : un étudiant infirmier ne peut pas remplacer.",
+			"physioRegisteredOnly": "Un masseur-kinésithérapeute se fait remplacer par un confrère inscrit à l’Ordre. Les règles de la profession ne prévoient pas de licence pour les étudiants : un étudiant en kinésithérapie ne peut pas remplacer."
 		}
 	},
 	"LocumContract": {
@@ -6606,6 +6883,7 @@
 			"byPractice": "Le praticien remplacé",
 			"byLocum": "Le remplaçant",
 			"address": "Adresse professionnelle",
+			"studentAddress": "Votre adresse",
 			"council": "Conseil de l’Ordre où vous êtes inscrit",
 			"councilHint": "Par exemple : Conseil départemental du Rhône.",
 			"reasonLegend": "Motif du remplacement",
@@ -6688,6 +6966,19 @@
 				"rpps": "Numéro RPPS",
 				"address": "Adresse professionnelle",
 				"council": "Conseil de l’Ordre"
+			},
+			"quality": "Le remplaçant est",
+			"qualities": {
+				"registered": "un praticien inscrit à l’Ordre",
+				"student": "un étudiant avec une licence de remplacement"
+			},
+			"student": {
+				"rpps": "Numéro RPPS (facultatif)",
+				"address": "Adresse",
+				"council": "Conseil qui a délivré la licence",
+				"until": "Dernier jour de la licence",
+				"untilHint": "Imprimé dans le contrat. Laissé vide, il reste à compléter.",
+				"untilShort": "La licence doit couvrir le dernier jour du remplacement."
 			},
 			"daysLegend": "Lieu et jours",
 			"place": "Lieu du remplacement",
@@ -6801,6 +7092,7 @@
 			"details": {
 				"heading": "Vos coordonnées dans le contrat",
 				"missing": "Votre adresse et votre conseil de l’Ordre figurent dans le contrat. Personne ne peut le signer avant que vous les indiquiez.",
+				"missingStudent": "Votre adresse figure dans le contrat. Personne ne peut le signer avant que vous l’indiquiez. Votre licence et votre conseil y sont déjà.",
 				"correct": "Les corriger crée une nouvelle version : une signature déjà donnée ne compte plus.",
 				"submit": "Les ajouter au contrat",
 				"done": "Une nouvelle version est prête, avec vos coordonnées."
@@ -6821,6 +7113,7 @@
 				"done": "Votre signature est enregistrée.",
 				"waiting": "Vous avez signé. Il manque l’autre signature.",
 				"incompletePractice": "Le remplaçant doit d’abord ajouter son adresse et son conseil de l’Ordre. Vous recevrez une notification pour la nouvelle version à signer.",
+				"incompleteStudent": "L’étudiant doit d’abord ajouter son adresse. Vous recevrez une notification pour la nouvelle version à signer.",
 				"incompleteLocum": "Ajoutez d’abord vos coordonnées ci-dessus : elles créent la version à signer.",
 				"notYou": "Seule la personne nommée, {name}, peut signer ici, depuis son propre compte."
 			},
@@ -6870,6 +7163,10 @@
 					"60": "Les deux infirmiers transmettent le contrat, chacun au conseil départemental où il est inscrit. Nous ne l’envoyons jamais à votre place.",
 					"70": "Le masseur-kinésithérapeute remplacé indique d’abord à son conseil départemental qui le remplace et quand. Le contrat est ensuite transmis au conseil. Nous ne l’envoyons jamais à votre place."
 				},
+				"student": {
+					"practice": "Le remplaçant est étudiant : ce remplacement suppose aussi l’autorisation du conseil, que vous demandez. Le contrat ne la remplace pas.",
+					"locum": "Comme étudiant, vous n’êtes inscrit à aucun conseil : le praticien remplacé envoie le contrat au sien."
+				},
 				"before": "Envoyez-le avant le premier jour, le {date}.",
 				"deadline": "La limite légale est le {date}, un mois après la signature (article L. 4113-9 du code de la santé publique).",
 				"otherSent": "L’autre partie indique l’avoir envoyé le {date}.",
@@ -6916,6 +7213,7 @@
 				"CONTRACT_INCOMPLETE": "Il manque des informations dans le contrat. Complétez-les d’abord.",
 				"CONTRACT_OUTDATED": "Notre texte a changé depuis que ce contrat a été proposé. Le cabinet doit le proposer à nouveau.",
 				"NOT_THE_SIGNER": "Seul le praticien nommé dans le contrat peut le signer, depuis son propre compte.",
+				"LICENCE_ENDS": "La licence de remplacement de l’étudiant ne couvre pas, ou ne couvre plus, tous les jours de ce remplacement. Rien ne peut être signé ici.",
 				"SIGNER_NAME": "Le nom saisi n’est pas celui du contrat.",
 				"PRACTICE_NOT_ELIGIBLE": "La page du cabinet doit être vérifiée et en ligne pour préparer un contrat."
 			}
@@ -6981,7 +7279,7 @@
 			},
 			"account": {
 				"name": "Votre compte",
-				"description": "Les décisions sur les pages que vous revendiquez."
+				"description": "Les décisions sur les pages que vous revendiquez et sur votre licence d’étudiant."
 			},
 			"locum": {
 				"name": "Remplacements",
@@ -7116,6 +7414,26 @@
 			"structure_handed_over": {
 				"title": "Une structure vous est confiée",
 				"body": "Vous êtes désormais responsable de la page de {structure}."
+			},
+			"licence_approved": {
+				"title": "Votre licence est approuvée",
+				"body": "Vous pouvez maintenant postuler à des remplacements, jusqu’à son dernier jour."
+			},
+			"licence_refused": {
+				"title": "Votre licence n’a pas été approuvée",
+				"body": "Le motif est sur la page de votre licence, où vous pouvez la renvoyer."
+			},
+			"licence_revoked": {
+				"title": "Votre licence n’est plus prise en compte",
+				"body": "Vous ne pouvez plus postuler à des remplacements. Le motif est sur la page de votre licence."
+			},
+			"licence_expiring": {
+				"title": "Votre licence arrive bientôt à son terme",
+				"body": "Son dernier jour est le {date}. Envoyez la licence renouvelée pour continuer à prendre des remplacements."
+			},
+			"locum_licence_ended": {
+				"title": "Une licence d’étudiant ne couvre plus un remplacement",
+				"body": "Le remplacement qui commence le {date} n’est pas annulé : convenez de la suite avec l’autre partie."
 			}
 		},
 		"email": {

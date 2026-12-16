@@ -1,6 +1,6 @@
 "use client";
 
-import type { LocumDay } from "@apercura/core/locum";
+import { type LocumDay, studentsMayReplace } from "@apercura/core/locum";
 import { Fact, FactList } from "@apercura/ui";
 import { useTranslations } from "next-intl";
 import type { LocumLabels } from "~/lib/locum-labels";
@@ -18,6 +18,9 @@ interface LocumTerms {
 	secretariat: boolean | null;
 	housing: boolean | null;
 	onCall: boolean | null;
+	professionCode: string;
+	/** Absent once the replacement is agreed: it is settled. */
+	acceptsStudents?: boolean;
 	startsOn: string;
 	endsOn: string;
 	days: LocumDay[];
@@ -90,6 +93,12 @@ export function MissionFacts({
 					/>
 					<Fact label={t("period")} value={text.period(terms.startsOn, terms.endsOn)} />
 					<Fact label={t("rate")} value={rates.length > 0 ? <Rates lines={rates} /> : null} />
+					{terms.acceptsStudents !== undefined && studentsMayReplace(terms.professionCode) ? (
+						<Fact
+							label={t("students")}
+							value={terms.acceptsStudents ? t("studentsYes") : t("studentsNo")}
+						/>
+					) : null}
 					<Fact label={t("software")} value={terms.software} />
 					<Fact
 						label={t("patientsPerDay")}

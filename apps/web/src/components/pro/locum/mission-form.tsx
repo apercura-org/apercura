@@ -1,7 +1,15 @@
 "use client";
 
-import type { LocumDay } from "@apercura/core/locum";
-import { Button, Form, ListBoxItem, Select, TextAreaField, TextField } from "@apercura/ui";
+import { type LocumDay, studentsMayReplace } from "@apercura/core/locum";
+import {
+	Button,
+	Checkbox,
+	Form,
+	ListBoxItem,
+	Select,
+	TextAreaField,
+	TextField,
+} from "@apercura/ui";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { inferRouterOutputs } from "@trpc/server";
 import { useTranslations } from "next-intl";
@@ -98,6 +106,7 @@ export function MissionForm({
 		housing: initial?.housing ?? null,
 		onCall: initial?.onCall ?? null,
 	});
+	const [acceptsStudents, setAcceptsStudents] = useState(initial?.acceptsStudents ?? true);
 	const [submitted, setSubmitted] = useState(false);
 	const [result, setResult] = useState<Result>(null);
 	/** Which of the two ways out of a new mission is running. */
@@ -113,6 +122,7 @@ export function MissionForm({
 		software,
 		patientsPerDay: patients.trim() === "" ? null : Number(patients),
 		...facts,
+		acceptsStudents,
 		days,
 	});
 	const issues = parsed.success ? [] : parsed.error.issues;
@@ -240,6 +250,14 @@ export function MissionForm({
 						/>
 					</div>
 				</Group>
+
+				{studentsMayReplace(options.practitioner.professionCode) ? (
+					<Group title={t("students.heading")} hint={t("students.hint")}>
+						<Checkbox isSelected={acceptsStudents} onChange={setAcceptsStudents}>
+							{t("students.accept")}
+						</Checkbox>
+					</Group>
+				) : null}
 
 				<Group title={t("about.heading")} hint={t("about.hint")}>
 					<TextField

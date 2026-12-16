@@ -23,6 +23,8 @@ database on every call and again inside the transaction that commits the two sid
 - **A locum** is a person who holds the verified claim of such a page, is an owner of the
   organization that owns it, and activated a locum profile. The registry's `locum` activity is not
   required. Profession and specialty come from the page and are never typed.
+- **A student** takes part as a locum without a page, once an administrator has approved their
+  replacement licence and until its last day ([below](#students)).
 
 A person can be on both sides, but cannot apply to a practice they belong to. Applying needs the
 same profession and, for doctors, the same specialty: other specialties are listed with the reason
@@ -37,12 +39,13 @@ one cannot apply. The matches, the search for locums and direct proposals follow
 ## Tables
 
 Schema `locum` (`packages/db/src/schema/locum.ts` and `locum-handover.ts`, migrations `0062_locum`,
-`0065_locum_matching`, `0066_locum_statements`, `0067_locum_messages`, `0070_locum_contracts` and
-`0071_locum_handover`). Only `apercura_app` has access to it.
+`0065_locum_matching`, `0066_locum_statements`, `0067_locum_messages`, `0070_locum_contracts`,
+`0071_locum_handover` and `0072_locum_students`). Only `apercura_app` has access to it.
 
 | Table                                     | Content                                                                                     |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `profiles`                                | one per person: their page, base town, radius, software, optional phone, presentation       |
+| `profiles`                                | one per person: their page or licence, base town, radius, software, phone, presentation     |
+| `student_licences`                        | a student's licence: what they typed, its sealed document, the review and its result        |
 | `missions`                                | the practice, the replaced practitioner, the place, the terms, the status and two revisions |
 | `mission_days`                            | 1 to 184 civil days, each `full`, `morning` or `afternoon`                                  |
 | `applications`                            | a locum's answer, with a message; one live application per profile and mission              |
@@ -72,19 +75,72 @@ practitioner always goes through.
 
 ## Statuses
 
-| Object      | Statuses                                               |
-| ----------- | ------------------------------------------------------ |
-| Mission     | `draft`, `open`, `filled`, `cancelled`, `expired`      |
-| Application | `pending`, `accepted`, `rejected`, `withdrawn`         |
-| Proposal    | `pending`, `accepted`, `declined`, `closed`            |
-| Engagement  | `confirmed`, `completed`, `cancelled`                  |
-| Statement   | `draft`, `sent`, `contested`, `accepted`, `superseded` |
-| Contract    | see [Contracts](#contracts)                            |
+| Object      | Statuses                                                                        |
+| ----------- | ------------------------------------------------------------------------------- |
+| Mission     | `draft`, `open`, `filled`, `cancelled`, `expired`                               |
+| Application | `pending`, `accepted`, `rejected`, `withdrawn`                                  |
+| Proposal    | `pending`, `accepted`, `declined`, `closed`                                     |
+| Engagement  | `confirmed`, `completed`, `cancelled`                                           |
+| Statement   | `draft`, `sent`, `contested`, `accepted`, `superseded`                          |
+| Licence     | `pending`, `approved`, `refused`, `withdrawn`, `revoked`, `replaced`, `expired` |
+| Contract    | see [Contracts](#contracts)                                                     |
 
 Days are civil dates in the time zone of the place. `expired` (the first day of an open mission has
-passed), a proposal whose time is over and `completed` (the last day of an engagement has passed)
-are derived on every read; the `locum` job only writes them down. "Urgent" (starts within 48 hours)
-is computed and never stored.
+passed), a proposal whose time is over, `completed` (the last day of an engagement has passed) and
+the `expired` licence (its last day has passed) are derived on every read; the `locum` job only
+writes them down. "Urgent" (starts within 48 hours) is computed and never stored.
+
+## Students
+
+Doctors, dentists and midwives may be replaced by a student who holds a replacement licence
+(_licence de remplacement_) from a departmental council of the Ordre. Nurses and physiotherapists
+may not: their rules name a registered colleague only, and the page prints the article instead of a
+form.
+
+**The request** (`/pro/remplacements/licence`, `apps/web/src/server/locum/licences.ts`) holds the
+first and last name, the profession, the specialty for a doctor, the council, the last day, an
+optional RPPS number and the licence itself (PDF or image). Nothing else is asked. It needs the
+object storage and `ENCRYPTION_KEYS`: without them the page says that a licence cannot be sent on
+this instance. The document follows the rules of the claims' documents, in the code they share
+(`apps/web/src/server/sealed-documents.ts`): type read from its bytes, 10 MB at most, sealed with
+the platform key, deleted 30 days after the decision. Someone whose claimed page already lets them
+replace needs none, and cannot send one.
+
+**The review** is a person's, never automatic. An administrator of the platform opens the document,
+compares it with what was typed, asks the council, then ticks both checks and says by which channel
+and on which day the council confirmed. They can refuse, or revoke an approved licence, with a
+reason the person reads. Nobody reviews their own. Opening the document and every decision are
+written to `directory.platform_audit_events`. Two administrators at once: the second reads that it
+is done.
+
+**One live request per person.** A renewal is a new request: the licence it renews goes on until its
+own last day, or until the new one is approved. The holder is told of each decision, and once, 30
+days before the last day, unless a renewal already waits.
+
+**What it opens.** `locumStanding` answers `via: "student_licence"`, with the name, profession and
+specialty of the reviewed request, its last day and the council, while the licence is approved, its
+last day is not over (the practice's civil day, or Paris where there is no practice) and the account
+is not frozen. A claimed page wins when the person has both, and their profile moves to it.
+Everything else (matches, search, proposals, applications, favourites, messages, statements) is the
+same, without a link to a page.
+
+- **The practice always knows.** "Student, licence valid until …, issued by the council of …" is
+  next to the name wherever it accepts or proposes, and on the engagement, which keeps a copy. It
+  never sees the document.
+- **A mission says whether it accepts students**: yes by default, asked only in the three
+  professions. Students do not see the missions that refuse them in the search, and are not matched
+  with them.
+- **No day after the last day.** A mission that ends after the licence cannot be applied to,
+  proposed or accepted: the refusal names the date. It is checked again in the transaction that
+  commits the two sides, under a lock on the person's profile that a revocation takes too.
+- **Once confirmed, nothing is cancelled for them.** If the licence is revoked, or ends before the
+  replacement does, both sides are told, and the engagement says so.
+- **The steps** printed with the engagement start with the authorisation of the council, which the
+  replaced practitioner asks for, per replacement.
+- **The contract** names their licence instead of a registration, and nobody signs it once the licence
+  no longer covers the last day ([contracts](#contracts)).
+- **On the practice's page** their name is printed without a link, with the fact that they study that
+  profession, and **the agenda** closes with the licence ([handing over](#handing-over)).
 
 ## Agreeing
 
@@ -187,6 +243,8 @@ source of the dates; `practitioner_absences.engagement_id` says which replacemen
 
 - The name, and the link when the locum's own page is online, are read from the engagement on every
   rendering, never copied. The page names only the replaced days within the absence.
+- A student has no page: their name has no link, and a sentence says that they study that profession,
+  on the page, in the booking panel and in its confirmation. It never says that the licence is valid.
 - Half-days are not printed: an absence covers whole days, and the practitioner works the other half.
 - An absence that covers only part of the days is refused, for the owner to correct.
 - Online booking stays open on the absences entered here. Before confirming, the patient reads that
@@ -207,6 +265,9 @@ to the locum, from the first day to the last, with 0 to 7 days more on each side
 - The guard compares the window with the server's clock on every request, and checks that the
   engagement is not cancelled, that the profile is still this person's and that their account is not
   frozen. The job only deletes what is over.
+- For a student it also requires an approved licence, not past its last day at the practice. Revoking
+  it closes the agenda at once, while the engagement stays confirmed: both sides read why on this page,
+  and no access can be opened. A renewal, once approved, opens the window again.
 - It grants the agenda part of the `assistant` role, the narrowest that runs a day: read the entries,
   add, block, accept, decline, cancel, mark as missed. Each is limited to the calendars of that
   practitioner and to the entries that start within the window; the rest is answered as unknown.
@@ -239,12 +300,15 @@ at most, urgent ones at once. Everything works without them.
 | Either side  | a [contract](#contracts) awaits them, is signed by both, or is to be sent to a council |
 | The practice | the locum completes the contract or asks for a change                                  |
 | Either side  | the other side sends, accepts or contests a statement, or issues its fee note          |
-| Either side  | the other side writes: one alert per person and conversation, until they read it       |
+| Either side  | a student's licence no longer covers a confirmed engagement                            |
 
 They hold a first day or a count, never a name or a place: the page they open says the rest to
 whoever may read it. The one exception is a message, "New message from" the name on the sender's
 public page, without its text; once read, its e-mail is not sent. A locum is told of a mission once;
 again only if its days, rate or place change.
+
+A student reads the answers about their own licence, and the reminder before its last day, in the
+topic `account`, and by e-mail whether or not notifications are on.
 
 About a [statement](#statements), each step is told once, without the amount nor the reason of a
 disagreement. In a practice, a statement to answer is told to the members with `engage`, the rest to
@@ -273,8 +337,8 @@ place, else to the centre of its town. A mission with no position at all is list
 distance.
 
 Limits: 10 missions published or reopened and 20 direct proposals a day per practice, 30
-applications a day per person, 200 favourites, 60 messages an hour and 5 reports a day per person
-(`apps/web/src/server/locum/config.ts`).
+applications and 5 licence requests a day per person, 200 favourites, 60 messages an hour and 5
+reports a day per person (`apps/web/src/server/locum/config.ts`).
 
 ## Contracts
 
@@ -290,6 +354,13 @@ article R. 4127-275 makes their Ordre's own model compulsory, so the page links 
 sentence needs a new template version: a contract proposed with the former one must then be proposed
 again before anyone signs it, and a signed one never changes.
 
+**A student** has a template version of their own (`medecin-etudiant-2026-12`,
+`sage-femme-etudiant-2026-12`): in place of a registration it names the licence, the council that
+issued it and its last day, with an RPPS number only if there is one. It says that the replacement
+needs the authorisation of the council, which the replaced practitioner asks for: three months at
+most, renewable (L. 4131-2 and D. 4131-2 for doctors, L. 4151-6 and D. 4151-16 for midwives). The
+download of the dentists' Ordre holds its model for students too.
+
 | Status            | Next                                                                               |
 | ----------------- | ---------------------------------------------------------------------------------- |
 | `draft`           | the practice proposes it (a PDF, its SHA-256, a version) or gives it up (`void`)   |
@@ -299,24 +370,30 @@ again before anyone signs it, and a signed one never changes.
 | `signed_on_paper` | final too, unless one side says it was not signed                                  |
 
 - **The parties, days and place** are copied from the engagement and never typed. Each side types its
-  own address and council; the locum's make a new version. One contract at a time is open.
+  own address and council; the locum's make a new version. A student types an address only: the
+  council and the last day are those of the reviewed licence. One contract at a time is open.
 - **Reading** goes through `/api/pro/locum/contracts/{id}`, for the two sides only. The PDFs are in
   S3, encrypted under the platform key, and have no public address.
 - **Signing** is a simple electronic signature (eIDAS, article 25), not a qualified one, and either
-  side may sign on paper instead. It takes the verified claim of the page named in the contract, a
-  second factor checked in the last 15 minutes, the name as printed, and the hash of the document
-  read. The server makes the PDF again and compares the hash. `locum.contract_events` keeps the
-  person, the server's time, the hash, the template version and the name; the app cannot change or
-  delete a row. No IP address or browser is recorded. The last page of the signed PDF prints all of
-  it.
+  side may sign on paper instead. It takes the verified claim of the page named in the contract, or
+  for the student it names their approved licence, which must cover the last day for either side to
+  sign. It also takes a second factor checked in the last 15 minutes, the name as printed, and the
+  hash of the document read. The server makes the PDF again and compares the hash.
+  `locum.contract_events` keeps the person, the server's time, the hash, the template version and
+  the name; the app cannot change or delete a row. No IP address or browser is recorded. The last
+  page of the signed PDF prints all of it.
 - **The council of the Ordre**: each side prepares a message in its own mailbox and says when it
   sent the contract. Apercura sends nothing to a council and does not keep its address. The page
   asks for it before the first day and shows the legal limit, one month after signing (L. 4113-9).
   Until a side says it is done, `jobs:tick locum` notifies it twice: three days after signing, or
-  two days before the start when that is sooner, then three weeks after signing.
+  two days before the start when that is sooner, then three weeks after signing. A student is
+  registered with no council: the replaced practitioner alone sends the contract, whose message names
+  the licence, and is reminded.
 - **Cancelled engagement**: its contract stays readable, marked as ended; nothing new can be signed.
-- **Public generator**: the form is posted once to `/api/locum/contract` with a proof of work and 10
-  contracts an hour per client. The PDF comes back in the answer; nothing is stored or logged.
+- **Public generator**: for doctors and midwives it asks whether the locum is registered (the
+  default) or a student, whose licence then replaces the RPPS number. The form is posted once to
+  `/api/locum/contract` with a proof of work and 10 contracts an hour per client. The PDF comes back
+  in the answer; nothing is stored or logged.
 
 ## Statements
 
@@ -384,6 +461,9 @@ official texts, not legal advice. Add a rule only with its verified source.
   lists.
 - What was handed over goes with either: the access to the agenda is closed, the name is off the page
   and the notes are deleted, at once.
+- **A student's licence** goes with the account, its document at once. A refused or withdrawn
+  request is deleted with its document; a licence that ended is kept `LOCUM_RETENTION_MONTHS`, then
+  deleted, with the profile when nothing else lets the person replace.
 - **Practice closed**: its missions are withdrawn, the applications and proposals closed, its
   engagements that are not over cancelled, and the favourites on both sides deleted. A transferred
   practice keeps its missions; they are not offered again until its page has an owner with a
@@ -413,5 +493,4 @@ official texts, not legal advice. Add a rule only with its verified source.
 
 ## Not there yet
 
-Licences of students allowed to replace and countries other than France are in the
-[roadmap](../ROADMAP.md#locum-marketplace).
+Countries other than France are in the [roadmap](../ROADMAP.md#locum-marketplace).

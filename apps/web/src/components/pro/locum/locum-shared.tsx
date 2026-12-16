@@ -82,15 +82,38 @@ const KNOWN_ERRORS = [
 	"FAVOURITES_FULL",
 	"CONVERSATION_CLOSED",
 	"TOO_MANY_REQUESTS",
+	"STUDENTS_REFUSED",
+	"LICENCE_ENDS",
+	"LICENCE_PENDING",
+	"LICENCE_OVER",
+	"LICENCE_INVALID",
+	"BAD_DOCUMENT",
+	"PAGE_HELD",
 ] as const;
 
-/** The sentence of a refusal, or the generic one. */
+/** Civil days, as the replacement pages print them. */
+export function useCivilDate() {
+	const format = useFormatter();
+	const date = (iso: string, options: DateTimeFormatOptions) => {
+		const parsed = parseIsoDate(iso);
+		return parsed ? format.dateTime(noonOf(parsed), { timeZone: "UTC", ...options }) : iso;
+	};
+	return {
+		day: (iso: string) =>
+			date(iso, { weekday: "long", day: "numeric", month: "long", year: "numeric" }),
+		shortDay: (iso: string) => date(iso, { day: "numeric", month: "short", year: "numeric" }),
+	};
+}
+
+/** The sentence of a refusal, with the day it names when it has one (`CODE:day`), or the generic one. */
 export function useLocumError() {
 	const t = useTranslations("Locum.errors");
 	const tCommon = useTranslations("Agenda.common");
+	const { shortDay } = useCivilDate();
 	return (error: unknown): string => {
-		const code = KNOWN_ERRORS.find((known) => known === errorCode(error));
-		return code ? t(code) : tCommon("failed");
+		const [name, day = ""] = errorCode(error)?.split(":") ?? [];
+		const code = KNOWN_ERRORS.find((known) => known === name);
+		return code ? t(code, { date: shortDay(day) }) : tCommon("failed");
 	};
 }
 
@@ -109,11 +132,7 @@ interface Rated {
 export function useLocumText(labels: LocumLabels) {
 	const t = useTranslations("Locum.common");
 	const format = useFormatter();
-	const date = (iso: string, options: DateTimeFormatOptions) => {
-		const parsed = parseIsoDate(iso);
-		return parsed ? format.dateTime(noonOf(parsed), { timeZone: "UTC", ...options }) : iso;
-	};
-	const shortDay = (iso: string) => date(iso, { day: "numeric", month: "short", year: "numeric" });
+	const { day, shortDay } = useCivilDate();
 	const occupation = (slug: string) => labels[slug] ?? slug;
 	return {
 		occupation,
@@ -123,8 +142,7 @@ export function useLocumText(labels: LocumLabels) {
 			(town
 				? t("generatedTitle", { occupation: occupation(listingSlug), town })
 				: occupation(listingSlug)),
-		day: (iso: string) =>
-			date(iso, { weekday: "long", day: "numeric", month: "long", year: "numeric" }),
+		day,
 		shortDay,
 		period: (startsOn: string, endsOn: string) =>
 			startsOn === endsOn

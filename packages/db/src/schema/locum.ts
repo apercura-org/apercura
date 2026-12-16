@@ -85,7 +85,98 @@ const terms = () => ({
 	timeZone: text().notNull(),
 });
 
-/** A practitioner who takes replacements. Deleted with the account or when the page is lost. */
+/**
+ * A student's licence de remplacement, as they typed it and as an administrator reviewed it. An
+ * approved one lets them take replacements until its last day, without a page of the directory.
+ * One pending and one approved at most per person: a renewal waits beside the licence it renews.
+ */
+export const locumStudentLicences = locum.table(
+	"student_licences",
+	{
+		id: uuid().primaryKey().defaultRandom(),
+		userId: text()
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		/**
+		 * `pending`, `approved`, `refused`, `withdrawn`, `revoked`, `replaced` (by its renewal) or
+		 * `expired`. The last one follows from the last day: the job writes it, reads never wait for it.
+		 */
+		status: text().notNull().default("pending"),
+		firstName: text().notNull(),
+		lastName: text().notNull(),
+		professionCode: text().notNull(),
+		/** The profession, or the specialty for a doctor: the same listings as a page's. */
+		listingSlug: text().notNull(),
+		/** Department of the council that issued it (INSEE code). */
+		councilCode: text().notNull(),
+		/** Last civil day it is valid. */
+		expiresOn: date().notNull(),
+		rpps: text(),
+		/** Random object key (`licences/{random}`); the object is a platform-key ciphertext. */
+		storageKey: text().notNull(),
+		contentType: text().notNull(),
+		byteSize: integer().notNull(),
+		/** 30 days after the decision; the claim documents' job deletes the object after it. */
+		purgeAfter: timestamp({ withTimezone: true }),
+		purgedAt: timestamp({ withTimezone: true }),
+		decidedAt: timestamp({ withTimezone: true }),
+		/** User id of the administrator. Not a foreign key: the decision outlives their account. */
+		decidedBy: text(),
+		/** Why it was refused or revoked: the person reads it. */
+		reason: text(),
+		/** When it was approved; kept once it is replaced, revoked or expired. */
+		approvedAt: timestamp({ withTimezone: true }),
+		/** How and when the council confirmed it, as the administrator states it. */
+		councilChannel: text(),
+		councilConfirmedOn: date(),
+		/** When an approved licence stopped counting: replaced, revoked or expired. */
+		endedAt: timestamp({ withTimezone: true }),
+		/** When the person was told that its last day is near: once. */
+		remindedAt: timestamp({ withTimezone: true }),
+		createdAt: createdAt(),
+		updatedAt: updatedAt(),
+	},
+	(table) => [
+		uniqueIndex("student_licences_one_pending_uq")
+			.on(table.userId)
+			.where(sql`${table.status} = 'pending'`),
+		uniqueIndex("student_licences_one_approved_uq")
+			.on(table.userId)
+			.where(sql`${table.status} = 'approved'`),
+		index("student_licences_user_idx").on(table.userId),
+		index("student_licences_live_idx")
+			.on(table.status, table.expiresOn)
+			.where(sql`${table.status} in ('pending', 'approved')`),
+		index("student_licences_purge_idx")
+			.on(table.purgeAfter)
+			.where(sql`${table.purgedAt} is null and ${table.purgeAfter} is not null`),
+		check(
+			"student_licences_status_check",
+			sql`${table.status} in ('pending', 'approved', 'refused', 'withdrawn', 'revoked', 'replaced', 'expired')`,
+		),
+		check("student_licences_profession_check", sql`${table.professionCode} in ('10', '40', '50')`),
+		check("student_licences_rpps_check", sql`${table.rpps} ~ '^[0-9]{11}$'`),
+		check("student_licences_reason_check", sql`char_length(${table.reason}) <= 1000`),
+		check(
+			"student_licences_channel_check",
+			sql`${table.councilChannel} in ('phone', 'email', 'letter', 'online')`,
+		),
+		check(
+			"student_licences_decided_check",
+			sql`(${table.status} in ('pending', 'withdrawn')) = (${table.decidedAt} is null)`,
+		),
+		check(
+			"student_licences_approved_check",
+			sql`(${table.status} in ('approved', 'revoked', 'replaced', 'expired')) = (num_nonnulls(${table.approvedAt}, ${table.councilChannel}, ${table.councilConfirmedOn}) = 3)`,
+		),
+		check(
+			"student_licences_ended_check",
+			sql`(${table.status} in ('revoked', 'replaced', 'expired')) = (${table.endedAt} is not null)`,
+		),
+	],
+);
+
+/** Someone who takes replacements. Deleted with the account or when the page is lost. */
 export const locumProfiles = locum.table(
 	"profiles",
 	{
@@ -93,10 +184,12 @@ export const locumProfiles = locum.table(
 		userId: text()
 			.notNull()
 			.references(() => user.id, { onDelete: "cascade" }),
-		/** The claimed page: profession, specialty and name are read there, never typed. */
-		practitionerId: integer()
-			.notNull()
-			.references(() => practitioners.id, { onDelete: "cascade" }),
+		/**
+		 * What the person's right to replace comes from: `claimed_page`, or `student_licence` (their
+		 * row of `student_licences`). Name, profession and specialty are read there, never typed here.
+		 */
+		via: text().notNull().default("claimed_page"),
+		practitionerId: integer().references(() => practitioners.id, { onDelete: "cascade" }),
 		/** Town the distances are measured from. */
 		basePlaceId: integer().references(() => places.id, { onDelete: "set null" }),
 		travelRadiusKm: smallint().notNull().default(50),
@@ -124,6 +217,11 @@ export const locumProfiles = locum.table(
 			.where(sql`${table.matchedRevision} is distinct from ${table.revision}`),
 		index("profiles_practitioner_idx").on(table.practitionerId),
 		index("profiles_base_place_idx").on(table.basePlaceId),
+		check("profiles_via_check", sql`${table.via} in ('claimed_page', 'student_licence')`),
+		check(
+			"profiles_standing_check",
+			sql`(${table.via} = 'claimed_page') = (${table.practitionerId} is not null)`,
+		),
 		check("profiles_radius_check", sql`${table.travelRadiusKm} between 1 and 500`),
 		check("profiles_software_check", sql`cardinality(${table.software}) <= 10`),
 		check("profiles_presentation_check", sql`char_length(${table.presentation}) <= 1000`),
@@ -142,6 +240,8 @@ export const locumMissions = locum.table(
 		practitionerId: integer().references(() => practitioners.id, { onDelete: "set null" }),
 		siteId: integer().references(() => sites.id, { onDelete: "set null" }),
 		...terms(),
+		/** Whether a student with a licence may take it. Means nothing for nurses and physiotherapists. */
+		acceptsStudents: boolean().notNull().default(true),
 		/** `draft`, `open`, `filled`, `cancelled` or `expired`. */
 		status: text().notNull().default("draft"),
 		/** Bumped by every change: a decision names the revision it was taken on. */
@@ -256,6 +356,12 @@ export const locumEngagements = locum.table(
 		profileId: uuid().references(() => locumProfiles.id, { onDelete: "set null" }),
 		/** Names as printed on the day of the agreement. */
 		locumName: text().notNull(),
+		/**
+		 * For a student, their licence as it was that day: the department of the council that issued it
+		 * and its last day. Null for a locum with a page.
+		 */
+		studentCouncilCode: text(),
+		studentLicenceUntil: date(),
 		replacedName: text().notNull(),
 		organizationName: text().notNull(),
 		siteName: text(),
@@ -295,6 +401,10 @@ export const locumEngagements = locum.table(
 		check(
 			"engagements_status_check",
 			sql`${table.status} in ('confirmed', 'completed', 'cancelled')`,
+		),
+		check(
+			"engagements_student_check",
+			sql`(${table.studentCouncilCode} is null) = (${table.studentLicenceUntil} is null)`,
 		),
 		check("engagements_cancelled_by_check", sql`${table.cancelledBy} in ('practice', 'locum')`),
 		check(
@@ -494,15 +604,16 @@ export const locumFavouritePractices = locum.table(
 
 /**
  * Who a practice's fee notes are from: typed once by an owner or a practitioner of it. A locum's
- * are those of the practice that holds their own page. Erased as soon as that person leaves.
+ * are those of the practice that holds their own page, or their profile's while they are a student.
+ * Erased as soon as that person leaves.
  */
 export const locumBillingDetails = locum.table(
 	"billing_details",
 	{
 		id: uuid().primaryKey().defaultRandom(),
-		organizationId: text()
-			.notNull()
-			.references(() => organization.id, { onDelete: "cascade" }),
+		organizationId: text().references(() => organization.id, { onDelete: "cascade" }),
+		/** A student has no practice: the details are then their profile's. */
+		profileId: uuid().references(() => locumProfiles.id, { onDelete: "cascade" }),
 		name: text().notNull(),
 		/** "Entrepreneur individuel": the abbreviation "EI" is then printed after the name. */
 		soleTrader: boolean().notNull(),
@@ -520,6 +631,11 @@ export const locumBillingDetails = locum.table(
 	},
 	(table) => [
 		uniqueIndex("billing_details_organization_uq").on(table.organizationId),
+		uniqueIndex("billing_details_profile_uq").on(table.profileId),
+		check(
+			"billing_details_issuer_check",
+			sql`num_nonnulls(${table.organizationId}, ${table.profileId}) = 1`,
+		),
 		check("billing_details_siren_check", sql`${table.siren} ~ '^[0-9]{9}$'`),
 	],
 );

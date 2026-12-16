@@ -3279,7 +3279,8 @@
 				"date": "Datum",
 				"time": "Uhrzeit",
 				"patient": "Patient",
-				"replacement": "{practitioner} ist an diesem Tag abwesend. {locum} empfängt Sie."
+				"replacement": "{practitioner} ist an diesem Tag abwesend. {locum} empfängt Sie.",
+				"replacementStudent": "{name} studiert {profession, select, 10 {Medizin} 40 {Zahnmedizin} other {Hebammenkunde}}."
 			},
 			"reason": {
 				"heading": "Wofür ist der Termin?",
@@ -3712,7 +3713,8 @@
 				"share": "Teilen",
 				"adminContacts": "Kontaktanfragen",
 				"adminSection": "Verwaltung",
-				"structures": "Einrichtungen"
+				"structures": "Einrichtungen",
+				"adminLicences": "Vertretungslizenzen"
 			},
 			"practicesHeading": "Ihre Praxen",
 			"columns": {
@@ -3741,7 +3743,12 @@
 			"pageHeading": "Ihre Seite",
 			"pageSummary": "{views, plural, =0 {Keine Aufrufe} one {# Aufruf} other {# Aufrufe}} in den letzten 30 Tagen; Seite zu {score} % vollständig.",
 			"statsLink": "Statistiken und fehlende Angaben ansehen",
-			"shareLink": "Seite teilen: Link, QR-Code, Aushang"
+			"shareLink": "Seite teilen: Link, QR-Code, Aushang",
+			"licence": {
+				"heading": "In der Ausbildung, mit Vertretungslizenz?",
+				"body": "Studierende der Medizin, der Zahnmedizin und der Hebammenkunde können in Frankreich auch ohne Seite Vertretungen übernehmen, sobald ihre Lizenz geprüft ist.",
+				"link": "Meine Lizenz senden"
+			}
 		},
 		"roles": {
 			"owner": "Inhaber",
@@ -3935,6 +3942,55 @@
 				"Diese Einladung ist 48 Stunden gültig.",
 				"Sie haben das nicht erwartet? Ignorieren Sie diese E-Mail: Ohne Sie geschieht nichts."
 			]
+		},
+		"licenceApproved": {
+			"subject": "Ihre Vertretungslizenz ist genehmigt",
+			"title": "Ihre Vertretungslizenz ist genehmigt",
+			"body": [
+				"Guten Tag {name},",
+				"Der ausstellende Rat hat Ihre Lizenz bestätigt. Sie können sich bis einschließlich {until} auf Vertretungen bewerben.",
+				"Für jede Vertretung ist außerdem die Genehmigung des Rates nötig, die die vertretene Person beantragt."
+			],
+			"action": "Meine Lizenz öffnen"
+		},
+		"licenceRefused": {
+			"subject": "Ihre Vertretungslizenz wurde nicht genehmigt",
+			"title": "Ihre Vertretungslizenz wurde nicht genehmigt",
+			"body": [
+				"Guten Tag {name},",
+				"Angegebener Grund: {reason}",
+				"Sie können Ihre Anfrage in Ihrem Bereich korrigieren und erneut senden."
+			],
+			"action": "Meine Lizenz öffnen"
+		},
+		"licenceRevoked": {
+			"subject": "Ihre Vertretungslizenz zählt auf Apercura nicht mehr",
+			"title": "Ihre Vertretungslizenz zählt auf Apercura nicht mehr",
+			"body": [
+				"Guten Tag {name},",
+				"Angegebener Grund: {reason}",
+				"Sie können sich nicht mehr auf Vertretungen bewerben. Bereits bestätigte werden nicht abgesagt: Die andere Seite wurde informiert, klären Sie das weitere Vorgehen gemeinsam."
+			],
+			"action": "Meine Lizenz öffnen"
+		},
+		"licenceReminder": {
+			"subject": "Ihre Vertretungslizenz endet am {until}",
+			"title": "Ihre Vertretungslizenz endet am {until}",
+			"body": [
+				"Guten Tag {name},",
+				"Der letzte Tag Ihrer Lizenz ist der {until}. Danach können Sie sich nicht mehr auf Vertretungen bewerben.",
+				"Wenn Ihr Rat sie erneuert hat, senden Sie die neue: Die aktuelle gilt weiter, bis die neue genehmigt ist."
+			],
+			"action": "Meine Lizenz öffnen"
+		},
+		"adminLicences": {
+			"subject": "{count, plural, one {# Vertretungslizenz zu prüfen} other {# Vertretungslizenzen zu prüfen}}",
+			"title": "{count, plural, one {Eine Vertretungslizenz wartet auf eine Entscheidung} other {# Vertretungslizenzen warten auf eine Entscheidung}}",
+			"body": [
+				"{count, plural, one {Eine Lizenz wurde} other {# Lizenzen wurden}} seit der letzten Benachrichtigung zur Prüfung eingereicht.",
+				"Die Einzelheiten stehen in der Warteschlange des Bereichs für Gesundheitsfachkräfte, hinter Ihrem zweiten Faktor."
+			],
+			"action": "Lizenzen öffnen"
 		}
 	},
 	"Profile": {
@@ -4524,7 +4580,8 @@
 		"replaced": "Vertretung durch <who>{name}</who>.",
 		"replacedDay": "Vertretung durch <who>{name}</who> am {from}.",
 		"replacedDates": "Vertretung durch <who>{name}</who> vom {from} bis {until}.",
-		"replacedSome": "Vertretung durch <who>{name}</who> an einigen Tagen, vom {from} bis {until}."
+		"replacedSome": "Vertretung durch <who>{name}</who> an einigen Tagen, vom {from} bis {until}.",
+		"replacedByStudent": "{name} studiert {profession, select, 10 {Medizin} 40 {Zahnmedizin} other {Hebammenkunde}}."
 	},
 	"PracticeSite": {
 		"skip": "Zum Inhalt",
@@ -4829,6 +4886,90 @@
 				"contacted": "Als kontaktiert markieren",
 				"closed": "Abschließen"
 			}
+		},
+		"licences": {
+			"metaTitle": "Vertretungslizenzen · Verwaltung · Apercura",
+			"title": "Vertretungslizenzen",
+			"lead": "Von Studierenden gesendete Vertretungslizenzen, die ältesten zuerst. Jede wird mit ihrem Dokument verglichen und von ihrem Rat bestätigt.",
+			"pendingHeading": "{count, plural, =0 {Keine Lizenz wartet} one {# Lizenz wartet} other {# Lizenzen warten}}",
+			"approvedHeading": "{count, plural, one {# genehmigte Lizenz} other {# genehmigte Lizenzen}}",
+			"emptyTitle": "Nichts zu prüfen",
+			"emptyBody": "Zur Prüfung gesendete Lizenzen erscheinen hier.",
+			"columns": {
+				"person": "Person",
+				"council": "Rat",
+				"expiresOn": "Letzter Tag",
+				"sent": "Gesendet"
+			}
+		},
+		"licence": {
+			"metaTitle": "Vertretungslizenz · Verwaltung · Apercura",
+			"title": "Lizenz von {name}",
+			"back": "Zurück zu den Lizenzen",
+			"typed": "Angaben der Person",
+			"fields": {
+				"empty": "Nicht angegeben",
+				"status": "Status",
+				"firstName": "Vorname",
+				"lastName": "Nachname",
+				"occupation": "Beruf und Fachgebiet",
+				"council": "Ausstellender Rat",
+				"expiresOn": "Letzter Tag",
+				"rpps": "RPPS-Nummer",
+				"sent": "Gesendet am",
+				"account": "E-Mail-Adresse des Kontos",
+				"accountCreated": "Konto erstellt am",
+				"check": "Vom Rat bestätigt",
+				"reason": "Angegebener Grund"
+			},
+			"status": {
+				"pending": "Wartet",
+				"approved": "Genehmigt",
+				"refused": "Abgelehnt",
+				"withdrawn": "Zurückgezogen",
+				"revoked": "Widerrufen",
+				"replaced": "Durch die Erneuerung ersetzt",
+				"expired": "Abgelaufen"
+			},
+			"checked": "{channel}, am {date}",
+			"channels": {
+				"phone": "Telefonisch",
+				"email": "Per E-Mail",
+				"letter": "Per Brief",
+				"online": "Über einen Onlinedienst des Rates"
+			},
+			"renews": "Dies ist eine Erneuerung: Die aktuelle Lizenz gilt bis {date} oder bis Sie diese genehmigen.",
+			"document": "Das Dokument",
+			"purged": "Das Dokument wurde gelöscht.",
+			"openDocument": "Lizenz öffnen",
+			"newTab": "öffnet in einem neuen Tab",
+			"auditNote": "Das Öffnen des Dokuments entschlüsselt es und wird mit Ihrem Konto und der Uhrzeit im Prüfprotokoll erfasst.",
+			"decisionTitle": "Entscheidung",
+			"decisionLead": "Mit der Genehmigung kann diese Person bis zum letzten Tag der Lizenz Vertretungen übernehmen. Bei einer Ablehnung erhält sie den Grund. Kontaktieren Sie den Rat über eine selbst gefundene Adresse oder Nummer, nie über eine von der Person angegebene.",
+			"own": "Das ist Ihre eigene Lizenz: Eine andere Person aus der Verwaltung entscheidet.",
+			"frozen": "Dieses Konto ist gesperrt: Die Lizenz kann nicht genehmigt werden.",
+			"over": "Der letzte Tag dieser Lizenz ist vorbei: Sie kann nicht genehmigt werden.",
+			"decision": "Entscheidung",
+			"approve": "Lizenz genehmigen",
+			"refuse": "Lizenz ablehnen",
+			"documentCheck": "Name, Beruf und Daten stimmen mit dem Dokument überein",
+			"councilCheck": "Der ausstellende Rat hat sie mir bestätigt",
+			"checkRequired": "Erst ankreuzen, wenn es geprüft ist.",
+			"choose": "Auswählen",
+			"channel": "Art der Bestätigung",
+			"channelRequired": "Wählen Sie, wie der Rat bestätigt hat.",
+			"confirmedOn": "Tag der Bestätigung",
+			"confirmedOnRequired": "Geben Sie den Tag der Bestätigung ein, spätestens heute.",
+			"reason": "Grund (geht an die Person)",
+			"reasonHint": "Beschreiben Sie einfach, was fehlt oder falsch ist.",
+			"reasonInvalid": "Geben Sie in wenigen Worten einen Grund an.",
+			"approveAction": "Genehmigen",
+			"refuseAction": "Ablehnen",
+			"revokeTitle": "Widerrufen",
+			"revokeLead": "Für eine vom Rat entzogene oder irrtümlich genehmigte Lizenz. Die Person kann sich nicht mehr bewerben; ihre bestätigten Vertretungen bleiben bestehen, und jeweils beide Seiten werden informiert.",
+			"revokeAction": "Lizenz widerrufen",
+			"decisionFailed": "Die Entscheidung konnte nicht gespeichert werden. Laden Sie die Seite neu und versuchen Sie es erneut.",
+			"saving": "Wird gespeichert"
 		}
 	},
 	"Gdpr": {
@@ -5471,11 +5612,12 @@
 		"hub": {
 			"metaTitle": "Vertretungen",
 			"title": "Vertretungen",
-			"lead": "Vertreten Sie eine Kollegin oder einen Kollegen, oder finden Sie jemanden, der Sie vertritt. Kostenlos, zwischen Fachkräften mit geprüfter Seite.",
+			"lead": "Vertreten Sie eine Kollegin oder einen Kollegen, oder finden Sie jemanden, der Sie vertritt. Kostenlos, zwischen Fachkräften mit geprüfter Seite und Studierenden mit geprüfter Lizenz.",
 			"notEligible": {
-				"title": "Für Ihre Seite nicht verfügbar",
-				"body": "Vertretungen stehen Ärzten, Zahnärzten, Hebammen, Pflegefachkräften und Physiotherapeuten in Frankreich offen, deren Seite geprüft und online ist.",
-				"action": "Zurück zu Ihrem Bereich"
+				"title": "Für Ihr Konto noch nicht verfügbar",
+				"body": "Vertretungen stehen Ärzten, Zahnärzten, Hebammen, Pflegefachkräften und Physiotherapeuten in Frankreich offen, deren Seite geprüft und online ist, sowie Studierenden der Medizin, der Zahnmedizin und der Hebammenkunde mit einer Vertretungslizenz (licence de remplacement).",
+				"action": "Zurück zu Ihrem Bereich",
+				"licence": "Ich habe eine Vertretungslizenz"
 			},
 			"sidesLabel": "Ihre zwei Rollen",
 			"shown": "Angezeigt",
@@ -5500,7 +5642,9 @@
 				"inactive": "Ihr Vertretungsprofil ist nicht aktiv. Damit sehen Sie die angebotenen Einsätze und können sich bewerben.",
 				"editProfile": "Vertretungsprofil bearbeiten",
 				"activate": "Vertretungsprofil aktivieren",
-				"availability": "Verfügbare Tage angeben"
+				"availability": "Verfügbare Tage angeben",
+				"noStanding": "Sie können derzeit keine neuen Vertretungen übernehmen: Ihre Seite oder Ihre Lizenz erlaubt es nicht mehr. Was Sie bereits vereinbart haben, bleibt hier.",
+				"licence": "Ihre Vertretungslizenz"
 			},
 			"statements": "Abrechnungen und Honorarnoten",
 			"tabsLabel": "Vertretungen",
@@ -5518,7 +5662,8 @@
 			"title": "Ihr Vertretungsprofil",
 			"lead": "Es wird nicht veröffentlicht. Eine Praxis sieht Ihren Ausgangsort, Ihre Software und Ihre Vorstellung, wenn Sie sich auf einen ihrer Einsätze bewerben: mit Ihrer Bewerbung und auch danach, selbst wenn sie abgeschlossen oder zurückgezogen ist. Wenn Sie sich von Praxen finden lassen, sehen jene mit einem Einsatz in Ihrer Entfernung Ihren Ausgangsort und Ihre Software. Sonst sieht sie niemand.",
 			"fromPage": "Ihr Name und Ihr Beruf stammen von Ihrer Apercura-Seite.",
-			"back": "Zurück zu den Vertretungen"
+			"back": "Zurück zu den Vertretungen",
+			"fromLicence": "Ihr Name und Ihr Beruf stammen aus Ihrer genehmigten Vertretungslizenz."
 		},
 		"newMission": {
 			"metaTitle": "Vertretung anbieten",
@@ -5544,9 +5689,9 @@
 			"locumLead": "Was Sie vereinbart haben, und wie Sie einander erreichen."
 		},
 		"errors": {
-			"NOT_ELIGIBLE": "Ihre Seite erlaubt derzeit keine Vertretungen. Sie muss geprüft und online sein und zu einem der fünf betroffenen Berufe gehören.",
+			"NOT_ELIGIBLE": "Sie können derzeit keine Vertretungen übernehmen: Dafür braucht es eine geprüfte Seite, die online ist und zu einem der fünf betroffenen Berufe gehört, oder eine genehmigte Vertretungslizenz.",
 			"PRACTICE_NOT_ELIGIBLE": "Die Seite der Praxis erlaubt derzeit keine Vertretungen. Sie muss geprüft und online sein.",
-			"LOCUM_NOT_ELIGIBLE": "Diese Person kann keine Vertretungen mehr übernehmen: Ihre Seite oder ihr Profil ist nicht mehr aktiv.",
+			"LOCUM_NOT_ELIGIBLE": "Diese Person kann keine Vertretungen mehr übernehmen: Ihre Seite, ihre Lizenz oder ihr Profil ist nicht mehr aktiv.",
 			"PROFILE_REQUIRED": "Aktivieren Sie zuerst Ihr Vertretungsprofil.",
 			"UNKNOWN_SITE": "Dieser Ort gehört nicht mehr zu den sichtbaren Orten der Fachkraft. Wählen Sie einen anderen.",
 			"SITE_NOT_LOCATED": "Dieser Ort hat keine verwendbare Adresse. Berichtigen Sie sie auf der Seite, oder wählen Sie einen anderen Ort.",
@@ -5567,7 +5712,14 @@
 			"PROPOSAL_CLOSED": "Diese Anfrage ist beendet: Sie wurde beantwortet, oder die Frist ist vorbei.",
 			"PROPOSAL_LIMIT": "Ihre Praxis kann 20 direkte Anfragen am Tag senden, und diese würden darüber liegen. Wählen Sie weniger Personen, oder versuchen Sie es morgen wieder.",
 			"FAVOURITES_FULL": "Ihre Liste ist voll. Entfernen Sie jemanden, und versuchen Sie es erneut.",
-			"CONVERSATION_CLOSED": "Diese Unterhaltung ist geschlossen: Niemand kann mehr darin schreiben."
+			"CONVERSATION_CLOSED": "Diese Unterhaltung ist geschlossen: Niemand kann mehr darin schreiben.",
+			"STUDENTS_REFUSED": "Die Praxis nimmt für diesen Einsatz keine Studierenden an.",
+			"LICENCE_ENDS": "Die Vertretungslizenz gilt bis {date}: Sie deckt nicht alle Tage dieses Einsatzes ab. Es wurde nichts gesendet oder bestätigt.",
+			"LICENCE_PENDING": "Eine von Ihnen gesendete Lizenz wartet bereits auf eine Antwort.",
+			"LICENCE_OVER": "Der letzte Tag dieser Lizenz ist vorbei.",
+			"LICENCE_INVALID": "Das Fachgebiet, der Rat oder der letzte Tag kann nicht stimmen. Prüfen Sie die Angaben und senden Sie sie erneut.",
+			"BAD_DOCUMENT": "Dieses Dokument ist nicht lesbar. Senden Sie eine PDF-, JPEG-, PNG- oder WebP-Datei von höchstens 10 MB.",
+			"PAGE_HELD": "Mit Ihrer geprüften Seite können Sie bereits Vertretungen übernehmen: Eine Lizenz ist nicht nötig."
 		},
 		"common": {
 			"generatedTitle": "{occupation}, {town}",
@@ -5707,7 +5859,12 @@
 			"publishHint": "Nach der Veröffentlichung sehen ihn Fachkräfte desselben Berufs mit aktivem Vertretungsprofil, mit dem Namen der vertretenen Person.",
 			"save": "Änderungen speichern",
 			"saving": "Wird gespeichert",
-			"close": "Schließen, ohne zu speichern"
+			"close": "Schließen, ohne zu speichern",
+			"students": {
+				"heading": "Studierende",
+				"hint": "Studierende, deren Vertretungslizenz bei dem Rat geprüft wurde, der sie ausgestellt hat. Vor Ihrer Antwort lesen Sie immer, dass die Person in der Ausbildung ist, und den letzten Tag der Lizenz.",
+				"accept": "Studierende mit einer Vertretungslizenz können sich bewerben"
+			}
 		},
 		"facts": {
 			"heading": "Die Vertretung",
@@ -5725,7 +5882,10 @@
 			"onCall": "Bereitschaftsdienst",
 			"yes": "Ja",
 			"no": "Nein",
-			"days": "{count, plural, one {# Tag} other {# Tage}}"
+			"days": "{count, plural, one {# Tag} other {# Tage}}",
+			"students": "Studierende",
+			"studentsYes": "Willkommen, mit einer für alle Tage gültigen Lizenz",
+			"studentsNo": "Für diesen Einsatz nicht angenommen"
 		},
 		"search": {
 			"town": "Im Umkreis von",
@@ -5758,7 +5918,9 @@
 			"refusal": {
 				"own_practice": "Ihre Praxis",
 				"profession": "Anderer Beruf",
-				"specialty": "Anderes Fachgebiet"
+				"specialty": "Anderes Fachgebiet",
+				"students": "Keine Studierenden",
+				"licence": "Endet nach Ihrer Lizenz"
 			},
 			"noDistance": "Nicht bekannt",
 			"km": "{km} km"
@@ -5877,7 +6039,9 @@
 			"refusal": {
 				"own_practice": "Dieser Einsatz wird von Ihrer eigenen Praxis angeboten: Sie können sich nicht bewerben.",
 				"profession": "Dieser Einsatz ist für einen anderen Beruf.",
-				"specialty": "Dieser Einsatz ist für ein anderes Fachgebiet: Sie können sich nicht bewerben."
+				"specialty": "Dieser Einsatz ist für ein anderes Fachgebiet: Sie können sich nicht bewerben.",
+				"students": "Die Praxis nimmt für diesen Einsatz keine Studierenden an.",
+				"licence": "Ihre Lizenz gilt bis {date}: Sie deckt nicht alle Tage dieses Einsatzes ab, daher können Sie sich nicht bewerben."
 			},
 			"message": "Nachricht an die Praxis",
 			"messageHint": "Freiwillig. Niemals Patientendaten.",
@@ -5885,7 +6049,8 @@
 			"shared": "Die Praxis sieht Ihren Namen, Ihre Seite, Ihren Ausgangsort, Ihre Software, Ihre Vorstellung und Ihre Nachricht. Ihre E-Mail-Adresse und Ihre Telefonnummer sieht sie nur, wenn sie Sie annimmt.",
 			"submit": "Meine Bewerbung senden",
 			"sending": "Wird gesendet",
-			"sent": "Ihre Bewerbung ist gesendet. Die Antwort erscheint hier."
+			"sent": "Ihre Bewerbung ist gesendet. Die Antwort erscheint hier.",
+			"sharedStudent": "Die Praxis sieht Ihren Namen, dass Sie in der Ausbildung sind, den letzten Tag Ihrer Lizenz und den Rat, der sie ausgestellt hat, Ihren Ausgangsort, Ihre Software, Ihre Vorstellung und Ihre Nachricht. Die Lizenz selbst sieht sie nie. Ihre E-Mail-Adresse und Ihre Telefonnummer sieht sie nur, wenn sie Sie annimmt."
 		},
 		"engagement": {
 			"stateLabel": "Stand der Vertretung",
@@ -5923,7 +6088,11 @@
 				"confirm": "Vertretung absagen"
 			},
 			"handoverPractice": "Übergabe: öffentliche Seite, Terminkalender, praktische Notizen",
-			"handoverLocum": "Übergabe: Ihr Name, der Terminkalender, die Notizen der Praxis"
+			"handoverLocum": "Übergabe: Ihr Name, der Terminkalender, die Notizen der Praxis",
+			"licenceEnded": {
+				"title": "Die Vertretungslizenz deckt diese Vertretung nicht mehr ab",
+				"body": "Die Vertretung wird nicht automatisch abgesagt. Eine erneuerte Lizenz deckt sie wieder ab, sobald sie hier genehmigt ist. Andernfalls klären Sie gemeinsam das weitere Vorgehen mit dem Rat, der die Genehmigung erteilt hat, und sagen Sie sie unten ab, wenn sie nicht stattfinden kann."
+			}
 		},
 		"forYou": {
 			"intro": "Einsätze in Ihrer Entfernung, an Tagen, die Sie noch nicht vergeben haben: die frühesten zuerst, dann die nächstgelegenen. Niemand kann für einen vorderen Platz bezahlen.",
@@ -6411,6 +6580,104 @@
 					"hint": "In Frankreich meldet Honorare über {amount} im Jahr an dieselbe Person, wer sie zahlt (DAS2; BOI-BIC-DECLA-30-70-20, § 140). Die Meldung zählt die im Jahr geleisteten Zahlungen, auch die außerhalb von Apercura. Diese Zahlen sind eine Hilfe, keine Erklärung."
 				}
 			}
+		},
+		"student": {
+			"valid": "In der Ausbildung, Vertretungslizenz gültig bis {date}, ausgestellt vom Departementsrat der Kammer ({council}).",
+			"ended": "In der Ausbildung, Vertretungslizenz nicht mehr gültig. Sie wurde vom Departementsrat der Kammer ({council}) bis {date} ausgestellt."
+		},
+		"licence": {
+			"metaTitle": "Vertretungslizenz für Studierende",
+			"title": "Ihre Vertretungslizenz",
+			"lead": "Für Studierende der Medizin, der Zahnmedizin und der Hebammenkunde, denen ihr Rat eine Lizenz („licence de remplacement“) ausgestellt hat. Sobald sie genehmigt ist, können Sie sich bis zu ihrem letzten Tag auf Vertretungen bewerben.",
+			"pageHeld": {
+				"title": "Keine Lizenz nötig",
+				"body": "Mit Ihrer geprüften Seite können Sie bereits Vertretungen übernehmen.",
+				"action": "Vertretungen öffnen"
+			},
+			"facts": {
+				"name": "Name",
+				"occupation": "Beruf",
+				"council": "Ausstellender Rat",
+				"expiresOn": "Letzter Tag",
+				"rpps": "RPPS-Nummer",
+				"notGiven": "Nicht angegeben"
+			},
+			"approved": {
+				"heading": "Genehmigte Lizenz",
+				"body": "Sie können bis einschließlich {date} Vertretungen übernehmen.",
+				"seen": "Die Praxen, bei denen Sie sich bewerben, lesen, dass Sie in der Ausbildung sind, den letzten Tag Ihrer Lizenz und den ausstellenden Rat. Für jede Vertretung ist außerdem die Genehmigung des Rates nötig, die die vertretene Person beantragt.",
+				"action": "Vertretungen ansehen"
+			},
+			"pending": {
+				"heading": "Lizenz in Prüfung",
+				"title": "Ihre Anfrage ist eingegangen",
+				"body": "Gesendet am {date}. Eine Person aus der Verwaltung vergleicht die Angaben mit dem Dokument und fragt beim ausstellenden Rat nach. Die Antwort erhalten Sie per E-Mail.",
+				"renewal": "Bis dahin gilt Ihre aktuelle Lizenz weiter, bis {date}."
+			},
+			"withdraw": {
+				"action": "Anfrage zurückziehen",
+				"pending": "Wird zurückgezogen",
+				"title": "Diese Anfrage zurückziehen?",
+				"body": "Niemand wird sie prüfen, und das Dokument wird gelöscht. Danach können Sie eine neue senden.",
+				"confirm": "Anfrage zurückziehen"
+			},
+			"ended": {
+				"refused": {
+					"title": "Ihre Lizenz wurde nicht genehmigt",
+					"body": "Sie können Ihre Anfrage korrigieren und unten erneut senden."
+				},
+				"revoked": {
+					"title": "Ihre Lizenz zählt nicht mehr",
+					"body": "Sie können sich nicht mehr auf Vertretungen bewerben. Bereits bestätigte werden nicht abgesagt: Beide Seiten wurden informiert."
+				},
+				"expired": {
+					"title": "Ihre Lizenz ist abgelaufen",
+					"body": "Ihr letzter Tag war der {date}. Senden Sie die erneuerte Lizenz, um wieder Vertretungen zu übernehmen."
+				},
+				"reason": "Angegebener Grund: {reason}"
+			},
+			"disabled": {
+				"title": "Hier kann keine Lizenz gesendet werden",
+				"body": "Diese Apercura-Instanz nimmt keine Dokumente entgegen, daher kann hier keine Lizenz geprüft werden."
+			},
+			"handling": {
+				"heading": "Was damit geschieht",
+				"review": "Eine Person aus der Verwaltung dieser Website liest die Lizenz und lässt sie vom ausstellenden Rat bestätigen. Keine Lizenz wird automatisch genehmigt.",
+				"document": "Das Dokument wird verschlüsselt und 30 Tage nach der Entscheidung gelöscht, oder sobald Sie die Anfrage zurückziehen oder Ihr Konto löschen.",
+				"practices": "Praxen sehen das Dokument nie: nur Ihren Namen, dass Sie in der Ausbildung sind, den letzten Tag und den Rat."
+			},
+			"form": {
+				"heading": "Lizenz senden",
+				"intro": "Übertragen Sie, was auf der Lizenz steht.",
+				"renewHeading": "Lizenz erneuern",
+				"renewIntro": "Senden Sie die neue Lizenz, sobald Sie sie haben: Die aktuelle gilt weiter, bis die neue genehmigt ist, oder bis zu ihrem letzten Tag.",
+				"profession": "Beruf",
+				"choose": "Auswählen",
+				"professionInvalid": "Wählen Sie den Beruf der Lizenz.",
+				"registeredOnly": "In diesem Beruf darf nur vertreten, wer bei der Kammer eingetragen ist",
+				"specialty": "Fachgebiet der Lizenz",
+				"specialtyHint": "Allgemeinmedizin oder das auf der Lizenz genannte Fachgebiet.",
+				"specialtyInvalid": "Wählen Sie das Fachgebiet der Lizenz.",
+				"firstName": "Vorname",
+				"lastName": "Nachname",
+				"nameInvalid": "Geben Sie ihn wie auf der Lizenz gedruckt ein, nur Text.",
+				"council": "Ausstellender Rat",
+				"councilHint": "Das Departement des Rates der Kammer (Ordre).",
+				"councilInvalid": "Wählen Sie den Rat, der die Lizenz ausgestellt hat.",
+				"expiresOn": "Letzter Tag der Lizenz",
+				"expiresOnHint": "Der letzte Tag, an dem sie gilt.",
+				"expiresOnInvalid": "Geben Sie den letzten Tag ein, heute oder später.",
+				"rpps": "RPPS-Nummer (optional)",
+				"rppsHint": "11 Ziffern, falls Sie bereits eine haben.",
+				"rppsInvalid": "Das ist keine RPPS-Nummer. Prüfen Sie die 11 Ziffern oder lassen Sie das Feld leer.",
+				"file": "Die Lizenz",
+				"fileChoose": "Datei wählen",
+				"fileChange": "Andere Datei wählen",
+				"fileHint": "PDF, JPEG, PNG oder WebP, höchstens 10 MB. Nur die Lizenz: kein Ausweisdokument.",
+				"fileInvalid": "Wählen Sie die Datei der Lizenz.",
+				"submit": "Zur Prüfung senden",
+				"sending": "Wird gesendet"
+			}
 		}
 	},
 	"LocumHandover": {
@@ -6448,6 +6715,7 @@
 		"consent": {
 			"heading": "Ihr Name auf der öffentlichen Seite",
 			"lead": "Wenn Sie zustimmen, kann die Praxis auf der Seite von {name} angeben, dass Sie die Vertretung übernehmen, mit den Daten und einem Link zu Ihrer Seite, wenn sie online ist. Patienten lesen es auch vor der Terminbuchung.",
+			"student": "Die Seite sagt auch, dass Sie studieren.",
 			"label": "Ich stimme zu, dass mein Name angezeigt wird",
 			"hint": "Sie können Ihre Meinung jederzeit ändern: Ihr Name wird sofort entfernt.",
 			"printed": "Ihr Name steht bei diesen Tagen:",
@@ -6463,6 +6731,7 @@
 			"state": {
 				"none": "Kein Zugriff ist offen.",
 				"open": "Offen",
+				"closed": "Geschlossen: Lizenz",
 				"planned": "Geplant"
 			},
 			"window": "Vom {from} bis einschließlich {until}.",
@@ -6483,7 +6752,9 @@
 			},
 			"openAgenda": "Terminkalender öffnen",
 			"locumRule": "Sie lesen dort Gesundheitsdaten: Sehen Sie nur an, was für die Behandlungen des Tages nötig ist. Jeder Lesezugriff steht im Zugriffsprotokoll der Praxis.",
-			"locumNone": "Die Praxis hat Ihnen ihren Terminkalender nicht geöffnet."
+			"locumNone": "Die Praxis hat Ihnen ihren Terminkalender nicht geöffnet.",
+			"licenceEnded": "Die Lizenz der studierenden Person gilt nicht mehr: Ihr Zugang zum Terminkalender ist geschlossen, obwohl die Vertretung bestätigt bleibt. Er öffnet sich wieder, wenn eine erneuerte Lizenz genehmigt wird.",
+			"locumLicenceEnded": "Ihre Lizenz gilt nicht mehr: Der Terminkalender ist für Sie geschlossen. Er öffnet sich wieder, wenn eine erneuerte Lizenz genehmigt wird."
 		},
 		"appointments": {
 			"heading": "Bereits vereinbarte Termine",
@@ -6600,7 +6871,13 @@
 			"nurseContract": "Ein schriftlicher Vertrag ist Pflicht, wenn die Vertretung länger als 24 Stunden dauert oder kürzer ist, sich aber wiederholt. Beide Pflegefachkräfte übermitteln ihn ihrem Departementsrat.",
 			"nurseFund": "Die Vertretung reicht ihre Unterlagen vor dem Beginn bei ihrer Krankenkasse (caisse) ein.",
 			"physioCouncil": "Der vertretene Physiotherapeut informiert vorab den Departementsrat seiner Kammer (Ordre). Er stellt während der Vertretung jede Behandlung ein.",
-			"physioContract": "Der schriftliche Vertrag wird dem Rat innerhalb eines Monats nach der Unterzeichnung übermittelt. Die Kammer bittet darum, ihn vor dem Beginn zu erhalten."
+			"physioContract": "Der schriftliche Vertrag wird dem Rat innerhalb eines Monats nach der Unterzeichnung übermittelt. Die Kammer bittet darum, ihn vor dem Beginn zu erhalten.",
+			"doctorStudentAuthorisation": "Die Vertretung ist in der Ausbildung: Der vertretene Arzt beantragt zuerst die Genehmigung seines Departementsrats der Kammer (Ordre). Sie gilt für diese Vertretung, höchstens drei Monate, und kann erneuert werden.",
+			"doctorStudentLicence": "Die Vertretungslizenz allein genügt nicht: Ohne diese Genehmigung darf die Person nicht vertreten.",
+			"dentistStudentAuthorisation": "Die Vertretung ist in der Ausbildung: Der vertretene Zahnarzt beantragt zuerst die Genehmigung des Departementsrats der Kammer (Ordre) an seinem Praxisort. Sie gilt für diese Vertretung, höchstens drei Monate, und kann erneuert werden.",
+			"midwifeStudentAuthorisation": "Die Vertretung ist in der Ausbildung: Die vertretene Hebamme beantragt zuerst die Genehmigung des Departementsrats der Kammer (Ordre) am Ort der Vertretung. Sie gilt für diese Vertretung, höchstens drei Monate, und kann erneuert werden.",
+			"nurseRegisteredOnly": "Eine Pflegefachkraft wird von einer Kollegin oder einem Kollegen mit Eintrag bei der Kammer (Ordre) vertreten. Die Berufsregeln sehen keine Lizenz für Studierende vor: Wer noch in der Ausbildung ist, darf nicht vertreten.",
+			"physioRegisteredOnly": "Ein Physiotherapeut wird von einer Kollegin oder einem Kollegen mit Eintrag bei der Kammer (Ordre) vertreten. Die Berufsregeln sehen keine Lizenz für Studierende vor: Wer noch in der Ausbildung ist, darf nicht vertreten."
 		}
 	},
 	"LocumContract": {
@@ -6608,6 +6885,7 @@
 			"byPractice": "Die vertretene Person",
 			"byLocum": "Die Vertretung",
 			"address": "Berufsadresse",
+			"studentAddress": "Ihre Adresse",
 			"council": "Rat der Kammer (Ordre), bei dem Sie eingetragen sind",
 			"councilHint": "Zum Beispiel: Conseil départemental du Rhône.",
 			"reasonLegend": "Grund der Vertretung",
@@ -6690,6 +6968,19 @@
 				"rpps": "RPPS-Nummer",
 				"address": "Berufsadresse",
 				"council": "Rat der Kammer (Ordre)"
+			},
+			"quality": "Die vertretende Person ist",
+			"qualities": {
+				"registered": "bei der Kammer eingetragen",
+				"student": "im Studium, mit einer Vertretungslizenz"
+			},
+			"student": {
+				"rpps": "RPPS-Nummer (freiwillig)",
+				"address": "Adresse",
+				"council": "Rat, der die Lizenz ausgestellt hat",
+				"until": "Letzter Tag der Lizenz",
+				"untilHint": "Wird im Vertrag gedruckt. Leer gelassen, bleibt er zu ergänzen.",
+				"untilShort": "Die Lizenz muss den letzten Tag der Vertretung abdecken."
 			},
 			"daysLegend": "Ort und Tage",
 			"place": "Ort der Vertretung",
@@ -6803,6 +7094,7 @@
 			"details": {
 				"heading": "Ihre Angaben im Vertrag",
 				"missing": "Ihre Adresse und Ihr Rat stehen im Vertrag. Niemand kann ihn unterschreiben, bevor Sie beides angeben.",
+				"missingStudent": "Ihre Adresse steht im Vertrag. Niemand kann ihn unterschreiben, bevor Sie sie angeben. Ihre Lizenz und Ihr Rat stehen schon darin.",
 				"correct": "Eine Korrektur erzeugt eine neue Fassung: Eine bereits geleistete Unterschrift gilt nicht mehr.",
 				"submit": "In den Vertrag übernehmen",
 				"done": "Eine neue Fassung mit Ihren Angaben liegt bereit."
@@ -6823,6 +7115,7 @@
 				"done": "Ihre Unterschrift ist gespeichert.",
 				"waiting": "Sie haben unterschrieben. Die andere Unterschrift fehlt noch.",
 				"incompletePractice": "Die Vertretung muss zuerst ihre Adresse und ihren Rat angeben. Sie werden über die neue Fassung zur Unterschrift benachrichtigt.",
+				"incompleteStudent": "Die studierende Person muss zuerst ihre Adresse ergänzen. Sie werden über die neue Fassung zum Unterschreiben benachrichtigt.",
 				"incompleteLocum": "Ergänzen Sie zuerst oben Ihre Angaben: Daraus entsteht die Fassung zum Unterschreiben.",
 				"notYou": "Hier kann nur {name} unterschreiben, mit dem eigenen Konto."
 			},
@@ -6872,6 +7165,10 @@
 					"60": "Beide Pflegefachkräfte senden den Vertrag an den Departementsrat, bei dem sie eingetragen sind. Wir senden ihn nie für Sie.",
 					"70": "Die vertretene physiotherapeutische Fachkraft teilt ihrem Departementsrat zuerst mit, wer sie wann vertritt. Danach geht der Vertrag an den Rat. Wir senden ihn nie für Sie."
 				},
+				"student": {
+					"practice": "Die vertretende Person studiert noch: Diese Vertretung braucht auch die Genehmigung des Rates, die Sie beantragen. Der Vertrag ersetzt sie nicht.",
+					"locum": "Im Studium sind Sie bei keinem Rat eingetragen: Die vertretene Person sendet den Vertrag an ihren Rat."
+				},
 				"before": "Senden Sie ihn vor dem ersten Tag, dem {date}.",
 				"deadline": "Die gesetzliche Frist endet am {date}, einen Monat nach der Unterzeichnung (Artikel L. 4113-9 des Code de la santé publique).",
 				"otherSent": "Die andere Seite gibt an, ihn am {date} gesendet zu haben.",
@@ -6918,6 +7215,7 @@
 				"CONTRACT_INCOMPLETE": "Im Vertrag fehlen Angaben. Ergänzen Sie sie zuerst.",
 				"CONTRACT_OUTDATED": "Unser Text hat sich geändert, seit dieser Vertrag vorgeschlagen wurde. Die Praxis muss ihn erneut vorschlagen.",
 				"NOT_THE_SIGNER": "Nur die im Vertrag genannte Person kann ihn unterschreiben, mit dem eigenen Konto.",
+				"LICENCE_ENDS": "Die Vertretungslizenz der studierenden Person deckt nicht oder nicht mehr alle Tage dieser Vertretung ab. Hier kann nichts unterschrieben werden.",
 				"SIGNER_NAME": "Der eingegebene Name ist nicht der im Vertrag.",
 				"PRACTICE_NOT_ELIGIBLE": "Die Seite der Praxis muss geprüft und online sein, um einen Vertrag vorzubereiten."
 			}
@@ -6983,7 +7281,7 @@
 			},
 			"account": {
 				"name": "Ihr Konto",
-				"description": "Entscheidungen über die Seiten, die Sie beanspruchen."
+				"description": "Entscheidungen über die Seiten, die Sie beanspruchen, und über Ihre Vertretungslizenz."
 			},
 			"locum": {
 				"name": "Vertretungen",
@@ -7118,6 +7416,26 @@
 			"structure_handed_over": {
 				"title": "Ihnen wurde eine Einrichtung übergeben",
 				"body": "Sie sind jetzt für die Seite von {structure} verantwortlich."
+			},
+			"licence_approved": {
+				"title": "Ihre Lizenz ist genehmigt",
+				"body": "Sie können sich jetzt bis zu ihrem letzten Tag auf Vertretungen bewerben."
+			},
+			"licence_refused": {
+				"title": "Ihre Lizenz wurde nicht genehmigt",
+				"body": "Der Grund steht auf der Seite Ihrer Lizenz. Dort können Sie sie erneut senden."
+			},
+			"licence_revoked": {
+				"title": "Ihre Lizenz zählt nicht mehr",
+				"body": "Sie können sich nicht mehr auf Vertretungen bewerben. Der Grund steht auf der Seite Ihrer Lizenz."
+			},
+			"licence_expiring": {
+				"title": "Ihre Lizenz läuft bald ab",
+				"body": "Ihr letzter Tag ist der {date}. Senden Sie die erneuerte Lizenz, um weiter Vertretungen zu übernehmen."
+			},
+			"locum_licence_ended": {
+				"title": "Eine Vertretungslizenz deckt eine Vertretung nicht mehr ab",
+				"body": "Die Vertretung ab {date} ist nicht abgesagt: Klären Sie das weitere Vorgehen mit der anderen Seite."
 			}
 		},
 		"email": {

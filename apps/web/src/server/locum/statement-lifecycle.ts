@@ -81,7 +81,10 @@ export async function exportStatements(
 		select b.organization_id as "organizationId", b.name, b.sole_trader as "soleTrader",
 			b.address_line as "addressLine", b.postcode, b.town, b.siren,
 			b.last_number as "lastNumber", b.created_at as "createdAt", b.updated_at as "updatedAt"
-		from locum.billing_details b where b.organization_id = ${owned} order by b.created_at
+		from locum.billing_details b
+		where b.organization_id = ${owned}
+			or b.profile_id = (select f.id from locum.profiles f where f.user_id = ${input.userId})
+		order by b.created_at
 	`);
 	return { statements: [...statements], billingDetails: [...billingDetails] };
 }

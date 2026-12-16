@@ -3277,7 +3277,8 @@
 				"date": "Date",
 				"time": "Time",
 				"patient": "Patient",
-				"replacement": "{practitioner} is away on this day. {locum} will receive you."
+				"replacement": "{practitioner} is away on this day. {locum} will receive you.",
+				"replacementStudent": "{name} is {profession, select, 10 {a medical} 40 {a dental} other {a midwifery}} student."
 			},
 			"reason": {
 				"heading": "What is the appointment for?",
@@ -3710,7 +3711,8 @@
 				"share": "Share",
 				"adminContacts": "Contact requests",
 				"adminSection": "Administration",
-				"structures": "Establishments"
+				"structures": "Establishments",
+				"adminLicences": "Student licences"
 			},
 			"practicesHeading": "Your practices",
 			"columns": {
@@ -3739,7 +3741,12 @@
 			"pageHeading": "Your page",
 			"pageSummary": "{views, plural, =0 {No views} one {# view} other {# views}} in the last 30 days; page {score}% complete.",
 			"statsLink": "See the statistics and what is missing",
-			"shareLink": "Share the page: link, QR code, poster"
+			"shareLink": "Share the page: link, QR code, poster",
+			"licence": {
+				"heading": "Student with a replacement licence?",
+				"body": "Students in medicine, dentistry and midwifery can take replacements in France without a page, once their licence has been checked.",
+				"link": "Send my licence"
+			}
 		},
 		"roles": {
 			"owner": "Owner",
@@ -3933,6 +3940,55 @@
 				"This invitation works for 48 hours.",
 				"You did not expect it? Ignore this email: nothing happens without you."
 			]
+		},
+		"licenceApproved": {
+			"subject": "Your replacement licence is approved",
+			"title": "Your replacement licence is approved",
+			"body": [
+				"Hello {name},",
+				"The council that issued it has confirmed your licence. You can apply to replacements up to and including {until}.",
+				"Each replacement also needs the council’s authorisation, which the practitioner you replace asks for."
+			],
+			"action": "Open my licence"
+		},
+		"licenceRefused": {
+			"subject": "Your replacement licence has not been approved",
+			"title": "Your replacement licence has not been approved",
+			"body": [
+				"Hello {name},",
+				"Reason given: {reason}",
+				"You can correct your request and send it again from your space."
+			],
+			"action": "Open my licence"
+		},
+		"licenceRevoked": {
+			"subject": "Your replacement licence no longer counts on Apercura",
+			"title": "Your replacement licence no longer counts on Apercura",
+			"body": [
+				"Hello {name},",
+				"Reason given: {reason}",
+				"You can no longer apply to replacements. Those already confirmed are not cancelled: the other side has been told, agree with them on what happens next."
+			],
+			"action": "Open my licence"
+		},
+		"licenceReminder": {
+			"subject": "Your replacement licence ends on {until}",
+			"title": "Your replacement licence ends on {until}",
+			"body": [
+				"Hello {name},",
+				"The last day of your licence is {until}. After it, you can no longer apply to replacements.",
+				"If your council has renewed it, send the new one: the current licence goes on until the new one is approved."
+			],
+			"action": "Open my licence"
+		},
+		"adminLicences": {
+			"subject": "{count, plural, one {# student licence to check} other {# student licences to check}}",
+			"title": "{count, plural, one {One student licence awaits a decision} other {# student licences await a decision}}",
+			"body": [
+				"{count, plural, one {One licence was sent for review} other {# licences were sent for review}} since the last alert.",
+				"The detail is in the queue of the practitioner space, behind your second factor."
+			],
+			"action": "Open the licences"
 		}
 	},
 	"Profile": {
@@ -4522,7 +4578,8 @@
 		"replaced": "Replaced by <who>{name}</who>.",
 		"replacedDay": "Replaced by <who>{name}</who> on {from}.",
 		"replacedDates": "Replaced by <who>{name}</who> from {from} to {until}.",
-		"replacedSome": "Replaced by <who>{name}</who> on some days, from {from} to {until}."
+		"replacedSome": "Replaced by <who>{name}</who> on some days, from {from} to {until}.",
+		"replacedByStudent": "{name} is {profession, select, 10 {a medical} 40 {a dental} other {a midwifery}} student."
 	},
 	"PracticeSite": {
 		"skip": "Skip to content",
@@ -4827,6 +4884,90 @@
 				"contacted": "Mark as contacted",
 				"closed": "Close"
 			}
+		},
+		"licences": {
+			"metaTitle": "Student licences · Administration · Apercura",
+			"title": "Student licences",
+			"lead": "Replacement licences sent by students, oldest first. Each is compared with its document and confirmed by its council.",
+			"pendingHeading": "{count, plural, =0 {No licence waiting} one {# licence waiting} other {# licences waiting}}",
+			"approvedHeading": "{count, plural, one {# approved licence} other {# approved licences}}",
+			"emptyTitle": "Nothing to check",
+			"emptyBody": "Licences sent for review appear here.",
+			"columns": {
+				"person": "Person",
+				"council": "Council",
+				"expiresOn": "Last day",
+				"sent": "Sent"
+			}
+		},
+		"licence": {
+			"metaTitle": "Student licence · Administration · Apercura",
+			"title": "Licence of {name}",
+			"back": "Back to the licences",
+			"typed": "What the person typed",
+			"fields": {
+				"empty": "Not provided",
+				"status": "Status",
+				"firstName": "First name",
+				"lastName": "Last name",
+				"occupation": "Profession and specialty",
+				"council": "Council that issued it",
+				"expiresOn": "Last day",
+				"rpps": "RPPS number",
+				"sent": "Sent on",
+				"account": "Account e-mail",
+				"accountCreated": "Account created on",
+				"check": "Confirmed by the council",
+				"reason": "Reason given"
+			},
+			"status": {
+				"pending": "Waiting",
+				"approved": "Approved",
+				"refused": "Refused",
+				"withdrawn": "Withdrawn",
+				"revoked": "Revoked",
+				"replaced": "Replaced by its renewal",
+				"expired": "Expired"
+			},
+			"checked": "{channel}, on {date}",
+			"channels": {
+				"phone": "By phone",
+				"email": "By e-mail",
+				"letter": "By letter",
+				"online": "On an online service of the council"
+			},
+			"renews": "This is a renewal: the current licence goes on until {date}, or until you approve this one.",
+			"document": "The document",
+			"purged": "The document has been deleted.",
+			"openDocument": "Open the licence",
+			"newTab": "opens in a new tab",
+			"auditNote": "Opening the document decrypts it; this is written to the audit log with your account and the time.",
+			"decisionTitle": "Decision",
+			"decisionLead": "Approving lets this person take replacements until the last day of the licence. Refusing sends them the reason. Contact the council at an address or number you found yourself, never one given by the person.",
+			"own": "This is your own licence: another administrator decides.",
+			"frozen": "This account is frozen: the licence cannot be approved.",
+			"over": "The last day of this licence has passed: it cannot be approved.",
+			"decision": "Decision",
+			"approve": "Approve the licence",
+			"refuse": "Refuse the licence",
+			"documentCheck": "The name, the profession and the dates are those of the document",
+			"councilCheck": "The council that issued it has confirmed it to me",
+			"checkRequired": "Tick it once it has been checked.",
+			"choose": "Choose",
+			"channel": "How it confirmed",
+			"channelRequired": "Choose how the council confirmed.",
+			"confirmedOn": "Day it confirmed",
+			"confirmedOnRequired": "Enter the day the council confirmed, today at the latest.",
+			"reason": "Reason (sent to the person)",
+			"reasonHint": "Say plainly what is missing or wrong.",
+			"reasonInvalid": "Give a reason, in a few words.",
+			"approveAction": "Approve",
+			"refuseAction": "Refuse",
+			"revokeTitle": "Revoke",
+			"revokeLead": "For a licence the council has withdrawn, or approved by mistake. The person can no longer apply; their confirmed replacements stay, and both sides of each are told.",
+			"revokeAction": "Revoke the licence",
+			"decisionFailed": "The decision could not be recorded. Reload the page and try again.",
+			"saving": "Saving"
 		}
 	},
 	"Gdpr": {
@@ -5469,11 +5610,12 @@
 		"hub": {
 			"metaTitle": "Replacements",
 			"title": "Replacements",
-			"lead": "Replace a colleague, or find someone to replace you. Free, between practitioners with a verified page.",
+			"lead": "Replace a colleague, or find someone to replace you. Free, between practitioners with a verified page and students with a checked licence.",
 			"notEligible": {
-				"title": "Not available for your page",
-				"body": "Replacements are open to doctors, dentists, midwives, nurses and physiotherapists in France whose page is verified and online.",
-				"action": "Back to your space"
+				"title": "Not available for your account yet",
+				"body": "Replacements are open to doctors, dentists, midwives, nurses and physiotherapists in France whose page is verified and online, and to students in medicine, dentistry and midwifery who hold a replacement licence.",
+				"action": "Back to your space",
+				"licence": "I hold a student licence"
 			},
 			"sidesLabel": "Your two roles",
 			"shown": "Shown",
@@ -5498,7 +5640,9 @@
 				"inactive": "Your locum profile is not active. With it, you see the missions offered and can apply to them.",
 				"editProfile": "Edit your locum profile",
 				"activate": "Activate your locum profile",
-				"availability": "Mark the days you can work"
+				"availability": "Mark the days you can work",
+				"noStanding": "You cannot take new replacements for now: your page or your licence no longer allows it. What you agreed to before stays here.",
+				"licence": "Your student licence"
 			},
 			"statements": "Statements and fee notes",
 			"tabsLabel": "Replacements",
@@ -5516,7 +5660,8 @@
 			"title": "Your locum profile",
 			"lead": "It is not published. A practice sees your base town, your software and your presentation if you apply to one of its missions: with your application, and afterwards too, even once it is closed or withdrawn. If you let practices find you, those with a mission within your distance see your base town and your software. Nobody else sees them.",
 			"fromPage": "Your name and your occupation come from your Apercura page.",
-			"back": "Back to replacements"
+			"back": "Back to replacements",
+			"fromLicence": "Your name and your occupation come from your approved student licence."
 		},
 		"newMission": {
 			"metaTitle": "Offer a replacement",
@@ -5542,9 +5687,9 @@
 			"locumLead": "What you agreed on, and how to reach each other."
 		},
 		"errors": {
-			"NOT_ELIGIBLE": "Your page does not allow replacements at the moment. It must be verified, online and of one of the five professions concerned.",
+			"NOT_ELIGIBLE": "You cannot take replacements at the moment: it takes a verified page, online and of one of the five professions concerned, or an approved student licence.",
 			"PRACTICE_NOT_ELIGIBLE": "The practice’s page does not allow replacements at the moment. It must be verified and online.",
-			"LOCUM_NOT_ELIGIBLE": "This person can no longer take replacements: their page or their profile is not active any more.",
+			"LOCUM_NOT_ELIGIBLE": "This person can no longer take replacements: their page, their licence or their profile is not active any more.",
 			"PROFILE_REQUIRED": "Activate your locum profile first.",
 			"UNKNOWN_SITE": "This place is no longer one of the practitioner’s visible places. Choose another one.",
 			"SITE_NOT_LOCATED": "This place has no usable address. Correct it on the page, or choose another one.",
@@ -5565,7 +5710,14 @@
 			"PROPOSAL_CLOSED": "This request is over: it has been answered, or the time to answer has passed.",
 			"PROPOSAL_LIMIT": "Your practice can send 20 direct requests a day, and this would go over. Choose fewer people, or try again tomorrow.",
 			"FAVOURITES_FULL": "Your list is full. Remove someone, then try again.",
-			"CONVERSATION_CLOSED": "This conversation is closed: nobody can write in it any more."
+			"CONVERSATION_CLOSED": "This conversation is closed: nobody can write in it any more.",
+			"STUDENTS_REFUSED": "The practice does not accept students for this mission.",
+			"LICENCE_ENDS": "The student’s licence is valid until {date}: it does not cover every day of this mission. Nothing has been sent or confirmed.",
+			"LICENCE_PENDING": "A licence you sent is already waiting for an answer.",
+			"LICENCE_OVER": "The last day of this licence has passed.",
+			"LICENCE_INVALID": "The specialty, the council or the last day cannot be right. Check them, then send again.",
+			"BAD_DOCUMENT": "This document cannot be read. Send a PDF, JPEG, PNG or WebP file of 10 MB at most.",
+			"PAGE_HELD": "Your verified page already lets you take replacements: no licence is needed."
 		},
 		"common": {
 			"generatedTitle": "{occupation}, {town}",
@@ -5705,7 +5857,12 @@
 			"publishHint": "Once published, practitioners of the same profession with an active locum profile can see it, with the name of the replaced practitioner.",
 			"save": "Save the changes",
 			"saving": "Saving",
-			"close": "Close without saving"
+			"close": "Close without saving",
+			"students": {
+				"heading": "Students",
+				"hint": "Students whose replacement licence has been checked with the council that issued it. You always read that the person is a student, and the last day of the licence, before you answer.",
+				"accept": "Students who hold a replacement licence can apply"
+			}
 		},
 		"facts": {
 			"heading": "The replacement",
@@ -5723,7 +5880,10 @@
 			"onCall": "On-call duty",
 			"yes": "Yes",
 			"no": "No",
-			"days": "{count, plural, one {# day} other {# days}}"
+			"days": "{count, plural, one {# day} other {# days}}",
+			"students": "Students",
+			"studentsYes": "Accepted, with a licence valid for every day",
+			"studentsNo": "Not accepted for this mission"
 		},
 		"search": {
 			"town": "Around",
@@ -5756,7 +5916,9 @@
 			"refusal": {
 				"own_practice": "Your practice",
 				"profession": "Another profession",
-				"specialty": "Another specialty"
+				"specialty": "Another specialty",
+				"students": "Students not accepted",
+				"licence": "Ends after your licence"
 			},
 			"noDistance": "Not known",
 			"km": "{km} km"
@@ -5875,7 +6037,9 @@
 			"refusal": {
 				"own_practice": "This mission is offered by your own practice: you cannot apply to it.",
 				"profession": "This mission is for another profession.",
-				"specialty": "This mission is for another specialty: you cannot apply to it."
+				"specialty": "This mission is for another specialty: you cannot apply to it.",
+				"students": "The practice does not accept students for this mission.",
+				"licence": "Your licence is valid until {date}: it does not cover every day of this mission, so you cannot apply to it."
 			},
 			"message": "Message to the practice",
 			"messageHint": "Optional. Never any patient data.",
@@ -5883,7 +6047,8 @@
 			"shared": "The practice sees your name, your page, your base town, your software, your presentation and your message. It sees your e-mail and your phone only if it accepts you.",
 			"submit": "Send my application",
 			"sending": "Sending",
-			"sent": "Your application is sent. The answer will appear here."
+			"sent": "Your application is sent. The answer will appear here.",
+			"sharedStudent": "The practice sees your name, that you are a student, the last day of your licence and the council that issued it, your base town, your software, your presentation and your message. It never sees the licence itself. It sees your e-mail and your phone only if it accepts you."
 		},
 		"engagement": {
 			"stateLabel": "State of the replacement",
@@ -5921,7 +6086,11 @@
 				"confirm": "Cancel the replacement"
 			},
 			"handoverPractice": "Hand over: public page, agenda, practical notes",
-			"handoverLocum": "Handover: your name, the agenda, the practice’s notes"
+			"handoverLocum": "Handover: your name, the agenda, the practice’s notes",
+			"licenceEnded": {
+				"title": "The student’s licence no longer covers this replacement",
+				"body": "The replacement is not cancelled for you. A renewed licence, once approved here, covers it again. Otherwise, agree on what happens next, with the council that gave the authorisation, and cancel it below if it cannot take place."
+			}
 		},
 		"forYou": {
 			"intro": "Missions within your distance, on days you have not given away: the earliest first, then the nearest. Nobody can pay to come first.",
@@ -6409,6 +6578,104 @@
 					"hint": "In France, fees paid to one person above {amount} a year are declared by whoever pays them (DAS2; BOI-BIC-DECLA-30-70-20, § 140). The declaration counts payments made in the year, and those made outside Apercura too. These figures are a help, not a declaration."
 				}
 			}
+		},
+		"student": {
+			"valid": "Student, licence valid until {date}, issued by the council of {council}.",
+			"ended": "Student, licence no longer valid. It was issued by the council of {council}, until {date}."
+		},
+		"licence": {
+			"metaTitle": "Student licence",
+			"title": "Your replacement licence",
+			"lead": "For students in medicine, dentistry and midwifery whose council has issued them a licence (“licence de remplacement”). Once it is approved, you can apply to replacements until its last day.",
+			"pageHeld": {
+				"title": "No licence needed",
+				"body": "Your verified page already lets you take replacements.",
+				"action": "Open replacements"
+			},
+			"facts": {
+				"name": "Name",
+				"occupation": "Occupation",
+				"council": "Council that issued it",
+				"expiresOn": "Last day",
+				"rpps": "RPPS number",
+				"notGiven": "Not given"
+			},
+			"approved": {
+				"heading": "Approved licence",
+				"body": "You can take replacements up to and including {date}.",
+				"seen": "The practices you apply to read that you are a student, the last day of your licence and the council that issued it. Every replacement also needs the council’s authorisation, which the practitioner you replace asks for.",
+				"action": "See the replacements"
+			},
+			"pending": {
+				"heading": "Licence being checked",
+				"title": "Your request has been received",
+				"body": "Sent on {date}. An administrator compares it with the document and asks the council that issued it. You will be told the answer by e-mail.",
+				"renewal": "Meanwhile your current licence goes on, until {date}."
+			},
+			"withdraw": {
+				"action": "Withdraw the request",
+				"pending": "Withdrawing",
+				"title": "Withdraw this request?",
+				"body": "Nobody will check it, and the document is deleted. You can send another one afterwards.",
+				"confirm": "Withdraw the request"
+			},
+			"ended": {
+				"refused": {
+					"title": "Your licence has not been approved",
+					"body": "You can correct your request and send it again below."
+				},
+				"revoked": {
+					"title": "Your licence no longer counts",
+					"body": "You can no longer apply to replacements. Those already confirmed are not cancelled: both sides have been told."
+				},
+				"expired": {
+					"title": "Your licence has ended",
+					"body": "Its last day was {date}. Send the renewed one to take replacements again."
+				},
+				"reason": "Reason given: {reason}"
+			},
+			"disabled": {
+				"title": "A licence cannot be sent here",
+				"body": "This instance of Apercura does not receive documents, so a licence cannot be checked on it."
+			},
+			"handling": {
+				"heading": "What becomes of it",
+				"review": "An administrator of this site reads the licence and asks the council that issued it to confirm it. No licence is approved automatically.",
+				"document": "The document is encrypted, and deleted 30 days after the decision, or as soon as you withdraw the request or delete your account.",
+				"practices": "Practices never see the document: only your name, that you are a student, the last day and the council."
+			},
+			"form": {
+				"heading": "Send your licence",
+				"intro": "Copy what is printed on the licence.",
+				"renewHeading": "Renew your licence",
+				"renewIntro": "Send the new licence as soon as you have it: the current one goes on until the new one is approved, or until its last day.",
+				"profession": "Profession",
+				"choose": "Choose",
+				"professionInvalid": "Choose the profession of the licence.",
+				"registeredOnly": "Only a registered colleague can replace in this profession",
+				"specialty": "Specialty of the licence",
+				"specialtyHint": "General practice, or the specialty printed on the licence.",
+				"specialtyInvalid": "Choose the specialty of the licence.",
+				"firstName": "First name",
+				"lastName": "Last name",
+				"nameInvalid": "Enter it as printed on the licence, in plain text.",
+				"council": "Council that issued it",
+				"councilHint": "The department of the council of the Ordre.",
+				"councilInvalid": "Choose the council that issued the licence.",
+				"expiresOn": "Last day of the licence",
+				"expiresOnHint": "The last day on which it is valid.",
+				"expiresOnInvalid": "Enter the last day, today or later.",
+				"rpps": "RPPS number (optional)",
+				"rppsHint": "11 digits, if you already have one.",
+				"rppsInvalid": "This is not an RPPS number. Check the 11 digits, or leave the field empty.",
+				"file": "The licence",
+				"fileChoose": "Choose the file",
+				"fileChange": "Choose another file",
+				"fileHint": "PDF, JPEG, PNG or WebP, 10 MB at most. Only the licence: no identity document.",
+				"fileInvalid": "Choose the file of the licence.",
+				"submit": "Send for review",
+				"sending": "Sending"
+			}
 		}
 	},
 	"LocumHandover": {
@@ -6446,6 +6713,7 @@
 		"consent": {
 			"heading": "Your name on the public page",
 			"lead": "If you agree, the practice can show on {name}’s page that you replace them, with the dates and a link to your page when it is online. Patients also read it before they book.",
+			"student": "The page also says that you are a student.",
 			"label": "I agree to my name appearing",
 			"hint": "You can change your mind at any time: your name is removed at once.",
 			"printed": "Your name appears for these days:",
@@ -6461,6 +6729,7 @@
 			"state": {
 				"none": "No access is open.",
 				"open": "Open",
+				"closed": "Closed: licence",
 				"planned": "Planned"
 			},
 			"window": "From {from} to {until} included.",
@@ -6481,7 +6750,9 @@
 			},
 			"openAgenda": "Open the agenda",
 			"locumRule": "You read health data there: look only at what the day’s care needs. Each reading is written to the practice’s access log.",
-			"locumNone": "The practice has not opened its agenda to you."
+			"locumNone": "The practice has not opened its agenda to you.",
+			"licenceEnded": "The student’s licence is no longer valid, so their access to the agenda is closed, although the replacement is still confirmed. It opens again if a renewed licence is approved.",
+			"locumLicenceEnded": "Your licence is no longer valid, so the agenda is closed to you. It opens again if a renewed licence is approved."
 		},
 		"appointments": {
 			"heading": "Appointments already taken",
@@ -6598,7 +6869,13 @@
 			"nurseContract": "A written contract is required beyond 24 hours, or for shorter replacements that are repeated. Both nurses send it to their departmental council.",
 			"nurseFund": "The replacement files with their health insurance fund (caisse) before the start.",
 			"physioCouncil": "The replaced physiotherapist informs their departmental council of the Ordre beforehand. They stop all care during the replacement.",
-			"physioContract": "The written contract is sent to the council within one month of signing. The Ordre asks for it before the start."
+			"physioContract": "The written contract is sent to the council within one month of signing. The Ordre asks for it before the start.",
+			"doctorStudentAuthorisation": "The locum is a student: the replaced doctor first asks their departmental council for its authorisation. It is given for this replacement, for three months at most, and can be renewed.",
+			"doctorStudentLicence": "The replacement licence alone is not enough: without this authorisation, the student cannot replace.",
+			"dentistStudentAuthorisation": "The locum is a student: the replaced dentist first asks the departmental council where they practise for its authorisation. It is given for this replacement, for three months at most, and can be renewed.",
+			"midwifeStudentAuthorisation": "The locum is a student: the replaced midwife first asks the departmental council of the place of the replacement for its authorisation. It is given for this replacement, for three months at most, and can be renewed.",
+			"nurseRegisteredOnly": "A nurse is replaced by a colleague registered with the Ordre. The rules of the profession have no licence for students: a student nurse cannot replace.",
+			"physioRegisteredOnly": "A physiotherapist is replaced by a colleague registered with the Ordre. The rules of the profession have no licence for students: a student physiotherapist cannot replace."
 		}
 	},
 	"LocumContract": {
@@ -6606,6 +6883,7 @@
 			"byPractice": "The practice",
 			"byLocum": "The locum",
 			"address": "Professional address",
+			"studentAddress": "Your address",
 			"council": "Council of the Ordre you are registered with",
 			"councilHint": "For example: Conseil départemental du Rhône.",
 			"reasonLegend": "Reason for the replacement",
@@ -6688,6 +6966,19 @@
 				"rpps": "RPPS number",
 				"address": "Professional address",
 				"council": "Council of the Ordre"
+			},
+			"quality": "The locum is",
+			"qualities": {
+				"registered": "a registered practitioner",
+				"student": "a student with a replacement licence"
+			},
+			"student": {
+				"rpps": "RPPS number (optional)",
+				"address": "Address",
+				"council": "Council that issued the licence",
+				"until": "Last day of the licence",
+				"untilHint": "Printed in the contract. Left blank, it is to be completed.",
+				"untilShort": "The licence must cover the last day of the replacement."
 			},
 			"daysLegend": "Place and days",
 			"place": "Place of the replacement",
@@ -6801,6 +7092,7 @@
 			"details": {
 				"heading": "Your details in the contract",
 				"missing": "Your address and your council are printed in the contract. Nobody can sign it before you give them.",
+				"missingStudent": "Your address is printed in the contract. Nobody can sign it before you give it. Your licence and your council are already there.",
 				"correct": "Correcting them makes a new version: a signature already given no longer counts.",
 				"submit": "Add them to the contract",
 				"done": "A new version is ready, with your details."
@@ -6821,6 +7113,7 @@
 				"done": "Your signature is recorded.",
 				"waiting": "You have signed. The other signature is missing.",
 				"incompletePractice": "The locum must first add their address and their council. You will be notified of the new version to sign.",
+				"incompleteStudent": "The student must first add their address. You will be notified of the new version to sign.",
 				"incompleteLocum": "Add your details above first: they make the version to sign.",
 				"notYou": "Only {name} can sign here, from their own account."
 			},
@@ -6870,6 +7163,10 @@
 					"60": "Both nurses send the contract, each to the departmental council they are registered with. We never send it for you.",
 					"70": "The replaced physiotherapist first tells their departmental council who replaces them and when. The contract then goes to the council. We never send it for you."
 				},
+				"student": {
+					"practice": "The locum is a student: this replacement also needs the council’s authorisation, which you ask for. The contract does not replace it.",
+					"locum": "As a student, you are registered with no council: the replaced practitioner sends the contract to theirs."
+				},
 				"before": "Send it before the first day, {date}.",
 				"deadline": "The legal limit is {date}, one month after signing (article L. 4113-9 of the Code de la santé publique).",
 				"otherSent": "The other side says it sent it on {date}.",
@@ -6916,6 +7213,7 @@
 				"CONTRACT_INCOMPLETE": "Details are missing in the contract. Complete them first.",
 				"CONTRACT_OUTDATED": "Our text has changed since this contract was proposed. The practice must propose it again.",
 				"NOT_THE_SIGNER": "Only the practitioner named in the contract can sign it, from their own account.",
+				"LICENCE_ENDS": "The student’s replacement licence does not cover, or no longer covers, every day of this replacement. Nothing can be signed here.",
 				"SIGNER_NAME": "The name you typed is not the one in the contract.",
 				"PRACTICE_NOT_ELIGIBLE": "The practice’s page must be verified and online to prepare a contract."
 			}
@@ -6981,7 +7279,7 @@
 			},
 			"account": {
 				"name": "Your account",
-				"description": "Decisions on the pages you claim."
+				"description": "Decisions on the pages you claim and on your student licence."
 			},
 			"locum": {
 				"name": "Locum work",
@@ -7116,6 +7414,26 @@
 			"structure_handed_over": {
 				"title": "An establishment is yours to manage",
 				"body": "You are now in charge of the page of {structure}."
+			},
+			"licence_approved": {
+				"title": "Your licence is approved",
+				"body": "You can now apply to replacements, until its last day."
+			},
+			"licence_refused": {
+				"title": "Your licence has not been approved",
+				"body": "The reason is on the page of your licence, where you can send it again."
+			},
+			"licence_revoked": {
+				"title": "Your licence no longer counts",
+				"body": "You can no longer apply to replacements. The reason is on the page of your licence."
+			},
+			"licence_expiring": {
+				"title": "Your licence ends soon",
+				"body": "Its last day is {date}. Send the renewed one to go on taking replacements."
+			},
+			"locum_licence_ended": {
+				"title": "A student’s licence no longer covers a replacement",
+				"body": "The replacement starting on {date} is not cancelled: agree with the other side on what happens next."
 			}
 		},
 		"email": {

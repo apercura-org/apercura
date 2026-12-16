@@ -505,6 +505,13 @@
       "when": 1798061450000,
       "tag": "0071_locum_handover",
       "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1798061550000,
+      "tag": "0072_locum_students",
+      "breakpoints": true
     }
   ]
 }

@@ -328,8 +328,11 @@ function cacheable<T extends Response>(request: NextRequest, response: T, dutyGu
  */
 const notFoundPath = (locale: Locale) => `/${locale}/-`;
 
-/** The pages of replacements between practitioners: the same path in every locale. */
-const LOCUM_PAGES = /^\/[^/]+\/pro\/remplacements(?:\/|$)/;
+/**
+ * The pages of replacements between practitioners, and the review of students' licences: the same
+ * path in every locale.
+ */
+const LOCUM_PAGES = /^\/[^/]+\/pro\/(?:remplacements|admin\/licences)(?:\/|$)/;
 const LOCUM_CONTRACT_PAGE = /^\/[^/]+\/pro\/remplacements\/engagements\/[^/]+\/contrat$/;
 const CONTRACT_GENERATOR_PAGES = new Set(
 	routing.locales.map((locale) => getPathname({ locale, href: CONTRACT_GENERATOR_PATH })),

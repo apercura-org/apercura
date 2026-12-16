@@ -31,9 +31,20 @@ export interface ContractPerson {
 	name: string;
 	rpps: string;
 	address: string;
-	/** Council of the Ordre the person is registered with, and their number there if any. */
+	/**
+	 * Council of the Ordre the person is registered with, and their number there if any. Of a
+	 * student, who is registered with none: the council that issued their licence.
+	 */
 	council: string;
+	/**
+	 * Last day of the replacement licence of a student, empty when it is not known. Absent for
+	 * someone registered with the Ordre: it is what tells one from the other.
+	 */
+	licenceUntil?: string;
 }
+
+/** Whether the person replaces as a student, on a licence rather than a registration. */
+export const isStudent = (person: ContractPerson) => person.licenceUntil !== undefined;
 
 export interface ContractTerms {
 	/** Who collects the fees of the care given by the locum. */

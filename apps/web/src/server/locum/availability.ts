@@ -7,7 +7,7 @@ import { and, eq, gte, inArray, lte, sql } from "drizzle-orm";
 import { AVAILABILITY_DAYS_AHEAD } from "~/lib/locum-schema";
 import type { Executor, Transaction } from "~/server/db-executor";
 import { lockProfile, matchAgain } from "./applications";
-import { todayIn } from "./clock";
+import { todayInParis } from "./clock";
 import { LocumError } from "./errors";
 import { requireLocum } from "./profile";
 
@@ -16,12 +16,9 @@ import { requireLocum } from "./profile";
  * how many days of its own mission fit. A day nobody marked is unknown, never "busy".
  */
 
-/** Days are read at the capital's clock: a locum's profile has no time zone of its own. */
-const TIME_ZONE = "Europe/Paris";
-
 /** First and last days that can be marked. */
 export function availabilityWindow(nowMs: number) {
-	const today = todayIn(TIME_ZONE, nowMs);
+	const today = todayInParis(nowMs);
 	return { today, until: addDays(today, AVAILABILITY_DAYS_AHEAD) };
 }
 
@@ -42,7 +39,7 @@ export async function availabilityBetween(
 	db: Database,
 	input: { userId: string; from: string; to: string; nowMs: number },
 ) {
-	const { profile } = await requireLocum(db, input.userId);
+	const { profile } = await requireLocum(db, input.userId, todayInParis(input.nowMs));
 	const marked = await db
 		.select({ date: locumAvailability.date, part: locumAvailability.part })
 		.from(locumAvailability)
@@ -112,7 +109,7 @@ export async function setAvailability(
 	db: Database,
 	input: { userId: string; date: string; part: DayPart | null; nowMs: number },
 ) {
-	const { profile } = await requireLocum(db, input.userId);
+	const { profile } = await requireLocum(db, input.userId, todayInParis(input.nowMs));
 	const { today, until } = availabilityWindow(input.nowMs);
 	if (input.date < today) throw new LocumError("PAST_DAYS");
 	if (input.date > until) throw new LocumError("INVALID_DAYS");
@@ -131,7 +128,7 @@ export async function fillAvailability(
 		nowMs: number;
 	},
 ) {
-	const { profile } = await requireLocum(db, input.userId);
+	const { profile } = await requireLocum(db, input.userId, todayInParis(input.nowMs));
 	const { today, until } = availabilityWindow(input.nowMs);
 	if (input.to < today) throw new LocumError("PAST_DAYS");
 	if (input.from > input.to || input.to > until) throw new LocumError("INVALID_DAYS");

@@ -8,16 +8,15 @@ import {
 import { Badge, Button, Checkbox, Dialog, ListBoxItem, Notice, Select } from "@apercura/ui";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { inferRouterOutputs } from "@trpc/server";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { practitionerPageLocale, toLocale } from "~/i18n/locales";
-import { Link } from "~/i18n/navigation";
 import type { LocumLabels } from "~/lib/locum-labels";
 import { PROPOSAL_RECIPIENTS } from "~/lib/locum-schema";
 import { useTRPC } from "~/trpc/client";
 import type { AppRouter } from "~/trpc/routers/_app";
 import { ActionStatus } from "../agenda/agenda-shared";
 import { FavouriteButton } from "./favourite-button";
+import { LocumName, StudentLine } from "./locum-person";
 import { PagedList, ProposalState, type Result, useLocumError, useLocumText } from "./locum-shared";
 import { MessageButton } from "./message-button";
 
@@ -151,6 +150,7 @@ export function FindLocums({
 			{asking ? (
 				<ProposeDialog
 					count={ready.length}
+					students={open.filter((item) => item.student && ready.includes(item.profileId))}
 					isPending={send.isPending}
 					onClose={() => setAsking(false)}
 					onSend={onSend}
@@ -179,20 +179,14 @@ function LocumRow({
 }) {
 	const t = useTranslations("Locum.find");
 	const tReceived = useTranslations("Locum.received");
-	const locale = toLocale(useLocale());
 	const text = useLocumText(labels);
 	return (
 		<li className="flex flex-col gap-2 py-4">
 			<div className="flex flex-col">
 				<h3 className="type-subtitle text-ink">
-					<Link
-						href={{ pathname: "/praticien/[slug]", params: { slug: item.slug } }}
-						locale={practitionerPageLocale("FR", locale)}
-						className="link"
-					>
-						{item.name}
-					</Link>
+					<LocumName name={item.name} slug={item.slug} />
 				</h3>
+				<StudentLine student={item.student} />
 				<p className="text-body text-ink">
 					{item.fittingDays === null ? t("fitUnknown") : t("fit", { fit: item.fittingDays, days })}
 				</p>
@@ -237,11 +231,14 @@ function LocumRow({
 /** What asking commits to, and how long the people asked have to answer. */
 function ProposeDialog({
 	count,
+	students,
 	isPending,
 	onClose,
 	onSend,
 }: {
 	count: number;
+	/** The students among them: until when each may replace is read again before asking. */
+	students: readonly Found[];
 	isPending: boolean;
 	onClose: () => void;
 	onSend: (delayHours: ProposalDelay) => void;
@@ -260,6 +257,16 @@ function ProposeDialog({
 		>
 			<div className="flex flex-col gap-4">
 				<p className="text-body text-ink">{t("body")}</p>
+				{students.length > 0 ? (
+					<ul className="flex flex-col gap-2">
+						{students.map((item) => (
+							<li key={item.profileId} className="text-body text-ink">
+								{item.name}
+								<StudentLine student={item.student} />
+							</li>
+						))}
+					</ul>
+				) : null}
 				<Select
 					label={t("delay")}
 					description={t("delayHint")}
@@ -301,7 +308,6 @@ export function SentProposals({
 	const t = useTranslations("Locum.find");
 	const tCommon = useTranslations("Locum.common");
 	const text = useLocumText(labels);
-	const locale = toLocale(useLocale());
 	const trpc = useTRPC();
 	const query = useQuery(trpc.locum.proposals.sent.queryOptions({ organizationId, missionId }));
 	if (query.isError) return <Notice tone="error">{tCommon("loadFailed")}</Notice>;
@@ -318,13 +324,8 @@ export function SentProposals({
 						className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 py-3"
 					>
 						<div className="flex flex-col">
-							<Link
-								href={{ pathname: "/praticien/[slug]", params: { slug: item.slug } }}
-								locale={practitionerPageLocale("FR", locale)}
-								className="link w-fit"
-							>
-								{item.name}
-							</Link>
+							<LocumName name={item.name} slug={item.slug} />
+							<StudentLine student={item.student} />
 							{item.status === "pending" ? (
 								<span className="text-meta text-ink-muted">
 									{tCommon("answerBefore", { date: text.moment(item.expiresAt, item.timeZone) })}

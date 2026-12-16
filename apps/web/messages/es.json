@@ -3277,7 +3277,8 @@
 				"date": "Fecha",
 				"time": "Hora",
 				"patient": "Paciente",
-				"replacement": "{practitioner} se ausenta ese día. Le atenderá {locum}."
+				"replacement": "{practitioner} se ausenta ese día. Le atenderá {locum}.",
+				"replacementStudent": "{name} estudia {profession, select, 10 {medicina} 40 {odontología} other {para matrona}}."
 			},
 			"reason": {
 				"heading": "¿Cuál es el motivo de la cita?",
@@ -3710,7 +3711,8 @@
 				"share": "Compartir",
 				"adminContacts": "Solicitudes de contacto",
 				"adminSection": "Administración",
-				"structures": "Centros"
+				"structures": "Centros",
+				"adminLicences": "Licencias de estudiante"
 			},
 			"practicesHeading": "Sus consultas",
 			"columns": {
@@ -3739,7 +3741,12 @@
 			"pageHeading": "Su página",
 			"pageSummary": "{views, plural, =0 {Ninguna visita} one {# visita} many {# visitas} other {# visitas}} en los últimos 30 días; página completada al {score} %.",
 			"statsLink": "Ver las estadísticas y lo que falta",
-			"shareLink": "Compartir la página: enlace, código QR, cartel"
+			"shareLink": "Compartir la página: enlace, código QR, cartel",
+			"licence": {
+				"heading": "¿Estudiante con licencia de sustitución?",
+				"body": "Los estudiantes de medicina, odontología y obstetricia pueden hacer sustituciones en Francia sin tener página, una vez comprobada su licencia.",
+				"link": "Enviar mi licencia"
+			}
 		},
 		"roles": {
 			"owner": "Titular",
@@ -3931,6 +3938,55 @@
 				"Esta invitación es válida durante 48 horas.",
 				"¿No la esperaba? Ignore este correo electrónico: no ocurre nada sin usted."
 			]
+		},
+		"licenceApproved": {
+			"subject": "Su licencia de sustitución está aprobada",
+			"title": "Su licencia de sustitución está aprobada",
+			"body": [
+				"Hola, {name}:",
+				"El consejo que la expidió ha confirmado su licencia. Puede presentarse a sustituciones hasta el {until} inclusive.",
+				"Cada sustitución necesita además la autorización del consejo, que solicita el profesional sustituido."
+			],
+			"action": "Abrir mi licencia"
+		},
+		"licenceRefused": {
+			"subject": "Su licencia de sustitución no se ha aprobado",
+			"title": "Su licencia de sustitución no se ha aprobado",
+			"body": [
+				"Hola, {name}:",
+				"Motivo indicado: {reason}",
+				"Puede corregir su solicitud y volver a enviarla desde su espacio."
+			],
+			"action": "Abrir mi licencia"
+		},
+		"licenceRevoked": {
+			"subject": "Su licencia de sustitución ya no se tiene en cuenta en Apercura",
+			"title": "Su licencia de sustitución ya no se tiene en cuenta en Apercura",
+			"body": [
+				"Hola, {name}:",
+				"Motivo indicado: {reason}",
+				"Ya no puede presentarse a sustituciones. Las ya confirmadas no se cancelan: se ha avisado a la otra parte, acuerde con ella cómo seguir."
+			],
+			"action": "Abrir mi licencia"
+		},
+		"licenceReminder": {
+			"subject": "Su licencia de sustitución termina el {until}",
+			"title": "Su licencia de sustitución termina el {until}",
+			"body": [
+				"Hola, {name}:",
+				"El último día de su licencia es el {until}. Después ya no podrá presentarse a sustituciones.",
+				"Si su consejo la ha renovado, envíe la nueva: la actual sigue en vigor hasta que se apruebe la nueva."
+			],
+			"action": "Abrir mi licencia"
+		},
+		"adminLicences": {
+			"subject": "{count, plural, one {# licencia de estudiante por revisar} many {# licencias de estudiante por revisar} other {# licencias de estudiante por revisar}}",
+			"title": "{count, plural, one {Una licencia de estudiante espera una decisión} many {# licencias de estudiante esperan una decisión} other {# licencias de estudiante esperan una decisión}}",
+			"body": [
+				"{count, plural, one {Se ha enviado una licencia} many {Se han enviado # licencias} other {Se han enviado # licencias}} para revisión desde la última alerta.",
+				"El detalle está en la cola del espacio del profesional, tras su segundo factor."
+			],
+			"action": "Abrir las licencias"
 		}
 	},
 	"Profile": {
@@ -4520,7 +4576,8 @@
 		"replaced": "Sustitución a cargo de <who>{name}</who>.",
 		"replacedDay": "Sustitución a cargo de <who>{name}</who> el {from}.",
 		"replacedDates": "Sustitución a cargo de <who>{name}</who> del {from} al {until}.",
-		"replacedSome": "Sustitución a cargo de <who>{name}</who> algunos días, del {from} al {until}."
+		"replacedSome": "Sustitución a cargo de <who>{name}</who> algunos días, del {from} al {until}.",
+		"replacedByStudent": "{name} estudia {profession, select, 10 {medicina} 40 {odontología} other {para matrona}}."
 	},
 	"PracticeSite": {
 		"skip": "Ir al contenido",
@@ -4825,6 +4882,90 @@
 				"contacted": "Marcar como contactada",
 				"closed": "Cerrar"
 			}
+		},
+		"licences": {
+			"metaTitle": "Licencias de estudiante · Administración · Apercura",
+			"title": "Licencias de estudiante",
+			"lead": "Las licencias de sustitución enviadas por estudiantes, primero la más antigua. Cada una se compara con su documento y la confirma su consejo.",
+			"pendingHeading": "{count, plural, =0 {Ninguna licencia pendiente} one {# licencia pendiente} many {# licencias pendientes} other {# licencias pendientes}}",
+			"approvedHeading": "{count, plural, one {# licencia aprobada} many {# licencias aprobadas} other {# licencias aprobadas}}",
+			"emptyTitle": "Nada que revisar",
+			"emptyBody": "Las licencias enviadas para revisión aparecen aquí.",
+			"columns": {
+				"person": "Persona",
+				"council": "Consejo",
+				"expiresOn": "Último día",
+				"sent": "Enviada"
+			}
+		},
+		"licence": {
+			"metaTitle": "Licencia de estudiante · Administración · Apercura",
+			"title": "Licencia de {name}",
+			"back": "Volver a las licencias",
+			"typed": "Lo que ha escrito la persona",
+			"fields": {
+				"empty": "No indicado",
+				"status": "Estado",
+				"firstName": "Nombre",
+				"lastName": "Apellidos",
+				"occupation": "Profesión y especialidad",
+				"council": "Consejo que la expidió",
+				"expiresOn": "Último día",
+				"rpps": "Número RPPS",
+				"sent": "Enviada el",
+				"account": "Correo de la cuenta",
+				"accountCreated": "Cuenta creada el",
+				"check": "Confirmada por el consejo",
+				"reason": "Motivo indicado"
+			},
+			"status": {
+				"pending": "Pendiente",
+				"approved": "Aprobada",
+				"refused": "Rechazada",
+				"withdrawn": "Retirada",
+				"revoked": "Revocada",
+				"replaced": "Sustituida por su renovación",
+				"expired": "Caducada"
+			},
+			"checked": "{channel}, el {date}",
+			"channels": {
+				"phone": "Por teléfono",
+				"email": "Por correo electrónico",
+				"letter": "Por carta",
+				"online": "En un servicio en línea del consejo"
+			},
+			"renews": "Es una renovación: la licencia actual sigue en vigor hasta el {date}, o hasta que apruebe esta.",
+			"document": "El documento",
+			"purged": "El documento se ha eliminado.",
+			"openDocument": "Abrir la licencia",
+			"newTab": "se abre en una pestaña nueva",
+			"auditNote": "Al abrir el documento, este se descifra y la apertura queda anotada en el registro de auditoría, con su cuenta y la hora.",
+			"decisionTitle": "Decisión",
+			"decisionLead": "Al aprobar, esta persona puede hacer sustituciones hasta el último día de la licencia. Al rechazar, recibe el motivo. Contacte con el consejo en una dirección o un número que haya encontrado usted, nunca en los que dé la persona.",
+			"own": "Es su propia licencia: decide otro administrador.",
+			"frozen": "Esta cuenta está bloqueada: la licencia no se puede aprobar.",
+			"over": "El último día de esta licencia ya ha pasado: no se puede aprobar.",
+			"decision": "Decisión",
+			"approve": "Aprobar la licencia",
+			"refuse": "Rechazar la licencia",
+			"documentCheck": "El nombre, la profesión y las fechas son los del documento",
+			"councilCheck": "El consejo que la expidió me la ha confirmado",
+			"checkRequired": "Márquelo una vez comprobado.",
+			"choose": "Elegir",
+			"channel": "Cómo lo confirmó",
+			"channelRequired": "Elija cómo confirmó el consejo.",
+			"confirmedOn": "Día de la confirmación",
+			"confirmedOnRequired": "Indique el día en que confirmó el consejo, hoy como muy tarde.",
+			"reason": "Motivo (enviado a la persona)",
+			"reasonHint": "Indique con sencillez qué falta o qué es incorrecto.",
+			"reasonInvalid": "Indique un motivo, en pocas palabras.",
+			"approveAction": "Aprobar",
+			"refuseAction": "Rechazar",
+			"revokeTitle": "Revocar",
+			"revokeLead": "Para una licencia retirada por el consejo o aprobada por error. La persona ya no puede presentarse; sus sustituciones confirmadas se mantienen y se avisa a las dos partes de cada una.",
+			"revokeAction": "Revocar la licencia",
+			"decisionFailed": "No se ha podido registrar la decisión. Vuelva a cargar la página e inténtelo de nuevo.",
+			"saving": "Guardando"
 		}
 	},
 	"Gdpr": {
@@ -5467,11 +5608,12 @@
 		"hub": {
 			"metaTitle": "Sustituciones",
 			"title": "Sustituciones",
-			"lead": "Sustituya a un colega o encuentre a alguien que le sustituya. Gratis, entre profesionales con la página verificada.",
+			"lead": "Sustituya a un colega o encuentre a alguien que le sustituya. Gratis, entre profesionales con la página verificada y estudiantes con la licencia comprobada.",
 			"notEligible": {
-				"title": "No disponible para su página",
-				"body": "Las sustituciones están abiertas a médicos, dentistas, matronas, enfermeros y fisioterapeutas de Francia cuya página esté verificada y en línea.",
-				"action": "Volver a su espacio"
+				"title": "Todavía no disponible para su cuenta",
+				"body": "Las sustituciones están abiertas a médicos, dentistas, matronas, enfermeros y fisioterapeutas de Francia cuya página esté verificada y en línea, y a estudiantes de medicina, odontología y obstetricia con una licencia de sustitución (licence de remplacement).",
+				"action": "Volver a su espacio",
+				"licence": "Tengo una licencia de estudiante"
 			},
 			"sidesLabel": "Sus dos papeles",
 			"shown": "En pantalla",
@@ -5496,7 +5638,9 @@
 				"inactive": "Su perfil de sustituto no está activo. Con él puede ver las ofertas y presentar su candidatura.",
 				"editProfile": "Modificar su perfil de sustituto",
 				"activate": "Activar su perfil de sustituto",
-				"availability": "Indicar su disponibilidad"
+				"availability": "Indicar su disponibilidad",
+				"noStanding": "Por ahora no puede hacer nuevas sustituciones: su página o su licencia ya no lo permite. Lo que ya había acordado sigue aquí.",
+				"licence": "Su licencia de estudiante"
 			},
 			"statements": "Liquidaciones y notas de honorarios",
 			"tabsLabel": "Sustituciones",
@@ -5514,7 +5658,8 @@
 			"title": "Su perfil de sustituto",
 			"lead": "No se publica. Una consulta ve su ciudad de base, sus programas y su presentación si usted presenta su candidatura a una de sus ofertas: con su candidatura, y también después, aunque esté cerrada o retirada. Si permite que las consultas le encuentren, las que tienen una oferta a su alcance ven su ciudad de base y sus programas. Nadie más los ve.",
 			"fromPage": "Su nombre y su profesión proceden de su página de Apercura.",
-			"back": "Volver a las sustituciones"
+			"back": "Volver a las sustituciones",
+			"fromLicence": "Su nombre y su profesión proceden de su licencia de estudiante aprobada."
 		},
 		"newMission": {
 			"metaTitle": "Ofrecer una sustitución",
@@ -5540,9 +5685,9 @@
 			"locumLead": "Lo que han acordado y cómo ponerse en contacto."
 		},
 		"errors": {
-			"NOT_ELIGIBLE": "Su página no permite sustituciones por ahora. Debe estar verificada, en línea y ser de una de las cinco profesiones afectadas.",
+			"NOT_ELIGIBLE": "No puede hacer sustituciones por ahora: hace falta una página verificada, en línea y de una de las cinco profesiones afectadas, o una licencia de estudiante aprobada.",
 			"PRACTICE_NOT_ELIGIBLE": "La página de la consulta no permite sustituciones por ahora. Debe estar verificada y en línea.",
-			"LOCUM_NOT_ELIGIBLE": "Esta persona ya no puede hacer sustituciones: su página o su perfil ya no está activo.",
+			"LOCUM_NOT_ELIGIBLE": "Esta persona ya no puede hacer sustituciones: su página, su licencia o su perfil ya no está activo.",
 			"PROFILE_REQUIRED": "Active antes su perfil de sustituto.",
 			"UNKNOWN_SITE": "Este lugar ya no es uno de los lugares visibles del profesional. Elija otro.",
 			"SITE_NOT_LOCATED": "Este lugar no tiene una dirección utilizable. Corríjala en la página o elija otro lugar.",
@@ -5563,7 +5708,14 @@
 			"PROPOSAL_CLOSED": "Esta solicitud ha terminado: ya tiene respuesta o el plazo ha vencido.",
 			"PROPOSAL_LIMIT": "Su consulta puede enviar 20 solicitudes directas al día, y con estas se superaría. Elija a menos personas o inténtelo de nuevo mañana.",
 			"FAVOURITES_FULL": "Su lista está llena. Quite a alguien e inténtelo de nuevo.",
-			"CONVERSATION_CLOSED": "Esta conversación está cerrada: ya nadie puede escribir en ella."
+			"CONVERSATION_CLOSED": "Esta conversación está cerrada: ya nadie puede escribir en ella.",
+			"STUDENTS_REFUSED": "La consulta no acepta estudiantes para esta oferta.",
+			"LICENCE_ENDS": "La licencia del estudiante es válida hasta el {date}: no cubre todos los días de esta oferta. No se ha enviado ni confirmado nada.",
+			"LICENCE_PENDING": "Una licencia que ha enviado ya está pendiente de respuesta.",
+			"LICENCE_OVER": "El último día de esta licencia ya ha pasado.",
+			"LICENCE_INVALID": "La especialidad, el consejo o el último día no pueden ser correctos. Compruébelos y vuelva a enviar la solicitud.",
+			"BAD_DOCUMENT": "Este documento no se puede leer. Envíe un archivo PDF, JPEG, PNG o WebP de 10 MB como máximo.",
+			"PAGE_HELD": "Su página verificada ya le permite hacer sustituciones: no hace falta ninguna licencia."
 		},
 		"common": {
 			"generatedTitle": "{occupation}, {town}",
@@ -5703,7 +5855,12 @@
 			"publishHint": "Una vez publicada, la ven los profesionales de la misma profesión con un perfil de sustituto activo, con el nombre del profesional sustituido.",
 			"save": "Guardar los cambios",
 			"saving": "Guardando",
-			"close": "Cerrar sin guardar"
+			"close": "Cerrar sin guardar",
+			"students": {
+				"heading": "Estudiantes",
+				"hint": "Estudiantes cuya licencia de sustitución se ha comprobado con el consejo que la expidió. Antes de responder siempre lee que la persona es estudiante y el último día de la licencia.",
+				"accept": "Pueden presentarse estudiantes con una licencia de sustitución"
+			}
 		},
 		"facts": {
 			"heading": "La sustitución",
@@ -5721,7 +5878,10 @@
 			"onCall": "Guardias",
 			"yes": "Sí",
 			"no": "No",
-			"days": "{count, plural, one {# día} many {# días} other {# días}}"
+			"days": "{count, plural, one {# día} many {# días} other {# días}}",
+			"students": "Estudiantes",
+			"studentsYes": "Aceptados, con una licencia válida para todos los días",
+			"studentsNo": "No aceptados para esta oferta"
 		},
 		"search": {
 			"town": "Cerca de",
@@ -5754,7 +5914,9 @@
 			"refusal": {
 				"own_practice": "Su consulta",
 				"profession": "Otra profesión",
-				"specialty": "Otra especialidad"
+				"specialty": "Otra especialidad",
+				"students": "No acepta estudiantes",
+				"licence": "Termina después de su licencia"
 			},
 			"noDistance": "No se conoce",
 			"km": "{km} km"
@@ -5873,7 +6035,9 @@
 			"refusal": {
 				"own_practice": "Esta oferta es de su propia consulta: no puede presentar su candidatura.",
 				"profession": "Esta oferta es para otra profesión.",
-				"specialty": "Esta oferta es para otra especialidad: no puede presentar su candidatura."
+				"specialty": "Esta oferta es para otra especialidad: no puede presentar su candidatura.",
+				"students": "La consulta no acepta estudiantes para esta oferta.",
+				"licence": "Su licencia es válida hasta el {date}: no cubre todos los días de esta oferta, así que no puede presentar su candidatura."
 			},
 			"message": "Mensaje a la consulta",
 			"messageHint": "Opcional. Nunca datos de pacientes.",
@@ -5881,7 +6045,8 @@
 			"shared": "La consulta ve su nombre, su página, su ciudad de base, sus programas, su presentación y su mensaje. Solo ve su correo y su teléfono si le acepta.",
 			"submit": "Enviar mi candidatura",
 			"sending": "Enviando",
-			"sent": "Su candidatura se ha enviado. La respuesta aparecerá aquí."
+			"sent": "Su candidatura se ha enviado. La respuesta aparecerá aquí.",
+			"sharedStudent": "La consulta ve su nombre, que es estudiante, el último día de su licencia y el consejo que la expidió, su ciudad de base, sus programas, su presentación y su mensaje. Nunca ve la licencia. Solo ve su correo y su teléfono si le acepta."
 		},
 		"engagement": {
 			"stateLabel": "Estado de la sustitución",
@@ -5919,7 +6084,11 @@
 				"confirm": "Cancelar la sustitución"
 			},
 			"handoverPractice": "Traspaso: página pública, agenda, notas prácticas",
-			"handoverLocum": "Traspaso: su nombre, la agenda, las notas de la consulta"
+			"handoverLocum": "Traspaso: su nombre, la agenda, las notas de la consulta",
+			"licenceEnded": {
+				"title": "La licencia del estudiante ya no cubre esta sustitución",
+				"body": "La sustitución no se cancela de forma automática. Una licencia renovada la cubre de nuevo una vez aprobada aquí. Si no, acuerden cómo seguir, con el consejo que dio la autorización, y cancélela más abajo si no puede tener lugar."
+			}
 		},
 		"forYou": {
 			"intro": "Ofertas a su alcance, en días que aún no ha comprometido: primero las más próximas en el tiempo, después las más cercanas. Nadie puede pagar por salir antes.",
@@ -6407,6 +6576,104 @@
 					"hint": "En Francia, los honorarios pagados a una misma persona por encima de {amount} al año los declara quien los paga (DAS2; BOI-BIC-DECLA-30-70-20, § 140). La declaración cuenta los pagos hechos en el año, también los hechos fuera de Apercura. Estas cifras son una ayuda, no una declaración."
 				}
 			}
+		},
+		"student": {
+			"valid": "Estudiante, licencia de sustitución válida hasta el {date}, expedida por el consejo departamental del Colegio ({council}).",
+			"ended": "Estudiante, licencia de sustitución que ya no es válida. La expidió el consejo departamental del Colegio ({council}), hasta el {date}."
+		},
+		"licence": {
+			"metaTitle": "Licencia de estudiante",
+			"title": "Su licencia de sustitución",
+			"lead": "Para estudiantes de medicina, odontología y obstetricia a quienes su consejo ha expedido una licencia («licence de remplacement»). Una vez aprobada, puede presentarse a sustituciones hasta su último día.",
+			"pageHeld": {
+				"title": "No hace falta licencia",
+				"body": "Su página verificada ya le permite hacer sustituciones.",
+				"action": "Abrir las sustituciones"
+			},
+			"facts": {
+				"name": "Nombre",
+				"occupation": "Profesión",
+				"council": "Consejo que la expidió",
+				"expiresOn": "Último día",
+				"rpps": "Número RPPS",
+				"notGiven": "No indicado"
+			},
+			"approved": {
+				"heading": "Licencia aprobada",
+				"body": "Puede hacer sustituciones hasta el {date} inclusive.",
+				"seen": "Las consultas a las que se presenta leen que es estudiante, el último día de su licencia y el consejo que la expidió. Cada sustitución necesita además la autorización del consejo, que solicita el profesional sustituido.",
+				"action": "Ver las sustituciones"
+			},
+			"pending": {
+				"heading": "Licencia en revisión",
+				"title": "Hemos recibido su solicitud",
+				"body": "Enviada el {date}. Un administrador la compara con el documento y consulta al consejo que la expidió. Recibirá la respuesta por correo electrónico.",
+				"renewal": "Mientras tanto, su licencia actual sigue en vigor, hasta el {date}."
+			},
+			"withdraw": {
+				"action": "Retirar la solicitud",
+				"pending": "Retirando",
+				"title": "¿Retirar esta solicitud?",
+				"body": "Nadie la revisará y el documento se elimina. Después puede enviar otra.",
+				"confirm": "Retirar la solicitud"
+			},
+			"ended": {
+				"refused": {
+					"title": "Su licencia no se ha aprobado",
+					"body": "Puede corregir su solicitud y volver a enviarla más abajo."
+				},
+				"revoked": {
+					"title": "Su licencia ya no se tiene en cuenta",
+					"body": "Ya no puede presentarse a sustituciones. Las ya confirmadas no se cancelan: se ha avisado a las dos partes."
+				},
+				"expired": {
+					"title": "Su licencia ha terminado",
+					"body": "Su último día fue el {date}. Envíe la licencia renovada para volver a hacer sustituciones."
+				},
+				"reason": "Motivo indicado: {reason}"
+			},
+			"disabled": {
+				"title": "Aquí no se puede enviar una licencia",
+				"body": "Esta instancia de Apercura no recibe documentos, por lo que aquí no se puede comprobar una licencia."
+			},
+			"handling": {
+				"heading": "Qué ocurre con ella",
+				"review": "Un administrador de este sitio lee la licencia y pide al consejo que la expidió que la confirme. Ninguna licencia se aprueba automáticamente.",
+				"document": "El documento se cifra y se elimina 30 días después de la decisión, o en cuanto retire la solicitud o elimine su cuenta.",
+				"practices": "Las consultas nunca ven el documento: solo su nombre, que es estudiante, el último día y el consejo."
+			},
+			"form": {
+				"heading": "Enviar su licencia",
+				"intro": "Copie lo que figura en la licencia.",
+				"renewHeading": "Renovar su licencia",
+				"renewIntro": "Envíe la nueva licencia en cuanto la tenga: la actual sigue en vigor hasta que se apruebe la nueva, o hasta su último día.",
+				"profession": "Profesión",
+				"choose": "Elegir",
+				"professionInvalid": "Elija la profesión de la licencia.",
+				"registeredOnly": "En esta profesión solo puede sustituir un colega colegiado",
+				"specialty": "Especialidad de la licencia",
+				"specialtyHint": "Medicina general, o la especialidad que figura en la licencia.",
+				"specialtyInvalid": "Elija la especialidad de la licencia.",
+				"firstName": "Nombre",
+				"lastName": "Apellidos",
+				"nameInvalid": "Escríbalo como figura en la licencia, en texto simple.",
+				"council": "Consejo que la expidió",
+				"councilHint": "El departamento del consejo del Colegio (Ordre).",
+				"councilInvalid": "Elija el consejo que expidió la licencia.",
+				"expiresOn": "Último día de la licencia",
+				"expiresOnHint": "El último día en que es válida.",
+				"expiresOnInvalid": "Indique el último día, hoy o más tarde.",
+				"rpps": "Número RPPS (opcional)",
+				"rppsHint": "11 cifras, si ya tiene uno.",
+				"rppsInvalid": "No es un número RPPS. Compruebe las 11 cifras o deje el campo vacío.",
+				"file": "La licencia",
+				"fileChoose": "Elegir el archivo",
+				"fileChange": "Elegir otro archivo",
+				"fileHint": "PDF, JPEG, PNG o WebP, 10 MB como máximo. Solo la licencia: ningún documento de identidad.",
+				"fileInvalid": "Elija el archivo de la licencia.",
+				"submit": "Enviar para revisión",
+				"sending": "Enviando"
+			}
 		}
 	},
 	"LocumHandover": {
@@ -6444,6 +6711,7 @@
 		"consent": {
 			"heading": "Su nombre en la página pública",
 			"lead": "Si lo acepta, la consulta puede indicar en la página de {name} que usted se encarga de la sustitución, con las fechas y un enlace a su página si está en línea. Los pacientes también lo leen antes de reservar.",
+			"student": "La página dice también que usted es estudiante.",
 			"label": "Acepto que se muestre mi nombre",
 			"hint": "Puede cambiar de opinión en cualquier momento: su nombre se retira de inmediato.",
 			"printed": "Su nombre se muestra para estos días:",
@@ -6459,6 +6727,7 @@
 			"state": {
 				"none": "No hay ningún acceso abierto.",
 				"open": "Abierto",
+				"closed": "Cerrado: licencia",
 				"planned": "Previsto"
 			},
 			"window": "Del {from} al {until} inclusive.",
@@ -6479,7 +6748,9 @@
 			},
 			"openAgenda": "Abrir la agenda",
 			"locumRule": "Ahí lee datos de salud: consulte solo lo necesario para la atención del día. Cada lectura queda en el registro de accesos de la consulta.",
-			"locumNone": "La consulta no le ha abierto su agenda."
+			"locumNone": "La consulta no le ha abierto su agenda.",
+			"licenceEnded": "La licencia del estudiante ya no es válida: su acceso a la agenda está cerrado, aunque la sustitución sigue confirmada. Se abre de nuevo si se aprueba una licencia renovada.",
+			"locumLicenceEnded": "Su licencia ya no es válida: la agenda está cerrada para usted. Se abre de nuevo si se aprueba una licencia renovada."
 		},
 		"appointments": {
 			"heading": "Citas ya reservadas",
@@ -6596,7 +6867,13 @@
 			"nurseContract": "Es obligatorio un contrato por escrito si la sustitución dura más de 24 horas, o si es más corta pero se repite. Los dos enfermeros lo envían a su consejo departamental.",
 			"nurseFund": "El sustituto presenta su expediente en su caja del seguro de enfermedad (caisse) antes de empezar.",
 			"physioCouncil": "El fisioterapeuta sustituido informa antes a su consejo departamental del Colegio (Ordre). Cesa toda atención durante la sustitución.",
-			"physioContract": "El contrato por escrito se envía al consejo en el mes siguiente a la firma. El Colegio pide recibirlo antes de empezar."
+			"physioContract": "El contrato por escrito se envía al consejo en el mes siguiente a la firma. El Colegio pide recibirlo antes de empezar.",
+			"doctorStudentAuthorisation": "El sustituto es estudiante: el médico sustituido solicita primero la autorización de su consejo departamental del Colegio (Ordre). Se concede para esta sustitución, por tres meses como máximo, y puede renovarse.",
+			"doctorStudentLicence": "La licencia de sustitución no basta: sin esta autorización, el estudiante no puede sustituir.",
+			"dentistStudentAuthorisation": "El sustituto es estudiante: el dentista sustituido solicita primero la autorización del consejo departamental del Colegio (Ordre) donde ejerce. Se concede para esta sustitución, por tres meses como máximo, y puede renovarse.",
+			"midwifeStudentAuthorisation": "El sustituto es estudiante: la matrona sustituida solicita primero la autorización del consejo departamental del Colegio (Ordre) del lugar de la sustitución. Se concede para esta sustitución, por tres meses como máximo, y puede renovarse.",
+			"nurseRegisteredOnly": "Un enfermero es sustituido por un colega inscrito en el Colegio (Ordre). Las normas de la profesión no prevén licencia para estudiantes: un estudiante de enfermería no puede sustituir.",
+			"physioRegisteredOnly": "Un fisioterapeuta es sustituido por un colega inscrito en el Colegio (Ordre). Las normas de la profesión no prevén licencia para estudiantes: un estudiante de fisioterapia no puede sustituir."
 		}
 	},
 	"LocumContract": {
@@ -6604,6 +6881,7 @@
 			"byPractice": "La persona sustituida",
 			"byLocum": "La persona sustituta",
 			"address": "Dirección profesional",
+			"studentAddress": "Su dirección",
 			"council": "Consejo del Colegio (Ordre) en el que está inscrito",
 			"councilHint": "Por ejemplo: Conseil départemental du Rhône.",
 			"reasonLegend": "Motivo de la sustitución",
@@ -6686,6 +6964,19 @@
 				"rpps": "Número RPPS",
 				"address": "Dirección profesional",
 				"council": "Consejo del Colegio (Ordre)"
+			},
+			"quality": "Quien sustituye es",
+			"qualities": {
+				"registered": "un profesional colegiado",
+				"student": "un estudiante con licencia de sustitución"
+			},
+			"student": {
+				"rpps": "Número RPPS (opcional)",
+				"address": "Dirección",
+				"council": "Consejo que expidió la licencia",
+				"until": "Último día de la licencia",
+				"untilHint": "Figura en el contrato. Si lo deja vacío, queda por completar.",
+				"untilShort": "La licencia debe cubrir el último día de la sustitución."
 			},
 			"daysLegend": "Lugar y días",
 			"place": "Lugar de la sustitución",
@@ -6799,6 +7090,7 @@
 			"details": {
 				"heading": "Sus datos en el contrato",
 				"missing": "Su dirección y su consejo figuran en el contrato. Nadie puede firmarlo antes de que los indique.",
+				"missingStudent": "Su dirección figura en el contrato. Nadie puede firmarlo antes de que la indique. Su licencia y su consejo ya constan.",
 				"correct": "Corregirlos crea una nueva versión: una firma ya dada deja de contar.",
 				"submit": "Añadirlos al contrato",
 				"done": "Una nueva versión está lista, con sus datos."
@@ -6819,6 +7111,7 @@
 				"done": "Su firma está registrada.",
 				"waiting": "Usted ha firmado. Falta la otra firma.",
 				"incompletePractice": "El sustituto debe añadir primero su dirección y su consejo. Recibirá una notificación con la nueva versión por firmar.",
+				"incompleteStudent": "El estudiante debe añadir primero su dirección. Recibirá una notificación con la nueva versión para firmar.",
 				"incompleteLocum": "Añada primero sus datos arriba: crean la versión por firmar.",
 				"notYou": "Aquí solo puede firmar {name}, desde su propia cuenta."
 			},
@@ -6868,6 +7161,10 @@
 					"60": "Los dos enfermeros envían el contrato, cada uno al consejo departamental en el que está inscrito. Nunca lo enviamos por usted.",
 					"70": "El fisioterapeuta sustituido comunica antes a su consejo departamental quién lo sustituye y cuándo. Después, el contrato se envía al consejo. Nunca lo enviamos por usted."
 				},
+				"student": {
+					"practice": "Quien sustituye es estudiante: esta sustitución necesita también la autorización del consejo, que solicita usted. El contrato no la reemplaza.",
+					"locum": "Como estudiante, no está inscrito en ningún consejo: el profesional sustituido envía el contrato al suyo."
+				},
 				"before": "Envíelo antes del primer día, el {date}.",
 				"deadline": "El límite legal es el {date}, un mes después de la firma (artículo L. 4113-9 del Code de la santé publique).",
 				"otherSent": "La otra parte indica que lo envió el {date}.",
@@ -6914,6 +7211,7 @@
 				"CONTRACT_INCOMPLETE": "Faltan datos en el contrato. Complételos primero.",
 				"CONTRACT_OUTDATED": "Nuestro texto ha cambiado desde que se propuso este contrato. La consulta debe proponerlo de nuevo.",
 				"NOT_THE_SIGNER": "Solo el profesional nombrado en el contrato puede firmarlo, desde su propia cuenta.",
+				"LICENCE_ENDS": "La licencia de sustitución del estudiante no cubre, o ya no cubre, todos los días de esta sustitución. Aquí no se puede firmar nada.",
 				"SIGNER_NAME": "El nombre escrito no es el del contrato.",
 				"PRACTICE_NOT_ELIGIBLE": "La página de la consulta debe estar verificada y en línea para preparar un contrato."
 			}
@@ -6979,7 +7277,7 @@
 			},
 			"account": {
 				"name": "Su cuenta",
-				"description": "Las decisiones sobre las páginas que reclama."
+				"description": "Las decisiones sobre las páginas que reclama y sobre su licencia de estudiante."
 			},
 			"locum": {
 				"name": "Sustituciones",
@@ -7114,6 +7412,26 @@
 			"structure_handed_over": {
 				"title": "Se le ha confiado un centro",
 				"body": "Ahora es responsable de la página de {structure}."
+			},
+			"licence_approved": {
+				"title": "Su licencia está aprobada",
+				"body": "Ya puede presentarse a sustituciones, hasta su último día."
+			},
+			"licence_refused": {
+				"title": "Su licencia no se ha aprobado",
+				"body": "El motivo está en la página de su licencia, donde puede volver a enviarla."
+			},
+			"licence_revoked": {
+				"title": "Su licencia ya no se tiene en cuenta",
+				"body": "Ya no puede presentarse a sustituciones. El motivo está en la página de su licencia."
+			},
+			"licence_expiring": {
+				"title": "Su licencia termina pronto",
+				"body": "Su último día es el {date}. Envíe la licencia renovada para seguir haciendo sustituciones."
+			},
+			"locum_licence_ended": {
+				"title": "Una licencia de estudiante ya no cubre una sustitución",
+				"body": "La sustitución que empieza el {date} no se cancela: acuerde con la otra parte cómo seguir."
 			}
 		},
 		"email": {

@@ -47,7 +47,9 @@ async function Profile({ locale }: { locale: Locale }) {
 					<div className="flex max-w-[65ch] flex-col gap-1">
 						<p className="text-body font-semibold text-ink">{standing.name}</p>
 						<p className="text-body text-ink">{labels.listing(standing.listingSlug)}</p>
-						<p className="text-meta text-ink-muted">{t("fromPage")}</p>
+						<p className="text-meta text-ink-muted">
+							{t(standing.licence ? "fromLicence" : "fromPage")}
+						</p>
 					</div>
 					<LocumProfileForm initial={profile} />
 					<p>

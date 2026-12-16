@@ -336,6 +336,7 @@ export function missionFacts(mission: MissionRow, days: readonly LocumDay[], now
 		secretariat: mission.secretariat,
 		housing: mission.housing,
 		onCall: mission.onCall,
+		acceptsStudents: mission.acceptsStudents,
 		startsOn: mission.startsOn,
 		endsOn: mission.endsOn,
 		days: [...days],

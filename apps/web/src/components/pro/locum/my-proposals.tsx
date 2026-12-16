@@ -16,7 +16,7 @@ import { useTRPC } from "~/trpc/client";
 import { PagedList, ProposalState, useLocumText } from "./locum-shared";
 
 /** The missions practices proposed to the person directly, answered or not. */
-export function MyProposals({ labels, findable }: { labels: LocumLabels; findable: boolean }) {
+export function MyProposals({ labels, unlisted }: { labels: LocumLabels; unlisted: boolean }) {
 	const t = useTranslations("Locum.proposals");
 	const tList = useTranslations("Locum.applications");
 	const tCommon = useTranslations("Locum.common");
@@ -31,7 +31,7 @@ export function MyProposals({ labels, findable }: { labels: LocumLabels; findabl
 	const items = query.data?.pages.flatMap((page) => page.items) ?? [];
 	return (
 		<PagedList query={query} label={t("caption")}>
-			{findable ? null : <p className="max-w-[65ch] text-body text-ink">{t("hidden")}</p>}
+			{unlisted ? <p className="max-w-[65ch] text-body text-ink">{t("hidden")}</p> : null}
 			{items.length === 0 ? (
 				<p className="text-body text-ink">{t("none")}</p>
 			) : (

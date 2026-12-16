@@ -1,7 +1,7 @@
 import { daysSpan } from "../days";
 import { frenchDate, typeset } from "./format";
 import type { ContractBlock, ContractContent, ContractDocument } from "./types";
-import { contractBlocks, professionName, templateVersion } from "./wording";
+import { contractBlocks, professionName, studentQuality, templateVersion } from "./wording";
 
 const typesetBlock = (block: ContractBlock): ContractBlock => {
 	if (block.kind === "list") return { ...block, items: block.items.map(typeset) };
@@ -22,7 +22,7 @@ export function contractDocument(content: ContractContent): ContractDocument {
 		title: content.amends
 			? `Avenant au contrat de remplacement (${name})`
 			: `Contrat de remplacement (${name})`,
-		templateVersion: templateVersion(content.profession),
+		templateVersion: templateVersion(content),
 		blocks: contractBlocks(content).map(typesetBlock),
 	};
 }
@@ -47,6 +47,16 @@ export function councilMessage(
 			: `du ${frenchDate(startsOn)} au ${frenchDate(endsOn)}`;
 	const name = professionName(content.profession);
 	const self = sender === "practice" ? content.replaced : content.locum;
+	const { locum } = content;
+	const quality = studentQuality(content);
+	const locumLine = quality
+		? [
+				locum.name,
+				quality,
+				`licence de remplacement délivrée par : ${locum.council}${locum.licenceUntil ? `, valable jusqu’au ${frenchDate(locum.licenceUntil)}` : ""}`,
+				...(locum.rpps ? [`RPPS ${locum.rpps}`] : []),
+			].join(", ")
+		: `${locum.name}, RPPS ${locum.rpps}`;
 	return {
 		subject: typeset(`Contrat de remplacement (${name}), ${dates}`),
 		body: [
@@ -54,7 +64,7 @@ export function councilMessage(
 			`Je vous communique le contrat du remplacement suivant, joint à ce message au format PDF.`,
 			[
 				`Praticien remplacé : ${content.replaced.name}, RPPS ${content.replaced.rpps}`,
-				`Remplaçant : ${content.locum.name}, RPPS ${content.locum.rpps}`,
+				`Remplaçant : ${locumLine}`,
 				`Dates : ${dates}`,
 				`Lieu : ${content.place}`,
 			].join("\n"),

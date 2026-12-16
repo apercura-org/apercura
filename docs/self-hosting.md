@@ -843,6 +843,8 @@ open its agenda to the locum for the time of the replacement. `LOCUM_RETENTION_M
 default) sets how long a replacement is kept after its last day, and a conversation after its last
 message. Messages are encrypted with `ENCRYPTION_KEYS`: without it, they cannot be sent. The
 scheduler also matches missions with locums every five minutes: without it, "For you" stays empty.
+Students can send their replacement licence when the object storage (`S3_*`) and `ENCRYPTION_KEYS`
+are set; a platform administrator checks each one under "Student licences".
 Alerts need `FEATURE_NOTIFICATIONS` as well. Turning the feature off again hides it at once and
 deletes nothing: the scheduler goes on deleting what reaches the end of its retention.
 

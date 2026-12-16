@@ -6,7 +6,7 @@ import { bookingEnabled } from "~/server/booking/config";
 import { at } from "~/server/booking/sql-time";
 import type { Executor } from "~/server/db-executor";
 import { locumEnabled } from "../config";
-import { accessStands } from "./active-access";
+import { accessStands, licenceStands } from "./active-access";
 import { engagementDays, type HandoverRef, readEngagement } from "./engagement";
 import { handoverSheet } from "./sheet";
 
@@ -14,7 +14,7 @@ import { handoverSheet } from "./sheet";
 const MAX_APPOINTMENTS = 5_000;
 
 /** The granted window, whether or not it is open yet; null once over. */
-async function accessOf(db: Executor, engagementId: string, nowMs: number) {
+async function accessOf(db: Executor, engagementId: string, licenceEnded: boolean, nowMs: number) {
 	const [row] = await db
 		.select({
 			marginDays: locumAgendaAccess.marginDays,
@@ -24,7 +24,17 @@ async function accessOf(db: Executor, engagementId: string, nowMs: number) {
 		.from(locumAgendaAccess)
 		.where(eq(locumAgendaAccess.engagementId, engagementId));
 	if (!row || row.until.getTime() <= nowMs) return null;
-	return { ...row, open: row.from.getTime() <= nowMs };
+	return { ...row, open: !licenceEnded && row.from.getTime() <= nowMs };
+}
+
+/** Whether the locum is a student, and whether their licence no longer stands. */
+async function studentOf(db: Executor, engagementId: string, nowMs: number) {
+	const [row] = await db.execute<{ student: boolean; licence_ended: boolean }>(sql`
+		select f.via = 'student_licence' as student, not ${licenceStands(nowMs)} as licence_ended
+		from locum.engagements e join locum.profiles f on f.id = e.profile_id
+		where e.id = ${engagementId}
+	`);
+	return { student: row?.student ?? false, licenceEnded: row?.licence_ended ?? false };
 }
 
 /** What both sides read of a handover. The sheet is the practice's until the engagement stands. */
@@ -42,6 +52,7 @@ export async function handover(db: Database, ref: HandoverRef) {
 		.where(eq(practitionerAbsences.engagementId, engagement.id))
 		.orderBy(asc(practitionerAbsences.startsOn));
 	const days = await engagementDays(db, engagement.id);
+	const { student, licenceEnded } = await studentOf(db, engagement.id, nowMs);
 	return {
 		id: engagement.id,
 		side: party.side,
@@ -57,7 +68,13 @@ export async function handover(db: Database, ref: HandoverRef) {
 		/** Whole days can be printed; half-days cannot. */
 		wholeDays: days.filter((day) => day.part === "full").length,
 		halfDays: days.filter((day) => day.part !== "full").length,
-		access: engagement.status === "cancelled" ? null : await accessOf(db, engagement.id, nowMs),
+		student,
+		/** A student's licence was revoked or is past its last day: the agenda is closed to them. */
+		licenceEnded,
+		access:
+			engagement.status === "cancelled"
+				? null
+				: await accessOf(db, engagement.id, licenceEnded, nowMs),
 		sheet: confirmed || party.side === "practice" ? await handoverSheet(db, engagement.id) : null,
 	};
 }
@@ -74,7 +91,7 @@ export async function temporaryAccesses(db: Database, organizationId: string, no
 		expires_at: string;
 	}>(sql`
 		select a.engagement_id, e.locum_name, e.time_zone, a.starts_at, a.expires_at
-		from locum.agenda_access a join locum.engagements e on ${accessStands}
+		from locum.agenda_access a join locum.engagements e on ${accessStands(nowMs)}
 		where a.organization_id = ${organizationId} and a.expires_at > ${at(nowMs)}
 		order by a.starts_at, a.engagement_id
 	`);

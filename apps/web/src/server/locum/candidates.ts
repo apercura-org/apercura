@@ -12,7 +12,15 @@ import { at } from "~/server/booking/sql-time";
 import type { Executor } from "~/server/db-executor";
 import { todayIn, todaySql } from "./clock";
 import { LOCUM_LIMITS } from "./config";
-import { mayReplace } from "./eligibility";
+import {
+	licenceCovers,
+	locumPerson,
+	locumStands,
+	type StudentColumns,
+	type StudentNote,
+	studentColumns,
+	studentNote,
+} from "./eligibility";
 import { LocumError } from "./errors";
 import { engagedMeanwhile, missionPoint, toKm } from "./search";
 
@@ -22,8 +30,11 @@ import { engagedMeanwhile, missionPoint, toKm } from "./search";
  * locum chose for themselves, free on every half-day of it.
  */
 
-/** Condition on aliases `f` and `lp` (the locum's page): they take replacements today. */
-export const activeLocum = sql`(f.active and ${mayReplace(sql.raw("lp"), sql.raw("f.user_id"))})`;
+/**
+ * Condition on aliases `m`, `f` and `lp` (`locumPerson`): they take replacements, this one included
+ * when a licence is what they stand on.
+ */
+export const activeLocum = sql`(f.active and ${licenceCovers} and ${locumStands})`;
 
 /** Condition on aliases `m`, `s`, `pl`, `f`, `lp` and `base`: the mission suits the locum. */
 export const suits = sql`(
@@ -63,7 +74,7 @@ export const missionsAndLocums = (nowMs: number) => sql`
 	join directory.sites s on s.id = m.site_id
 	left join directory.places pl on pl.id = s.place_id
 	cross join locum.profiles f
-	join directory.practitioners lp on lp.id = f.practitioner_id
+	cross join ${locumPerson}
 	join directory.places base on base.id = f.base_place_id
 	cross join lateral (
 		select round(st_distance(${missionPoint}, base.centroid))::int as meters, ${fittingDays(nowMs)} as days
@@ -81,7 +92,9 @@ export interface LocumCursor {
 interface FoundLocum {
 	profileId: string;
 	name: string;
-	slug: string;
+	/** Null: a student has no page. */
+	slug: string | null;
+	student: StudentNote | null;
 	listingSlug: string;
 	civilityCode: string | null;
 	town: string;
@@ -134,21 +147,23 @@ export async function missionLocums(
 		? sql`and (-coalesce(c.days, 0), c.meters, f.id)
 			> (${-input.cursor.days}::int, ${input.cursor.meters}::int, ${input.cursor.id}::uuid)`
 		: sql``;
-	const rows = await db.execute<{
-		id: string;
-		name: string;
-		slug: string;
-		listing_slug: string;
-		civility_code: string | null;
-		town: string;
-		meters: number;
-		software: string[];
-		days: number | null;
-		favourite: boolean;
-		application: ApplicationStatus | null;
-		proposal: ProposalStatus | null;
-	}>(sql`
-		select f.id, lp.first_name || ' ' || lp.last_name as name, lp.slug, lp.listing_slug,
+	const rows = await db.execute<
+		StudentColumns & {
+			id: string;
+			name: string;
+			slug: string | null;
+			listing_slug: string;
+			civility_code: string | null;
+			town: string;
+			meters: number;
+			software: string[];
+			days: number | null;
+			favourite: boolean;
+			application: ApplicationStatus | null;
+			proposal: ProposalStatus | null;
+		}
+	>(sql`
+		select f.id, ${studentColumns}, lp.first_name || ' ' || lp.last_name as name, lp.slug, lp.listing_slug,
 			lp.civility_code, base.name as town, c.meters, f.software, c.days,
 			exists (
 				select 1 from locum.favourite_locums k
@@ -172,6 +187,7 @@ export async function missionLocums(
 		profileId: row.id,
 		name: row.name,
 		slug: row.slug,
+		student: studentNote(row, input.nowMs),
 		listingSlug: row.listing_slug,
 		civilityCode: row.civility_code,
 		town: row.town,

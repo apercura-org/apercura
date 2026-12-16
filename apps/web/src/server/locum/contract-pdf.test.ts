@@ -67,6 +67,25 @@ describe("the contract's PDF", () => {
 		await expect(text).toMatchFileSnapshot(`./__snapshots__/contract-${templateVersion}.txt`);
 	});
 
+	it.each(["10", "50"] as const)("prints the whole contract of a student (%s)", async (code) => {
+		const registered = content(code);
+		const { bytes, templateVersion } = await contractPdf(
+			{
+				...registered,
+				locum: {
+					...registered.locum,
+					rpps: "",
+					council: "Conseil départemental de l’Ordre (Ain)",
+					licenceUntil: "2027-03-31",
+				},
+			},
+			{ date: DATE, identity: IDENTITY },
+		);
+		const text = pdfText(bytes).replaceAll(" ", " ");
+		expect(text).toContain(`modèle ${templateVersion}`);
+		await expect(text).toMatchFileSnapshot(`./__snapshots__/contract-${templateVersion}.txt`);
+	});
+
 	it("gives the same bytes for the same contract, and others for another", async () => {
 		const one = sha256((await render("10")).bytes);
 		expect(sha256((await render("10")).bytes)).toBe(one);

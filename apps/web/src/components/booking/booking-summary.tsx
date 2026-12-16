@@ -27,6 +27,23 @@ export function usePlaceLabel() {
 			: [calendar.siteName, siteAddress(calendar)].filter(Boolean).join(", ");
 }
 
+/** Who receives the patient that day, and that they are a student when they are one. */
+export function ReplacementText({
+	replacement: { name, student },
+	practitionerName,
+}: {
+	replacement: NonNullable<ReturnType<typeof replacementOn>>;
+	practitionerName: string;
+}) {
+	const t = useTranslations("booking.panel.summary");
+	return (
+		<>
+			{t("replacement", { locum: name, practitioner: practitionerName })}
+			{student ? ` ${t("replacementStudent", { name, profession: student })}` : null}
+		</>
+	);
+}
+
 /**
  * Practitioner, place, reason and time of the booking, printed as booklet field rows, and who
  * receives the patient instead when the practitioner is replaced that day.
@@ -68,7 +85,7 @@ export function BookingSummary({
 	return (
 		<div className="flex flex-col gap-4">
 			<Notice tone="info" role="none">
-				{t("replacement", { locum: replacement, practitioner: practitionerName })}
+				<ReplacementText replacement={replacement} practitionerName={practitionerName} />
 			</Notice>
 			{rows}
 		</div>

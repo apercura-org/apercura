@@ -18,14 +18,15 @@ export function LocumTabs({
 	base,
 	radiusKm,
 	active,
-	findable,
+	unlisted,
 }: {
 	labels: LocumLabels;
 	base: Town | null;
 	radiusKm: number;
 	/** A switched-off profile is offered nothing, but keeps its applications and replacements. */
 	active: boolean;
-	findable: boolean;
+	/** They could let practices find them, and do not. */
+	unlisted: boolean;
 }) {
 	const t = useTranslations("Locum.hub");
 	const { unread } = useMyConversations();
@@ -50,7 +51,7 @@ export function LocumTabs({
 				</TabPanel>
 			) : null}
 			<TabPanel id="proposals" className="pt-6">
-				<MyProposals labels={labels} findable={findable} />
+				<MyProposals labels={labels} unlisted={unlisted} />
 			</TabPanel>
 			<TabPanel id="applications" className="pt-6">
 				<MyApplications labels={labels} />

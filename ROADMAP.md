@@ -860,8 +860,9 @@ physiotherapists), behind `FEATURE_LOCUM`, off by default. How it works: [docs/l
   (`FEATURE_LOCUM_CONTRACTS`), written contracts with a simple electronic signature, and a public
   generator ([how](docs/locum.md#contracts)). Then the handover: the locum's name on the replaced
   practitioner's page and in online booking, a temporary access to their agenda, the appointments
-  already taken, and the practice's notes.
-- **Remaining**: licences of students allowed to replace. Countries other than France.
+  already taken, and the practice's notes. Students who hold a replacement licence, once an
+  administrator has checked it with the council that issued it.
+- **Remaining**: countries other than France.
 
 ### Scope
 
@@ -880,7 +881,8 @@ physiotherapists), behind `FEATURE_LOCUM`, off by default. How it works: [docs/l
 ### How it fits Apercura
 
 - **Identity**: both sides are verified practitioners. A practice is an Apercura organization;
-  a locum is a practitioner with a claimed and verified page who activated a locum profile. The
+  a locum is a practitioner with a claimed and verified page who activated a locum profile, or a
+  student whose replacement licence an administrator approved. The
   registry's `locum` activity is **not** required: it flags very few of the people who replace. No
   separate "cabinet" or "doctor" account type as in Medic Remplacement.
 - **Places**: missions use the `places` table and PostGIS (`ST_DWithin` on `geography`), not the

@@ -322,6 +322,13 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
   - _Eligibility_: the verified claim, the page, its owner and the account (not frozen) are read on
     every call and again in the transaction that accepts an application or a proposal. A person who loses a page
     to its rightful owner loses their profile and their engagements that are not over.
+  - _Students' licences_: the second way to stand as a locum, approved by a platform administrator
+    only, never their own request and never by a job. The typed facts and the last day are checked
+    on the server; the document is sniffed, bounded, sealed and served like a claim's
+    (`sealed-documents.ts`), read by administrators only, each opening audited, and never by a
+    practice. Approved, not over and not frozen are read on every call and again in the transaction
+    that commits, under the lock a revocation takes. One pending and one approved licence per person
+    hold as partial unique indexes.
   - _Contact details_: account e-mails and the locum's phone are read only for the two sides of an
     engagement, until 30 days after its end, and not once it is cancelled. A locum's software and
     presentation reach a practice only with an application it received.
@@ -343,7 +350,8 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
     revision they were taken on; a partial unique index and an exclusion constraint on half-days
     hold whatever the code does. A conflict names dates, never the other practice.
   - _Contracts_ (`FEATURE_LOCUM_CONTRACTS`): only the holder of the verified claim of the page named
-    in a contract signs it, with a second factor checked in the last 15 minutes and the hash of the
+    in a contract signs it, or the student it names, whose approved licence must cover the last day for
+    either side to sign (read under a lock that a revocation waits for), with a second factor checked in the last 15 minutes and the hash of the
     document they read; the server makes the PDF again and compares. A trigger keeps a signed
     contract as it is, and the app's role cannot update or delete its trail. The PDFs are encrypted
     under the platform key and served by a route to the two sides only. It is a simple signature: the
@@ -359,13 +367,15 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
     an accepted statement and the app's role can neither update nor delete a fee note; numbers come
     from a row-locked counter. The CSV neutralises cells that a spreadsheet would run as a formula.
   - _Abuse_: 10 publications and 20 direct proposals a day per practice, counted under a lock; 30
-    applications a day, 60 messages an hour and 5 reports of a conversation a day per person; one
-    digest of new missions an hour at most per person, and one alert per conversation until it is read.
+    applications and 5 licence requests a day, 60 messages an hour and 5 reports of a conversation a
+    day per person; one digest of new missions an hour at most per person, and one alert per
+    conversation until it is read.
   - _Temporary access to an agenda_ (health data): a row of `locum.agenda_access`, never a member, so
     nothing that reads `directory.member` (team, notifications, feeds, transfer of a practice)
     counts it. `findMembership`, the guard of every procedure and upload route, compares its window
     with the server's clock on each request and checks the engagement, the profile and the account
-    again; the job only deletes what is over. `membershipCan` refuses everything but `agenda: read`
+    again, and for a student that the licence is approved and not past its last day, so that revoking
+    it closes the agenda at once; the job only deletes what is over. `membershipCan` refuses everything but `agenda: read`
     and `agenda: write`, and a test lists the procedures that leaves; each of them is held to one
     practitioner and to the window (`StaffContext.scope`). Second factor, rate limits and the access
     log are the agenda's. Opening and ending an access are logged with its window. At most 7 days

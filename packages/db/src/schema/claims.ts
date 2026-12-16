@@ -310,6 +310,9 @@ export const adminAlerts = directory.table(
 		lastItemAt: timestamp({ withTimezone: true }),
 	},
 	(table) => [
-		check("admin_alerts_kind_check", sql`${table.kind} in ('claims', 'contact_requests')`),
+		check(
+			"admin_alerts_kind_check",
+			sql`${table.kind} in ('claims', 'contact_requests', 'licences')`,
+		),
 	],
 );

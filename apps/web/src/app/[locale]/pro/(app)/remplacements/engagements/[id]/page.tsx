@@ -77,7 +77,11 @@ async function Engagement({ locale, id }: { locale: Locale; id: string }) {
 					labels={labels}
 					canEngage={canEngage}
 				/>
-				<BeforeYouStart locale={locale} professionCode={engagement.professionCode} />
+				<BeforeYouStart
+					locale={locale}
+					professionCode={engagement.professionCode}
+					student={engagement.student !== null}
+				/>
 			</EngagementView>
 		</ProShell>
 	);

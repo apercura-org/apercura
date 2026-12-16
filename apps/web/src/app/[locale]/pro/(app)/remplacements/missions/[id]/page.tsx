@@ -110,7 +110,11 @@ async function Mission({
 	return (
 		<ProShell {...shell} title={await missionTitle(locale, labels, found)} lead={t("locumLead")}>
 			<LocumMission initial={found} labels={labels}>
-				<BeforeYouStart locale={locale} professionCode={found.professionCode} />
+				<BeforeYouStart
+					locale={locale}
+					professionCode={found.professionCode}
+					student={found.licenceUntil !== null}
+				/>
 			</LocumMission>
 		</ProShell>
 	);

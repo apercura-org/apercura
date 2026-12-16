@@ -27,24 +27,37 @@ import { lockStatement, type StatementParty, type StatementRow, statement } from
  * issuer's row, incremented in the transaction that writes the note, under that row's lock.
  */
 
+/** Whose billing details a side uses: a practice, or the profile of a student, who has none. */
+type Issuer = { organizationId: string } | { profileId: string };
+
 /**
- * The organization whose billing details a side uses. A locum's is the one that holds their own
- * page: someone who replaces and is replaced issues one single series, as one business.
+ * The issuer a side's fee notes are from. A locum's is the practice that holds their own page:
+ * someone who replaces and is replaced issues one single series, as one business.
  */
-async function billingOrganization(db: Executor, party: StatementParty): Promise<string | null> {
-	if (party.side === "practice") return party.organizationId;
-	const [row] = await db.execute<{ id: string }>(sql`
-		select m.organization_id as id from locum.profiles f
-		join directory.practitioners p on p.id = f.practitioner_id
-		join directory.member m on m.organization_id = p.owner_org_id and m.user_id = f.user_id
+async function issuerOf(db: Executor, party: StatementParty): Promise<Issuer | null> {
+	if (party.side === "practice") return { organizationId: party.organizationId };
+	const [row] = await db.execute<{
+		profile_id: string;
+		via: string;
+		organization_id: string | null;
+	}>(sql`
+		select f.id as profile_id, f.via, m.organization_id from locum.profiles f
+		left join directory.practitioners p on p.id = f.practitioner_id
+		left join directory.member m on m.organization_id = p.owner_org_id and m.user_id = f.user_id
 			and 'owner' = any (regexp_split_to_array(m.role, '\\s*,\\s*'))
 		where f.user_id = ${party.userId}
 	`);
-	return row?.id ?? null;
+	if (row?.via === "student_licence") return { profileId: row.profile_id };
+	return row?.organization_id ? { organizationId: row.organization_id } : null;
 }
 
-async function detailsOf(db: Executor, organizationId: string | null) {
-	if (!organizationId) return null;
+const issuedBy = (issuer: Issuer) =>
+	"profileId" in issuer
+		? eq(locumBillingDetails.profileId, issuer.profileId)
+		: eq(locumBillingDetails.organizationId, issuer.organizationId);
+
+async function detailsOf(db: Executor, issuer: Issuer | null) {
+	if (!issuer) return null;
 	const [row] = await db
 		.select({
 			name: locumBillingDetails.name,
@@ -55,24 +68,25 @@ async function detailsOf(db: Executor, organizationId: string | null) {
 			siren: locumBillingDetails.siren,
 		})
 		.from(locumBillingDetails)
-		.where(eq(locumBillingDetails.organizationId, organizationId));
+		.where(issuedBy(issuer));
 	return row ?? null;
 }
 
 /** The details a side's fee notes are issued from, or null before they are typed. */
 export async function billingDetails(db: Database, party: StatementParty) {
-	return detailsOf(db, await billingOrganization(db, party));
+	return detailsOf(db, await issuerOf(db, party));
 }
 
 /** Saves them for the next notes: those already issued keep what they printed. */
 export async function saveBillingDetails(db: Database, party: StatementParty, data: BillingData) {
-	const organizationId = await billingOrganization(db, party);
-	if (!organizationId) throw new LocumError("NOT_ELIGIBLE");
+	const issuer = await issuerOf(db, party);
+	if (!issuer) throw new LocumError("NOT_ELIGIBLE");
 	await db
 		.insert(locumBillingDetails)
-		.values({ organizationId, ...data })
+		.values({ ...issuer, ...data })
 		.onConflictDoUpdate({
-			target: locumBillingDetails.organizationId,
+			target:
+				"profileId" in issuer ? locumBillingDetails.profileId : locumBillingDetails.organizationId,
 			set: { ...data, updatedAt: new Date() },
 		});
 }
@@ -103,8 +117,10 @@ export async function feeNoteForm(
 	const other = await detailsOf(
 		db,
 		party.side === "locum"
-			? (parties?.organizationId ?? null)
-			: await locumOrganization(db, parties?.profileId ?? null),
+			? parties?.organizationId
+				? { organizationId: parties.organizationId }
+				: null
+			: await locumIssuer(db, parties?.profileId ?? null),
 	);
 	const client: BilledParty = other
 		? {
@@ -124,12 +140,12 @@ export async function feeNoteForm(
 	return { issuer: await billingDetails(db, party), client };
 }
 
-async function locumOrganization(db: Executor, profileId: string | null) {
+async function locumIssuer(db: Executor, profileId: string | null): Promise<Issuer | null> {
 	if (!profileId) return null;
 	const [row] = await db.execute<{ user_id: string }>(
 		sql`select user_id from locum.profiles where id = ${profileId}::uuid`,
 	);
-	return row ? billingOrganization(db, { side: "locum", userId: row.user_id }) : null;
+	return row ? issuerOf(db, { side: "locum", userId: row.user_id }) : null;
 }
 
 /**
@@ -150,12 +166,12 @@ export async function issueFeeNote(
 			.where(eq(locumFeeNotes.statementId, settled.id));
 		if (issued) return issued;
 		if (data.vat !== VAT_GROUNDS[party.side]) throw new LocumError("TRANSITION_REFUSED");
-		const organizationId = await billingOrganization(tx, party);
-		if (!organizationId) throw new LocumError("NOT_ELIGIBLE");
+		const from = await issuerOf(tx, party);
+		if (!from) throw new LocumError("NOT_ELIGIBLE");
 		const [issuer] = await tx
 			.update(locumBillingDetails)
 			.set({ lastNumber: sql`${locumBillingDetails.lastNumber} + 1` })
-			.where(eq(locumBillingDetails.organizationId, organizationId))
+			.where(issuedBy(from))
 			.returning();
 		if (!issuer) throw new LocumError("BILLING_REQUIRED");
 		const [replaced] = await tx

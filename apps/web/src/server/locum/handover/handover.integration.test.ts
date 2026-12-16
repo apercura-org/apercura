@@ -663,6 +663,7 @@ describe.skipIf(!url)("locum handover (database)", { timeout: 60_000 }, async ()
 			expect(await replaced()).toEqual([
 				{
 					name: "Camille Exemple-remplacant-booking",
+					student: null,
 					dates: [day(10).date, day(11).date, day(12).date],
 				},
 			]);

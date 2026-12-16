@@ -24,7 +24,12 @@ export type NoticeKind =
 	| "contactReceived"
 	| "newPatientsReminder"
 	| "adminClaims"
-	| "adminContactRequests";
+	| "adminContactRequests"
+	| "licenceApproved"
+	| "licenceRefused"
+	| "licenceRevoked"
+	| "licenceReminder"
+	| "adminLicences";
 
 /**
  * Sends one of the platform's short notices in the recipient's locale.

@@ -7,6 +7,7 @@ import type {
 	ContractPerson,
 	ContractProfession,
 } from "./types";
+import { isStudent } from "./types";
 
 /*
  * The wording of the replacement contracts.
@@ -48,6 +49,18 @@ interface Template {
 	installation: (content: ContractContent) => ContractBlock[];
 	/** Who tells and who sends to the council. */
 	council: string[];
+	/** Set where the code lets a student replace: what it then says instead. */
+	student?: StudentTemplate;
+}
+
+/** A student is registered with no council: their contract names their licence. */
+interface StudentTemplate {
+	version: string;
+	/** Printed after their name. */
+	quality: string;
+	purpose: string;
+	/** The council's authorisation, which the licence does not stand for. */
+	authorisation: string;
 }
 
 const paragraph = (text: string): ContractBlock => ({ kind: "paragraph", text });
@@ -67,6 +80,9 @@ const ABSENCE: Record<AbsenceReason, string> = {
 
 const BEFORE_FIRST_DAY =
 	"Les parties s’engagent à faire cet envoi avant le premier jour du remplacement.";
+/** A student has no council of their own to send it to. */
+const BEFORE_FIRST_DAY_STUDENT =
+	"Le Titulaire s’engage à faire cet envoi avant le premier jour du remplacement.";
 
 /** Doctors and midwives: an installation is restricted only by a clause the parties wrote. */
 function chosenRestriction(
@@ -118,6 +134,14 @@ const TEMPLATES: Record<ContractProfession, Template> = {
 			"Sauf urgence, le Titulaire indique au préalable à son conseil départemental de l’Ordre le nom et la qualité du Remplaçant, ainsi que les dates et la durée du remplacement (article R. 4127-65).",
 			"Le contrat et ses avenants sont communiqués au conseil départemental de l’Ordre dans le mois qui suit leur signature (articles L. 4113-9 et R. 4127-91).",
 		],
+		student: {
+			version: "medecin-etudiant-2026-12",
+			quality: "étudiant en médecine",
+			purpose:
+				"Le remplacement est temporaire. Le Remplaçant est étudiant en médecine et remplace dans les conditions prévues pour les étudiants (articles R. 4127-65 et L. 4131-2).",
+			authorisation:
+				"La licence de remplacement ne suffit pas : le remplacement suppose aussi l’autorisation du conseil départemental de l’Ordre dont relève le Titulaire, que celui-ci demande. Elle vaut pour trois mois au plus et peut être renouvelée (articles L. 4131-2 et D. 4131-2).",
+		},
 	},
 	"50": {
 		version: "sage-femme-2026-12",
@@ -140,6 +164,14 @@ const TEMPLATES: Record<ContractProfession, Template> = {
 			"Sauf urgence, le Titulaire indique au préalable à son conseil départemental de l’Ordre le nom et la qualité du Remplaçant, ainsi que les dates et la durée du remplacement (article R. 4127-357).",
 			"Le contrat et ses avenants sont communiqués au conseil départemental de l’Ordre dans le mois qui suit leur signature (articles L. 4113-9 et R. 4127-361).",
 		],
+		student: {
+			version: "sage-femme-etudiant-2026-12",
+			quality: "étudiant sage-femme",
+			purpose:
+				"Le remplacement est temporaire. Le Remplaçant est étudiant sage-femme et remplace dans les conditions prévues pour les étudiants (articles R. 4127-357 et L. 4151-6).",
+			authorisation:
+				"Le remplacement suppose l’autorisation du conseil départemental de l’Ordre du lieu du remplacement, que le Titulaire demande. Elle vaut pour trois mois au plus et peut être renouvelée (articles L. 4151-6 et D. 4151-16).",
+		},
 	},
 	"60": {
 		version: "infirmier-2026-12",
@@ -193,7 +225,23 @@ const TEMPLATES: Record<ContractProfession, Template> = {
 
 export const professionName = (profession: ContractProfession) =>
 	TEMPLATES[profession].professionName;
-export const templateVersion = (profession: ContractProfession) => TEMPLATES[profession].version;
+
+/** What the contract says of a student who replaces; null when the locum is registered. */
+function studentTemplate({
+	profession,
+	locum,
+}: Pick<ContractContent, "profession" | "locum">): StudentTemplate | null {
+	if (!isStudent(locum)) return null;
+	const { student } = TEMPLATES[profession];
+	if (!student) throw new Error("No student replaces in this profession");
+	return student;
+}
+
+export const templateVersion = (content: Pick<ContractContent, "profession" | "locum">) =>
+	(studentTemplate(content) ?? TEMPLATES[content.profession]).version;
+/** "étudiant en médecine", or null for someone registered with the Ordre. */
+export const studentQuality = (content: Pick<ContractContent, "profession" | "locum">) =>
+	studentTemplate(content)?.quality ?? null;
 
 const TO_COMPLETE = "À compléter";
 
@@ -207,6 +255,27 @@ function party(title: string, person: ContractPerson): ContractBlock[] {
 				{ label: "Numéro RPPS", value: person.rpps || TO_COMPLETE },
 				{ label: "Adresse professionnelle", value: person.address || TO_COMPLETE },
 				{ label: "Inscription à l’Ordre", value: person.council || TO_COMPLETE },
+			],
+		},
+	];
+}
+
+/** A student has neither a number for certain, nor a practice, nor a registration. */
+function studentParty(person: ContractPerson, quality: string): ContractBlock[] {
+	return [
+		{ kind: "paragraph", text: "Le Remplaçant", tone: "strong" },
+		{
+			kind: "facts",
+			facts: [
+				{ label: "Nom", value: person.name || TO_COMPLETE },
+				{ label: "Qualité", value: `${quality}, titulaire d’une licence de remplacement` },
+				{ label: "Licence délivrée par", value: person.council || TO_COMPLETE },
+				{
+					label: "Dernier jour de la licence",
+					value: person.licenceUntil ? frenchDate(person.licenceUntil) : TO_COMPLETE,
+				},
+				...(person.rpps ? [{ label: "Numéro RPPS", value: person.rpps }] : []),
+				{ label: "Adresse", value: person.address || TO_COMPLETE },
 			],
 		},
 	];
@@ -256,6 +325,7 @@ function earlyEnd({ terms }: ContractContent): ContractBlock[] {
 function clauses(content: ContractContent, template: Template): Clause[] {
 	const { startsOn, endsOn } = daysSpan(content.days);
 	const reason = content.terms.absenceReason;
+	const student = studentTemplate(content);
 	return [
 		{
 			title: "Objet",
@@ -268,8 +338,9 @@ function clauses(content: ContractContent, template: Template): Clause[] {
 						]
 					: []),
 				paragraph(
-					`Le Titulaire confie au Remplaçant, pour les seuls jours fixés ci-dessous, les soins aux patients qui s’adressent à son cabinet. ${template.purpose}`,
+					`Le Titulaire confie au Remplaçant, pour les seuls jours fixés ci-dessous, les soins aux patients qui s’adressent à son cabinet. ${(student ?? template).purpose}`,
 				),
+				...(student ? [paragraph(student.authorisation)] : []),
 				paragraph(
 					"Le Remplaçant exerce pour son propre compte. Ce contrat ne crée entre les parties ni lien de subordination, ni société, ni cession de patientèle, et le Remplaçant ne peut pas le céder à un tiers.",
 				),
@@ -339,7 +410,9 @@ function clauses(content: ContractContent, template: Template): Clause[] {
 		},
 		{
 			title: "Communication à l’Ordre",
-			blocks: [...template.council, BEFORE_FIRST_DAY].map(paragraph),
+			blocks: [...template.council, student ? BEFORE_FIRST_DAY_STUDENT : BEFORE_FIRST_DAY].map(
+				paragraph,
+			),
 		},
 	];
 }
@@ -348,6 +421,7 @@ function clauses(content: ContractContent, template: Template): Clause[] {
 export function contractBlocks(content: ContractContent): ContractBlock[] {
 	const template = TEMPLATES[content.profession];
 	const { amends } = content;
+	const quality = studentQuality(content);
 	return [
 		...(amends
 			? [
@@ -358,7 +432,7 @@ export function contractBlocks(content: ContractContent): ContractBlock[] {
 			: []),
 		{ kind: "heading", text: "Parties" },
 		...party("Le Titulaire, praticien remplacé", content.replaced),
-		...party("Le Remplaçant", content.locum),
+		...(quality ? studentParty(content.locum, quality) : party("Le Remplaçant", content.locum)),
 		paragraph(
 			"« Titulaire » et « Remplaçant » désignent les deux parties quel que soit leur genre. Les articles cités sont ceux du code de la santé publique, sauf mention contraire.",
 		),

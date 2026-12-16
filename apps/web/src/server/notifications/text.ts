@@ -48,10 +48,13 @@ function printed(
 ) {
 	if ("startsAt" in params) return appointmentValues(locale, params.startsAt, params.timeZone);
 	// A civil date: read and written in UTC, it stays the day it is.
-	if ("startsOn" in params) {
-		return { date: slotParts(Date.parse(params.startsOn), "UTC", locale).shortDate };
-	}
+	if ("startsOn" in params) return { date: civilDay(locale, params.startsOn) };
+	if ("until" in params) return { date: civilDay(locale, params.until) };
 	return params;
+}
+
+function civilDay(locale: Locale, date: string) {
+	return slotParts(Date.parse(date), "UTC", locale).shortDate;
 }
 
 function appointmentValues(locale: Locale, startsAt: number, timeZone: string) {

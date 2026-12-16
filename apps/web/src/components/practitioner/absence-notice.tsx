@@ -60,6 +60,12 @@ export async function AbsenceNotice({
 												chunks
 											),
 									})}
+									{replacement?.student
+										? ` ${t("replacedByStudent", {
+												name: replacement.name,
+												profession: replacement.student,
+											})}`
+										: null}
 								</p>
 							) : null}
 							{absence.note ? <p>{absence.note}</p> : null}

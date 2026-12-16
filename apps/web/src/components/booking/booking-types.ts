@@ -54,7 +54,7 @@ export function bookingErrorCode(error: unknown): string {
 
 /** Who receives the patients on a local day (`YYYY-MM-DD`) instead of the practitioner, or null. */
 export function replacementOn(replacements: BookingCalendar["replacements"], day: string) {
-	return replacements.find(({ dates }) => dates.includes(day))?.name ?? null;
+	return replacements.find(({ dates }) => dates.includes(day)) ?? null;
 }
 
 /** The commune of a home visit among the type's service area, or null. */
