@@ -18,7 +18,7 @@ export interface BookingEmailProps {
 	code?: string | null;
 	action?: { href: string; label: string; fallback: string } | null;
 	notes?: string[];
-	/** A plain link under the notes (leaving the waiting list). */
+	/** A plain link under the notes (leaving the waiting list, opening a video consultation). */
 	secondary?: { href: string; label: string } | null;
 }
 

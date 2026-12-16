@@ -25,6 +25,7 @@ market: its pages live under `/fr`, their interface translations under
 | `/fr/recherche?quoi=&ou=&pres=`                | `/fr-en/search`               | never (and disallowed in robots.txt)                        |
 | `/fr/rdv#t={token}` (manage an appointment)    | `/fr-en/rdv#t=…`              | never (`noindex`, no referrer, no cache)                    |
 | `/fr/rdv/liste-attente` (leave a waiting list) | `/fr-en/rdv/liste-attente`    | never, like `/rdv`; see [self-hosting](self-hosting.md)     |
+| `/fr/rdv/teleconsultation#t=…` (video call)    | `/fr-en/rdv/teleconsultation` | never, like `/rdv`; see [its page](teleconsultation.md)     |
 | `/fr/a-propos`, `/fr/donnees`, …               | `/fr-en/about`, `/fr-en/data` | yes                                                         |
 | `/fr/guides`, `/fr/guides/{slug}`              | `/fr-en/guides/…`             | yes (fr); the articles are French only                      |
 | `/fr/remplacement/calcul-retrocession`         | `/fr-en/locum/…`              | yes (fr); France only, see below                            |

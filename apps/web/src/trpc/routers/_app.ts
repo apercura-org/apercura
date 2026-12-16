@@ -28,6 +28,7 @@ import { smsRouter } from "./sms";
 import { statsRouter } from "./stats";
 import { structuresRouter } from "./structures";
 import { teamRouter } from "./team";
+import { teleconsultationRouter } from "./teleconsultation";
 import { territoriesRouter } from "./territories";
 import { voiceRouter } from "./voice";
 
@@ -41,6 +42,7 @@ export const appRouter = createTRPCRouter({
 	calendarSync: calendarSyncRouter,
 	sms: smsRouter,
 	homeRounds: homeRoundsRouter,
+	teleconsultation: teleconsultationRouter,
 	team: teamRouter,
 	audit: auditRouter,
 	notifications: notificationsRouter,

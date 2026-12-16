@@ -610,6 +610,13 @@
       "when": 1798062510000,
       "tag": "0086_voice_assistant",
       "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "7",
+      "when": 1798062570000,
+      "tag": "0087_teleconsultation",
+      "breakpoints": true
     }
   ]
 }

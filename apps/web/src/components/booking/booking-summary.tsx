@@ -14,17 +14,20 @@ import {
 export type HomeCommune = BookingType["serviceArea"][number];
 
 /**
- * Where the appointment takes place: the practice's address, or "À domicile — Lyon" for a home
- * visit (the patient's street stays out, as in the emails).
+ * Where the appointment takes place: the practice's address, by video, or "À domicile — Lyon" for
+ * a home visit (the patient's street stays out, as in the emails).
  */
 export function usePlaceLabel() {
 	const tEmail = useTranslations("booking.email");
+	const tVideo = useTranslations("Teleconsultation.place");
 	return (calendar: BookingCalendar, type: BookingType, commune: HomeCommune | null) =>
 		type.location === "home"
 			? commune
 				? tEmail("atHomeIn", { commune: commune.name })
 				: tEmail("atHome")
-			: [calendar.siteName, siteAddress(calendar)].filter(Boolean).join(", ");
+			: type.video
+				? tVideo("byVideo")
+				: [calendar.siteName, siteAddress(calendar)].filter(Boolean).join(", ");
 }
 
 /** Who receives the patient that day, and that they are a student when they are one. */

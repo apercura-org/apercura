@@ -5389,6 +5389,7 @@
 			"lastName": "Nom",
 			"email": "E-mail (facultatif)",
 			"emailHint": "Le premier e-mail demande seulement au patient de confirmer cette adresse. Le détail suit une fois l’adresse confirmée : une faute de frappe n’envoie jamais rien à un inconnu.",
+			"videoWithoutEmail": "Ce rendez-vous se tient en vidéo et son lien n’est envoyé que par e-mail. Sans adresse e-mail, le patient ne le recevra pas : ajoutez-en une, ou choisissez un rendez-vous au cabinet.",
 			"phone": "Téléphone (facultatif)",
 			"submit": "Ajouter le rendez-vous",
 			"submitBlock": "Bloquer cette plage",
@@ -19567,6 +19568,187 @@
 			"open": "Votre page est déjà vérifiée : ouvrir les annonces"
 		}
 	},
+	"Teleconsultation": {
+		"place": {
+			"byVideo": "En vidéo"
+		},
+		"email": {
+			"open": "Ouvrir la consultation vidéo",
+			"note": "Le lien s’ouvre 10 minutes avant le rendez-vous. Ni compte ni installation : un navigateur suffit."
+		},
+		"manage": {
+			"title": "Votre consultation vidéo",
+			"body": "La page s’ouvre le {opensAt}. Vous pourrez y vérifier votre caméra et votre micro, puis attendre le praticien.",
+			"open": "Ouvrir la consultation vidéo"
+		},
+		"settings": {
+			"heading": "Consultations vidéo",
+			"lead": "Choisissez les motifs de rendez-vous qui se tiennent en vidéo. Le patient reçoit un lien à la place de votre adresse.",
+			"empty": "Créez d’abord un motif de rendez-vous au cabinet.",
+			"booked": "Les rendez-vous déjà pris gardent le lieu prévu à la réservation.",
+			"savedVideo": "{name} : les nouveaux rendez-vous se tiennent en vidéo.",
+			"savedPlace": "{name} : les nouveaux rendez-vous se tiennent au cabinet.",
+			"failed": "Les consultations vidéo n’ont pas pu être chargées ou enregistrées. Réessayez."
+		},
+		"entry": {
+			"label": "Consultation vidéo",
+			"loading": "Chargement de la consultation vidéo",
+			"failed": "L’état de la consultation vidéo n’a pas pu être lu.",
+			"early": "La consultation s’ouvre : {time}.",
+			"closed": "La consultation vidéo est fermée.",
+			"ended": "La consultation vidéo est terminée.",
+			"waiting": "Le patient est dans la salle d’attente.",
+			"started": "Le patient a été admis.",
+			"notWaiting": "Le patient n’est pas encore dans la salle d’attente.",
+			"open": "Ouvrir la consultation vidéo",
+			"assistant": "Seul un praticien entre dans une consultation."
+		},
+		"log": {
+			"purpose": "Consultation vidéo",
+			"join_call": "Entrée dans la consultation",
+			"admit_call": "Patient admis",
+			"end_call": "Consultation terminée"
+		},
+		"patient": {
+			"metaTitle": "Consultation vidéo",
+			"title": "Consultation vidéo",
+			"loading": "Chargement de votre consultation",
+			"offline": "Le serveur ne répond pas. Cette page continue d’essayer.",
+			"emergency": "En cas d’urgence vitale, n’attendez pas ici : appelez le {numbers}.",
+			"appointment": "Rendez-vous avec {practitioner} : {date}.",
+			"early": "La salle d’attente s’ouvre : {time}. Vous pouvez laisser cette page ouverte.",
+			"before": {
+				"title": "Avant d’entrer",
+				"body": "{practitioner} vous attend. Vérifiez votre caméra et votre micro, puis entrez dans la salle d’attente.",
+				"wait": "Entrer dans la salle d’attente",
+				"join": "Rejoindre la consultation"
+			},
+			"waiting": {
+				"title": "Vous êtes dans la salle d’attente",
+				"body": "{practitioner} voit que vous êtes là et vous fera entrer. Gardez cette page ouverte.",
+				"leave": "Quitter la salle d’attente"
+			},
+			"ended": {
+				"title": "La consultation est terminée",
+				"body": "{practitioner} a terminé la consultation. Vous pouvez fermer cette page."
+			},
+			"closed": {
+				"title": "Cette consultation est fermée",
+				"body": "Le rendez-vous est passé, déplacé ou annulé. Le lien de votre dernier e-mail indique où il en est."
+			},
+			"invalid": {
+				"title": "Ce lien ne mène à aucune consultation",
+				"body": "Ouvrez-le à nouveau, en entier, depuis votre e-mail de confirmation."
+			}
+		},
+		"staff": {
+			"metaTitle": "Consultation vidéo",
+			"title": "Consultation vidéo",
+			"lead": "Ouvrez la salle, puis faites entrer le patient. Rien n’est enregistré.",
+			"loading": "Chargement de la consultation",
+			"loadFailed": "La consultation n’a pas pu être chargée.",
+			"retry": "Réessayer",
+			"when": "{date}, jusqu’à {end}",
+			"early": "La consultation s’ouvre : {time}.",
+			"closed": "Cette consultation est fermée : son heure est passée ou le rendez-vous a été annulé.",
+			"ended": "La consultation est terminée. Vous pouvez la rouvrir si elle a été terminée par erreur.",
+			"waiting": "Le patient est dans la salle d’attente.",
+			"notWaiting": "Le patient n’est pas encore dans la salle d’attente.",
+			"open": "Ouvrir la salle",
+			"openAgain": "Rouvrir la salle",
+			"assistant": "Seul un praticien entre dans une consultation.",
+			"with": "Patient : {name}",
+			"failed": "L’action n’a pas abouti. Réessayez.",
+			"admit": "Faire entrer le patient",
+			"end": "Terminer la consultation",
+			"endTitle": "Terminer la consultation pour vous deux ?",
+			"endBody": "La salle se ferme et le patient est déconnecté.",
+			"endKeep": "Continuer la consultation"
+		},
+		"devices": {
+			"intro": "Votre navigateur demandera l’accès à votre caméra et à votre micro. La vérification reste sur votre appareil.",
+			"check": "Vérifier la caméra et le micro",
+			"again": "Vérifier à nouveau",
+			"denied": {
+				"title": "Le navigateur a refusé l’accès",
+				"body": "Autorisez la caméra et le micro pour ce site dans les réglages du navigateur, puis vérifiez à nouveau. Vous pouvez aussi entrer sans eux."
+			},
+			"missing": {
+				"title": "Un appareil est introuvable",
+				"body": "Branchez une caméra ou un micro, puis vérifiez à nouveau. La caméra n’est pas obligatoire."
+			},
+			"busy": {
+				"title": "Un appareil n’a pas pu démarrer",
+				"body": "Un autre programme l’utilise peut-être. Fermez-le, puis vérifiez à nouveau."
+			},
+			"cameraWorks": "Votre caméra fonctionne.",
+			"noCamera": "Pas de caméra : on vous entendra sans vous voir.",
+			"heard": "Votre micro capte le son.",
+			"speak": "Dites quelques mots pour tester votre micro.",
+			"preview": "Ce que montre votre caméra",
+			"level": "Niveau du micro",
+			"useCamera": "Entrer avec la caméra activée"
+		},
+		"room": {
+			"title": "Consultation en cours",
+			"state": {
+				"connecting": "Connexion…",
+				"reconnecting": "La connexion est coupée. Reconnexion…",
+				"lost": "La connexion est perdue. Vérifiez votre réseau, puis reconnectez-vous.",
+				"elsewhere": "La consultation est ouverte dans une autre fenêtre ou sur un autre appareil.",
+				"ended": "La consultation est terminée."
+			},
+			"present": {
+				"patient": "Le patient est connecté.",
+				"practitioner": "Le praticien est connecté."
+			},
+			"muted": {
+				"patient": "Le patient est connecté, micro coupé.",
+				"practitioner": "Le praticien est connecté, micro coupé."
+			},
+			"absent": {
+				"patient": "Le patient n’est pas connecté.",
+				"practitioner": "Le praticien n’est pas connecté."
+			},
+			"noPicture": {
+				"patient": "La caméra du patient est coupée.",
+				"practitioner": "La caméra du praticien est coupée."
+			},
+			"picture": {
+				"screen": "Écran partagé",
+				"patient": "La caméra du patient",
+				"practitioner": "La caméra du praticien",
+				"own": "Votre caméra"
+			},
+			"retry": "Se reconnecter",
+			"takeBack": "Continuer dans cette fenêtre",
+			"soundBlocked": "Votre navigateur bloque le son.",
+			"allowSound": "Activer le son",
+			"problem": {
+				"microphone": {
+					"title": "Le micro n’a pas pu être activé",
+					"body": "Autorisez-le pour ce site dans les réglages du navigateur, ou fermez le programme qui l’utilise, puis réessayez."
+				},
+				"camera": {
+					"title": "La caméra n’a pas pu être activée",
+					"body": "La consultation continue sans elle. Autorisez-la dans les réglages du navigateur pour réessayer."
+				},
+				"screen": {
+					"title": "Votre écran n’est pas partagé",
+					"body": "Le navigateur ne l’a pas autorisé, ou aucune fenêtre n’a été choisie."
+				}
+			},
+			"controls": "Micro, caméra et écran",
+			"microphoneOff": "Couper le micro",
+			"microphoneOn": "Activer le micro",
+			"cameraOff": "Couper la caméra",
+			"cameraOn": "Activer la caméra",
+			"screenOff": "Arrêter le partage d’écran",
+			"screenOn": "Partager l’écran",
+			"back": "Retour",
+			"leave": "Quitter l’appel"
+		}
+	},
 	"VoiceAssistant": {
 		"spoken": {
 			"opening": "Bonjour, un assistant automatique, une intelligence artificielle, vous répond pour {practice}.",
@@ -20560,7 +20742,8 @@
 	},
 	"Sms": {
 		"text": {
-			"reminder": "Rappel : RDV {date} à {time}, {practice}. Voir ou annuler : {link}"
+			"reminder": "Rappel : RDV {date} à {time}, {practice}. Voir ou annuler : {link}",
+			"videoReminder": "Rappel : RDV en vidéo {date} à {time}, {practice}. Voir ou annuler : {link}"
 		},
 		"booking": {
 			"reminder24": "Me le rappeler par SMS 24 heures avant",

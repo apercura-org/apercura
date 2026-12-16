@@ -700,6 +700,7 @@ export const routing = defineRouting({
 		"/pro/messages-patients": "/pro/messages-patients",
 		"/pro/messages-patients/[id]": "/pro/messages-patients/[id]",
 		"/pro/agenda/tournee": "/pro/agenda/tournee",
+		"/pro/agenda/teleconsultation/[id]": "/pro/agenda/teleconsultation/[id]",
 		"/pro/equipe": "/pro/equipe",
 		"/pro/structures": "/pro/structures",
 		"/pro/structures/[id]": "/pro/structures/[id]",
@@ -748,6 +749,7 @@ export const routing = defineRouting({
 		// "Tell me who takes new patients" (FEATURE_NEW_PATIENT_ALERTS, France): personal, never indexed.
 		"/alerte-nouveaux-patients": "/alerte-nouveaux-patients",
 		"/alerte-nouveaux-patients/gerer": "/alerte-nouveaux-patients/gerer",
+		"/rdv/teleconsultation": "/rdv/teleconsultation",
 		"/recherche": {
 			fr: "/recherche",
 			en: "/search",

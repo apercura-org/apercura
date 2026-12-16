@@ -20,6 +20,7 @@ import {
 	session,
 	sites,
 	user,
+	videoAppointmentTypes,
 	waitlistAlerts,
 	waitlistEndedCounts,
 	waitlistEntries,
@@ -715,6 +716,29 @@ describe.skipIf(!url)("waiting list (database)", { timeout: 30_000 }, () => {
 		expect(alert?.headers?.["List-Unsubscribe"]).toContain(`<${action}`);
 		expect(alert?.headers?.["List-Unsubscribe"]).toContain(entry.id);
 		expect(alert?.headers?.["List-Unsubscribe-Post"]).toBe("List-Unsubscribe=One-Click");
+	});
+
+	it("never gives the practice's address for a reason held by video", async () => {
+		const atPractice = await fullCalendar();
+		const going = await register(atPractice);
+		expect(to(going.email).at(-1)?.text).toContain("1 rue de l’Exemple");
+
+		vi.stubEnv("FEATURE_TELECONSULTATION", "true");
+		vi.stubEnv("LIVEKIT_URL", "wss://media.example.org");
+		vi.stubEnv("LIVEKIT_API_KEY", "synthetic-key");
+		vi.stubEnv("LIVEKIT_API_SECRET", "synthetic-secret-used-in-tests-only");
+		const calendar = await fullCalendar();
+		await db
+			.insert(videoAppointmentTypes)
+			.values({ appointmentTypeId: calendar.typeId, organizationId: org });
+		const { email } = await register(calendar);
+		await free(calendar, 2, "09:00", "09:30");
+		await tick();
+		const [joined, alert] = [to(email).at(-2), alertsTo(email)[0]];
+		for (const mail of [joined, alert]) {
+			expect(mail?.text).toContain("En vidéo");
+			expect(mail?.text).not.toContain("rue de l’Exemple");
+		}
 	});
 
 	it("ends the entries of an address that books in the same calendar, and no other", async () => {

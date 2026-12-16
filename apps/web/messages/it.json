@@ -5389,6 +5389,7 @@
 			"lastName": "Cognome",
 			"email": "E-mail (facoltativa)",
 			"emailHint": "La prima e-mail chiede soltanto al paziente di confermare questo indirizzo. I dettagli seguono dopo la conferma, così un errore di battitura non li invia mai a un estraneo.",
+			"videoWithoutEmail": "Questo appuntamento si svolge in video e il link viene inviato solo via e-mail. Senza un indirizzo e-mail il paziente non lo riceverà: ne aggiunga uno o scelga un appuntamento in studio.",
 			"phone": "Telefono (facoltativo)",
 			"submit": "Aggiungere l’appuntamento",
 			"submitBlock": "Bloccare questo orario",
@@ -19567,6 +19568,187 @@
 			"open": "La sua pagina è già verificata: aprire gli annunci"
 		}
 	},
+	"Teleconsultation": {
+		"place": {
+			"byVideo": "In video"
+		},
+		"email": {
+			"open": "Aprire la visita in video",
+			"note": "Il link si apre 10 minuti prima dell’appuntamento. Nessun account e niente da installare: basta un browser."
+		},
+		"manage": {
+			"title": "La sua visita in video",
+			"body": "La pagina si apre {opensAt}. Potrà verificare la videocamera e il microfono, poi attendere il professionista.",
+			"open": "Aprire la visita in video"
+		},
+		"settings": {
+			"heading": "Visite in video",
+			"lead": "Scelga i tipi di appuntamento che si svolgono in video. Il paziente riceve un link al posto del suo indirizzo.",
+			"empty": "Crei prima un tipo di appuntamento in studio.",
+			"booked": "Gli appuntamenti già prenotati mantengono il luogo previsto alla prenotazione.",
+			"savedVideo": "{name}: i nuovi appuntamenti si svolgono in video.",
+			"savedPlace": "{name}: i nuovi appuntamenti si svolgono in studio.",
+			"failed": "Non è stato possibile caricare o salvare le visite in video. Riprovi."
+		},
+		"entry": {
+			"label": "Visita in video",
+			"loading": "Caricamento della visita in video",
+			"failed": "Non è stato possibile leggere lo stato della visita in video.",
+			"early": "La visita si apre: {time}.",
+			"closed": "La visita in video è chiusa.",
+			"ended": "La visita in video è terminata.",
+			"waiting": "Il paziente è nella sala d’attesa.",
+			"started": "Il paziente è stato fatto entrare.",
+			"notWaiting": "Il paziente non è ancora nella sala d’attesa.",
+			"open": "Aprire la visita in video",
+			"assistant": "Solo un professionista entra in una visita."
+		},
+		"log": {
+			"purpose": "Visita in video",
+			"join_call": "Ingresso nella visita",
+			"admit_call": "Paziente fatto entrare",
+			"end_call": "Visita terminata"
+		},
+		"patient": {
+			"metaTitle": "Visita in video",
+			"title": "Visita in video",
+			"loading": "Caricamento della sua visita",
+			"offline": "Il server non risponde. Questa pagina continua a provare.",
+			"emergency": "In caso di pericolo di vita non attenda qui: chiami il {numbers}.",
+			"appointment": "Appuntamento con {practitioner}: {date}.",
+			"early": "La sala d’attesa si apre: {time}. Può lasciare aperta questa pagina.",
+			"before": {
+				"title": "Prima di entrare",
+				"body": "{practitioner} la aspetta. Verifichi la videocamera e il microfono, poi entri nella sala d’attesa.",
+				"wait": "Entrare nella sala d’attesa",
+				"join": "Partecipare alla visita"
+			},
+			"waiting": {
+				"title": "È nella sala d’attesa",
+				"body": "{practitioner} vede che è qui e la farà entrare. Tenga aperta questa pagina.",
+				"leave": "Uscire dalla sala d’attesa"
+			},
+			"ended": {
+				"title": "La visita è terminata",
+				"body": "{practitioner} ha terminato la visita. Può chiudere questa pagina."
+			},
+			"closed": {
+				"title": "Questa visita è chiusa",
+				"body": "L’appuntamento è passato, spostato o annullato. Il link nella sua ultima e-mail ne mostra lo stato."
+			},
+			"invalid": {
+				"title": "Questo link non porta ad alcuna visita",
+				"body": "Lo apra di nuovo, per intero, dalla sua e-mail di conferma."
+			}
+		},
+		"staff": {
+			"metaTitle": "Visita in video",
+			"title": "Visita in video",
+			"lead": "Apra la stanza, poi faccia entrare il paziente. Nulla viene registrato.",
+			"loading": "Caricamento della visita",
+			"loadFailed": "Non è stato possibile caricare la visita.",
+			"retry": "Riprovare",
+			"when": "{date}, fino alle {end}",
+			"early": "La visita si apre: {time}.",
+			"closed": "Questa visita è chiusa: l’orario è passato o l’appuntamento è stato annullato.",
+			"ended": "La visita è terminata. Può riaprirla se è stata chiusa per errore.",
+			"waiting": "Il paziente è nella sala d’attesa.",
+			"notWaiting": "Il paziente non è ancora nella sala d’attesa.",
+			"open": "Aprire la stanza",
+			"openAgain": "Riaprire la stanza",
+			"assistant": "Solo un professionista entra in una visita.",
+			"with": "Paziente: {name}",
+			"failed": "L’operazione non è riuscita. Riprovi.",
+			"admit": "Far entrare il paziente",
+			"end": "Terminare la visita",
+			"endTitle": "Terminare la visita per entrambi?",
+			"endBody": "La stanza si chiude e il paziente viene disconnesso.",
+			"endKeep": "Continuare la visita"
+		},
+		"devices": {
+			"intro": "Il browser chiederà di usare la videocamera e il microfono. La verifica resta sul suo dispositivo.",
+			"check": "Verificare videocamera e microfono",
+			"again": "Verificare di nuovo",
+			"denied": {
+				"title": "Il browser ha negato l’accesso",
+				"body": "Consenta videocamera e microfono per questo sito nelle impostazioni del browser, poi verifichi di nuovo. Può anche entrare senza."
+			},
+			"missing": {
+				"title": "Un dispositivo non è stato trovato",
+				"body": "Colleghi una videocamera o un microfono, poi verifichi di nuovo. La videocamera non è obbligatoria."
+			},
+			"busy": {
+				"title": "Non è stato possibile avviare un dispositivo",
+				"body": "Forse lo sta usando un altro programma. Lo chiuda, poi verifichi di nuovo."
+			},
+			"cameraWorks": "La videocamera funziona.",
+			"noCamera": "Nessuna videocamera: la si sentirà, ma non la si vedrà.",
+			"heard": "Il microfono capta il suono.",
+			"speak": "Dica qualche parola per provare il microfono.",
+			"preview": "Ciò che mostra la videocamera",
+			"level": "Livello del microfono",
+			"useCamera": "Entrare con la videocamera accesa"
+		},
+		"room": {
+			"title": "Visita in corso",
+			"state": {
+				"connecting": "Connessione in corso…",
+				"reconnecting": "La connessione è caduta. Riconnessione…",
+				"lost": "La connessione è persa. Controlli la rete, poi si ricolleghi.",
+				"elsewhere": "La visita è aperta in un’altra finestra o su un altro dispositivo.",
+				"ended": "La visita è terminata."
+			},
+			"present": {
+				"patient": "Il paziente è collegato.",
+				"practitioner": "Il professionista è collegato."
+			},
+			"muted": {
+				"patient": "Il paziente è collegato, con il microfono spento.",
+				"practitioner": "Il professionista è collegato, con il microfono spento."
+			},
+			"absent": {
+				"patient": "Il paziente non è collegato.",
+				"practitioner": "Il professionista non è collegato."
+			},
+			"noPicture": {
+				"patient": "La videocamera del paziente è spenta.",
+				"practitioner": "La videocamera del professionista è spenta."
+			},
+			"picture": {
+				"screen": "Schermo condiviso",
+				"patient": "Videocamera del paziente",
+				"practitioner": "Videocamera del professionista",
+				"own": "La sua videocamera"
+			},
+			"retry": "Ricollegarsi",
+			"takeBack": "Continuare in questa finestra",
+			"soundBlocked": "Il browser sta bloccando l’audio.",
+			"allowSound": "Attivare l’audio",
+			"problem": {
+				"microphone": {
+					"title": "Non è stato possibile attivare il microfono",
+					"body": "Lo consenta per questo sito nelle impostazioni del browser, o chiuda il programma che lo usa, poi riprovi."
+				},
+				"camera": {
+					"title": "Non è stato possibile attivare la videocamera",
+					"body": "La visita continua senza. La consenta nelle impostazioni del browser per riprovare."
+				},
+				"screen": {
+					"title": "Lo schermo non è condiviso",
+					"body": "Il browser non lo ha consentito o non è stata scelta alcuna finestra."
+				}
+			},
+			"controls": "Microfono, videocamera e schermo",
+			"microphoneOff": "Spegnere il microfono",
+			"microphoneOn": "Accendere il microfono",
+			"cameraOff": "Spegnere la videocamera",
+			"cameraOn": "Accendere la videocamera",
+			"screenOff": "Interrompere la condivisione dello schermo",
+			"screenOn": "Condividere lo schermo",
+			"back": "Indietro",
+			"leave": "Uscire dalla chiamata"
+		}
+	},
 	"VoiceAssistant": {
 		"spoken": {
 			"opening": "Buongiorno, Le risponde un assistente automatico, un’intelligenza artificiale, per {practice}.",
@@ -20560,7 +20742,8 @@
 	},
 	"Sms": {
 		"text": {
-			"reminder": "Appuntamento: {date} alle {time}, {practice}. Vedere o annullare: {link}"
+			"reminder": "Appuntamento: {date} alle {time}, {practice}. Vedere o annullare: {link}",
+			"videoReminder": "Appuntamento in video: {date} alle {time}, {practice}. Vedere o annullare: {link}"
 		},
 		"booking": {
 			"reminder24": "Ricevere un promemoria via SMS 24 ore prima",

@@ -18,6 +18,8 @@ import { hashOpaqueToken, readAppointmentPatients } from "~/server/phi";
 import { siteAddressLine } from "~/server/queries/site-address";
 import { smsEnabled } from "~/server/sms/config";
 import { smsReminderAwaited, withdrawSmsConsent } from "~/server/sms/consent";
+import { videoAppointmentIds } from "~/server/teleconsultation/types";
+import { callWindow } from "~/server/teleconsultation/window";
 import {
 	type AppointmentTypeRow,
 	findCalendar,
@@ -154,6 +156,7 @@ export async function getManaged(rt: BookingRuntime, token: string) {
 	}).ok;
 	const replaced = await replacedDaysOf(rt.db.$client, row.practitionerId, nowMs);
 	const smsReminder = await smsReminderAwaited(rt.db, row.id);
+	const byVideo = (await videoAppointmentIds(rt.db, [row.id])).has(row.id);
 	return {
 		appointmentId: row.id,
 		status: effectiveStatus(lifecycleEntry(row), nowMs),
@@ -164,6 +167,8 @@ export async function getManaged(rt: BookingRuntime, token: string) {
 		/** `home`: the care happens at the patient's address, in `homeCommune`. */
 		location: row.location === "home" ? ("home" as const) : ("site" as const),
 		homeCommune: commune,
+		/** Held by video: when its link opens and closes. */
+		video: byVideo ? callWindow(row) : null,
 		calendarId: row.calendarId,
 		typeId: row.appointmentTypeId,
 		pendingUntil: row.status === "pending" ? row.expiresAt : null,

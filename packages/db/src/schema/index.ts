@@ -23,6 +23,7 @@ export * from "./sms";
 export * from "./staging";
 export * from "./stats";
 export * from "./structures";
+export * from "./teleconsultation";
 export * from "./territories";
 export * from "./types";
 export * from "./voice";

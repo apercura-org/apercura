@@ -79,6 +79,7 @@ export function TodayView({
 	const format = useAgendaFormat(timeZone);
 	const patientName = usePatientName();
 	const homeVisit = useHomeVisitLabel();
+	const tVideo = useTranslations("Teleconsultation.place");
 	const [opened, setOpened] = useState<AgendaEntry | null>(null);
 	const [adding, setAdding] = useState<"appointment" | "block" | null>(null);
 	const [notice, setNotice] = useState<{ tone: "success" | "error"; text: string } | null>(null);
@@ -131,6 +132,9 @@ export function TodayView({
 		const home = homeVisit(entry);
 		if (home) {
 			return home;
+		}
+		if (entry.video) {
+			return tVideo("byVideo");
 		}
 		const calendar = byId.get(entry.calendarId);
 		return calendars.length > 1 && calendar ? placeName(calendar, "") : null;

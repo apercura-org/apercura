@@ -28,6 +28,7 @@ import {
 	smsOutbox,
 	smsSettings,
 	user,
+	videoAppointmentTypes,
 } from "@apercura/db/schema";
 import { solveChallenge } from "altcha-lib";
 import { deriveKey as sha } from "altcha-lib/algorithms/sha";
@@ -515,6 +516,22 @@ describe.skipIf(!url)("reminders by text message (database)", { timeout: 30_000 
 			clock.now = at(2, "14:31");
 			await tick();
 			expect(taken[0]?.text).toContain("Appointment:");
+		});
+
+		it("says that an appointment is held by video", async () => {
+			vi.stubEnv("FEATURE_TELECONSULTATION", "true");
+			vi.stubEnv("LIVEKIT_URL", "wss://media.example.org");
+			vi.stubEnv("LIVEKIT_API_KEY", "synthetic-key");
+			vi.stubEnv("LIVEKIT_API_SECRET", "synthetic-secret-used-in-tests-only");
+			const calendar = await openCalendar();
+			await db
+				.insert(videoAppointmentTypes)
+				.values({ appointmentTypeId: calendar.typeId, organizationId: org });
+			const { token } = await book(calendar, at(3, "14:30"));
+			clock.now = at(2, "14:31");
+			await tick();
+			expect(taken[0]?.text).toContain("RDV en vidéo");
+			expect(taken[0]?.text.endsWith(`/rdv#t=${token}`)).toBe(true);
 		});
 
 		it("follows the practice's delay of 48 hours", async () => {

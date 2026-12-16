@@ -34,6 +34,24 @@ describe("environment validation messages", () => {
 		expect(issuesOf(serverSchema, PRODUCTION)).toEqual([]);
 	});
 
+	it("asks for a whole media server, over TLS in production, for video consultations", () => {
+		expect(issuesOf(serverSchema, { ...VALID, FEATURE_TELECONSULTATION: "true" })).toEqual(
+			["LIVEKIT_URL", "LIVEKIT_API_KEY", "LIVEKIT_API_SECRET"].map((name) =>
+				expect.stringContaining(`${name} is required when FEATURE_TELECONSULTATION is on`),
+			),
+		);
+		const media = {
+			FEATURE_TELECONSULTATION: "true",
+			LIVEKIT_URL: "ws://localhost:7880",
+			LIVEKIT_API_KEY: "synthetic-key",
+			LIVEKIT_API_SECRET: LONG_SECRET,
+		};
+		expect(issuesOf(serverSchema, { ...VALID, ...media })).toEqual([]);
+		expect(issuesOf(serverSchema, { ...PRODUCTION, ...media })).toEqual([
+			expect.stringContaining("LIVEKIT_URL must start with wss:// in production"),
+		]);
+	});
+
 	it("names the secret that is too short in production", () => {
 		expect(issuesOf(serverSchema, { ...PRODUCTION, JOBS_SECRET: "short" })).toEqual([
 			"JOBS_SECRET must be at least 32 characters in production",

@@ -26,6 +26,7 @@ import {
 	organization,
 	practitionerProfiles,
 	user,
+	videoAppointmentTypes,
 	voiceAssistants,
 	voiceCalls,
 	voiceMessages,
@@ -43,6 +44,7 @@ import { isolatedDatabase } from "~/test/isolated-database";
 import { createCallerFactory, createTRPCRouter, type SessionContext } from "~/trpc/init";
 import { calendarRouter } from "~/trpc/routers/calendar";
 import { voiceRouter } from "~/trpc/routers/voice";
+import { holdByPhone } from "./booking";
 import { runVoiceJob } from "./lifecycle";
 import { voiceSentences } from "./sentences";
 
@@ -307,6 +309,8 @@ describe.skipIf(!url)("the phone assistant (database)", { timeout: 60_000 }, () 
 
 	afterEach(async () => {
 		while (shared.deferred.length > 0) await Promise.all(shared.deferred.splice(0));
+		vi.unstubAllEnvs();
+		await db.delete(videoAppointmentTypes);
 		await db.delete(voiceMessages);
 		await db.delete(voiceCalls);
 		await db.execute(sql`delete from care.outbox where organization_id = ${org}`);
@@ -362,6 +366,81 @@ describe.skipIf(!url)("the phone assistant (database)", { timeout: 60_000 }, () 
 		const times = await say(await call(), "Je voudrais un rendez-vous");
 		expect((await say(times, "Oui")).say).toBe("Quel est votre nom ?");
 		expect(await agenda()).toHaveLength(0);
+	});
+
+	describe("a kind of appointment held by video", () => {
+		const turnToVideo = () =>
+			db.insert(videoAppointmentTypes).values({ appointmentTypeId: typeId, organizationId: org });
+		/** The scripted model, and what it was told before each of its answers. */
+		const listening = (...answers: ScriptedAnswer[]) => {
+			const model = scriptedProvider(answers);
+			const told: string[] = [];
+			shared.provider = {
+				...model,
+				respond: (...request) => {
+					told.push(JSON.stringify(request));
+					return model.respond(...request);
+				},
+			};
+			return told;
+		};
+
+		beforeEach(() => {
+			vi.stubEnv("FEATURE_TELECONSULTATION", "true");
+			vi.stubEnv("LIVEKIT_URL", "wss://media.example.org");
+			vi.stubEnv("LIVEKIT_API_KEY", "synthetic-key");
+			vi.stubEnv("LIVEKIT_API_SECRET", "synthetic-secret-used-in-tests-only");
+		});
+
+		it("has no times to give by phone", async () => {
+			await turnToVideo();
+			const [free] = choosing();
+			const told = listening(free ?? "", "Ce rendez-vous se prend en ligne.");
+			const answered = await say(await call(), "Je voudrais un rendez-vous en vidéo");
+			expect(answered.say).toBe("Ce rendez-vous se prend en ligne.");
+			expect(told.at(-1)).toContain("BY_VIDEO");
+			expect(told.at(-1)).not.toContain(timeId(nine30));
+		});
+
+		it("is refused at the hold when it was turned to video during the call", async () => {
+			const told = listening(...choosing(), "Ce rendez-vous se prend en ligne.");
+			const times = await say(await call(), "Je voudrais un rendez-vous");
+			expect(times.say).toContain("9 h 30");
+			await turnToVideo();
+			const refused = await say(times, "Oui, au nom d’Alex Exemple");
+			expect(refused.say).toBe("Ce rendez-vous se prend en ligne.");
+			expect(told.at(-1)).toContain("BY_VIDEO");
+			// The last check, in the transaction that would write the appointment.
+			await expect(
+				holdByPhone(
+					{
+						db,
+						nowMs: Date.now,
+						rateLimit: async () => true,
+						clientKey: (scope) => scope,
+						requestId: randomUUID(),
+						ipHash: null,
+						defer: (task) => {
+							shared.deferred.push(task());
+						},
+					},
+					{ callId: randomUUID(), organizationId: org, practitionerId },
+					{
+						calendarId,
+						typeId,
+						startsAt: nine30,
+						patient: {
+							firstName: "Alex",
+							lastName: "Exemple",
+							phone: "+33199001234",
+							isNew: false,
+						},
+						language: "fr",
+					},
+				),
+			).rejects.toThrow("INVALID_INPUT");
+			expect(await agenda()).toEqual([]);
+		});
 	});
 
 	it("cancels with the code it gave, and with no other", async () => {

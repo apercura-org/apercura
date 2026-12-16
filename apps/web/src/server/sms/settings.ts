@@ -74,6 +74,7 @@ export async function smsSettingsOf(
 			timeZone: calendar?.timeZone ?? "Europe/Paris",
 			locale: input.locale,
 			practiceName: practice?.name ?? "",
+			byVideo: false,
 			link: manageUrl(input.locale, EXAMPLE_TOKEN),
 		}),
 	};

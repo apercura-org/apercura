@@ -32,6 +32,9 @@ const KNOWN_PURPOSES = new Set([
 	"voice_calls",
 ]);
 const KNOWN_ACTIONS = new Set(["decrypt", "alert", "grant_access", "end_access"]);
+/** A video consultation: its steps, and the name read to open it. */
+const CALL_ACTIONS = new Set(["join_call", "admit_call", "end_call"]);
+const CALL_PURPOSE = "video_call";
 /** What was opened or closed is a window, not a number of records. */
 const ACCESS_ACTIONS = new Set(["grant_access", "end_access"]);
 
@@ -39,6 +42,7 @@ const ACCESS_ACTIONS = new Set(["grant_access", "end_access"]);
 export function AccessLog({ organizationId }: { organizationId: string }) {
 	const t = useTranslations("Agenda.log");
 	const tCommon = useTranslations("Agenda.common");
+	const tVideo = useTranslations("Teleconsultation.log");
 	const format = useFormatter();
 	const trpc = useTRPC();
 	const query = useInfiniteQuery(
@@ -120,12 +124,16 @@ export function AccessLog({ organizationId }: { organizationId: string }) {
 									<DataTableCell>
 										{KNOWN_ACTIONS.has(event.action)
 											? t(`action.${event.action as "decrypt"}`)
-											: t("action.unknown", { action: event.action })}
+											: CALL_ACTIONS.has(event.action)
+												? tVideo(event.action as "join_call")
+												: t("action.unknown", { action: event.action })}
 									</DataTableCell>
 									<DataTableCell>
 										{KNOWN_PURPOSES.has(event.purpose)
 											? t(`purpose.${event.purpose as "agenda_list"}`)
-											: t("purpose.unknown", { purpose: event.purpose })}
+											: event.purpose === CALL_PURPOSE
+												? tVideo("purpose")
+												: t("purpose.unknown", { purpose: event.purpose })}
 										{ACCESS_ACTIONS.has(event.action) ? (
 											<span className="block text-meta text-ink-muted tabular">
 												{accessWindow(event.fields)}

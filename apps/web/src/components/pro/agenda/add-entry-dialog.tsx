@@ -71,6 +71,7 @@ export function AddEntryDialog({
 	const atHome = kind === "appointment" && chosenType?.location === "home";
 	// The address of a home visit is optional here, but a street needs its commune and back.
 	const addressInvalid = atHome && (street.trim() === "") !== (commune === null);
+	const linkLost = kind === "appointment" && chosenType?.video && email.trim() === "";
 	const block = useMutation(trpc.agenda.block.mutationOptions());
 	const pending = create.isPending || block.isPending;
 
@@ -286,6 +287,7 @@ export function AddEntryDialog({
 						) : null}
 					</div>
 				) : null}
+				{linkLost ? <Notice>{t("videoWithoutEmail")}</Notice> : null}
 				{problem ? <Notice tone="error">{problem}</Notice> : null}
 				<div className="flex flex-wrap gap-3">
 					<Button intent="stamp" type="submit" isPending={pending} pendingLabel={t("pending")}>

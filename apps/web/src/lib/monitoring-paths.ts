@@ -148,6 +148,7 @@ export const APP_SEGMENTS = [
 	"territoire",
 	"territoires",
 	"territory-logo",
+	"teleconsultation",
 	"theme.js",
 	"tournee",
 	"trpc",

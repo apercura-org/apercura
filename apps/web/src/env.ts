@@ -435,6 +435,21 @@ const serverFields = z.object({
 	 */
 	ROUTING_URL: z.url({ protocol: /^https?$/ }).optional(),
 	/**
+	 * Consultations by video for the appointment types a practice chooses
+	 * (docs/teleconsultation.md), on a LiveKit server the instance runs itself. Needs
+	 * FEATURE_BOOKING and the three LIVEKIT variables. Off by default, and to be left off until the
+	 * app and the media server are hosted by a certified host of health data (HDS, in France).
+	 */
+	FEATURE_TELECONSULTATION: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/** Address of the media server as browsers reach it, e.g. `wss://media.example.org`. */
+	LIVEKIT_URL: z.url({ protocol: /^wss?$/, error: "must be a ws:// or wss:// address" }).optional(),
+	/** The key pair of its configuration: the secret signs every access token. */
+	LIVEKIT_API_KEY: optionalString,
+	LIVEKIT_API_SECRET: optionalString,
+	/**
 	 * Contracts of those replacements: prepared, signed and followed up in the practitioner space,
 	 * and the public generator `/remplacement/contrat`. Off by default, nothing without
 	 * FEATURE_LOCUM. Signing needs S3 storage and the encryption keys.
@@ -605,6 +620,7 @@ const SECRETS = [
 	"REVALIDATE_SECRET",
 	"JOBS_SECRET",
 	"VOICE_WORKER_SECRET",
+	"LIVEKIT_API_SECRET",
 ] as const;
 const MIN_SECRET_LENGTH = 32;
 /** A calendar client is an identifier and its secret, or nothing. */
@@ -707,6 +723,17 @@ export const serverSchema = serverFields.superRefine((env, context) => {
 			});
 		}
 	}
+	if (env.FEATURE_TELECONSULTATION) {
+		for (const name of ["LIVEKIT_URL", "LIVEKIT_API_KEY", "LIVEKIT_API_SECRET"] as const) {
+			if (!env[name]) {
+				context.addIssue({
+					code: "custom",
+					path: [name],
+					message: `${name} is required when FEATURE_TELECONSULTATION is on (docs/teleconsultation.md)`,
+				});
+			}
+		}
+	}
 	const siteDomain = parsePracticeSiteDomain(env.PRACTICE_SITE_DOMAIN);
 	const appHost = env.APP_URL ? new URL(env.APP_URL).hostname : null;
 	if (siteDomain && appHost && `.${appHost}`.endsWith(`.${siteDomain}`)) {
@@ -756,6 +783,13 @@ export const serverSchema = serverFields.superRefine((env, context) => {
 			path: ["LEGAL_DPO_CONTACT"],
 			message:
 				"LEGAL_DPO_CONTACT is required in production when FEATURE_BOOKING is on (GDPR art. 37)",
+		});
+	}
+	if (env.LIVEKIT_URL?.startsWith("ws://")) {
+		context.addIssue({
+			code: "custom",
+			path: ["LIVEKIT_URL"],
+			message: "LIVEKIT_URL must start with wss:// in production",
 		});
 	}
 	const dsnProblem = sentryDsnProblem(env.SENTRY_DSN);

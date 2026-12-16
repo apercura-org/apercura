@@ -30,6 +30,7 @@ import {
 	sealAppointment,
 } from "~/server/phi";
 import { siteAddressLine } from "~/server/queries/site-address";
+import { bookByVideo, videoAppointmentIds, videoTypeIds } from "~/server/teleconsultation/types";
 import { findCalendar, findType, toCoreType } from "./availability";
 import { busyElsewhere } from "./calendar-sync/busy";
 import { BOOKING_LIMITS } from "./config";
@@ -205,6 +206,10 @@ export async function listAgenda(
 		rows.filter((row) => row.kind === "appointment").map((row) => row.id),
 	);
 	const threads = await entryThreads(rt, rows);
+	const byVideo = await videoAppointmentIds(
+		rt.db,
+		withPatient.map((row) => row.id),
+	);
 	return rows
 		.map((row) => ({ row, status: effectiveStatus(lifecycleEntry(row), nowMs) }))
 		.filter(({ status }) => status !== "expired")
@@ -219,6 +224,8 @@ export async function listAgenda(
 				typeName: row.typeName,
 				/** `home`: a home visit, at the patient's address (shown to the practice only). */
 				location: row.location === "home" ? ("home" as const) : ("site" as const),
+				/** Held by video: no one comes to the practice. */
+				video: byVideo.has(row.id),
 				startsAt: row.startsAt,
 				endsAt: row.endsAt,
 				expiresAt: row.expiresAt,
@@ -366,6 +373,7 @@ export async function createEntry(
 					commune: home?.communeCode ?? null,
 				});
 			}
+			await bookByVideo(tx, { id, organizationId: staff.organizationId, typeId: type.id });
 			await recordEvents(tx, [
 				{
 					appointmentId: id,
@@ -680,6 +688,10 @@ export async function listAgendaCalendars(rt: BookingRuntime, staff: StaffContex
 			(commune) => [commune.code, commune.name],
 		),
 	);
+	const byVideo = await videoTypeIds(
+		rt.db,
+		types.map((type) => type.id),
+	);
 	return rows.map((row) => ({
 		...row,
 		types: types
@@ -687,6 +699,8 @@ export async function listAgendaCalendars(rt: BookingRuntime, staff: StaffContex
 			.map(({ serviceAreaCodes, ...type }) => ({
 				...type,
 				location: type.location === "home" ? ("home" as const) : ("site" as const),
+				/** Held by video: the patient needs an email address, where the link goes. */
+				video: byVideo.has(type.id),
 				/** Home visits: the communes of the area, to note a patient's address. */
 				serviceArea: serviceAreaCodes.map((code) => ({ code, name: communes.get(code) ?? code })),
 			})),

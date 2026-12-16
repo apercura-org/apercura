@@ -48,6 +48,7 @@ export const BOOKING_PANEL_MESSAGES = [
 	"booking.email",
 	"Practitioner",
 	"Sms.booking",
+	"Teleconsultation.place",
 ] as const;
 /** Messages read by the appointment page (`/rdv`). */
 export const MANAGE_MESSAGES = [
@@ -57,6 +58,15 @@ export const MANAGE_MESSAGES = [
 	"PatientMessages.patient",
 	"Schedule.emergency",
 	"Sms.manage",
+	"Teleconsultation.place",
+	"Teleconsultation.manage",
+] as const;
+/** Messages read by the patient's side of a video consultation (`/rdv/teleconsultation`). */
+export const VIDEO_CALL_MESSAGES = [
+	"Teleconsultation.patient",
+	"Teleconsultation.room",
+	"Teleconsultation.devices",
+	"taxonomy.title",
 ] as const;
 /** Messages read by the report and removal forms. */
 export const GDPR_MESSAGES = ["Gdpr"] as const;

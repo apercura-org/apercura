@@ -24,6 +24,7 @@ import { at } from "../booking/sql-time";
 import type { AppointmentRow } from "../booking/transitions";
 import type { Executor } from "../db-executor";
 import { manageTokenFor, readAppointmentPatients } from "../phi";
+import { videoAppointmentIds } from "../teleconsultation/types";
 import { smsBilling } from "./billing";
 import { SMS_LIMITS, serverMonthlyCap } from "./config";
 import { reminderText } from "./message";
@@ -202,6 +203,7 @@ async function decide(
 		timeZone,
 		locale,
 		practiceName: subject.practiceName,
+		byVideo: (await videoAppointmentIds(db, [appointment.id])).has(appointment.id),
 		link: manageUrl(locale, manageTokenFor(appointment.id, appointment.manageTokenNonce)),
 	});
 	return { kind: "send", to: patient.phone, text, segments: smsLength(text).segments };

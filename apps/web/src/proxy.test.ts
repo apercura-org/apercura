@@ -136,6 +136,7 @@ describe("the 404s decided here", () => {
 			"LOCUM",
 			"WAITLIST",
 			"NEW_PATIENT_ALERTS",
+			"TELECONSULTATION",
 		]) {
 			vi.stubEnv(`FEATURE_${feature}`, "");
 		}
@@ -146,6 +147,8 @@ describe("the 404s decided here", () => {
 			["/fr/rdv/liste-attente", "/fr/-"],
 			["/fr/alerte-nouveaux-patients", "/fr/-"],
 			["/fr/alerte-nouveaux-patients/gerer", "/fr/-"],
+			["/fr/rdv/teleconsultation", "/fr/-"],
+			["/fr/pro/agenda/teleconsultation/2f0e8c4e-1111-4a4a-9b9b-123456789abc", "/fr/-"],
 			// A place of a market that has its hub only.
 			["/de/apotheken-notdienst/no-such/place/more", "/de-DE/-"],
 		] as const) {
@@ -449,5 +452,30 @@ describe("the phone assistant's page", () => {
 		expect(await missing()).toBe(true);
 		vi.stubEnv("FEATURE_BOOKING", "true");
 		expect(await missing()).toBe(false);
+	});
+});
+
+describe("the pages of a video consultation", () => {
+	afterEach(() => vi.unstubAllEnvs());
+
+	it("alone may reach the media server", async () => {
+		for (const [name, value] of [
+			["NODE_ENV", "production"],
+			["APP_URL", "https://apercura.example.org"],
+			["FEATURE_BOOKING", "true"],
+			["FEATURE_TELECONSULTATION", "true"],
+			["LIVEKIT_URL", "wss://media.example.org"],
+			["LIVEKIT_API_KEY", "synthetic-key"],
+			["LIVEKIT_API_SECRET", "synthetic-secret-used-in-tests-only"],
+		] as const) {
+			vi.stubEnv(name, value);
+		}
+		const policy = async (pathname: string) =>
+			(await ask("apercura.example.org", pathname)).headers.get("content-security-policy");
+		expect(await policy("/fr/rdv/teleconsultation")).toMatch(
+			/connect-src [^;]* wss:\/\/media\.example\.org https:\/\/media\.example\.org;/,
+		);
+		expect(await policy("/fr/rdv")).not.toContain("media.example.org");
+		expect(await policy("/fr")).not.toContain("media.example.org");
 	});
 });

@@ -3,6 +3,7 @@ import { and, asc, eq, inArray } from "drizzle-orm";
 import { replacedDaysOf, replacementsAt } from "~/server/locum/handover/public-name";
 import { siteAddressLine } from "~/server/queries/site-address";
 import { smsOffers } from "~/server/sms/consent";
+import { videoTypeIds } from "~/server/teleconsultation/types";
 import { findCalendar, findType, slotGrid } from "./availability";
 import { BOOKING_LIMITS, bookingEnabled, inBookingMarket, waitlistEnabled } from "./config";
 import { BookingError } from "./errors";
@@ -105,6 +106,10 @@ export async function bookingOptions(
 		rt.db,
 		rows.map((row) => row.organizationId),
 	);
+	const byVideo = await videoTypeIds(
+		rt.db,
+		types.map((type) => type.id),
+	);
 	return {
 		calendars: rows.map(({ waitlistEnabled: switchedOn, organizationId, ...row }) => ({
 			...row,
@@ -119,6 +124,8 @@ export async function bookingOptions(
 				.map(({ calendarId: _calendar, serviceAreaCodes, ...type }) => ({
 					...type,
 					location: type.location === "home" ? ("home" as const) : ("site" as const),
+					/** Held by video: the patient goes nowhere. */
+					video: byVideo.has(type.id),
 					serviceArea:
 						type.location === "home"
 							? serviceAreaCodes.flatMap((code) => {

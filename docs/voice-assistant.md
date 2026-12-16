@@ -66,7 +66,9 @@ patient, the caller's number or a cancellation code.
 - **Booking** uses the free times and the rules of online booking. A time is held, read back, and
   booked only if the caller says yes in a later turn. A caller without a visible number has to give
   one. There is no email address, so the patient gets no email and no reminder. Appointments at
-  home are not booked: the assistant passes the request on.
+  home are not booked: the assistant passes the request on. Those held by
+  [video](./teleconsultation.md) are not either, since their link goes by email: it says that they
+  are booked online, or takes a message.
 - **Cancelling** works for appointments the assistant took, with the date, the time and the
   six-digit code it spoke. Five tries a day for one time, 30 an hour for one practice.
 - **Messages** and requests for home visits reach `/pro/assistant` and the notifications of the

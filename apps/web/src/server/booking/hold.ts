@@ -14,6 +14,7 @@ import {
 	sealAppointment,
 } from "~/server/phi";
 import { recordSmsConsent } from "~/server/sms/consent";
+import { bookByVideo } from "~/server/teleconsultation/types";
 import {
 	findCalendar,
 	findType,
@@ -306,6 +307,11 @@ export async function hold(rt: BookingRuntime, input: HoldInput): Promise<HoldRe
 					commune: home.communeCode,
 				});
 			}
+			await bookByVideo(tx, {
+				id: appointmentId,
+				organizationId: calendar.organizationId,
+				typeId: type.id,
+			});
 			await recordEvents(tx, [
 				{
 					appointmentId,

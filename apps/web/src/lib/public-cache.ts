@@ -79,6 +79,7 @@ export const PRIVATE_PAGES = privatePagePattern(
 				["/rdv", ""],
 				["/rdv/liste-attente", ""],
 				["/alerte-nouveaux-patients", ""],
+				["/rdv/teleconsultation", ""],
 				["/recherche", ""],
 				["/praticien/[slug]/signaler", ""],
 				["/praticien/[slug]/retrait", ""],
