@@ -8,7 +8,8 @@ import { Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { NO_INDEX, resolveLocale } from "~/lib/locale";
 import { PRO_ROUTES } from "~/lib/pro-routes";
-import { parseReturnTo, RETURN_PARAM, withReturnTo } from "~/lib/return-to";
+import { RETURN_PARAM } from "~/lib/return-param";
+import { parseReturnTo, withReturnTo } from "~/lib/return-to";
 
 type Props = PageProps<"/[locale]/pro/verification-email">;
 

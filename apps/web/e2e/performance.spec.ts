@@ -10,82 +10,86 @@ import { expect, test } from "@playwright/test";
  * `rootMainFiles` of the build manifest, about 130 KB) and the legacy
  * polyfills modern browsers skip (`noModule`). Lighthouse CI (`bun run lhci`)
  * checks the Core Web Vitals; this checks what the pages themselves add.
+ *
+ * Each budget is about 3 KB above what its type of page weighs: a practitioner 33.2 KB, a French
+ * establishment 30.7, the calculator 31.7, a home 29.3 (the international one 22.9), a listing, a
+ * directory or an on-duty page 26.9. next-intl's runtime is 12 KB of each. That leaves no room for
+ * the route table (4 KB) or a market's taxonomy (9 KB and more): an island of a public page takes
+ * the paths the server wrote (`getPathname`), not `~/i18n/navigation`'s `Link`.
  */
 
 const BUDGETS_KB: Record<string, number> = {
-	// The map and the booking panel load on demand: neither counts here. About 60.3 KB since
-	// next-intl 4.16 (query strings in hrefs, +0.2 KB) and the transitive updates (+0.1 KB).
-	"/fr/praticien/camille-exemple-19999990013": 61,
-	"/fr/praticien/anne-essaiaa-19999991003": 61,
-	"/fr/medecin-generaliste/75-paris": 60,
-	"/fr/etablissement/centre-hospitalier-fictif-2a9999001": 60,
+	// The map and the booking panel load on demand: neither counts here.
+	"/fr/praticien/camille-exemple-19999990013": 36,
+	"/fr/praticien/anne-essaiaa-19999991003": 36,
+	"/fr/medecin-generaliste/75-paris": 30,
+	"/fr/etablissement/centre-hospitalier-fictif-2a9999001": 34,
 	// A pharmacy of FINESS+ without any practitioner, and its listing (#323).
-	"/fr/etablissement/pharmacie-chrysalide-des-gobelins-759999101": 60,
-	"/fr/pharmacie/75-paris/paris-13e-arrondissement": 60,
-	"/fr/annuaire/75-paris": 60,
+	"/fr/etablissement/pharmacie-chrysalide-des-gobelins-759999101": 34,
+	"/fr/pharmacie/75-paris/paris-13e-arrondissement": 30,
+	"/fr/annuaire/75-paris": 30,
 	// The search form's combo boxes and API client load on first interaction.
-	"/fr": 60,
+	"/fr": 32,
 	// The locum fee split calculator: its form on the server-drawn controls, no Astryx runtime.
-	"/fr/remplacement/calcul-retrocession": 60,
+	"/fr/remplacement/calcul-retrocession": 35,
 	// The international home: one small island (the language suggestion).
-	"/": 60,
+	"/": 26,
 	// Switzerland (synthetic fixtures): a facility, a canton's listing, the French home.
-	"/ch/einrichtung/universitaetsspital-muster-basel-h225608997": 61,
-	"/ch-fr/pharmacies/geneve": 60,
-	"/ch-fr": 60,
+	"/ch/einrichtung/universitaetsspital-muster-basel-h225608997": 36,
+	"/ch-fr/pharmacies/geneve": 30,
+	"/ch-fr": 32,
 	// Ireland (synthetic fixtures): its home and a county's listing; Irish labels stay out of
 	// the other markets' islands and theirs out of Ireland's.
-	"/ie": 60,
-	"/ie/pharmacy/cork": 60,
+	"/ie": 32,
+	"/ie/pharmacy/cork": 30,
 	// Lithuania (synthetic fixtures): an institution, a municipality's listing, the home.
-	"/lt/istaiga/uab-pavyzdine-klinika-9000-90000001": 61,
-	"/lt/medicinos-centrai/vilniaus-miesto-savivaldybe": 60,
-	"/lt": 60,
+	"/lt/istaiga/uab-pavyzdine-klinika-9000-90000001": 36,
+	"/lt/medicinos-centrai/vilniaus-miesto-savivaldybe": 30,
+	"/lt": 32,
 	// Slovenia (synthetic fixtures): a doctor, a municipality's listing, the home.
-	"/si/zdravnik/ana-primer-si90001": 61,
-	"/si/druzinski-zdravnik/osrednjeslovenska/ljubljana": 60,
-	"/si": 60,
+	"/si/zdravnik/ana-primer-si90001": 36,
+	"/si/druzinski-zdravnik/osrednjeslovenska/ljubljana": 30,
+	"/si": 32,
 	// Croatia (synthetic fixtures): a doctor, a town's listing, the home.
-	"/hr/lijecnik/ana-primjer-hr5550001": 61,
-	"/hr/obiteljska-medicina/bjelovarsko-bilogorska/bjelovar": 60,
-	"/hr": 60,
+	"/hr/lijecnik/ana-primjer-hr5550001": 36,
+	"/hr/obiteljska-medicina/bjelovarsko-bilogorska/bjelovar": 30,
+	"/hr": 32,
 	// Latvia (synthetic fixtures): a pharmacy (its phone, its map), a parish's listing, the home.
-	// About 35.1, 30.6 and 31.9 KB, as Switzerland's.
-	"/lv/iestade/paraugu-aptieka-1-a900001": 61,
-	"/lv/aptiekas/siguldas-novads/mores-pagasts": 60,
-	"/lv": 60,
+	"/lv/iestade/paraugu-aptieka-1-a900001": 36,
+	"/lv/aptiekas/siguldas-novads/mores-pagasts": 30,
+	"/lv": 32,
 	// Sweden (synthetic fixtures): its home and a municipality's listing.
-	"/se": 60,
-	"/se/apoteken/stockholms-lan/stockholm": 60,
+	"/se": 32,
+	"/se/apoteken/stockholms-lan/stockholm": 30,
 	// Malta (synthetic fixtures): a pharmacy, a district's listing, the home.
-	"/mt/facility/example-valletta-pharmacy-dl901": 61,
-	"/mt/community-pharmacies/southern-harbour": 60,
-	"/mt": 60,
+	"/mt/facility/example-valletta-pharmacy-dl901": 36,
+	"/mt/community-pharmacies/southern-harbour": 30,
+	"/mt": 32,
 	// The Netherlands (synthetic fixtures): a pharmacy, a municipality's listing, the home.
-	"/nl/zorglocatie/voorbeeldapotheek-centrum-a990000000001": 61,
-	"/nl/apotheek/noord-holland/amsterdam": 60,
-	"/nl": 60,
+	"/nl/zorglocatie/voorbeeldapotheek-centrum-a990000000001": 36,
+	"/nl/apotheek/noord-holland/amsterdam": 30,
+	"/nl": 32,
 	// Denmark (synthetic fixtures): a pharmacy, a municipality's listing, the home.
-	"/dk/virksomhed/koebenhavn-eksempel-apotek-ap9001": 61,
-	"/dk/apoteker/oestdanmark/koebenhavn": 60,
-	"/dk": 60,
+	"/dk/virksomhed/koebenhavn-eksempel-apotek-ap9001": 36,
+	"/dk/apoteker/oestdanmark/koebenhavn": 30,
+	"/dk": 32,
 
 	// Slovakia (synthetic fixtures): a pharmacy, a municipality's listing, the home.
-	"/sk/zariadenie/lekaren-priklad-bl99001": 61,
-	"/sk/lekarne/banska-bystrica/banska-bystrica": 60,
-	"/sk": 60,
+	"/sk/zariadenie/lekaren-priklad-bl99001": 36,
+	"/sk/lekarne/banska-bystrica/banska-bystrica": 30,
+	"/sk": 32,
 	// Cyprus's pharmacies on duty (synthetic rota): server-rendered for each request, no island
 	// of their own.
-	"/cy/diimerevonta-farmakeia/eparchia-lefkosias/strovolos": 60,
+	"/cy/diimerevonta-farmakeia/eparchia-lefkosias/strovolos": 30,
 	// The guide pages of on-duty pharmacies (no rota read there): a commune's, a department's, a
 	// market's hub without place pages.
-	"/fr/pharmacie-de-garde/69-rhone/lyon": 60,
-	"/de/apotheken-notdienst/landkreis-havelland": 60,
-	"/at/apotheken-notdienst": 60,
+	"/fr/pharmacie-de-garde/69-rhone/lyon": 30,
+	"/de/apotheken-notdienst/landkreis-havelland": 30,
+	"/at/apotheken-notdienst": 30,
 	// Iceland (synthetic fixtures): a pharmacy, a municipality's listing, the home.
-	"/is/starfsstod/daemaapotek-reykjavik-1-aa7f96ece12": 61,
-	"/is/lyfjabudir/hofudborgarsvaedid/reykjavik": 60,
-	"/is": 60,
+	"/is/starfsstod/daemaapotek-reykjavik-1-aa7f96ece12": 36,
+	"/is/lyfjabudir/hofudborgarsvaedid/reykjavik": 30,
+	"/is": 32,
 };
 
 const manifest = JSON.parse(
@@ -97,7 +101,10 @@ for (const [path, budget] of Object.entries(BUDGETS_KB)) {
 	test(`${path} adds at most ${budget} KB of JavaScript (gzip) to the framework`, async ({
 		request,
 	}) => {
-		const html = await (await request.get(path)).text();
+		const response = await request.get(path);
+		// The small page of a 404 would pass any budget.
+		expect(response.status()).toBe(200);
+		const html = await response.text();
 		const scripts = new Set(
 			[...html.matchAll(/<script\b[^>]*\bsrc="\/_next\/([^"]+)"[^>]*>/g)]
 				.filter((match) => !/\bnoModule\b/i.test(match[0]))
