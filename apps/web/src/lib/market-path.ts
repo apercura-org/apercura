@@ -39,9 +39,12 @@ export type MarketMove =
 
 export type MarketRedirect = { path: string; move: MarketMove };
 
-/** Paths that are not pages of a locale: files, API, framework internals, metadata routes. */
+/**
+ * Paths that are not pages of a locale: files, API, framework internals, metadata routes, and the
+ * practitioners' own web sites (`/site/{address}`), which have their own document and policy.
+ */
 const NOT_A_PAGE =
-	/^\/(?:api|trpc|_next|_vercel|og|media|icon|apple-icon|brand|sitemaps|\.well-known)(?:\/|$)|\./;
+	/^\/(?:api|trpc|_next|_vercel|og|media|icon|apple-icon|brand|site|sitemaps|\.well-known)(?:\/|$)|\./;
 
 const OLD_SITEMAP = /^\/sitemaps\/([a-z]+-\d{1,6}\.xml)$/;
 

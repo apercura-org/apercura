@@ -3615,6 +3615,7 @@
 				"security": "Sicurezza",
 				"page": "La sua pagina",
 				"schedule": "Orari e assenze",
+				"practiceSite": "Il suo sito web",
 				"adminClaims": "Rivendicazioni",
 				"adminReports": "Segnalazioni",
 				"today": "Oggi",
@@ -4365,6 +4366,172 @@
 			"statedOn": "Indicato il {date}",
 			"familyDoctor": "Accetta nuovi pazienti, anche come medico curante",
 			"notFamilyDoctor": "Accetta nuovi pazienti, ma non come medico curante"
+		}
+	},
+	"PracticeSite": {
+		"skip": "Vai al contenuto",
+		"preview": "Anteprima: solo lei può vedere questa pagina.",
+		"description": "Sito professionale: {subject}.",
+		"book": "Prenotare un appuntamento online",
+		"call": "Chiamare il {phone}",
+		"sections": {
+			"presentation": "Presentazione",
+			"practitioners": "Il suo professionista",
+			"hours": "Orari",
+			"fees": "Onorari e assicurazione sanitaria",
+			"languages": "Lingue parlate",
+			"access": "Indirizzo e accesso",
+			"practical": "Informazioni pratiche"
+		},
+		"photoAlt": "Ritratto di {name}",
+		"register": "Numero RPPS",
+		"hoursCaption": "Orari, {place}",
+		"legalLink": "Note legali",
+		"homeLink": "Torna alla pagina iniziale",
+		"privacy": "Questo sito non usa alcun cookie, non misura la sua visita e non carica nulla da altri servizi.",
+		"madeWith": "Realizzato con Apercura, gratuito e open source",
+		"legal": {
+			"title": "Note legali",
+			"publisher": "Editore",
+			"name": "Nome",
+			"address": "Indirizzo",
+			"siret": "SIRET",
+			"director": "Direttore della pubblicazione",
+			"profession": "Professione",
+			"phone": "Telefono",
+			"host": "Fornitore di hosting",
+			"hostToFill": "Da completare: nome, indirizzo e telefono del suo fornitore di hosting.",
+			"sources": "Origine delle informazioni",
+			"sourcesText": "L’identità professionale, la professione e i luoghi di esercizio provengono dall’Annuaire Santé (Agence du numérique en santé) e dall’elenco sanitario dell’Assurance Maladie. Tutto il resto è indicato dal professionista sanitario.",
+			"privacy": "La sua privacy",
+			"privacyServer": "Per risponderle, il server di hosting riceve il suo indirizzo IP, come ogni server web.",
+			"privacyBooking": "Il link per prenotare apre Apercura, che ha una propria informativa sulla privacy."
+		},
+		"notFound": {
+			"title": "Pagina non trovata",
+			"body": "Questo sito non esiste o non è più pubblicato."
+		},
+		"readme": {
+			"title": "Sito web di {name}",
+			"files": "Questa cartella è un sito web completo: due pagine (index.html e mentions-legales.html), un foglio di stile, la foto se presente e i caratteri. Non contiene script e non richiede nulla ad altri servizi.",
+			"host": "Per pubblicarlo, copi tutti i file nella radice di un qualsiasi hosting web che serva file statici, con HTTPS. Non servono né database né programmi.",
+			"legal": "Prima di pubblicarlo, apra mentions-legales.html in un editor di testo e sostituisca la riga sull’hosting con nome, indirizzo e telefono del suo fornitore: la legge lo richiede.",
+			"live": "È una copia fatta il giorno del download. Orari, assenze e onorari non cambieranno qui da soli: la scarichi di nuovo dopo ogni modifica della sua pagina.",
+			"booking": "Il link per prenotare, se presente, apre la sua pagina su Apercura.",
+			"fonts": "Il carattere Allo è distribuito con la licenza SIL Open Font License 1.1 (OFL.txt): conservi quel file insieme ai caratteri."
+		}
+	},
+	"PracticeSiteEditor": {
+		"metaTitle": "Il suo sito web · Apercura",
+		"title": "Il suo sito web",
+		"lead": "Un piccolo sito web tutto suo, creato dalla sua pagina: gratuito, senza pubblicità e uguale per tutti. Solo informazioni oggettive: nessuna testimonianza, nessun confronto.",
+		"empty": {
+			"title": "Nessun sito web da preparare",
+			"body": "Il titolare di una pagina verificata prepara qui il suo sito web.",
+			"action": "Torna al suo spazio"
+		},
+		"formLabel": "Impostazioni del sito web",
+		"online": {
+			"title": "Il suo sito è online"
+		},
+		"pageMissing": {
+			"title": "Pubblichi prima la sua pagina: il sito ne mostra il contenuto"
+		},
+		"address": {
+			"heading": "Indirizzo",
+			"lead": "Ciò che si digita o si scansiona per aprire il suo sito.",
+			"leadPublic": "Se lo cambia, l’indirizzo attuale smette subito di funzionare, anche sui suoi biglietti e sulle sue ricette.",
+			"label": "Indirizzo del sito",
+			"hint": "{address}, da 3 a 63 caratteri: lettere minuscole, cifre e trattini."
+		},
+		"theme": {
+			"heading": "Aspetto",
+			"lead": "Ogni aspetto segue l’impostazione chiara o scura del visitatore e resta leggibile in entrambe.",
+			"label": "Scelga un aspetto",
+			"names": {
+				"paper": "Carta",
+				"lagoon": "Laguna",
+				"mist": "Bruma",
+				"ink": "Inchiostro"
+			},
+			"descriptions": {
+				"paper": "Pagina bianca, accento verde",
+				"lagoon": "Intestazione verde scuro",
+				"mist": "Pagina grigio chiaro",
+				"ink": "Bianco e nero"
+			}
+		},
+		"sections": {
+			"heading": "Sezioni",
+			"lead": "Scelga che cosa mostra il sito e in quale ordine. Il contenuto viene dalla sua pagina e dai suoi orari: è lì che lo modifica.",
+			"empty": "Ancora nulla sulla sua pagina: assente dal sito.",
+			"up": "Sposta su: {section}",
+			"down": "Sposta giù: {section}",
+			"moved": "{section}: posizione {position} di {total}",
+			"kinds": {
+				"presentation": "Presentazione",
+				"practitioners": "Il suo professionista",
+				"hours": "Orari",
+				"fees": "Onorari e assicurazione sanitaria",
+				"languages": "Lingue parlate",
+				"access": "Indirizzo e accesso",
+				"practical": "Informazioni pratiche"
+			}
+		},
+		"welcome": {
+			"heading": "Testo di benvenuto",
+			"lead": "Qualche parola in cima alla pagina iniziale, se lo desidera.",
+			"label": "Testo di benvenuto (facoltativo)"
+		},
+		"legal": {
+			"heading": "Note legali",
+			"lead": "La legge chiede a ogni sito professionale di dire chi lo pubblica. Questi dati sono pubblici sul sito.",
+			"name": "Nome dell’editore",
+			"nameHint": "Lei, o la società in cui esercita.",
+			"address": "Indirizzo dell’editore",
+			"addressHint": "Va bene il suo indirizzo professionale.",
+			"siret": "SIRET (facoltativo)",
+			"siretHint": "14 cifre.",
+			"host": "Il fornitore di hosting è aggiunto per lei, come la professione e il numero RPPS.",
+			"confirm": "Confermo che questi dati sono esatti"
+		},
+		"save": "Salvare",
+		"savedDraft": "Salvato. Nessun altro vede il suo sito finché non lo pubblica.",
+		"savedPublic": "Salvato. Il suo sito è aggiornato.",
+		"issues": {
+			"siret": "Questo SIRET non è valido: controlli le 14 cifre.",
+			"confirm": "Un sito online deve avere note legali confermate. Confermi questi dati, oppure ritiri prima il sito.",
+			"slug": {
+				"length": "Un indirizzo ha da 3 a 63 caratteri.",
+				"format": "Solo lettere minuscole, cifre e trattini singoli, senza accenti né spazi.",
+				"reserved": "Questo indirizzo è riservato. Ne scelga un altro.",
+				"taken": "Un altro sito usa già questo indirizzo. Ne scelga un altro."
+			}
+		},
+		"publication": {
+			"heading": "Pubblicazione",
+			"lead": "Può ritirare il suo sito in qualsiasi momento e scaricarlo per ospitarlo altrove.",
+			"newTab": "(nuova scheda)",
+			"preview": "Vedere l’anteprima del sito",
+			"publish": "Pubblicare il sito",
+			"unpublish": "Ritirare il sito",
+			"download": "Scaricare il sito (.zip)",
+			"published": "Il suo sito è online.",
+			"unpublished": "Il suo sito non è più online.",
+			"downloaded": "Il suo sito è stato scaricato. Il file README.txt spiega come ospitarlo.",
+			"state": {
+				"page": "Pubblichi prima la sua pagina: il sito ne mostra il contenuto.",
+				"unsaved": "Salvi prima le impostazioni.",
+				"modified": "Modifiche non salvate: queste azioni usano l’ultima versione salvata.",
+				"legal": "Confermi le note legali e salvi per pubblicare o scaricare il sito.",
+				"ready": "Il sito è pronto per essere pubblicato.",
+				"published": "Una modifica della sua pagina o dei suoi orari appare subito sul sito."
+			},
+			"failure": {
+				"LEGAL_REQUIRED": "Confermi prima le note legali e salvi.",
+				"PAGE_NOT_PUBLISHED": "Pubblichi prima la sua pagina: il sito ne mostra il contenuto.",
+				"TOO_MANY_REQUESTS": "Troppi download in poco tempo. Riprovi tra un’ora."
+			}
 		}
 	},
 	"Admin": {

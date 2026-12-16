@@ -804,6 +804,12 @@ Smaller additions to the pro area, most of them inherited from Medic Remplacemen
   page, the result cards and a search filter that says how few have stated it. It ranks nobody
   ([docs](docs/public-site.md#new-patients)). Still to build: the alert a patient asks for when a
   general practitioner nearby takes new patients.
+- ~~**Practice sites**: a small web site made from the claimed page.~~ Done, behind
+  `FEATURE_PRACTICE_SITES` (off by default): `/pro/site`, at `/site/{address}` or on a host of its
+  own, downloadable, with no script, cookie nor third party
+  ([docs](docs/public-site.md#practice-sites)). Next: the colleagues of a practice on one site
+  (each would accept to be shown), a domain name of the practice's own with its certificate, and
+  other countries, whose legal notice has other rules.
 - **In-app notifications**: a bell in the pro area for new bookings, pending requests and claim
   decisions, in addition to the e-mails. Booking e-mails already go through an outbox, so this is
   a second reader of the same events.

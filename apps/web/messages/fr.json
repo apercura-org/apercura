@@ -3615,6 +3615,7 @@
 				"security": "Sécurité",
 				"page": "Votre page",
 				"schedule": "Horaires et absences",
+				"practiceSite": "Votre site web",
 				"adminClaims": "Revendications",
 				"adminReports": "Signalements",
 				"today": "Aujourd’hui",
@@ -4365,6 +4366,172 @@
 			"statedOn": "Indiqué le {date}",
 			"familyDoctor": "Accepte de nouveaux patients, y compris comme médecin traitant",
 			"notFamilyDoctor": "Accepte de nouveaux patients, mais pas comme médecin traitant"
+		}
+	},
+	"PracticeSite": {
+		"skip": "Aller au contenu",
+		"preview": "Aperçu : personne d’autre que vous ne voit cette page.",
+		"description": "Site professionnel : {subject}.",
+		"book": "Prendre rendez-vous en ligne",
+		"call": "Appeler le {phone}",
+		"sections": {
+			"presentation": "Présentation",
+			"practitioners": "Qui vous reçoit",
+			"hours": "Horaires",
+			"fees": "Honoraires et Assurance Maladie",
+			"languages": "Langues parlées",
+			"access": "Adresse et accès",
+			"practical": "Informations pratiques"
+		},
+		"photoAlt": "Portrait de {name}",
+		"register": "Numéro RPPS",
+		"hoursCaption": "Horaires, {place}",
+		"legalLink": "Mentions légales",
+		"homeLink": "Retour à l’accueil",
+		"privacy": "Ce site ne dépose aucun cookie, ne mesure pas votre visite et ne charge rien depuis un autre service.",
+		"madeWith": "Réalisé avec Apercura, gratuit et libre",
+		"legal": {
+			"title": "Mentions légales",
+			"publisher": "Éditeur",
+			"name": "Nom",
+			"address": "Adresse",
+			"siret": "SIRET",
+			"director": "Directeur de la publication",
+			"profession": "Profession",
+			"phone": "Téléphone",
+			"host": "Hébergeur",
+			"hostToFill": "À compléter : nom, adresse et téléphone de votre hébergeur.",
+			"sources": "Origine des informations",
+			"sourcesText": "L’identité professionnelle, la profession et les lieux d’exercice proviennent de l’Annuaire Santé (Agence du numérique en santé) et de l’annuaire santé de l’Assurance Maladie. Tout le reste est indiqué par le professionnel de santé.",
+			"privacy": "Votre vie privée",
+			"privacyServer": "Pour vous répondre, le serveur de l’hébergeur reçoit votre adresse IP, comme tout serveur web.",
+			"privacyBooking": "Le lien de prise de rendez-vous ouvre Apercura, qui a sa propre politique de confidentialité."
+		},
+		"notFound": {
+			"title": "Page introuvable",
+			"body": "Ce site n’existe pas ou n’est plus publié."
+		},
+		"readme": {
+			"title": "Site web de {name}",
+			"files": "Ce dossier est un site web complet : deux pages (index.html et mentions-legales.html), une feuille de style, la photo s’il y en a une, et les polices. Il ne contient aucun script et ne demande rien à un autre service.",
+			"host": "Pour le publier, copiez tous les fichiers à la racine de n’importe quel hébergement web capable de servir des fichiers statiques, en HTTPS. Aucune base de données ni aucun logiciel n’est nécessaire.",
+			"legal": "Avant de le publier, ouvrez mentions-legales.html dans un éditeur de texte et remplacez la ligne sur l’hébergeur par le nom, l’adresse et le téléphone du vôtre : la loi l’exige.",
+			"live": "C’est une copie faite le jour du téléchargement. Vos horaires, absences et honoraires n’y changeront pas d’eux-mêmes : téléchargez-la de nouveau après chaque modification de votre page.",
+			"booking": "Le lien de prise de rendez-vous, s’il y en a un, ouvre votre page sur Apercura.",
+			"fonts": "La police Allo est distribuée sous la licence SIL Open Font License 1.1 (OFL.txt) : gardez ce fichier avec les polices."
+		}
+	},
+	"PracticeSiteEditor": {
+		"metaTitle": "Votre site web · Apercura",
+		"title": "Votre site web",
+		"lead": "Un petit site web à vous, fait à partir de votre page : gratuit, sans publicité et identique pour tous. Des informations factuelles uniquement : ni témoignages, ni comparaisons.",
+		"empty": {
+			"title": "Pas de site web à préparer",
+			"body": "Le titulaire d’une page vérifiée prépare ici son site web.",
+			"action": "Retour à votre espace"
+		},
+		"formLabel": "Réglages du site web",
+		"online": {
+			"title": "Votre site est en ligne"
+		},
+		"pageMissing": {
+			"title": "Publiez d’abord votre page : le site en affiche le contenu"
+		},
+		"address": {
+			"heading": "Adresse",
+			"lead": "Ce que l’on saisit ou scanne pour ouvrir votre site.",
+			"leadPublic": "Si vous la changez, l’adresse actuelle cesse aussitôt de fonctionner, y compris sur vos cartes et ordonnances.",
+			"label": "Adresse du site",
+			"hint": "{address}, de 3 à 63 caractères : lettres minuscules, chiffres et traits d’union."
+		},
+		"theme": {
+			"heading": "Apparence",
+			"lead": "Chaque apparence suit le réglage clair ou sombre du visiteur et reste lisible dans les deux.",
+			"label": "Choisissez une apparence",
+			"names": {
+				"paper": "Papier",
+				"lagoon": "Lagon",
+				"mist": "Brume",
+				"ink": "Encre"
+			},
+			"descriptions": {
+				"paper": "Page blanche, accent vert",
+				"lagoon": "En-tête vert profond",
+				"mist": "Page gris clair",
+				"ink": "Noir et blanc"
+			}
+		},
+		"sections": {
+			"heading": "Rubriques",
+			"lead": "Choisissez ce que le site affiche, et dans quel ordre. Le contenu vient de votre page et de vos horaires : c’est là que vous le modifiez.",
+			"empty": "Rien sur votre page pour l’instant : absente du site.",
+			"up": "Monter : {section}",
+			"down": "Descendre : {section}",
+			"moved": "{section} : position {position} sur {total}",
+			"kinds": {
+				"presentation": "Présentation",
+				"practitioners": "Qui vous reçoit",
+				"hours": "Horaires",
+				"fees": "Honoraires et Assurance Maladie",
+				"languages": "Langues parlées",
+				"access": "Adresse et accès",
+				"practical": "Informations pratiques"
+			}
+		},
+		"welcome": {
+			"heading": "Texte d’accueil",
+			"lead": "Quelques mots en haut de la page d’accueil, si vous le souhaitez.",
+			"label": "Texte d’accueil (facultatif)"
+		},
+		"legal": {
+			"heading": "Mentions légales",
+			"lead": "La loi demande à tout site professionnel de dire qui le publie. Ces informations sont publiques sur le site.",
+			"name": "Nom de l’éditeur",
+			"nameHint": "Vous-même, ou la société dans laquelle vous exercez.",
+			"address": "Adresse de l’éditeur",
+			"addressHint": "Votre adresse professionnelle convient.",
+			"siret": "SIRET (facultatif)",
+			"siretHint": "14 chiffres.",
+			"host": "L’hébergeur est ajouté pour vous, ainsi que votre profession et votre numéro RPPS.",
+			"confirm": "Je confirme l’exactitude de ces informations"
+		},
+		"save": "Enregistrer",
+		"savedDraft": "Enregistré. Personne d’autre ne voit votre site tant que vous ne le publiez pas.",
+		"savedPublic": "Enregistré. Votre site est à jour.",
+		"issues": {
+			"siret": "Ce SIRET n’est pas valide : vérifiez ses 14 chiffres.",
+			"confirm": "Un site en ligne doit avoir des mentions légales confirmées. Confirmez ces informations, ou retirez d’abord le site.",
+			"slug": {
+				"length": "Une adresse compte de 3 à 63 caractères.",
+				"format": "Uniquement des lettres minuscules, des chiffres et des traits d’union simples, sans accent ni espace.",
+				"reserved": "Cette adresse est réservée. Choisissez-en une autre.",
+				"taken": "Un autre site utilise déjà cette adresse. Choisissez-en une autre."
+			}
+		},
+		"publication": {
+			"heading": "Publication",
+			"lead": "Vous pouvez retirer votre site à tout moment, et le télécharger pour l’héberger ailleurs.",
+			"newTab": "(nouvel onglet)",
+			"preview": "Voir l’aperçu du site",
+			"publish": "Publier le site",
+			"unpublish": "Retirer le site",
+			"download": "Télécharger le site (.zip)",
+			"published": "Votre site est en ligne.",
+			"unpublished": "Votre site n’est plus en ligne.",
+			"downloaded": "Votre site est téléchargé. Le fichier README.txt explique comment l’héberger.",
+			"state": {
+				"page": "Publiez d’abord votre page : le site en affiche le contenu.",
+				"unsaved": "Enregistrez d’abord les réglages.",
+				"modified": "Modifications non enregistrées : ces actions utilisent la dernière version enregistrée.",
+				"legal": "Confirmez les mentions légales et enregistrez pour publier ou télécharger le site.",
+				"ready": "Le site est prêt à être publié.",
+				"published": "Une modification de votre page ou de vos horaires apparaît aussitôt sur le site."
+			},
+			"failure": {
+				"LEGAL_REQUIRED": "Confirmez d’abord les mentions légales, puis enregistrez.",
+				"PAGE_NOT_PUBLISHED": "Publiez d’abord votre page : le site en affiche le contenu.",
+				"TOO_MANY_REQUESTS": "Trop de téléchargements en peu de temps. Réessayez dans une heure."
+			}
 		}
 	},
 	"Admin": {

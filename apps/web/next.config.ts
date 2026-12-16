@@ -14,12 +14,15 @@ import {
 	unframedSource,
 } from "./src/lib/security-headers";
 import { OG_FONT_FILES } from "./src/server/og/font-files";
+import { SITE_FONT_FILES } from "./src/server/practice-site/font-files";
 
 const nextConfig: NextConfig = {
 	cacheComponents: true,
 	// The site has two root layouts (the international home and the locales): a URL no route
 	// matches gets app/global-not-found.tsx, a document of its own, instead of Next.js's page.
-	experimental: { globalNotFound: true },
+	// `proxyClientMaxBodySize`: on a host of three labels or more the proxy also sees the API
+	// (src/proxy.ts), and would cut a body at 10 MB, the size of the largest claim document alone.
+	experimental: { globalNotFound: true, proxyClientMaxBodySize: "11mb" },
 	partialPrefetching: true,
 	output: "standalone",
 	outputFileTracingRoot: monorepoRoot,
@@ -27,6 +30,9 @@ const nextConfig: NextConfig = {
 	// follow: ship those exact files with the routes that draw them.
 	outputFileTracingIncludes: {
 		"/og/**": OG_FONT_FILES.map((file) => `./${file}`),
+		// So do the practice sites and their export, with the fonts' licence.
+		"/site/**": SITE_FONT_FILES.map((file) => `./${file}`),
+		"/api/pro/site/**": SITE_FONT_FILES.map((file) => `./${file}`),
 	},
 	// Pages, route responses and "use cache" results go to Valkey when CACHE_REDIS_URL is set
 	// at run time, bounded by its memory limit; otherwise these handlers hand every call to
@@ -65,7 +71,8 @@ const nextConfig: NextConfig = {
 			preload: ["true", "1"].includes(process.env.HSTS_PRELOAD ?? ""),
 		});
 		// API answers are data: nothing may run, load or frame them, nor read them cross-origin.
-		// The claim document route sets its own sandboxed policy.
+		// The claim document route sets its own sandboxed policy, the preview of a practice site the
+		// one of the site itself.
 		const api = [
 			{ key: "Content-Security-Policy", value: API_CONTENT_SECURITY_POLICY },
 			{ key: "Cross-Origin-Resource-Policy", value: "same-origin" },
@@ -104,7 +111,7 @@ const nextConfig: NextConfig = {
 			{ source: "/:path*", headers: security },
 			// No site may frame a page, the card a practitioner embeds on theirs excepted.
 			{ source: unframedSource(LOCALE_SEGMENTS), headers: [FRAME_DENIED] },
-			{ source: "/api/:path((?!admin/claim-documents/).*)", headers: api },
+			{ source: "/api/:path((?!admin/claim-documents/|pro/site/).*)", headers: api },
 			{ source: "/mcp", headers: mcp },
 			{ source: `/${notIndexed}`, headers: noindex },
 			{ source: `/${notIndexed}/:path*`, headers: noindex },

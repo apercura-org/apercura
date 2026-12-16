@@ -78,6 +78,16 @@ HDS perimeter and outgoing email (minimal content).
   production build answers 400 to a `Host` or `X-Forwarded-Host` it does not
   serve, and the proxy redirects any other host to `APP_URL`; per-request
   pages are `private, no-store`.
+- **Practice sites** (`FEATURE_PRACTICE_SITES`). Owner text reaches HTML through one escaping
+  template (`server/practice-site/html.ts`, tested against markup, attributes and `</script>` in the
+  structured data), under a policy that allows no script, form or frame. Only an owner of the
+  organization, with the second factor, can read a draft, save, publish or download; the database
+  decides between two owners who want one address. Addresses that could pass for the instance, an
+  authority or an emergency service are refused, as are the `--` of encoded names. On the hosts of
+  `PRACTICE_SITE_DOMAIN` the proxy picks the file served from a fixed list, never from the request,
+  and answers nothing else, so a page there cannot reach the API on its own origin; the app's
+  cookies name no domain and never go to them. Hostile `Host` values are unit-tested
+  (`src/proxy.test.ts`).
 - **Infrastructure.** The image is multi-stage, runs as `node`, holds no
   secret (built with `SKIP_ENV_VALIDATION`, `.env*` excluded from the
   context); the self-hosted stack publishes the app only, on 127.0.0.1; the
@@ -502,6 +512,10 @@ Added after the review (December 2026, [ADR 0003](adr/0003-mcp-server.md),
 - **MCP clients** see what the public pages show, through a third party (the assistant's
   provider): the same exposure as the pages, with nothing about patients. A crawler can use
   the endpoint as it can the pages, within the same order of rate limits.
+- **Practice site addresses**: an address the owner changes, or leaves by deleting their account,
+  can be taken at once by another verified practitioner, so a printed link may then open a
+  colleague's site. The editor says so before the change; a holding period would need a list of
+  former addresses.
 - **Keys** live in environment variables of the host; `BLIND_INDEX_KEY`
   cannot be rotated without rebuilding the indexes. Backups keep purged data
   until their own expiry.

@@ -13,6 +13,7 @@ import {
 	claims,
 	member,
 	organization,
+	practiceSites,
 	practitionerProfiles,
 	practitioners,
 	session,
@@ -398,6 +399,14 @@ describe.skipIf(!url)("claims, ownership and objections (database)", async () =>
 				icsTokenCreatedAt: new Date(),
 			})
 			.returning({ id: calendars.id });
+		// And published a web site under their own name.
+		await db.insert(practiceSites).values({
+			practitionerId: target.id,
+			organizationId: bobOrg?.id ?? "",
+			userId: users.bob,
+			slug: `contested-${target.id}`,
+			legalName: "Bob Exemple",
+		});
 
 		// Without Pro Santé Connect, a contest needs an administrator; with it, it is reviewable.
 		const challenger = await service.startClaim(db, users.carol, target.rpps);
@@ -435,6 +444,9 @@ describe.skipIf(!url)("claims, ownership and objections (database)", async () =>
 			.from(calendars)
 			.where(eq(calendars.id, feedCalendar?.id ?? ""));
 		expect(feed?.hash).toBeNull();
+		expect(
+			await db.select().from(practiceSites).where(eq(practiceSites.practitionerId, target.id)),
+		).toEqual([]);
 		await db.delete(calendars).where(eq(calendars.id, feedCalendar?.id ?? ""));
 	});
 

@@ -1,4 +1,5 @@
 import { parseSearchQuery } from "@apercura/core";
+import { practiceSiteHost } from "@apercura/core/practice-site";
 import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { clientEnv } from "./env";
@@ -11,7 +12,9 @@ import { slugMove, storedSlugPath } from "./lib/localized-slugs";
 import { isPagePath, marketPath, parseHosts } from "./lib/market-path";
 import { hasOwnStaticForm, ownPathnames } from "./lib/own-pathname";
 import { DUTY_PAGES, publicPageCacheControl } from "./lib/public-cache";
+import { requestHost } from "./lib/request-host";
 import {
+	API_CONTENT_SECURITY_POLICY,
 	contentSecurityPolicy,
 	newNonce,
 	noncePathPattern,
@@ -22,6 +25,12 @@ import {
 import { type DutyRouteAnswer, dutyNotFoundPath, dutyRouteAnswer } from "./server/duty-route";
 import { locumEnabled } from "./server/locum/config";
 import { hiddenNotificationsPage } from "./server/notifications/config";
+import {
+	hiddenPracticeSitePage,
+	practiceSiteDomain,
+	practiceSitesEnabled,
+} from "./server/practice-site/config";
+import { PRACTICE_SITE_ROBOTS, practiceSiteHostAnswer } from "./server/practice-site/paths";
 import { SEARCH_CHECKED_HEADER, searchRedirect } from "./server/search-redirect";
 import { timed, withServerTiming } from "./server/server-timing";
 
@@ -152,16 +161,6 @@ function canonicalOrigin(): URL | null {
 	} catch {
 		return null;
 	}
-}
-
-/**
- * Host as the visitor typed it. Behind trusted proxies (TRUSTED_PROXY_COUNT >
- * 0) the forwarded host wins; otherwise the Host header.
- */
-function requestHost(request: NextRequest): string | null {
-	const trusted = Number(process.env.TRUSTED_PROXY_COUNT ?? 0) > 0;
-	const forwarded = trusted ? request.headers.get("x-forwarded-host")?.split(",")[0]?.trim() : null;
-	return forwarded || request.headers.get("host");
 }
 
 /**
@@ -325,9 +324,50 @@ function locumNotFound(request: NextRequest): NextResponse | null {
 	return secured(NextResponse.rewrite(target), cachedPagePolicy());
 }
 
+/**
+ * The answer to a request sent to a host of the practice sites' domain (PRACTICE_SITE_DOMAIN), or
+ * null for any other host. Only a site's own files answer there: the app's pages, its API and its
+ * assets do not, whoever asks.
+ */
+function practiceSiteAnswer(request: NextRequest, host: string | null): NextResponse | null {
+	const site = practiceSiteHost(host, practiceSiteDomain());
+	if (!site) return null;
+	const { method, nextUrl } = request;
+	const answer = practiceSiteHostAnswer(
+		site,
+		{ method, pathname: nextUrl.pathname },
+		practiceSitesEnabled(),
+	);
+	if (answer.kind === "serve") return NextResponse.rewrite(new URL(answer.path, request.url));
+	const plain = (body: string, status: number, headers: Record<string, string> = {}) =>
+		new NextResponse(body, {
+			status,
+			headers: {
+				"Content-Type": "text/plain; charset=utf-8",
+				"Content-Security-Policy": API_CONTENT_SECURITY_POLICY,
+				...headers,
+			},
+		});
+	if (answer.kind === "robots") return plain(PRACTICE_SITE_ROBOTS, 200);
+	if (answer.kind === "method_not_allowed") {
+		return plain("Method not allowed\n", 405, { Allow: "GET, HEAD" });
+	}
+	return plain("Not found\n", 404, { "X-Robots-Tag": "noindex" });
+}
+
+/**
+ * The paths the proxy answers for on any host, as `config.matcher` writes them. On a host of three
+ * labels or more it also sees the others (API, assets), in case the host is a practice site's:
+ * those it lets through untouched.
+ */
+const PROXIED =
+	/^\/(?!api|trpc|mcp(?:\/|$)|_next|_vercel|icon\/|apple-icon|.*\.)|^\/(?:(?:robots\.txt|sitemap\.xml|manifest\.webmanifest|icon\.svg|apple-icon)$|(?:sitemaps|og|\.well-known|icon|brand)(?:\/|$))/;
+
 const LOCALE_PREFIX = new RegExp(`^/(?:${LOCALE_SEGMENTS.join("|")})(?:/|$)`, "i");
 
 /**
+ * 0. A host of the practice sites' domain serves its site and nothing else
+ *    (`practiceSiteAnswer`).
  * 1. Canonical host: any other host (apercura.fr, www., the hosting provider's default
  *    domain) answers a permanent redirect (301 for GET and HEAD, 308 otherwise) to the same
  *    page on APP_URL, moved to the current scheme (~/lib/market-path). The former hosts listed
@@ -344,7 +384,8 @@ const LOCALE_PREFIX = new RegExp(`^/(?:${LOCALE_SEGMENTS.join("|")})(?:/|$)`, "i
  * 6. Search shortcuts: 307 to the page a query names.
  * 6b. Pages of on-duty pharmacies: their 404 (the prerendered one) and 308 decided here, as
  *    they render for each request (`dutyRouteAnswer`). So is the 404 of the notifications' pages
- *    where there are none (`hiddenNotificationsPage`).
+ *    and of the practice site's editor where there are none (`hiddenNotificationsPage`,
+ *    `hiddenPracticeSitePage`).
  * 6c. Replacements between practitioners when they are switched off: a 404 (`locumNotFound`).
  * 7. Locale routing (next-intl): every locale under its prefix (`/fr`, `/fr-en`, `/fr-de`…).
  *    Its redirects of a localized path in the wrong form (`/fr-en/annuaire` →
@@ -355,7 +396,10 @@ const LOCALE_PREFIX = new RegExp(`^/(?:${LOCALE_SEGMENTS.join("|")})(?:/|$)`, "i
  */
 export default async function proxy(request: NextRequest) {
 	const canonical = canonicalOrigin();
-	const host = requestHost(request);
+	const host = requestHost(request.headers);
+	const site = practiceSiteAnswer(request, host);
+	if (site) return site;
+	if (!PROXIED.test(request.nextUrl.pathname)) return NextResponse.next();
 	if (canonical && host && host !== canonical.host && !LOOPBACK.test(host)) {
 		const redirect = offHostRedirect(request, canonical, host);
 		// Files keep the headers they always had; pages get their policy, as every page answer.
@@ -399,7 +443,7 @@ export default async function proxy(request: NextRequest) {
 		target.pathname = dutyNotFoundPath(duty.locale);
 		return cacheable(request, secured(NextResponse.rewrite(target), policy));
 	}
-	const hidden = hiddenNotificationsPage(pathname);
+	const hidden = hiddenNotificationsPage(pathname) ?? hiddenPracticeSitePage(pathname);
 	if (hidden) {
 		// The same prerendered 404, under the static pages' policy: it carries no nonce.
 		const target = request.nextUrl.clone();
@@ -437,5 +481,13 @@ export const config = {
 		"/icon.svg",
 		"/apple-icon",
 		"/brand/:path*",
+		// Everything, API and assets included, on a host of three labels or more: it may be a
+		// practice site's (`{address}.{PRACTICE_SITE_DOMAIN}`), where nothing else may answer. The
+		// setting is only known at run time, and a matcher at build time, hence the shape alone;
+		// the proxy lets the API and assets of every other host through (`PROXIED`).
+		{
+			source: "/:path*",
+			has: [{ type: "host", value: "(?:[^.]+\\.){2,}[^.]+\\.?" }],
+		},
 	],
 };

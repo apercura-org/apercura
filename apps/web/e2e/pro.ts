@@ -253,6 +253,7 @@ export async function resetPractitioner(rpps: string) {
 			await tx`DELETE FROM directory.practitioner_opening_hours WHERE practitioner_id = ${row.id}`;
 			await tx`DELETE FROM directory.practitioner_absences WHERE practitioner_id = ${row.id}`;
 			await tx`DELETE FROM directory.practitioner_new_patients WHERE practitioner_id = ${row.id}`;
+			await tx`DELETE FROM directory.practice_sites WHERE practitioner_id = ${row.id}`;
 			await tx`DELETE FROM directory.suppressions WHERE national_id = ${rpps}`;
 			// A Pro Santé Connect identity links to one account only: free it for the next run.
 			await tx`DELETE FROM directory.account WHERE provider_id = 'psc' AND account_id = ${`8${rpps}`}`;

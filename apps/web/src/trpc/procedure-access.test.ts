@@ -26,6 +26,7 @@ const PAGE_WRITE = member({ page: ["update"] });
 const LOCUM_READ = member({ locum: ["read"] });
 const LOCUM_WRITE = member({ locum: ["write"] });
 const LOCUM_ENGAGE = member({ locum: ["engage"] });
+const ORGANIZATION = member({ organization: ["update"] });
 
 const EXPECTED: Record<string, ProcedureMeta> = {
 	"health.ping": PUBLIC,
@@ -119,6 +120,12 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"profile.removeSite": PAGE_WRITE,
 	"profile.removePhoto": PAGE_WRITE,
 	"profile.setRemoved": member({ organization: ["delete"] }),
+
+	// The owner publishes it under their own name: nobody else of the team.
+	"practiceSite.get": ORGANIZATION,
+	"practiceSite.save": ORGANIZATION,
+	"practiceSite.publish": ORGANIZATION,
+	"practiceSite.unpublish": ORGANIZATION,
 
 	// Opening hours, new patients and absences, with the rights of the page editor.
 	"schedule.get": PAGE_READ,

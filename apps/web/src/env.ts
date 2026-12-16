@@ -1,3 +1,4 @@
+import { parsePracticeSiteDomain } from "@apercura/core/practice-site";
 import { z } from "zod";
 import { smtpUrlProblem } from "./server/mail/smtp-options";
 import { isPushHostPattern } from "./server/notifications/push-endpoint";
@@ -265,6 +266,24 @@ const serverFields = z.object({
 		.default("false")
 		.transform((value) => value === "true" || value === "1"),
 	/**
+	 * Practice sites: a practitioner publishes a small web site from their claimed page
+	 * (`/pro/site`, `/site/{address}`, docs/configuration.md). Off by default: none of these pages
+	 * exists.
+	 */
+	FEATURE_PRACTICE_SITES: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
+	 * Domain the sites are also served under, each on its own host: `sites.example.org` gives
+	 * `cabinet-exemple.sites.example.org`. Needs a wildcard DNS record and certificate
+	 * (docs/self-hosting.md), and never holds the app itself. Unset: by path only.
+	 */
+	PRACTICE_SITE_DOMAIN: optionalString.refine(
+		(value) => value === undefined || parsePracticeSiteDomain(value) !== null,
+		"must be a domain name alone, such as sites.example.org",
+	),
+	/**
 	 * Keys that identify this server to the browsers' push services (RFC 8292), from
 	 * `bun run keys:generate`, and the contact they may use (`mailto:` or `https:`). All three or
 	 * none: without them notifications stay in the app and in emails. Changing the pair makes
@@ -371,6 +390,15 @@ export const serverSchema = serverFields.superRefine((env, context) => {
 				message: `${name} is required with the other VAPID variables (Web Push, docs/configuration.md)`,
 			});
 		}
+	}
+	const siteDomain = parsePracticeSiteDomain(env.PRACTICE_SITE_DOMAIN);
+	const appHost = env.APP_URL ? new URL(env.APP_URL).hostname : null;
+	if (siteDomain && appHost && `.${appHost}`.endsWith(`.${siteDomain}`)) {
+		context.addIssue({
+			code: "custom",
+			path: ["PRACTICE_SITE_DOMAIN"],
+			message: "PRACTICE_SITE_DOMAIN must not hold the host of APP_URL: only sites answer there",
+		});
 	}
 	if (env.NODE_ENV !== "production") return;
 	if (!env.BETTER_AUTH_SECRET) {

@@ -671,7 +671,8 @@ Next.js separates them with `Vary: rsc, …` and a `?_rsc=` parameter.
   (`/fr/recherche`, `/fr-en/search`, `/fr-de/suche`…), `/api/`, `/{prefix}/_ui`
   and the signed-in practitioner area (`/fr/pro/tableau-de-bord`,
   `/fr-en/pro/agenda`…); `noindex` pages stay crawlable, among them the claim,
-  sign-in and sign-up pages every practitioner page links to.
+  sign-in and sign-up pages every practitioner page links to. On a practice site's own host it
+  allows everything ([Practice sites](#practice-sites)).
 - `X-Robots-Tag` (next.config.ts) repeats the robots meta for every page outside French
   (`/fr-en`, `/fr-de`…), search, the practitioner space, the report and removal
   forms and the card for other sites. The international home has none: it is indexed.
@@ -866,6 +867,57 @@ frame that says the page is not available and names nobody. A former name answer
 
 Its visits are not counted: without a script nor a cookie one visitor is not told from another, and
 a shared cache hides them.
+
+## Practice sites
+
+With `FEATURE_PRACTICE_SITES` on (off by default), the owner of a claimed and published French
+page can make a small web site of it: free, the same for everyone, downloadable. Nothing changes on
+their Apercura page, and no listing or result says who has one.
+
+**What is stored** (`directory.practice_sites`, one row per page) is what the owner chose and
+nothing else: the address, one of four looks, the order of the sections and which are shown, a
+welcome text, and the facts of the legal notice (publisher, address, SIRET if there is one), which
+they confirm before publishing and again after changing one. Everything else is read from the live
+page, its [opening hours and absences](#opening-hours-and-absences) at each visit, and goes through
+the same words as the page (`src/server/practice-site/view.ts`). The address is 3 to 63 lower-case
+letters, digits and single hyphens; words that could pass for the instance, an authority or an
+emergency service are refused (`@apercura/core/practice-site`). Changing it frees the former one at
+once.
+
+**Two pages**, the home and the legal notice, one stylesheet, the photo and two font files
+(`src/server/practice-site/paths.ts` lists them; there is nothing else). `document.ts` writes the
+HTML from templates that escape every value: the same code serves visitors, the owner's preview
+(`/api/pro/site/{organization}/preview`) and the download. No script, cookie, tracker nor third
+party, hence no consent banner: the policy is `default-src 'none'`, with the site's own style,
+image and fonts. The structured data is the page's, limited to what the visible sections print.
+The booking button is a link to the Apercura page and shows while online booking is open.
+
+| Address                          | Search engines                                 | Served when                       |
+| -------------------------------- | ---------------------------------------------- | --------------------------------- |
+| `/site/{address}`                | `noindex`, no canonical                        | `FEATURE_PRACTICE_SITES` is on    |
+| `https://{address}.{domain}/`    | Indexable, canonical on itself, own robots.txt | `PRACTICE_SITE_DOMAIN` is set too |
+| `/api/pro/site/{organization}/…` | Never: its owner, signed in with two factors   | `FEATURE_PRACTICE_SITES` is on    |
+
+On a host of `PRACTICE_SITE_DOMAIN` the proxy (`src/proxy.ts`) rewrites the site's own files to
+these routes and answers 404 to every other path, API and assets included, before anything else
+runs. It sees the API there through a second matcher, for hosts of three labels or more, as the
+domain is only known at run time; on any other host it lets the API and assets through untouched.
+
+**Down at once.** The page's content comes from its own cached queries, expired by the same tags as
+the page, but whether there is a site is never cached, by the server nor by browsers
+(`no-cache`): `read.ts` asks the database on every request whether the site is published, its page
+claimed, published and not withheld, and its publisher still an owner of the practice that holds
+it. Unpublishing, withdrawing the page, a removal request being checked, a claim that no longer
+stands, a page that changes hands, the closure of the practice or the deletion of the account all
+answer the same 404 from the next request. The row goes with the account, the practice and the page
+(`account/service.ts`, `booking/closure.ts`, `purge_suppressed_practitioners`), and is in the
+account's export.
+
+**The download** (`/api/pro/site/{organization}/export`, ten an hour) is a zip of the same pages
+with relative links, the fonts and their licence, `robots.txt` and a `README.txt` on hosting it.
+Without structured data nor a canonical, since its address is not known. The host in its legal
+notice is left to fill in. The same site gives the same bytes: no date, files in a fixed order,
+stored without compression (`zip.ts`). It is a copy: later changes of the page are not in it.
 
 ## Client JavaScript
 

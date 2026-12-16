@@ -11,6 +11,7 @@ export const PRO_ROUTES = {
 	onboarding: "/pro/bienvenue",
 	pageEditor: "/pro/page",
 	schedule: "/pro/horaires",
+	practiceSite: "/pro/site",
 	stats: "/pro/statistiques",
 	share: "/pro/partager",
 	sharePoster: "/pro/partager/affiche",

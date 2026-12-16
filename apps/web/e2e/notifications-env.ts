@@ -1,8 +1,9 @@
 import { generateKeyPairSync } from "node:crypto";
 
 /**
- * A second server of the same build, with the notifications on (`notifications.spec.ts`): every
- * other spec runs on the first one, where the feature is off as by default.
+ * A second server of the same build, with the notifications on (`notifications.spec.ts`), and the
+ * practice sites (`practice-site-env.ts`): every other spec runs on the first one, where both are
+ * off as by default.
  */
 export const NOTIFICATIONS_PORT = Number(process.env.E2E_PORT ?? 3100) + 2;
 export const NOTIFICATIONS_URL = `http://localhost:${NOTIFICATIONS_PORT}`;
@@ -24,5 +25,8 @@ export const E2E_NOTIFICATIONS_ENV = {
 	APP_URL: NOTIFICATIONS_URL,
 	BETTER_AUTH_URL: NOTIFICATIONS_URL,
 	FEATURE_NOTIFICATIONS: "true",
+	// Both servers read the same build: a page this one renders again, with its own origin, must
+	// not replace the first one's on the disk. No disk has that much room, so it writes none.
+	CACHE_DISK_MIN_FREE_MB: "10000000",
 	...vapidKeys(),
 };
