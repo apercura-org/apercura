@@ -70,7 +70,7 @@ A renamed or merged place moves (308) as its directory page does.
 The proxy decides both answers (`dutyRouteAnswer`, `src/server/duty-route.ts`), not the
 pages: a page rendered per request streams its shell with a 200 before a `notFound()` or a
 redirect can run. An unknown place or depth, or a place of a hub-only market, is rewritten to
-`/{locale}/pharmacie-de-garde/-`, a 404 the build prerenders; a moved place is redirected
+`/{locale}/-` (`notFoundPath`), a page that answers 404 cached or not; a moved place is redirected
 (308) before rendering. The pages keep the same checks as a fallback. The proxy also tells a
 guide page apart (`{ kind: "guide" }`): it gets the listings' `Cache-Control`
 (`s-maxage=300, stale-while-revalidate=3600`) instead of the live pages' minute. Guide pages

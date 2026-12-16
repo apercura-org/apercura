@@ -23,7 +23,7 @@ import {
 	widgetPathPattern,
 } from "./lib/security-headers";
 import { BOOKING_COUNTRIES, waitlistEnabled } from "./server/booking/config";
-import { type DutyRouteAnswer, dutyNotFoundPath, dutyRouteAnswer } from "./server/duty-route";
+import { type DutyRouteAnswer, dutyRouteAnswer } from "./server/duty-route";
 import { locumEnabled } from "./server/locum/config";
 import { hiddenNotificationsPage } from "./server/notifications/config";
 import {
@@ -309,6 +309,13 @@ function cacheable<T extends Response>(request: NextRequest, response: T, dutyGu
 	return response;
 }
 
+/**
+ * The page a 404 decided here is served from: the specialty page under a slug that is none, which
+ * answers 404 whether or not it is in the cache. A page whose shell streams first (the on-duty
+ * pharmacies') would answer 200 the first time after a deployment.
+ */
+const notFoundPath = (locale: Locale) => `/${locale}/-`;
+
 /** The pages of replacements between practitioners: the same path in every locale. */
 const LOCUM_PAGES = /^\/[^/]+\/pro\/remplacements(?:\/|$)/;
 
@@ -321,7 +328,7 @@ function locumNotFound(request: NextRequest): NextResponse | null {
 	const locale = LOCUM_PAGES.test(pathname) && !locumEnabled() ? localeOf(pathname) : undefined;
 	if (!locale) return null;
 	const target = request.nextUrl.clone();
-	target.pathname = `/${locale}/-`;
+	target.pathname = notFoundPath(locale);
 	return secured(NextResponse.rewrite(target), cachedPagePolicy());
 }
 
@@ -373,7 +380,7 @@ function waitlistNotFound(request: NextRequest): NextResponse | null {
 	const locale = WAITLIST_PAGE.test(pathname) ? localeOf(pathname) : undefined;
 	if (!locale || (waitlistEnabled() && BOOKING_COUNTRIES.includes(marketOf(locale)))) return null;
 	const target = request.nextUrl.clone();
-	target.pathname = `/${locale}/-`;
+	target.pathname = notFoundPath(locale);
 	return secured(NextResponse.rewrite(target), cachedPagePolicy());
 }
 
@@ -396,7 +403,7 @@ const LOCALE_PREFIX = new RegExp(`^/(?:${LOCALE_SEGMENTS.join("|")})(?:/|$)`, "i
  *    listing and place slugs (`slugMove`: `/ch-fr/apotheke/…` → `/ch-fr/pharmacies/…`), in one
  *    hop; a Croatian page under the other segment to its own (`croatianPageMove`).
  * 6. Search shortcuts: 307 to the page a query names.
- * 6b. Pages of on-duty pharmacies: their 404 (the prerendered one) and 308 decided here, as
+ * 6b. Pages of on-duty pharmacies: their 404 (`notFoundPath`) and 308 decided here, as
  *    they render for each request (`dutyRouteAnswer`). So is the 404 of the notifications' pages
  *    and of the practice site's editor where there are none (`hiddenNotificationsPage`,
  *    `hiddenPracticeSitePage`).
@@ -454,16 +461,16 @@ export default async function proxy(request: NextRequest) {
 		return secured(NextResponse.redirect(new URL(duty.path, request.url), 308), policy);
 	}
 	if (duty?.kind === "not_found") {
-		// The route's prerendered 404, at the address asked.
+		// At the address asked.
 		const target = request.nextUrl.clone();
-		target.pathname = dutyNotFoundPath(duty.locale);
+		target.pathname = notFoundPath(duty.locale);
 		return cacheable(request, secured(NextResponse.rewrite(target), policy));
 	}
 	const hidden = hiddenNotificationsPage(pathname) ?? hiddenPracticeSitePage(pathname);
 	if (hidden) {
-		// The same prerendered 404, under the static pages' policy: it carries no nonce.
+		// The same 404, under the static pages' policy: it carries no nonce.
 		const target = request.nextUrl.clone();
-		target.pathname = dutyNotFoundPath(hidden);
+		target.pathname = notFoundPath(hidden);
 		return secured(NextResponse.rewrite(target), { csp: contentSecurityPolicy(cspOptions()) });
 	}
 	// A Croatian institution's page (`/hr/ustanova/…`) is served by the practitioner route, a

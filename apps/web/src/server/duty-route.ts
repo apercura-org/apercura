@@ -76,12 +76,3 @@ export async function dutyRouteAnswer(pathname: string): Promise<DutyRouteAnswer
 	// A place no rota covers (Spain's rotas are a few cities and provinces): its guide page.
 	return dutyPlaceLevel(country, resolution.department.code) === "live" ? null : { kind: "guide" };
 }
-
-/**
- * The route a 404 is served from, as the router names it (`/{locale}/pharmacie-de-garde/-`): the
- * department page under a slug no department bears, which the build prerenders as its 404
- * (`generateStaticParams`).
- */
-export function dutyNotFoundPath(locale: Locale): string {
-	return `/${locale}/pharmacie-de-garde/-`;
-}
