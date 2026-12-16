@@ -6,8 +6,9 @@ A health professional writes to a colleague, and finds every conversation in one
   or without `FEATURE_LOCUM` and `FEATURE_OPENINGS`. Off, the pages answer 404, the procedures
   `NOT_FOUND`, and nothing links to them. The cleanup below runs either way.
 - **France only**, every profession of the directory.
-- **Professionals only.** No messages with patients, no attachments, no groups. The page asks for new
-  messages every 15 seconds while it is in front; there is no real-time server.
+- **Professionals only.** No attachments, no groups, and no patients: what a practice and a patient
+  write about an appointment is [another feature](./patient-messages.md), kept apart. The page asks for
+  new messages every 15 seconds while it is in front; there is no real-time server.
 - **No patient data.** The form says so next to the field, and names the service made for it (below).
 
 ## Who takes part

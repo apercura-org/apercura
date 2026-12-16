@@ -23,7 +23,7 @@ import type { Locale } from "~/i18n/locales";
 import { hashOpaqueToken, newOpaqueToken } from "~/server/phi";
 import { siteAddressLine } from "~/server/queries/site-address";
 import { findCalendar } from "./availability";
-import { waitlistEnabled } from "./config";
+import { patientMessagesEnabled, waitlistEnabled } from "./config";
 import { BookingError, isUniqueViolation } from "./errors";
 import { agendaRequirements } from "./gate";
 import { areaCommunes, assertKnownCommunes, communesAround } from "./home-visit";
@@ -52,11 +52,16 @@ export interface CalendarSettingsInput {
 	icsFullNames?: boolean | undefined;
 	/** "Offer the waiting list". */
 	waitlistEnabled?: boolean | undefined;
+	/** "Patients may write to the practice". */
+	patientMessagesEnabled?: boolean | undefined;
 }
 
 function settingsPatch(input: CalendarSettingsInput) {
 	// Without the feature the switch is not shown; it can still be turned off.
 	if (input.waitlistEnabled && !waitlistEnabled()) {
+		throw new BookingError("NOT_FOUND");
+	}
+	if (input.patientMessagesEnabled && !patientMessagesEnabled()) {
 		throw new BookingError("NOT_FOUND");
 	}
 	return Object.fromEntries(Object.entries(input).filter(([, value]) => value !== undefined));
@@ -649,6 +654,8 @@ export async function agendaOverview(
 		requirements,
 		/** Whether calendars have the switch "Offer the waiting list" (FEATURE_WAITLIST). */
 		waitlistOffered: waitlistEnabled(),
+		/** Whether they have "Patients may write to the practice" (FEATURE_PATIENT_MESSAGES). */
+		patientMessagesOffered: patientMessagesEnabled(),
 	};
 }
 

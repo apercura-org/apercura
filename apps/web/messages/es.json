@@ -3189,6 +3189,12 @@
 				"title": "Su cita se acerca",
 				"body": "Le recordamos su cita. Si no puede acudir, cancélela para que otra persona pueda aprovechar la hora."
 			},
+			"messageFromPractice": {
+				"subject": "La consulta le ha escrito",
+				"preview": "Abra el enlace para leer el mensaje.",
+				"title": "La consulta le ha escrito",
+				"body": "Su consulta le ha escrito sobre una cita. El mensaje no está en este correo electrónico: abra el enlace para leerlo. No responda a este correo: la consulta no recibiría su respuesta."
+			},
 			"practiceEntry": {
 				"subject": "Se ha registrado una cita para esta dirección",
 				"preview": "Abra el enlace para verlo.",
@@ -3704,6 +3710,7 @@
 				"adminReports": "Notificaciones",
 				"today": "Hoy",
 				"agenda": "Agenda",
+				"patientMessages": "Mensajes de pacientes",
 				"team": "Equipo",
 				"locum": "Sustituciones",
 				"openings": "Colaboraciones y traspasos",
@@ -5551,6 +5558,9 @@
 				"agenda_list": "Agenda",
 				"notify": "Enviando un correo electrónico",
 				"manage": "La página propia del paciente",
+				"messages": "Mensajes con el paciente",
+				"messages_list": "Lista de mensajes",
+				"account_export": "Copia de los datos de una cuenta",
 				"ics_feed": "Suscripción de calendario",
 				"decrypt_volume": "Más de 500 fichas consultadas en una hora",
 				"unknown": "{purpose}",
@@ -7316,6 +7326,10 @@
 				"name": "Citas",
 				"description": "Las citas reservadas en línea y las solicitudes por responder, para quienes llevan la agenda."
 			},
+			"patient_messages": {
+				"name": "Mensajes de pacientes",
+				"description": "Un paciente ha escrito sobre su cita, para quienes llevan la agenda. Nunca dice quién ha escrito ni qué."
+			},
 			"account": {
 				"name": "Su cuenta",
 				"description": "Las decisiones sobre las páginas que reclama y sobre su licencia de estudiante."
@@ -7345,6 +7359,10 @@
 			"booking_request": {
 				"title": "Nueva solicitud por responder",
 				"body": "Una solicitud de cita para el {date} a las {time} espera su respuesta."
+			},
+			"patient_message": {
+				"title": "Nuevo mensaje de un paciente",
+				"body": "Un paciente ha escrito sobre su cita del {date} a las {time}."
 			},
 			"locum_missions": {
 				"title": "Nuevas sustituciones para usted",
@@ -19244,6 +19262,83 @@
 			"body": "Se responde y se publica desde una página verificada de una de estas cinco profesiones. Es gratis, y el correo electrónico de la consulta solo se da una vez aceptado el contacto.",
 			"claim": "Encontrar y reclamar su página",
 			"open": "Su página ya está verificada: abrir los anuncios"
+		}
+	},
+	"PatientMessages": {
+		"patient": {
+			"heading": "Mensajes con la consulta",
+			"notEmergency": "Esto no es para una urgencia",
+			"delay": "Nadie vigila estos mensajes: una respuesta puede tardar varios días.",
+			"field": "Su mensaje a la consulta",
+			"hint": "Solo sobre esta cita. {max} caracteres como máximo.",
+			"invalid": "Escriba un mensaje de {max} caracteres como máximo.",
+			"send": "Enviar el mensaje",
+			"sending": "Enviando…",
+			"sent": "Mensaje enviado. Recibirá un correo electrónico cuando la consulta le escriba.",
+			"you": "Usted",
+			"practice": "La consulta",
+			"listLabel": "Mensajes, los más recientes primero",
+			"state": {
+				"over": "Esta cita ha terminado o se ha cancelado: ya nadie puede escribir aquí.",
+				"closed": "La consulta ha cerrado esta conversación: ya nadie puede escribir aquí. Llame a la consulta si lo necesita.",
+				"off": "La consulta no recibe mensajes aquí. Llame a la consulta para responder.",
+				"full": "Esta conversación contiene tantos mensajes como es posible. Llame a la consulta para continuar."
+			},
+			"errors": {
+				"limit": "Ha escrito muchos mensajes. Espere una hora o llame a la consulta.",
+				"closed": "El mensaje no se ha enviado: ya nadie puede escribir en esta conversación. Llame a la consulta.",
+				"failed": "El mensaje no se ha enviado. Inténtelo de nuevo en un momento o llame a la consulta."
+			}
+		},
+		"thread": {
+			"heading": "Mensajes con el paciente",
+			"listLabel": "Mensajes, los más recientes primero",
+			"practice": "La consulta",
+			"empty": "Nadie ha escrito sobre esta cita.",
+			"oneWay": "El paciente puede leer sus mensajes pero no responder: esta agenda no permite que los pacientes escriban.",
+			"field": "Su mensaje al paciente",
+			"hint": "El paciente recibe un correo electrónico que dice que usted ha escrito, sin el texto. {max} caracteres como máximo.",
+			"invalid": "Escriba un mensaje de {max} caracteres como máximo.",
+			"send": "Enviar el mensaje",
+			"sending": "Enviando…",
+			"sent": "Mensaje enviado.",
+			"close": "Cerrar la conversación",
+			"reopen": "Reabrir la conversación",
+			"closedNow": "Conversación cerrada: ni usted ni el paciente pueden escribir.",
+			"reopenedNow": "Conversación reabierta.",
+			"refused": "El mensaje no se ha enviado: ya nadie puede escribir en esta conversación.",
+			"unknown": "No hay ninguna conversación para esta cita: pertenece a otra agenda o sus datos se han borrado.",
+			"inAgenda": "Ver la cita en la agenda",
+			"state": {
+				"over": "Esta cita ha terminado o se ha cancelado: ya nadie puede escribir aquí.",
+				"closed": "Esta conversación está cerrada: ni usted ni el paciente pueden escribir.",
+				"full": "Esta conversación contiene tantos mensajes como es posible."
+			}
+		},
+		"list": {
+			"label": "Conversaciones, las más recientes primero",
+			"empty": "Todavía no hay mensajes. Abra una cita en su agenda para escribir a su paciente.",
+			"thread": "{patient}, cita del {date}",
+			"unread": "{count, plural, one {# mensaje sin leer} many {# mensajes sin leer} other {# mensajes sin leer}}",
+			"closed": "Cerrada",
+			"last": "Último mensaje el {date}",
+			"more": "Mostrar más conversaciones"
+		},
+		"agenda": {
+			"open": "Mensajes",
+			"openUnread": "Mensajes ({count} sin leer)",
+			"unread": "mensaje sin leer",
+			"unreadThreads": "{count, plural, one {# conversación con un mensaje sin leer} many {# conversaciones con mensajes sin leer} other {# conversaciones con mensajes sin leer}}"
+		},
+		"settings": {
+			"switch": "Los pacientes pueden escribir a la consulta",
+			"hint": "Desde la página de su cita, hasta 30 días después de ella. Se les dice que no es para urgencias y que una respuesta puede tardar varios días. Sin esta opción, usted puede escribirles igualmente."
+		},
+		"page": {
+			"title": "Mensajes de pacientes",
+			"lead": "Lo que usted y sus pacientes han escrito sobre sus citas.",
+			"threadTitle": "Mensajes sobre una cita",
+			"back": "Todos los mensajes de pacientes"
 		}
 	},
 	"LegalModules": {

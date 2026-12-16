@@ -1,4 +1,4 @@
-import { MAX_HOME_ADDRESS_LENGTH } from "@apercura/core/booking";
+import { MAX_HOME_ADDRESS_LENGTH, PATIENT_MESSAGE_MAX_LENGTH } from "@apercura/core/booking";
 import { z } from "zod";
 import { LOCALES } from "~/i18n/locales";
 import { BOOKING_LIMITS, BROWSER_COOKIE, bookingEnabled } from "~/server/booking/config";
@@ -10,6 +10,7 @@ import {
 	getManaged,
 	managedSlots,
 	rescheduleManaged,
+	sendManagedMessage,
 } from "~/server/booking/manage";
 import { createProofChallenge } from "~/server/booking/proof";
 import { bookingOptions, bookingSlots } from "~/server/booking/public";
@@ -82,6 +83,10 @@ const manageRouter = createTRPCRouter({
 	reschedule: publicMutation
 		.input(z.object({ token: manageToken, startsAt: z.date() }))
 		.mutation(({ ctx, input }) => asTrpc(() => rescheduleManaged(bookingRuntime(ctx), input))),
+	/** Writes to the practice about this appointment (FEATURE_PATIENT_MESSAGES). */
+	sendMessage: publicMutation
+		.input(z.object({ token: manageToken, text: z.string().max(PATIENT_MESSAGE_MAX_LENGTH * 2) }))
+		.mutation(({ ctx, input }) => asTrpc(() => sendManagedMessage(bookingRuntime(ctx), input))),
 });
 
 const waitlistToken = z.string().regex(/^[A-Za-z0-9_-]{43}$/);

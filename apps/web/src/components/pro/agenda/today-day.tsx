@@ -43,6 +43,7 @@ export function TodayDayTable({
 }) {
 	const t = useTranslations("Agenda.today");
 	const tCommon = useTranslations("Agenda.common");
+	const tMessages = useTranslations("PatientMessages.agenda");
 	const trpc = useTRPC();
 	const refresh = useAgendaRefresh();
 	const format = useAgendaFormat(timeZone);
@@ -86,12 +87,18 @@ export function TodayDayTable({
 								<DataTableCell>
 									{isBlock ? "" : tCommon(`status.${entry.status}`)}
 									{entry.busyElsewhere ? `, ${tCommon("busyElsewhereShort")}` : ""}
+									{entry.messages?.unread ? `, ${tMessages("unread")}` : ""}
 								</DataTableCell>
 								<DataTableCell>
 									<span className="flex flex-wrap gap-x-1">
 										{active ? (
 											<Button intent="quiet" onPress={() => onOpen(entry)}>
 												{isBlock ? tCommon("block") : t("actions.cancel")}
+											</Button>
+										) : null}
+										{!active && entry.messages ? (
+											<Button intent="quiet" onPress={() => onOpen(entry)}>
+												{tMessages("open")}
 											</Button>
 										) : null}
 										{!isBlock && entry.status === "confirmed" && started ? (

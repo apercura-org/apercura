@@ -8,6 +8,7 @@ export * from "./locum-handover";
 export * from "./locum-openings";
 export * from "./messaging";
 export * from "./notifications";
+export * from "./patient-messages";
 export * from "./practice-sites";
 export * from "./schedule";
 export * from "./schemas";

@@ -3191,6 +3191,12 @@
 				"title": "Ihr Termin steht bevor",
 				"body": "Eine Erinnerung an Ihren Termin. Wenn Sie nicht kommen können, sagen Sie ihn ab, damit jemand anderes den Termin erhalten kann."
 			},
+			"messageFromPractice": {
+				"subject": "Die Praxis hat Ihnen geschrieben",
+				"preview": "Öffnen Sie den Link, um die Nachricht zu lesen.",
+				"title": "Die Praxis hat Ihnen geschrieben",
+				"body": "Ihre Praxis hat Ihnen zu einem Termin geschrieben. Die Nachricht steht nicht in dieser E-Mail: Öffnen Sie den Link, um sie zu lesen. Antworten Sie nicht auf diese E-Mail: Die Praxis würde Ihre Antwort nicht erhalten."
+			},
 			"practiceEntry": {
 				"subject": "Für diese Adresse wurde ein Termin eingetragen",
 				"preview": "Öffnen Sie den Link zur Ansicht.",
@@ -3706,6 +3712,7 @@
 				"adminReports": "Meldungen",
 				"today": "Heute",
 				"agenda": "Terminkalender",
+				"patientMessages": "Nachrichten der Patienten",
 				"team": "Team",
 				"locum": "Vertretungen",
 				"openings": "Mitarbeit und Nachfolge",
@@ -5555,6 +5562,9 @@
 				"agenda_list": "Terminkalender",
 				"notify": "E-Mail wird gesendet",
 				"manage": "Die eigene Seite des Patienten",
+				"messages": "Nachrichten zum Termin",
+				"messages_list": "Liste der Nachrichten",
+				"account_export": "Kopie der Daten eines Kontos",
 				"ics_feed": "Kalender-Abo",
 				"decrypt_volume": "Mehr als 500 Akten innerhalb einer Stunde gelesen",
 				"unknown": "{purpose}",
@@ -7320,6 +7330,10 @@
 				"name": "Termine",
 				"description": "Online gebuchte Termine und zu beantwortende Anfragen, für alle, die den Terminkalender führen."
 			},
+			"patient_messages": {
+				"name": "Nachrichten der Patienten",
+				"description": "Ein Patient hat zu seinem Termin geschrieben, für alle, die den Terminkalender führen. Ohne Namen und ohne Inhalt."
+			},
 			"account": {
 				"name": "Ihr Konto",
 				"description": "Entscheidungen über die Seiten, die Sie beanspruchen, und über Ihre Vertretungslizenz."
@@ -7349,6 +7363,10 @@
 			"booking_request": {
 				"title": "Neue Anfrage",
 				"body": "Eine Terminanfrage für den {date} um {time} wartet auf Ihre Antwort."
+			},
+			"patient_message": {
+				"title": "Neue Nachricht zu einem Termin",
+				"body": "Zum Termin am {date} um {time} ist eine Nachricht eingegangen."
 			},
 			"locum_missions": {
 				"title": "Neue Vertretungen für Sie",
@@ -19250,6 +19268,83 @@
 			"body": "Geantwortet und veröffentlicht wird von einer geprüften Seite eines dieser fünf Berufe aus. Das ist kostenlos, und die E-Mail-Adresse der Praxis wird erst mitgeteilt, wenn sie den Kontakt annimmt.",
 			"claim": "Ihre Seite finden und übernehmen",
 			"open": "Ihre Seite ist bereits geprüft: Angebote öffnen"
+		}
+	},
+	"PatientMessages": {
+		"patient": {
+			"heading": "Nachrichten mit der Praxis",
+			"notEmergency": "Nicht für Notfälle",
+			"delay": "Niemand überwacht diese Nachrichten: Eine Antwort kann mehrere Tage dauern.",
+			"field": "Ihre Nachricht an die Praxis",
+			"hint": "Nur zu diesem Termin. Höchstens {max} Zeichen.",
+			"invalid": "Schreiben Sie eine Nachricht mit höchstens {max} Zeichen.",
+			"send": "Nachricht senden",
+			"sending": "Wird gesendet…",
+			"sent": "Nachricht gesendet. Sie erhalten eine E-Mail, wenn die Praxis Ihnen schreibt.",
+			"you": "Sie",
+			"practice": "Die Praxis",
+			"listLabel": "Nachrichten, neueste zuerst",
+			"state": {
+				"over": "Dieser Termin ist vorbei oder wurde abgesagt: Hier kann niemand mehr schreiben.",
+				"closed": "Die Praxis hat diese Unterhaltung geschlossen: Hier kann niemand mehr schreiben. Rufen Sie bei Bedarf die Praxis an.",
+				"off": "Die Praxis empfängt hier keine Nachrichten. Rufen Sie die Praxis an, um zu antworten.",
+				"full": "Diese Unterhaltung enthält so viele Nachrichten wie möglich. Rufen Sie die Praxis an, um fortzufahren."
+			},
+			"errors": {
+				"limit": "Sie haben viele Nachrichten geschrieben. Warten Sie eine Stunde oder rufen Sie die Praxis an.",
+				"closed": "Die Nachricht wurde nicht gesendet: In dieser Unterhaltung kann niemand mehr schreiben. Rufen Sie die Praxis an.",
+				"failed": "Die Nachricht wurde nicht gesendet. Versuchen Sie es gleich noch einmal oder rufen Sie die Praxis an."
+			}
+		},
+		"thread": {
+			"heading": "Nachrichten mit der Patientin oder dem Patienten",
+			"listLabel": "Nachrichten, neueste zuerst",
+			"practice": "Die Praxis",
+			"empty": "Zu diesem Termin hat niemand geschrieben.",
+			"oneWay": "Ihre Nachrichten können gelesen, aber nicht beantwortet werden: Dieser Terminkalender erlaubt Patienten nicht zu schreiben.",
+			"field": "Ihre Nachricht an die Patientin oder den Patienten",
+			"hint": "Es geht eine E-Mail hinaus, dass Sie geschrieben haben, ohne den Text. Höchstens {max} Zeichen.",
+			"invalid": "Schreiben Sie eine Nachricht mit höchstens {max} Zeichen.",
+			"send": "Nachricht senden",
+			"sending": "Wird gesendet…",
+			"sent": "Nachricht gesendet.",
+			"close": "Unterhaltung schließen",
+			"reopen": "Unterhaltung wieder öffnen",
+			"closedNow": "Unterhaltung geschlossen: Keine der beiden Seiten kann schreiben.",
+			"reopenedNow": "Unterhaltung wieder geöffnet.",
+			"refused": "Die Nachricht wurde nicht gesendet: In dieser Unterhaltung kann niemand mehr schreiben.",
+			"unknown": "Zu diesem Termin gibt es keine Unterhaltung: Er gehört zu einem anderen Terminkalender, oder seine Angaben wurden gelöscht.",
+			"inAgenda": "Termin im Terminkalender ansehen",
+			"state": {
+				"over": "Dieser Termin ist vorbei oder wurde abgesagt: Hier kann niemand mehr schreiben.",
+				"closed": "Diese Unterhaltung ist geschlossen: Keine der beiden Seiten kann schreiben.",
+				"full": "Diese Unterhaltung enthält so viele Nachrichten wie möglich."
+			}
+		},
+		"list": {
+			"label": "Unterhaltungen, neueste zuerst",
+			"empty": "Noch keine Nachricht. Öffnen Sie einen Termin in Ihrem Terminkalender, um dazu zu schreiben.",
+			"thread": "{patient}, Termin am {date}",
+			"unread": "{count, plural, one {# ungelesene Nachricht} other {# ungelesene Nachrichten}}",
+			"closed": "Geschlossen",
+			"last": "Letzte Nachricht am {date}",
+			"more": "Weitere Unterhaltungen anzeigen"
+		},
+		"agenda": {
+			"open": "Nachrichten",
+			"openUnread": "Nachrichten ({count} ungelesen)",
+			"unread": "ungelesene Nachricht",
+			"unreadThreads": "{count, plural, one {# Unterhaltung mit einer ungelesenen Nachricht} other {# Unterhaltungen mit ungelesenen Nachrichten}}"
+		},
+		"settings": {
+			"switch": "Patienten dürfen der Praxis schreiben",
+			"hint": "Von der Seite ihres Termins aus, bis 30 Tage danach. Dort steht, dass dies nicht für Notfälle gedacht ist und eine Antwort mehrere Tage dauern kann. Auch ohne diese Einstellung können Sie ihnen schreiben."
+		},
+		"page": {
+			"title": "Nachrichten der Patienten",
+			"lead": "Was Sie und Ihre Patienten zu ihren Terminen geschrieben haben.",
+			"threadTitle": "Nachrichten zu einem Termin",
+			"back": "Alle Nachrichten der Patienten"
 		}
 	},
 	"LegalModules": {

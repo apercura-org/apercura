@@ -197,6 +197,8 @@ async function finalizeClosure(db: Database, organizationId: string) {
 		await scoped("outbox");
 		await scoped("otp_challenges");
 		await scoped("appointment_events");
+		await scoped("appointment_messages");
+		await scoped("message_threads");
 		const deleted = await scoped("appointments");
 		await scoped("availability_exceptions");
 		await scoped("availability_rules");

@@ -142,6 +142,8 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	// so does a claim through Pro Santé Connect (`features.eIdentityClaim`).
 	booking: ["FR"],
 	Agenda: ["FR"],
+	PatientMessages: ["FR"],
+	"auth.app.nav.patientMessages": ["FR"],
 	Team: ["FR"],
 	"ScheduleEditor.agenda": ["FR"],
 	// Shown where there is online booking only (`notificationsOffered`).

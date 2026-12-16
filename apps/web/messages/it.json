@@ -3189,6 +3189,12 @@
 				"title": "Il suo appuntamento si avvicina",
 				"body": "Un promemoria del suo appuntamento. Se non può venire, lo annulli, così l’orario potrà andare a qualcun altro."
 			},
+			"messageFromPractice": {
+				"subject": "Lo studio le ha scritto",
+				"preview": "Apra il link per leggere il messaggio.",
+				"title": "Lo studio le ha scritto",
+				"body": "Il suo studio le ha scritto a proposito di un appuntamento. Il messaggio non è in questa e-mail: apra il link per leggerlo. Non risponda a questa e-mail: lo studio non riceverebbe la sua risposta."
+			},
 			"practiceEntry": {
 				"subject": "È stato registrato un appuntamento per questo indirizzo",
 				"preview": "Apra il link per vederlo.",
@@ -3704,6 +3710,7 @@
 				"adminReports": "Segnalazioni",
 				"today": "Oggi",
 				"agenda": "Agenda",
+				"patientMessages": "Messaggi dei pazienti",
 				"team": "Team",
 				"locum": "Sostituzioni",
 				"openings": "Collaborazioni e successioni",
@@ -5553,6 +5560,9 @@
 				"agenda_list": "Agenda",
 				"notify": "Invio di un’e-mail",
 				"manage": "La pagina del paziente",
+				"messages": "Messaggi con il paziente",
+				"messages_list": "Elenco dei messaggi",
+				"account_export": "Copia dei dati di un account",
 				"ics_feed": "Feed del calendario",
 				"decrypt_volume": "Più di 500 schede lette in un’ora",
 				"unknown": "{purpose}",
@@ -7318,6 +7328,10 @@
 				"name": "Appuntamenti",
 				"description": "Gli appuntamenti prenotati online e le richieste a cui rispondere, per chi gestisce l’agenda."
 			},
+			"patient_messages": {
+				"name": "Messaggi dei pazienti",
+				"description": "Un paziente ha scritto sul suo appuntamento, per chi gestisce l’agenda. Non dice mai chi ha scritto, né che cosa."
+			},
 			"account": {
 				"name": "Il suo account",
 				"description": "Le decisioni sulle pagine che rivendica e sulla sua licenza da studente."
@@ -7347,6 +7361,10 @@
 			"booking_request": {
 				"title": "Nuova richiesta a cui rispondere",
 				"body": "Una richiesta di appuntamento attende la sua risposta: {date}, ore {time}."
+			},
+			"patient_message": {
+				"title": "Nuovo messaggio di un paziente",
+				"body": "Un paziente ha scritto a proposito dell’appuntamento del {date} alle {time}."
 			},
 			"locum_missions": {
 				"title": "Nuove sostituzioni per Lei",
@@ -19248,6 +19266,83 @@
 			"body": "Si risponde e si pubblica da una pagina verificata di una di queste cinque professioni. È gratuito, e l’indirizzo e-mail dello studio è dato solo dopo che ha accettato il contatto.",
 			"claim": "Trovare e rivendicare la sua pagina",
 			"open": "La sua pagina è già verificata: aprire gli annunci"
+		}
+	},
+	"PatientMessages": {
+		"patient": {
+			"heading": "Messaggi con lo studio",
+			"notEmergency": "Non è per le emergenze",
+			"delay": "Nessuno sorveglia questi messaggi: una risposta può richiedere diversi giorni.",
+			"field": "Il suo messaggio allo studio",
+			"hint": "Solo su questo appuntamento. Al massimo {max} caratteri.",
+			"invalid": "Scriva un messaggio di {max} caratteri al massimo.",
+			"send": "Inviare il messaggio",
+			"sending": "Invio…",
+			"sent": "Messaggio inviato. Riceverà un’e-mail quando lo studio le scriverà.",
+			"you": "Lei",
+			"practice": "Lo studio",
+			"listLabel": "Messaggi, dal più recente",
+			"state": {
+				"over": "Questo appuntamento è concluso o è stato annullato: nessuno può più scrivere qui.",
+				"closed": "Lo studio ha chiuso questa conversazione: nessuno può più scrivere qui. Se necessario, chiami lo studio.",
+				"off": "Lo studio non riceve messaggi qui. Chiami lo studio per rispondere.",
+				"full": "Questa conversazione contiene il numero massimo di messaggi. Chiami lo studio per continuare."
+			},
+			"errors": {
+				"limit": "Ha scritto molti messaggi. Attenda un’ora o chiami lo studio.",
+				"closed": "Il messaggio non è stato inviato: nessuno può più scrivere in questa conversazione. Chiami lo studio.",
+				"failed": "Il messaggio non è stato inviato. Riprovi tra un momento o chiami lo studio."
+			}
+		},
+		"thread": {
+			"heading": "Messaggi con il paziente",
+			"listLabel": "Messaggi, dal più recente",
+			"practice": "Lo studio",
+			"empty": "Nessuno ha scritto su questo appuntamento.",
+			"oneWay": "Il paziente può leggere i suoi messaggi ma non rispondere: questa agenda non consente ai pazienti di scrivere.",
+			"field": "Il suo messaggio al paziente",
+			"hint": "Il paziente riceve un’e-mail che dice che lei ha scritto, senza il testo. Al massimo {max} caratteri.",
+			"invalid": "Scriva un messaggio di {max} caratteri al massimo.",
+			"send": "Inviare il messaggio",
+			"sending": "Invio…",
+			"sent": "Messaggio inviato.",
+			"close": "Chiudere la conversazione",
+			"reopen": "Riaprire la conversazione",
+			"closedNow": "Conversazione chiusa: né lei né il paziente potete scrivere.",
+			"reopenedNow": "Conversazione riaperta.",
+			"refused": "Il messaggio non è stato inviato: nessuno può più scrivere in questa conversazione.",
+			"unknown": "Non c’è una conversazione per questo appuntamento: appartiene a un’altra agenda oppure i suoi dati sono stati cancellati.",
+			"inAgenda": "Vedere l’appuntamento nell’agenda",
+			"state": {
+				"over": "Questo appuntamento è concluso o è stato annullato: nessuno può più scrivere qui.",
+				"closed": "Questa conversazione è chiusa: né lei né il paziente potete scrivere.",
+				"full": "Questa conversazione contiene il numero massimo di messaggi."
+			}
+		},
+		"list": {
+			"label": "Conversazioni, dalla più recente",
+			"empty": "Ancora nessun messaggio. Apra un appuntamento nella sua agenda per scrivere al paziente.",
+			"thread": "{patient}, appuntamento del {date}",
+			"unread": "{count, plural, one {# messaggio non letto} many {# messaggi non letti} other {# messaggi non letti}}",
+			"closed": "Chiusa",
+			"last": "Ultimo messaggio il {date}",
+			"more": "Mostrare altre conversazioni"
+		},
+		"agenda": {
+			"open": "Messaggi",
+			"openUnread": "{count, plural, one {Messaggi (# non letto)} many {Messaggi (# non letti)} other {Messaggi (# non letti)}}",
+			"unread": "messaggio non letto",
+			"unreadThreads": "{count, plural, one {# conversazione con un messaggio non letto} many {# conversazioni con messaggi non letti} other {# conversazioni con messaggi non letti}}"
+		},
+		"settings": {
+			"switch": "I pazienti possono scrivere allo studio",
+			"hint": "Dalla pagina del loro appuntamento, fino a 30 giorni dopo. Viene detto loro che non è per le emergenze e che una risposta può richiedere diversi giorni. Senza questa opzione, lei può comunque scrivere loro."
+		},
+		"page": {
+			"title": "Messaggi dei pazienti",
+			"lead": "Ciò che lei e i suoi pazienti avete scritto sui loro appuntamenti.",
+			"threadTitle": "Messaggi su un appuntamento",
+			"back": "Tutti i messaggi dei pazienti"
 		}
 	},
 	"LegalModules": {

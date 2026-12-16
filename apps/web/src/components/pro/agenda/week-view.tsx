@@ -101,6 +101,7 @@ export function WeekView({
 }) {
 	const t = useTranslations("Agenda.week");
 	const tCommon = useTranslations("Agenda.common");
+	const tMessages = useTranslations("PatientMessages.agenda");
 	const trpc = useTRPC();
 	const nowMs = useNow();
 	const [view, setView] = useInitialView();
@@ -172,7 +173,10 @@ export function WeekView({
 				const title = isBlock
 					? `${format.time(entry.startsAt)} ${tCommon("block")}`
 					: `${format.time(entry.startsAt)} ${entry.typeName ?? ""}`.trim();
-				const overlap = entry.busyElsewhere ? [tCommon("busyElsewhereShort")] : [];
+				const marks = [
+					...(entry.busyElsewhere ? [tCommon("busyElsewhereShort")] : []),
+					...(entry.messages?.unread ? [tMessages("unread")] : []),
+				];
 				out.push({
 					id: entry.id,
 					day,
@@ -182,18 +186,18 @@ export function WeekView({
 					title,
 					detail: isBlock
 						? undefined
-						: [who, ...(entry.status === "pending" ? [status] : []), ...overlap].join(" · "),
+						: [who, ...(entry.status === "pending" ? [status] : []), ...marks].join(" · "),
 					accessibleLabel: t("entry", {
 						day: format.day(entry.startsAt),
 						start: format.time(entry.startsAt),
 						end: format.time(entry.endsAt),
-						status: isBlock ? tCommon("block") : [status, ...overlap].join(", "),
+						status: isBlock ? tCommon("block") : [status, ...marks].join(", "),
 					}),
 				});
 			});
 		}
 		return out;
-	}, [entries, dates, timeZone, format, patientName, t, tCommon]);
+	}, [entries, dates, timeZone, format, patientName, t, tCommon, tMessages]);
 
 	const gridDays = useMemo<WeekGridDay[]>(
 		() =>

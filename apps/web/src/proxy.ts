@@ -25,7 +25,11 @@ import {
 	WIDGET_CONTENT_SECURITY_POLICY,
 	widgetPathPattern,
 } from "./lib/security-headers";
-import { BOOKING_COUNTRIES, waitlistEnabled } from "./server/booking/config";
+import {
+	BOOKING_COUNTRIES,
+	patientMessagesOffered,
+	waitlistEnabled,
+} from "./server/booking/config";
 import { type DutyRouteAnswer, dutyRouteAnswer } from "./server/duty-route";
 import { contractsEnabled, locumEnabled } from "./server/locum/config";
 import { messagingEnabled } from "./server/messaging/config";
@@ -355,15 +359,17 @@ const MODULES_COPIES = new RegExp(`^/[^/]+/${MODULES_SEGMENT}(?:/|$)`);
 /** The messages between professionals: the same path in every locale. */
 const MESSAGING_PAGES = /^\/[^/]+\/pro\/messagerie(?:\/|$)/;
 
+/** The practice's messages with its patients: the same path in every locale. */
+const PATIENT_MESSAGE_PAGES = /^\/[^/]+\/pro\/messages-patients(?:\/|$)/;
+
 /** The pages of the establishments their structure manages: the same path in every locale. */
 const STRUCTURE_PAGES = /^\/[^/]+\/pro\/structures(?:\/|$)/;
 
 /**
- * Replacements (FEATURE_LOCUM), their contracts (FEATURE_LOCUM_CONTRACTS), openings
- * (FEATURE_OPENINGS), messages (FEATURE_MESSAGING) or establishments' pages (FEATURE_STRUCTURES,
- * France) switched off, and the guide to a module that is (`isSwitchedOffGuide`): their addresses
- * are those of pages that do not exist, a real 404 decided here, before the practitioner space
- * starts streaming its own frame. So are, always, the routes `pageWithModules` serves.
+ * A page of a module that is switched off (or not offered in the locale's market), or the guide
+ * that explains one (`isSwitchedOffGuide`): its address is that of a page that does not exist, a
+ * real 404 decided here, before the practitioner space starts streaming its own frame. So are,
+ * always, the routes `pageWithModules` serves.
  */
 function switchedOffPage(request: NextRequest): NextResponse | null {
 	const { pathname } = request.nextUrl;
@@ -375,6 +381,7 @@ function switchedOffPage(request: NextRequest): NextResponse | null {
 		(contract ? !contractsEnabled() : LOCUM_PAGES.test(pathname) && !locumEnabled()) ||
 		((OPENING_PAGES.test(pathname) || PUBLIC_OPENINGS_PAGES.has(pathname)) && !openingsEnabled()) ||
 		(MESSAGING_PAGES.test(pathname) && !messagingEnabled()) ||
+		(PATIENT_MESSAGE_PAGES.test(pathname) && !patientMessagesOffered(locale)) ||
 		(STRUCTURE_PAGES.test(pathname) && !structuresOffered(locale)) ||
 		isSwitchedOffGuide(pathname);
 	if (!off) return null;

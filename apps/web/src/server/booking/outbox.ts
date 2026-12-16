@@ -13,6 +13,8 @@ export type PatientEmailKind =
 	| "booking_cancelled_by_practice"
 	| "booking_rescheduled"
 	| "reminder"
+	/** The practice wrote in the thread of the appointment: that, and nothing more. */
+	| "message_from_practice"
 	/** First email to an address typed by the practice: neutral, with a confirmation link. */
 	| "practice_entry";
 

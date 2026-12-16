@@ -3189,6 +3189,12 @@
 				"title": "Votre rendez-vous approche",
 				"body": "Un rappel de votre rendez-vous. Si vous ne pouvez pas venir, annulez-le pour libérer le créneau."
 			},
+			"messageFromPractice": {
+				"subject": "Le cabinet vous a écrit",
+				"preview": "Ouvrez le lien pour lire le message.",
+				"title": "Le cabinet vous a écrit",
+				"body": "Votre cabinet vous a écrit au sujet d’un rendez-vous. Le message n’est pas dans cet e-mail : ouvrez le lien pour le lire. Ne répondez pas à cet e-mail : le cabinet ne recevrait pas votre réponse."
+			},
 			"practiceEntry": {
 				"subject": "Un rendez-vous a été enregistré pour cette adresse",
 				"preview": "Ouvrez le lien pour le voir.",
@@ -3704,6 +3710,7 @@
 				"adminReports": "Signalements",
 				"today": "Aujourd’hui",
 				"agenda": "Agenda",
+				"patientMessages": "Messages des patients",
 				"team": "Équipe",
 				"locum": "Remplacements",
 				"openings": "Collaborations et successions",
@@ -5553,6 +5560,9 @@
 				"agenda_list": "Agenda",
 				"notify": "Envoi d’un e-mail",
 				"manage": "Page du patient",
+				"messages": "Messages avec le patient",
+				"messages_list": "Liste des messages",
+				"account_export": "Copie des données d’un compte",
 				"ics_feed": "Flux d’agenda",
 				"decrypt_volume": "Plus de 500 dossiers lus en une heure",
 				"unknown": "{purpose}",
@@ -7318,6 +7328,10 @@
 				"name": "Rendez-vous",
 				"description": "Les rendez-vous pris en ligne et les demandes à traiter, pour les personnes qui tiennent l’agenda."
 			},
+			"patient_messages": {
+				"name": "Messages des patients",
+				"description": "Un patient a écrit au sujet de son rendez-vous, pour les personnes qui tiennent l’agenda. Ne dit jamais qui a écrit, ni quoi."
+			},
 			"account": {
 				"name": "Votre compte",
 				"description": "Les décisions sur les pages que vous revendiquez et sur votre licence d’étudiant."
@@ -7347,6 +7361,10 @@
 			"booking_request": {
 				"title": "Nouvelle demande à traiter",
 				"body": "Une demande de rendez-vous pour le {date} à {time} attend votre réponse."
+			},
+			"patient_message": {
+				"title": "Nouveau message d’un patient",
+				"body": "Un patient a écrit au sujet de son rendez-vous du {date} à {time}."
 			},
 			"locum_missions": {
 				"title": "De nouveaux remplacements pour vous",
@@ -19248,6 +19266,83 @@
 			"body": "On répond et on publie depuis une page vérifiée de l’une de ces cinq professions. C’est gratuit, et l’adresse e-mail du cabinet n’est donnée qu’une fois le contact accepté.",
 			"claim": "Trouver et revendiquer votre page",
 			"open": "Votre page est déjà vérifiée : ouvrir les annonces"
+		}
+	},
+	"PatientMessages": {
+		"patient": {
+			"heading": "Messages avec le cabinet",
+			"notEmergency": "Ceci n’est pas fait pour une urgence",
+			"delay": "Personne ne surveille ces messages : une réponse peut prendre plusieurs jours.",
+			"field": "Votre message au cabinet",
+			"hint": "Au sujet de ce rendez-vous uniquement. {max} caractères au plus.",
+			"invalid": "Écrivez un message de {max} caractères au plus.",
+			"send": "Envoyer le message",
+			"sending": "Envoi…",
+			"sent": "Message envoyé. Vous recevrez un e-mail quand le cabinet vous écrira.",
+			"you": "Vous",
+			"practice": "Le cabinet",
+			"listLabel": "Messages, du plus récent au plus ancien",
+			"state": {
+				"over": "Ce rendez-vous est terminé ou a été annulé : plus personne ne peut écrire ici.",
+				"closed": "Le cabinet a fermé cette conversation : plus personne ne peut écrire ici. Appelez le cabinet si besoin.",
+				"off": "Le cabinet ne reçoit pas de messages ici. Appelez le cabinet pour répondre.",
+				"full": "Cette conversation contient autant de messages que possible. Appelez le cabinet pour continuer."
+			},
+			"errors": {
+				"limit": "Vous avez écrit beaucoup de messages. Attendez une heure ou appelez le cabinet.",
+				"closed": "Le message n’a pas été envoyé : plus personne ne peut écrire dans cette conversation. Appelez le cabinet.",
+				"failed": "Le message n’a pas été envoyé. Réessayez dans un instant ou appelez le cabinet."
+			}
+		},
+		"thread": {
+			"heading": "Messages avec le patient",
+			"listLabel": "Messages, du plus récent au plus ancien",
+			"practice": "Le cabinet",
+			"empty": "Personne n’a écrit au sujet de ce rendez-vous.",
+			"oneWay": "Le patient peut lire vos messages mais pas y répondre : cet agenda ne permet pas aux patients d’écrire.",
+			"field": "Votre message au patient",
+			"hint": "Le patient reçoit un e-mail disant que vous avez écrit, sans le texte. {max} caractères au plus.",
+			"invalid": "Écrivez un message de {max} caractères au plus.",
+			"send": "Envoyer le message",
+			"sending": "Envoi…",
+			"sent": "Message envoyé.",
+			"close": "Fermer la conversation",
+			"reopen": "Rouvrir la conversation",
+			"closedNow": "Conversation fermée : ni vous ni le patient ne pouvez écrire.",
+			"reopenedNow": "Conversation rouverte.",
+			"refused": "Le message n’a pas été envoyé : plus personne ne peut écrire dans cette conversation.",
+			"unknown": "Il n’y a pas de conversation pour ce rendez-vous : il appartient à un autre agenda, ou ses informations ont été effacées.",
+			"inAgenda": "Voir le rendez-vous dans l’agenda",
+			"state": {
+				"over": "Ce rendez-vous est terminé ou a été annulé : plus personne ne peut écrire ici.",
+				"closed": "Cette conversation est fermée : ni vous ni le patient ne pouvez écrire.",
+				"full": "Cette conversation contient autant de messages que possible."
+			}
+		},
+		"list": {
+			"label": "Conversations, de la plus récente à la plus ancienne",
+			"empty": "Aucun message pour l’instant. Ouvrez un rendez-vous dans votre agenda pour écrire à son patient.",
+			"thread": "{patient}, rendez-vous du {date}",
+			"unread": "{count, plural, one {# message non lu} many {# messages non lus} other {# messages non lus}}",
+			"closed": "Fermée",
+			"last": "Dernier message le {date}",
+			"more": "Afficher plus de conversations"
+		},
+		"agenda": {
+			"open": "Messages",
+			"openUnread": "{count, plural, one {Messages (# non lu)} many {Messages (# non lus)} other {Messages (# non lus)}}",
+			"unread": "message non lu",
+			"unreadThreads": "{count, plural, one {# conversation avec un message non lu} many {# conversations avec des messages non lus} other {# conversations avec des messages non lus}}"
+		},
+		"settings": {
+			"switch": "Les patients peuvent écrire au cabinet",
+			"hint": "Depuis la page de leur rendez-vous, jusqu’à 30 jours après celui-ci. Il leur est dit que ce n’est pas fait pour les urgences et qu’une réponse peut prendre plusieurs jours. Sans cela, vous pouvez quand même leur écrire."
+		},
+		"page": {
+			"title": "Messages des patients",
+			"lead": "Ce que vous et vos patients avez écrit au sujet de leurs rendez-vous.",
+			"threadTitle": "Messages au sujet d’un rendez-vous",
+			"back": "Tous les messages des patients"
 		}
 	},
 	"LegalModules": {

@@ -694,6 +694,8 @@ export const routing = defineRouting({
 		"/pro/agenda": "/pro/agenda",
 		"/pro/agenda/reglages": "/pro/agenda/reglages",
 		"/pro/agenda/journal": "/pro/agenda/journal",
+		"/pro/messages-patients": "/pro/messages-patients",
+		"/pro/messages-patients/[id]": "/pro/messages-patients/[id]",
 		"/pro/equipe": "/pro/equipe",
 		"/pro/structures": "/pro/structures",
 		"/pro/structures/[id]": "/pro/structures/[id]",

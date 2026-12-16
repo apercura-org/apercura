@@ -14,6 +14,7 @@ import {
 	useHomeVisitLabel,
 	usePatientName,
 } from "./agenda-shared";
+import { MessageThread } from "./message-thread";
 
 /**
  * One entry: details, then what can be done with it now (accept or decline a request, mark a
@@ -36,6 +37,7 @@ export function EntryDialog({
 }) {
 	const t = useTranslations("Agenda.entry");
 	const tCommon = useTranslations("Agenda.common");
+	const tMessages = useTranslations("PatientMessages.agenda");
 	const trpc = useTRPC();
 	const refresh = useAgendaRefresh();
 	const patientName = usePatientName();
@@ -43,6 +45,7 @@ export function EntryDialog({
 	const when = useAgendaFormat(timeZone);
 	const [message, setMessage] = useState("");
 	const [confirming, setConfirming] = useState(false);
+	const [showsMessages, setShowsMessages] = useState(false);
 	const [problem, setProblem] = useState<string | null>(null);
 	const cancel = useMutation(trpc.agenda.cancel.mutationOptions());
 	const decide = useMutation(trpc.agenda.decide.mutationOptions());
@@ -190,6 +193,21 @@ export function EntryDialog({
 							{t("removeBlock")}
 						</Button>
 					</div>
+				) : null}
+
+				{entry.messages ? (
+					showsMessages ? (
+						<MessageThread organizationId={organizationId} appointmentId={entry.id} />
+					) : (
+						// Opened on demand: reading them is logged.
+						<div>
+							<Button intent="ink" onPress={() => setShowsMessages(true)}>
+								{entry.messages.unread > 0
+									? tMessages("openUnread", { count: entry.messages.unread })
+									: tMessages("open")}
+							</Button>
+						</div>
+					)
 				) : null}
 
 				{active && !isBlock ? (

@@ -22,6 +22,7 @@ import { and, eq, inArray, ne, sql } from "drizzle-orm";
 import { recordAudit } from "../audit";
 import { closeOrganization, finalizeClosures } from "../booking/closure";
 import { revokeOrganizationFeeds } from "../booking/feeds";
+import { messagesWrittenBy } from "../booking/patient-messages";
 import { takeLicenceDocuments } from "../locum/licence-lifecycle";
 import { eraseLocumProfile, exportLocum } from "../locum/lifecycle";
 import { eraseAuthor } from "../locum/message-lifecycle";
@@ -38,8 +39,9 @@ import { handOverStructure } from "../structures/service";
  * metadata, the page content, opening hours, statements about new patients, absences and web site of
  * the practitioners and structures it owns, the links between them, the calendars linked to its
  * agendas and their busy times (never their address or password), its replacements on both sides (as
- * a locum and as a practice), its messages to colleagues, and its notifications, their channels and
- * devices (never a device's address or keys).
+ * a locum and as a practice), its messages to colleagues, the messages it wrote to patients in its
+ * practices (never theirs, nor who they are), and its notifications, their channels and devices
+ * (never a device's address or keys).
  */
 export async function exportAccount(db: Database, userId: string, headers?: Headers) {
 	const [person] = await db
@@ -236,6 +238,10 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 		ownedOrganizationIds: ownedOrgs.map((item) => item.organizationId),
 	});
 	const messaging = await exportMessaging(db, userId);
+	const messagesToPatients: Awaited<ReturnType<typeof messagesWrittenBy>> = [];
+	for (const { organizationId } of memberships) {
+		messagesToPatients.push(...(await messagesWrittenBy(db, organizationId, userId)));
+	}
 	await recordAudit(db, {
 		actor: userId,
 		action: "account.export",
@@ -260,6 +266,7 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 		notificationPreferences: channels,
 		notificationDevices: devices,
 		ownCalendars,
+		messagesToPatients,
 		locum,
 		openings,
 		messaging,

@@ -261,6 +261,25 @@ describe("the pages that speak of a module", () => {
 	});
 });
 
+describe("the messages of a practice with its patients", () => {
+	afterEach(() => vi.unstubAllEnvs());
+
+	it("exist where patients book online, with both features on", async () => {
+		const at = async (pathname: string) =>
+			rewritten(await ask("apercura.example.org", pathname))?.endsWith("/-") ?? false;
+		const thread = "/pro/messages-patients/3f0c1a52-0000-4000-8000-000000000000";
+		vi.stubEnv("FEATURE_BOOKING", "");
+		vi.stubEnv("FEATURE_PATIENT_MESSAGES", "true");
+		expect(await at("/fr/pro/messages-patients")).toBe(true);
+		vi.stubEnv("FEATURE_BOOKING", "true");
+		expect(await at("/fr/pro/messages-patients")).toBe(false);
+		expect(await at(`/fr${thread}`)).toBe(false);
+		expect(await at(`/be-fr${thread}`)).toBe(true);
+		vi.stubEnv("FEATURE_PATIENT_MESSAGES", "");
+		expect(await at(`/fr${thread}`)).toBe(true);
+	});
+});
+
 describe("the pages of establishments managed by their structure", () => {
 	afterEach(() => vi.unstubAllEnvs());
 

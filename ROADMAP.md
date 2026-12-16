@@ -138,6 +138,10 @@ test, reflow at 390 px and a Lighthouse CI score of 100. What is left is manual:
    the processor agreement, marked "to confirm" in the
    [records of processing](docs/legal/records-of-processing.md). Not planned yet: alerts by SMS, and
    an alert that covers several practitioners.
+
+   **Messages about an appointment** between a practice and its patient: built, off by default
+   (`FEATURE_PATIENT_MESSAGES`, [how it works](docs/patient-messages.md)). They are health data: to be
+   turned on only once the hosting is certified for it (HDS).
 8. **Optional patient accounts**: booking history, booking for relatives. Booking without an
    account stays the default.
 9. **Claim by post** (a code mailed to the registry address), and optional **end-to-end
@@ -868,8 +872,8 @@ physiotherapists), behind `FEATURE_LOCUM`, off by default. How it works: [docs/l
   planned: the price of a list of patients, any valuation, and drawing up the contract.
 - **Messages between professionals**, behind a flag of their own (`FEATURE_MESSAGING`), off by default:
   a professional with a verified page writes to a colleague, who accepts or declines; one inbox, also
-  for the conversations about replacements ([how](docs/messaging.md)). Not planned: messages with
-  patients, attachments and groups.
+  for the conversations about replacements ([how](docs/messaging.md)). Not planned: attachments and
+  groups.
 - **Remaining**: countries other than France.
 
 ### Scope

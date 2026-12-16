@@ -118,6 +118,7 @@ export function AgendaSettings({
 						placeLabel={siteOf(calendar.siteId)?.name ?? tCommon("placeLabel")}
 						requirements={data.requirements}
 						waitlistOffered={data.waitlistOffered}
+						patientMessagesOffered={data.patientMessagesOffered}
 						calendarSync={calendarSync}
 						onChanged={refresh}
 					/>
@@ -134,6 +135,7 @@ function CalendarSettings({
 	placeLabel,
 	requirements,
 	waitlistOffered,
+	patientMessagesOffered,
 	calendarSync,
 	onChanged,
 }: {
@@ -142,6 +144,7 @@ function CalendarSettings({
 	placeLabel: string;
 	requirements: Overview["requirements"];
 	waitlistOffered: boolean;
+	patientMessagesOffered: boolean;
 	calendarSync: boolean;
 	onChanged: () => Promise<unknown>;
 }) {
@@ -167,7 +170,11 @@ function CalendarSettings({
 				<ExceptionsEditor {...editor} />
 			</SettingsSection>
 			<SettingsSection id="settings-booking" title={t("booking.heading")}>
-				<BookingRules {...editor} waitlistOffered={waitlistOffered} />
+				<BookingRules
+					{...editor}
+					waitlistOffered={waitlistOffered}
+					patientMessagesOffered={patientMessagesOffered}
+				/>
 			</SettingsSection>
 			<SettingsSection id="settings-feed" title={t("feed.heading")} lead={t("feed.lead")}>
 				<FeedSettings {...editor} />

@@ -1,7 +1,8 @@
 import { COMPLETION_DELAY_MS } from "@apercura/core/booking";
 import { instantToLocalDate, localToInstant } from "@apercura/core/time";
 import type { Database } from "@apercura/db";
-import { sql } from "drizzle-orm";
+import { messageThreads } from "@apercura/db/schema";
+import { inArray, sql } from "drizzle-orm";
 import { cacheTags } from "~/server/cache-tags";
 import { writeAudit } from "~/server/phi";
 import { purgeExpiredRateLimits } from "~/server/rate-limit";
@@ -256,6 +257,15 @@ export async function purge(db: Database, nowMs: number) {
 				tx,
 				{ organizationId, actor: "system:purge", purpose: "retention" },
 				{ action: "purge", subjectTable: "appointments", subjectIds: ids },
+			);
+		}
+		if (rows.length > 0) {
+			// What was written about these appointments is patient data too (messages go with threads).
+			await tx.delete(messageThreads).where(
+				inArray(
+					messageThreads.appointmentId,
+					rows.map((row) => row.id),
+				),
 			);
 		}
 		return rows.length;

@@ -33,13 +33,14 @@ import {
 } from "@apercura/core/crypto";
 import type { Database } from "@apercura/db";
 import {
+	appointmentMessages,
 	appointments,
 	auditEvents,
 	organizationKeys,
 	otpChallenges,
 	waitlistEntries,
 } from "@apercura/db/schema";
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import type { Executor } from "~/server/db-executor";
 import { dataKeyCache, keyring, manageTokenMac, organizationIndexKey } from "./keys";
 
@@ -295,6 +296,81 @@ export async function readAppointmentPatients(
 			result.set(row.id, patient);
 		}
 		return result;
+	});
+}
+
+// ---------------------------------------------------------------------------
+// Messages about an appointment
+// ---------------------------------------------------------------------------
+
+const messageAad = (messageId: string) => fieldAad("appointment_messages", "text_enc", messageId);
+
+/** Encrypts the text of a message (AAD `appointment_messages.text_enc.<id>`). */
+export async function sealMessageText(
+	db: Executor,
+	organizationId: string,
+	messageId: string,
+	text: string,
+): Promise<string> {
+	return encryptField(text, await activeDataKey(db, organizationId), messageAad(messageId));
+}
+
+export interface DecryptedMessage {
+	id: string;
+	appointmentId: string;
+	number: number;
+	side: "patient" | "practice";
+	authorUserId: string | null;
+	text: string;
+	createdAt: Date;
+}
+
+/**
+ * Decrypts the messages of one appointment, or those one account wrote, in the audit's
+ * organization, oldest first. The audit row names the appointments, as for the patient's details:
+ * reading a thread counts in the same volume alert. It is written before anything is decrypted,
+ * in the same transaction; nothing to read, nothing to log.
+ */
+export async function readMessages(
+	db: Executor,
+	audit: AuditContext,
+	of: { appointmentId: string } | { authorUserId: string },
+): Promise<DecryptedMessage[]> {
+	return db.transaction(async (tx) => {
+		const rows = await tx
+			.select()
+			.from(appointmentMessages)
+			.where(
+				and(
+					eq(appointmentMessages.organizationId, audit.organizationId),
+					"appointmentId" in of
+						? eq(appointmentMessages.appointmentId, of.appointmentId)
+						: eq(appointmentMessages.authorUserId, of.authorUserId),
+				),
+			)
+			.orderBy(
+				asc("appointmentId" in of ? appointmentMessages.number : appointmentMessages.createdAt),
+			);
+		if (rows.length === 0) {
+			return [];
+		}
+		await writeAudit(tx, audit, {
+			action: "decrypt",
+			subjectTable: "appointments",
+			subjectIds: [...new Set(rows.map((row) => row.appointmentId))],
+			fields: ["appointment_messages.text_enc"],
+		});
+		await flagDecryptionVolume(tx, audit);
+		const keys = await dataKeys(tx, audit.organizationId);
+		return rows.map((row) => ({
+			id: row.id,
+			appointmentId: row.appointmentId,
+			number: row.number,
+			side: row.side === "patient" ? ("patient" as const) : ("practice" as const),
+			authorUserId: row.authorUserId,
+			text: decryptField(row.textEnc, keys, messageAad(row.id)),
+			createdAt: row.createdAt,
+		}));
 	});
 }
 

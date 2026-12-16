@@ -1,6 +1,7 @@
 import { COUNTRY_ADAPTERS } from "@apercura/core/country";
 import { calendars, practitioners } from "@apercura/db/schema";
 import { inArray, type SQL, sql } from "drizzle-orm";
+import { type Locale, marketOf } from "~/i18n/locales";
 import type { RateLimitRule } from "~/server/rate-limit";
 
 /**
@@ -58,6 +59,10 @@ export const BOOKING_LIMITS = {
 	waitlistPerCalendar: 1_000,
 	/** Latest useful date a person may give, in days from today. */
 	waitlistMaxDays: 180,
+	/** Messages one patient may write to one practice, whatever the appointment. */
+	messagesPerPatient: { max: 10, windowSeconds: 3600 } satisfies RateLimitRule,
+	/** Threads of the practice's list before "show more". */
+	messageThreadsPage: 20,
 	/** Invitations one practice may send in a day. */
 	invitationsPerOrganization: { max: 20, windowSeconds: 86_400 } satisfies RateLimitRule,
 } as const;
@@ -73,6 +78,26 @@ export function bookingEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
  */
 export function waitlistEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
 	return bookingEnabled(env) && (env.FEATURE_WAITLIST === "true" || env.FEATURE_WAITLIST === "1");
+}
+
+/**
+ * Whether a practice and its patients may write to each other about an appointment
+ * (FEATURE_PATIENT_MESSAGES, off by default): part of online booking, so never without it. The
+ * erasure does not ask: messages leave with their appointment with the flag off.
+ */
+export function patientMessagesEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
+	return (
+		bookingEnabled(env) &&
+		(env.FEATURE_PATIENT_MESSAGES === "true" || env.FEATURE_PATIENT_MESSAGES === "1")
+	);
+}
+
+/** Whether a locale's practitioner space has their page: the markets with online booking. */
+export function patientMessagesOffered(
+	locale: Locale,
+	env: NodeJS.ProcessEnv = process.env,
+): boolean {
+	return patientMessagesEnabled(env) && BOOKING_COUNTRIES.includes(marketOf(locale));
 }
 
 /** Name of the cookie behind "one live hold per browser". */

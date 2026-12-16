@@ -8,6 +8,7 @@ import { useRef, useState } from "react";
 import { Link } from "~/i18n/navigation";
 import { slotParts, slotTime } from "~/lib/slot-format";
 import { useTRPCClient } from "~/trpc/client";
+import { AppointmentMessages } from "./appointment-messages";
 import { bookingErrorCode, type ManagedAppointment, siteAddress } from "./booking-types";
 import { ManageReschedule } from "./manage-reschedule";
 
@@ -234,6 +235,15 @@ export function ManagedAppointmentView({
 						{t("bookAgain")}
 					</Link>
 				</p>
+			) : null}
+
+			{appointment.messages ? (
+				<AppointmentMessages
+					token={token}
+					thread={appointment.messages}
+					timeZone={timeZone}
+					onChanged={(messages) => onChanged({ ...appointment, messages })}
+				/>
 			) : null}
 
 			<Dialog

@@ -34,6 +34,7 @@ import { practitionerTransaction } from "./locks";
 import { refreshNextFreeLater } from "./next-free";
 import { enqueueOutbox } from "./outbox";
 import { drainLater } from "./outbox-worker";
+import { addPatientMessage, patientThread } from "./patient-messages";
 import { type BookingRuntime, limit } from "./runtime";
 import {
 	type AppointmentRow,
@@ -198,7 +199,19 @@ export async function getManaged(rt: BookingRuntime, token: string) {
 			row.appointmentTypeId !== null &&
 			place?.calendarStatus === "open" &&
 			currentType?.location === row.location,
+		/** The messages with the practice, read here; null where there are none to show or write. */
+		messages: await patientThread(rt, row),
 	};
+}
+
+/** `manage.sendMessage`: the patient writes to the practice; answers the thread as it now is. */
+export async function sendManagedMessage(
+	rt: BookingRuntime,
+	input: { token: string; text: string },
+) {
+	const row = await byToken(rt, input.token);
+	await addPatientMessage(rt, row, input.text);
+	return patientThread(rt, row);
 }
 
 /**

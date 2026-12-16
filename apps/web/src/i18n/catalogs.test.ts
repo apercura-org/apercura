@@ -222,6 +222,7 @@ const ONE_MARKET: Readonly<Record<string, MarketCountry>> = {
 	"Agenda.week.waitlist.": "FR",
 	"LocumContract.": "FR",
 	"Openings.": "FR",
+	"PatientMessages.": "FR",
 	"OpeningsPage.": "FR",
 	"Messaging.": "FR",
 };

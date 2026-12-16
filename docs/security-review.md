@@ -291,6 +291,20 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
     `directory.suppressions` row (`FR`, `RPPS`) that every import honours (ETL integration
     test: hidden while checked, only the suppression left through two imports, the page back
     once it is withdrawn).
+- **Messages with patients (`FEATURE_PATIENT_MESSAGES`, off by default, [patient-messages.md](patient-messages.md))**:
+  - _Data_: free text about an appointment, the most sensitive the platform may hold; certified
+    hosting is a condition of the switch. Encrypted with the organization's data key, bound to its
+    row (`appointment_messages.text_enc.<id>`); only `server/phi` decrypts it, with an audit row
+    that names the appointment and counts in the volume alert. Nothing is granted to the import nor
+    to the read-only role, not even that a conversation exists.
+  - _Rights_: the patient has the manage link of their appointment and nothing else; the practice
+    has the rights it has on the appointment, checked on every call with the organization of the
+    membership and, for a locum, the dates of the access. Another practice gets `NOT_FOUND`.
+  - _Wrong address_: an address the practice typed and nobody confirmed has no conversation. Whoever
+    holds a forwarded manage link reads the messages, as they already see the appointment.
+  - _Alerts_: neither the notification nor the e-mail holds a name or a word of a message.
+  - _Abuse_: 10 messages an hour per address and practice, 200 a conversation, one alert until it is
+    read, and the practice can close it. Text is printed as text: no markup, no link.
 - **Waiting list (`FEATURE_WAITLIST`, off by default, [self-hosting.md](self-hosting.md#waiting-list))**:
   - _Data_: an e-mail address, the reason for the visit, dates and days: health data, like an
     appointment. The address is encrypted with the organization's data key, bound to its row

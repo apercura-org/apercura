@@ -281,6 +281,16 @@ const serverFields = z.object({
 		.default("false")
 		.transform((value) => value === "true" || value === "1"),
 	/**
+	 * Messages between a practice and the patient of an appointment (docs/patient-messages.md).
+	 * Nothing without FEATURE_BOOKING. They are health data: switch it on only where the hosting is
+	 * certified for them (HDS in France). Off by default: the page answers 404, the procedures
+	 * NOT_FOUND; the erasure of existing messages runs either way.
+	 */
+	FEATURE_PATIENT_MESSAGES: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
 	 * Practitioners may link their own calendar (iCalendar address or CalDAV account): its busy
 	 * times block bookings. Off by default: the section is hidden, the procedures answer NOT_FOUND
 	 * and the busy times already read stop blocking.

@@ -50,6 +50,16 @@ describe("the sentences of a notification", () => {
 		}
 	});
 
+	it("says when the appointment a patient wrote about is, never who wrote nor what", () => {
+		expect(notificationText("en", "patient_message", slot)).toEqual({
+			title: "New message from a patient",
+			body: "A patient wrote about their appointment on 12 January at 10:00.",
+		});
+		const { params } = NOTIFICATION_KINDS.patient_message;
+		expect(params.safeParse({ ...slot, patient: "Alexis Synthetique" }).success).toBe(false);
+		expect(params.safeParse({ ...slot, text: "synthetic" }).success).toBe(false);
+	});
+
 	it("names the practitioner of a claim", () => {
 		expect(notificationText("de", "claim_approved", { practitioner: "Camille Exemple" }).body).toBe(
 			"Sie verwalten jetzt die Seite von Camille Exemple.",

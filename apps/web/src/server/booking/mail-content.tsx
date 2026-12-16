@@ -56,6 +56,7 @@ const TEMPLATE: Record<OutboxKind, string> = {
 	booking_cancelled_by_practice: "cancelledByPractice",
 	booking_rescheduled: "rescheduled",
 	reminder: "reminder",
+	message_from_practice: "messageFromPractice",
 	practice_entry: "practiceEntry",
 	practice_new: "practiceNew",
 	practice_request: "practiceRequest",
@@ -98,8 +99,12 @@ const WITH_MANAGE_LINK = new Set<OutboxKind>([
 	"booking_accepted",
 	"booking_rescheduled",
 	"reminder",
+	"message_from_practice",
 	"practice_entry",
 ]);
+
+/** Kinds that name nobody, not even the reader: the page behind the link tells the rest. */
+const WITHOUT_GREETING = new Set<OutboxKind>(["practice_entry", "message_from_practice"]);
 
 interface Place {
 	practitionerName: string;
@@ -223,7 +228,7 @@ async function composePatientMail(
 	}
 
 	const paragraphs: string[] = [];
-	if (patient.firstName && kind !== "practice_entry") {
+	if (patient.firstName && !WITHOUT_GREETING.has(kind)) {
 		paragraphs.push(t("greeting", { name: patient.firstName }));
 	}
 	paragraphs.push(t(`${key}.body`));
