@@ -152,9 +152,18 @@ test("a filter nobody can answer yet says so, and leads back to everyone", async
 	await page.goto(LISTING);
 	const listed = page.getByRole("listitem").filter({ hasText: "Essaibh" });
 	await expect(listed.first()).toBeVisible();
-	await page
-		.getByRole("link", { name: "Seulement ceux qui acceptent de nouveaux patients" })
-		.click();
+	// No page offers the filter where it could only empty the results: an address kept from
+	// before, or written by hand, still does.
+	await expect(
+		page.getByRole("link", { name: "Seulement ceux qui acceptent de nouveaux patients" }),
+	).toHaveCount(0);
+	await page.goto(
+		`/fr/recherche?${new URLSearchParams({
+			quoi: "Médecin généraliste",
+			ou: "Paris 14e Arrondissement",
+			nouveaux: "1",
+		})}`,
+	);
 	await expect(page).toHaveURL(/\/fr\/recherche\?.*nouveaux=1/);
 	await expect(
 		page.getByText("Personne ici n’a indiqué accepter de nouveaux patients"),
