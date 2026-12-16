@@ -3722,6 +3722,8 @@
 				"structures": "Centros",
 				"adminLicences": "Licencias de estudiante",
 				"adminFigures": "Cifras",
+				"adminApi": "Acceso a la API",
+				"adminOptouts": "Oposiciones comerciales",
 				"messages": "Mensajes"
 			},
 			"practicesHeading": "Sus consultas",
@@ -19402,6 +19404,225 @@
 			"body": "Se responde y se publica desde una página verificada de una de estas cinco profesiones. Es gratis, y el correo electrónico de la consulta solo se da una vez aceptado el contacto.",
 			"claim": "Encontrar y reclamar su página",
 			"open": "Su página ya está verificada: abrir los anuncios"
+		}
+	},
+	"ProApi": {
+		"noScript": "Este formulario necesita JavaScript: comprueba en su navegador que no es un robot, sin ningún tercero. Actívelo o escríbanos a la dirección del aviso legal.",
+		"errors": {
+			"tooMany": "Demasiadas solicitudes desde esta conexión. Inténtelo de nuevo dentro de una hora.",
+			"proof": "La comprobación automática no ha terminado. Vuelva a enviar el formulario.",
+			"invalid": "Revise el formulario: falta un campo o es demasiado largo.",
+			"generic": "Se ha producido un error. Inténtelo de nuevo en un momento.",
+			"INVALID_EMAIL": "Esta dirección de correo no se puede leer. Compruébela.",
+			"INVALID_PHONE": "Este número de teléfono no se puede leer. Escríbalo como lo marca o con el prefijo del país.",
+			"INVALID_PAGE": "No es ni la dirección de una página de Apercura ni un número RPPS o FINESS.",
+			"EMPTY": "Rellene al menos un campo: una dirección de correo, un teléfono o una página."
+		},
+		"page": {
+			"metaTitle": "Una API para software sanitario · Apercura",
+			"metaDescription": "Profesionales, centros, farmacias de guardia y lugares de los registros públicos, en una API de solo lectura. Contenido, licencias y solicitud de acceso.",
+			"title": "El directorio en su software",
+			"lead": "Una API de solo lectura del directorio sanitario, elaborado a partir de registros públicos. Se dirige a editores de software, centros sanitarios y organismos públicos.",
+			"contentHeading": "Qué contiene",
+			"content": {
+				"practitioners": "Profesionales: profesión, especialidad, lugares de consulta, teléfono publicado. Búsqueda por profesión, lugar o distancia, o lectura por número RPPS. Países: {countries}.",
+				"establishments": "Centros: farmacias, laboratorios, centros de salud, residencias, con su dirección y su número en el registro. Países: {countries}.",
+				"duty": "Farmacias de guardia, solo donde se publica un calendario con licencia abierta. Países: {countries}.",
+				"places": "Lugares: municipios, departamentos y regiones con sus códigos oficiales, para buscar con precisión. Países: {countries}."
+			},
+			"licencesHeading": "Fuentes y licencias",
+			"licencesIntro": "Cada respuesta indica sus fuentes, su licencia, su fecha y la mención que debe mostrarse. Para Francia:",
+			"licencesOther": "Falta un país cuando su licencia prohíbe la reutilización de pago o cuando no hemos podido establecer que la autoriza.",
+			"notHeading": "Qué no es",
+			"not": {
+				"contact": "Un fichero de contactos: no contiene direcciones ni teléfonos personales, solo lo que publican los registros.",
+				"health": "Una fuente de datos de salud: no contiene nada sobre pacientes ni citas.",
+				"owner": "Una copia de las páginas: lo que los profesionales escriben en su propia página, su foto y sus tarifas se quedan en el sitio web.",
+				"removed": "Una forma de eludir una oposición: una página retirada u ocultada a petición de la persona tampoco está en la API."
+			},
+			"howHeading": "Cómo funciona",
+			"how": {
+				"key": "Cada organización recibe su propia clave, limitada en el tiempo y a las partes que necesita.",
+				"quota": "Cada clave tiene un número de solicitudes por minuto y por día.",
+				"format": "Las respuestas están en JSON, con campos cuyo nombre no cambia. Una descripción OpenAPI acompaña a la clave.",
+				"credit": "Muestre la mención de cada fuente allí donde muestre los datos: las licencias lo exigen."
+			},
+			"requestHeading": "Solicitar acceso",
+			"requestIntro": "Díganos quién es y qué quiere hacer. Leemos cada solicitud y respondemos por correo electrónico.",
+			"optoutHeading": "No desea que le contactemos",
+			"optoutIntro": "¿Es profesional sanitario y no quiere que le contactemos sobre nuestros servicios? Díganoslo aquí.",
+			"optoutLink": "Oponerse al contacto comercial"
+		},
+		"request": {
+			"organization": "Organización",
+			"role": "Su función",
+			"email": "Su correo profesional",
+			"emailHint": "Para responderle.",
+			"need": "Qué quiere hacer",
+			"needHint": "El software o servicio, quién lo utiliza y los datos que necesita. Ningún dato de salud.",
+			"volume": "Volumen previsto",
+			"volumeHint": "Por ejemplo: 2000 solicitudes al día, o un departamento leído una vez al mes.",
+			"privacy": "Su solicitud se cifra, solo la lee el equipo de Apercura para responderle y se elimina 12 meses después de su envío.",
+			"submit": "Enviar la solicitud",
+			"pending": "Enviando…",
+			"doneTitle": "Hemos recibido su solicitud",
+			"doneBody": "La leemos y le respondemos a la dirección indicada."
+		},
+		"optout": {
+			"metaTitle": "Oponerse al contacto comercial · Apercura",
+			"metaDescription": "¿No quiere que Apercura le contacte sobre sus servicios? Indique la dirección de correo, el teléfono o la página en cuestión. Sin cuenta.",
+			"title": "Oponerse al contacto comercial",
+			"lead": "Indique la dirección de correo, el teléfono o la página en cuestión: no volveremos a contactarle sobre nuestros servicios. Sin cuenta y sin dar motivos.",
+			"formHeading": "Su oposición",
+			"afterHeading": "Qué ocurre después",
+			"after": {
+				"kept": "La dirección de correo o el teléfono no se conserva tal como lo escribe: solo guardamos una huella codificada, suficiente para reconocerlo y retirarlo de nuestras listas. Se guarda sin límite de tiempo, para que su oposición siga vigente.",
+				"page": "Su página sigue en el directorio. Para retirarla, use el enlace de retirada al final de la propia página.",
+				"account": "Los mensajes ligados a una cuenta o a una cita, como una confirmación, no son comerciales y no se ven afectados."
+			}
+		},
+		"optoutForm": {
+			"fieldsIntro": "Rellene al menos un campo.",
+			"privacy": "Solo se utiliza para respetar su oposición, nunca para otra cosa.",
+			"submit": "Registrar mi oposición",
+			"pending": "Registrando…",
+			"doneTitle": "Su oposición está registrada",
+			"doneBody": "No volveremos a contactarle sobre nuestros servicios en los datos indicados."
+		},
+		"optoutFields": {
+			"email": "Dirección de correo",
+			"phone": "Teléfono",
+			"phoneHint": "De cualquier país, con su prefijo fuera de Francia.",
+			"page": "Página en cuestión",
+			"pageHint": "La dirección de la página en Apercura, o su número RPPS o FINESS. Los teléfonos que publica también quedan cubiertos."
+		},
+		"admin": {
+			"api": {
+				"metaTitle": "Acceso a la API · Administración · Apercura",
+				"title": "Acceso a la API",
+				"lead": "Las solicitudes para usar la API y las claves entregadas a las organizaciones."
+			},
+			"requests": {
+				"heading": "Solicitudes",
+				"failed": "La acción ha fallado. Recargue la página e inténtelo de nuevo.",
+				"auditNote": "Leer una solicitud la descifra; queda anotado en el registro de auditoría. Las solicitudes se eliminan 12 meses después de su envío.",
+				"tabsLabel": "Estado de las solicitudes",
+				"tabs": {
+					"new": "Nuevas ({count})",
+					"contacted": "Contactadas ({count})",
+					"closed": "Cerradas ({count})"
+				},
+				"empty": {
+					"new": "Ninguna solicitud nueva",
+					"contacted": "Ninguna solicitud en curso",
+					"closed": "Ninguna solicitud cerrada"
+				},
+				"caption": "Solicitudes de acceso a la API",
+				"columns": {
+					"received": "Recibida el",
+					"request": "Solicitud",
+					"actions": "Acciones"
+				},
+				"sealed": "Cifrada. Idioma del formulario: {language}.",
+				"fields": {
+					"organization": "Organización",
+					"role": "Función",
+					"email": "Correo profesional",
+					"need": "Necesidad",
+					"volume": "Volumen previsto"
+				},
+				"read": "Leer",
+				"move": {
+					"new": "Volver a nueva",
+					"contacted": "Marcar como contactada",
+					"closed": "Cerrar"
+				}
+			},
+			"keys": {
+				"heading": "Claves",
+				"intro": "Una clave abre la API a una organización. Se muestra una sola vez, al crearla: solo guardamos su huella.",
+				"failed": "La acción ha fallado. Recargue la página e inténtelo de nuevo.",
+				"empty": "Todavía no hay claves",
+				"caption": "Claves de la API",
+				"columns": {
+					"organization": "Organización",
+					"opens": "Abre",
+					"use": "Solicitudes",
+					"status": "Estado",
+					"actions": "Acciones"
+				},
+				"scopes": {
+					"practitioners": "Profesionales",
+					"establishments": "Centros",
+					"duty": "Farmacias de guardia",
+					"places": "Lugares"
+				},
+				"today": "Hoy: {count, number} de {quota, number}",
+				"month": "Últimos 30 días: {count, number}",
+				"minute": "Por minuto: {quota, number} como máximo",
+				"status": {
+					"active": "Activa",
+					"expired": "Caducada",
+					"revoked": "Detenida"
+				},
+				"until": "Hasta el {date}",
+				"revoke": "Detener esta clave",
+				"keep": "Mantenerla",
+				"confirm": "Detener la clave de {name}",
+				"createHeading": "Crear una clave",
+				"createdTitle": "Clave creada: cópiela ahora",
+				"createdBody": "No volverá a mostrarse. Envíela a la organización por un canal seguro.",
+				"createFailed": "La clave no se ha creado. Revise los campos e inténtelo de nuevo.",
+				"noScope": "Elija al menos una parte de la API.",
+				"fields": {
+					"organizationName": "Organización",
+					"scopes": "Qué abre la clave",
+					"quotaPerMinute": "Solicitudes por minuto (6000 como máximo)",
+					"quotaPerDay": "Solicitudes por día (1 000 000 como máximo)",
+					"validDays": "Validez (en días, 730 como máximo)"
+				},
+				"create": "Crear la clave",
+				"creating": "Creando…"
+			},
+			"optouts": {
+				"metaTitle": "Oposiciones comerciales · Administración · Apercura",
+				"title": "Oposiciones comerciales",
+				"lead": "Quién no quiere que le contactemos sobre nuestros servicios, y la comprobación de una lista antes de cualquier envío.",
+				"addHeading": "Añadir una oposición",
+				"addIntro": "Para alguien que nos lo ha dicho por teléfono, correo electrónico o carta.",
+				"counts": "Registradas: {email, number} por dirección de correo, {phone, number} por teléfono, {page, number} por página.",
+				"added": "La oposición está registrada.",
+				"add": "Añadir la oposición",
+				"adding": "Añadiendo…",
+				"errors": {
+					"INVALID_EMAIL": "Esta dirección de correo no se puede leer.",
+					"INVALID_PHONE": "Este número de teléfono no se puede leer.",
+					"INVALID_PAGE": "No es ni la dirección de una página ni un número RPPS o FINESS.",
+					"EMPTY": "Rellene al menos un campo.",
+					"generic": "La oposición no se ha registrado. Revise los campos e inténtelo de nuevo."
+				}
+			},
+			"check": {
+				"heading": "Comprobar una lista",
+				"intro": "Desde aquí no se envía nada y la lista no se conserva. Repita la comprobación justo antes de cada envío.",
+				"list": "Lista que comprobar",
+				"listHint": "Un contacto por línea, 5000 líneas como máximo, con las columnas en cualquier orden: dirección de correo, teléfono, dirección de la página, número RPPS o FINESS.",
+				"submit": "Comprobar la lista",
+				"checking": "Comprobando…",
+				"failed": "La lista no se ha comprobado: no utilice nada de ella. Redúzcala a menos de 5000 líneas e inténtelo de nuevo.",
+				"result": "Líneas comprobadas: {checked, number}. Líneas que retirar: {remove, number}.",
+				"unread": "Líneas sin contacto legible: {count, number}. No se ha comprobado nada para ellas: {lines}.",
+				"removeHeading": "Líneas que retirar",
+				"line": "Línea {line}: {text}",
+				"reasons": {
+					"email": "Dirección de correo con oposición",
+					"phone": "Teléfono con oposición",
+					"page": "Página con oposición",
+					"removed": "Página retirada u ocultada a petición de la persona"
+				},
+				"kept": "Lista sin esas líneas",
+				"keptHint": "Las líneas sin contacto legible siguen en ella."
+			}
 		}
 	},
 	"Sms": {

@@ -181,6 +181,21 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"practitionerContact.challenge": PUBLIC,
 	"practitionerContact.submit": PUBLIC,
 
+	// The API for professionals' software: its two public forms (rate limited, proof of work, no
+	// access granted), then the administrators' screens. `/api/v1` itself checks its own keys.
+	"proApi.challenge": PUBLIC,
+	"proApi.request": PUBLIC,
+	"proApi.optOut": PUBLIC,
+	"proApi.admin.requests": ADMIN,
+	"proApi.admin.readRequest": ADMIN,
+	"proApi.admin.setRequestStatus": ADMIN,
+	"proApi.admin.keys": ADMIN,
+	"proApi.admin.createKey": ADMIN,
+	"proApi.admin.revokeKey": ADMIN,
+	"proApi.admin.optouts": ADMIN,
+	"proApi.admin.addOptout": ADMIN,
+	"proApi.admin.checkList": ADMIN,
+
 	// Aggregated counts and the checklist, for those who may read the page (not assistants).
 	"stats.page": PAGE_READ,
 

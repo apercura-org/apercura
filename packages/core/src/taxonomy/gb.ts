@@ -99,6 +99,7 @@ export const GB_RESERVED_SEGMENTS = [
 	"pro",
 	"rdv",
 	"api",
+	"opposition-demarchage",
 	"about",
 	"open-source",
 	"data",

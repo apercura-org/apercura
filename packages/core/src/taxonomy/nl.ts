@@ -82,6 +82,7 @@ export const NL_RESERVED_SEGMENTS = [
 	"pro",
 	"rdv",
 	"api",
+	"opposition-demarchage",
 	"over",
 	"open-source",
 	"gegevens",

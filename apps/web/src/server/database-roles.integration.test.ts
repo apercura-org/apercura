@@ -64,6 +64,10 @@ const ETL_FORBIDDEN = [
 	"directory.removal_requests",
 	"directory.reports",
 	"directory.practitioner_contact_requests",
+	"directory.api_keys",
+	"directory.api_key_usage",
+	"directory.api_requests",
+	"directory.contact_optouts",
 	"directory.admin_alerts",
 	"directory.page_view_days",
 	"directory.practitioner_opening_hours",
@@ -328,6 +332,18 @@ describe.skipIf(!url)("database roles (database)", () => {
 			expect(await can("apercura_app", `locum.${table}`, "TRUNCATE"), table).toBe(false);
 		}
 		expect(reachable).toEqual([]);
+	});
+
+	it("keeps the API's keys and requests, and the commercial opt-outs, to the app's role", async () => {
+		// They live in `directory`, whose default privileges open new tables to the read-only role.
+		for (const name of ["api_keys", "api_key_usage", "api_requests", "contact_optouts"]) {
+			for (const privilege of ["SELECT", "INSERT", "UPDATE", "DELETE"]) {
+				expect(await can("apercura_app", `directory.${name}`, privilege), name).toBe(true);
+				for (const role of ["apercura_etl", "apercura_readonly", "apercura_jobs"]) {
+					expect(await can(role, `directory.${name}`, privilege), `${role} ${name}`).toBe(false);
+				}
+			}
+		}
 	});
 
 	it("keeps the messages between colleagues to the app's role", async () => {

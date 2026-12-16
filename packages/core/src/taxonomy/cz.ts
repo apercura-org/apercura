@@ -240,6 +240,7 @@ export const CZ_RESERVED_SEGMENTS = [
 	"pro",
 	"rdv",
 	"api",
+	"opposition-demarchage",
 	"o-projektu",
 	"open-source",
 	"data",

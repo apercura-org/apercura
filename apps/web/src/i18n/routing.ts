@@ -730,6 +730,8 @@ export const routing = defineRouting({
 		"/pro/admin/signalements": "/pro/admin/signalements",
 		"/pro/admin/contacts": "/pro/admin/contacts",
 		"/pro/admin/chiffres": "/pro/admin/chiffres",
+		"/pro/admin/demandes-api": "/pro/admin/demandes-api",
+		"/pro/admin/opposition-demarchage": "/pro/admin/opposition-demarchage",
 		"/_ui": "/_ui",
 		// Manage an appointment from the email link (token in the fragment, never indexed).
 		"/rdv": "/rdv",
@@ -857,6 +859,10 @@ export const routing = defineRouting({
 			es: "/sustitucion/contrato",
 			it: "/sostituzione/contratto",
 		},
+		// The API for professionals' software (FEATURE_PRO_API_PAGE): France's pages only, at the same
+		// paths in every language, short enough to be given in a letter.
+		"/api": "/api",
+		"/opposition-demarchage": "/opposition-demarchage",
 		"/[specialite]": "/[specialite]",
 		"/[specialite]/[dept]/[[...rest]]": "/[specialite]/[dept]/[[...rest]]",
 		"/a-propos": {

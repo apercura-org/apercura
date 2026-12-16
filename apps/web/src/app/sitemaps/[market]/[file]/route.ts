@@ -4,12 +4,14 @@ import { editorialPaths } from "~/lib/editorial/catalog";
 import { guidePaths } from "~/lib/guides/catalog";
 import { CONTRACT_GENERATOR_PATH } from "~/lib/locum-contract-path";
 import { OPENINGS_PAGE_PATH } from "~/lib/openings-page-path";
+import { CONTACT_OPTOUT_PATH, PRO_API_PAGE_PATH } from "~/lib/pro-api-paths";
 import { sitemapAlternates } from "~/lib/seo";
 import { siteOrigin } from "~/lib/site-url";
 import { MARKET_STATIC_PATHS, marketPagePath, urlSetXml, xmlResponse } from "~/lib/sitemap-xml";
 import { hasDatabaseUrl } from "~/server/db";
 import { contractsEnabled } from "~/server/locum/config";
 import { openingsEnabled } from "~/server/openings/config";
+import { proApiPageEnabled } from "~/server/pro-api/config";
 import { publicModules } from "~/server/public-modules";
 import {
 	getSitemapEntries,
@@ -47,6 +49,9 @@ export async function GET(
 			...MARKET_STATIC_PATHS[segment],
 			...(segment === FRANCE_SEGMENT && contractsEnabled() ? [CONTRACT_GENERATOR_PATH] : []),
 			...(segment === FRANCE_SEGMENT && openingsEnabled() ? [OPENINGS_PAGE_PATH] : []),
+			...(segment === FRANCE_SEGMENT && proApiPageEnabled()
+				? [PRO_API_PAGE_PATH, CONTACT_OPTOUT_PATH]
+				: []),
 		];
 		const articles = new Map<string, string>();
 		for (const entry of [

@@ -13,6 +13,7 @@ import { runLocumJob } from "../locum/lifecycle";
 import { runMessagingJob } from "../messaging/lifecycle";
 import { type NotificationsJobOptions, runNotifications } from "../notifications/job";
 import { runOpeningsJob } from "../openings/lifecycle";
+import { purgeApiRequests } from "../pro-api/requests";
 import { purgeAuditLogs, purgeClosedRequests, purgePageViews } from "../retention";
 import { refreshAbsences } from "../schedule/job";
 import { refreshNewPatients } from "../schedule/new-patients-job";
@@ -467,6 +468,14 @@ export function messagingJob(db: Database, nowMs: number) {
 }
 
 /**
+ * The API for professionals' software: the requests for access sent 12 months ago are deleted,
+ * whatever its flags say.
+ */
+export function proApiJob(db: Database, nowMs: number) {
+	return withAdvisoryLock(db, "jobs:pro-api", () => purgeApiRequests(db, nowMs));
+}
+
+/**
  * The waiting list: what time ends is deleted whatever FEATURE_WAITLIST says, then the people
  * waiting are told of the starts that came free.
  */
@@ -526,6 +535,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 	const locum = await locumJob(db, now());
 	const openings = await openingsJob(db, now());
 	const messaging = await messagingJob(db, now());
+	const proApi = await proApiJob(db, now());
 	const notifications = await notificationsJob(db, {
 		now,
 		...(options.transport ? { transport: options.transport } : {}),
@@ -574,6 +584,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 		locum,
 		openings,
 		messaging,
+		proApi,
 		adminAlerts,
 		rateLimits,
 		auditLog,

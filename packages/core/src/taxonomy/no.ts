@@ -169,6 +169,7 @@ export const NO_RESERVED_SEGMENTS = [
 	"pro",
 	"rdv",
 	"api",
+	"opposition-demarchage",
 	"om",
 	"open-source",
 	"data",

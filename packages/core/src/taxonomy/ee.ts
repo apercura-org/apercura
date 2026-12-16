@@ -202,6 +202,7 @@ export const EE_RESERVED_SEGMENTS = [
 	"pro",
 	"rdv",
 	"api",
+	"opposition-demarchage",
 	"projektist",
 	"open-source",
 	"andmed",

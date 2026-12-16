@@ -1,9 +1,13 @@
 import "server-only";
 import {
+	type BlindIndexKind,
+	blindIndex,
 	blobKeyVersion,
 	type DataKey,
+	decodeKey,
 	decryptBytes,
 	decryptField,
+	deriveBlindIndexKey,
 	encryptBytes,
 	encryptField,
 	fieldAad,
@@ -87,12 +91,27 @@ export function resealBytes(blob: Uint8Array, table: string, column: string, row
 	return sealBytes(openBytes(blob, table, column, rowId), table, column, rowId);
 }
 
+/**
+ * A keyed fingerprint of an e-mail address or phone number that belongs to no practice, for
+ * `list`: an HMAC, since the few numbers a country has could all be tried against a plain hash.
+ * The key derives from BLIND_INDEX_KEY with the list's own name, so it matches no practice's index.
+ *
+ * @throws RangeError when the value is not an address or a number.
+ */
+export function contactFingerprint(value: string, kind: BlindIndexKind, list: string): string {
+	// Not a RangeError, which would read as a wrong value.
+	if (!process.env.BLIND_INDEX_KEY) throw new Error("BLIND_INDEX_KEY is not configured");
+	const master = decodeKey(process.env.BLIND_INDEX_KEY, "BLIND_INDEX_KEY");
+	return blindIndex(value, deriveBlindIndexKey(master, `platform:${list}`), kind);
+}
+
 /** For tests: forget the parsed keyring. */
 export function resetPlatformKeyring() {
 	cached = undefined;
 }
 
 export {
+	type BlindIndexKind,
 	generateManageToken,
 	generateOtp,
 	generateOtpSalt,

@@ -75,6 +75,9 @@ const PROD_ENV = {
 	FEATURE_OPENINGS: "true",
 	// Messages between professionals (messaging.spec.ts, the same way).
 	FEATURE_MESSAGING: "true",
+	// The API for professionals' software and its public forms (pro-api.spec.ts).
+	FEATURE_PRO_API: "true",
+	FEATURE_PRO_API_PAGE: "true",
 	...PSC,
 	...E2E_BOOKING_ENV,
 };

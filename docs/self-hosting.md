@@ -912,6 +912,20 @@ deletes nothing. Public pages already in the [page cache](#page-cache) keep thei
 until they are rendered again: `apercura-compose restart valkey` empties it, so that they follow at
 once.
 
+## The API for professionals' software
+
+Two variables, off by default, then recreate the app ([pro-api.md](./pro-api.md)):
+
+- `FEATURE_PRO_API_PAGE=true` publishes France's page `/fr/api`, its request form, and the form to object
+  to commercial contact, `/fr/opposition-demarchage`. Requests are encrypted with `ENCRYPTION_KEYS`;
+  objections are hashed with `BLIND_INDEX_KEY`: without them, the forms cannot be sent.
+- `FEATURE_PRO_API=true` opens `/api/v1` to the keys an administrator creates at
+  `/pro/admin/demandes-api`. An answer is never kept by a shared cache; do not add one in front.
+
+Before selling anything with it, read [what each licence allows](./pro-api.md#licences) and what the list
+leaves out. Turning either off deletes nothing: keys, objections and requests stay, and the scheduler goes
+on deleting requests after 12 months.
+
 ## Practice sites
 
 Set `FEATURE_PRACTICE_SITES=true` and recreate the app: the owner of a claimed

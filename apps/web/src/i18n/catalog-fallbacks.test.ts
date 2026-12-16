@@ -314,6 +314,11 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	Admin: [],
 	"auth.app.nav.adminLicences": [],
 	"auth.app.nav.adminFigures": [],
+	"auth.app.nav.adminApi": [],
+	"auth.app.nav.adminOptouts": [],
+	// The API for professionals' software: France's pages, and our own administrators' screens.
+	ProApi: ["FR"],
+	"ProApi.admin": [],
 	"emails.adminLicences": [],
 	"Claim.identifiers": [],
 };

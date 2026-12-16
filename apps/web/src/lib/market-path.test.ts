@@ -119,6 +119,8 @@ describe("marketPath: every page of the former scheme has a new address", () => 
 				const before = formerPath(locale, pathname);
 				const after = currentPath(locale, pathname);
 				if (before === "/") continue; // The former home: see below.
+				// Opened after the move, and its bare path is the API's own: it never had a former address.
+				if (pathname === "/api") continue;
 				expect(move(before), `${locale} ${pathname}: ${before}`).toBe(after);
 				// Already current: never moved again.
 				expect(marketPath(after, { legacyRoot: true }), after).toBeNull();

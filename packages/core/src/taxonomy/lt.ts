@@ -207,6 +207,7 @@ export const LT_RESERVED_SEGMENTS = [
 	"pro",
 	"rdv",
 	"api",
+	"opposition-demarchage",
 	"apie",
 	"open-source",
 	"duomenys",

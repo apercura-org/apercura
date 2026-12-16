@@ -466,6 +466,21 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
   - _A contested page_: its former owner stops taking part at once, and the alerts that gave their name
     are deleted.
   - _Abuse_: 10 first messages a day, 60 messages an hour, 5 reports a day per person.
+- **The API for professionals' software and the objections to commercial contact (`FEATURE_PRO_API`,
+  `FEATURE_PRO_API_PAGE`, off by default, [pro-api.md](pro-api.md))**:
+  - _Keys_: 256 random bits shown once, SHA-256 only in the database, always with an end, revoked at
+    once. A key reads the parts it was given and writes nothing. Both quotas are one atomic statement
+    each; without a valid key, 60 attempts a minute per client.
+  - _What it can read_: registers on an allow-list that is closed by default, through one condition
+    (`served`, `server/pro-api/directory.ts`): never a withheld, suppressed or unindexed page, never
+    what an owner wrote or a phone they hid. Answers are `private, no-cache`.
+  - _Input_: strict schemas, an unknown or repeated parameter refused, bound parameters only, a radius
+    of 50 km and 200 rows at most. An error names neither the query nor its values in the logs.
+  - _Requests for access_: ciphertexts under the platform key, bound to their row, re-encrypted by
+    `rotate-keys`, each reading audited, deleted after 12 months.
+  - _Objections_: keyed hashes (HMAC, a key of their own derived from `BLIND_INDEX_KEY`), so a copy of
+    the database does not let numbers be tried. The form never says whether an address is already on
+    the list or a page exists. A list being checked is neither stored nor logged.
 - **The practitioner's own calendar (`FEATURE_CALENDAR_SYNC`, off by default)**:
   - _Requests to addresses people type (SSRF)_: every request goes through
     `booking/calendar-sync/safe-request.ts`: https with a valid certificate, the name resolved once,

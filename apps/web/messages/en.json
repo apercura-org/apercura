@@ -3722,6 +3722,8 @@
 				"structures": "Establishments",
 				"adminLicences": "Student licences",
 				"adminFigures": "Figures",
+				"adminApi": "API access",
+				"adminOptouts": "Commercial objections",
 				"messages": "Messages"
 			},
 			"practicesHeading": "Your practices",
@@ -19404,6 +19406,225 @@
 			"body": "Openings are answered and published from a verified page of one of these five professions. It is free, and the practice’s e-mail address is given only once it accepts the contact.",
 			"claim": "Find and claim your page",
 			"open": "Your page is already verified: open the openings"
+		}
+	},
+	"ProApi": {
+		"noScript": "This form needs JavaScript: it checks in your browser that you are not a robot, without any third party. Turn it on, or write to us at the address in the legal notice.",
+		"errors": {
+			"tooMany": "Too many requests from this connection. Try again in an hour.",
+			"proof": "The automatic check did not finish. Try sending the form again.",
+			"invalid": "Check the form: a field is missing or too long.",
+			"generic": "Something went wrong. Please try again in a moment.",
+			"INVALID_EMAIL": "This email address cannot be read. Check it.",
+			"INVALID_PHONE": "This phone number cannot be read. Write it as you would dial it, or with its country code.",
+			"INVALID_PAGE": "This is neither the address of an Apercura page, nor an RPPS or FINESS number.",
+			"EMPTY": "Fill in at least one field: an email address, a phone number or a page."
+		},
+		"page": {
+			"metaTitle": "An API for health software · Apercura",
+			"metaDescription": "Practitioners, establishments, on-duty pharmacies and places from public registers, in a read-only API. Contents, licences and how to ask for access.",
+			"title": "The directory in your software",
+			"lead": "A read-only API to the health directory, built from public registers. It is for software makers, health establishments and public bodies.",
+			"contentHeading": "What it contains",
+			"content": {
+				"practitioners": "Practitioners: profession, specialty, places of practice, published phone number. Search by profession, place or distance, or read one by its RPPS number. Countries: {countries}.",
+				"establishments": "Establishments: pharmacies, laboratories, health centres, care homes, with their address and their number in the register. Countries: {countries}.",
+				"duty": "On-duty pharmacies, only where a rota is published under an open licence. Countries: {countries}.",
+				"places": "Places: towns, departments and regions with their official codes, to search precisely. Countries: {countries}."
+			},
+			"licencesHeading": "Sources and licences",
+			"licencesIntro": "Every answer names its sources, their licence, their date and the credit to print. For France:",
+			"licencesOther": "A country is missing when its licence forbids paid reuse, or when we have not been able to establish that it allows it.",
+			"notHeading": "What it is not",
+			"not": {
+				"contact": "A contact file: it holds no personal address or phone number, nothing but what the registers publish.",
+				"health": "A source of health data: it holds nothing about patients or appointments.",
+				"owner": "A copy of the pages: what practitioners write on their own page, their photo and their fees stay on the website.",
+				"removed": "A way round an objection: a page removed or hidden at the person’s request is no longer in the API either."
+			},
+			"howHeading": "How it works",
+			"how": {
+				"key": "Each organisation receives its own key, limited in time and to the parts it needs.",
+				"quota": "A number of requests per minute and per day goes with each key.",
+				"format": "Answers are in JSON, with fields whose names do not change. An OpenAPI description comes with the key.",
+				"credit": "Print the credit of each source where you show the data: the licences require it."
+			},
+			"requestHeading": "Ask for access",
+			"requestIntro": "Tell us who you are and what you want to do. We read each request and answer by email.",
+			"optoutHeading": "You do not want to be contacted",
+			"optoutIntro": "Are you a health professional and do you not want us to contact you about our services? Tell us here.",
+			"optoutLink": "Object to commercial contact"
+		},
+		"request": {
+			"organization": "Organisation",
+			"role": "Your role",
+			"email": "Your work email",
+			"emailHint": "To answer you.",
+			"need": "What you want to do",
+			"needHint": "The software or service, who uses it, and the data you need. No health information.",
+			"volume": "Expected volume",
+			"volumeHint": "For example: 2,000 requests a day, or one department read once a month.",
+			"privacy": "Your request is encrypted, read only by the Apercura team to answer you, and deleted 12 months after it was sent.",
+			"submit": "Send the request",
+			"pending": "Sending…",
+			"doneTitle": "Your request was received",
+			"doneBody": "We read it and answer at the address you gave."
+		},
+		"optout": {
+			"metaTitle": "Object to commercial contact · Apercura",
+			"metaDescription": "You do not want Apercura to contact you about its services? Give the email address, phone number or page concerned. No account needed.",
+			"title": "Object to commercial contact",
+			"lead": "Give the email address, phone number or page concerned: we will no longer contact you about our services. No account and no reason needed.",
+			"formHeading": "Your objection",
+			"afterHeading": "What happens next",
+			"after": {
+				"kept": "The email address or phone number is not kept as you typed it: we keep only a coded fingerprint, enough to recognise it and take it out of our lists. It is kept without a time limit, so that your objection stays in force.",
+				"page": "Your page stays in the directory. To have it removed, use the removal link at the bottom of the page itself.",
+				"account": "Messages tied to an account or an appointment, such as a confirmation, are not commercial and are not affected."
+			}
+		},
+		"optoutForm": {
+			"fieldsIntro": "Fill in at least one field.",
+			"privacy": "Used only to honour your objection, never for anything else.",
+			"submit": "Record my objection",
+			"pending": "Recording…",
+			"doneTitle": "Your objection is recorded",
+			"doneBody": "We will no longer contact you about our services at what you gave us."
+		},
+		"optoutFields": {
+			"email": "Email address",
+			"phone": "Phone number",
+			"phoneHint": "Any country, with its code outside France.",
+			"page": "Page concerned",
+			"pageHint": "The address of the page on Apercura, or its RPPS or FINESS number. The numbers it publishes are covered too."
+		},
+		"admin": {
+			"api": {
+				"metaTitle": "API access · Administration · Apercura",
+				"title": "API access",
+				"lead": "The requests to use the API, and the keys given to organisations."
+			},
+			"requests": {
+				"heading": "Requests",
+				"failed": "The action failed. Reload the page and try again.",
+				"auditNote": "Reading a request decrypts it; this is written to the audit log. Requests are deleted 12 months after they were sent.",
+				"tabsLabel": "Request status",
+				"tabs": {
+					"new": "New ({count})",
+					"contacted": "Contacted ({count})",
+					"closed": "Closed ({count})"
+				},
+				"empty": {
+					"new": "No new request",
+					"contacted": "No request in progress",
+					"closed": "No closed request"
+				},
+				"caption": "Requests for access to the API",
+				"columns": {
+					"received": "Received",
+					"request": "Request",
+					"actions": "Actions"
+				},
+				"sealed": "Encrypted. Language of the form: {language}.",
+				"fields": {
+					"organization": "Organisation",
+					"role": "Role",
+					"email": "Work email",
+					"need": "Need",
+					"volume": "Expected volume"
+				},
+				"read": "Read",
+				"move": {
+					"new": "Move back to new",
+					"contacted": "Mark as contacted",
+					"closed": "Close"
+				}
+			},
+			"keys": {
+				"heading": "Keys",
+				"intro": "A key opens the API to one organisation. It is shown once, when it is created: we keep only its fingerprint.",
+				"failed": "The action failed. Reload the page and try again.",
+				"empty": "No key yet",
+				"caption": "Keys of the API",
+				"columns": {
+					"organization": "Organisation",
+					"opens": "Opens",
+					"use": "Requests",
+					"status": "Status",
+					"actions": "Actions"
+				},
+				"scopes": {
+					"practitioners": "Practitioners",
+					"establishments": "Establishments",
+					"duty": "On-duty pharmacies",
+					"places": "Places"
+				},
+				"today": "Today: {count, number} of {quota, number}",
+				"month": "Last 30 days: {count, number}",
+				"minute": "Per minute: {quota, number} at most",
+				"status": {
+					"active": "Active",
+					"expired": "Expired",
+					"revoked": "Stopped"
+				},
+				"until": "Until {date}",
+				"revoke": "Stop this key",
+				"keep": "Keep it",
+				"confirm": "Stop the key of {name}",
+				"createHeading": "Create a key",
+				"createdTitle": "Key created: copy it now",
+				"createdBody": "It will not be shown again. Send it to the organisation through a safe channel.",
+				"createFailed": "The key was not created. Check the fields and try again.",
+				"noScope": "Choose at least one part of the API.",
+				"fields": {
+					"organizationName": "Organisation",
+					"scopes": "What the key opens",
+					"quotaPerMinute": "Requests per minute (6,000 at most)",
+					"quotaPerDay": "Requests per day (1,000,000 at most)",
+					"validDays": "Valid for (days, 730 at most)"
+				},
+				"create": "Create the key",
+				"creating": "Creating…"
+			},
+			"optouts": {
+				"metaTitle": "Commercial objections · Administration · Apercura",
+				"title": "Commercial objections",
+				"lead": "Who does not want to be contacted about our services, and the check of a list before any sending.",
+				"addHeading": "Add an objection",
+				"addIntro": "For someone who told us by phone, email or letter.",
+				"counts": "Recorded: {email, number} by email address, {phone, number} by phone number, {page, number} by page.",
+				"added": "The objection is recorded.",
+				"add": "Add the objection",
+				"adding": "Adding…",
+				"errors": {
+					"INVALID_EMAIL": "This email address cannot be read.",
+					"INVALID_PHONE": "This phone number cannot be read.",
+					"INVALID_PAGE": "This is neither the address of a page, nor an RPPS or FINESS number.",
+					"EMPTY": "Fill in at least one field.",
+					"generic": "The objection was not recorded. Check the fields and try again."
+				}
+			},
+			"check": {
+				"heading": "Check a list",
+				"intro": "Nothing is sent from here, and the list is not kept. Do this again just before each sending.",
+				"list": "List to check",
+				"listHint": "One contact per line, 5,000 lines at most, with the columns in any order: email address, phone number, page address, RPPS or FINESS number.",
+				"submit": "Check the list",
+				"checking": "Checking…",
+				"failed": "The list was not checked: use none of it. Make it shorter than 5,000 lines and try again.",
+				"result": "Lines checked: {checked, number}. Lines to remove: {remove, number}.",
+				"unread": "Lines without a readable contact: {count, number}. Nothing was checked for them: {lines}.",
+				"removeHeading": "Lines to remove",
+				"line": "Line {line}: {text}",
+				"reasons": {
+					"email": "Email address on the list",
+					"phone": "Phone number on the list",
+					"page": "Page on the list",
+					"removed": "Page removed or hidden at the person’s request"
+				},
+				"kept": "List without those lines",
+				"keptHint": "The lines without a readable contact are still in it."
+			}
 		}
 	},
 	"Sms": {

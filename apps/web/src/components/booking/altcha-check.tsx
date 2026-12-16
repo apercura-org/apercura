@@ -42,8 +42,8 @@ export function AltchaCheck({
 	source = "booking",
 }: {
 	ref?: Ref<AltchaHandle>;
-	/** Which procedure signs the challenge: the booking form's or the practitioner contact form's. */
-	source?: "booking" | "practitionerContact";
+	/** Which router signs the challenge: the form's own. */
+	source?: "booking" | "practitionerContact" | "proApi";
 }) {
 	const t = useTranslations("booking.panel.altcha");
 	const locale = useLocale();
@@ -83,7 +83,9 @@ export function AltchaCheck({
 							JSON.stringify(
 								source === "booking"
 									? await client.booking.challenge.query()
-									: await client.practitionerContact.challenge.query(),
+									: source === "proApi"
+										? await client.proApi.challenge.query()
+										: await client.practitionerContact.challenge.query(),
 							),
 							{ headers: { "content-type": "application/json" } },
 						),

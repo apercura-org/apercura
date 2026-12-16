@@ -73,4 +73,6 @@ export const PRO_MESSAGES = {
 	adminLicence: ["Admin.licence"],
 	adminReports: ["Admin.reports"],
 	adminContacts: ["Admin.contacts"],
+	adminApi: ["ProApi.admin"],
+	adminOptouts: ["ProApi.admin", "ProApi.optoutFields"],
 } as const satisfies Record<string, readonly string[]>;

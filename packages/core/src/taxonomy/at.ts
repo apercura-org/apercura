@@ -207,6 +207,7 @@ export const AT_RESERVED_SEGMENTS = [
 	"pro",
 	"rdv",
 	"api",
+	"opposition-demarchage",
 	"ueber-uns",
 	"open-source",
 	"daten",

@@ -413,6 +413,23 @@ const serverFields = z.object({
 		.default("false")
 		.transform((value) => value === "true" || value === "1"),
 	/**
+	 * The read-only API for professionals' software, `/api/v1` (docs/pro-api.md), for the keys an
+	 * administrator creates. Off by default: every address of it answers 404.
+	 */
+	FEATURE_PRO_API: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
+	 * France's page that explains that API and takes requests for it, and the form to object to
+	 * commercial contact, on its own without FEATURE_PRO_API. Off by default: the pages answer 404
+	 * and the forms NOT_FOUND; requests are erased after 12 months either way.
+	 */
+	FEATURE_PRO_API_PAGE: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
 	 * Domain the sites are also served under, each on its own host: `sites.example.org` gives
 	 * `cabinet-exemple.sites.example.org`. Needs a wildcard DNS record and certificate
 	 * (docs/self-hosting.md), and never holds the app itself. Unset: by path only.

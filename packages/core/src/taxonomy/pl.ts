@@ -509,6 +509,7 @@ export const PL_RESERVED_SEGMENTS = [
 	"pro",
 	"rdv",
 	"api",
+	"opposition-demarchage",
 	"o-projekcie",
 	"open-source",
 	"dane",

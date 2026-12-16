@@ -253,6 +253,7 @@ export const CH_RESERVED_SEGMENTS = [
 	"pro",
 	"rdv",
 	"api",
+	"opposition-demarchage",
 	"open-source",
 	"guides",
 	"og",

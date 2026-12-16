@@ -79,6 +79,7 @@ export const IS_RESERVED_SEGMENTS = [
 	"pro",
 	"rdv",
 	"api",
+	"opposition-demarchage",
 	"um",
 	"open-source",
 	"gogn",
