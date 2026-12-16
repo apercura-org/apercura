@@ -88,6 +88,27 @@ export async function markPathRead(db: Executor, userId: string, path: string): 
 		);
 }
 
+/**
+ * The same for everyone in a practice, when what the page shows is read once for all of them: the
+ * first to open it settles the alert of the others.
+ */
+export async function markPathReadInPractice(
+	db: Executor,
+	organizationId: string,
+	path: string,
+): Promise<void> {
+	await db
+		.update(notifications)
+		.set({ readAt: new Date() })
+		.where(
+			and(
+				eq(notifications.organizationId, organizationId),
+				isNull(notifications.readAt),
+				eq(notifications.path, path),
+			),
+		);
+}
+
 /** Channels of each topic in use, the defaults where the account chose nothing. */
 export async function listPreferences(
 	db: Database,

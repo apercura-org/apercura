@@ -75,6 +75,7 @@ export const APP_SEGMENTS = [
 	"mentions-legales",
 	"messagerie",
 	"messages",
+	"messages-patients",
 	"missions",
 	"monitoring",
 	"notifications",

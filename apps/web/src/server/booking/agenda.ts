@@ -40,6 +40,7 @@ import { practitionerTransaction } from "./locks";
 import { refreshNextFreeLater } from "./next-free";
 import { enqueueOutbox, type OutboxEntry } from "./outbox";
 import { drainLater } from "./outbox-worker";
+import { entryThreads } from "./patient-messages";
 import { type BookingRuntime, limit } from "./runtime";
 import { at } from "./sql-time";
 import {
@@ -202,6 +203,7 @@ export async function listAgenda(
 		rt.db,
 		rows.filter((row) => row.kind === "appointment").map((row) => row.id),
 	);
+	const threads = await entryThreads(rt, rows);
 	return rows
 		.map((row) => ({ row, status: effectiveStatus(lifecycleEntry(row), nowMs) }))
 		.filter(({ status }) => status !== "expired")
@@ -235,6 +237,8 @@ export async function listAgenda(
 				unreachable: row.patientUnreachableAt !== null,
 				/** The practitioner's own calendar holds something else at that time. */
 				busyElsewhere: (status === "pending" || status === "confirmed") && overlaps.has(row.id),
+				/** The thread with the patient, null where there is none to open. */
+				messages: threads.get(row.id) ?? null,
 			};
 		});
 }

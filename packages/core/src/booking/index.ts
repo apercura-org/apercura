@@ -33,6 +33,12 @@ export {
 	transition,
 } from "./lifecycle";
 export {
+	messageThreadState,
+	PATIENT_MESSAGE_MAX_LENGTH,
+	PATIENT_MESSAGES_WINDOW_MS,
+	patientMessageText,
+} from "./messages";
+export {
 	appointmentEnd,
 	assertOccupancyType,
 	type Occupancy,

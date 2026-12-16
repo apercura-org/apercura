@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { patientMessagesEnabled } from "~/server/booking/config";
 import { locumEnabled } from "~/server/locum/config";
 import { messagingEnabled } from "~/server/messaging/config";
 import { openingsEnabled } from "~/server/openings/config";
@@ -14,7 +15,13 @@ import { openingsEnabled } from "~/server/openings/config";
  */
 
 /** What a person chooses the channels of. */
-export const NOTIFICATION_TOPICS = ["bookings", "account", "locum", "messages"] as const;
+export const NOTIFICATION_TOPICS = [
+	"bookings",
+	"patient_messages",
+	"account",
+	"locum",
+	"messages",
+] as const;
 export type NotificationTopic = (typeof NOTIFICATION_TOPICS)[number];
 
 /** Name of a practitioner as their public page prints it. */
@@ -67,6 +74,8 @@ export const NOTIFICATION_KINDS = {
 	booking_confirmed: define({ topic: "bookings", params: z.strictObject(slot) }),
 	/** A patient asks for a time the practice must accept. */
 	booking_request: define({ topic: "bookings", params: z.strictObject(slot) }),
+	/** A patient wrote about an appointment: when it is, never who wrote nor a word of it. */
+	patient_message: define({ topic: "patient_messages", params: z.strictObject(slot) }),
 	/** New replacements suit a locum: one for all of them, once an hour at most. */
 	locum_missions: define({
 		topic: "locum",
@@ -147,6 +156,7 @@ export function isNotificationKind(value: string): value is NotificationKind {
 /** Topics the settings offer: none that a module switched off would never send about. */
 export function offeredTopics(): NotificationTopic[] {
 	const offered: Partial<Record<NotificationTopic, boolean>> = {
+		patient_messages: patientMessagesEnabled(),
 		locum: locumEnabled() || openingsEnabled(),
 		messages: messagingEnabled(),
 	};
@@ -164,6 +174,8 @@ export interface Channels {
  */
 export const DEFAULT_CHANNELS: Record<NotificationTopic, Channels> = {
 	bookings: { email: false, push: true },
+	// Nothing else tells the practice, and a patient may be waiting for the answer.
+	patient_messages: { email: true, push: true },
 	account: { email: false, push: true },
 	locum: { email: true, push: true },
 	messages: { email: true, push: true },

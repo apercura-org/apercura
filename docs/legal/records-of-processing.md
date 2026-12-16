@@ -435,6 +435,23 @@ Only with `FEATURE_WAITLIST` on (off by default), in the agendas whose practice 
 | Rights                                    | Withdrawal in one click from every e-mail, without an account, which erases the data; correction by registering again with the same address                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | Security measures (art. 32)               | Those of P-1 (encryption, blind index, access log, anti-abuse); nothing active before the code is entered; same answer whether or not the address already waits; e-mails name neither the reason nor the specialty ([security review](../security-review.md))                                                                                                                                                                                                                                                                                                             |
 
+### P-1c. Messages with patients on behalf of practitioners
+
+Only with `FEATURE_PATIENT_MESSAGES` on (off by default), and only on hosting certified for health
+data ([patient messages](../patient-messages.md)).
+
+| Field                                     | Content                                                                                                                                                                                                                          |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Controllers on whose behalf it acts       | Each practitioner (or practice) with an agenda open to online booking (P-1), under the same [processor agreement](processor-agreement-draft.md), **to be extended to the messages**                                              |
+| Purpose and legal basis of the controller | Exchange with a patient about one appointment. Art. 6(1)(b) and art. 9(2)(h) (**to confirm**)                                                                                                                                    |
+| Categories of processing                  | (1) Storage of the messages; (2) alerts without their content; (3) erasure with the appointment. No automatic answer, triage or analysis                                                                                         |
+| Data subjects                             | Patients; the members of the practice who write                                                                                                                                                                                  |
+| Data categories                           | Free text of at most 1,000 characters, which may hold anything about health; side, member who wrote, dates, how far each side has read (`packages/db/src/schema/patient-messages.ts`)                                            |
+| Recipients                                | The patient, through the signed link of the appointment; the members of the practice who see the appointment, and a locum within a temporary access                                                                              |
+| Sub-processors, transfers                 | As P-1. {{HOST_NAME}} must be certified for health data (HDS) before the feature is on; {{SMTP_PROVIDER}} never receives the text                                                                                                |
+| Retention applied for the controller      | That of the patient’s details of the appointment (30 to 365 days after it, 90 by default), or the closing of the practice; the access log, one year                                                                              |
+| Security measures (art. 32)               | Those of P-1 (encryption with the practice’s key, access log, read-only role without access); 10 messages an hour per patient; nothing for an address the patient has not confirmed ([patient messages](../patient-messages.md)) |
+
 ---
 
 ## Legal basis of each purpose, for the lawyer

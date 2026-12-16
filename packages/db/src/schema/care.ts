@@ -108,6 +108,8 @@ export const calendars = care.table(
 		waitlistEnabled: boolean().notNull().default(false),
 		/** Last pass of the waiting-list job: each run takes the calendars checked longest ago. */
 		waitlistCheckedAt: timestamp({ withTimezone: true }),
+		/** Patients may write to the practice from the page that manages their appointment. */
+		patientMessagesEnabled: boolean().notNull().default(false),
 		createdAt: createdAt(),
 		updatedAt: updatedAt(),
 	},

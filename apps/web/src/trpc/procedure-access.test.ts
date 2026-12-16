@@ -69,6 +69,7 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"booking.manage.cancel": PUBLIC,
 	"booking.manage.slots": PUBLIC,
 	"booking.manage.reschedule": PUBLIC,
+	"booking.manage.sendMessage": PUBLIC,
 	"booking.waitlist.join": PUBLIC,
 	"booking.waitlist.resendCode": PUBLIC,
 	"booking.waitlist.verify": PUBLIC,
@@ -80,6 +81,12 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"agenda.cancel": AGENDA_WRITE,
 	"agenda.decide": AGENDA_WRITE,
 	"agenda.noShow": AGENDA_WRITE,
+	"agenda.messages.list": AGENDA_READ,
+	"agenda.messages.unread": AGENDA_READ,
+	"agenda.messages.get": AGENDA_READ,
+	"agenda.messages.send": AGENDA_WRITE,
+	"agenda.messages.setClosed": AGENDA_WRITE,
+	"agenda.messages.read": AGENDA_READ,
 
 	"calendar.list": AGENDA_OWNER,
 	"calendar.overview": AGENDA_OWNER,
@@ -448,6 +455,12 @@ describe("procedure access", () => {
 			"agenda.cancel",
 			"agenda.decide",
 			"agenda.noShow",
+			"agenda.messages.list",
+			"agenda.messages.unread",
+			"agenda.messages.get",
+			"agenda.messages.send",
+			"agenda.messages.setClosed",
+			"agenda.messages.read",
 		]);
 	});
 

@@ -818,6 +818,13 @@ free:
 While an agenda is paused, its list is kept and nobody is told. Turning the feature off hides it at
 once and tells nobody any more; the scheduler still deletes each entry on its latest date.
 
+### Messages with patients
+
+`FEATURE_PATIENT_MESSAGES=true` lets a practice and the patient of an appointment write to each
+other about it. These messages are health data: switch it on only on hosting certified for it (HDS
+in France). Set it for the app and the scheduler, with `FEATURE_NOTIFICATIONS=true`, which e-mails the
+practice when a patient writes. Then read [patient-messages.md](./patient-messages.md).
+
 ## Notifications
 
 Set `FEATURE_NOTIFICATIONS=true` and recreate the app and the scheduler: the

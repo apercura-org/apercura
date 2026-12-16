@@ -45,6 +45,12 @@ export const SEARCH_FORM_MESSAGES = ["Search", "SearchForm", "taxonomy"] as cons
 /** Messages read by the booking panel, loaded once a patient opens it. */
 export const BOOKING_PANEL_MESSAGES = ["booking.panel", "booking.email", "Practitioner"] as const;
 /** Messages read by the appointment page (`/rdv`). */
-export const MANAGE_MESSAGES = ["booking", "Practitioner", "taxonomy"] as const;
+export const MANAGE_MESSAGES = [
+	"booking",
+	"Practitioner",
+	"taxonomy",
+	"PatientMessages.patient",
+	"Schedule.emergency",
+] as const;
 /** Messages read by the report and removal forms. */
 export const GDPR_MESSAGES = ["Gdpr"] as const;

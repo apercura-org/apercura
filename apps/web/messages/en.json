@@ -3189,6 +3189,12 @@
 				"title": "Your appointment is coming up",
 				"body": "A reminder of your appointment. If you cannot come, cancel it so the slot can go to someone else."
 			},
+			"messageFromPractice": {
+				"subject": "The practice has written to you",
+				"preview": "Open the link to read the message.",
+				"title": "The practice has written to you",
+				"body": "Your practice has written to you about an appointment. The message is not in this email: open the link to read it. Do not reply to this email: the practice would not receive your answer."
+			},
 			"practiceEntry": {
 				"subject": "An appointment was registered for this address",
 				"preview": "Open the link to see it.",
@@ -3704,6 +3710,7 @@
 				"adminReports": "Reports",
 				"today": "Today",
 				"agenda": "Agenda",
+				"patientMessages": "Patients’ messages",
 				"team": "Team",
 				"locum": "Replacements",
 				"openings": "Collaborations and successions",
@@ -5553,6 +5560,9 @@
 				"agenda_list": "Agenda",
 				"notify": "Sending an email",
 				"manage": "The patient’s own page",
+				"messages": "Messages with the patient",
+				"messages_list": "List of messages",
+				"account_export": "Copy of an account’s data",
 				"ics_feed": "Calendar feed",
 				"decrypt_volume": "More than 500 records read within an hour",
 				"unknown": "{purpose}",
@@ -7318,6 +7328,10 @@
 				"name": "Appointments",
 				"description": "Appointments booked online and requests to answer, for the people who run the agenda."
 			},
+			"patient_messages": {
+				"name": "Patients’ messages",
+				"description": "A patient wrote about their appointment, for the people who run the agenda. Never says who wrote, nor what."
+			},
 			"account": {
 				"name": "Your account",
 				"description": "Decisions on the pages you claim and on your student licence."
@@ -7347,6 +7361,10 @@
 			"booking_request": {
 				"title": "New request to answer",
 				"body": "A request for an appointment on {date} at {time} awaits your answer."
+			},
+			"patient_message": {
+				"title": "New message from a patient",
+				"body": "A patient wrote about their appointment on {date} at {time}."
 			},
 			"locum_missions": {
 				"title": "New replacements for you",
@@ -19246,6 +19264,83 @@
 			"body": "Openings are answered and published from a verified page of one of these five professions. It is free, and the practice’s e-mail address is given only once it accepts the contact.",
 			"claim": "Find and claim your page",
 			"open": "Your page is already verified: open the openings"
+		}
+	},
+	"PatientMessages": {
+		"patient": {
+			"heading": "Messages with the practice",
+			"notEmergency": "This is not for an emergency",
+			"delay": "Nobody watches these messages: an answer may take several days.",
+			"field": "Your message to the practice",
+			"hint": "About this appointment only. {max} characters at most.",
+			"invalid": "Write a message of {max} characters at most.",
+			"send": "Send the message",
+			"sending": "Sending…",
+			"sent": "Message sent. You will receive an email when the practice writes to you.",
+			"you": "You",
+			"practice": "The practice",
+			"listLabel": "Messages, latest first",
+			"state": {
+				"over": "This appointment is over or was cancelled: nobody can write here any more.",
+				"closed": "The practice has closed this conversation: nobody can write here any more. Call the practice if you need to.",
+				"off": "The practice does not receive messages here. Call the practice to answer.",
+				"full": "This conversation holds as many messages as it can. Call the practice to go on."
+			},
+			"errors": {
+				"limit": "You have written a lot of messages. Wait an hour, or call the practice.",
+				"closed": "The message was not sent: nobody can write in this conversation any more. Call the practice.",
+				"failed": "The message was not sent. Try again in a moment, or call the practice."
+			}
+		},
+		"thread": {
+			"heading": "Messages with the patient",
+			"listLabel": "Messages, latest first",
+			"practice": "The practice",
+			"empty": "Nobody has written about this appointment.",
+			"oneWay": "The patient can read your messages and cannot answer them: this agenda does not let patients write.",
+			"field": "Your message to the patient",
+			"hint": "The patient receives an email saying that you wrote, without the text. {max} characters at most.",
+			"invalid": "Write a message of {max} characters at most.",
+			"send": "Send the message",
+			"sending": "Sending…",
+			"sent": "Message sent.",
+			"close": "Close the conversation",
+			"reopen": "Reopen the conversation",
+			"closedNow": "Conversation closed: neither you nor the patient can write.",
+			"reopenedNow": "Conversation reopened.",
+			"refused": "The message was not sent: nobody can write in this conversation any more.",
+			"unknown": "There is no conversation for this appointment: it belongs to another agenda, or its details were erased.",
+			"inAgenda": "See the appointment in the agenda",
+			"state": {
+				"over": "This appointment is over or was cancelled: nobody can write here any more.",
+				"closed": "This conversation is closed: neither you nor the patient can write.",
+				"full": "This conversation holds as many messages as it can."
+			}
+		},
+		"list": {
+			"label": "Conversations, latest first",
+			"empty": "No message yet. Open an appointment in your agenda to write to its patient.",
+			"thread": "{patient}, appointment on {date}",
+			"unread": "{count, plural, one {# unread message} other {# unread messages}}",
+			"closed": "Closed",
+			"last": "Last message on {date}",
+			"more": "Show more conversations"
+		},
+		"agenda": {
+			"open": "Messages",
+			"openUnread": "Messages ({count} unread)",
+			"unread": "unread message",
+			"unreadThreads": "{count, plural, one {# conversation with an unread message} other {# conversations with unread messages}}"
+		},
+		"settings": {
+			"switch": "Patients may write to the practice",
+			"hint": "From the page of their appointment, until 30 days after it. They are told that it is not for emergencies and that an answer may take several days. Without this, you can still write to them."
+		},
+		"page": {
+			"title": "Patients’ messages",
+			"lead": "What you and your patients wrote about their appointments.",
+			"threadTitle": "Messages about an appointment",
+			"back": "All patients’ messages"
 		}
 	},
 	"LegalModules": {

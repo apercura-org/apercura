@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { NoPractice } from "~/components/pro/agenda/no-practice";
 import { TodayView } from "~/components/pro/agenda/today-view";
+import { UnreadMessages } from "~/components/pro/agenda/unread-messages";
 import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
@@ -10,6 +11,7 @@ import type { Locale } from "~/i18n/routing";
 import { NO_INDEX, resolveLocale } from "~/lib/locale";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { requireProAccess } from "~/server/auth/guard";
+import { patientMessagesOffered } from "~/server/booking/config";
 import { getProContext } from "~/server/pro-context";
 
 export const instant = false;
@@ -34,7 +36,12 @@ async function Today({ locale }: { locale: Locale }) {
 			title={t("title")}
 		>
 			{practice ? (
-				<TodayView organizationId={practice.organizationId} isOwner={practice.isOwner} />
+				<div className="flex flex-col gap-8">
+					{patientMessagesOffered(locale) ? (
+						<UnreadMessages organizationId={practice.organizationId} />
+					) : null}
+					<TodayView organizationId={practice.organizationId} isOwner={practice.isOwner} />
+				</div>
 			) : (
 				<NoPractice locale={locale} />
 			)}

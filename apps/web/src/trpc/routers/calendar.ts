@@ -43,6 +43,7 @@ const settings = z.object({
 	publicInstructions: z.string().trim().max(1000).nullish(),
 	icsFullNames: z.boolean().optional(),
 	waitlistEnabled: z.boolean().optional(),
+	patientMessagesEnabled: z.boolean().optional(),
 });
 
 const typeFields = {

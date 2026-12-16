@@ -8,6 +8,7 @@ import { Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { getServerSession } from "~/server/auth/session";
+import { patientMessagesOffered } from "~/server/booking/config";
 import { getDb } from "~/server/db";
 import { locumEnabled } from "~/server/locum/config";
 import { hasLicence } from "~/server/locum/licences";
@@ -78,6 +79,9 @@ export async function ProShell({
 			? [
 					{ href: PRO_ROUTES.today, label: t("app.nav.today") },
 					{ href: PRO_ROUTES.agenda, label: t("app.nav.agenda") },
+					...(patientMessagesOffered(locale)
+						? [{ href: PRO_ROUTES.patientMessages, label: t("app.nav.patientMessages") }]
+						: []),
 				]
 			: []),
 		// Also whoever only writes about replacements: the inbox lists those conversations.

@@ -12,12 +12,16 @@ export function BookingRules({
 	organizationId,
 	calendar,
 	waitlistOffered,
+	patientMessagesOffered,
 	onChanged,
 }: CalendarEditorProps & {
 	/** Whether this server has the waiting list: its switch is shown. */
 	waitlistOffered: boolean;
+	/** Whether it has the messages with patients: their switch is shown. */
+	patientMessagesOffered: boolean;
 }) {
 	const t = useTranslations("Agenda.settings.booking");
+	const tMessages = useTranslations("PatientMessages.settings");
 	const tCommon = useTranslations("Agenda.common");
 	const trpc = useTRPC();
 	const update = useMutation(trpc.calendar.update.mutationOptions());
@@ -31,6 +35,7 @@ export function BookingRules({
 	const [requirePhone, setRequirePhone] = useState(calendar.requirePhone);
 	const [askFirstVisit, setAskFirstVisit] = useState(calendar.askFirstVisit);
 	const [waitlist, setWaitlist] = useState(calendar.waitlistEnabled);
+	const [patientMessages, setPatientMessages] = useState(calendar.patientMessagesEnabled);
 	const [instructions, setInstructions] = useState(calendar.publicInstructions ?? "");
 	const [result, setResult] = useState<{ tone: "success" | "error"; text: string } | null>(null);
 	const values = {
@@ -70,6 +75,7 @@ export function BookingRules({
 					requirePhone,
 					askFirstVisit,
 					...(waitlistOffered ? { waitlistEnabled: waitlist } : {}),
+					...(patientMessagesOffered ? { patientMessagesEnabled: patientMessages } : {}),
 					publicInstructions: instructions.trim() || null,
 				},
 			},
@@ -145,6 +151,14 @@ export function BookingRules({
 							{t("waitlist")}
 						</Switch>
 						<p className="ps-15 text-meta text-ink-muted">{t("waitlistHint")}</p>
+					</>
+				) : null}
+				{patientMessagesOffered ? (
+					<>
+						<Switch isSelected={patientMessages} onChange={setPatientMessages}>
+							{tMessages("switch")}
+						</Switch>
+						<p className="ps-15 text-meta text-ink-muted">{tMessages("hint")}</p>
 					</>
 				) : null}
 			</div>

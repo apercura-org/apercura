@@ -1,3 +1,4 @@
+import { PATIENT_MESSAGE_MAX_LENGTH } from "@apercura/core/booking";
 import { APPOINTMENT_STATUSES } from "@apercura/db/schema";
 import { z } from "zod";
 import { LOCALES } from "~/i18n/locales";
@@ -13,6 +14,14 @@ import {
 	type StaffContext,
 } from "~/server/booking/agenda";
 import { asTrpc } from "~/server/booking/errors";
+import {
+	listThreads,
+	markThreadRead,
+	practiceThread,
+	sendPracticeMessage,
+	setThreadClosed,
+	unreadThreads,
+} from "~/server/booking/patient-messages";
 import { bookingRuntime } from "../booking-runtime";
 import { createTRPCRouter, memberProcedure } from "../init";
 import { homeAddress } from "./booking";
@@ -27,6 +36,56 @@ const staff = (ctx: {
 	organizationId: ctx.organizationId,
 	userId: ctx.user.id,
 	scope: ctx.agendaScope,
+});
+
+/**
+ * Messages with the patient of an appointment (FEATURE_PATIENT_MESSAGES, docs/patient-messages.md):
+ * reached like the appointment itself, by the same people. NOT_FOUND when they are off.
+ */
+const messagesRouter = createTRPCRouter({
+	/** The threads of the practice, latest first; names decrypted with an audit row. */
+	list: memberProcedure({ agenda: ["read"] })
+		.input(
+			z.object({
+				cursor: z
+					.object({
+						at: z
+							.string()
+							.max(40)
+							.regex(/^[\d :.+-]+$/),
+						id: z.uuid(),
+					})
+					.nullish(),
+			}),
+		)
+		.query(({ ctx, input }) =>
+			asTrpc(() => listThreads(bookingRuntime(ctx), staff(ctx), input.cursor ?? null)),
+		),
+	unread: memberProcedure({ agenda: ["read"] }).query(({ ctx }) =>
+		asTrpc(() => unreadThreads(bookingRuntime(ctx), staff(ctx))),
+	),
+	get: memberProcedure({ agenda: ["read"] })
+		.input(z.object({ appointmentId: z.uuid() }))
+		.query(({ ctx, input }) =>
+			asTrpc(() => practiceThread(bookingRuntime(ctx), staff(ctx), input.appointmentId)),
+		),
+	send: memberProcedure({ agenda: ["write"] })
+		.input(
+			z.object({ appointmentId: z.uuid(), text: z.string().max(PATIENT_MESSAGE_MAX_LENGTH * 2) }),
+		)
+		.mutation(({ ctx, input }) =>
+			asTrpc(() => sendPracticeMessage(bookingRuntime(ctx), staff(ctx), input)),
+		),
+	setClosed: memberProcedure({ agenda: ["write"] })
+		.input(z.object({ appointmentId: z.uuid(), closed: z.boolean() }))
+		.mutation(({ ctx, input }) =>
+			asTrpc(() => setThreadClosed(bookingRuntime(ctx), staff(ctx), input)),
+		),
+	read: memberProcedure({ agenda: ["read"] })
+		.input(z.object({ appointmentId: z.uuid(), upTo: z.number().int().min(0).max(1_000) }))
+		.mutation(({ ctx, input }) =>
+			asTrpc(() => markThreadRead(bookingRuntime(ctx), staff(ctx), input)),
+		),
 });
 
 /**
@@ -95,4 +154,6 @@ export const agendaRouter = createTRPCRouter({
 	noShow: memberProcedure({ agenda: ["write"] })
 		.input(z.object({ appointmentId: z.uuid() }))
 		.mutation(({ ctx, input }) => asTrpc(() => markNoShow(bookingRuntime(ctx), staff(ctx), input))),
+
+	messages: messagesRouter,
 });

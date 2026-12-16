@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { NoPractice } from "~/components/pro/agenda/no-practice";
 import { OpenReplacements, ReplacedAgenda } from "~/components/pro/agenda/replaced-agenda";
+import { UnreadMessages } from "~/components/pro/agenda/unread-messages";
 import { WeekView } from "~/components/pro/agenda/week-view";
 import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
@@ -11,6 +12,7 @@ import type { Locale } from "~/i18n/routing";
 import { NO_INDEX, resolveLocale } from "~/lib/locale";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { requireProAccess } from "~/server/auth/guard";
+import { patientMessagesOffered } from "~/server/booking/config";
 import { getDb } from "~/server/db";
 import { activeAgendaAccess } from "~/server/locum/handover/active-access";
 import { getProContext } from "~/server/pro-context";
@@ -55,6 +57,9 @@ async function Week({
 		>
 			<div className="flex flex-col gap-8">
 				<OpenReplacements locale={locale} accesses={accesses} />
+				{practice && patientMessagesOffered(locale) ? (
+					<UnreadMessages organizationId={practice.organizationId} />
+				) : null}
 				{practice ? (
 					<WeekView
 						organizationId={practice.organizationId}

@@ -34,6 +34,7 @@ const KNOWN = new Set([
 	"IDEMPOTENCY_CONFLICT",
 	"OUTSIDE_AREA",
 	"WAITLIST_FULL",
+	"MESSAGES_CLOSED",
 ]);
 
 /** The booking error code of a failed call, or `generic` (network, validation, server fault). */
