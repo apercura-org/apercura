@@ -18,6 +18,7 @@ import {
 import type { Executor } from "~/server/db-executor";
 import { todayIn } from "./clock";
 import { LocumError } from "./errors";
+import { tellOfStatement } from "./notices";
 import { lockStatement, type StatementParty, type StatementRow, statement } from "./statements";
 
 /*
@@ -190,6 +191,11 @@ export async function issueFeeNote(
 			clientTown: data.client.town,
 			vat: data.vat,
 			dueOn: data.dueOn,
+		});
+		await tellOfStatement(tx, engagement, party.side, {
+			kind: "locum_fee_note_issued",
+			statementId: settled.id,
+			revision: settled.revision,
 		});
 		return { number: issuer.lastNumber };
 	});

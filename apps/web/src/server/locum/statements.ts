@@ -28,8 +28,10 @@ import { and, asc, desc, eq, gte, inArray, lte, ne, or, type SQL, sql } from "dr
 import type { StatementData } from "~/lib/locum-statement-schema";
 import { isExclusionViolation } from "~/server/booking/errors";
 import type { Executor, Transaction } from "~/server/db-executor";
+import { markPathRead } from "~/server/notifications/inbox";
 import { todayIn } from "./clock";
 import { LocumError } from "./errors";
+import { dropStatementNotices, statementPath, tellOfStatement } from "./notices";
 import { ownProfileId } from "./profile";
 
 /*
@@ -426,19 +428,29 @@ export async function sendStatement(db: Database, input: StatementAt & { nowMs: 
 		const terms = termsOf(statement);
 		if (!settles(days, terms)) throw new LocumError("TERMS_REQUIRED");
 		const { due } = settleStatement(days, terms);
-		return change(tx, statement, {
+		const sent = await change(tx, statement, {
 			status,
 			sentAt: new Date(input.nowMs),
 			dueCents: due?.cents ?? 0,
 			dueFrom: due?.from ?? null,
 		});
+		await tellOfStatement(tx, engagement, input.party.side, {
+			kind: "locum_statement_sent",
+			statementId: statement.id,
+			...sent,
+		});
+		return sent;
 	});
 }
 
-/** The writer takes a sent statement back, or reworks one that was contested. */
+/**
+ * The writer takes a sent statement back, or reworks one that was contested: a draft again, which
+ * the other side cannot open, so what either was told of it goes.
+ */
 export async function reviseStatement(db: Database, input: StatementAt) {
 	return db.transaction(async (tx) => {
 		const { statement, status } = await lockFor(tx, input, "revise");
+		await dropStatementNotices(tx, [statement.id]);
 		return change(tx, statement, { status, sentAt: null, dueCents: null, dueFrom: null });
 	});
 }
@@ -460,20 +472,44 @@ export async function acceptStatement(db: Database, input: StatementAt & { nowMs
 			await change(tx, corrected, { status: superseded });
 			countedOn = corrected.countedOn;
 		}
-		return change(tx, statement, {
+		const accepted = await change(tx, statement, {
 			status,
 			acceptedAt: new Date(input.nowMs),
 			countedOn: countedOn ?? todayIn(engagement.timeZone, input.nowMs),
 			contestReason: null,
 		});
+		await tellOfStatement(tx, engagement, input.party.side, {
+			kind: "locum_statement_accepted",
+			statementId: statement.id,
+			...accepted,
+		});
+		return accepted;
 	});
 }
 
 /** The other side disagrees, with a reason the writer reads. */
 export async function contestStatement(db: Database, input: StatementAt & { reason: string }) {
 	return db.transaction(async (tx) => {
-		const { statement, status } = await lockFor(tx, input, "contest");
-		return change(tx, statement, { status, contestReason: input.reason });
+		const { engagement, statement, status } = await lockFor(tx, input, "contest");
+		const contested = await change(tx, statement, { status, contestReason: input.reason });
+		await tellOfStatement(tx, engagement, input.party.side, {
+			kind: "locum_statement_contested",
+			statementId: statement.id,
+			...contested,
+		});
+		return contested;
+	});
+}
+
+/**
+ * Settles what the caller was told of a statement they have on screen, so that no e-mail follows.
+ * Locked, and only at the revision they read: what came since is still to be seen.
+ */
+export async function markStatementRead(db: Database, input: StatementAt & { userId: string }) {
+	await db.transaction(async (tx) => {
+		const { statement } = await lockStatement(tx, input.party, input.statementId);
+		if (statement.revision !== input.revision) return;
+		await markPathRead(tx, input.userId, statementPath(statement.id));
 	});
 }
 

@@ -6078,7 +6078,7 @@
 					"hint": "Pour tout le remplacement ou, s’il s’étend sur plusieurs mois, mois par mois.",
 					"later": "{period}, à partir du {date}"
 				},
-				"waitingForThem": "{name} n’a pas encore envoyé de relevé. Il apparaîtra ici. Apercura n’envoie pas d’e-mail à ce sujet : revenez sur cette page."
+				"waitingForThem": "{name} n’a pas encore envoyé de relevé. Il apparaîtra ici."
 			},
 			"page": {
 				"metaTitle": "Relevé de rétrocession",
@@ -6089,7 +6089,7 @@
 				"state": {
 					"writer": {
 						"draft": "Vous seul voyez ce brouillon.",
-						"sent": "{name} peut maintenant l’accepter ou le contester. Apercura n’envoie pas d’e-mail : prévenez l’autre partie.",
+						"sent": "{name} peut maintenant l’accepter ou le contester.",
 						"contested": "{name} n’est pas d’accord. Reprenez le relevé, puis renvoyez-le.",
 						"accepted": "Les deux parties sont d’accord : il ne change plus.",
 						"superseded": "Un relevé corrigé l’a remplacé. Il est conservé tel quel."
@@ -6393,7 +6393,7 @@
 			},
 			"locum": {
 				"name": "Remplacements",
-				"description": "Les offres de remplacement, leurs réponses et les messages."
+				"description": "Les offres de remplacement, leurs réponses, les messages et les relevés de rétrocession."
 			}
 		},
 		"kinds": {
@@ -6456,6 +6456,22 @@
 			"locum_proposal_declined": {
 				"title": "Votre demande est déclinée",
 				"body": "Un remplaçant a décliné le remplacement qui commence le {date}."
+			},
+			"locum_statement_sent": {
+				"title": "Un relevé à vérifier",
+				"body": "Le relevé de rétrocession du remplacement commencé le {date} attend votre réponse."
+			},
+			"locum_statement_accepted": {
+				"title": "Votre relevé est accepté",
+				"body": "L’autre partie a accepté votre relevé de rétrocession pour le remplacement commencé le {date}."
+			},
+			"locum_statement_contested": {
+				"title": "Votre relevé est contesté",
+				"body": "L’autre partie conteste votre relevé de rétrocession pour le remplacement commencé le {date}. Le motif est sur la page du relevé."
+			},
+			"locum_fee_note_issued": {
+				"title": "Une note d’honoraires est établie",
+				"body": "La note d’honoraires du remplacement commencé le {date} peut être téléchargée."
 			},
 			"locum_message": {
 				"title": "Nouveau message",

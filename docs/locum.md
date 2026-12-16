@@ -179,11 +179,19 @@ at most, urgent ones at once. Everything works without them.
 | The locum    | a mission they answered or were asked for is filled by someone else, or withdrawn |
 | The practice | an application arrives; a proposal is accepted or declined                        |
 | Either side  | the other side cancels the engagement                                             |
+| Either side  | the other side sends, accepts or contests a statement, or issues its fee note     |
 | Either side  | the other side writes: one alert per person and conversation, until they read it  |
 
 They hold a first day or a count, never a name or a place: the page they open says the rest to
 whoever may read it. The one exception is a message, "New message from" the name on the sender's
-public page, without its text; once read, its e-mail is not sent. A locum is told of a mission once; again only if its days, rate or place change.
+public page, without its text; once read, its e-mail is not sent. A locum is told of a mission once;
+again only if its days, rate or place change.
+
+About a [statement](#statements), each step is told once, without the amount nor the reason of a
+disagreement. In a practice, a statement to answer is told to the members with `engage`, the rest to
+those with `write`. Opening the statement settles what the person was told of it. When its writer
+takes it back, or a side leaves before it is accepted, its alerts are deleted: they would lead to a
+page that no longer opens.
 
 ## Who sees what
 

@@ -6078,7 +6078,7 @@
 					"hint": "For the whole replacement or, when it lasts over several months, month by month.",
 					"later": "{period}, from {date}"
 				},
-				"waitingForThem": "{name} has not sent a statement yet. It will appear here. Apercura sends no e-mail about it: come back to this page."
+				"waitingForThem": "{name} has not sent a statement yet. It will appear here."
 			},
 			"page": {
 				"metaTitle": "Fee statement",
@@ -6089,7 +6089,7 @@
 				"state": {
 					"writer": {
 						"draft": "Only your side sees this draft.",
-						"sent": "{name} can now accept or contest it. Apercura sends no e-mail: let them know.",
+						"sent": "{name} can now accept or contest it.",
 						"contested": "{name} does not agree. Rework the statement, then send it again.",
 						"accepted": "Both sides agree: it no longer changes.",
 						"superseded": "A corrected statement has replaced it. It is kept as it was."
@@ -6393,7 +6393,7 @@
 			},
 			"locum": {
 				"name": "Locum work",
-				"description": "Locum offers, the answers to them and messages."
+				"description": "Locum offers, the answers to them, messages and fee statements."
 			}
 		},
 		"kinds": {
@@ -6456,6 +6456,22 @@
 			"locum_proposal_declined": {
 				"title": "Your request is declined",
 				"body": "A locum declined the replacement that starts on {date}."
+			},
+			"locum_statement_sent": {
+				"title": "A statement to check",
+				"body": "The fee statement for the replacement that started on {date} awaits your answer."
+			},
+			"locum_statement_accepted": {
+				"title": "Your statement is accepted",
+				"body": "The other side accepted your fee statement for the replacement that started on {date}."
+			},
+			"locum_statement_contested": {
+				"title": "Your statement is contested",
+				"body": "The other side contested your fee statement for the replacement that started on {date}. The reason is on the page of the statement."
+			},
+			"locum_fee_note_issued": {
+				"title": "A fee note is issued",
+				"body": "The fee note for the replacement that started on {date} is ready to download."
 			},
 			"locum_message": {
 				"title": "New message",

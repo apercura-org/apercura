@@ -28,6 +28,28 @@ describe("the sentences of a notification", () => {
 		);
 	});
 
+	it("says what became of a statement of fees by the replacement's first day alone", () => {
+		expect(notificationText("en", "locum_statement_sent", replacement)).toEqual({
+			title: "A statement to check",
+			body: "The fee statement for the replacement that started on 12 January awaits your answer.",
+		});
+		expect(notificationText("fr", "locum_statement_contested", replacement).body).toBe(
+			"L’autre partie conteste votre relevé de rétrocession pour le remplacement commencé le 12 janvier. Le motif est sur la page du relevé.",
+		);
+		for (const kind of [
+			"locum_statement_sent",
+			"locum_statement_accepted",
+			"locum_statement_contested",
+			"locum_fee_note_issued",
+		] as const) {
+			const { params } = NOTIFICATION_KINDS[kind];
+			expect(params.safeParse({ ...replacement, dueCents: 178_516 }).success, kind).toBe(false);
+			expect(params.safeParse({ ...replacement, reason: "a day is missing" }).success, kind).toBe(
+				false,
+			);
+		}
+	});
+
 	it("names the practitioner of a claim", () => {
 		expect(notificationText("de", "claim_approved", { practitioner: "Camille Exemple" }).body).toBe(
 			"Sie verwalten jetzt die Seite von Camille Exemple.",

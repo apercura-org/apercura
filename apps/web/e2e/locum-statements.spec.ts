@@ -6,6 +6,7 @@ import { type BrowserContext, expect, type Page, test } from "@playwright/test";
 import { pdfText } from "../src/test/pdf-text";
 import { ownClientAddress } from "./booking-helpers";
 import { expectFieldError } from "./field-error";
+import { NOTIFICATIONS_URL } from "./notifications-env";
 import {
 	createProAccount,
 	expectNoAxeViolations,
@@ -19,7 +20,8 @@ import {
  * synthetic fixtures. Benoit replaced Anne and collected the fees: he writes the statement, she
  * contests it, he reworks it, she accepts and issues her fee note. Both read their year, then he
  * starts a correction. Then the same addresses where the feature is off. axe on every page, light
- * and dark, at desktop and phone width.
+ * and dark, at desktop and phone width. On the server where the notifications are on: each is told
+ * of what the other did.
  */
 
 const PRACTICE = { rpps: "19999992902", name: "Anne Essaihi" };
@@ -34,6 +36,7 @@ let engagementPath = "";
 let statementPath = "";
 
 test.describe.configure({ mode: "serial" });
+test.use({ baseURL: NOTIFICATIONS_URL });
 
 function pageOf(person: Person | undefined) {
 	if (!person) throw new Error("The accounts are set up by the first test");
@@ -262,6 +265,13 @@ test("the practice contests it, then accepts the reworked one", async () => {
 	test.setTimeout(180_000);
 	const page = pageOf(locum);
 	const theirs = pageOf(practice);
+	// Told of it, with the first day alone; opening the statement settles it.
+	await theirs.goto("/fr/pro/tableau-de-bord");
+	await theirs.getByRole("link", { name: "Notifications, 1 non lue" }).click();
+	const notice = main(theirs).getByRole("listitem").filter({ hasText: "Un relevé à vérifier" });
+	await expect(notice).toContainText(/du remplacement commencé le \d+ \S+ attend votre réponse\./);
+	await expect(notice).not.toContainText("€");
+	await expectAccessible(theirs, "notice-sent");
 	await theirs.goto(`${HUB}/releves`);
 	await theirs.getByRole("link", { name: "Votre cabinet" }).click();
 	await expect(main(theirs).getByText("En attente de réponse")).toBeVisible();
@@ -270,6 +280,7 @@ test("the practice contests it, then accepts the reworked one", async () => {
 	await expectAccessible(theirs, "engagement-sent");
 	await theirs.goto(statementPath);
 	await expect(main(theirs).getByText("Non travaillé")).toBeVisible();
+	await expect(theirs.getByRole("link", { name: "Notifications, aucune non lue" })).toBeVisible();
 	await expectAccessible(theirs, "to-answer");
 
 	await theirs.getByRole("button", { name: "Contester" }).click();
@@ -281,7 +292,9 @@ test("the practice contests it, then accepts the reworked one", async () => {
 	await dialog.getByRole("button", { name: "Contester le relevé" }).click();
 	await expect(main(theirs).getByText("Le relevé est contesté.")).toBeVisible();
 
-	await page.reload();
+	await page.goto("/fr/pro/notifications");
+	await main(page).getByRole("link", { name: "Votre relevé est contesté" }).click();
+	await expect(page).toHaveURL(new RegExp(`${statementPath}$`));
 	await expect(main(page).getByText("Le troisième jour manque.")).toBeVisible();
 	await expectAccessible(page, "contested");
 	await page.getByRole("button", { name: "Reprendre le relevé" }).click();

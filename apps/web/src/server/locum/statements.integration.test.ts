@@ -1,10 +1,10 @@
 /**
  * Statements of fees and fee notes against a real, migrated database (DATABASE_URL_TEST): who may
- * write, read and answer them, what stays final, the numbers of notes issued at once, and what
- * leaving, the export and the retention do. Synthetic data only, in a database of its own (it
+ * write, read and answer them, what stays final, the numbers of notes issued at once, who is told
+ * of each step, and what leaving, the export and the retention do. Synthetic data only, in a database of its own (it
  * runs the global `locum` job). Skipped when the variable is unset.
  */
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { addDays, type LocumDay } from "@apercura/core/locum";
 import { createDb, type Database } from "@apercura/db";
 import {
@@ -17,6 +17,8 @@ import {
 	locumStatementDays,
 	locumStatements,
 	member,
+	notificationDeliveries,
+	notifications,
 	organization,
 	user,
 } from "@apercura/db/schema";
@@ -31,6 +33,10 @@ import { locumRouter } from "~/trpc/routers/locum";
 
 const url = process.env.DATABASE_URL_TEST;
 process.env.FEATURE_LOCUM = "true";
+process.env.FEATURE_NOTIFICATIONS = "true";
+// The links of the e-mails, the unsubscribe one included, are signed.
+process.env.APP_URL = "https://apercura.example";
+process.env.BETTER_AUTH_SECRET = randomBytes(32).toString("base64");
 
 const createCaller = createCallerFactory(locumRouter);
 const DAY = 86_400_000;
@@ -52,6 +58,8 @@ describe.skipIf(!url)("statements of fees (database)", { timeout: 60_000 }, asyn
 	const { feeNotePdf, statementPdf } = await import("./statement-documents");
 	const { acceptedStatements } = await import("./statement-year");
 	const { statement } = await import("./statements");
+	const { unreadCount } = await import("~/server/notifications/inbox");
+	const { runNotifications } = await import("~/server/notifications/job");
 
 	const database = isolatedDatabase("locum_statements");
 	let db: Database;
@@ -76,6 +84,7 @@ describe.skipIf(!url)("statements of fees (database)", { timeout: 60_000 }, asyn
 	});
 	afterEach(() => {
 		process.env.FEATURE_LOCUM = "true";
+		process.env.FEATURE_NOTIFICATIONS = "true";
 	});
 
 	function as(userId: string) {
@@ -113,6 +122,14 @@ describe.skipIf(!url)("statements of fees (database)", { timeout: 60_000 }, asyn
 		await db
 			.insert(user)
 			.values({ id: userId, name: userId, email: `${userId}@example.test`, emailVerified: true });
+		return userId;
+	};
+
+	const join = async (practice: Person, role: string) => {
+		const userId = await addUser(role);
+		await db
+			.insert(member)
+			.values({ id: `member-${userId}`, organizationId: practice.orgId, userId, role });
 		return userId;
 	};
 
@@ -400,13 +417,7 @@ describe.skipIf(!url)("statements of fees (database)", { timeout: 60_000 }, asyn
 			"NOT_FOUND",
 		);
 
-		const assistant = await addUser("assistant");
-		await db.insert(member).values({
-			id: `member-${assistant}`,
-			organizationId: practice.orgId,
-			userId: assistant,
-			role: "assistant",
-		});
+		const assistant = await join(practice, "assistant");
 		const helping = as(assistant).practice;
 		const org = { organizationId: practice.orgId };
 		expect((await helping.get({ ...org, statementId })).status).toBe("sent");
@@ -712,6 +723,238 @@ describe.skipIf(!url)("statements of fees (database)", { timeout: 60_000 }, asyn
 		expect(pdfText((await statementPdf(printed)) ?? Buffer.alloc(0))).toContain(
 			"Envoyé, en attente de réponse",
 		);
+	});
+
+	describe("who is told", () => {
+		const REASON = "Il manque 412,50 euros.";
+
+		/** What an account was told, oldest first. */
+		const told = async (userId: string) =>
+			(
+				await db
+					.select()
+					.from(notifications)
+					.where(eq(notifications.userId, userId))
+					.orderBy(asc(notifications.createdAt))
+			).map(({ kind, path, params, organizationId, urgent, readAt }) => ({
+				kind,
+				path,
+				params,
+				organizationId,
+				urgent,
+				read: readAt !== null,
+			}));
+		const kinds = async (userId: string) => (await told(userId)).map(({ kind }) => kind);
+		const pathOf = (statementId: string) => `/pro/remplacements/releves/${statementId}`;
+
+		/** A practice with one member of each role, and a locum. */
+		async function team(label: string) {
+			const practice = await practitioner(label);
+			const locum = await practitioner(`${label}-locum`);
+			return {
+				practice,
+				locum,
+				org: { organizationId: practice.orgId },
+				colleague: await join(practice, "practitioner"),
+				assistant: await join(practice, "assistant"),
+				visitor: await join(practice, "visitor"),
+				engagementId: await engaged(practice, locum),
+			};
+		}
+
+		/** The locum collected, wrote the statement and sent it. */
+		async function sentByLocum(locum: Person, engagementId: string, days = THREE_DAYS) {
+			const mine = as(locum.userId).mine;
+			await mine.setCollector({ engagementId, collectedBy: "locum" });
+			const { id } = await mine.create({ engagementId, month: null });
+			const data = terms({ days, locumShareBps: 8_000 });
+			const saved = await mine.save({ statementId: id, revision: 1, data });
+			const { revision } = await mine.send({ statementId: id, revision: saved.revision });
+			return { statementId: id, revision };
+		}
+
+		it("tells the other side of each step, and nothing but the first day", async () => {
+			const { practice, locum, org, colleague, assistant, visitor, engagementId } =
+				await team("steps");
+			const mine = as(locum.userId).mine;
+			const api = as(practice.userId).practice;
+			const writers = [practice.userId, colleague, assistant];
+			const { statementId, revision } = await sent(practice, engagementId);
+			const common = {
+				path: pathOf(statementId),
+				params: { startsOn: day(-3).date },
+				urgent: false,
+				read: false,
+			};
+			const toLocum = { ...common, organizationId: null };
+			const toPractice = { ...common, organizationId: practice.orgId };
+			expect(await told(locum.userId)).toEqual([{ ...toLocum, kind: "locum_statement_sent" }]);
+			for (const userId of writers) expect(await told(userId)).toEqual([]);
+
+			const contested = await mine.contest({ statementId, revision, reason: REASON });
+			for (const userId of writers) {
+				expect(await told(userId)).toEqual([{ ...toPractice, kind: "locum_statement_contested" }]);
+			}
+
+			// A draft again: its page is closed to the locum, and nothing leads there any more.
+			const draft = await api.revise({ ...org, statementId, revision: contested.revision });
+			for (const userId of [locum.userId, ...writers]) expect(await told(userId)).toEqual([]);
+
+			// Sent again, it is news again.
+			const again = await api.send({ ...org, statementId, revision: draft.revision });
+			expect(await told(locum.userId)).toEqual([{ ...toLocum, kind: "locum_statement_sent" }]);
+			await mine.accept({ statementId, revision: again.revision });
+			for (const userId of writers) {
+				expect(await told(userId)).toEqual([{ ...toPractice, kind: "locum_statement_accepted" }]);
+			}
+
+			// Refused, nobody is told; issued, once, however often it is asked for.
+			expect(await codeOf(mine.issueFeeNote({ statementId, data: note() }))).toBe(
+				"BILLING_REQUIRED",
+			);
+			await mine.saveBilling({ data: billing() });
+			for (let time = 0; time < 2; time += 1) {
+				await mine.issueFeeNote({ statementId, data: note() });
+			}
+			for (const userId of writers) {
+				expect(await told(userId)).toEqual([
+					{ ...toPractice, kind: "locum_statement_accepted" },
+					{ ...toPractice, kind: "locum_fee_note_issued" },
+				]);
+			}
+			expect(await kinds(locum.userId)).toEqual(["locum_statement_sent"]);
+			expect(await told(visitor)).toEqual([]);
+		});
+
+		it("asks for an answer those of the practice who may give it, while they belong to it", async () => {
+			const { practice, locum, org, colleague, assistant, visitor, engagementId } =
+				await team("answer");
+			const { statementId, revision } = await sentByLocum(locum, engagementId);
+			for (const userId of [practice.userId, colleague]) {
+				expect(await kinds(userId)).toEqual(["locum_statement_sent"]);
+			}
+			for (const userId of [assistant, visitor, locum.userId]) {
+				expect(await kinds(userId)).toEqual([]);
+			}
+			expect(await unreadCount(db, colleague)).toBe(1);
+			await db.delete(member).where(eq(member.userId, colleague));
+			expect(await unreadCount(db, colleague)).toBe(0);
+
+			const api = as(practice.userId).practice;
+			await api.accept({ ...org, statementId, revision });
+			await api.saveBilling({ ...org, data: billing({ siren: "404833048" }) });
+			await api.issueFeeNote({ ...org, statementId, data: note({ vat: "occasional" }) });
+			expect(await kinds(locum.userId)).toEqual([
+				"locum_statement_accepted",
+				"locum_fee_note_issued",
+			]);
+			expect(await kinds(colleague)).toEqual(["locum_statement_sent"]);
+		});
+
+		it("tells once of what was done twice at once, and only of what was done", async () => {
+			const { practice, locum, org, engagementId } = await team("at-once");
+			const api = as(practice.userId).practice;
+			const mine = as(locum.userId).mine;
+			await api.setCollector({ ...org, engagementId, collectedBy: "practice" });
+			const { id: statementId } = await api.create({ ...org, engagementId, month: null });
+			const data = terms({ days: THREE_DAYS });
+			const { revision } = await api.save({ ...org, statementId, revision: 1, data });
+			const sends = await Promise.all(
+				Array.from({ length: 4 }, () => codeOf(api.send({ ...org, statementId, revision }))),
+			);
+			expect(sends.filter((code) => code === "OK")).toHaveLength(1);
+			expect(await kinds(locum.userId)).toEqual(["locum_statement_sent"]);
+
+			const at = { statementId, revision: revision + 1 };
+			await Promise.all([codeOf(mine.accept(at)), codeOf(mine.contest({ ...at, reason: REASON }))]);
+			const { status } = await mine.get({ statementId });
+			expect(await kinds(practice.userId)).toEqual([`locum_statement_${status}`]);
+		});
+
+		it("is settled for whoever opens the statement, and no e-mail follows", async () => {
+			const { practice, locum, org, colleague, assistant, engagementId } = await team("read");
+			const stranger = await practitioner("read-stranger");
+			const { statementId, revision } = await sentByLocum(locum, engagementId);
+			const at = { statementId, revision };
+			const api = as(colleague).practice;
+			const unread = { [practice.userId]: 1, [colleague]: 1 };
+			const expectUnread = async () => {
+				for (const [userId, count] of Object.entries(unread)) {
+					expect(await unreadCount(db, userId)).toBe(count);
+				}
+			};
+			// Nobody else's doing, nor that of a page that shows an older revision.
+			expect(await codeOf(as(stranger.userId).mine.read(at))).toBe("NOT_FOUND");
+			expect(await codeOf(as(stranger.userId).practice.read({ ...org, ...at }))).toBe("FORBIDDEN");
+			await api.read({ ...org, ...at, revision: revision - 1 });
+			await as(assistant).practice.read({ ...org, ...at });
+			await expectUnread();
+
+			await api.read({ ...org, ...at });
+			unread[colleague] = 0;
+			await expectUnread();
+			await runNotifications(db, {
+				now: () => Date.now() + DAY,
+				transport: async () => {},
+				sendPush: null,
+			});
+			const emailed = async (userId: string) =>
+				(
+					await db
+						.select({ status: notificationDeliveries.status })
+						.from(notificationDeliveries)
+						.innerJoin(notifications, eq(notifications.id, notificationDeliveries.notificationId))
+						.where(eq(notifications.userId, userId))
+				).map((row) => row.status);
+			expect(await emailed(colleague)).toEqual(["skipped"]);
+			expect(await emailed(practice.userId)).toEqual(["sent"]);
+
+			await as(practice.userId).practice.contest({ ...org, ...at, reason: REASON });
+			await as(locum.userId).mine.read({ statementId, revision: revision + 1 });
+			expect(await unreadCount(db, locum.userId)).toBe(0);
+		});
+
+		it("tells nobody of a side that has left, nor leads to a statement that went with it", async () => {
+			const { practice, locum, org, engagementId } = await team("gone");
+			const settled = await sentByLocum(locum, engagementId);
+			const api = as(practice.userId).practice;
+			await api.accept({ ...org, ...settled });
+			await api.saveBilling({ ...org, data: billing({ siren: "404833048" }) });
+			const other = await engaged(practice, locum, [day(-9)]);
+			const open = await sentByLocum(locum, other, [worked(-9, 10_000)]);
+			expect((await told(practice.userId)).map(({ path }) => path)).toEqual([
+				pathOf(settled.statementId),
+				pathOf(open.statementId),
+			]);
+			await deleteAccount(db, memoryDriver(), {
+				userId: locum.userId,
+				practices: {},
+				nowMs: clock.now,
+			});
+			expect((await told(practice.userId)).map(({ path }) => path)).toEqual([
+				pathOf(settled.statementId),
+			]);
+			const { statementId } = settled;
+			await api.issueFeeNote({ ...org, statementId, data: note({ vat: "occasional" }) });
+			expect(
+				(await db.select().from(notifications)).filter(
+					(row) => row.kind === "locum_fee_note_issued" && row.path === pathOf(statementId),
+				),
+			).toEqual([]);
+		});
+
+		it("settles the fees all the same when the notifications are off", async () => {
+			process.env.FEATURE_NOTIFICATIONS = "false";
+			const { practice, locum, assistant, engagementId } = await team("silent");
+			const at = await sent(practice, engagementId);
+			await as(locum.userId).mine.read(at);
+			await as(locum.userId).mine.accept(at);
+			for (const userId of [practice.userId, assistant, locum.userId]) {
+				expect(await told(userId)).toEqual([]);
+			}
+			process.env.FEATURE_LOCUM = "false";
+			expect(await codeOf(as(locum.userId).mine.read(at))).toBe("LOCUM_DISABLED");
+		});
 	});
 
 	describe("leaving", () => {

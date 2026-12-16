@@ -23,6 +23,7 @@ import {
 	createStatement,
 	discardStatement,
 	engagementStatements,
+	markStatementRead,
 	reviseStatement,
 	type StatementParty,
 	saveStatement,
@@ -75,6 +76,16 @@ interface Established {
 	nowMs: number;
 }
 
+/** Settles the caller's own alerts about a statement: an account is told, not a side. */
+const read = ({
+	ctx,
+	input,
+}: {
+	ctx: Context & { party: StatementParty; user: { id: string } };
+	input: { statementId: string; revision: number };
+}) =>
+	locumTrpc(() => markStatementRead(ctx.db(), { ...input, party: ctx.party, userId: ctx.user.id }));
+
 /** Runs a service with the validated input, for the side the procedure established. */
 function call<Input extends Pick<Established, "party">, Result>(
 	service: (db: Database, input: Input) => Promise<Result>,
@@ -98,6 +109,7 @@ export const locumStatementsRouter = createTRPCRouter({
 	mine: createTRPCRouter({
 		ofEngagement: asLocum.input(inputs.engagementId).query(call(engagementStatements)),
 		get: asLocum.input(inputs.statementId).query(call(statement)),
+		read: asLocum.input(inputs.statementAt).mutation(read),
 		year: asLocum.input(inputs.year).query(call(statementYear)),
 		setCollector: asLocum.input(inputs.collector).mutation(call(setCollector)),
 		create: asLocum.input(inputs.create).mutation(call(createStatement)),
@@ -120,6 +132,7 @@ export const locumStatementsRouter = createTRPCRouter({
 	practice: createTRPCRouter({
 		ofEngagement: asPractice("read").input(inputs.engagementId).query(call(engagementStatements)),
 		get: asPractice("read").input(inputs.statementId).query(call(statement)),
+		read: asPractice("read").input(inputs.statementAt).mutation(read),
 		year: asPractice("read").input(inputs.year).query(call(statementYear)),
 		setCollector: asPractice("engage").input(inputs.collector).mutation(call(setCollector)),
 		create: asPractice("write").input(inputs.create).mutation(call(createStatement)),

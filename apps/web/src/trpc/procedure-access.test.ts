@@ -207,6 +207,7 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	// Statements of fees: the same procedures for the locum, then for a member of the practice.
 	"locum.statements.mine.ofEngagement": MFA,
 	"locum.statements.mine.get": MFA,
+	"locum.statements.mine.read": MFA,
 	"locum.statements.mine.year": MFA,
 	"locum.statements.mine.setCollector": MFA,
 	"locum.statements.mine.create": MFA,
@@ -224,6 +225,7 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	// An assistant prepares a statement; only an owner or a practitioner commits the practice.
 	"locum.statements.practice.ofEngagement": LOCUM_READ,
 	"locum.statements.practice.get": LOCUM_READ,
+	"locum.statements.practice.read": LOCUM_READ,
 	"locum.statements.practice.year": LOCUM_READ,
 	"locum.statements.practice.setCollector": LOCUM_ENGAGE,
 	"locum.statements.practice.create": LOCUM_WRITE,
