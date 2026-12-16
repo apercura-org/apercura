@@ -37,6 +37,7 @@ import {
 import { mailErrorSummary } from "~/server/mail/error-summary";
 import { sendNotice } from "~/server/mail/notices";
 import { refreshPractitioners } from "~/server/refresh";
+import { platformFigures } from "~/server/stats/platform-figures";
 import { getStorage, storageConfigured } from "~/server/storage";
 import { type Context, createTRPCRouter, platformAdminProcedure } from "../init";
 import { licenceReviewProcedure, nowOf } from "../locum-procedures";
@@ -54,10 +55,14 @@ const reviewer = (ctx: Context & { user: { id: string } }) => ({
 
 /**
  * Platform administration: the claims queue, the students' licences, error reports, removal
- * requests and the "I am this practitioner" contact requests. Platform administrators carry no
- * organization and never reach patient data; every decryption is written to the platform audit log.
+ * requests, the "I am this practitioner" contact requests and the figures of use. Platform
+ * administrators carry no organization and never reach patient data; every decryption is written
+ * to the platform audit log.
  */
 export const adminRouter = createTRPCRouter({
+	/** How much the platform is used: counts only. */
+	figures: platformAdminProcedure.query(({ ctx }) => platformFigures(ctx.db(), nowOf(ctx))),
+
 	claims: createTRPCRouter({
 		queue: platformAdminProcedure.query(({ ctx }) => adminClaimQueue(ctx.db())),
 

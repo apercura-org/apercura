@@ -2,7 +2,7 @@ import { type StatementDay, type StatementTerms, settleStatement } from "@apercu
 import { describe, expect, it } from "vitest";
 import { pdfText } from "~/test/pdf-text";
 import type { FeeNote } from "./statement-billing";
-import { csvText, statementsCsv } from "./statement-csv";
+import { statementsCsv } from "./statement-csv";
 import { feeNotePdf, statementPdf } from "./statement-documents";
 import type { AcceptedStatement } from "./statement-year";
 import type { Statement } from "./statements";
@@ -273,20 +273,5 @@ describe("statementsCsv", () => {
 			`05/11/2026;02/11/2026;03/11/2026;"'=HYPERLINK(""https://example.test"";""Zoé"")";Camille Modèle;Praticien remplacé;1500,00;0,00;1600,00;-100,00;1234,56;Praticien remplacé;RET-0012`,
 		);
 		expect(end).toBe("");
-	});
-
-	it.each([
-		["=1+1", "'=1+1"],
-		["+33 1", "'+33 1"],
-		["-2", "'-2"],
-		["@SUM(A1)", "'@SUM(A1)"],
-		["\t=1+1", "'=1+1"],
-		["\r\n=1+1", "'=1+1"],
-		["a;b", '"a;b"'],
-		['dit "Zoé"', '"dit ""Zoé"""'],
-		["Zoé\nExemple", "Zoé Exemple"],
-		["O’Exemple", "O’Exemple"],
-	])("writes %j as a text cell", (typed, cell) => {
-		expect(csvText(typed)).toBe(cell);
 	});
 });

@@ -41,6 +41,7 @@ const ROUTE_GROUPS = [
 		"/fr/pro/admin/revendications",
 		"/fr/pro/admin/signalements",
 		"/fr/pro/admin/contacts",
+		"/fr/pro/admin/chiffres",
 	],
 	[
 		"/ie/pro/tableau-de-bord",

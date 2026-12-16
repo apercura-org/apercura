@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { type BrowserContext, expect, type Page, test } from "@playwright/test";
 import { capture, ownClientAddress } from "./booking-helpers";
+import { expectAccessible, main } from "./locum-helpers";
 import { waitForEmail } from "./mailpit";
 import {
 	createProAccount,
@@ -173,6 +174,66 @@ test("administrators read a contact request (audited) and move it along", async 
 		page.getByRole("row", { name: new RegExp(UNCLAIMED.name, "i") }).first(),
 	).toBeVisible();
 	await expectNoAxeViolations(page);
+});
+
+test("administrators read how much the platform is used, and download the weeks", async () => {
+	test.setTimeout(120_000);
+	if (!owner) throw new Error("The administrator test must run first");
+	const { page } = owner;
+	await page.goto("/fr/pro/admin/contacts");
+	await page.getByRole("link", { name: "Chiffres", exact: true }).click();
+	await expect(page).toHaveURL(/\/pro\/admin\/chiffres$/);
+	await expect(main(page).getByRole("heading", { level: 1, name: "Chiffres" })).toBeVisible();
+	await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+	await expect(main(page).getByText("Cabinets ouverts à la réservation en ligne")).toBeVisible();
+	// The practice sites and the structures are off on this server.
+	await expect(main(page).getByText("Sites de cabinet publiés")).toHaveCount(0);
+
+	const table = main(page).getByRole("table", { name: "Les 12 dernières semaines" });
+	const rows = table.getByRole("row");
+	await expect(rows).toHaveCount(13);
+	await expect(table.getByText("En cours", { exact: true })).toHaveCount(1);
+	await expect(rows.nth(1)).toContainText("En cours");
+	const columns = [
+		"Semaine",
+		"Nouveaux comptes",
+		"Revendications approuvées",
+		"Missions publiées",
+		"Remplacements conclus",
+		"Annonces publiées",
+		"Rendez-vous pris en ligne",
+	];
+	await expect(table.getByRole("columnheader")).toHaveText(columns);
+	// This account, at least, was opened this week; the page names nobody.
+	await expect(rows.nth(1).getByRole("cell").first()).toHaveText(/[1-9]\d*$/);
+	await expect(main(page)).not.toContainText(/Essaial|example\.test/);
+
+	const link = main(page).getByRole("link", { name: "Télécharger les semaines (CSV)" });
+	const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
+	expect(download.suggestedFilename()).toMatch(/^apercura-\d{4}-W\d{2}\.csv$/);
+	const answer = await page.request.get("/api/admin/figures?locale=fr");
+	expect(answer.headers()["content-type"]).toBe("text/csv; charset=utf-8");
+	expect(answer.headers()["cache-control"]).toContain("no-store");
+	// Decoded here: `text()` would drop the mark that tells a spreadsheet the encoding.
+	const lines = (await answer.body()).toString("utf8").split("\r\n");
+	expect(lines).toHaveLength(14);
+	expect(lines[0]).toBe(
+		`\uFEFF${["Semaine", "Premier jour", "Dernier jour", "État", ...columns.slice(1)].join(";")}`,
+	);
+	expect(lines[1]).toMatch(/^\d{4}-W\d{2};\d{4}-\d{2}-\d{2};\d{4}-\d{2}-\d{2};En cours(;\d+){6}$/);
+
+	await expectAccessible(page, "admin-figures");
+	// Seven columns side by side, in the longest words: at the narrowest width, then beside the menu.
+	for (const prefix of ["fr", "fr-en", "fr-de", "fr-es", "fr-it"]) {
+		await page.goto(`/${prefix}/pro/admin/chiffres`);
+		await expect(main(page).getByRole("columnheader")).toHaveCount(7);
+		for (const width of [768, 1024]) {
+			await page.setViewportSize({ width, height: 900 });
+			const reach = await page.evaluate(() => document.documentElement.scrollWidth);
+			expect(reach, `${prefix} at ${width} px`).toBeLessThanOrEqual(width);
+		}
+	}
+	await page.setViewportSize({ width: 1280, height: 720 });
 });
 
 test("a claimed page counts its views without cookies and keeps the opt-out", async ({

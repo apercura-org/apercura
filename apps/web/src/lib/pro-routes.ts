@@ -36,6 +36,7 @@ export const PRO_ROUTES = {
 	adminLicences: "/pro/admin/licences",
 	adminReports: "/pro/admin/signalements",
 	adminContacts: "/pro/admin/contacts",
+	adminFigures: "/pro/admin/chiffres",
 } as const;
 
 export type ProRoute = (typeof PRO_ROUTES)[keyof typeof PRO_ROUTES];

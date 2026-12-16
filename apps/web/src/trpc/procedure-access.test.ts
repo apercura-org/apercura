@@ -329,6 +329,8 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"admin.removals.queue": ADMIN,
 	"admin.removals.read": ADMIN,
 	"admin.removals.decide": ADMIN,
+	// Counts of the platform's use, nobody's own.
+	"admin.figures": ADMIN,
 };
 
 type AnyProcedure = { _def: { meta?: ProcedureMeta; type: string } };

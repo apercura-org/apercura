@@ -3715,7 +3715,8 @@
 				"adminContacts": "Kontaktanfragen",
 				"adminSection": "Verwaltung",
 				"structures": "Einrichtungen",
-				"adminLicences": "Vertretungslizenzen"
+				"adminLicences": "Vertretungslizenzen",
+				"adminFigures": "Zahlen"
 			},
 			"practicesHeading": "Ihre Praxen",
 			"columns": {
@@ -4971,6 +4972,44 @@
 			"revokeAction": "Lizenz widerrufen",
 			"decisionFailed": "Die Entscheidung konnte nicht gespeichert werden. Laden Sie die Seite neu und versuchen Sie es erneut.",
 			"saving": "Wird gespeichert"
+		},
+		"figures": {
+			"metaTitle": "Zahlen · Verwaltung · Apercura",
+			"title": "Zahlen",
+			"lead": "Was auf der Plattform genutzt wird, jetzt und Woche für Woche. Nur Anzahlen.",
+			"nowHeading": "Jetzt",
+			"now": {
+				"accounts": "Konten mit bestätigter E-Mail-Adresse",
+				"pages": "Beanspruchte Seiten von Fachkräften",
+				"claimsInReview": "Beanspruchungen, die auf Prüfung warten",
+				"structures": "Einrichtungen mit beanspruchter Seite",
+				"agendas": "Praxen mit offener Online-Buchung",
+				"sites": "Veröffentlichte Praxis-Websites",
+				"locums": "Aktive Vertretungsprofile",
+				"missions": "Offene Einsätze",
+				"replacements": "Laufende oder bevorstehende Vertretungen",
+				"openings": "Sichtbare Angebote"
+			},
+			"weeksHeading": "Die letzten {count} Wochen",
+			"columns": {
+				"week": "Woche",
+				"accounts": "Neue Konten",
+				"claims": "Genehmigte Beanspruchungen",
+				"missions": "Veröffentlichte Einsätze",
+				"replacements": "Vereinbarte Vertretungen",
+				"openings": "Veröffentlichte Angebote",
+				"appointments": "Online gebuchte Termine"
+			},
+			"week": "Woche {number}",
+			"ongoing": "Läuft noch",
+			"csv": {
+				"monday": "Erster Tag",
+				"sunday": "Letzter Tag",
+				"state": "Stand",
+				"over": "Beendet"
+			},
+			"note": "Diese Zahlen erfassen, was noch vorhanden ist: Gelöschte Konten und alles, dessen Aufbewahrungsfrist abgelaufen ist, sind nicht mehr enthalten.",
+			"download": "Wochen herunterladen (CSV)"
 		}
 	},
 	"Gdpr": {

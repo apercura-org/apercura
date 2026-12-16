@@ -3713,7 +3713,8 @@
 				"adminContacts": "Richieste di contatto",
 				"adminSection": "Amministrazione",
 				"structures": "Strutture",
-				"adminLicences": "Licenze da studente"
+				"adminLicences": "Licenze da studente",
+				"adminFigures": "Cifre"
 			},
 			"practicesHeading": "I suoi studi",
 			"columns": {
@@ -4969,6 +4970,44 @@
 			"revokeAction": "Revocare la licenza",
 			"decisionFailed": "Non è stato possibile registrare la decisione. Ricarichi la pagina e riprovi.",
 			"saving": "Salvataggio"
+		},
+		"figures": {
+			"metaTitle": "Cifre · Amministrazione · Apercura",
+			"title": "Cifre",
+			"lead": "Ciò che si usa sulla piattaforma, adesso e settimana per settimana. Solo conteggi.",
+			"nowHeading": "Adesso",
+			"now": {
+				"accounts": "Account con indirizzo e-mail confermato",
+				"pages": "Pagine di professionisti rivendicate",
+				"claimsInReview": "Rivendicazioni in attesa di esame",
+				"structures": "Strutture con la pagina rivendicata",
+				"agendas": "Studi aperti alla prenotazione online",
+				"sites": "Siti web di studio pubblicati",
+				"locums": "Profili di sostituto attivi",
+				"missions": "Incarichi aperti",
+				"replacements": "Sostituzioni in corso o future",
+				"openings": "Annunci visibili"
+			},
+			"weeksHeading": "Le ultime {count} settimane",
+			"columns": {
+				"week": "Settimana",
+				"accounts": "Nuovi account",
+				"claims": "Rivendicazioni approvate",
+				"missions": "Incarichi pubblicati",
+				"replacements": "Sostituzioni concordate",
+				"openings": "Annunci pubblicati",
+				"appointments": "Appuntamenti presi online"
+			},
+			"week": "Settimana {number}",
+			"ongoing": "In corso",
+			"csv": {
+				"monday": "Primo giorno",
+				"sunday": "Ultimo giorno",
+				"state": "Stato",
+				"over": "Terminata"
+			},
+			"note": "Queste cifre contano ciò che esiste ancora: gli account eliminati e ciò che ha raggiunto la fine della conservazione non vi figurano più.",
+			"download": "Scaricare le settimane (CSV)"
 		}
 	},
 	"Gdpr": {

@@ -107,6 +107,7 @@ export async function ProShell({
 					: []),
 				{ href: PRO_ROUTES.adminReports, label: t("app.nav.adminReports") },
 				{ href: PRO_ROUTES.adminContacts, label: t("app.nav.adminContacts") },
+				{ href: PRO_ROUTES.adminFigures, label: t("app.nav.adminFigures") },
 			]
 		: [];
 	const label = t("app.nav.label");
