@@ -15,7 +15,11 @@ interface Practice {
  * professions. Navigation and the choice of a page only: every procedure checks again.
  */
 export function locumPractice<P extends Practice>(practices: readonly P[]): P | undefined {
-	if (!locumEnabled()) return undefined;
+	return locumEnabled() ? concernedPractice(practices) : undefined;
+}
+
+/** The same choice whatever is switched on: the openings (`server/openings`) are for them too. */
+export function concernedPractice<P extends Practice>(practices: readonly P[]): P | undefined {
 	const concerned = practices.filter(
 		({ country, professionCode }) =>
 			country === "FR" && professionCode !== null && isLocumProfession(professionCode),

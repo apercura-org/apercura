@@ -7,6 +7,7 @@ import {
 	AUDIT_LOG_RETENTION,
 	CONTACT_REQUEST_RETENTION,
 	LOCUM_RETENTION,
+	OPENINGS_RETENTION,
 	PAGE_VIEW_RETENTION,
 	REMOVAL_REQUEST_RETENTION,
 	REPORT_RETENTION,
@@ -88,6 +89,8 @@ const serverFields = z.object({
 	PAGE_VIEW_RETENTION_MONTHS: months(PAGE_VIEW_RETENTION),
 	/** Replacements, missions and applications, after their last day (24 by default). */
 	LOCUM_RETENTION_MONTHS: months(LOCUM_RETENTION),
+	/** Openings of practices and the answers to them, after their end (12 by default). */
+	OPENINGS_RETENTION_MONTHS: months(OPENINGS_RETENTION),
 
 	S3_ENDPOINT: optionalUrl,
 	S3_BUCKET: optionalString,
@@ -245,6 +248,15 @@ const serverFields = z.object({
 	 * 404 and the procedures NOT_FOUND; the cleanup of existing rows runs either way.
 	 */
 	FEATURE_LOCUM: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
+	 * Collaborations, associations and practices to take over (France, docs/openings.md), with or
+	 * without FEATURE_LOCUM. Off by default: the pages answer 404 and the procedures NOT_FOUND; the
+	 * cleanup of existing rows runs either way.
+	 */
+	FEATURE_OPENINGS: z
 		.enum(["true", "false", "1", "0"])
 		.default("false")
 		.transform((value) => value === "true" || value === "1"),

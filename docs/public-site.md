@@ -161,6 +161,14 @@ proof of work and 10 requests an hour per client, and nothing is stored or logge
 it yet: static pages are built before the flag is known. The text and its rules:
 [locum.md](locum.md#contracts).
 
+### Practices to take over and collaborations
+
+`/fr/remplacement/cabinets-a-reprendre` lists the openings whose practice asked for everyone to read
+them, in France's market only and while `FEATURE_OPENINGS` is on (the proxy answers 404 otherwise,
+and the sitemap leaves it out). Rendered on the server for each request, with no script of its own, and kept
+a minute by a shared cache, as the pages of on-duty pharmacies. What it prints, and whom it never
+names: [openings.md](openings.md#the-public-page).
+
 ### The international home
 
 `/` (`app/(international)`, its own root layout) is in English: what Apercura
@@ -652,6 +660,8 @@ errors with `private, no-cache, no-store`.
 The pages of on-duty pharmacies say who is on duty at the time of the request:
 they get `public, max-age=0, s-maxage=60` instead (`DUTY_PAGE_CACHE_CONTROL`),
 a minute in a shared cache and never a stale copy.
+So does the page of practices to take over: an opening taken back, or a name taken
+off one, is not served an hour later.
 
 The practitioners' presentation page (`/fr/pro`, `/fr-en/pro`…) gets it too: it
 is static, without a nonce (Next.js would give it a year). Never on the

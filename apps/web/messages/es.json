@@ -3706,6 +3706,7 @@
 				"agenda": "Agenda",
 				"team": "Equipo",
 				"locum": "Sustituciones",
+				"openings": "Colaboraciones y traspasos",
 				"menu": "Menú",
 				"stats": "Estadísticas",
 				"share": "Compartir",
@@ -7281,7 +7282,7 @@
 			},
 			"locum": {
 				"name": "Sustituciones",
-				"description": "Las ofertas de sustitución, sus respuestas, los mensajes y las liquidaciones de honorarios."
+				"description": "Las ofertas de sustitución, las colaboraciones y traspasos, sus respuestas, los mensajes y las liquidaciones de honorarios."
 			}
 		},
 		"kinds": {
@@ -7392,6 +7393,26 @@
 			"locum_contract_council": {
 				"title": "Contrato por enviar a su consejo",
 				"body": "No ha indicado que haya enviado el contrato de la sustitución que empieza el {date}."
+			},
+			"opening_answer_received": {
+				"title": "Nueva respuesta a un anuncio",
+				"body": "Un profesional ha respondido a un anuncio de su consulta."
+			},
+			"opening_answer_accepted": {
+				"title": "Contacto aceptado",
+				"body": "Una consulta acepta el contacto tras su respuesta. Su dirección está en la página del anuncio."
+			},
+			"opening_answer_declined": {
+				"title": "Su respuesta ha sido rechazada",
+				"body": "Una consulta ha rechazado su respuesta a su anuncio."
+			},
+			"opening_closed": {
+				"title": "Un anuncio al que respondió está cerrado",
+				"body": "La consulta lo ha cubierto o retirado antes de responderle."
+			},
+			"opening_expiring": {
+				"title": "¿Sigue vigente su anuncio?",
+				"body": "Dentro de una semana, un anuncio de su consulta dejará de mostrarse. Confírmelo para conservarlo."
 			},
 			"unknown": {
 				"title": "Nueva notificación",
@@ -18825,6 +18846,348 @@
 			"closeBody": "La presentación, los horarios, los cierres, los datos de contacto y los profesionales presentados se eliminan definitivamente. Para volver a gestionar la página, tendría que reclamarla de nuevo.",
 			"closeConfirm": "Eliminar y dejar",
 			"cancel": "Cancelar"
+		}
+	},
+	"Openings": {
+		"common": {
+			"kind": {
+				"collaboration": "Colaboración",
+				"assistant": "Asistencia liberal",
+				"association": "Asociación",
+				"succession": "Consulta por traspasar",
+				"premises": "Local para compartir o alquilar"
+			},
+			"title": "{kind}: {occupation}, {town}",
+			"titleNoTown": "{kind}: {occupation}",
+			"asap": "Lo antes posible",
+			"fromMonth": "A partir de {month}",
+			"fromDay": "A partir del {date}",
+			"daysPerWeek": "{days, plural, one {# día por semana} many {# días por semana} other {# días por semana}}",
+			"monthlyFee": "{amount} al mes",
+			"feePercent": "{percent} de los honorarios, para la consulta",
+			"status": {
+				"draft": "Borrador",
+				"published": "Publicado",
+				"expired": "Caducado",
+				"filled": "Cubierto",
+				"withdrawn": "Retirado"
+			},
+			"answerStatus": {
+				"pending": "Pendiente de respuesta",
+				"accepted": "Contacto aceptado",
+				"declined": "Rechazada",
+				"withdrawn": "Retirada",
+				"closed": "Anuncio cerrado"
+			}
+		},
+		"errors": {
+			"NOT_ELIGIBLE": "Su página no le permite responder por ahora. Debe estar verificada, en línea y ser de una de las cinco profesiones afectadas.",
+			"PRACTICE_NOT_ELIGIBLE": "La página de la consulta no permite anuncios por ahora. Debe estar verificada y en línea.",
+			"LOCUM_NOT_ELIGIBLE": "La página de esta persona ya no está verificada o en línea, así que no se puede aceptar el contacto.",
+			"UNKNOWN_SITE": "Este lugar ya no es uno de los lugares visibles del profesional. Elija otro.",
+			"STALE_REVISION": "El anuncio ha cambiado desde que lo abrió. Vuelva a leerlo e inténtelo de nuevo.",
+			"TRANSITION_REFUSED": "No es posible en el estado actual. La página ya lo muestra tal como está.",
+			"KIND_LOCKED": "Un anuncio publicado conserva su tipo. Retírelo y publique otro.",
+			"PAST_START": "La fecha de inicio ya ha pasado. Elija una posterior.",
+			"TEXT_NAMES_YOU": "Su nombre, o una parte, aparece en la descripción o en el programa, aunque algunos lectores del anuncio no ven quién lo publica. Quítelo o cambie lo que ve cada uno.",
+			"TEXT_HAS_CONTACT": "La descripción o el programa contiene un correo electrónico, un enlace o un teléfono, aunque algunos lectores del anuncio no ven quién lo publica. Quítelo o cambie lo que ve cada uno.",
+			"TOO_MANY_LIVE": "Su consulta ya tiene 10 anuncios publicados. Retire uno e inténtelo de nuevo.",
+			"OPENING_CLOSED": "Este anuncio ya no admite respuestas.",
+			"ALREADY_ANSWERED": "Ya ha respondido a este anuncio.",
+			"ANSWER_CLOSED": "Esta respuesta ya se ha resuelto o retirado.",
+			"TOO_MANY_REQUESTS": "Ha alcanzado el límite de hoy. Inténtelo de nuevo mañana."
+		},
+		"hub": {
+			"metaTitle": "Colaboraciones y traspasos",
+			"title": "Colaboraciones y traspasos",
+			"lead": "Encuentre a un colaborador, un socio, un sucesor o alguien con quien compartir su local, o responda a otra consulta. Gratis, entre profesionales con la página verificada.",
+			"notEligible": {
+				"title": "No disponible para su página",
+				"body": "Los anuncios están abiertos a médicos, dentistas, matronas, enfermeros y fisioterapeutas de Francia cuya página esté verificada y en línea.",
+				"action": "Volver a su espacio"
+			},
+			"publish": "Publicar un anuncio",
+			"tabsLabel": "Anuncios",
+			"tabs": {
+				"search": "Anuncios",
+				"answers": "Sus respuestas",
+				"practice": "Anuncios de su consulta"
+			}
+		},
+		"search": {
+			"profession": "Profesión",
+			"allProfessions": "Las cinco profesiones",
+			"kind": "Tipo de anuncio",
+			"allKinds": "Todos los tipos",
+			"by": "Inicio a más tardar el",
+			"town": "Alrededor de",
+			"townInvalid": "Elija una localidad de la lista.",
+			"townRequired": "Elija la localidad desde la que se mide la distancia.",
+			"radius": "En un radio de (km)",
+			"radiusInvalid": "Introduzca un número entero de {min} a {max}.",
+			"sort": "Orden",
+			"sortDate": "Los más recientes primero",
+			"sortDistance": "Los más cercanos primero",
+			"submit": "Buscar",
+			"caption": "Anuncios publicados",
+			"none": "Ningún anuncio publicado corresponde a esta búsqueda.",
+			"shown": "{count, plural, one {# anuncio} many {# anuncios} other {# anuncios}}",
+			"shownMore": "{count} anuncios mostrados, más abajo el resto",
+			"orderDate": "Por orden de publicación, los más recientes primero. Ninguna consulta puede pagar por un mejor puesto.",
+			"orderDistance": "Por distancia en línea recta desde la localidad elegida, los más cercanos primero. Ninguna consulta puede pagar por un mejor puesto. Si una consulta no indica su nombre, la distancia es la de su localidad.",
+			"columns": {
+				"opening": "Anuncio",
+				"available": "Inicio",
+				"published": "Publicado el",
+				"distance": "Distancia"
+			},
+			"refusal": {
+				"own_practice": "Su consulta",
+				"profession": "Otra profesión"
+			},
+			"noDistance": "Desconocida",
+			"km": "{km} km"
+		},
+		"answers": {
+			"caption": "Sus respuestas",
+			"none": "Todavía no ha respondido a ningún anuncio.",
+			"columns": {
+				"opening": "Anuncio",
+				"answered": "Respondido el",
+				"status": "Estado"
+			}
+		},
+		"practice": {
+			"caption": "Anuncios de su consulta",
+			"none": "Su consulta aún no ha publicado nada.",
+			"columns": {
+				"opening": "Anuncio",
+				"status": "Estado",
+				"answers": "Respuestas"
+			},
+			"until": "Visible hasta el {date}",
+			"public": "Visible también sin cuenta",
+			"pending": "{count, plural, =0 {Ninguna pendiente} one {# pendiente} many {# pendientes} other {# pendientes}}"
+		},
+		"newOpening": {
+			"metaTitle": "Publicar un anuncio",
+			"title": "Publicar un anuncio",
+			"lead": "Diga lo que busca su consulta. Gratis y sin comisión.",
+			"back": "Volver a los anuncios"
+		},
+		"form": {
+			"what": {
+				"heading": "Lo que busca",
+				"practitioner": "{name}, {occupation}",
+				"kind": "Tipo de anuncio",
+				"kindLocked": "Un anuncio publicado conserva su tipo.",
+				"site": "Lugar",
+				"siteInvalid": "Elija el lugar."
+			},
+			"when": {
+				"heading": "Cuándo",
+				"from": "Inicio",
+				"aMonth": "A partir de un mes",
+				"aDate": "A partir de una fecha",
+				"month": "Mes",
+				"monthRequired": "Elija un mes.",
+				"date": "Fecha",
+				"dateRequired": "Elija una fecha.",
+				"days": "Días por semana",
+				"daysHint": "Opcional. Medio día cuenta como 0,5.",
+				"daysInvalid": "Introduzca un número de 0,5 a 7, por medios días."
+			},
+			"cost": {
+				"heading": "Lo que pide su consulta",
+				"hint": "Opcional, uno de los dos como máximo. Se muestra como lo indicado por su consulta: Apercura no lo comprueba ni lo comenta.",
+				"monthly": "Importe al mes (€)",
+				"monthlyInvalid": "Introduzca un importe en euros, {max, number} como máximo.",
+				"percent": "Parte de los honorarios para la consulta (%)",
+				"percentInvalid": "Introduzca un porcentaje de 0 a 100, con dos decimales como máximo.",
+				"onlyOne": "Indique un importe o una parte, no ambos."
+			},
+			"about": {
+				"heading": "La consulta",
+				"hint": "Opcional. Lo que ayuda a un colega a decidirse.",
+				"description": "Descripción",
+				"descriptionHint": "El equipo, el material, su forma de trabajar. Nunca datos de pacientes.",
+				"successionHint": "El local, el equipo, cómo podría hacerse el traspaso. Sin precio y nunca datos de pacientes.",
+				"software": "Programa utilizado",
+				"softwareHint": "Solo el nombre del programa.",
+				"secretariat": "Secretaría",
+				"homeVisits": "Visitas a domicilio",
+				"unknown": "Sin indicar",
+				"yes": "Sí",
+				"no": "No"
+			},
+			"who": {
+				"heading": "Quién ve este anuncio",
+				"members": "Los médicos, dentistas, matronas, enfermeros y fisioterapeutas con la página verificada, una vez conectados.",
+				"showName": "Mostrar mi nombre, mi página y mi dirección",
+				"showNameHint": "Si no, solo se muestran su profesión, su localidad y los datos anteriores. En una localidad pequeña, eso puede bastar para reconocerle.",
+				"public": "Visible también para personas sin cuenta",
+				"publicHint": "El anuncio aparece entonces en una página pública, que los buscadores muestran. Sus pacientes pueden leerlo antes de que usted se lo haya dicho.",
+				"publicNoName": "Su nombre, su página y su dirección no figuran allí: solo los ven los profesionales conectados."
+			},
+			"textInvalid": "Solo texto simple, dentro de la longitud permitida.",
+			"publish": "Publicar el anuncio",
+			"draft": "Guardar como borrador",
+			"publishHint": "Visible durante 90 días. Una semana antes del final le preguntamos si sigue vigente: una pulsación lo prolonga 90 días más.",
+			"save": "Guardar los cambios",
+			"saving": "Guardando",
+			"close": "Cerrar sin guardar"
+		},
+		"opening": {
+			"metaTitle": "Anuncio",
+			"practiceLead": "Un anuncio de su consulta.",
+			"readerLead": "Publicado por otra consulta.",
+			"stateLabel": "Estado del anuncio",
+			"state": {
+				"draft": "Solo lo ve su consulta.",
+				"published": "Visible hasta el {date}, salvo que confirme que sigue vigente.",
+				"expired": "Ya no se muestra: nadie lo ha confirmado en 90 días. Confírmelo para mostrarlo de nuevo.",
+				"filled": "Ha encontrado a alguien. El anuncio está cerrado.",
+				"withdrawn": "El anuncio está cerrado."
+			},
+			"readers": {
+				"members": "Visible solo para profesionales conectados con la página verificada.",
+				"public": "Visible también para personas sin cuenta, incluidos los pacientes.",
+				"page": "Ver la página pública",
+				"anonymous": "No se muestran su nombre, su página ni su dirección."
+			},
+			"pageNotEligible": "La página de su consulta no permite anuncios por ahora: este no se muestra y no se puede modificar.",
+			"savedNotPublished": "El borrador está guardado, pero no se ha podido publicar. Revíselo y publíquelo de nuevo.",
+			"saved": "Los cambios están guardados.",
+			"publish": "Publicar el anuncio",
+			"publishing": "Publicando",
+			"published": "El anuncio está publicado.",
+			"confirm": "Sigue vigente",
+			"confirming": "Confirmando",
+			"confirmed": "Confirmado: el anuncio se muestra 90 días más.",
+			"edit": "Modificar",
+			"fill": {
+				"action": "Marcar como cubierto",
+				"title": "¿Marcar este anuncio como cubierto?",
+				"done": "El anuncio está marcado como cubierto."
+			},
+			"withdraw": {
+				"action": "Retirar el anuncio",
+				"title": "¿Retirar este anuncio?",
+				"done": "El anuncio está retirado."
+			},
+			"endBody": "Deja de mostrarse y las respuestas pendientes se cierran: se avisa a las personas afectadas. No se puede deshacer. Los contactos que haya aceptado siguen en esta página durante 30 días."
+		},
+		"facts": {
+			"heading": "El anuncio",
+			"withheld": "Esta consulta ha elegido no indicar su nombre. Puede responderle: si acepta el contacto, cada parte ve el correo electrónico de la otra.",
+			"missing": "Sin indicar: {labels}.",
+			"practitioner": "Profesional",
+			"occupation": "Profesión",
+			"place": "Lugar",
+			"available": "Inicio",
+			"days": "Días",
+			"cost": "Pide",
+			"costNote": "Según lo indica la consulta. Apercura no lo comprueba.",
+			"software": "Programa",
+			"secretariat": "Secretaría",
+			"homeVisits": "Visitas a domicilio",
+			"yes": "Sí",
+			"no": "No"
+		},
+		"received": {
+			"heading": "Respuestas",
+			"none": "Todavía no hay respuestas.",
+			"email": "Correo electrónico:",
+			"accept": "Aceptar el contacto",
+			"acceptLabel": "Aceptar el contacto con {name}",
+			"decline": "Rechazar",
+			"declineLabel": "Rechazar a {name}",
+			"accepted": "{name} y usted ven ahora el correo electrónico del otro.",
+			"declined": "La respuesta de {name} se ha rechazado.",
+			"assistantNote": "El titular o un profesional de la consulta acepta el contacto.",
+			"acceptDialog": {
+				"title": "¿Aceptar el contacto con {name}?",
+				"body": "Cada uno ve el correo electrónico del otro. No compromete a nadie y el anuncio sigue abierto.",
+				"confirm": "Aceptar el contacto"
+			},
+			"declineDialog": {
+				"title": "¿Rechazar la respuesta de {name}?",
+				"body": "Se avisa a la persona, sin motivo. No se puede deshacer.",
+				"confirm": "Rechazar la respuesta"
+			}
+		},
+		"answer": {
+			"heading": "Su respuesta",
+			"message": "Mensaje",
+			"messageHint": "Quién es, qué busca, cuándo podría empezar. Nunca datos de pacientes.",
+			"messageInvalid": "Escriba un mensaje, en texto simple.",
+			"shared": "La consulta recibe su nombre, su página pública y este mensaje. Solo ve su correo electrónico si acepta el contacto. Puede responder a un anuncio una sola vez.",
+			"submit": "Enviar la respuesta",
+			"sending": "Enviando",
+			"sent": "Su respuesta está enviada.",
+			"email": "Escribir a la consulta:",
+			"closed": "Este anuncio ya no admite respuestas.",
+			"refusal": {
+				"own_practice": "Este anuncio es de su propia consulta.",
+				"profession": "Este anuncio es para profesionales de la misma profesión."
+			},
+			"state": {
+				"pending": "La consulta tiene su mensaje.",
+				"accepted": "La consulta acepta el contacto.",
+				"declined": "La consulta ha rechazado su respuesta.",
+				"withdrawn": "Ha retirado su respuesta y el texto está borrado.",
+				"closed": "El anuncio se cerró antes de que la consulta le respondiera."
+			},
+			"withdraw": "Retirar su respuesta",
+			"withdrawing": "Retirando",
+			"withdrawn": "Su respuesta está retirada y el texto está borrado.",
+			"withdrawDialog": {
+				"title": "¿Retirar su respuesta?",
+				"body": "El texto se borra y la consulta deja de ver su nombre y su dirección. No podrá volver a responder a este anuncio.",
+				"confirm": "Retirar la respuesta"
+			}
+		}
+	},
+	"OpeningRules": {
+		"heading": "El contrato que sigue",
+		"disclaimer": "A título informativo, por comprobar en los textos oficiales. No es asesoramiento jurídico, y Apercura no redacta aquí ningún contrato.",
+		"sources": {
+			"code": "Code de la santé publique, {articles}",
+			"collaborationLaw": "Ley n.º 2005-882, de 2 de agosto de 2005, artículo 18"
+		},
+		"rules": {
+			"writtenAndSent": "El contrato se hace por escrito y se comunica al consejo departamental del Colegio (Ordre).",
+			"sent": "El contrato se comunica al consejo departamental del Colegio (Ordre).",
+			"collaborationTerms": "Bajo pena de nulidad, el contrato de colaboración se hace por escrito e indica su duración, la remuneración, las condiciones de ejercicio, incluida la atención a pacientes propios, las condiciones de ruptura y la suspensión por un permiso parental."
+		}
+	},
+	"OpeningsPage": {
+		"metaTitle": "Consultas por traspasar y colaboraciones · Apercura",
+		"metaDescription": "Consultas por traspasar, colaboraciones, asociaciones y locales para compartir entre profesionales de la salud en Francia, publicados gratis por ellos.",
+		"title": "Consultas por traspasar y colaboraciones",
+		"lead": "Lo que buscan médicos, dentistas, matronas, enfermeros y fisioterapeutas en Francia, cuando su consulta ha decidido decirlo a todos.",
+		"order": "Por tipo y por departamento, los más recientes primero. Nadie paga por aparecer aquí.",
+		"orderLatest": "Los {count, number} últimos anuncios, por tipo y por departamento, los más recientes primero. Nadie paga por aparecer aquí.",
+		"none": "Por ahora no se muestra aquí ningún anuncio.",
+		"kinds": {
+			"collaboration": "Colaboraciones",
+			"assistant": "Asistencias liberales",
+			"association": "Asociaciones",
+			"succession": "Consultas por traspasar",
+			"premises": "Locales para compartir o alquilar"
+		},
+		"department": "{name} ({code})",
+		"noDepartment": "Lugar sin precisar",
+		"item": "{occupation}, {town}",
+		"cost": "{cost}, según indica la consulta",
+		"software": "Programa: {name}",
+		"secretariat": "{answer, select, true {Con secretaría} other {Sin secretaría}}",
+		"homeVisits": "{answer, select, true {Visitas a domicilio} other {Sin visitas a domicilio}}",
+		"answer": {
+			"heading": "Responder o publicar",
+			"body": "Se responde y se publica desde una página verificada de una de estas cinco profesiones. Es gratis, y el correo electrónico de la consulta solo se da una vez aceptado el contacto.",
+			"claim": "Encontrar y reclamar su página",
+			"open": "Su página ya está verificada: abrir los anuncios"
 		}
 	}
 }

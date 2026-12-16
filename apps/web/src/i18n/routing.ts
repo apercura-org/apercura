@@ -714,6 +714,9 @@ export const routing = defineRouting({
 		"/pro/remplacements/engagements/[id]/contrat": "/pro/remplacements/engagements/[id]/contrat",
 		"/pro/remplacements/engagements/[id]/passation":
 			"/pro/remplacements/engagements/[id]/passation",
+		"/pro/collaborations": "/pro/collaborations",
+		"/pro/collaborations/nouvelle": "/pro/collaborations/nouvelle",
+		"/pro/collaborations/[id]": "/pro/collaborations/[id]",
 		"/pro/invitation/[id]": "/pro/invitation/[id]",
 		"/pro/admin/revendications": "/pro/admin/revendications",
 		"/pro/admin/revendications/[id]": "/pro/admin/revendications/[id]",
@@ -832,6 +835,14 @@ export const routing = defineRouting({
 			de: "/auf-ihrer-website",
 			es: "/en-su-sitio-web",
 			it: "/sul-suo-sito",
+		},
+		// The openings everyone may read (FEATURE_OPENINGS): France's professions, France's page only.
+		"/remplacement/cabinets-a-reprendre": {
+			fr: "/remplacement/cabinets-a-reprendre",
+			en: "/locum/practices-to-take-over",
+			de: "/praxisvertretung/praxisuebernahmen",
+			es: "/sustitucion/consultas-por-traspasar",
+			it: "/sostituzione/studi-da-rilevare",
 		},
 		"/remplacement/contrat": {
 			fr: "/remplacement/contrat",

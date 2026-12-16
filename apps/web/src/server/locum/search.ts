@@ -27,7 +27,7 @@ import { type ActiveLocum, requireLocum } from "./profile";
  */
 
 /** Condition on alias `m`: its site is still a visible place of its practitioner. */
-const siteStillOffered = sql`exists (
+export const siteStillOffered = sql`exists (
 	select 1 from directory.activities a join directory.sites x on x.id = a.site_id
 	where a.practitioner_id = m.practitioner_id and a.site_id = m.site_id
 		and a.removed_at is null and not a.hidden and x.removed_at is null

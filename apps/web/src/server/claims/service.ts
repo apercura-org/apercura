@@ -49,6 +49,8 @@ import {
 import { endHandover } from "../locum/handover/ending";
 import { eraseLocumProfile } from "../locum/lifecycle";
 import { notify } from "../notifications/notify";
+import { eraseOpeningAnswers } from "../openings/lifecycle";
+import { withdrawOpenings } from "../openings/openings";
 import { practitionerWhere } from "../practitioner-ref";
 import {
 	documentPurgeDate,
@@ -747,6 +749,7 @@ async function approveInTx(
 				cause: "page_transferred",
 				nowMs: now.getTime(),
 			}));
+			await eraseOpeningAnswers(tx, incumbent.userId);
 			// They agreed to the structures that show this page: its rightful owner answers anew.
 			await deleteStructureLinks(tx, practitioner.id);
 		}
@@ -762,6 +765,8 @@ async function approveInTx(
 		// Nor through a replacement they agreed on: the new owner hands over again if they want to.
 		const ended = await endHandover(tx, { organizationId }, "closed");
 		namedOn.push(...ended.practitionerIds);
+		// What they looked for under this name is not the new owner's word.
+		await withdrawOpenings(tx, organizationId, now.getTime());
 		// Their web site names them as its publisher: it is theirs, not the page's.
 		await tx.delete(practiceSites).where(eq(practiceSites.practitionerId, practitioner.id));
 	} else {

@@ -550,7 +550,7 @@ async function locumContacts(db: Executor, profileId: string | null): Promise<Co
 }
 
 /** The practice's owner: the account that answers for it. */
-async function practiceContacts(
+export async function practiceContacts(
 	db: Executor,
 	organizationId: string | null,
 ): Promise<Contacts | null> {

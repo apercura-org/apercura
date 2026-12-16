@@ -10,6 +10,7 @@ import { purgeClaimDocuments } from "../claims/service";
 import { runQueuedLandingRefresh } from "../gdpr/minimise";
 import { runLocumJob } from "../locum/lifecycle";
 import { type NotificationsJobOptions, runNotifications } from "../notifications/job";
+import { runOpeningsJob } from "../openings/lifecycle";
 import { purgeAuditLogs, purgeClosedRequests, purgePageViews } from "../retention";
 import { refreshAbsences } from "../schedule/job";
 import { refreshNewPatients } from "../schedule/new-patients-job";
@@ -430,6 +431,14 @@ export function locumJob(db: Database, nowMs: number) {
 }
 
 /**
+ * Openings of practices: those past their retention are deleted, whatever FEATURE_OPENINGS says;
+ * with the feature on, a practice is told a week before one stops being shown.
+ */
+export function openingsJob(db: Database, nowMs: number) {
+	return withAdvisoryLock(db, "jobs:openings", () => runOpeningsJob(db, nowMs));
+}
+
+/**
  * The waiting list: what time ends is deleted whatever FEATURE_WAITLIST says, then the people
  * waiting are told of the starts that came free.
  */
@@ -462,7 +471,7 @@ export function auditLogJob(db: Database) {
 /**
  * One `jobs:tick`: expirations, waiting list, reminders, outbox, notifications, closed practices,
  * absences, statements about new patients, external calendars, next free slots, purges, queued
- * listing counts, retention, replacements and expired rate-limit counters.
+ * listing counts, retention, replacements, openings and expired rate-limit counters.
  */
 export async function runTick(db: Database, options: TickOptions = {}) {
 	const now = options.nowMs ?? Date.now;
@@ -475,6 +484,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 	);
 	// Before the notifications: what the matching has to tell leaves in the same tick.
 	const locum = await locumJob(db, now());
+	const openings = await openingsJob(db, now());
 	const notifications = await notificationsJob(db, {
 		now,
 		...(options.transport ? { transport: options.transport } : {}),
@@ -520,6 +530,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 		requests,
 		pageViews,
 		locum,
+		openings,
 		adminAlerts,
 		rateLimits,
 		auditLog,

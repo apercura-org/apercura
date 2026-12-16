@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { locumEnabled } from "~/server/locum/config";
+import { openingsEnabled } from "~/server/openings/config";
 
 /**
  * What the practitioner space can be notified of. A module adds a kind here, its messages under
@@ -113,6 +114,15 @@ export const NOTIFICATION_KINDS = {
 	locum_contract_signed: define({ topic: "locum", params: z.strictObject(replacement) }),
 	/** To a side that has not said it sent the contract to its council. */
 	locum_contract_council: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To the practice: someone answered one of its openings. Not who, nor to which. */
+	opening_answer_received: define({ topic: "locum", params: z.strictObject({}) }),
+	/** To who answered: the practice accepts the contact, the page shows its address. */
+	opening_answer_accepted: define({ topic: "locum", params: z.strictObject({}) }),
+	opening_answer_declined: define({ topic: "locum", params: z.strictObject({}) }),
+	/** To those whose answer was waiting: the opening is filled or withdrawn. */
+	opening_closed: define({ topic: "locum", params: z.strictObject({}) }),
+	/** To the practice: an opening stops being shown in a week unless confirmed. */
+	opening_expiring: define({ topic: "locum", params: z.strictObject({}) }),
 } as const;
 
 export type NotificationKind = keyof typeof NOTIFICATION_KINDS;
@@ -126,7 +136,9 @@ export function isNotificationKind(value: string): value is NotificationKind {
 
 /** Topics the settings offer: none that a module switched off would never send about. */
 export function offeredTopics(): NotificationTopic[] {
-	return NOTIFICATION_TOPICS.filter((topic) => topic !== "locum" || locumEnabled());
+	return NOTIFICATION_TOPICS.filter(
+		(topic) => topic !== "locum" || locumEnabled() || openingsEnabled(),
+	);
 }
 
 export interface Channels {

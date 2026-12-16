@@ -292,6 +292,8 @@ describe.skipIf(!url)("database roles (database)", () => {
 			"mission_days",
 			"mission_matches",
 			"missions",
+			"opening_answers",
+			"openings",
 			"profiles",
 			"proposals",
 			"statement_days",

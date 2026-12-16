@@ -4,7 +4,8 @@ A practice that needs a replacement publishes a mission; a practitioner who take
 applies, or is asked directly; once one side has accepted the other, both get an engagement with the
 agreed terms. They may sign a [contract](#contracts), then settle the fees with
 [statements](#statements). This page describes the model.
-What comes next is in the [roadmap](../ROADMAP.md#locum-marketplace).
+What comes next is in the [roadmap](../ROADMAP.md#locum-marketplace). Collaborations and successions
+are a module of their own: [openings.md](./openings.md).
 
 - **Off by default**: `FEATURE_LOCUM=true` turns it on ([configuration](./configuration.md)). Off,
   the pages answer 404, the procedures `NOT_FOUND`, and nothing links to them. The cleanup below

@@ -862,6 +862,10 @@ physiotherapists), behind `FEATURE_LOCUM`, off by default. How it works: [docs/l
   practitioner's page and in online booking, a temporary access to their agenda, the appointments
   already taken, and the practice's notes. Students who hold a replacement licence, once an
   administrator has checked it with the council that issued it.
+- **Next to it**, behind a flag of its own (`FEATURE_OPENINGS`), off by default: collaborations,
+  assistants, associations, practices to take over and rooms to share, between the same five
+  professions ([how](docs/openings.md)). A practice may leave its name out of a succession. Not
+  planned: the price of a list of patients, any valuation, and drawing up the contract.
 - **Remaining**: countries other than France.
 
 ### Scope

@@ -4,6 +4,7 @@ import {
 	AUDIT_LOG_RETENTION,
 	CONTACT_REQUEST_RETENTION,
 	LOCUM_RETENTION,
+	OPENINGS_RETENTION,
 	PAGE_VIEW_RETENTION,
 	REMOVAL_REQUEST_RETENTION,
 	REPORT_RETENTION,
@@ -19,6 +20,7 @@ describe("retention periods", () => {
 		expect(retentionMonths(PAGE_VIEW_RETENTION, {})).toBe(13);
 		expect(retentionMonths(ADMIN_ALERT_INTERVAL, {})).toBe(15);
 		expect(retentionMonths(LOCUM_RETENTION, {})).toBe(24);
+		expect(retentionMonths(OPENINGS_RETENTION, {})).toBe(12);
 	});
 
 	it("keeps replacements between 6 and 120 months", () => {

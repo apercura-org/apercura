@@ -70,6 +70,8 @@ const PROD_ENV = {
 	// own with the feature off).
 	FEATURE_LOCUM: "true",
 	FEATURE_LOCUM_CONTRACTS: "true",
+	// Collaborations and successions (openings.spec.ts, the same way).
+	FEATURE_OPENINGS: "true",
 	...PSC,
 	...E2E_BOOKING_ENV,
 };

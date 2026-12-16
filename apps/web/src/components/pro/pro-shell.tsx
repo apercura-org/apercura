@@ -14,6 +14,7 @@ import { hasLicence } from "~/server/locum/licences";
 import { locumPractice } from "~/server/locum/practice";
 import { notificationsOffered } from "~/server/notifications/config";
 import { unreadCount } from "~/server/notifications/inbox";
+import { openingsPractice } from "~/server/openings/practice";
 import { practiceSitesOffered } from "~/server/practice-site/config";
 import { getProContext } from "~/server/pro-context";
 import { structuresOffered } from "~/server/structures/config";
@@ -77,6 +78,9 @@ export async function ProShell({
 			: []),
 		...(licence || (context && locumPractice(context.practices))
 			? [{ href: PRO_ROUTES.locum, label: t("app.nav.locum") }]
+			: []),
+		...(context && openingsPractice(context.practices)
+			? [{ href: PRO_ROUTES.openings, label: t("app.nav.openings") }]
 			: []),
 		...(context && context.pages.length > 0
 			? [
