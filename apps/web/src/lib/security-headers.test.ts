@@ -149,6 +149,7 @@ describe("framing by other sites", () => {
 		`/${prefix}/widget/praticien/${slug}`,
 		`/${prefix}/widget/commune/75-paris`,
 		`/${prefix}/widget/commune/69-rhone/lyon`,
+		`/${prefix}/widget/territoire/pays-exemple`,
 	]);
 	const others = [
 		"/",

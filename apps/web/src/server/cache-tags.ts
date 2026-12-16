@@ -48,6 +48,8 @@ export const cacheTags = {
 	 * new patients goes. The import never sends it.
 	 */
 	schedule: (practitionerId: number) => `${SCHEDULE_TAG_PREFIX}${practitionerId}`,
+	/** The facts of a territory's page: the app expires it when an administrator changes its places. */
+	territory: (id: string) => `territory:${id}`,
 	/**
 	 * Every sitemap query: expired when the app changes what is indexable, and sent by the
 	 * import with any change.

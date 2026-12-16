@@ -318,6 +318,15 @@ const serverFields = z.object({
 		.default("false")
 		.transform((value) => value === "true" || value === "1"),
 	/**
+	 * Pages of territories (France, docs/territories.md): a department, an intercommunal body or a
+	 * CPTS pays for the page of its area. Off by default: the pages answer 404 and the procedures
+	 * NOT_FOUND.
+	 */
+	FEATURE_TERRITORIES: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
 	 * Waiting list of online booking, a switch of each calendar (docs/self-hosting.md). Off by
 	 * default: nothing is offered nor sent; the clean-up of existing entries runs either way.
 	 */

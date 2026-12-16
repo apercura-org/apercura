@@ -108,7 +108,8 @@ export const API_CONTENT_SECURITY_POLICY =
  * The frames' paths below a locale prefix, for well-formed slugs and nothing below them: a
  * practitioner's card, and a town's list (`{department}` or `{department}/{town}`).
  */
-const WIDGET_PATH = "/widget/(?:praticien/[a-z0-9-]+|commune/[a-z0-9-]+(?:/[a-z0-9-]+)?)";
+const WIDGET_PATH =
+	"/widget/(?:praticien/[a-z0-9-]+|commune/[a-z0-9-]+(?:/[a-z0-9-]+)?|territoire/[a-z0-9-]+)";
 
 const prefixGroup = (prefixes: readonly string[]) =>
 	`(?:${prefixes.map((segment) => segment.replace(/[^A-Za-z-]/g, "")).join("|")})`;

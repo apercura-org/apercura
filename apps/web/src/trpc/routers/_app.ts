@@ -26,6 +26,7 @@ import { smsRouter } from "./sms";
 import { statsRouter } from "./stats";
 import { structuresRouter } from "./structures";
 import { teamRouter } from "./team";
+import { territoriesRouter } from "./territories";
 
 export const appRouter = createTRPCRouter({
 	health: healthRouter,
@@ -54,6 +55,7 @@ export const appRouter = createTRPCRouter({
 	proApi: proApiRouter,
 	billing: billingRouter,
 	newPatientAlerts: newPatientAlertsRouter,
+	territories: territoriesRouter,
 	admin: adminRouter,
 });
 

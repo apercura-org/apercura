@@ -1,7 +1,7 @@
 import "server-only";
 import type { OpeningKind } from "@apercura/core/openings";
 import type { Database } from "@apercura/db";
-import { sql } from "drizzle-orm";
+import { type SQL, sql } from "drizzle-orm";
 import { OPENING_LIMITS } from "./config";
 import { offered } from "./openings";
 
@@ -9,9 +9,9 @@ import { offered } from "./openings";
  * The openings whose practice asked for people without an account to read them, the latest
  * published first. The name, the page and the address are selected for a succession whose practice
  * turned them on, and for nothing else: members read whose the other openings are, the public does
- * not.
+ * not. `within` narrows them to an area, a condition on `s`, the opening's place.
  */
-export async function publicOpenings(db: Database, nowMs: number) {
+export async function publicOpenings(db: Database, nowMs: number, within: SQL = sql`true`) {
 	const rows = await db.execute<{
 		id: string;
 		kind: OpeningKind;
@@ -44,7 +44,7 @@ export async function publicOpenings(db: Database, nowMs: number) {
 		left join directory.places pl on pl.id = s.place_id
 		left join directory.places d on d.country = p.country and d.kind = 'department'
 			and d.code = pl.department_code
-		where m.is_public and ${offered(nowMs)}
+		where m.is_public and ${offered(nowMs)} and ${within}
 		order by m.published_at desc, m.id desc
 		limit ${OPENING_LIMITS.publicPage}
 	`);

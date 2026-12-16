@@ -25,6 +25,7 @@ import { ORGANIZATION_ROLES, type OrganizationRole } from "~/server/auth/access"
 import { requireProAccess } from "~/server/auth/guard";
 import { locumEnabled } from "~/server/locum/config";
 import { getProContext } from "~/server/pro-context";
+import { TERRITORY_ROLE } from "~/server/territories/config";
 import { caller } from "~/trpc/server";
 
 // Personal, per-request pages: they read the session and may redirect, so they
@@ -49,7 +50,10 @@ async function Home({ locale }: { locale: Locale }) {
 	const tClaim = await getTranslations({ locale, namespace: "Claim" });
 	const tTeam = await getTranslations({ locale, namespace: "Team" });
 	const labels = await getTaxonomyLabels(locale);
-	const memberships = await caller.account.memberships();
+	// Who writes a territory's page is no member of a practice: its page is in the menu.
+	const memberships = (await caller.account.memberships()).filter(
+		(item) => item.role !== TERRITORY_ROLE,
+	);
 	const invitations = await caller.team.mine();
 	const claims = await caller.claims.mine();
 	const liveClaims = claims.filter(

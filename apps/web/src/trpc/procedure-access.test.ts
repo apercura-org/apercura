@@ -299,6 +299,22 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"openings.ofPractice.decline": LOCUM_WRITE,
 	// It gives the practice's e-mail address away: never an assistant.
 	"openings.ofPractice.accept": LOCUM_ENGAGE,
+	// Territories: their editors (the membership is checked by the router), then an administrator.
+	"territories.mine": MFA,
+	"territories.get": MFA,
+	"territories.figures": MFA,
+	"territories.save": MFA,
+	"territories.removeLogo": MFA,
+	"territories.submit": MFA,
+	"territories.adminList": ADMIN,
+	"territories.adminGet": ADMIN,
+	"territories.create": ADMIN,
+	"territories.update": ADMIN,
+	"territories.setOnline": ADMIN,
+	"territories.addEditor": ADMIN,
+	"territories.removeEditor": ADMIN,
+	"territories.approve": ADMIN,
+	"territories.refuse": ADMIN,
 	// Statements of fees: the same procedures for the locum, then for a member of the practice.
 	"locum.statements.mine.ofEngagement": MFA,
 	"locum.statements.mine.get": MFA,

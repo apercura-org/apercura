@@ -733,6 +733,9 @@ export const routing = defineRouting({
 		"/pro/admin/chiffres": "/pro/admin/chiffres",
 		"/pro/admin/demandes-api": "/pro/admin/demandes-api",
 		"/pro/admin/opposition-demarchage": "/pro/admin/opposition-demarchage",
+		"/pro/admin/territoires": "/pro/admin/territoires",
+		"/pro/admin/territoires/[id]": "/pro/admin/territoires/[id]",
+		"/pro/territoire": "/pro/territoire",
 		"/_ui": "/_ui",
 		// Manage an appointment from the email link (token in the fragment, never indexed).
 		"/rdv": "/rdv",
@@ -855,6 +858,14 @@ export const routing = defineRouting({
 			de: "/praxisvertretung/praxisuebernahmen",
 			es: "/sustitucion/consultas-por-traspasar",
 			it: "/sostituzione/studi-da-rilevare",
+		},
+		// A territory's page (FEATURE_TERRITORIES): France's departments and towns, France's page only.
+		"/remplacement/territoires/[slug]": {
+			fr: "/remplacement/territoires/[slug]",
+			en: "/locum/territories/[slug]",
+			de: "/praxisvertretung/gebiete/[slug]",
+			es: "/sustitucion/territorios/[slug]",
+			it: "/sostituzione/territori/[slug]",
 		},
 		"/remplacement/contrat": {
 			fr: "/remplacement/contrat",

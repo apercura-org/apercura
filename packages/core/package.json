@@ -28,6 +28,7 @@
 		"./sms": "./src/sms/index.ts",
 		"./sms/mobile": "./src/sms/mobile.ts",
 		"./taxonomy": "./src/taxonomy/index.ts",
+		"./territories": "./src/territories/index.ts",
 		"./time": "./src/time/index.ts"
 	},
 	"scripts": {

@@ -49,6 +49,8 @@ import { isSwitchedOffGuide, pageWithModules } from "./server/public-modules";
 import { SEARCH_CHECKED_HEADER, searchRedirect } from "./server/search-redirect";
 import { timed, withServerTiming } from "./server/server-timing";
 import { structuresOffered } from "./server/structures/config";
+import { territoriesOffered } from "./server/territories/config";
+import { missingTerritoryPage } from "./server/territories/routes";
 
 const intl = createMiddleware(routing);
 
@@ -319,6 +321,15 @@ async function dutyAnswer(pathname: string): Promise<DutyRouteAnswer | null> {
 	}
 }
 
+/** The locale of a territory's page that is not online, for its 404; null when the lookup fails. */
+async function territoryNotFound(pathname: string): Promise<Locale | null> {
+	try {
+		return await missingTerritoryPage(pathname);
+	} catch {
+		return null;
+	}
+}
+
 /**
  * The public pages' Cache-Control on a page about to render (not on redirects). `dutyGuide`: a
  * guide page of on-duty pharmacies, cached as the listings are (`dutyRouteAnswer`).
@@ -385,6 +396,9 @@ const BILLING_PAGE = /^\/[^/]+\/pro\/facturation(?:\/|$)/;
 /** The alerts about new patients: the same path in every locale. */
 const NEW_PATIENT_ALERT_PAGES = /^\/[^/]+\/alerte-nouveaux-patients(?:\/|$)/;
 
+/** Where a territory writes its page and an administrator sets it up: the same path in every locale. */
+const TERRITORY_PRO_PAGES = /^\/[^/]+\/pro\/(?:territoire|admin\/territoires)(?:\/|$)/;
+
 /**
  * A page of a module that is switched off (or not offered in the locale's market), or the guide
  * that explains one (`isSwitchedOffGuide`): its address is that of a page that does not exist, a
@@ -404,6 +418,7 @@ function switchedOffPage(request: NextRequest): NextResponse | null {
 		(MESSAGING_PAGES.test(pathname) && !messagingEnabled()) ||
 		(PATIENT_MESSAGE_PAGES.test(pathname) && !patientMessagesOffered(locale)) ||
 		(STRUCTURE_PAGES.test(pathname) && !structuresOffered(locale)) ||
+		(TERRITORY_PRO_PAGES.test(pathname) && !territoriesOffered(locale)) ||
 		(PRO_API_PAGES.has(pathname) && !proApiPageEnabled()) ||
 		(PRO_API_ADMIN_PAGES.test(pathname) && !proApiAdminEnabled()) ||
 		(BILLING_PAGE.test(pathname) && !billingOffered(locale)) ||
@@ -488,7 +503,8 @@ const LOCALE_PREFIX = new RegExp(`^/(?:${LOCALE_SEGMENTS.join("|")})(?:/|$)`, "i
  * 6b. Pages of on-duty pharmacies: their 404 (`notFoundPath`) and 308 decided here, as
  *    they render for each request (`dutyRouteAnswer`). So is the 404 of the notifications' pages
  *    and of the practice site's editor where there are none (`hiddenNotificationsPage`,
- *    `hiddenPracticeSitePage`).
+ *    `hiddenPracticeSitePage`), and of a territory's page that is not online
+ *    (`missingTerritoryPage`).
  * 6c. The pages of a module that is switched off: a 404 (`switchedOffPage`).
  * 6d. France's static pages that speak of a module (its tools, the privacy notice, the terms, the
  *    guides): served from their copy for the modules switched on (`pageWithModules`).
@@ -548,6 +564,12 @@ export default async function proxy(request: NextRequest) {
 		// At the address asked.
 		const target = request.nextUrl.clone();
 		target.pathname = notFoundPath(duty.locale);
+		return cacheable(request, secured(NextResponse.rewrite(target), policy));
+	}
+	const noTerritory = await territoryNotFound(pathname);
+	if (noTerritory) {
+		const target = request.nextUrl.clone();
+		target.pathname = notFoundPath(noTerritory);
 		return cacheable(request, secured(NextResponse.rewrite(target), policy));
 	}
 	const hidden = hiddenNotificationsPage(pathname) ?? hiddenPracticeSitePage(pathname);

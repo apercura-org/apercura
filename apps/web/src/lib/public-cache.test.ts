@@ -70,6 +70,16 @@ describe("public page Cache-Control", () => {
 		}
 	});
 
+	it("keeps a territory's page and its frame a minute, never stale", () => {
+		for (const path of [
+			"/fr/remplacement/territoires/pays-exemple",
+			"/fr-en/locum/territories/pays-exemple",
+			"/fr/widget/territoire/pays-exemple",
+		]) {
+			expect(page(path), path).toBe(DUTY_PAGE_CACHE_CONTROL);
+		}
+	});
+
 	it("keeps a guide page of on-duty pharmacies as a listing (no rota read there)", () => {
 		for (const path of ["/fr/pharmacie-de-garde/69-rhone/lyon", "/at/apotheken-notdienst"]) {
 			expect(publicPageCacheControl({ method: "GET", pathname: path }, undefined, true), path).toBe(

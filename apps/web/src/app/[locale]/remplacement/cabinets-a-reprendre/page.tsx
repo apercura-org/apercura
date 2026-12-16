@@ -2,19 +2,17 @@ import { OPENING_KINDS } from "@apercura/core/openings";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageFrame, PageSection } from "~/components/page-frame";
 import { PageGraph } from "~/components/page-graph";
+import { PublicOpeningItem } from "~/components/public-opening-item";
 import { PublicPage } from "~/components/public-page";
 import { PublicTools } from "~/components/public-tools";
 import { TextLink } from "~/components/text-link";
 import { Trail, type TrailItem } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
 import { getPathname } from "~/i18n/navigation";
-import type { Locale } from "~/i18n/routing";
 import { localeOf } from "~/lib/institutional";
-import { locumLabels } from "~/lib/locum-labels";
-import { openingText } from "~/lib/opening-text";
 import { OPENINGS_PAGE_PATH } from "~/lib/openings-page-path";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { rhythm, standaloneLink } from "~/lib/rhythm";
@@ -107,7 +105,7 @@ export default async function PublicOpeningsPage({ params }: Props) {
 									</h3>
 									<ul className="flex flex-col gap-6">
 										{found.map((opening) => (
-											<OpeningItem key={opening.id} locale={locale} opening={opening} />
+											<PublicOpeningItem key={opening.id} locale={locale} opening={opening} />
 										))}
 									</ul>
 								</div>
@@ -139,54 +137,5 @@ export default async function PublicOpeningsPage({ params }: Props) {
 				<PublicTools locale={locale} current={OPENINGS_PAGE_PATH} modules={publicModules()} />
 			</PageFrame>
 		</PublicPage>
-	);
-}
-
-async function OpeningItem({ locale, opening }: { locale: Locale; opening: PublicOpening }) {
-	const t = await getTranslations({ locale, namespace: "OpeningsPage" });
-	const text = openingText(
-		await getTranslations({ locale, namespace: "Openings.common" }),
-		await getFormatter({ locale }),
-		await locumLabels(locale),
-	);
-	const { practitioner, town } = opening;
-	const cost = text.cost(opening);
-	const facts = [
-		text.available(opening.available),
-		opening.daysPerWeek === null ? null : text.days(opening.daysPerWeek),
-		cost ? t("cost", { cost }) : null,
-		opening.software ? t("software", { name: opening.software }) : null,
-		opening.secretariat === null ? null : t("secretariat", { answer: String(opening.secretariat) }),
-		opening.homeVisits === null ? null : t("homeVisits", { answer: String(opening.homeVisits) }),
-	].filter((fact) => fact !== null);
-	const occupation = text.occupation(opening.listingSlug);
-	return (
-		<li className="flex max-w-[70ch] flex-col gap-2">
-			<h4 className="font-semibold text-body text-ink">
-				{town ? t("item", { occupation, town }) : occupation}
-			</h4>
-			{practitioner ? (
-				<p className="text-body text-ink">
-					<TextLink
-						href={getPathname({
-							href: { pathname: "/praticien/[slug]", params: { slug: practitioner.slug } },
-							locale,
-						})}
-						className={standaloneLink}
-					>
-						{practitioner.name}
-					</TextLink>
-					{practitioner.address ? <span className="block">{practitioner.address}</span> : null}
-				</p>
-			) : null}
-			<ul className="flex flex-wrap gap-x-6 gap-y-1 text-body text-ink">
-				{facts.map((fact) => (
-					<li key={fact}>{fact}</li>
-				))}
-			</ul>
-			{opening.description ? (
-				<p className="whitespace-pre-line break-words text-body text-ink">{opening.description}</p>
-			) : null}
-		</li>
 	);
 }

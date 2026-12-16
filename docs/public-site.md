@@ -176,6 +176,13 @@ only, at the same paths in every language, and while `FEATURE_PRO_API_PAGE` is o
 otherwise, and the sitemap leaves them out). Both are static; their forms need a script, for the proof of
 work, and say so without one: [pro-api.md](pro-api.md).
 
+### Territory pages
+
+`/fr/remplacement/territoires/{slug}` is the page a public body pays for, in France's market only and
+while `FEATURE_TERRITORIES` is on (the proxy answers 404 otherwise, and for a page that is not
+published). Rendered for each request, with no script of its own, and kept a minute by a shared
+cache. It changes no ranking. What it prints and who writes it: [territories.md](territories.md).
+
 ### Links between these tools
 
 France's practitioners' page (`/fr/pro`) and these three pages end with the same list (`PublicTools`):
