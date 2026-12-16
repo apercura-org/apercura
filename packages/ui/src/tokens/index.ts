@@ -62,16 +62,6 @@ export const paletteDarkHex = {
 } as const satisfies Record<PaletteToken, string>;
 
 /**
- * The logo's two inks, per theme. The logo files are fixed artwork (`docs/brand`, the favicon),
- * so they keep their own graphite rather than following the interface's text colour; the light
- * accent is the theme's accent seed.
- */
-export const brandInks = {
-	light: { ink: "#191d24", accent: "#0f6e63" },
-	dark: { ink: "#eceff2", accent: "#68bdb0" },
-} as const;
-
-/**
  * Map tints, on the page's grounds so a map reads as part of the page: the surface for land,
  * grey streets, muted water and parks, the page's ink for labels.
  */
@@ -119,6 +109,7 @@ export const mapPaletteDarkHex = Object.fromEntries(
 	Object.entries(mapPaletteDark).map(([name, value]) => [name, hex(value)]),
 ) as Record<keyof typeof mapPalette, string>;
 
+export { brandInks } from "./brand-inks";
 export {
 	composite,
 	contrastRatio,

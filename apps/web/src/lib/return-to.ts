@@ -11,7 +11,7 @@
  * invitation (an invited person creates their account first).
  */
 
-export const RETURN_PARAM = "suite";
+import { RETURN_PARAM } from "./return-param";
 
 export type ReturnTo =
 	| { pathname: "/pro/revendiquer"; query: { rpps: string } }

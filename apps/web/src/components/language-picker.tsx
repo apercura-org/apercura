@@ -1,6 +1,6 @@
 import { CheckIcon } from "@apercura/ui";
 import type { ReactNode } from "react";
-import type { Href } from "~/i18n/navigation";
+import { getPathname, type Href } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { HeaderMenu } from "./header-menu";
 import { HEADER_MENU_ITEM } from "./header-menu-item";
@@ -40,8 +40,7 @@ export function LanguagePicker({
 			{(Object.keys(names) as Locale[]).map((other) => (
 				<li key={other}>
 					<LocaleSwitchLink
-						href={href}
-						locale={other}
+						href={getPathname({ href, locale: other })}
 						keepHash={keepHash}
 						hrefLang={other}
 						lang={other}

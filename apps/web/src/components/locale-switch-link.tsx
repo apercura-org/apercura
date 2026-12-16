@@ -1,9 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { type ComponentProps, useCallback, useEffect, useState } from "react";
-import { type Href, Link } from "~/i18n/navigation";
-import type { Locale } from "~/i18n/routing";
-import { RETURN_PARAM } from "~/lib/return-to";
+import { RETURN_PARAM } from "~/lib/return-param";
 
 /**
  * Query parameters that carry the state of a page across a language switch:
@@ -31,20 +30,30 @@ function readState(keepHash: boolean): PageState {
 const sameState = (a: PageState, b: PageState) =>
 	a.hash === b.hash && JSON.stringify(a.query) === JSON.stringify(b.query);
 
-type LinkProps = Omit<ComponentProps<typeof Link>, "href" | "locale">;
+/** `href` with the page's state: its query parameters (over the link's own) and its fragment. */
+function withState(href: string, { query, hash }: PageState): string {
+	const [path = "", search] = href.split("?");
+	const params = new URLSearchParams(search);
+	for (const [key, value] of Object.entries(query ?? {})) params.set(key, value);
+	const merged = params.toString();
+	return `${path}${merged && `?${merged}`}${hash ?? ""}`;
+}
 
 /**
  * A link to the current page in another language. Rendered as the bare page
  * (the HTML stays cacheable); in the browser it adds the allowlisted query
  * parameters of the current URL and, with `keepHash`, its fragment (the
  * appointment token of `/rdv`, which never reaches the server).
+ *
+ * The header of every public page holds it: it takes the public path the
+ * server wrote (`getPathname`), as `~/i18n/navigation`'s `Link` would bring the
+ * whole route table and the markets' slugs to the browser.
  */
 export function LocaleSwitchLink({
 	href,
-	locale,
 	keepHash = false,
 	...props
-}: LinkProps & { href: Href; locale: Locale; keepHash?: boolean }) {
+}: Omit<ComponentProps<typeof Link>, "href"> & { href: string; keepHash?: boolean }) {
 	const [state, setState] = useState<PageState>(NO_STATE);
 	const sync = useCallback(() => {
 		const next = readState(keepHash);
@@ -61,24 +70,11 @@ export function LocaleSwitchLink({
 		};
 	}, [sync]);
 
-	const base = typeof href === "string" ? { pathname: href } : href;
-	// next-intl accepts the query of an href as an object or as a query string.
-	const baseQuery = "query" in base ? base.query : undefined;
-	const inherited =
-		typeof baseQuery === "string" ? Object.fromEntries(new URLSearchParams(baseQuery)) : baseQuery;
-	const target = {
-		...base,
-		...(state.query ? { query: { ...inherited, ...state.query } } : {}),
-		...(state.hash ? { hash: state.hash } : {}),
-	} as ComponentProps<typeof Link>["href"];
-
 	return (
 		<Link
 			{...props}
-			href={target}
-			locale={locale}
-			// next-intl never prefetches a link to another locale, and a language switch is rare:
-			// no prefetch for the current one either.
+			href={withState(href, state)}
+			// A language switch is rare: never prefetched.
 			prefetch={false}
 			// The URL can change without an event (a panel opened in place): read it again first.
 			onPointerEnter={sync}
