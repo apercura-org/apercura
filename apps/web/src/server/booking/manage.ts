@@ -393,6 +393,7 @@ export async function rescheduleManaged(
 				travelMin: row.travelMin,
 				nowMs,
 				excludeId: row.id,
+				place: { calendarId: row.calendarId, location: row.location, appointmentId: row.id },
 			});
 			await assertNotBusyElsewhere(tx, {
 				practitionerId: row.practitionerId,

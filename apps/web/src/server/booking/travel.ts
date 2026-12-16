@@ -1,5 +1,7 @@
+import { distanceConflict } from "@apercura/core/booking";
 import { sql } from "drizzle-orm";
 import type { Transaction } from "~/server/db-executor";
+import { neighbourTravel, type VisitPlace } from "./home-rounds/visit-places";
 import { at } from "./sql-time";
 
 /**
@@ -9,7 +11,8 @@ import { at } from "./sql-time";
  * since two visits in a row share one travel time. A range constraint cannot say that, so the
  * booking writes check it here, in the practitioner's transaction (`practitionerTransaction`
  * serializes every write of one person's agenda), with the rule of `travelConflict` that the
- * slot engine uses too.
+ * slot engine uses too. A practice that counts travel from the distance has it checked after, on
+ * top of that rule, with the engine's own `distanceConflict`.
  */
 
 /** Raised inside the transaction like the overlap constraint's 23P01, so callers answer alike. */
@@ -36,6 +39,8 @@ export async function assertTravelFree(
 		travelMin: number;
 		nowMs: number;
 		excludeId?: string | undefined;
+		/** Where the entry happens; a block has no place, so no distance. */
+		place?: VisitPlace | undefined;
 	},
 ): Promise<void> {
 	const exclude = options.excludeId ? sql`and id <> ${options.excludeId}` : sql``;
@@ -58,5 +63,14 @@ export async function assertTravelFree(
 	`);
 	if (rows.length > 0) {
 		throw new TravelConflictError();
+	}
+	if (!options.place) {
+		return;
+	}
+	const neighbours = await neighbourTravel(tx, { ...options, place: options.place });
+	for (const { travel, ...entry } of neighbours.values()) {
+		if (distanceConflict(options, entry, travel)) {
+			throw new TravelConflictError();
+		}
 	}
 }

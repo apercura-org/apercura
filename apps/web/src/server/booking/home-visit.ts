@@ -3,6 +3,7 @@ import { places, sites } from "@apercura/db/schema";
 import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm";
 import type { Executor } from "~/server/db-executor";
 import type { AppointmentTypeRow } from "./availability";
+import { BOOKING_COUNTRIES } from "./config";
 import { BookingError } from "./errors";
 
 /*
@@ -20,7 +21,17 @@ export interface AreaCommune {
 	departmentCode: string | null;
 }
 
-const KINDS = ["commune", "arrondissement"];
+/** Kinds of places a patient's commune may be (Paris, Lyon and Marseille: arrondissements). */
+export const COMMUNE_KINDS = ["commune", "arrondissement"];
+
+/**
+ * A commune where booking is open. A code is unique within its country only: without the country,
+ * a Spanish commune answers to the INSEE code of a French one.
+ */
+export const isBookingCommune = and(
+	inArray(places.country, [...BOOKING_COUNTRIES]),
+	inArray(places.kind, COMMUNE_KINDS),
+);
 
 const communeColumns = {
 	code: places.code,
@@ -40,7 +51,7 @@ export async function areaCommunes(db: Executor, codes: readonly string[]): Prom
 	const rows = await db
 		.select(communeColumns)
 		.from(places)
-		.where(and(inArray(places.kind, KINDS), inArray(places.code, [...codes])));
+		.where(and(isBookingCommune, inArray(places.code, [...codes])));
 	const byCode = new Map(rows.map((row) => [row.code, row]));
 	return codes.flatMap((code) => {
 		const row = byCode.get(code);
@@ -66,9 +77,7 @@ export async function assertKnownCommunes(db: Executor, codes: readonly string[]
 	const rows = await db
 		.select({ code: places.code })
 		.from(places)
-		.where(
-			and(inArray(places.kind, KINDS), inArray(places.code, [...codes]), isNull(places.removedAt)),
-		);
+		.where(and(isBookingCommune, inArray(places.code, [...codes]), isNull(places.removedAt)));
 	if (new Set(rows.map((row) => row.code)).size !== new Set(codes).size) {
 		throw new BookingError("UNKNOWN_COMMUNE");
 	}
@@ -89,7 +98,7 @@ export async function searchCommunes(
 		.from(places)
 		.where(
 			and(
-				inArray(places.kind, KINDS),
+				isBookingCommune,
 				isNull(places.removedAt),
 				sql`(
 					${q} <% directory.text_norm(${places.name})
@@ -133,7 +142,7 @@ export async function communesAround(
 		.innerJoin(sites, eq(sites.id, siteId))
 		.where(
 			and(
-				inArray(places.kind, KINDS),
+				isBookingCommune,
 				isNull(places.removedAt),
 				sql`${places.centroid} is not null`,
 				sql`st_dwithin(${places.centroid}, ${sites.location}, ${radiusKm * 1000})`,

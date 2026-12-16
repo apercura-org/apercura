@@ -144,6 +144,8 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	Agenda: ["FR"],
 	PatientMessages: ["FR"],
 	"auth.app.nav.patientMessages": ["FR"],
+	// Rounds of home visits, part of the agenda.
+	HomeRounds: ["FR"],
 	Team: ["FR"],
 	"ScheduleEditor.agenda": ["FR"],
 	// Shown where there is online booking only (`notificationsOffered`).

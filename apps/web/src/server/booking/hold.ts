@@ -27,6 +27,7 @@ import { createCode } from "./codes";
 import { BOOKING_LIMITS, bookingEnabled } from "./config";
 import { ensureBookingConstraints } from "./constraints";
 import { BookingError, isExclusionViolation, isUniqueViolation } from "./errors";
+import { recordVisitPlace } from "./home-rounds/visit-places";
 import { checkHomeAddress, type HomeAddressInput } from "./home-visit";
 import { practitionerTransaction } from "./locks";
 import { refreshNextFreeLater } from "./next-free";
@@ -241,6 +242,11 @@ export async function hold(rt: BookingRuntime, input: HoldInput): Promise<HoldRe
 				untilMs: occupied.untilMs,
 				travelMin,
 				nowMs,
+				place: {
+					calendarId: calendar.id,
+					location: home ? "home" : "site",
+					commune: home?.communeCode,
+				},
 			});
 			await assertNotBusyElsewhere(tx, {
 				practitionerId: calendar.practitionerId,
@@ -291,6 +297,13 @@ export async function hold(rt: BookingRuntime, input: HoldInput): Promise<HoldRe
 					appointmentId,
 					phone: patient.phone,
 					now,
+				});
+			}
+			if (home) {
+				await recordVisitPlace(tx, {
+					appointmentId,
+					organizationId: calendar.organizationId,
+					commune: home.communeCode,
 				});
 			}
 			await recordEvents(tx, [

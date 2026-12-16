@@ -421,6 +421,20 @@ const serverFields = z.object({
 		.max(SMS_CAP.max)
 		.default(SMS_CAP.fallback),
 	/**
+	 * Rounds of home visits (docs/home-rounds.md): travel times from the distance and the day's
+	 * round. Off by default, nothing without FEATURE_BOOKING: the page answers 404, the procedures
+	 * NOT_FOUND, and only the fixed travel times count.
+	 */
+	FEATURE_HOME_ROUNDS: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
+	 * Base address of a self-hosted OSRM server, asked for travel times between commune centres
+	 * only. Unset, they come from the straight line.
+	 */
+	ROUTING_URL: z.url({ protocol: /^https?$/ }).optional(),
+	/**
 	 * Contracts of those replacements: prepared, signed and followed up in the practitioner space,
 	 * and the public generator `/remplacement/contrat`. Off by default, nothing without
 	 * FEATURE_LOCUM. Signing needs S3 storage and the encryption keys.

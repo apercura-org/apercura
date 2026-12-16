@@ -15,6 +15,7 @@ import { requireProAccess } from "~/server/auth/guard";
 import { accountProviders } from "~/server/booking/calendar-sync/accounts/config";
 import { ACCOUNT_OUTCOMES } from "~/server/booking/calendar-sync/accounts/connect";
 import { calendarSyncEnabled } from "~/server/booking/calendar-sync/config";
+import { homeRoundsEnabled } from "~/server/booking/config";
 import { getProContext } from "~/server/pro-context";
 import { smsEnabled } from "~/server/sms/config";
 
@@ -63,6 +64,7 @@ async function Settings({
 							: null
 					}
 					sms={smsEnabled()}
+					homeRounds={homeRoundsEnabled()}
 				/>
 			) : (
 				<EmptyState

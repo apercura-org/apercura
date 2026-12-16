@@ -118,6 +118,13 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"sms.settings": AGENDA_OWNER,
 	"sms.update": AGENDA_OWNER,
 
+	"homeRounds.day": AGENDA_READ,
+	"homeRounds.proposal": AGENDA_READ,
+	"homeRounds.setMovable": AGENDA_WRITE,
+	"homeRounds.move": AGENDA_WRITE,
+	"homeRounds.settings": AGENDA_OWNER,
+	"homeRounds.saveSettings": AGENDA_OWNER,
+
 	"team.list": anyTeam({ member: ["update"] }),
 	"team.invite": anyTeam({ invitation: ["create"] }),
 	"team.cancelInvitation": anyTeam({ invitation: ["cancel"] }),
@@ -521,6 +528,10 @@ describe("procedure access", () => {
 			"agenda.messages.send",
 			"agenda.messages.setClosed",
 			"agenda.messages.read",
+			"homeRounds.day",
+			"homeRounds.proposal",
+			"homeRounds.setMovable",
+			"homeRounds.move",
 		]);
 	});
 

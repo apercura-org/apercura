@@ -68,3 +68,15 @@ const PRESETS_BY_SPECIALTY: ReadonlyMap<string, readonly AppointmentTypePreset[]
 export function presetsForSpecialty(specialtySlug: string): readonly AppointmentTypePreset[] {
 	return PRESETS_BY_SPECIALTY.get(specialtySlug) ?? GENERIC_PRESETS;
 }
+
+/** Home visits of the other professions that make them, offered with the rounds of home visits. */
+const HOME_VISITS_BY_SPECIALTY: ReadonlyMap<string, readonly AppointmentTypePreset[]> = new Map([
+	["masseur-kinesitherapeute", [homeVisit("homeRehabilitation", 30, 15)]],
+	["sage-femme", [homeVisit("homeFollowUp", 45, 15)]],
+	["medecin-generaliste", [homeVisit("homeConsultation", 20, 15)]],
+]);
+
+/** Home visit presets to add to {@link presetsForSpecialty}; none for nurses, who have theirs. */
+export function homeVisitPresets(specialtySlug: string): readonly AppointmentTypePreset[] {
+	return HOME_VISITS_BY_SPECIALTY.get(specialtySlug) ?? [];
+}

@@ -1037,6 +1037,13 @@ only call public addresses, with a valid certificate. For a Nextcloud on your ow
 the server at that network, so keep it off on an instance open to people you do not know. Turning the
 feature off again stops the readings and the blocking at once; the links stay until they are removed.
 
+## Rounds of home visits
+
+Set `FEATURE_HOME_ROUNDS=true` and recreate the app and the scheduler for practices that visit
+patients at home: travel counted from the distance between communes, the round of a day, and a shorter
+order to confirm. Nothing else is needed. For travel times by road, run an OSRM server of your own and
+set `ROUTING_URL`: [home-rounds.md](./home-rounds.md#a-routing-server-optional).
+
 ## Backups and restore
 
 Three things to back up, together:

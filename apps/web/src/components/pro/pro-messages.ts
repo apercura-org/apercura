@@ -37,8 +37,15 @@ export const PRO_MESSAGES = {
 		"PatientMessages.agenda",
 		"PatientMessages.thread",
 	],
-	agendaSettings: ["Agenda.common", "Agenda.settings", "PatientMessages.settings", "Sms.settings"],
+	agendaSettings: [
+		"Agenda.common",
+		"Agenda.settings",
+		"PatientMessages.settings",
+		"Sms.settings",
+		"HomeRounds.settings",
+	],
 	patientMessages: ["Agenda.common", "PatientMessages.list", "PatientMessages.thread"],
+	homeRound: ["Agenda.common", "HomeRounds"],
 	accessLog: ["Agenda.common", "Agenda.log"],
 	notifications: [
 		"Notifications.list",

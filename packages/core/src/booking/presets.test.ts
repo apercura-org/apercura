@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GENERIC_PRESETS, presetsForSpecialty } from "./presets";
+import { GENERIC_PRESETS, homeVisitPresets, presetsForSpecialty } from "./presets";
 
 describe("presetsForSpecialty", () => {
 	it("returns the presets of known specialties", () => {
@@ -38,6 +38,19 @@ describe("presetsForSpecialty", () => {
 				expect([preset.location, preset.travelMin]).toEqual(["site", 0]);
 			}
 		}
+	});
+
+	it("has home visits for the other professions that make them", () => {
+		for (const slug of ["masseur-kinesitherapeute", "sage-femme", "medecin-generaliste"]) {
+			const presets = homeVisitPresets(slug);
+			expect(presets).toHaveLength(1);
+			for (const preset of presets) {
+				expect([preset.location, preset.travelMin]).toEqual(["home", 15]);
+				expect(preset.nameKey).toMatch(/^booking\.presets\.[a-zA-Z]+$/);
+			}
+		}
+		// Nurses have theirs among their own presets.
+		expect(homeVisitPresets("infirmier")).toEqual([]);
 	});
 
 	it("falls back to a generic consultation", () => {

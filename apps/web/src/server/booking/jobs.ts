@@ -1,7 +1,7 @@
 import { COMPLETION_DELAY_MS } from "@apercura/core/booking";
 import { instantToLocalDate, localToInstant } from "@apercura/core/time";
 import type { Database } from "@apercura/db";
-import { messageThreads } from "@apercura/db/schema";
+import { homeVisits, messageThreads } from "@apercura/db/schema";
 import { inArray, sql } from "drizzle-orm";
 import { cacheTags } from "~/server/cache-tags";
 import { writeAudit } from "~/server/phi";
@@ -30,6 +30,7 @@ import { calendarSyncEnabled, SYNC_LIMITS } from "./calendar-sync/config";
 import { purgePastBusy, syncDueCalendars } from "./calendar-sync/reader";
 import { processCalendarWrites } from "./calendar-sync/writer";
 import { finalizeClosures } from "./closure";
+import { ROUTING_LIMITS, refreshTravelTimes } from "./home-rounds/routing";
 import { practitionerTransaction } from "./locks";
 import { refreshNextFree } from "./next-free";
 import { enqueueOutbox } from "./outbox";
@@ -254,6 +255,14 @@ export async function purge(db: Database, nowMs: number) {
 			from targets where a.id = targets.id
 			returning a.id, a.organization_id, targets.reason
 		`);
+		if (rows.length > 0) {
+			await tx.delete(homeVisits).where(
+				inArray(
+					homeVisits.appointmentId,
+					[...rows].map((row) => row.id),
+				),
+			);
+		}
 		const byOrganization = new Map<string, string[]>();
 		for (const row of rows) {
 			byOrganization.set(row.organization_id, [
@@ -396,6 +405,16 @@ export function calendarSyncJob(db: Database, nowMs: number) {
 		]);
 		return { purged, revocations, reads, writes };
 	});
+}
+
+/**
+ * Travel times by road between the communes of the practices that count travel from the distance
+ * (FEATURE_HOME_ROUNDS, ROUTING_URL): those missing or old are asked to the routing server.
+ */
+export function travelTimesJob(db: Database, nowMs: number) {
+	return withAdvisoryLock(db, "jobs:travel-times", () =>
+		refreshTravelTimes(db, { nowMs, untilMs: Date.now() + ROUTING_LIMITS.tickBudgetMs }),
+	);
 }
 
 /**
@@ -560,8 +579,8 @@ export function auditLogJob(db: Database) {
 /**
  * One `jobs:tick`: expirations, waiting list, reminders, outbox, text messages, notifications,
  * closed practices, absences, statements about new patients and their alerts, external calendars,
- * next free slots, purges, queued listing counts, retention, replacements, openings, messages, paid
- * services, expired rate-limit counters and open data.
+ * travel times, next free slots, purges, queued listing counts, retention, replacements, openings,
+ * messages, paid services, expired rate-limit counters and open data.
  */
 export async function runTick(db: Database, options: TickOptions = {}) {
 	const now = options.nowMs ?? Date.now;
@@ -591,6 +610,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 	const newPatientAlerts = await newPatientAlertsJob(db, now(), options.transport);
 	// Before the next free slots, which its busy times change.
 	const calendarSync = await calendarSyncJob(db, now());
+	const travelTimes = await travelTimesJob(db, now());
 	const nextFree = await withAdvisoryLock(db, "jobs:next-free", () =>
 		refreshAllNextFree(db, now()),
 	);
@@ -623,6 +643,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 		newPatients,
 		newPatientAlerts,
 		calendarSync,
+		travelTimes,
 		nextFree,
 		purged,
 		claimDocuments,

@@ -47,7 +47,23 @@ export {
 	type TravelRange,
 	travelConflict,
 } from "./occupancy";
-export { type AppointmentTypePreset, GENERIC_PRESETS, presetsForSpecialty } from "./presets";
+export {
+	type AppointmentTypePreset,
+	GENERIC_PRESETS,
+	homeVisitPresets,
+	presetsForSpecialty,
+} from "./presets";
+export {
+	EXACT_ROUND_STOPS,
+	planRound,
+	proposeRound,
+	type RoundLeg,
+	type RoundPlan,
+	type RoundProposal,
+	type RoundProposalInput,
+	type RoundStop,
+	type TravelTable,
+} from "./rounds";
 export {
 	type ComputeSlotsInput,
 	computeSlots,
@@ -55,6 +71,16 @@ export {
 	MAX_SLOT_DAYS,
 	type SlotQuery,
 } from "./slots";
+export {
+	distanceConflict,
+	distanceTravelMin,
+	routeTravelMin,
+	straightDistanceKm,
+	TRAVEL_PACES,
+	type TravelBetween,
+	type TravelPace,
+	type TravelPoint,
+} from "./travel";
 export type {
 	AppointmentType,
 	Audience,

@@ -661,6 +661,24 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
     since the booking.
   - _Erasure_: the purge clears both columns with the rest of the patient's details (24 hours
     for an unverified booking, `purge_after` otherwise); a closed practice deletes the rows.
+- **Rounds of home visits (`FEATURE_HOME_ROUNDS`, off by default)** ([home-rounds.md](./home-rounds.md)):
+  - _A hash of the commune_ (`care.home_visits.commune_bidx`): HMAC-SHA256 with the
+    organization's index key, so that free times are worked out without decrypting an address per
+    visitor. Communes are few and public: whoever holds the key can read them back, whoever holds
+    the database alone cannot. Compared with the practitioner's service areas only, not readable by
+    `apercura_readonly`, deleted by the purge and with the appointment.
+  - _What the public sees_: a home visit is offered only at times that suit every commune of the
+    service area. Times that depended on the commune asked for would have let a visitor find, one
+    commune after another, where the practitioner is expected.
+  - _Who reads the round_: the rights, the limit and the audit purpose of `agenda.list`, one calendar
+    at a time, a locum within the dates of the replacement. Entries that are not home visits are not
+    decrypted.
+  - _Moves_: only visits marked by the practice, with the revision it saw, all or none, in the
+    practitioner's serialized transaction and under the overlap constraint.
+  - _Routing server_ (`ROUTING_URL`, chosen by the operator, never by a user): receives the centres of
+    communes, called by the scheduled job only, 10 seconds per request; its answer is validated.
+  - _Map application_: the `geo:` address is built when the button is pressed, with the first line of
+    the address and the commune, and the page says what it hands over.
 - **Configuration**: production refuses to start without
   `BETTER_AUTH_SECRET`, or with any secret shorter than 32 characters;
   development services listen on 127.0.0.1 only.

@@ -3103,7 +3103,10 @@
 			"bloodTest": "Extracción de sangre",
 			"injection": "Inyección",
 			"dressing": "Cura de heridas",
-			"homeCare": "Cuidados a domicilio"
+			"homeCare": "Cuidados a domicilio",
+			"homeRehabilitation": "Rehabilitación a domicilio",
+			"homeFollowUp": "Visita a domicilio de la matrona",
+			"homeConsultation": "Visita médica a domicilio"
 		},
 		"email": {
 			"wordmark": "Apercura",
@@ -5171,6 +5174,76 @@
 				"proof": "La verificación contra robots no ha terminado. Inténtelo de nuevo en un momento.",
 				"claimed": "Esta página ya la gestiona su profesional: abra una reclamación."
 			}
+		}
+	},
+	"HomeRounds": {
+		"settings": {
+			"heading": "Rondas a domicilio",
+			"lead": "El tiempo que se reserva para el trayecto entre dos citas, cuando una de ellas es una visita a domicilio.",
+			"mode": "Tiempo de trayecto",
+			"modeFixed": "Fijo: el tiempo de trayecto de cada motivo",
+			"modeDistance": "Según la distancia entre los municipios",
+			"modeDistanceHint": "El tiempo se calcula entre los centros de los dos municipios y se redondea a los 5 minutos superiores. Nunca es más corto que el tiempo de trayecto del motivo. Solo se ofrece una hora a los pacientes si conviene a todos los municipios que atiende.",
+			"pace": "Por dónde conduce más",
+			"paceTown": "En ciudad (25 km/h de media)",
+			"paceCountry": "En el campo (50 km/h de media)",
+			"kept": "Las citas ya dadas conservan su hora.",
+			"save": "Guardar",
+			"saved": "Tiempos de trayecto guardados."
+		},
+		"page": {
+			"metaTitle": "Ronda a domicilio",
+			"title": "Ronda a domicilio",
+			"lead": "Las visitas a domicilio de un día en orden, con los trayectos entre ellas.",
+			"link": "Ronda a domicilio",
+			"back": "Volver a la agenda",
+			"days": "Día mostrado",
+			"previous": "Día anterior",
+			"today": "Hoy",
+			"next": "Día siguiente",
+			"print": "Imprimir la ronda",
+			"printNote": "La página impresa contiene nombres y direcciones: llévela consigo y destrúyala después.",
+			"loading": "Cargando la ronda",
+			"stops": "Paradas del día",
+			"empty": "Ninguna visita a domicilio ese día.",
+			"total": "Trayectos en total: {duration}",
+			"minutes": "{minutes} min",
+			"hours": "{hours} h {minutes} min",
+			"leg": "Trayecto: {duration}",
+			"legUnknown": "Trayecto: {duration} (tiempo fijo, municipio desconocido)",
+			"fromPractice": "Desde la consulta: {duration}",
+			"backToPractice": "Vuelta a la consulta: {duration}",
+			"estimate": "Los trayectos se calculan entre los centros de los municipios, a partir del de la consulta. Prevea más tiempo para el tráfico y el aparcamiento.",
+			"late": "No encaja: llegaría {duration} después del inicio.",
+			"lateCount": "{count, plural, one {No se puede llegar a tiempo a # parada.} many {No se puede llegar a tiempo a # paradas.} other {No se puede llegar a tiempo a # paradas.}}",
+			"pending": "Solicitud a la espera de su respuesta",
+			"noAddress": "Ninguna dirección anotada",
+			"atPractice": "Atención en la consulta",
+			"movable": "Esta hora puede cambiar",
+			"map": "Abrir en la aplicación de mapas",
+			"mapHint": "«Abrir en la aplicación de mapas» da la calle y el municipio a la aplicación de mapas de su dispositivo, que puede enviarlos a su editor. No se da el nombre del paciente.",
+			"copy": "Copiar la dirección",
+			"copied": "Dirección copiada.",
+			"copyFailed": "No se ha podido copiar la dirección.",
+			"failed": "No ha funcionado. Inténtelo de nuevo en un momento."
+		},
+		"proposal": {
+			"heading": "Un orden más corto",
+			"lead": "Marque las visitas cuya hora puede cambiar: la hora dada a un paciente es fija mientras no lo haga. Nada cambia hasta que usted lo confirme.",
+			"ask": "Proponer un orden",
+			"none": "No se ha encontrado un orden más corto con las visitas marcadas.",
+			"noneMarked": "Marque al menos una visita cuya hora pueda cambiar.",
+			"gain": "Los trayectos pasarían de {before} a {after}.",
+			"moves": "Nuevas horas por confirmar",
+			"move": "{patient}: {from} → {to}",
+			"tick": "Marque cada nueva hora que confirme.",
+			"confirm": "Cambiar las visitas marcadas",
+			"nothingTicked": "Marque al menos una nueva hora.",
+			"told": "Se avisa de la nueva hora a cada paciente con una dirección de correo confirmada.",
+			"moved": "{count, plural, one {Se ha cambiado la visita.} many {Se han cambiado las # visitas.} other {Se han cambiado las # visitas.}}",
+			"toCall": "Sin dirección de correo confirmada, llámelos: {patients}.",
+			"taken": "Estas horas no encajan con el resto de la agenda. Marque todas las nuevas horas o pida otro orden.",
+			"changed": "La agenda ha cambiado entretanto. Pida otro orden."
 		}
 	},
 	"Agenda": {

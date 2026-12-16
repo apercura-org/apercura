@@ -143,6 +143,7 @@ export async function verify(
 					travelMin: row.travelMin,
 					nowMs,
 					excludeId: row.id,
+					place: { calendarId: row.calendarId, location: row.location, appointmentId: row.id },
 				});
 			}
 			// Past its time, whether the sweep saw it or not: nothing held the slot against the

@@ -630,6 +630,12 @@ practitioner may connect a Google or a Microsoft account for this, where the ins
 (`docs/calendar-accounts.md`): those events then go to a calendar hosted by that company, outside the
 hosting perimeter and possibly outside the European Union (**to confirm** before it is offered).
 
+Rounds of home visits (`booking/home-rounds`, `FEATURE_HOME_ROUNDS`, off by default) store a keyed hash
+of the commune of each home visit, deleted with the patient's details. No address leaves the hosting
+perimeter from the server; the practitioner may hand the street and the commune of a visit to the map
+application of their own device, and the page says so before. A printed round holds names and
+addresses: the practice is responsible for the sheet.
+
 #### 3.6.3 Retention and backups
 
 Patient data is purged at the end of the appointment plus 90 days by default (30 to 365 set

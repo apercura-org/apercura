@@ -30,6 +30,7 @@ import {
 import { billingOffered } from "./server/billing/config";
 import {
 	BOOKING_COUNTRIES,
+	homeRoundsEnabled,
 	patientMessagesOffered,
 	waitlistEnabled,
 } from "./server/booking/config";
@@ -389,6 +390,9 @@ const OPEN_DATA_PAGES = new Set(
 /** The copies of the pages that link to the modules' tools: a route (`pageWithModules`), no address. */
 const MODULES_COPIES = new RegExp(`^/[^/]+/${MODULES_SEGMENT}(?:/|$)`);
 
+/** The round of home visits: the same path in every locale. */
+const HOME_ROUND_PAGE = /^\/[^/]+\/pro\/agenda\/tournee(?:\/|$)/;
+
 /** The messages between professionals: the same path in every locale. */
 const MESSAGING_PAGES = /^\/[^/]+\/pro\/messagerie(?:\/|$)/;
 
@@ -427,6 +431,7 @@ function switchedOffPage(request: NextRequest): NextResponse | null {
 		(contract ? !contractsEnabled() : LOCUM_PAGES.test(pathname) && !locumEnabled()) ||
 		((OPENING_PAGES.test(pathname) || PUBLIC_OPENINGS_PAGES.has(pathname)) && !openingsEnabled()) ||
 		(MESSAGING_PAGES.test(pathname) && !messagingEnabled()) ||
+		(HOME_ROUND_PAGE.test(pathname) && !homeRoundsEnabled()) ||
 		(OPEN_DATA_PAGES.has(pathname) && !openDataEnabled()) ||
 		(PATIENT_MESSAGE_PAGES.test(pathname) && !patientMessagesOffered(locale)) ||
 		(STRUCTURE_PAGES.test(pathname) && !structuresOffered(locale)) ||

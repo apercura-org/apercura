@@ -100,5 +100,16 @@ export function patientMessagesOffered(
 	return patientMessagesEnabled(env) && BOOKING_COUNTRIES.includes(marketOf(locale));
 }
 
+/**
+ * Whether travel times from the distance and the day's round are offered (FEATURE_HOME_ROUNDS, off
+ * by default): part of online booking, so never without it. Off, every practice is back to the
+ * fixed travel time, which its appointments hold anyway.
+ */
+export function homeRoundsEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
+	return (
+		bookingEnabled(env) && (env.FEATURE_HOME_ROUNDS === "true" || env.FEATURE_HOME_ROUNDS === "1")
+	);
+}
+
 /** Name of the cookie behind "one live hold per browser". */
 export const BROWSER_COOKIE = "apercura_booking";

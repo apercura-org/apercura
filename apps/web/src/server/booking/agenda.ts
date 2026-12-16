@@ -35,6 +35,7 @@ import { busyElsewhere } from "./calendar-sync/busy";
 import { BOOKING_LIMITS } from "./config";
 import { ensureBookingConstraints } from "./constraints";
 import { BookingError, isExclusionViolation, isUniqueViolation } from "./errors";
+import { recordVisitPlace } from "./home-rounds/visit-places";
 import { areaCommunes, checkHomeAddress, communeNames, type HomeAddressInput } from "./home-visit";
 import { practitionerTransaction } from "./locks";
 import { refreshNextFreeLater } from "./next-free";
@@ -68,17 +69,17 @@ export interface StaffContext {
 	scope: AgendaScope | null;
 }
 
-const withinScope = ({ scope }: StaffContext, startMs: number, endMs = startMs) =>
+export const withinScope = ({ scope }: StaffContext, startMs: number, endMs = startMs) =>
 	scope === null || (startMs >= scope.from.getTime() && endMs <= scope.until.getTime());
 
-const actorOf = (staff: StaffContext) => `user:${staff.userId}`;
+export const actorOf = (staff: StaffContext) => `user:${staff.userId}`;
 
 /**
  * Staff may override a patient's temporary hold, never a `pending` or `confirmed` entry: live
  * holds overlapping the range are expired (`overridden`) before the insert, and the overlap
  * constraint still refuses anything else.
  */
-async function overrideHolds(
+export async function overrideHolds(
 	tx: Transaction,
 	staff: StaffContext,
 	practitionerId: number,
@@ -319,6 +320,7 @@ export async function createEntry(
 				untilMs: occupied.untilMs,
 				travelMin,
 				nowMs,
+				place: { calendarId: calendar.id, location: type.location, commune: home?.communeCode },
 			});
 			const sealed = await sealAppointment(tx, staff.organizationId, id, {
 				firstName,
@@ -357,6 +359,13 @@ export async function createEntry(
 				createdAt: new Date(nowMs),
 				updatedAt: new Date(nowMs),
 			});
+			if (type.location === "home") {
+				await recordVisitPlace(tx, {
+					appointmentId: id,
+					organizationId: staff.organizationId,
+					commune: home?.communeCode ?? null,
+				});
+			}
 			await recordEvents(tx, [
 				{
 					appointmentId: id,
@@ -562,7 +571,7 @@ export async function markNoShow(
 }
 
 /** The calendars the caller may name. */
-const calendarScope = ({ organizationId, scope }: StaffContext) => ({
+export const calendarScope = ({ organizationId, scope }: StaffContext) => ({
 	organizationId,
 	...(scope ? { practitionerId: scope.practitionerId } : {}),
 });
@@ -570,7 +579,7 @@ const calendarScope = ({ organizationId, scope }: StaffContext) => ({
 /**
  * The practitioner of an entry the caller may change (it never changes), to lock their agenda.
  */
-async function practitionerOf(
+export async function practitionerOf(
 	rt: BookingRuntime,
 	appointmentId: string,
 	{ organizationId, scope }: StaffContext,

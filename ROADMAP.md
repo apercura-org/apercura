@@ -161,11 +161,13 @@ test, reflow at 390 px and a Lighthouse CI score of 100. What is left is manual:
 13. **Home visits, next steps.** Self-employed nurses already book home visits
     ([#75](https://github.com/apercura-org/apercura/issues/75)): a service area of communes, the
     patient's address encrypted and shown to the practice only, a fixed travel time kept free
-    between a visit and the practice, and once between two visits. Still to come:
-    - **Travel time from the distance** between consecutive visits (commune centres first, then
-      the practice's own route), instead of one fixed buffer;
-    - **Other professions that visit patients**: physiotherapists, midwives and general
-      practitioners, with their own presets.
+    between a visit and the practice, and once between two visits. The next slice is built, off by
+    default (`FEATURE_HOME_ROUNDS`, [how](docs/home-rounds.md)): travel time from the distance
+    between communes, by road with a routing server of one's own, the round of a day with a
+    shorter order the practice confirms, and presets for physiotherapists, midwives and general
+    practitioners. Still to come:
+    - **The distance from the patient's own commune** when they book, instead of the farthest of the
+      service area, without letting anyone work out where the other visits are.
 
 ## International launch
 

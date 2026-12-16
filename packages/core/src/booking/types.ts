@@ -87,4 +87,9 @@ export interface BusyInterval {
 	 * travel before it, `[startMs − travel, startMs)`, also blocks entries that do not travel.
 	 */
 	travelMin?: number;
+	/**
+	 * When the practice takes travel times from the distance: the minutes from the appointment
+	 * looked for to this entry, and back. Checked on top of `travelMin` (`distanceConflict`).
+	 */
+	travel?: { thereMin: number; backMin: number };
 }
