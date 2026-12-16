@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { dutyNotFoundPath, dutyRouteAnswer } from "./duty-route";
+import { dutyRouteAnswer } from "./duty-route";
 import type { PlaceResolution } from "./queries/places";
 
 const DISTRICT = {
@@ -128,7 +128,6 @@ describe("the status of a page of on-duty pharmacies, decided in the proxy", () 
 		]) {
 			expect(await dutyRouteAnswer(path), path).toEqual({ kind: "not_found", locale: "el-CY" });
 		}
-		expect(dutyNotFoundPath("el-CY")).toBe("/el-CY/pharmacie-de-garde/-");
 	});
 
 	it("moves a renamed place to its page (308)", async () => {

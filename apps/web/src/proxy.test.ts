@@ -3,8 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import proxy, { config } from "./proxy";
 
 /*
- * The hosts of the practice sites (PRACTICE_SITE_DOMAIN). Every other rule of the proxy has the
- * tests of the module that decides it, and the e2e specs.
+ * The hosts of the practice sites (PRACTICE_SITE_DOMAIN), and the page a 404 is served from. Every
+ * other rule of the proxy has the tests of the module that decides it, and the e2e specs.
  */
 
 const ask = (
@@ -121,5 +121,27 @@ describe("the hosts of the practice sites", () => {
 			expect(host.test(name), name).toBe(true);
 		}
 		for (const name of ["localhost", "apercura.org"]) expect(host.test(name), name).toBe(false);
+	});
+});
+
+describe("the 404s decided here", () => {
+	afterEach(() => vi.unstubAllEnvs());
+
+	it("come from the page that answers 404 even when it is not in the cache", async () => {
+		vi.stubEnv("NODE_ENV", "production");
+		vi.stubEnv("APP_URL", "https://apercura.example.org");
+		for (const feature of ["PRACTICE_SITES", "NOTIFICATIONS", "LOCUM", "WAITLIST"]) {
+			vi.stubEnv(`FEATURE_${feature}`, "");
+		}
+		for (const [pathname, target] of [
+			["/fr/pro/site", "/fr/-"],
+			["/fr/pro/notifications", "/fr/-"],
+			["/fr/pro/remplacements", "/fr/-"],
+			["/fr/rdv/liste-attente", "/fr/-"],
+			// A place of a market that has its hub only.
+			["/de/apotheken-notdienst/no-such/place/more", "/de-DE/-"],
+		] as const) {
+			expect(rewritten(await ask("apercura.example.org", pathname)), pathname).toBe(target);
+		}
 	});
 });
