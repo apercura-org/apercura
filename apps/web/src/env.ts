@@ -308,6 +308,16 @@ const serverFields = z.object({
 		.default("false")
 		.transform((value) => value === "true" || value === "1"),
 	/**
+	 * "Tell me when a practitioner nearby takes new patients" (France, docs/new-patient-alerts.md):
+	 * an email address, a specialty, a town and a radius, without an account. Needs the encryption
+	 * and index keys. Off by default: no link, the pages answer 404 and the procedure NOT_FOUND; the
+	 * clean-up of existing addresses runs either way.
+	 */
+	FEATURE_NEW_PATIENT_ALERTS: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
 	 * Waiting list of online booking, a switch of each calendar (docs/self-hosting.md). Off by
 	 * default: nothing is offered nor sent; the clean-up of existing entries runs either way.
 	 */

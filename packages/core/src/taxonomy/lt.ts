@@ -206,6 +206,7 @@ export const LT_RESERVED_SEGMENTS = [
 	"paieska",
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"apie",

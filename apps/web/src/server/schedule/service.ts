@@ -26,6 +26,7 @@ import type { AbsenceData, NewPatientsData, OpeningHoursData } from "~/lib/sched
 import { bookingEnabled } from "../booking/config";
 import { practitionerTransaction } from "../booking/locks";
 import { cacheTags } from "../cache-tags";
+import { peopleAskingNear } from "../new-patient-alerts/counts";
 import { expireTag, type Revalidate } from "../refresh";
 import { type PlaceHours, SCHEDULE_PRACTICE_KINDS } from "./read";
 import { scheduleTimeZone } from "./time-zone";
@@ -161,6 +162,11 @@ export async function scheduleEditorData(
 				) AS agenda
 		`,
 	]);
+	const asking = await peopleAskingNear(db, {
+		practitionerId,
+		siteIds: places.map((place) => place.siteId),
+		nowMs,
+	});
 	return {
 		published: page?.published ?? false,
 		/** The practice has a booking agenda: whether an absence closes it means something. */
@@ -200,6 +206,8 @@ export async function scheduleEditorData(
 									lapsed: until <= nowMs,
 								}
 							: null,
+					/** People who asked to be told of new patients taken near here: rounded, null under 5. */
+					asking: asking.get(place.siteId) ?? null,
 					/** Online booking does the opposite of what is stated. */
 					agendaDisagrees: Boolean(
 						statement && agenda && agenda.acceptsNewPatients !== (statement.status === "open"),

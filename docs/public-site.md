@@ -902,6 +902,10 @@ for every place due: its button opens the editor, and opening it confirms nothin
 scanner cannot. Then it expires the pages of the statements that lapsed (`reminded_at`,
 `lapsed_at`: a run repeats nothing, and what failed is tried again).
 
+With `FEATURE_NEW_PATIENT_ALERTS`, a town's listing, an empty search and the page of somebody who takes
+nobody also link to a form that asks to be told who starts to take new patients nearby:
+[new-patient-alerts.md](./new-patient-alerts.md).
+
 ## Button and card for other sites
 
 `/pro/partager` gives the owner of a published page two pieces of HTML for their own site, each with

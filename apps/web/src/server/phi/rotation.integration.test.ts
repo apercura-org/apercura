@@ -8,7 +8,13 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { decryptField, fieldAad, tokenKeyVersion } from "@apercura/core/crypto";
 import { createDb, type Database } from "@apercura/db";
-import { calendarRevocations, organization, organizationKeys, reports } from "@apercura/db/schema";
+import {
+	calendarRevocations,
+	newPatientAlertRecipients,
+	organization,
+	organizationKeys,
+	reports,
+} from "@apercura/db/schema";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { isolatedDatabase } from "~/test/isolated-database";
@@ -29,6 +35,7 @@ describe.skipIf(!url)("master key rotation (database)", async () => {
 	const phi = await import("./index");
 	const platform = await import("../crypto/platform");
 	const { rotateKeys } = await import("../keys/rotation");
+	const { openAlertEmail, sealAlertEmail } = await import("../new-patient-alerts/address");
 	const { memoryDriver } = await import("../storage");
 
 	let db: Database;
@@ -167,5 +174,35 @@ describe.skipIf(!url)("master key rotation (database)", async () => {
 		expect(
 			platform.openBytes(resealed as Uint8Array, "claim_documents", "object", documentId),
 		).toEqual(Buffer.from([1, 2, 3]));
+	});
+
+	it("moves the addresses of the alerts about new patients, page after page", async () => {
+		useKeys(oldKey, "old");
+		// More than one page of them, the last one already under the new key.
+		const ids: string[] = Array.from({ length: 502 }, () => randomUUID()).sort();
+		const address = (index: number) => `alert-${index}@example.test`;
+		const row = (id: string, index: number) => ({
+			id,
+			emailEnc: sealAlertEmail(address(index), id),
+			emailBidx: `bidx-${index}`,
+		});
+		await db.insert(newPatientAlertRecipients).values(ids.slice(0, -1).map(row));
+		useKeys(`${oldKey},${newKey}`, "new");
+		await db
+			.insert(newPatientAlertRecipients)
+			.values(row(ids.at(-1) ?? randomUUID(), ids.length - 1));
+
+		expect((await rotateKeys(db, null)).texts).toBe(501);
+		expect((await rotateKeys(db, null)).texts).toBe(0);
+
+		useKeys(newKey, "new");
+		const stored = await db
+			.select({ id: newPatientAlertRecipients.id, emailEnc: newPatientAlertRecipients.emailEnc })
+			.from(newPatientAlertRecipients);
+		expect(stored).toHaveLength(ids.length);
+		for (const { id, emailEnc } of stored) {
+			expect(tokenKeyVersion(emailEnc)).toBe("new");
+			expect(openAlertEmail(emailEnc, id)).toBe(address(ids.indexOf(id)));
+		}
 	});
 });

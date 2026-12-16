@@ -185,6 +185,7 @@ export const HR_RESERVED_SEGMENTS = [
 	"trazilica",
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"o-projektu",

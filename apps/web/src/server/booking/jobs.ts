@@ -12,6 +12,7 @@ import { purgeClaimDocuments } from "../claims/service";
 import { runQueuedLandingRefresh } from "../gdpr/minimise";
 import { runLocumJob } from "../locum/lifecycle";
 import { runMessagingJob } from "../messaging/lifecycle";
+import { runNewPatientAlerts } from "../new-patient-alerts/job";
 import { type NotificationsJobOptions, runNotifications } from "../notifications/job";
 import { runOpeningsJob } from "../openings/lifecycle";
 import { purgeApiRequests } from "../pro-api/requests";
@@ -503,6 +504,16 @@ export function smsJob(db: Database, now: () => number, provider?: SmsProvider) 
 }
 
 /**
+ * The alerts about new patients: what time ends is erased whatever FEATURE_NEW_PATIENT_ALERTS
+ * says, then the people who asked are told of the statements that turned to "yes" near them.
+ */
+export function newPatientAlertsJob(db: Database, nowMs: number, transport?: MailTransport) {
+	return withAdvisoryLock(db, "jobs:new-patient-alerts", () =>
+		runNewPatientAlerts(db, nowMs, transport ? { transport } : {}),
+	);
+}
+
+/**
  * The administrators' alerts of new claims and contact requests, batched (one email per queue
  * and ADMIN_ALERT_INTERVAL_MINUTES at most): sends what arrived during the last interval.
  */
@@ -526,9 +537,9 @@ export function auditLogJob(db: Database) {
 
 /**
  * One `jobs:tick`: expirations, waiting list, reminders, outbox, text messages, notifications,
- * closed practices, absences, statements about new patients, external calendars, next free slots,
- * purges, queued listing counts, retention, replacements, openings, messages, paid services and
- * expired rate-limit counters.
+ * closed practices, absences, statements about new patients and their alerts, external calendars,
+ * next free slots, purges, queued listing counts, retention, replacements, openings, messages, paid
+ * services and expired rate-limit counters.
  */
 export async function runTick(db: Database, options: TickOptions = {}) {
 	const now = options.nowMs ?? Date.now;
@@ -555,6 +566,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 	const billing = await billingJob(db, now());
 	const absences = await absencesJob(db, now());
 	const newPatients = await newPatientsJob(db, now());
+	const newPatientAlerts = await newPatientAlertsJob(db, now(), options.transport);
 	// Before the next free slots, which its busy times change.
 	const calendarSync = await calendarSyncJob(db, now());
 	const nextFree = await withAdvisoryLock(db, "jobs:next-free", () =>
@@ -584,6 +596,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 		},
 		absences,
 		newPatients,
+		newPatientAlerts,
 		calendarSync,
 		nextFree,
 		purged,

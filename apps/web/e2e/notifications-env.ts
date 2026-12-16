@@ -2,10 +2,11 @@ import { generateKeyPairSync } from "node:crypto";
 
 /**
  * A second server of the same build, with the notifications (`notifications.spec.ts`), the waiting
- * list (`waitlist.spec.ts`), the messages with patients (`patient-messages.spec.ts`), the reminders
- * by text message (`sms.spec.ts`), the pages managed by their structure (`structures.spec.ts`) and
- * the practice sites (`practice-site-env.ts`) on: every other spec runs on the first one, where
- * they are off as by default.
+ * list (`waitlist.spec.ts`), the alerts about new patients (`new-patient-alerts.spec.ts`), the
+ * messages with patients (`patient-messages.spec.ts`), the reminders by text message
+ * (`sms.spec.ts`), the pages managed by their structure (`structures.spec.ts`) and the practice
+ * sites (`practice-site-env.ts`) on: every other spec runs on the first one, where they are off as
+ * by default.
  */
 export const NOTIFICATIONS_PORT = Number(process.env.E2E_PORT ?? 3100) + 2;
 export const NOTIFICATIONS_URL = `http://localhost:${NOTIFICATIONS_PORT}`;
@@ -50,5 +51,6 @@ export const E2E_NOTIFICATIONS_ENV = {
 	// locum-corrections.spec.ts, which reads the first server to see the feature off.
 	FEATURE_LOCUM_CORRECTIONS: "true",
 	...E2E_SMS_ENV,
+	FEATURE_NEW_PATIENT_ALERTS: "true",
 	...vapidKeys(),
 };

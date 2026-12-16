@@ -94,6 +94,7 @@ export const FI_RESERVED_SEGMENTS = [
 	"haku",
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"tietoa",

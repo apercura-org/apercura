@@ -305,6 +305,7 @@ export const ES_RESERVED_SEGMENTS = [
 	"buscar",
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"acerca-de",

@@ -138,6 +138,7 @@ export const BE_RESERVED_SEGMENTS = [
 	// Every language
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"open-source",

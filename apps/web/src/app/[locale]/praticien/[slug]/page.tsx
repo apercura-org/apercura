@@ -519,6 +519,7 @@ export default async function PractitionerPage({ params }: Props) {
 											: undefined
 									}
 									newPatients={schedule?.newPatients.find((item) => item.siteId === site.site.id)}
+									listingSlug={payload.listingSlug}
 									slovenian={
 										slovenian
 											? slovenianActivitiesAt(payload.activities, site.site.id, slovenianDates)

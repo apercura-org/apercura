@@ -130,7 +130,13 @@ describe("the 404s decided here", () => {
 	it("come from the page that answers 404 even when it is not in the cache", async () => {
 		vi.stubEnv("NODE_ENV", "production");
 		vi.stubEnv("APP_URL", "https://apercura.example.org");
-		for (const feature of ["PRACTICE_SITES", "NOTIFICATIONS", "LOCUM", "WAITLIST"]) {
+		for (const feature of [
+			"PRACTICE_SITES",
+			"NOTIFICATIONS",
+			"LOCUM",
+			"WAITLIST",
+			"NEW_PATIENT_ALERTS",
+		]) {
 			vi.stubEnv(`FEATURE_${feature}`, "");
 		}
 		for (const [pathname, target] of [
@@ -138,11 +144,32 @@ describe("the 404s decided here", () => {
 			["/fr/pro/notifications", "/fr/-"],
 			["/fr/pro/remplacements", "/fr/-"],
 			["/fr/rdv/liste-attente", "/fr/-"],
+			["/fr/alerte-nouveaux-patients", "/fr/-"],
+			["/fr/alerte-nouveaux-patients/gerer", "/fr/-"],
 			// A place of a market that has its hub only.
 			["/de/apotheken-notdienst/no-such/place/more", "/de-DE/-"],
 		] as const) {
 			expect(rewritten(await ask("apercura.example.org", pathname)), pathname).toBe(target);
 		}
+	});
+
+	it("keep the alerts about new patients to France's pages, with the keys they need", async () => {
+		vi.stubEnv("NODE_ENV", "production");
+		vi.stubEnv("APP_URL", "https://apercura.example.org");
+		vi.stubEnv("FEATURE_NEW_PATIENT_ALERTS", "true");
+		for (const key of ["ENCRYPTION_KEYS", "ENCRYPTION_ACTIVE_KEY", "BLIND_INDEX_KEY"]) {
+			vi.stubEnv(key, "set");
+		}
+		const target = async (pathname: string) =>
+			rewritten(await ask("apercura.example.org", pathname));
+		for (const prefix of ["fr", "fr-en"]) {
+			expect((await target(`/${prefix}/alerte-nouveaux-patients`)) ?? "", prefix).not.toMatch(
+				/\/-$/,
+			);
+		}
+		expect(await target("/be-fr/alerte-nouveaux-patients")).toBe("/fr-BE/-");
+		vi.stubEnv("BLIND_INDEX_KEY", "");
+		expect(await target("/fr/alerte-nouveaux-patients")).toBe("/fr/-");
 	});
 });
 

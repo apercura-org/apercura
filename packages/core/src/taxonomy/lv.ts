@@ -65,6 +65,7 @@ export const LV_RESERVED_SEGMENTS = [
 	"lietosanas-noteikumi",
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"open-source",

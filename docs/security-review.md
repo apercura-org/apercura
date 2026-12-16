@@ -402,6 +402,19 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
     rendering, with the page's cache tags expired when it is withdrawn or the engagement cancelled.
   - _Practical notes_: an obvious code or password is refused on the server; the check is a help
     against carelessness, not a guarantee. Read by the locum while the engagement is confirmed only.
+- **Alerts about new patients (`FEATURE_NEW_PATIENT_ALERTS`, off by default,
+  [new-patient-alerts.md](new-patient-alerts.md))**:
+  - _Data_: an e-mail address with a kind of care and a town, which may say something about health.
+    The address is encrypted with the platform key, bound to its row, and found again through a keyed
+    hash of its own. Only the app's role reads these tables. It is erased when the alert stops, after
+    24 hours without a confirmation, and 180 days after the last one, with the feature off too.
+  - _Proof and enumeration_: nothing is sent before the button behind the emailed link is pressed. The
+    form gives every address the same answer; what differs is said by e-mail.
+  - _Links_: a random id and an HMAC. GET changes nothing. Whoever holds a forwarded message can change
+    or stop its recipient's alerts, and never reads the address.
+  - _Abuse_: a proof of work, 5 requests per 10 minutes per IP and 3 an hour per address, 5 alerts per
+    address, one message a day.
+  - _What practitioners learn_: a number, from 5 people on, rounded down to a multiple of 5.
 - **Collaborations, associations, successions (`FEATURE_OPENINGS`, off by default,
   [openings.md](openings.md))**:
   - _Scoping_: the same second factor, permission (`locum`) and eligibility as the replacements, read

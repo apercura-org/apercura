@@ -100,6 +100,7 @@ export const IE_RESERVED_SEGMENTS = [
 	"search",
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"about",

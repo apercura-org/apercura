@@ -19424,6 +19424,115 @@
 			"open": "Votre page est déjà vérifiée : ouvrir les annonces"
 		}
 	},
+	"NewPatientAlerts": {
+		"link": "Me prévenir quand un professionnel proche accepte de nouveaux patients",
+		"what": "{listing} · {place}, {radius} km autour",
+		"page": {
+			"metaTitle": "Être prévenu quand un professionnel accepte de nouveaux patients",
+			"title": "Être prévenu quand un professionnel proche accepte de nouveaux patients",
+			"asked": "{listing} · {place}",
+			"loading": "Chargement…",
+			"formHeading": "Votre demande",
+			"noScript": "Ce formulaire a besoin de JavaScript. Activez-le dans votre navigateur, puis rechargez la page.",
+			"startBody": "Cherchez d’abord un type de professionnel dans une ville : le lien vers ce formulaire figure sur les résultats.",
+			"startLink": "Chercher dans l’annuaire",
+			"howHeading": "Comment ça marche",
+			"how": {
+				"statement": "Le message cite les professionnels dont la page se met à indiquer qu’ils acceptent de nouveaux patients. Beaucoup n’ont rien indiqué.",
+				"order": "Ils sont classés du plus proche au plus éloigné, à vol d’oiseau depuis le centre de la ville. Ce n’est ni une recommandation ni un palmarès.",
+				"frequency": "Vous recevez un message par jour au plus, et aucun quand il n’y a rien de nouveau.",
+				"end": "L’alerte prend fin au bout de six mois. Deux semaines avant, un message vous propose de continuer."
+			}
+		},
+		"form": {
+			"email": "Votre adresse e-mail",
+			"emailHint": "Vous recevrez un lien pour confirmer votre demande.",
+			"radius": "Distance",
+			"radiusHint": "À vol d’oiseau, depuis le centre de la ville.",
+			"radiusOption": "Jusqu’à {radius} km",
+			"privacy": "Apercura conserve votre adresse e-mail, chiffrée, avec le type de professionnel, la ville et la distance : rien d’autre. Elle ne sert qu’à cette alerte et est effacée dès que vous l’arrêtez, au bout de 24 heures si vous ne confirmez pas, et au plus tard au bout de six mois. Aucun professionnel ne la voit.",
+			"submit": "Demander à être prévenu",
+			"pending": "Veuillez patienter",
+			"doneTitle": "Consultez vos e-mails",
+			"doneBody": "Un message part vers cette adresse. Votre alerte commence quand vous avez appuyé sur le bouton de la page à laquelle il mène, dans les 24 heures. Si rien n’arrive, regardez dans vos courriers indésirables.",
+			"errors": {
+				"tooMany": "Trop de demandes. Réessayez dans une heure.",
+				"proof": "La vérification anti-robot n’a pas abouti. Réessayez dans un instant.",
+				"notFound": "Les alertes ne sont pas disponibles pour cette recherche.",
+				"email": "Saisissez une adresse e-mail complète, par exemple nom@example.org.",
+				"generic": "Une erreur est survenue. Réessayez dans un instant."
+			}
+		},
+		"manage": {
+			"metaTitle": "Mes alertes sur les nouveaux patients",
+			"loading": "Chargement…",
+			"title": "Vos alertes sur les nouveaux patients",
+			"body": "Vous êtes prévenu par e-mail quand un professionnel proche indique qu’il accepte de nouveaux patients.",
+			"noneTitle": "Vous n’avez aucune alerte",
+			"noneBody": "Votre adresse e-mail n’est plus conservée et vous ne recevrez aucun message. Vous pouvez refaire une demande depuis une recherche.",
+			"invalidTitle": "Ce lien ne fonctionne pas",
+			"invalidBody": "Il est incomplet. Ouvrez-le de nouveau depuis l’e-mail.",
+			"unconfirmed": "Pas encore confirmée : aucun message n’est envoyé, et la demande est effacée au bout de 24 heures.",
+			"active": "Active jusqu’au {date}.",
+			"confirm": "Confirmer cette alerte",
+			"renew": "Continuer pendant six mois",
+			"radius": "Changer la distance",
+			"stop": "Arrêter cette alerte",
+			"allHeading": "Toutes vos alertes",
+			"stopAll": "Tout arrêter et effacer mon adresse",
+			"done": {
+				"confirm": "Votre alerte est confirmée.",
+				"radius": "La distance est modifiée.",
+				"renew": "Votre alerte continue pendant six mois.",
+				"stop": "L’alerte est arrêtée et effacée."
+			}
+		},
+		"email": {
+			"runningHead": "Nouveaux patients",
+			"manage": "Voir, modifier ou arrêter mes alertes",
+			"confirm": {
+				"subject": "Confirmez votre alerte sur les nouveaux patients",
+				"title": "Confirmez votre alerte",
+				"body": "Vous avez demandé à être prévenu quand un professionnel accepte de nouveaux patients. Votre demande : {what}.",
+				"action": "Confirmer mon alerte",
+				"note": "Si cette demande ne vient pas de vous, ignorez ce message : sans confirmation, votre adresse est effacée au bout de 24 heures et vous ne recevez plus rien."
+			},
+			"already": {
+				"subject": "Votre alerte sur les nouveaux patients est déjà active",
+				"title": "Votre alerte est déjà active",
+				"body": "Cette demande est déjà suivie : {what}. Rien n’a changé.",
+				"action": "Voir mes alertes",
+				"note": "Si cette demande ne vient pas de vous, ignorez ce message : rien n’a changé."
+			},
+			"full": {
+				"subject": "Vous avez atteint le nombre d’alertes possible",
+				"title": "Vous avez déjà cinq alertes",
+				"body": "Cette demande n’a pas pu être ajoutée : {what}. Arrêtez l’une de vos alertes, puis recommencez.",
+				"action": "Voir mes alertes",
+				"note": "Si cette demande ne vient pas de vous, ignorez ce message : rien n’a changé."
+			},
+			"found": {
+				"subject": "{count, plural, one {Un professionnel près de chez vous accepte de nouveaux patients} many {# de professionnels près de chez vous acceptent de nouveaux patients} other {# professionnels près de chez vous acceptent de nouveaux patients}}",
+				"title": "{count, plural, one {Un professionnel accepte de nouveaux patients} many {# de professionnels acceptent de nouveaux patients} other {# professionnels acceptent de nouveaux patients}}",
+				"preview": "L’information figure sur leur page.",
+				"order": "Ils l’ont indiqué eux-mêmes sur leur page. Ils sont classés du plus proche au plus éloigné, à vol d’oiseau depuis le centre de la ville : ce n’est ni une recommandation ni un palmarès.",
+				"call": "Cela a pu changer depuis : contactez le cabinet avant de vous déplacer.",
+				"frequency": "Vous recevez un message par jour au plus, et une même page n’est pas annoncée deux fois en 60 jours.",
+				"more": "{count, plural, one {Voir l’autre professionnel : {what}} many {Voir les # d’autres : {what}} other {Voir les # autres : {what}}}"
+			},
+			"renewal": {
+				"subject": "Votre alerte sur les nouveaux patients prend bientôt fin",
+				"title": "Souhaitez-vous continuer ?",
+				"body": "Une alerte dure six mois. Sans réponse de votre part, elle prend fin à la date ci-dessous et votre adresse est effacée avec votre dernière alerte.",
+				"ends": "{what} : jusqu’au {date}.",
+				"action": "Continuer ou arrêter",
+				"note": "Ce message n’est envoyé qu’une fois. Si vous avez trouvé un professionnel, vous n’avez rien à faire."
+			}
+		},
+		"pro": {
+			"asking": "{count, plural, one {Au moins # personne à proximité a demandé à être prévenue quand un professionnel comme vous accepte de nouveaux patients.} many {Au moins # de personnes à proximité ont demandé à être prévenues quand un professionnel comme vous accepte de nouveaux patients.} other {Au moins # personnes à proximité ont demandé à être prévenues quand un professionnel comme vous accepte de nouveaux patients.}}"
+		}
+	},
 	"Billing": {
 		"nav": "Services payants",
 		"metaTitle": "Services payants",

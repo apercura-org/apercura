@@ -2,13 +2,14 @@
  * Scheduled jobs, run by the host's scheduler (same image as the app):
  *
  *   bun run jobs:tick            expirations, waiting list, reminders, outbox, notifications,
- *                                closed practices, absences, new patients, external calendars,
+ *                                closed practices, absences, new patients and their alerts,
+ *                                external calendars,
  *                                next free slots, purges, queued listing counts, retention,
  *                                replacements, openings, messages, paid services, admin alerts
  *                                and expired rate-limit counters
  *   bun run jobs:tick outbox     one sub-job only (expire | waitlist | reminders | outbox |
  *                                notifications | closures | absences | new-patients |
- *                                calendar-sync | next-free | purge | claim-documents |
+ *                                new-patient-alerts | calendar-sync | next-free | purge | claim-documents |
  *                                landing-counts | requests | page-views | locum |
  *                                openings | messaging | pro-api | billing | admin-alerts |
  *                                rate-limits | audit-log)
@@ -35,6 +36,7 @@ const SUB_JOBS = [
 	"notifications",
 	"absences",
 	"new-patients",
+	"new-patient-alerts",
 	"calendar-sync",
 	"next-free",
 	"purge",
@@ -92,6 +94,7 @@ async function main() {
 			notifications: () => jobs.notificationsJob(db, { now }),
 			absences: () => jobs.absencesJob(db, now()),
 			"new-patients": () => jobs.newPatientsJob(db, now()),
+			"new-patient-alerts": () => jobs.newPatientAlertsJob(db, now()),
 			"calendar-sync": () => jobs.calendarSyncJob(db, now()),
 			"next-free": () =>
 				jobs.withAdvisoryLock(db, "jobs:next-free", () => jobs.refreshAllNextFree(db, now())),

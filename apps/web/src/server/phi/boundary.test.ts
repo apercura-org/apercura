@@ -119,6 +119,7 @@ describe("patient data decryption boundary", () => {
 					// The access to a removed calendar, opened once to be given back to Google.
 					"apps/web/src/server/booking/calendar-sync/accounts/revocations.ts",
 					"apps/web/src/server/pro-api/requests.ts",
+					"apps/web/src/server/new-patient-alerts/address.ts",
 				].includes(file)
 			);
 		});

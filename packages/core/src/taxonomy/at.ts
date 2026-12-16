@@ -206,6 +206,7 @@ export const AT_RESERVED_SEGMENTS = [
 	"suche",
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"ueber-uns",

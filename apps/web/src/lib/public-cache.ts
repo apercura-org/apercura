@@ -65,7 +65,7 @@ export function privatePagePattern(paths: readonly string[]): RegExp {
 
 /**
  * Pages never stored by a shared cache, in every locale: the practitioner space (below `/pro`,
- * not the presentation page itself), the appointment page, search results, the per-practitioner forms and the
+ * not the presentation page itself), the appointment page, the alerts about new patients, search results, the per-practitioner forms and the
  * component gallery.
  */
 export const PRIVATE_PAGES = privatePagePattern(
@@ -76,6 +76,7 @@ export const PRIVATE_PAGES = privatePagePattern(
 				["/pro", "/[page]"],
 				["/rdv", ""],
 				["/rdv/liste-attente", ""],
+				["/alerte-nouveaux-patients", ""],
 				["/recherche", ""],
 				["/praticien/[slug]/signaler", ""],
 				["/praticien/[slug]/retrait", ""],

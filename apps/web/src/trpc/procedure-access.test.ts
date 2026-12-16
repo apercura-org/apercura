@@ -76,6 +76,8 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"booking.waitlist.resendCode": PUBLIC,
 	"booking.waitlist.verify": PUBLIC,
 
+	"newPatientAlerts.ask": PUBLIC,
+
 	"agenda.list": AGENDA_READ,
 	"agenda.calendars": AGENDA_READ,
 	"agenda.create": AGENDA_WRITE,

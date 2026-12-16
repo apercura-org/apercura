@@ -23,7 +23,7 @@ import {
  *
  * The platform key: data that belongs to no practice (claim documents, the
  * free text of reports and removal requests, the messages between a practice
- * and a locum) is encrypted with the master
+ * and a locum, the addresses of the alerts about new patients) is encrypted with the master
  * keys of ENCRYPTION_KEYS directly, the active one for new data. The AAD binds
  * every ciphertext to its table, column and row, and is distinct from the
  * `organization_keys.dek` AAD used to wrap practice keys.

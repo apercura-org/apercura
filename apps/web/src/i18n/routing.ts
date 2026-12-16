@@ -737,6 +737,9 @@ export const routing = defineRouting({
 		// Manage an appointment from the email link (token in the fragment, never indexed).
 		"/rdv": "/rdv",
 		"/rdv/liste-attente": "/rdv/liste-attente",
+		// "Tell me who takes new patients" (FEATURE_NEW_PATIENT_ALERTS, France): personal, never indexed.
+		"/alerte-nouveaux-patients": "/alerte-nouveaux-patients",
+		"/alerte-nouveaux-patients/gerer": "/alerte-nouveaux-patients/gerer",
 		"/recherche": {
 			fr: "/recherche",
 			en: "/search",

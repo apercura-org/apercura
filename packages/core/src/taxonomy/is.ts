@@ -78,6 +78,7 @@ export const IS_RESERVED_SEGMENTS = [
 	"leit",
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"um",

@@ -19422,6 +19422,115 @@
 			"open": "Your page is already verified: open the openings"
 		}
 	},
+	"NewPatientAlerts": {
+		"link": "Tell me when a practitioner nearby takes new patients",
+		"what": "{listing} · {place}, within {radius} km",
+		"page": {
+			"metaTitle": "Be told of practitioners who take new patients",
+			"title": "Be told when a practitioner nearby takes new patients",
+			"asked": "{listing} · {place}",
+			"loading": "Loading…",
+			"formHeading": "Your request",
+			"noScript": "This form needs JavaScript. Turn it on in your browser, then reload the page.",
+			"startBody": "Search for a kind of practitioner in a town first: the link to this form is on the results.",
+			"startLink": "Search the directory",
+			"howHeading": "How it works",
+			"how": {
+				"statement": "The message names the practitioners whose own page starts to say that they take new patients. Many have stated nothing.",
+				"order": "They come nearest first, as the crow flies from the centre of the town. It is neither a recommendation nor a ranking.",
+				"frequency": "You receive one message a day at most, and none when there is nothing new.",
+				"end": "The alert ends after six months. Two weeks before, a message offers to go on."
+			}
+		},
+		"form": {
+			"email": "Your email address",
+			"emailHint": "You will receive a link to confirm your request.",
+			"radius": "Distance",
+			"radiusHint": "As the crow flies, from the centre of the town.",
+			"radiusOption": "Within {radius} km",
+			"privacy": "Apercura keeps your email address, encrypted, with the kind of practitioner, the town and the distance: nothing else. It serves this alert only, and is erased as soon as you stop, after 24 hours if you do not confirm, and after six months at the latest. No practitioner sees it.",
+			"submit": "Ask to be told",
+			"pending": "Please wait",
+			"doneTitle": "Check your emails",
+			"doneBody": "A message is on its way to this address. Your alert starts once you have pressed the button of the page it leads to, within 24 hours. If nothing comes, look in your spam folder.",
+			"errors": {
+				"tooMany": "Too many requests. Try again in an hour.",
+				"proof": "The anti-robot check did not complete. Try again in a moment.",
+				"notFound": "Alerts are not available for this search.",
+				"email": "Enter a complete email address, such as name@example.org.",
+				"generic": "Something went wrong. Please try again in a moment."
+			}
+		},
+		"manage": {
+			"metaTitle": "My alerts about new patients",
+			"loading": "Loading…",
+			"title": "Your alerts about new patients",
+			"body": "You are told by email when a practitioner nearby states that they take new patients.",
+			"noneTitle": "You have no alert",
+			"noneBody": "Your email address is not kept any more, and you will receive no message. You can ask again from a search.",
+			"invalidTitle": "This link does not work",
+			"invalidBody": "It is incomplete. Open it again from the email.",
+			"unconfirmed": "Not confirmed yet: no message is sent, and the request is erased after 24 hours.",
+			"active": "Active until {date}.",
+			"confirm": "Confirm this alert",
+			"renew": "Go on for six months",
+			"radius": "Change the distance",
+			"stop": "Stop this alert",
+			"allHeading": "All your alerts",
+			"stopAll": "Stop everything and erase my address",
+			"done": {
+				"confirm": "Your alert is confirmed.",
+				"radius": "The distance is changed.",
+				"renew": "Your alert goes on for six months.",
+				"stop": "The alert is stopped and erased."
+			}
+		},
+		"email": {
+			"runningHead": "New patients",
+			"manage": "See, change or stop my alerts",
+			"confirm": {
+				"subject": "Confirm your alert about new patients",
+				"title": "Confirm your alert",
+				"body": "You asked to be told when a practitioner takes new patients. Your request: {what}.",
+				"action": "Confirm my alert",
+				"note": "If you did not ask for this, ignore this message: without a confirmation, your address is erased after 24 hours and you receive nothing more."
+			},
+			"already": {
+				"subject": "Your alert about new patients is already active",
+				"title": "Your alert is already active",
+				"body": "This request is already followed: {what}. Nothing has changed.",
+				"action": "See my alerts",
+				"note": "If you did not ask for this, ignore this message: nothing has changed."
+			},
+			"full": {
+				"subject": "You have reached the number of alerts allowed",
+				"title": "You already have five alerts",
+				"body": "This request could not be added: {what}. Stop one of your alerts, then ask again.",
+				"action": "See my alerts",
+				"note": "If you did not ask for this, ignore this message: nothing has changed."
+			},
+			"found": {
+				"subject": "{count, plural, one {A practitioner near you takes new patients} other {# practitioners near you take new patients}}",
+				"title": "{count, plural, one {A practitioner takes new patients} other {# practitioners take new patients}}",
+				"preview": "They have stated it on their page.",
+				"order": "They have stated it on their own page. They come nearest first, as the crow flies from the centre of the town: it is neither a recommendation nor a ranking.",
+				"call": "This may have changed since: contact the practice before going there.",
+				"frequency": "You receive one message a day at most, and the same page is not announced twice within 60 days.",
+				"more": "{count, plural, one {See the other practitioner: {what}} other {See the # others: {what}}}"
+			},
+			"renewal": {
+				"subject": "Your alert about new patients ends soon",
+				"title": "Do you want to go on?",
+				"body": "An alert lasts six months. Without an answer from you, it ends on the date below and your address is erased with your last alert.",
+				"ends": "{what}: until {date}.",
+				"action": "Go on or stop",
+				"note": "This message is sent only once. If you have found a practitioner, you have nothing to do."
+			}
+		},
+		"pro": {
+			"asking": "{count, plural, one {At least # person nearby has asked to be told when a practitioner like you takes new patients.} other {At least # people nearby have asked to be told when a practitioner like you takes new patients.}}"
+		}
+	},
 	"Billing": {
 		"nav": "Paid services",
 		"metaTitle": "Paid services",
