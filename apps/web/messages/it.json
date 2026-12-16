@@ -19408,6 +19408,46 @@
 			"open": "La sua pagina è già verificata: aprire gli annunci"
 		}
 	},
+	"Sms": {
+		"text": {
+			"reminder": "Appuntamento: {date} alle {time}, {practice}. Vedere o annullare: {link}"
+		},
+		"booking": {
+			"reminder24": "Ricevere un promemoria via SMS 24 ore prima",
+			"reminder48": "Ricevere un promemoria via SMS 48 ore prima",
+			"hint": "Facoltativo. Un solo messaggio, con la data, l’ora, il nome dello studio e un link al suo appuntamento. Può cambiare idea da quel link.",
+			"mobileNeeded": "Indichi un numero di cellulare francese per ricevere l’SMS, oppure deselezioni la casella qui sotto."
+		},
+		"manage": {
+			"heading": "Promemoria via SMS",
+			"body": "Ha chiesto un SMS prima di questo appuntamento.",
+			"decline": "Non ricevere l’SMS",
+			"declined": "Non riceverà alcun SMS per questo appuntamento."
+		},
+		"settings": {
+			"heading": "Promemoria via SMS",
+			"lead": "Un SMS prima dell’appuntamento, per i pazienti che lo chiedono quando prenotano.",
+			"enabled": "Proporre un promemoria via SMS",
+			"enabledHint": "I pazienti vedono una casella quando prenotano con un numero di cellulare. Nessuno riceve un messaggio senza averla selezionata. Le e-mail non cambiano.",
+			"delay": "Momento dell’invio",
+			"delayHint": "Mai tra le 20:00 e le 8:00 nel suo studio: un messaggio previsto di notte parte prima.",
+			"delay24": "24 ore prima",
+			"delay48": "48 ore prima",
+			"cap": "Numero massimo di parti di messaggio al mese",
+			"capHint": "Un messaggio lungo conta come più parti. Raggiunto questo numero, nessun altro messaggio parte fino al mese successivo. Le e-mail partono comunque.",
+			"capInvalid": "Indichi un numero intero tra 1 e {max}.",
+			"save": "Salvare",
+			"saved": "Le modifiche sono salvate.",
+			"notIncluded": "I promemoria via SMS non sono inclusi per il suo studio.",
+			"month": "Questo mese",
+			"sent": "Messaggi inviati",
+			"segments": "Parti di messaggio conteggiate",
+			"segmentsOf": "{count} su {cap}",
+			"undelivered": "Messaggi non consegnati",
+			"capped": "Messaggi non inviati perché il massimo era raggiunto: {count}.",
+			"example": "Ciò che riceve un paziente, con il nome del suo studio:"
+		}
+	},
 	"PatientMessages": {
 		"patient": {
 			"heading": "Messaggi con lo studio",

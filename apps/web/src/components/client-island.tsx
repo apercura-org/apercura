@@ -43,7 +43,12 @@ export async function ClientIsland({
 /** Messages read by the search form (home page, search page). */
 export const SEARCH_FORM_MESSAGES = ["Search", "SearchForm", "taxonomy"] as const;
 /** Messages read by the booking panel, loaded once a patient opens it. */
-export const BOOKING_PANEL_MESSAGES = ["booking.panel", "booking.email", "Practitioner"] as const;
+export const BOOKING_PANEL_MESSAGES = [
+	"booking.panel",
+	"booking.email",
+	"Practitioner",
+	"Sms.booking",
+] as const;
 /** Messages read by the appointment page (`/rdv`). */
 export const MANAGE_MESSAGES = [
 	"booking",
@@ -51,6 +56,7 @@ export const MANAGE_MESSAGES = [
 	"taxonomy",
 	"PatientMessages.patient",
 	"Schedule.emergency",
+	"Sms.manage",
 ] as const;
 /** Messages read by the report and removal forms. */
 export const GDPR_MESSAGES = ["Gdpr"] as const;

@@ -70,6 +70,7 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"booking.manage.slots": PUBLIC,
 	"booking.manage.reschedule": PUBLIC,
 	"booking.manage.sendMessage": PUBLIC,
+	"booking.manage.declineSms": PUBLIC,
 	"booking.waitlist.join": PUBLIC,
 	"booking.waitlist.resendCode": PUBLIC,
 	"booking.waitlist.verify": PUBLIC,
@@ -111,6 +112,8 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"calendarSync.choose": AGENDA_OWNER,
 	"calendarSync.refresh": AGENDA_OWNER,
 	"calendarSync.unlink": AGENDA_OWNER,
+	"sms.settings": AGENDA_OWNER,
+	"sms.update": AGENDA_OWNER,
 
 	"team.list": anyTeam({ member: ["update"] }),
 	"team.invite": anyTeam({ invitation: ["create"] }),

@@ -19406,6 +19406,46 @@
 			"open": "Your page is already verified: open the openings"
 		}
 	},
+	"Sms": {
+		"text": {
+			"reminder": "Appointment: {date} at {time}, {practice}. View or cancel: {link}"
+		},
+		"booking": {
+			"reminder24": "Remind me by text message 24 hours before",
+			"reminder48": "Remind me by text message 48 hours before",
+			"hint": "Optional. One message, with the date, the time, the practice’s name and a link to your appointment. You can change your mind from that link.",
+			"mobileNeeded": "Enter a French mobile number to get the text message, or untick the box below."
+		},
+		"manage": {
+			"heading": "Text message reminder",
+			"body": "You asked for one text message before this appointment.",
+			"decline": "Stop the text message",
+			"declined": "You will not receive a text message for this appointment."
+		},
+		"settings": {
+			"heading": "Reminders by text message",
+			"lead": "One text message before the appointment, to patients who ask for it when they book.",
+			"enabled": "Offer a reminder by text message",
+			"enabledHint": "Patients see a box to tick when they book with a mobile number. Nobody receives a message without ticking it. The emails do not change.",
+			"delay": "When it is sent",
+			"delayHint": "Never between 20:00 and 8:00 at your practice: a message due at night leaves earlier.",
+			"delay24": "24 hours before",
+			"delay48": "48 hours before",
+			"cap": "Most message parts in a month",
+			"capHint": "A long message counts as several parts. Once the number is reached, no more messages leave until the next month. The emails still do.",
+			"capInvalid": "Enter a whole number between 1 and {max}.",
+			"save": "Save",
+			"saved": "Your changes are saved.",
+			"notIncluded": "Reminders by text message are not included for your practice.",
+			"month": "This month",
+			"sent": "Messages sent",
+			"segments": "Message parts counted",
+			"segmentsOf": "{count} of {cap}",
+			"undelivered": "Messages not delivered",
+			"capped": "Messages not sent because the number was reached: {count}.",
+			"example": "What a patient receives, with your practice’s name:"
+		}
+	},
 	"PatientMessages": {
 		"patient": {
 			"heading": "Messages with the practice",

@@ -110,6 +110,7 @@ reduced.
    | ----------------- | ------------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------ |
    | {{HOST_NAME}}     | Hosting of the application, database, files, jobs and backups | EEA ({{HOST_ADDRESS}})  | Interim host, **not HDS-certified**; move to an HDS-certified host under HDS contract {{HDS_CONTRACT_REFERENCE}} planned |
    | {{SMTP_PROVIDER}} | Sending of emails to patients and to the Controller's team    | {{SMTP_LOCATION}} (EEA) | {{SMTP_DPA_REFERENCE}}                                                                                                   |
+   | {{SMS_PROVIDER}}  | Reminders by text message, where the Controller turns them on | {{SMS_LOCATION}}        | **To choose and to confirm**: {{SMS_DPA_REFERENCE}}; not used while `FEATURE_SMS` is off                                 |
 
 2. **Changes.** The Processor informs the Controller of any intended addition or replacement
    of a sub-processor at least {{NOTICE_PERIOD}} in advance, by email and in the application.
@@ -259,7 +260,8 @@ Processor contacts: {{CONTACT_EMAIL}}, {{PUBLISHER_PHONE}}; DPO {{DPO_NAME}},
 `{{LEGAL_REPRESENTATIVE}}`, `{{ACCEPTANCE_MECHANISM}}`, `{{CONFIDENTIALITY_INSTRUMENT}}`,
 `{{OPERATOR_ACCESS_LIST}}`, `{{BACKUP_POLICY}}`, `{{PENTEST_STATUS}}`, `{{HOST_NAME}}`,
 `{{HOST_ADDRESS}}`, `{{HOST_PHONE}}`, `{{HDS_CONTRACT_REFERENCE}}`, `{{SMTP_PROVIDER}}`,
-`{{SMTP_LOCATION}}`, `{{SMTP_DPA_REFERENCE}}`, `{{NOTICE_PERIOD}}`, `{{ASSISTANCE_DELAY}}`,
+`{{SMTP_LOCATION}}`, `{{SMTP_DPA_REFERENCE}}`, `{{SMS_PROVIDER}}`, `{{SMS_LOCATION}}`,
+`{{SMS_DPA_REFERENCE}}`, `{{NOTICE_PERIOD}}`, `{{ASSISTANCE_DELAY}}`,
 `{{CONTROLLER_NOTIFICATION_CONTACT}}`, `{{DPO_NAME}}`, `{{DPO_CONTACT}}`, `{{CHOICE_PERIOD}}`,
 `{{EXPORT_FORMAT}}`, `{{DELETION_PERIOD}}`, `{{AUDIT_NOTICE}}`, `{{AUDIT_FREQUENCY}}`,
 `{{AUDIT_COSTS}}`, `{{LIABILITY_CLAUSE}}`, `{{JURISDICTION}}`, `{{CONTROLLER_NAME}}`,

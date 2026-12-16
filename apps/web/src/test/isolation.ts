@@ -66,6 +66,11 @@ export const GLOBAL_MAINTENANCE = [
 	"purgePastBusy",
 	"purgeAccountRequests",
 	"processRevocations",
+	// ~/server/sms: queues, sends and deletes the text messages of every practice.
+	"smsJob",
+	"runSms",
+	"purgeSms",
+	"enqueueSmsReminders",
 	// ~/server/notifications/job.ts: sends every account's emails and push messages.
 	"runNotifications",
 	"purgeNotifications",
@@ -92,6 +97,8 @@ export const SCOPABLE_MAINTENANCE = {
 	syncDueCalendars: { option: "linkId" },
 	/** `processCalendarWrites(db, { nowMs, untilMs, linkId })` */
 	processCalendarWrites: { option: "linkId" },
+	/** `sendDueSms(db, { now, provider, ids })` */
+	sendDueSms: { option: "ids" },
 } as const satisfies Record<string, { argument: number } | { option: string }>;
 
 /** SQL that works on whole tables, in the file's own queries. */

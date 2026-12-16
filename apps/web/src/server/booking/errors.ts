@@ -30,7 +30,9 @@ export type BookingErrorCode =
 	/** A locum's temporary access does not reach this day. */
 	| "OUTSIDE_ACCESS"
 	/** Communes around a site that has no position on the map. */
-	| "SITE_NOT_LOCATED";
+	| "SITE_NOT_LOCATED"
+	/** Reminders by text message are not part of what the practice has. */
+	| "SMS_NOT_INCLUDED";
 
 const TRPC_CODES: Record<BookingErrorCode, TRPCError["code"]> = {
 	BOOKING_DISABLED: "NOT_FOUND",
@@ -55,6 +57,7 @@ const TRPC_CODES: Record<BookingErrorCode, TRPCError["code"]> = {
 	UNKNOWN_COMMUNE: "BAD_REQUEST",
 	OUTSIDE_ACCESS: "FORBIDDEN",
 	SITE_NOT_LOCATED: "PRECONDITION_FAILED",
+	SMS_NOT_INCLUDED: "FORBIDDEN",
 };
 
 export class BookingError extends Error {

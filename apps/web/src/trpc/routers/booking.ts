@@ -7,6 +7,7 @@ import { hold } from "~/server/booking/hold";
 import {
 	cancelManaged,
 	confirmManagedEmail,
+	declineManagedSms,
 	getManaged,
 	managedSlots,
 	rescheduleManaged,
@@ -77,6 +78,11 @@ const manageRouter = createTRPCRouter({
 	cancel: publicMutation
 		.input(z.object({ token: manageToken }))
 		.mutation(({ ctx, input }) => asTrpc(() => cancelManaged(bookingRuntime(ctx), input.token))),
+	declineSms: publicMutation
+		.input(z.object({ token: manageToken }))
+		.mutation(({ ctx, input }) =>
+			asTrpc(() => declineManagedSms(bookingRuntime(ctx), input.token)),
+		),
 	slots: publicMutation
 		.input(z.object({ token: manageToken, fromDate: localDate, days }))
 		.mutation(({ ctx, input }) => asTrpc(() => managedSlots(bookingRuntime(ctx), input))),
@@ -190,6 +196,8 @@ export const bookingRouter = createTRPCRouter({
 				}),
 				locale: z.enum(LOCALES),
 				idempotencyKey: z.uuid(),
+				/** "Remind me by text message": a box the patient ticked. */
+				smsReminder: z.boolean().optional(),
 				altcha: z.string().min(16).max(8192),
 				/** Honeypot: hidden from people, filled by naive bots. */
 				website: z.string().max(0).optional(),
@@ -206,6 +214,7 @@ export const bookingRouter = createTRPCRouter({
 					idempotencyKey: input.idempotencyKey,
 					proof: input.altcha,
 					browserKey: browserKey(ctx),
+					smsReminder: input.smsReminder,
 				}),
 			),
 		),

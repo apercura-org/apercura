@@ -13,6 +13,7 @@ import {
 	patientIndexes,
 	sealAppointment,
 } from "~/server/phi";
+import { recordSmsConsent } from "~/server/sms/consent";
 import {
 	findCalendar,
 	findType,
@@ -59,6 +60,8 @@ export interface HoldInput {
 	proof: string;
 	/** Value of the browser cookie (one live hold per browser). */
 	browserKey: string;
+	/** The patient ticked "remind me by text message". */
+	smsReminder?: boolean | undefined;
 }
 
 export type HoldResult =
@@ -282,6 +285,14 @@ export async function hold(rt: BookingRuntime, input: HoldInput): Promise<HoldRe
 				createdAt: now,
 				updatedAt: now,
 			});
+			if (input.smsReminder) {
+				await recordSmsConsent(tx, {
+					organizationId: calendar.organizationId,
+					appointmentId,
+					phone: patient.phone,
+					now,
+				});
+			}
 			await recordEvents(tx, [
 				{
 					appointmentId,

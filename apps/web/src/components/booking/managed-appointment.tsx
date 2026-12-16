@@ -30,6 +30,7 @@ export function ManagedAppointmentView({
 	const tEmail = useTranslations("booking.email");
 	const tTaxonomy = useTranslations("taxonomy");
 	const tP = useTranslations("Practitioner");
+	const tSms = useTranslations("Sms.manage");
 	const locale = useLocale();
 	const client = useTRPCClient();
 	const [mode, setMode] = useState<"view" | "reschedule">("view");
@@ -94,6 +95,11 @@ export function ManagedAppointmentView({
 	const confirmEmail = useMutation({
 		mutationFn: () => client.booking.manage.confirm.mutate({ token }),
 		onSuccess: () => refresh(t("confirmEmail.done")),
+		onError: fail,
+	});
+	const declineSms = useMutation({
+		mutationFn: () => client.booking.manage.declineSms.mutate({ token }),
+		onSuccess: () => refresh(tSms("declined")),
 		onError: fail,
 	});
 	const cutoffHours = appointment.cancellationCutoffMin / 60;
@@ -178,6 +184,26 @@ export function ManagedAppointmentView({
 							onPress={() => confirmEmail.mutate()}
 						>
 							{t("confirmEmail.action")}
+						</Button>
+					</div>
+				</section>
+			) : null}
+
+			{appointment.smsReminder && live ? (
+				<section aria-labelledby="sms-reminder" className="flex flex-col gap-3">
+					<h2 id="sms-reminder" className="type-title text-ink">
+						{tSms("heading")}
+					</h2>
+					<p className="max-w-[60ch] text-body text-ink">{tSms("body")}</p>
+					<div>
+						<Button
+							intent="ink"
+							size="lg"
+							isPending={declineSms.isPending}
+							pendingLabel={t("loading")}
+							onPress={() => declineSms.mutate()}
+						>
+							{tSms("decline")}
 						</Button>
 					</div>
 				</section>

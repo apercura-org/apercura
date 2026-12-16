@@ -19410,6 +19410,46 @@
 			"open": "Ihre Seite ist bereits geprüft: Angebote öffnen"
 		}
 	},
+	"Sms": {
+		"text": {
+			"reminder": "Ihr Termin: {date} um {time}, {practice}. Ansehen/absagen: {link}"
+		},
+		"booking": {
+			"reminder24": "24 Stunden vorher per SMS erinnern",
+			"reminder48": "48 Stunden vorher per SMS erinnern",
+			"hint": "Freiwillig. Eine einzige Nachricht mit Datum, Uhrzeit, Name der Praxis und einem Link zu Ihrem Termin. Über diesen Link können Sie es sich anders überlegen.",
+			"mobileNeeded": "Geben Sie eine französische Mobilnummer an, um die SMS zu erhalten, oder entfernen Sie das Häkchen unten."
+		},
+		"manage": {
+			"heading": "Erinnerung per SMS",
+			"body": "Sie haben vor diesem Termin um eine SMS gebeten.",
+			"decline": "Keine SMS erhalten",
+			"declined": "Sie erhalten für diesen Termin keine SMS."
+		},
+		"settings": {
+			"heading": "Erinnerungen per SMS",
+			"lead": "Eine SMS vor dem Termin, für Patienten, die bei der Buchung darum bitten.",
+			"enabled": "Erinnerung per SMS anbieten",
+			"enabledHint": "Patienten sehen bei der Buchung mit einer Mobilnummer ein Kästchen zum Ankreuzen. Niemand erhält eine Nachricht, ohne es angekreuzt zu haben. An den E-Mails ändert sich nichts.",
+			"delay": "Zeitpunkt des Versands",
+			"delayHint": "Nie zwischen 20:00 und 8:00 Uhr in Ihrer Praxis: Eine nachts fällige Nachricht geht früher ab.",
+			"delay24": "24 Stunden vorher",
+			"delay48": "48 Stunden vorher",
+			"cap": "Höchstzahl der SMS-Teile pro Monat",
+			"capHint": "Eine lange Nachricht zählt als mehrere Teile. Ist die Zahl erreicht, geht bis zum nächsten Monat keine Nachricht mehr ab. E-Mails werden weiterhin versendet.",
+			"capInvalid": "Geben Sie eine ganze Zahl zwischen 1 und {max} ein.",
+			"save": "Speichern",
+			"saved": "Ihre Änderungen sind gespeichert.",
+			"notIncluded": "Erinnerungen per SMS sind für Ihre Praxis nicht enthalten.",
+			"month": "Diesen Monat",
+			"sent": "Gesendete Nachrichten",
+			"segments": "Gezählte SMS-Teile",
+			"segmentsOf": "{count} von {cap}",
+			"undelivered": "Nicht zugestellte Nachrichten",
+			"capped": "Nicht gesendete Nachrichten, weil die Höchstzahl erreicht war: {count}.",
+			"example": "Das erhält ein Patient, mit dem Namen Ihrer Praxis:"
+		}
+	},
 	"PatientMessages": {
 		"patient": {
 			"heading": "Nachrichten mit der Praxis",

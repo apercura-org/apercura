@@ -253,6 +253,41 @@ describe("environment validation messages", () => {
 		expect(domain("apercura.example.org")).toEqual(refused);
 	});
 
+	it("needs all a text message provider asks for, over https in production", () => {
+		expect(serverSchema.parse(VALID)).toMatchObject({ FEATURE_SMS: false, SMS_MONTHLY_CAP: 500 });
+		expect(issuesOf(serverSchema, { ...PRODUCTION, FEATURE_SMS: "true" })).toEqual([]);
+		const missing = (provider: string) =>
+			issuesOf(serverSchema, { ...VALID, SMS_PROVIDER: provider }).map(
+				(line) => line.split(" ")[0],
+			);
+		expect(missing("gateway")).toEqual(["SMS_GATEWAY_URL", "SMS_GATEWAY_SECRET"]);
+		expect(missing("ovhcloud")).toEqual([
+			"SMS_OVH_CLIENT_ID",
+			"SMS_OVH_CLIENT_SECRET",
+			"SMS_OVH_SERVICE_NAME",
+			"SMS_OVH_SENDER",
+		]);
+		expect(missing("another")).toHaveLength(1);
+
+		const gateway = { SMS_PROVIDER: "gateway", SMS_GATEWAY_SECRET: LONG_SECRET };
+		const local = { ...gateway, SMS_GATEWAY_URL: "http://10.0.0.5:8080/messages" };
+		expect(
+			issuesOf(serverSchema, {
+				...PRODUCTION,
+				...gateway,
+				SMS_GATEWAY_URL: "https://sms.example.org/messages",
+			}),
+		).toEqual([]);
+		expect(issuesOf(serverSchema, { ...VALID, ...local })).toEqual([]);
+		expect(issuesOf(serverSchema, { ...PRODUCTION, ...local })).toHaveLength(1);
+		expect(
+			issuesOf(serverSchema, { ...PRODUCTION, ...local, SMS_GATEWAY_ALLOW_INSECURE: "true" }),
+		).toEqual([]);
+		for (const cap of ["0", "100001", "many"]) {
+			expect(issuesOf(serverSchema, { ...VALID, SMS_MONTHLY_CAP: cap }), cap).toHaveLength(1);
+		}
+	});
+
 	it("takes the three VAPID variables together, or none, and checks their format", () => {
 		const vapid = {
 			VAPID_PUBLIC_KEY: `B${"a".repeat(86)}`,

@@ -446,6 +446,7 @@ an email and tick "Je suis le praticien de cette page"; 5 requests per hour per 
 | {{HOST_NAME}} (current interim host)                     | Hosting of app, database, storage, jobs, backups, in the EEA        | Interim host, **not HDS-certified**; booking enabled on it until the HDS migration (3.7) |
 | Planned HDS host (Clever Cloud)                          | Hosting of app, database, storage, jobs, backups, in the HDS region | HDS contract **planned, not signed**                                                     |
 | {{SMTP_PROVIDER}}                                        | Outgoing email                                                      | **To choose** (European provider); DPA to sign                                           |
+| {{SMS_PROVIDER}} (`FEATURE_SMS`, off by default)         | Reminders by text message: the patient's number and the text        | **To choose by the publisher**; DPA to sign, place of processing and HDS **to confirm**  |
 | Alternative host (Scalingo, HDS region `osc-secnum-fr1`) | Fallback only                                                       | Not used ([deploy-scalingo](../deploy-scalingo.md))                                      |
 
 The Agence du numérique en santé (Pro Santé Connect), the map tile server, the calendar
@@ -776,7 +777,7 @@ booking, new country, new processor, new data field).
 
 `{{PUBLISHER_NAME}}`, `{{PUBLISHER_LEGAL_FORM}}`, `{{PUBLISHER_ADDRESS}}`,
 `{{PUBLISHER_REGISTRATION}}`, `{{PUBLISHER_PHONE}}`, `{{CONTACT_EMAIL}}`, `{{DPO_NAME}}`,
-`{{DPO_CONTACT}}`, `{{HOST_NAME}}`, `{{HOST_ADDRESS}}`, `{{HOST_PHONE}}`, `{{SMTP_PROVIDER}}`,
+`{{DPO_CONTACT}}`, `{{HOST_NAME}}`, `{{HOST_ADDRESS}}`, `{{HOST_PHONE}}`, `{{SMTP_PROVIDER}}`, `{{SMS_PROVIDER}}`,
 `{{EFFECTIVE_DATE}}`, `{{DPIA_VERSION}}`, `{{REVIEW_INTERVAL}}`, `{{OWNER}}`, `{{DUE_DATE}}`,
 `{{TO_BE_DECIDED}}`, `{{CONTROLLER_SIGNATORY}}`, `{{PRACTITIONER_REPRESENTATIVE}}`,
 `{{SIGNATURE_DATE}}`, `{{CONSULTED_PARTIES}}`, `{{DATA_SUBJECT_VIEWS}}`,

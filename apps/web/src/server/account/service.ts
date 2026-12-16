@@ -16,6 +16,7 @@ import {
 	practitioners,
 	pushSubscriptions,
 	session,
+	smsSettings,
 	user,
 } from "@apercura/db/schema";
 import { and, eq, inArray, ne, sql } from "drizzle-orm";
@@ -38,10 +39,10 @@ import { handOverStructure } from "../structures/service";
  * memberships and organizations, claims with their checks and document
  * metadata, the page content, opening hours, statements about new patients, absences and web site of
  * the practitioners and structures it owns, the links between them, the calendars linked to its
- * agendas and their busy times (never their address or password), its replacements on both sides (as
- * a locum and as a practice), its messages to colleagues, the messages it wrote to patients in its
- * practices (never theirs, nor who they are), and its notifications, their channels and devices
- * (never a device's address or keys).
+ * agendas and their busy times (never their address or password), what its practices chose for the
+ * reminders by text message, its replacements on both sides (as a locum and as a practice), its
+ * messages to colleagues, the messages it wrote to patients in its practices (never theirs, nor who
+ * they are), and its notifications, their channels and devices (never a device's address or keys).
  */
 export async function exportAccount(db: Database, userId: string, headers?: Headers) {
 	const [person] = await db
@@ -229,6 +230,22 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 					),
 				)
 		: [];
+	const reminderSettings = ownedOrgs.length
+		? await db
+				.select({
+					enabled: smsSettings.enabled,
+					delayHours: smsSettings.delayHours,
+					monthlyCap: smsSettings.monthlyCap,
+					updatedAt: smsSettings.updatedAt,
+				})
+				.from(smsSettings)
+				.where(
+					inArray(
+						smsSettings.organizationId,
+						ownedOrgs.map((item) => item.organizationId),
+					),
+				)
+		: [];
 	const locum = await exportLocum(db, {
 		userId,
 		ownedOrganizationIds: ownedOrgs.map((item) => item.organizationId),
@@ -267,6 +284,7 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 		notificationDevices: devices,
 		ownCalendars,
 		messagesToPatients,
+		smsReminders: reminderSettings,
 		locum,
 		openings,
 		messaging,

@@ -13,6 +13,7 @@ export * from "./patient-messages";
 export * from "./practice-sites";
 export * from "./schedule";
 export * from "./schemas";
+export * from "./sms";
 export * from "./staging";
 export * from "./stats";
 export * from "./structures";

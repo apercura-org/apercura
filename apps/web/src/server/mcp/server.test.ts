@@ -407,6 +407,7 @@ describe("list_appointment_slots", () => {
 				acceptsNewPatients: true,
 				manualValidation: false,
 				waitlist: false,
+				smsReminderHours: null,
 				replacements: [],
 				publicInstructions: null,
 				siteName: "Cabinet Fictif Aa",

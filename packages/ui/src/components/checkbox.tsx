@@ -3,7 +3,7 @@
 import "../astryx/styles";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { type ReactNode, useRef, useState } from "react";
-import { errorStatus, useControlDescription } from "../astryx/aria";
+import { errorStatus, hintOf, useControlDescription } from "../astryx/aria";
 import { AstryxIntl } from "../astryx/intl";
 import { nativeConstraints } from "../astryx/native";
 import { textOf } from "../astryx/text";
@@ -13,6 +13,8 @@ import { useFieldValidation } from "./form";
 export interface CheckboxProps {
 	/** The label, read as the box's name. */
 	children: ReactNode;
+	/** One line under the label, read with the box. */
+	description?: ReactNode;
 	isSelected?: boolean;
 	defaultSelected?: boolean;
 	onChange?: (isSelected: boolean) => void;
@@ -31,6 +33,7 @@ export interface CheckboxProps {
 /** Checkbox: Astryx's `CheckboxInput` as Astryx draws it, its error under it. */
 export function Checkbox({
 	children,
+	description,
 	isSelected,
 	defaultSelected = false,
 	onChange,
@@ -62,6 +65,7 @@ export function Checkbox({
 					ref={input}
 					id={id}
 					label={textOf(children)}
+					description={hintOf(description)}
 					value={isIndeterminate ? "indeterminate" : checked}
 					onChange={(next) => {
 						setOwn(next);

@@ -16,6 +16,8 @@ import { runOpeningsJob } from "../openings/lifecycle";
 import { purgeAuditLogs, purgeClosedRequests, purgePageViews } from "../retention";
 import { refreshAbsences } from "../schedule/job";
 import { refreshNewPatients } from "../schedule/new-patients-job";
+import { runSms } from "../sms/job";
+import type { SmsProvider } from "../sms/provider";
 import { getStorage, type StorageDriver, storageConfigured } from "../storage";
 import { purgeAccountRequests } from "./calendar-sync/accounts/connect";
 import { processRevocations } from "./calendar-sync/accounts/revocations";
@@ -473,6 +475,16 @@ export function waitlistJob(db: Database, nowMs: number) {
 }
 
 /**
+ * Reminders by text message (FEATURE_SMS): the ones due are queued and sent; what is over is
+ * deleted with the feature off too.
+ */
+export function smsJob(db: Database, now: () => number, provider?: SmsProvider) {
+	return withAdvisoryLock(db, "jobs:sms", () =>
+		runSms(db, { now, ...(provider ? { provider } : {}) }),
+	);
+}
+
+/**
  * The administrators' alerts of new claims and contact requests, batched (one email per queue
  * and ADMIN_ALERT_INTERVAL_MINUTES at most): sends what arrived during the last interval.
  */
@@ -495,9 +507,10 @@ export function auditLogJob(db: Database) {
 }
 
 /**
- * One `jobs:tick`: expirations, waiting list, reminders, outbox, notifications, closed practices,
- * absences, statements about new patients, external calendars, next free slots, purges, queued
- * listing counts, retention, replacements, openings, messages and expired rate-limit counters.
+ * One `jobs:tick`: expirations, waiting list, reminders, outbox, text messages, notifications,
+ * closed practices, absences, statements about new patients, external calendars, next free slots,
+ * purges, queued listing counts, retention, replacements, openings, messages and expired rate-limit
+ * counters.
  */
 export async function runTick(db: Database, options: TickOptions = {}) {
 	const now = options.nowMs ?? Date.now;
@@ -508,6 +521,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 	const outbox = await withAdvisoryLock(db, "jobs:outbox", () =>
 		drainOutbox(db, now(), options.transport),
 	);
+	const sms = await smsJob(db, now);
 	// Before the notifications: what the matching has to tell leaves in the same tick.
 	const locum = await locumJob(db, now());
 	const openings = await openingsJob(db, now());
@@ -542,6 +556,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 		waitlist,
 		reminders,
 		outbox,
+		sms,
 		notifications,
 		closures: closures && {
 			organizations: closures.organizations,

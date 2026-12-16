@@ -791,6 +791,15 @@ Set `FEATURE_BOOKING=true` and recreate the app and the scheduler
 start if the booking overlap constraint is missing. Read
 [Health data and HDS](#health-data-and-hds) first.
 
+### Reminders by text message
+
+Off by default. Set `FEATURE_SMS=true`, choose who sends the messages (`SMS_PROVIDER`: a gateway of
+your own, or an OVHcloud account) and give the variables it needs to the app and the scheduler. Each
+practice then turns the reminders on in its agenda settings, and each patient ticks a box to get
+one. The provider receives patients' numbers: sign a processing agreement with it first. The setup,
+the gateway's format, the narrow rights of OVHcloud's service account and what is kept are in
+[sms.md](./sms.md).
+
 ### Waiting list
 
 Set `FEATURE_WAITLIST=true` as well, for the app and the scheduler, and each practice gets a switch

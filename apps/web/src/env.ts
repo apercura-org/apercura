@@ -14,6 +14,7 @@ import {
 	REPORT_RETENTION,
 	type RetentionSetting,
 } from "./server/retention-config";
+import { SMS_CAP } from "./server/sms/cap";
 
 /**
  * Typed environment variables.
@@ -326,6 +327,39 @@ const serverFields = z.object({
 		"must be common, organizations, consumers, or a tenant's identifier or domain",
 	),
 	/**
+	 * Reminders of appointments by text message (docs/sms.md), a choice of each practice and of each
+	 * patient. Off by default, nothing without FEATURE_BOOKING nor without a provider below: the
+	 * setting and the box are not shown, the procedures answer NOT_FOUND and nothing is sent.
+	 */
+	FEATURE_SMS: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/** Who sends them: a gateway of your own (`gateway`) or OVHcloud (`ovhcloud`). */
+	SMS_PROVIDER: z.enum(["gateway", "ovhcloud"]).optional(),
+	/** The gateway's address, and the secret that signs the requests and its delivery reports. */
+	SMS_GATEWAY_URL: z.url({ protocol: /^https?$/ }).optional(),
+	SMS_GATEWAY_SECRET: z.string().min(32).optional(),
+	/** Lets that address be http:// in production, for a gateway on the server's own network. */
+	SMS_GATEWAY_ALLOW_INSECURE: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/** OVHcloud's service account, the SMS account (`sms-xx00000-1`) and a sender it validated. */
+	SMS_OVH_CLIENT_ID: optionalString,
+	SMS_OVH_CLIENT_SECRET: optionalString,
+	SMS_OVH_SERVICE_NAME: optionalString,
+	SMS_OVH_SENDER: optionalString,
+	/** Key its delivery reports carry in their address; unset, none is accepted. */
+	SMS_OVH_REPORT_KEY: z.string().min(32).optional(),
+	/** Message parts one practice may send in a month (500 by default). */
+	SMS_MONTHLY_CAP: z.coerce
+		.number()
+		.int()
+		.min(SMS_CAP.min)
+		.max(SMS_CAP.max)
+		.default(SMS_CAP.fallback),
+	/**
 	 * Contracts of those replacements: prepared, signed and followed up in the practitioner space,
 	 * and the public generator `/remplacement/contrat`. Off by default, nothing without
 	 * FEATURE_LOCUM. Signing needs S3 storage and the encryption keys.
@@ -457,6 +491,16 @@ const CALENDAR_CLIENTS = [
 	["CALENDAR_GOOGLE_CLIENT_ID", "CALENDAR_GOOGLE_CLIENT_SECRET"],
 	["CALENDAR_MICROSOFT_CLIENT_ID", "CALENDAR_MICROSOFT_CLIENT_SECRET"],
 ] as const;
+/** What each text message provider cannot do without. */
+const SMS_REQUIRED = {
+	gateway: ["SMS_GATEWAY_URL", "SMS_GATEWAY_SECRET"],
+	ovhcloud: [
+		"SMS_OVH_CLIENT_ID",
+		"SMS_OVH_CLIENT_SECRET",
+		"SMS_OVH_SERVICE_NAME",
+		"SMS_OVH_SENDER",
+	],
+} as const;
 const VAPID = ["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT"] as const;
 
 /** What the legal notice and the privacy policy cannot do without (LCEN art. 6 III, GDPR art. 13). */
@@ -509,6 +553,28 @@ export const serverSchema = serverFields.superRefine((env, context) => {
 				message: `${name} is required with the other VAPID variables (Web Push, docs/configuration.md)`,
 			});
 		}
+	}
+	for (const name of env.SMS_PROVIDER ? SMS_REQUIRED[env.SMS_PROVIDER] : []) {
+		if (!env[name]) {
+			context.addIssue({
+				code: "custom",
+				path: [name],
+				message: `${name} is required with SMS_PROVIDER=${env.SMS_PROVIDER} (text messages, docs/sms.md)`,
+			});
+		}
+	}
+	if (
+		env.NODE_ENV === "production" &&
+		env.SMS_PROVIDER === "gateway" &&
+		env.SMS_GATEWAY_URL?.startsWith("http://") &&
+		!env.SMS_GATEWAY_ALLOW_INSECURE
+	) {
+		context.addIssue({
+			code: "custom",
+			path: ["SMS_GATEWAY_URL"],
+			message:
+				"SMS_GATEWAY_URL must use https:// in production: it carries patients' numbers (SMS_GATEWAY_ALLOW_INSECURE=true for a gateway on the server's own network)",
+		});
 	}
 	const siteDomain = parsePracticeSiteDomain(env.PRACTICE_SITE_DOMAIN);
 	const appHost = env.APP_URL ? new URL(env.APP_URL).hostname : null;

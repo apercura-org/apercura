@@ -19404,6 +19404,46 @@
 			"open": "Su página ya está verificada: abrir los anuncios"
 		}
 	},
+	"Sms": {
+		"text": {
+			"reminder": "Su cita: {date} a las {time}, {practice}. Ver o cancelar: {link}"
+		},
+		"booking": {
+			"reminder24": "Recordármela por SMS 24 horas antes",
+			"reminder48": "Recordármela por SMS 48 horas antes",
+			"hint": "Opcional. Un solo mensaje, con la fecha, la hora, el nombre de la consulta y un enlace a su cita. Puede cambiar de opinión desde ese enlace.",
+			"mobileNeeded": "Indique un número de móvil francés para recibir el SMS o desmarque la casilla de abajo."
+		},
+		"manage": {
+			"heading": "Recordatorio por SMS",
+			"body": "Ha pedido un SMS antes de esta cita.",
+			"decline": "No recibir el SMS",
+			"declined": "No recibirá ningún SMS para esta cita."
+		},
+		"settings": {
+			"heading": "Recordatorios por SMS",
+			"lead": "Un SMS antes de la cita, para los pacientes que lo piden al reservar.",
+			"enabled": "Ofrecer un recordatorio por SMS",
+			"enabledHint": "Los pacientes ven una casilla al reservar con un número de móvil. Nadie recibe un mensaje sin haberla marcado. Los correos electrónicos no cambian.",
+			"delay": "Momento del envío",
+			"delayHint": "Nunca entre las 20:00 y las 8:00 en su consulta: un mensaje previsto por la noche sale antes.",
+			"delay24": "24 horas antes",
+			"delay48": "48 horas antes",
+			"cap": "Número máximo de partes de mensaje al mes",
+			"capHint": "Un mensaje largo cuenta como varias partes. Cuando se alcanza ese número, no sale ningún mensaje más hasta el mes siguiente. Los correos electrónicos siguen saliendo.",
+			"capInvalid": "Indique un número entero entre 1 y {max}.",
+			"save": "Guardar",
+			"saved": "Sus cambios se han guardado.",
+			"notIncluded": "Los recordatorios por SMS no están incluidos para su consulta.",
+			"month": "Este mes",
+			"sent": "Mensajes enviados",
+			"segments": "Partes de mensaje contadas",
+			"segmentsOf": "{count} de {cap}",
+			"undelivered": "Mensajes no entregados",
+			"capped": "Mensajes no enviados por haberse alcanzado el máximo: {count}.",
+			"example": "Lo que recibe un paciente, con el nombre de su consulta:"
+		}
+	},
 	"PatientMessages": {
 		"patient": {
 			"heading": "Mensajes con la consulta",

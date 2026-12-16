@@ -1,6 +1,16 @@
 "use client";
 
-import { Button, Form, Notice, Radio, RadioGroup, TextAreaField, TextField } from "@apercura/ui";
+import { typedNumber } from "@apercura/core/sms/mobile";
+import {
+	Button,
+	Checkbox,
+	Form,
+	Notice,
+	Radio,
+	RadioGroup,
+	TextAreaField,
+	TextField,
+} from "@apercura/ui";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useRef, useState } from "react";
 import { useTRPCClient } from "~/trpc/client";
@@ -46,12 +56,26 @@ export function DetailsStep({
 	onTaken: (alternatives: Date[]) => void;
 }) {
 	const t = useTranslations("booking.panel");
+	const tSms = useTranslations("Sms.booking");
 	const locale = useLocale();
 	const client = useTRPCClient();
 	const altcha = useRef<AltchaHandle>(null);
 	const [pending, setPending] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const set = (patch: Partial<PatientDetails>) => onDetails({ ...details, ...patch });
+	// Shown from the first mobile number typed, and kept while a digit of it is corrected.
+	const [mobileTyped, setMobileTyped] = useState(
+		() => details.smsReminder || typedNumber(details.phone) === "mobile",
+	);
+	const smsOffered = calendar.smsReminderHours !== null && mobileTyped;
+	const smsAsked = smsOffered && details.smsReminder;
+
+	const onPhone = (phone: string) => {
+		const kind = typedNumber(phone);
+		if (kind !== "incomplete") setMobileTyped(kind === "mobile");
+		// A complete number that cannot receive a message takes the box and its tick away.
+		set({ phone, smsReminder: details.smsReminder && kind !== "other" });
+	};
 
 	const submit = async (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
@@ -81,6 +105,7 @@ export function DetailsStep({
 				},
 				locale,
 				idempotencyKey: crypto.randomUUID(),
+				...(smsAsked ? { smsReminder: true } : {}),
 				altcha: proof,
 				...(typeof website === "string" && website ? { website } : {}),
 			});
@@ -157,17 +182,24 @@ export function DetailsStep({
 				autoComplete="tel"
 				inputMode="tel"
 				value={details.phone}
-				onChange={(phone) => set({ phone })}
+				onChange={onPhone}
 				isRequired={calendar.requirePhone}
 				maxLength={32}
-				validate={(value) =>
-					!value.trim() && !calendar.requirePhone
-						? null
-						: PHONE.test(value.trim())
-							? null
-							: t("details.invalidPhone")
-				}
+				validate={(value) => {
+					if (smsAsked && typedNumber(value) !== "mobile") return tSms("mobileNeeded");
+					if (!value.trim() && !calendar.requirePhone) return null;
+					return PHONE.test(value.trim()) ? null : t("details.invalidPhone");
+				}}
 			/>
+			{smsOffered ? (
+				<Checkbox
+					isSelected={details.smsReminder}
+					onChange={(smsReminder) => set({ smsReminder })}
+					description={tSms("hint")}
+				>
+					{calendar.smsReminderHours === 48 ? tSms("reminder48") : tSms("reminder24")}
+				</Checkbox>
+			) : null}
 			{type.location === "home" ? (
 				<TextAreaField
 					name="street-address"

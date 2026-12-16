@@ -16,6 +16,7 @@ import { accountProviders } from "~/server/booking/calendar-sync/accounts/config
 import { ACCOUNT_OUTCOMES } from "~/server/booking/calendar-sync/accounts/connect";
 import { calendarSyncEnabled } from "~/server/booking/calendar-sync/config";
 import { getProContext } from "~/server/pro-context";
+import { smsEnabled } from "~/server/sms/config";
 
 export const instant = false;
 
@@ -61,6 +62,7 @@ async function Settings({
 							? { providers: accountProviders(), accountReturn: readReturn(await searchParams) }
 							: null
 					}
+					sms={smsEnabled()}
 				/>
 			) : (
 				<EmptyState
