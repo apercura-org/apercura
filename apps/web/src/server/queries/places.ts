@@ -125,3 +125,28 @@ export async function lookupPlace(
 	const { successorSlug: _successor, removed: _removed, ...ref } = place;
 	return { kind: "found", department, place: ref, isCity: (children?.n ?? 0) > 0 };
 }
+
+/**
+ * The slugs of a place's directory page by its id (a suggestion of the place search), for
+ * `resolvePlace`; null for a place of another market, a removed one, or a region without pages.
+ */
+export async function placeSlugs(
+	country: string,
+	id: number,
+): Promise<{ department: string; place: string | null } | null> {
+	const [place] = await getSql()<
+		{ kind: PlaceRef["kind"]; slug: string; departmentSlug: string | null }[]
+	>`
+		SELECT p.kind, p.slug, d.slug AS "departmentSlug"
+		FROM directory.places p
+		LEFT JOIN directory.places d ON d.country = p.country AND d.kind = 'department'
+			AND d.code = p.department_code
+		WHERE p.id = ${id} AND p.country = ${country} AND p.removed_at IS NULL
+	`;
+	if (!place) return null;
+	if (place.kind === "region" && !REGION_LISTING_MARKETS.has(country)) return null;
+	if (place.kind === "region" || place.kind === "department") {
+		return { department: place.slug, place: null };
+	}
+	return place.departmentSlug ? { department: place.departmentSlug, place: place.slug } : null;
+}

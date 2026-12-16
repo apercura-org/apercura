@@ -82,6 +82,12 @@ function cspOptions() {
 }
 
 let staticPolicy: string | undefined;
+let previewPolicy: string | undefined;
+
+/** The page that previews a town's frame, in every locale. */
+const PREVIEW_PATHS: ReadonlySet<string> = new Set(
+	routing.locales.map((locale) => getPathname({ href: "/sur-votre-site", locale })),
+);
 
 /** The policy of the pages served from a cache, whose scripts carry no nonce. */
 function cachedPagePolicy(): { csp: string } {
@@ -92,12 +98,16 @@ function cachedPagePolicy(): { csp: string } {
 /**
  * The page's Content-Security-Policy (see ~/lib/security-headers): with a
  * fresh nonce for the practitioner space and the appointment page, rendered
- * per request; the card's own, which lets other sites frame it; the static policy for cached
- * public pages and redirects.
+ * per request; the frames' own, which lets other sites frame them; the static policy for cached
+ * public pages and redirects, which lets the one page that previews a frame show it.
  */
 function pagePolicy(request: NextRequest): { csp: string; nonce?: string } {
 	if (WIDGET_PATHS.test(request.nextUrl.pathname)) {
 		return { csp: WIDGET_CONTENT_SECURITY_POLICY };
+	}
+	if (PREVIEW_PATHS.has(request.nextUrl.pathname)) {
+		previewPolicy ??= contentSecurityPolicy({ ...cspOptions(), ownFrames: true });
+		return { csp: previewPolicy };
 	}
 	const perRequest =
 		(request.method === "GET" || request.method === "HEAD") &&

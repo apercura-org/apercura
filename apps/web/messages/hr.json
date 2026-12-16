@@ -1916,7 +1916,42 @@
 	"Widget": {
 		"title": "{name} na Apercuri",
 		"seePage": "Pogledajte stranicu na Apercuri",
-		"missing": "Ova stranica nije dostupna."
+		"missing": "Ova stranica nije dostupna.",
+		"town": {
+			"none": "Imenik ovdje ne navodi nijednog liječnika ni ustanovu.",
+			"others": "Ostali popisi ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "Zdravstvo u Vašem mjestu, na Vašoj mrežnoj stranici",
+		"metaDescription": "Besplatan popis za mrežnu stranicu: liječnici i zdravstvene ustanove mjesta, dežurna ljekarna ili koga pitati te brojevi za hitne slučajeve. Bez kolačića.",
+		"title": "Zdravstvo u Vašem mjestu, na Vašoj mrežnoj stranici",
+		"lead": "Besplatan popis koji se lijepi na mrežnu stranicu općine, grada ili turističke zajednice. Prikazuje iste javne podatke kao stranice Apercure i mijenja se s njima.",
+		"link": "Stavite ovaj popis na svoju mrežnu stranicu",
+		"footer": "Popis mjesta za Vašu mrežnu stranicu",
+		"formHeading": "Vaš kod",
+		"noScript": "Ovaj obrazac treba JavaScript, koji je ovdje isključen. Bez njega možete staviti poveznicu na stranicu svojeg mjesta u imeniku.",
+		"form": {
+			"town": "Mjesto",
+			"townHint": "Upišite naziv pa odaberite mjesto s popisa. Može i županija.",
+			"noTown": "Nema mjesta s tim nazivom.",
+			"failed": "Kod nije bilo moguće pripremiti. Pokušajte ponovno za koji trenutak.",
+			"language": "Jezik popisa",
+			"frameCode": "HTML kod popisa",
+			"linkCode": "HTML kod obične poveznice",
+			"linkHint": "Za mrežnu stranicu koja ne prihvaća kod iznad: poveznica otvara stranicu Vašeg mjesta na Apercuri."
+		},
+		"showsHeading": "Što prikazuje",
+		"shows": [
+			"Koliko unosa imenik ima za svaku djelatnost ili vrstu ustanove, s poveznicom na popis na Apercuri.",
+			"Dežurne ljekarne ondje gdje Apercura prima službeni raspored; drugdje službene izvore koji kažu koja je ljekarna dežurna.",
+			"Brojeve za hitne slučajeve u zemlji.",
+			"Izvor podataka. Ništa drugo: nijedan istaknuti liječnik, nikakve reklame, nikakav obrazac."
+		],
+		"whoHeading": "Tko ga može upotrebljavati",
+		"who": "Svatko, besplatno i bez računa: općina, grad, turistička zajednica, udruga.",
+		"visitorsHeading": "Za Vaše posjetitelje",
+		"visitors": "Popis ne postavlja kolačiće, ne pokreće skripte i ne mjeri posjećenost. Kao i kod svakog ugrađenog sadržaja, preglednik posjetitelja povezuje se s Apercurom kako bi ga prikazao. Poveznice se otvaraju u novoj kartici."
 	},
 	"Astryx": {
 		"button": {

@@ -264,6 +264,9 @@ export const CH_RESERVED_SEGMENTS = [
 	"praxisvertretung",
 	"remplacement",
 	"sostituzione",
+	"auf-ihrer-website",
+	"sur-votre-site",
+	"sul-suo-sito",
 ] as const;
 
 /** True when `slug` can be served as a Swiss listing page. */

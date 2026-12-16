@@ -29,6 +29,8 @@ market: its pages live under `/fr`, their interface translations under
 | `/fr/guides`, `/fr/guides/{slug}`              | `/fr-en/guides/…`             | yes (fr); the articles are French only                      |
 | `/fr/remplacement/calcul-retrocession`         | `/fr-en/locum/…`              | yes (fr); France only, see below                            |
 | `/fr/widget/praticien/{slug}` (embedded card)  | same path, `/fr-en/widget/…`  | [never](#button-and-card-for-other-sites) (`noindex`)       |
+| `/fr/sur-votre-site` (a town's list, its code) | `/fr-en/on-your-website`      | yes; see [below](#a-towns-list-for-other-sites)             |
+| `/fr/widget/commune/{dept}[/{commune}]`        | same path, `/fr-en/widget/…`  | never (`noindex`)                                           |
 | `/mcp` (MCP server for AI assistants)          | n/a, not localized            | never (`X-Robots-Tag: noindex`); see [mcp.md](mcp.md)       |
 
 ### Pharmacies on duty
@@ -919,6 +921,40 @@ with relative links, the fonts and their licence, `robots.txt` and a `README.txt
 Without structured data nor a canonical, since its address is not known. The host in its legal
 notice is left to fill in. The same site gives the same bytes: no date, files in a fixed order,
 stored without compression (`zip.ts`). It is a copy: later changes of the page are not in it.
+
+## A town's list for other sites
+
+`/{prefix}/widget/commune/{department}[/{town}]?theme=light|dark|auto` is an `<iframe>` a town hall,
+an intercommunality, a tourist office or anyone else puts on their own site, free and without an
+account: the health professionals of the town. It is built as the card above is
+(`src/lib/town-widget.ts`, `src/server/town-widget.ts`): one HTML document without a script, a
+cookie, a font or a form, `noindex`, from 320 px wide. In every market and locale it shows, in
+this order:
+
+- the emergency numbers (`DUTY_INFO`);
+- the directory's lists there with their counts, in the order of the town's page, the first eight
+  shown and the others behind a disclosure;
+- the pharmacies on duty exactly as the market's own pages may say it: the rota at the time of the
+  request, with its source, where one covers the place; elsewhere that Apercura does not receive it,
+  and the official channels to ask;
+- a link to the town's page and the registers the lists come from, with the data page.
+
+No practitioner is put forward (the only names are those of the rota). Links open a new tab.
+
+The slugs, the redirects (308, the theme kept) and the 404 are those of `/annuaire/…`, in each
+language's own slugs (`/ch-it/widget/commune/ginevra`): Paris, Berlin or Vienna is its department's
+frame, and an arrondissement has one. A place without a practitioner, whose page is a 404, has a
+frame that says so and leads to its department's page. It reads the cached queries of the town's
+pages, with their tags; its Cache-Control is the public pages', or the minute of the duty pages in a
+market with a rota.
+
+`/sur-votre-site` (a path in each language, in every market's sitemap) prepares the code: the place,
+the colours, the language among the market's, a preview, then the frame and a plain link to copy for
+a site that accepts no frame. The form loads once the page is displayed; `search.townEmbed` (public,
+rate limited as the suggestions are) writes the snippets on the server. `?lieu={id}` preselects the
+place: every directory page of a place links there, and every footer to the page itself. Those are
+plain `<a>` links, loaded in full: this page alone among the public ones has `frame-src 'self'`, for
+its preview, and a client navigation would keep the policy of the page it started from.
 
 ## Client JavaScript
 

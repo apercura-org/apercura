@@ -2485,7 +2485,42 @@
 	"Widget": {
 		"title": "{name} na Apercuře",
 		"seePage": "Zobrazit stránku na Apercuře",
-		"missing": "Tato stránka není dostupná."
+		"missing": "Tato stránka není dostupná.",
+		"town": {
+			"none": "Adresář zde neuvádí žádné zdravotnické zařízení.",
+			"others": "Další seznamy ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "Zdravotní péče ve vaší obci, na vašem webu · Apercura",
+		"metaDescription": "Bezplatný seznam ke vložení na web: zdravotnická zařízení obce, lékárna s pohotovostí nebo koho se zeptat a čísla tísňového volání. Bez cookies.",
+		"title": "Zdravotní péče ve vaší obci, na vašem webu",
+		"lead": "Bezplatný seznam ke vložení na web obce, svazku obcí nebo informačního centra. Ukazuje stejné veřejné údaje jako stránky Apercury a mění se s nimi.",
+		"link": "Vložit tento seznam na svůj web",
+		"footer": "Seznam obce pro váš web",
+		"formHeading": "Váš kód",
+		"noScript": "Tento formulář potřebuje JavaScript, který je zde vypnutý. Bez něj můžete odkázat na stránku své obce v adresáři.",
+		"form": {
+			"town": "Obec",
+			"townHint": "Napište její název a vyberte ji ze seznamu. Lze zvolit i okres.",
+			"noTown": "Žádné místo tohoto názvu.",
+			"failed": "Kód se nepodařilo připravit. Zkuste to za chvíli znovu.",
+			"language": "Jazyk seznamu",
+			"frameCode": "HTML kód seznamu",
+			"linkCode": "HTML kód prostého odkazu",
+			"linkHint": "Pro web, který kód výše nepřijímá: odkaz otevře stránku vaší obce na Apercuře."
+		},
+		"showsHeading": "Co ukazuje",
+		"shows": [
+			"Kolik záznamů má adresář pro každý druh zařízení, vždy s odkazem na seznam na Apercuře.",
+			"Lékárny s pohotovostí tam, kde Apercura dostává oficiální rozpis; jinde oficiální služby, které řeknou, která lékárna ji má.",
+			"Čísla tísňového volání v zemi.",
+			"Zdroj údajů. Nic víc: žádné zvýhodněné zařízení, žádná reklama, žádný formulář."
+		],
+		"whoHeading": "Kdo ho může použít",
+		"who": "Kdokoli, zdarma a bez účtu: obec, svazek obcí, informační centrum, spolek.",
+		"visitorsHeading": "Pro vaše návštěvníky",
+		"visitors": "Seznam neukládá cookies, nespouští žádný skript a neměří návštěvnost. Jako u každého vloženého obsahu se prohlížeč návštěvníka kvůli zobrazení spojí s Apercurou. Odkazy se otevírají na nové kartě."
 	},
 	"Editorial": {
 		"title": "Zdravotnické novinky a průvodci",

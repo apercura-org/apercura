@@ -6237,7 +6237,42 @@
 	"Widget": {
 		"title": "{name} en Apercura",
 		"seePage": "Ver la página en Apercura",
-		"missing": "Esta página no está disponible."
+		"missing": "Esta página no está disponible.",
+		"town": {
+			"none": "El directorio no incluye aquí ningún profesional ni centro sanitario.",
+			"others": "Las demás listas ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "La sanidad de su municipio, en su sitio web · Apercura",
+		"metaDescription": "Una lista gratuita para su web: los profesionales sanitarios de un municipio, la farmacia de guardia o a quién preguntar, y los números de emergencia.",
+		"title": "La sanidad de su municipio, en su sitio web",
+		"lead": "Una lista gratuita para pegar en el sitio web de un ayuntamiento, una mancomunidad o una oficina de turismo. Muestra los mismos datos públicos que las páginas de Apercura y cambia con ellas.",
+		"link": "Poner esta lista en su sitio web",
+		"footer": "La lista de un municipio para su sitio web",
+		"formHeading": "Su código",
+		"noScript": "Este formulario necesita JavaScript, que aquí está desactivado. Sin él, puede enlazar a la página de su municipio en el directorio.",
+		"form": {
+			"town": "Municipio",
+			"townHint": "Escriba su nombre y elíjalo en la lista. También sirve un distrito o una provincia.",
+			"noTown": "Ningún lugar con ese nombre.",
+			"failed": "No se ha podido preparar el código. Inténtelo de nuevo en un momento.",
+			"language": "Idioma de la lista",
+			"frameCode": "Código HTML de la lista",
+			"linkCode": "Código HTML de un enlace simple",
+			"linkHint": "Para un sitio web que no acepta el código anterior: el enlace abre la página de su municipio en Apercura."
+		},
+		"showsHeading": "Qué muestra",
+		"shows": [
+			"Cuántas fichas tiene el directorio de cada profesión o tipo de centro, con un enlace a cada lista en Apercura.",
+			"Las farmacias de guardia donde Apercura recibe el calendario oficial; en los demás lugares, los servicios oficiales que indican cuál está de guardia.",
+			"Los números de emergencia del país.",
+			"La fuente de los datos. Nada más: ningún profesional destacado, ninguna publicidad, ningún formulario."
+		],
+		"whoHeading": "Quién puede usarla",
+		"who": "Cualquiera, gratis y sin cuenta: un ayuntamiento, una mancomunidad, una oficina de turismo, una asociación.",
+		"visitorsHeading": "Para sus visitantes",
+		"visitors": "La lista no instala cookies, no ejecuta ningún script y no mide la audiencia. Como con cualquier contenido incrustado, el navegador del visitante contacta con Apercura para mostrarla. Los enlaces se abren en una pestaña nueva."
 	},
 	"Guides": {
 		"metaTitle": "Guías prácticas sobre la atención sanitaria en Francia · Apercura",

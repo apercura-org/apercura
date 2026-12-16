@@ -49,6 +49,7 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 
 	"search.who": PUBLIC,
 	"search.where": PUBLIC,
+	"search.townEmbed": PUBLIC,
 
 	// Patients book without an account: rate limits, proof of work, email codes, opaque tokens.
 	"booking.challenge": PUBLIC,

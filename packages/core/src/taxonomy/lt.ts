@@ -220,6 +220,7 @@ export const LT_RESERVED_SEGMENTS = [
 	"_ui",
 	"on-duty-pharmacies",
 	"locum",
+	"jusu-svetainei",
 ] as const;
 
 /** True when `slug` can be served as a Lithuanian listing page. */

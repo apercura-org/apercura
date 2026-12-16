@@ -1793,7 +1793,42 @@
 	"Widget": {
 		"title": "{name} á Apercura",
 		"seePage": "Skoða síðuna á Apercura",
-		"missing": "Þessi síða er ekki tiltæk."
+		"missing": "Þessi síða er ekki tiltæk.",
+		"town": {
+			"none": "Yfirlitið nefnir hér hvorki apótek né læknastöð.",
+			"others": "Hinir listarnir ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "Apótek og læknastöðvar í ykkar sveitarfélagi, á vefnum ykkar",
+		"metaDescription": "Ókeypis listi til að setja inn á vefsíðu: apótek og læknastöðvar sveitarfélags, vaktapótek eða hvern má spyrja, og neyðarnúmerin. Engar vafrakökur.",
+		"title": "Apótek og læknastöðvar í ykkar sveitarfélagi, á vefnum ykkar",
+		"lead": "Ókeypis listi til að setja inn á vef sveitarfélags, samtaka sveitarfélaga eða upplýsingamiðstöðvar ferðamanna. Hann sýnir sömu opinberu upplýsingar og síður Apercura og breytist með þeim.",
+		"link": "Setja þennan lista á vefinn ykkar",
+		"footer": "Listi sveitarfélags fyrir vefinn ykkar",
+		"formHeading": "Kóðinn ykkar",
+		"noScript": "Þetta eyðublað þarf JavaScript, sem er slökkt á hér. Án þess getið þið sett hlekk á síðu sveitarfélagsins í yfirlitinu.",
+		"form": {
+			"town": "Staður",
+			"townHint": "Skrifið nafnið og veljið staðinn í listanum. Landshluti gengur líka.",
+			"noTown": "Enginn staður með þessu nafni.",
+			"failed": "Ekki tókst að búa til kóðann. Reynið aftur eftir augnablik.",
+			"language": "Tungumál listans",
+			"frameCode": "HTML-kóði listans",
+			"linkCode": "HTML-kóði venjulegs hlekks",
+			"linkHint": "Fyrir vef sem tekur ekki við kóðanum hér að ofan: hlekkurinn opnar síðu sveitarfélagsins á Apercura."
+		},
+		"showsHeading": "Hvað hann sýnir",
+		"shows": [
+			"Hve margar skráningar yfirlitið hefur fyrir hverja tegund þjónustu, með hlekk á listann á Apercura.",
+			"Vaktapótek þar sem Apercura fær opinbera vaktlistann; annars opinberu þjónusturnar sem segja hvaða apótek er á vakt.",
+			"Neyðarnúmer landsins.",
+			"Uppruna gagnanna. Ekkert annað: enginn aðili dreginn fram, engar auglýsingar, ekkert eyðublað."
+		],
+		"whoHeading": "Hver má nota hann",
+		"who": "Allir, ókeypis og án aðgangs: sveitarfélag, samtök sveitarfélaga, upplýsingamiðstöð ferðamanna, félag.",
+		"visitorsHeading": "Fyrir gestina ykkar",
+		"visitors": "Listinn setur engar vafrakökur, keyrir enga skriftu og mælir ekki heimsóknir. Eins og með allt ívafið efni hefur vafri gestsins samband við Apercura til að birta hann. Hlekkir opnast í nýjum flipa."
 	},
 	"Astryx": {
 		"button": {

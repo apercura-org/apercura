@@ -48,11 +48,16 @@ describe("public page Cache-Control", () => {
 			"/cy/diimerevonta-farmakeia/lefkosia/strovolos",
 			"/fr/pharmacie-de-garde",
 			"/es/farmacias-de-guardia",
+			// A town's frame, which says who is on duty where its market has a rota.
+			"/cy/widget/commune/eparchia-lefkosias/strovolos",
+			"/it/widget/commune/lazio",
 		]) {
 			expect(page(path), path).toBe(DUTY_PAGE_CACHE_CONTROL);
 		}
 		// Cyprus's pharmacies' listing is a listing like any other.
 		expect(page("/cy/farmakeia")).toBe(PUBLIC_PAGE_CACHE_CONTROL);
+		expect(page("/cy/widget/praticien/x")).toBe(PUBLIC_PAGE_CACHE_CONTROL);
+		expect(page("/fr/widget/commune/75-paris")).toBe(PUBLIC_PAGE_CACHE_CONTROL);
 		expect(page("/fr/pharmacie-de-garde-test")).toBe(PUBLIC_PAGE_CACHE_CONTROL);
 	});
 

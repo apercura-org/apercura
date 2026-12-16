@@ -32,6 +32,8 @@ const BUDGETS_KB: Record<string, number> = {
 	"/fr": 32,
 	// The locum fee split calculator: its form on the server-drawn controls, no Astryx runtime.
 	"/fr/remplacement/calcul-retrocession": 35,
+	// A town's list for other sites: its form loads once the page is displayed.
+	"/fr/sur-votre-site": 30,
 	// The international home: one small island (the language suggestion).
 	"/": 26,
 	// Switzerland (synthetic fixtures): a facility, a canton's listing, the French home.

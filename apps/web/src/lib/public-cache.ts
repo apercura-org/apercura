@@ -21,7 +21,8 @@
  * time of the request: a shared cache keeps them a minute, and never serves an older copy
  * (`DUTY_PAGE_CACHE_CONTROL`), so "on duty now" is never more than a minute late. Their guide
  * pages (a place no rota covers: who to ask, the place's pharmacies) say nothing of the time and
- * get the listings' header (the proxy tells them apart, `dutyRouteAnswer`).
+ * get the listings' header (the proxy tells them apart, `dutyRouteAnswer`). A town's frame
+ * (`/cy/widget/commune/…`) says who is on duty too: in a market with a rota it gets the minute.
  *
  * Never on what is personal or per request: the practitioner space (everything below `/pro`)
  * and the appointment page (`/rdv`, both have a per-request nonce),
@@ -34,7 +35,8 @@
  * them with `Vary: rsc, next-router-state-tree…`, and their URL carries `?_rsc=…` for caches
  * that ignore Vary.
  */
-import { LOCALE_PREFIXES } from "~/i18n/locales";
+import { dutyMarketOf } from "@apercura/core/duty";
+import { LOCALE_PREFIXES, marketOf } from "~/i18n/locales";
 import { routing } from "~/i18n/routing";
 
 export const PUBLIC_PAGE_CACHE_CONTROL =
@@ -92,6 +94,13 @@ export const DUTY_PAGES = privatePagePattern(
 	}),
 );
 
+/** The towns' frames of the markets with a rota: they print who is on duty at the request's time. */
+const DUTY_FRAMES = privatePagePattern(
+	routing.locales
+		.filter((locale) => dutyMarketOf(marketOf(locale)) !== null)
+		.map((locale) => `${LOCALE_PREFIXES[locale]}/widget/commune`),
+);
+
 /** The Cache-Control a page answer gets, or null to leave the one Next.js sets. */
 export function publicPageCacheControl(
 	request: { method: string; pathname: string },
@@ -102,5 +111,6 @@ export function publicPageCacheControl(
 	if (request.method !== "GET" && request.method !== "HEAD") return null;
 	if (privatePages.test(request.pathname)) return null;
 	if (DUTY_PAGES.test(request.pathname) && !dutyGuide) return DUTY_PAGE_CACHE_CONTROL;
+	if (DUTY_FRAMES.test(request.pathname)) return DUTY_PAGE_CACHE_CONTROL;
 	return PUBLIC_PAGE_CACHE_CONTROL;
 }

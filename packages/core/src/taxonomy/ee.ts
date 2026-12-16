@@ -215,6 +215,7 @@ export const EE_RESERVED_SEGMENTS = [
 	"_ui",
 	"on-duty-pharmacies",
 	"locum",
+	"teie-veebilehele",
 ] as const;
 
 /** True when `slug` can be served as an Estonian listing page. */

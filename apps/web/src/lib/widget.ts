@@ -4,11 +4,12 @@ import { LOCALE_PREFIXES, type Locale } from "~/i18n/locales";
 import { escapeXml } from "./qr";
 
 /*
- * What a practitioner pastes on their own site, and the card it shows there: a link drawn as a
- * button, and an `<iframe>` of `/{locale}/widget/praticien/{slug}`. Plain HTML without a script,
- * an image or a cookie. The card is a document of its own, outside the site's layout: no font, no
- * stylesheet and no JavaScript to load on somebody else's page. Never imported by a client
- * component: its palette would join the colours every page with a map downloads.
+ * What other sites paste, and the frames it shows there: a practitioner's link drawn as a button
+ * and the `<iframe>` of their card (`/{locale}/widget/praticien/{slug}`), or a town's
+ * (~/lib/town-widget). Plain HTML without a script, an image or a cookie. A frame is a document of
+ * its own, outside the site's layout: no font, no stylesheet and no JavaScript to load on somebody
+ * else's page. Never imported by a client component: its palette would join the colours every page
+ * with a map downloads.
  */
 
 /** `?theme=` of the card; `auto` follows the visitor's device. */
@@ -29,7 +30,13 @@ export function widgetPath(locale: Locale, slug: string): string {
  * card with every line at 320 px wide; a longer one scrolls.
  */
 export const WIDGET_HEIGHT = 400;
-const WIDGET_MAX_WIDTH = 480;
+const CARD_SIZE: FrameSize = { maxWidth: 480, height: WIDGET_HEIGHT };
+
+/** A frame's size on the host's page, in pixels: as wide as its column, to a point. */
+export interface FrameSize {
+	maxWidth: number;
+	height: number;
+}
 
 const FONT_FAMILY = "system-ui,-apple-system,sans-serif";
 
@@ -71,32 +78,40 @@ const BUTTON_STYLE = `${inlineStyle({
 	visibility: "visible",
 })};line-height:1.4;letter-spacing:normal`;
 
-const FRAME_STYLE = inlineStyle({
-	display: "block",
-	"box-sizing": "border-box",
-	width: "100%",
-	"max-width": `${WIDGET_MAX_WIDTH}px`,
-	height: `${WIDGET_HEIGHT}px`,
-	border: `1px solid ${paletteHex.fieldEdge}`,
-	"border-radius": "12px",
-});
+const frameStyle = ({ maxWidth, height }: FrameSize) =>
+	inlineStyle({
+		display: "block",
+		"box-sizing": "border-box",
+		width: "100%",
+		"max-width": `${maxWidth}px`,
+		height: `${height}px`,
+		border: `1px solid ${paletteHex.fieldEdge}`,
+		"border-radius": "12px",
+	});
 
 /** The link drawn as a button. */
 export function buttonSnippet({ url, label }: { url: string; label: string }): string {
 	return `<a href="${escapeXml(url)}" style="${BUTTON_STYLE}">${escapeXml(label)}</a>`;
 }
 
-/** The card's frame. Without a referrer: Apercura does not learn which site shows it. */
+/** The bare link, drawn as the links of the site that pastes it. */
+export function linkSnippet({ url, label }: { url: string; label: string }): string {
+	return `<a href="${escapeXml(url)}">${escapeXml(label)}</a>`;
+}
+
+/** A card's or a town's frame. Without a referrer: Apercura does not learn which site shows it. */
 export function cardSnippet({
 	url,
 	title,
 	theme,
+	size = CARD_SIZE,
 }: {
 	url: string;
 	title: string;
 	theme: WidgetTheme;
+	size?: FrameSize;
 }): string {
-	return `<iframe src="${escapeXml(`${url}?theme=${theme}`)}" title="${escapeXml(title)}" width="${WIDGET_MAX_WIDTH}" height="${WIDGET_HEIGHT}" loading="lazy" referrerpolicy="no-referrer" style="${FRAME_STYLE}"></iframe>`;
+	return `<iframe src="${escapeXml(`${url}?theme=${theme}`)}" title="${escapeXml(title)}" width="${size.maxWidth}" height="${size.height}" loading="lazy" referrerpolicy="no-referrer" style="${frameStyle(size)}"></iframe>`;
 }
 
 /** The card's text, in its language and not escaped. */
@@ -113,10 +128,13 @@ export interface WidgetCard {
 }
 
 const colorsOf = (
-	palette: Pick<typeof paletteHex | typeof paletteDarkHex, "paper" | "ink" | "inkMuted" | "stamp">,
+	palette: Pick<
+		typeof paletteHex | typeof paletteDarkHex,
+		"paper" | "ink" | "inkMuted" | "ruleSoft" | "stamp"
+	>,
 	onStamp: string,
 ) =>
-	`--paper:${palette.paper};--ink:${palette.ink};--muted:${palette.inkMuted};--stamp:${palette.stamp};--on-stamp:${onStamp}`;
+	`--paper:${palette.paper};--ink:${palette.ink};--muted:${palette.inkMuted};--rule:${palette.ruleSoft};--stamp:${palette.stamp};--on-stamp:${onStamp}`;
 const LIGHT = `color-scheme:light;${colorsOf(paletteHex, paletteHex.paper)}`;
 const DARK = `color-scheme:dark;${colorsOf(paletteDarkHex, paletteDarkHex.paperShade)}`;
 
@@ -144,24 +162,32 @@ const CARD_CSS = [
 	".signature{text-align:center}",
 ].join("");
 
-/** The whole document: its own style and `content` (HTML), nothing to load or run. */
-function widgetDocument(
-	{ lang, theme, title }: { lang: string; theme: WidgetTheme; title: string },
+/** What a frame's document says of itself: its language, its theme and its name. */
+export interface WidgetPage {
+	lang: string;
+	theme: WidgetTheme;
+	title: string;
+}
+
+/**
+ * The whole document: its own style (the frames' common one, then `css`) and `content` (HTML),
+ * nothing to load or run.
+ */
+export function widgetDocument(
+	{ lang, theme, title }: WidgetPage,
 	content: string,
+	css = "",
 ): string {
 	return [
 		`<!DOCTYPE html><html lang="${escapeXml(lang)}"><head><meta charset="utf-8">`,
 		'<meta name="viewport" content="width=device-width,initial-scale=1">',
 		'<meta name="robots" content="noindex">',
-		`<title>${escapeXml(title)}</title><style>${THEME_CSS[theme]}${CARD_CSS}</style></head>`,
+		`<title>${escapeXml(title)}</title><style>${THEME_CSS[theme]}${CARD_CSS}${css}</style></head>`,
 		`<body><main>${content}</main></body></html>`,
 	].join("");
 }
 
-export function widgetCardHtml(
-	card: WidgetCard,
-	page: { lang: string; theme: WidgetTheme; title: string },
-): string {
+export function widgetCardHtml(card: WidgetCard, page: WidgetPage): string {
 	const { link } = card;
 	return widgetDocument(
 		page,
@@ -182,10 +208,11 @@ export function widgetCardHtml(
 	);
 }
 
-/** The neutral card of a page that is not there: it names nobody. */
-export function widgetMissingHtml(
-	text: string,
-	page: { lang: string; theme: WidgetTheme; title: string },
-): string {
+/** The neutral frame of a page that is not there: it names nobody. */
+export function widgetMissingHtml(text: string, page: WidgetPage): string {
 	return widgetDocument(page, `<p>${escapeXml(text)}</p>`);
 }
+
+/** The answer of a frame's route handler: its document, and nothing else. */
+export const widgetResponse = (html: string, status: 200 | 404) =>
+	new Response(html, { status, headers: { "content-type": "text/html; charset=utf-8" } });

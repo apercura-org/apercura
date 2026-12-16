@@ -209,12 +209,12 @@ export type PageMetadataInput = {
 
 /**
  * The institutional pages every open market prints from its language's catalog, written for no
- * market in particular (what the directory is, its principles, its licence): one page in each
- * market's language, a regional variant of the others like the homes. The data and
- * accessibility statements and the legal pages are written for each market's sources and law:
- * other pages, without these alternates.
+ * market in particular (what the directory is, its principles, its licence, a town's list for
+ * another site): one page in each market's language, a regional variant of the others like the
+ * homes. The data and accessibility statements and the legal pages are written for each market's
+ * sources and law: other pages, without these alternates.
  */
-export const CROSS_MARKET_PATHS = ["/a-propos", "/open-source"] as const;
+export const CROSS_MARKET_PATHS = ["/a-propos", "/open-source", "/sur-votre-site"] as const;
 
 export type CrossMarketPath = (typeof CROSS_MARKET_PATHS)[number];
 

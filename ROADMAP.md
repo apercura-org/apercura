@@ -793,6 +793,10 @@ Smaller additions to the pro area, most of them inherited from Medic Remplacemen
   and the same for everyone.~~ Done: on `/pro/partager`, a button to the booking panel and an
   embedded card (address, hours, absence, next free time) without script or cookie. Booking itself
   never happens in a frame ([docs](docs/public-site.md#button-and-card-for-other-sites)).
+- ~~**A town's health professionals on the town's own site**: a free list to embed, for a town hall,
+  an intercommunality or a tourist office.~~ Done: `/sur-votre-site` gives its code in every market
+  (counts by profession, pharmacies on duty or who to ask, emergency numbers), without script or
+  cookie ([docs](docs/public-site.md#a-towns-list-for-other-sites)).
 - ~~**"I am this practitioner" contact path and admin alerts**~~. Done (#92): a public form for
   those who cannot claim online, stored encrypted for the admin queue, and batched email alerts
   of new claims and requests.

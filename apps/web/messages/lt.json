@@ -2431,7 +2431,42 @@
 	"Widget": {
 		"title": "{name} – Apercura",
 		"seePage": "Žiūrėti puslapį „Apercura“",
-		"missing": "Šis puslapis nepasiekiamas."
+		"missing": "Šis puslapis nepasiekiamas.",
+		"town": {
+			"none": "Kataloge čia nėra nė vienos sveikatos priežiūros įstaigos.",
+			"others": "Kiti sąrašai ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "Jūsų savivaldybės sveikatos priežiūra jūsų svetainėje",
+		"metaDescription": "Nemokamas sąrašas svetainei: savivaldybės sveikatos priežiūros įstaigos, budinti vaistinė arba ko klausti ir skubios pagalbos numeriai. Be slapukų.",
+		"title": "Jūsų savivaldybės sveikatos priežiūra jūsų svetainėje",
+		"lead": "Nemokamas sąrašas, kurį galima įklijuoti savivaldybės, savivaldybių asociacijos ar turizmo informacijos centro svetainėje. Jis rodo tuos pačius viešus duomenis kaip „Apercura“ puslapiai ir keičiasi kartu su jais.",
+		"link": "Įdėti šį sąrašą į savo svetainę",
+		"footer": "Savivaldybės sąrašas jūsų svetainei",
+		"formHeading": "Jūsų kodas",
+		"noScript": "Šiai formai reikia „JavaScript“, kuri čia išjungta. Be jos galite pateikti nuorodą į savo savivaldybės puslapį kataloge.",
+		"form": {
+			"town": "Vietovė",
+			"townHint": "Įrašykite pavadinimą ir pasirinkite vietovę iš sąrašo. Tinka ir savivaldybė ar apskritis.",
+			"noTown": "Vietovės tokiu pavadinimu nėra.",
+			"failed": "Nepavyko parengti kodo. Po akimirkos bandykite dar kartą.",
+			"language": "Sąrašo kalba",
+			"frameCode": "Sąrašo HTML kodas",
+			"linkCode": "Paprastos nuorodos HTML kodas",
+			"linkHint": "Svetainei, kuri nepriima pirmiau pateikto kodo: nuoroda atveria jūsų savivaldybės puslapį „Apercura“."
+		},
+		"showsHeading": "Ką jis rodo",
+		"shows": [
+			"Kiek įrašų kataloge yra kiekvienos rūšies įstaigų, su nuoroda į sąrašą „Apercura“.",
+			"Budinčias vaistines ten, kur „Apercura“ gauna oficialų budėjimo grafiką; kitur – oficialias paslaugas, kurios praneša, kuri vaistinė budi.",
+			"Šalies skubios pagalbos numerius.",
+			"Duomenų šaltinį. Nieko daugiau: jokios išskirtos įstaigos, jokios reklamos, jokios formos."
+		],
+		"whoHeading": "Kas gali jį naudoti",
+		"who": "Visi, nemokamai ir be paskyros: savivaldybė, savivaldybių asociacija, turizmo informacijos centras, bendruomenė.",
+		"visitorsHeading": "Jūsų lankytojams",
+		"visitors": "Sąrašas neįrašo slapukų, nevykdo skriptų ir nematuoja lankomumo. Kaip ir kiekvieno įterpto turinio atveju, lankytojo naršyklė kreipiasi į „Apercura“, kad jį parodytų. Nuorodos atsidaro naujoje kortelėje."
 	},
 	"Editorial": {
 		"title": "Sveikatos naujienos ir vadovai",

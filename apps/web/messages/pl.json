@@ -2531,7 +2531,42 @@
 	"Widget": {
 		"title": "{name} w Apercura",
 		"seePage": "Zobacz stronę w Apercura",
-		"missing": "Ta strona jest niedostępna."
+		"missing": "Ta strona jest niedostępna.",
+		"town": {
+			"none": "Katalog nie wymienia tu żadnej placówki medycznej.",
+			"others": "Pozostałe listy ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "Placówki medyczne Twojej gminy na Twojej witrynie · Apercura",
+		"metaDescription": "Bezpłatna lista do wklejenia na witrynie: placówki medyczne gminy, dyżurna apteka lub gdzie o nią zapytać oraz numery alarmowe. Bez plików cookie.",
+		"title": "Placówki medyczne Twojej gminy na Twojej witrynie",
+		"lead": "Bezpłatna lista do wklejenia na witrynie urzędu gminy, związku gmin lub punktu informacji turystycznej. Pokazuje te same dane publiczne co strony Apercura i zmienia się razem z nimi.",
+		"link": "Umieść tę listę na swojej witrynie",
+		"footer": "Lista gminy na Twoją witrynę",
+		"formHeading": "Twój kod",
+		"noScript": "Ten formularz wymaga JavaScriptu, który jest tu wyłączony. Bez niego możesz dodać link do strony swojej gminy w katalogu.",
+		"form": {
+			"town": "Miejscowość",
+			"townHint": "Wpisz nazwę i wybierz ją z listy. Może to być też powiat.",
+			"noTown": "Brak miejsca o tej nazwie.",
+			"failed": "Nie udało się przygotować kodu. Spróbuj ponownie za chwilę.",
+			"language": "Język listy",
+			"frameCode": "Kod HTML listy",
+			"linkCode": "Kod HTML zwykłego linku",
+			"linkHint": "Dla witryny, która nie przyjmuje powyższego kodu: link otwiera stronę Twojej gminy w Apercura."
+		},
+		"showsHeading": "Co pokazuje",
+		"shows": [
+			"Liczbę wpisów w katalogu dla każdego rodzaju placówki, z linkiem do listy w Apercura.",
+			"Dyżurne apteki tam, gdzie Apercura otrzymuje oficjalny harmonogram; gdzie indziej oficjalne źródła, które podają, która apteka ma dyżur.",
+			"Numery alarmowe w kraju.",
+			"Źródło danych. Nic więcej: żadnej wyróżnionej placówki, żadnych reklam, żadnego formularza."
+		],
+		"whoHeading": "Kto może z niej korzystać",
+		"who": "Każdy, bezpłatnie i bez konta: urząd gminy, związek gmin, punkt informacji turystycznej, stowarzyszenie.",
+		"visitorsHeading": "Dla odwiedzających",
+		"visitors": "Lista nie zapisuje plików cookie, nie uruchamia skryptów i nie mierzy oglądalności. Jak przy każdej osadzonej treści, przeglądarka odwiedzającego łączy się z Apercura, aby ją wyświetlić. Linki otwierają się w nowej karcie."
 	},
 	"Editorial": {
 		"title": "Aktualności i poradniki zdrowotne",

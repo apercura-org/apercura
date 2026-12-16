@@ -6237,7 +6237,42 @@
 	"Widget": {
 		"title": "{name} sur Apercura",
 		"seePage": "Voir la page sur Apercura",
-		"missing": "Cette page n’est pas disponible."
+		"missing": "Cette page n’est pas disponible.",
+		"town": {
+			"none": "L’annuaire ne recense ici aucun professionnel ni établissement de santé.",
+			"others": "Les autres listes ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "La santé dans votre commune, sur votre site · Apercura",
+		"metaDescription": "Une liste gratuite à coller sur un site : les professionnels de santé d’une commune, la pharmacie de garde ou qui appeler, les numéros d’urgence.",
+		"title": "La santé dans votre commune, sur votre site",
+		"lead": "Une liste gratuite à coller sur le site d’une mairie, d’une intercommunalité ou d’un office de tourisme. Elle montre les mêmes informations publiques que les pages d’Apercura et change avec elles.",
+		"link": "Mettre cette liste sur votre site",
+		"footer": "La liste d’une commune pour votre site",
+		"formHeading": "Votre code",
+		"noScript": "Ce formulaire a besoin de JavaScript, désactivé ici. Sans lui, vous pouvez faire un lien vers la page de votre commune dans l’annuaire.",
+		"form": {
+			"town": "Commune",
+			"townHint": "Saisissez son nom, puis choisissez-la dans la liste. Un arrondissement ou un département convient aussi.",
+			"noTown": "Aucun lieu de ce nom.",
+			"failed": "Le code n’a pas pu être préparé. Réessayez dans un instant.",
+			"language": "Langue de la liste",
+			"frameCode": "Code HTML de la liste",
+			"linkCode": "Code HTML d’un simple lien",
+			"linkHint": "Pour un site qui n’accepte pas le code ci-dessus : le lien ouvre la page de votre commune sur Apercura."
+		},
+		"showsHeading": "Ce qu’elle affiche",
+		"shows": [
+			"Le nombre de fiches de l’annuaire pour chaque profession ou type d’établissement, avec un lien vers chaque liste sur Apercura.",
+			"Les pharmacies de garde là où Apercura reçoit le tableau de garde officiel ; ailleurs, les services officiels qui indiquent laquelle est de garde.",
+			"Les numéros d’urgence du pays.",
+			"La source des données. Rien d’autre : aucun professionnel mis en avant, aucune publicité, aucun formulaire."
+		],
+		"whoHeading": "Qui peut l’utiliser",
+		"who": "Tout le monde, gratuitement et sans compte : une mairie, une intercommunalité, un office de tourisme, une association.",
+		"visitorsHeading": "Pour vos visiteurs",
+		"visitors": "La liste ne dépose aucun cookie, n’exécute aucun script et ne mesure aucune audience. Comme pour tout contenu intégré, le navigateur du visiteur contacte Apercura pour l’afficher. Les liens s’ouvrent dans un nouvel onglet."
 	},
 	"Guides": {
 		"metaTitle": "Guides pratiques sur les soins en France · Apercura",

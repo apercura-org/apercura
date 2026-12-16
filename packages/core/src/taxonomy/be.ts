@@ -148,6 +148,8 @@ export const BE_RESERVED_SEGMENTS = [
 	"pharmacie-de-garde",
 	"locum",
 	"remplacement",
+	"op-uw-website",
+	"sur-votre-site",
 ] as const;
 
 /** True when `slug` can be served as a Belgian listing page. */

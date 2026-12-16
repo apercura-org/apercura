@@ -6237,7 +6237,42 @@
 	"Widget": {
 		"title": "{name} su Apercura",
 		"seePage": "Vedere la pagina su Apercura",
-		"missing": "Questa pagina non è disponibile."
+		"missing": "Questa pagina non è disponibile.",
+		"town": {
+			"none": "L’elenco non riporta qui alcun professionista né struttura sanitaria.",
+			"others": "Gli altri elenchi ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "La sanità del suo comune, sul suo sito · Apercura",
+		"metaDescription": "Un elenco gratuito da incollare su un sito: i professionisti sanitari di un comune, la farmacia di turno o a chi chiedere, i numeri di emergenza.",
+		"title": "La sanità del suo comune, sul suo sito",
+		"lead": "Un elenco gratuito da incollare sul sito di un comune, di un’unione di comuni o di un ufficio turistico. Mostra gli stessi dati pubblici delle pagine di Apercura e cambia con esse.",
+		"link": "Mettere questo elenco sul suo sito",
+		"footer": "L’elenco di un comune per il suo sito",
+		"formHeading": "Il suo codice",
+		"noScript": "Questo modulo richiede JavaScript, qui disattivato. Senza, può inserire un link alla pagina del suo comune nell’elenco.",
+		"form": {
+			"town": "Comune",
+			"townHint": "Scriva il nome, poi lo scelga nella lista. Va bene anche una circoscrizione o una provincia.",
+			"noTown": "Nessun luogo con questo nome.",
+			"failed": "Non è stato possibile preparare il codice. Riprovi tra un momento.",
+			"language": "Lingua dell’elenco",
+			"frameCode": "Codice HTML dell’elenco",
+			"linkCode": "Codice HTML di un semplice link",
+			"linkHint": "Per un sito che non accetta il codice qui sopra: il link apre la pagina del suo comune su Apercura."
+		},
+		"showsHeading": "Che cosa mostra",
+		"shows": [
+			"Quante schede ha l’elenco per ogni professione o tipo di struttura, con un link a ciascuna lista su Apercura.",
+			"Le farmacie di turno dove Apercura riceve il calendario ufficiale; altrove, i servizi ufficiali che indicano quale è di turno.",
+			"I numeri di emergenza del paese.",
+			"La fonte dei dati. Nient’altro: nessun professionista in evidenza, nessuna pubblicità, nessun modulo."
+		],
+		"whoHeading": "Chi può usarlo",
+		"who": "Chiunque, gratis e senza account: un comune, un’unione di comuni, un ufficio turistico, un’associazione.",
+		"visitorsHeading": "Per i suoi visitatori",
+		"visitors": "L’elenco non installa cookie, non esegue script e non misura il pubblico. Come per ogni contenuto incorporato, il browser del visitatore contatta Apercura per mostrarlo. I link si aprono in una nuova scheda."
 	},
 	"Guides": {
 		"metaTitle": "Guide pratiche sull’assistenza sanitaria in Francia · Apercura",

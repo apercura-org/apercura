@@ -2549,7 +2549,42 @@
 	"Widget": {
 		"title": "{name} Apercurassa",
 		"seePage": "Katso sivu Apercurassa",
-		"missing": "Tämä sivu ei ole saatavilla."
+		"missing": "Tämä sivu ei ole saatavilla.",
+		"town": {
+			"none": "Hakemistossa ei ole täällä yhtään terveyspalvelua.",
+			"others": "Muut luettelot ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "Kuntasi terveyspalvelut verkkosivustollasi · Apercura",
+		"metaDescription": "Maksuton luettelo liitettäväksi verkkosivustolle: kunnan terveyspalvelut, päivystävä apteekki tai keneltä kysyä sekä hätänumerot. Ei evästeitä.",
+		"title": "Kuntasi terveyspalvelut verkkosivustollasi",
+		"lead": "Maksuton luettelo liitettäväksi kunnan, kuntayhtymän tai matkailuneuvonnan verkkosivustolle. Se näyttää samat julkiset tiedot kuin Apercuran sivut ja muuttuu niiden mukana.",
+		"link": "Lisää tämä luettelo verkkosivustollesi",
+		"footer": "Kunnan luettelo verkkosivustollesi",
+		"formHeading": "Koodisi",
+		"noScript": "Tämä lomake tarvitsee JavaScriptin, joka on täällä pois päältä. Ilman sitä voit linkittää kuntasi sivulle hakemistossa.",
+		"form": {
+			"town": "Paikkakunta",
+			"townHint": "Kirjoita nimi ja valitse paikka luettelosta. Myös hyvinvointialue käy.",
+			"noTown": "Tämän nimistä paikkaa ei ole.",
+			"failed": "Koodia ei voitu luoda. Yritä hetken kuluttua uudelleen.",
+			"language": "Luettelon kieli",
+			"frameCode": "Luettelon HTML-koodi",
+			"linkCode": "Tavallisen linkin HTML-koodi",
+			"linkHint": "Verkkosivustolle, joka ei hyväksy yllä olevaa koodia: linkki avaa kuntasi sivun Apercurassa."
+		},
+		"showsHeading": "Mitä se näyttää",
+		"shows": [
+			"Kuinka monta merkintää hakemistossa on kustakin palvelusta, sekä linkin luetteloon Apercurassa.",
+			"Päivystävät apteekit siellä, missä Apercura saa virallisen päivystysluettelon; muualla viralliset palvelut, jotka kertovat päivystävän apteekin.",
+			"Maan hätänumerot.",
+			"Tietojen lähteen. Ei muuta: ei nostettuja palveluntarjoajia, ei mainoksia, ei lomaketta."
+		],
+		"whoHeading": "Kuka voi käyttää sitä",
+		"who": "Kuka tahansa, maksutta ja ilman tiliä: kunta, kuntayhtymä, matkailuneuvonta, yhdistys.",
+		"visitorsHeading": "Kävijöillesi",
+		"visitors": "Luettelo ei aseta evästeitä, ei suorita skriptejä eikä mittaa kävijöitä. Kuten kaikessa upotetussa sisällössä, kävijän selain ottaa yhteyden Apercuraan luettelon näyttämiseksi. Linkit avautuvat uuteen välilehteen."
 	},
 	"Editorial": {
 		"title": "Terveysuutiset ja oppaat",

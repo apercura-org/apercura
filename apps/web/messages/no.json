@@ -2399,7 +2399,42 @@
 	"Widget": {
 		"title": "{name} på Apercura",
 		"seePage": "Se siden på Apercura",
-		"missing": "Denne siden er ikke tilgjengelig."
+		"missing": "Denne siden er ikke tilgjengelig.",
+		"town": {
+			"none": "Katalogen har ingen helsetjenester her.",
+			"others": "De andre listene ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "Helsetjenester i kommunen deres, på nettstedet deres",
+		"metaDescription": "En gratis liste å lime inn på et nettsted: helsetjenestene i en kommune, vaktapoteket eller hvem dere kan spørre, og nødnumrene. Uten informasjonskapsler.",
+		"title": "Helsetjenester i kommunen deres, på nettstedet deres",
+		"lead": "En gratis liste å lime inn på nettstedet til en kommune, et interkommunalt samarbeid eller et turistkontor. Den viser de samme offentlige opplysningene som sidene på Apercura, og endres med dem.",
+		"link": "Legg denne listen på nettstedet deres",
+		"footer": "En kommunes liste til nettstedet deres",
+		"formHeading": "Koden deres",
+		"noScript": "Dette skjemaet trenger JavaScript, som er slått av her. Uten det kan dere lenke til kommunens side i katalogen.",
+		"form": {
+			"town": "Sted",
+			"townHint": "Skriv navnet og velg stedet i listen. Et fylke går også.",
+			"noTown": "Ingen steder med det navnet.",
+			"failed": "Koden kunne ikke lages. Prøv igjen om litt.",
+			"language": "Listens språk",
+			"frameCode": "HTML-koden til listen",
+			"linkCode": "HTML-koden til en vanlig lenke",
+			"linkHint": "For et nettsted som ikke godtar koden over: lenken åpner kommunens side på Apercura."
+		},
+		"showsHeading": "Hva den viser",
+		"shows": [
+			"Hvor mange oppføringer katalogen har for hver type tjeneste, med lenke til listen på Apercura.",
+			"Vaktapotekene der Apercura mottar den offisielle vaktlisten; ellers de offisielle tjenestene som sier hvilket apotek som har vakt.",
+			"Landets nødnumre.",
+			"Kilden til opplysningene. Ikke noe mer: ingen fremhevet virksomhet, ingen reklame, ikke noe skjema."
+		],
+		"whoHeading": "Hvem som kan bruke den",
+		"who": "Alle, gratis og uten konto: en kommune, et interkommunalt samarbeid, et turistkontor, en forening.",
+		"visitorsHeading": "For de besøkende",
+		"visitors": "Listen setter ingen informasjonskapsler, kjører ingen skript og måler ikke besøk. Som med alt innebygd innhold kontakter den besøkendes nettleser Apercura for å vise den. Lenker åpnes i en ny fane."
 	},
 	"Editorial": {
 		"title": "Helsenyheter og veiledninger",

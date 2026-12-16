@@ -3,7 +3,7 @@ import { PhoneIcon } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import { Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
-import { dutyAddressLine, dutyHours } from "~/lib/duty-view";
+import { dutyAddressLine, dutyHours, endsAfterToday } from "~/lib/duty-view";
 import { euphonic } from "~/lib/euphony";
 import { placeName } from "~/lib/places";
 import { formatPhone } from "~/lib/practitioner-view";
@@ -41,17 +41,11 @@ export async function DutyList({
 		<ul aria-labelledby={labelledBy} className="flex flex-col gap-6 md:gap-8">
 			{entries.map((entry) => {
 				const hours = dutyHours(entry, timeZone);
-				const endDay = new Intl.DateTimeFormat("en-CA", {
-					timeZone,
-					year: "numeric",
-					month: "2-digit",
-					day: "2-digit",
-				}).format(entry.endsAt - 1);
 				const when =
 					mode === "now"
-						? endDay === today
-							? t("until", { time: hours.closes })
-							: t("untilNextDay", { time: hours.closes })
+						? endsAfterToday(entry, timeZone, today)
+							? t("untilNextDay", { time: hours.closes })
+							: t("until", { time: hours.closes })
 						: hours.overnight
 							? t("hoursOvernight", { start: hours.opens, end: hours.closes })
 							: t("hours", { start: hours.opens, end: hours.closes });
