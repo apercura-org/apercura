@@ -261,12 +261,13 @@
 			"un kit di condivisione: link, codice QR e locandina."
 		]
 	},
+	"PublicTools": {
+		"heading": "Per sostituti e studi",
+		"feeSplit": "Ripartisce gli onorari di una sostituzione tra il sostituto e il titolare dello studio, con la formula in chiaro.",
+		"contract": "Un modulo che fornisce un contratto in PDF da rileggere, stampare e firmare, senza account.",
+		"openings": "Gli annunci che gli studi hanno scelto di mostrare a tutti, per tipo e per dipartimento."
+	},
 	"Retrocession": {
-		"promo": {
-			"heading": "Alla fine di una sostituzione",
-			"body": "Il calcolatore ripartisce gli onorari tra il sostituto e il titolare dello studio, con la formula in chiaro. Senza account, e i suoi importi non vengono né inviati né salvati.",
-			"link": "Calcolare la ripartizione degli onorari"
-		},
 		"page": {
 			"metaTitle": "Ripartizione degli onorari in sostituzione · Apercura",
 			"metaDescription": "Calcoli quanto spetta al sostituto e al titolare alla fine di una sostituzione in Francia. Gratis, senza account: gli importi non sono inviati né salvati.",

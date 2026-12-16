@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { type APIRequestContext, expect, type Page, test } from "@playwright/test";
 import {
 	addDays,
 	bookThroughPanel,
@@ -20,6 +20,7 @@ import {
 	pageOf,
 } from "./locum-helpers";
 import { expectAgendaLoaded, resetPractitioner, testDb } from "./pro";
+import { revalidate } from "./revalidate";
 
 /*
  * Handing a practice over, between two fictitious general practitioners of the synthetic
@@ -120,11 +121,20 @@ async function seedReplacement() {
 			`;
 			await tx`SELECT directory.refresh_practitioner(array_agg(id)) FROM directory.practitioners
 				WHERE national_id IN (${PRACTICE.rpps}, ${LOCUM.rpps})`;
-			return engagementId;
+			return { engagementId, practiceId: owner.id };
 		});
 	} finally {
 		await sql.end();
 	}
+}
+
+/** Another spec may have had the page cached before its agenda opened: it is rendered again. */
+async function expectBookablePage(request: APIRequestContext, practiceId: number) {
+	await revalidate(request, [`practitioner:${practiceId}`]);
+	await expect(async () => {
+		const response = await request.get(`/praticien/${PRACTICE.slug}`);
+		expect(await response.text()).toContain("rdv=1");
+	}).toPass({ timeout: 20_000 });
 }
 
 const heading = (page: Page, name: string | RegExp) =>
@@ -137,7 +147,8 @@ test("a patient books before anything is handed over", async ({ browser, request
 	locum = await openAccount(browser, request, { name: LOCUM.name, baseURL });
 	await claimPage(PRACTICE, practice.account.email);
 	await claimPage(LOCUM, locum.account.email);
-	const engagementId = await seedReplacement();
+	const { engagementId, practiceId } = await seedReplacement();
+	await expectBookablePage(request, practiceId);
 	engagementPath = `/fr/pro/remplacements/engagements/${engagementId}`;
 	handoverPath = `${engagementPath}/passation`;
 

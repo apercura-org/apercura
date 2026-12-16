@@ -7,18 +7,19 @@ import { GuideSources } from "~/components/guides";
 import { PageFrame, PageSection } from "~/components/page-frame";
 import { PageGraph } from "~/components/page-graph";
 import { PublicPage } from "~/components/public-page";
+import { PublicTools } from "~/components/public-tools";
 import { RetrocessionBreakdown } from "~/components/retrocession/breakdown";
 import { RetrocessionCalculator } from "~/components/retrocession/calculator";
 import { Trail, type TrailItem } from "~/components/trail";
 import { LOCALE_TAGS, marketOf } from "~/i18n/locales";
 import { localeOf } from "~/lib/institutional";
+import { type ModulesParams, modulesOf } from "~/lib/public-modules";
 import { retrocessionFormat } from "~/lib/retrocession-format";
+import { FEE_SPLIT_PATH } from "~/lib/retrocession-path";
 import { RETROCESSION_SOURCES } from "~/lib/retrocession-sources";
 import { pageMetadata } from "~/lib/seo";
 
 export const ensureStatic = "navigation";
-
-const HREF = "/remplacement/calcul-retrocession" as const;
 
 /** The worked example: a share that falls between two cents, so the rounding shows. */
 const EXAMPLE = {
@@ -27,7 +28,7 @@ const EXAMPLE = {
 	travel: { totalCents: 5_400, locumShareBps: FULL_SHARE_BPS },
 } satisfies RetrocessionInput;
 
-type Props = PageProps<"/[locale]/remplacement/calcul-retrocession">;
+type Props = { params: ModulesParams };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const locale = await localeOf(params);
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const t = await getTranslations({ locale, namespace: "Retrocession.page" });
 	return pageMetadata({
 		locale,
-		href: HREF,
+		href: FEE_SPLIT_PATH,
 		title: t("metaTitle"),
 		description: t("metaDescription"),
 		indexable: true,
@@ -54,16 +55,16 @@ export default async function RetrocessionPage({ params }: Props) {
 	const listOf = new Intl.ListFormat(LOCALE_TAGS[locale], { type: "conjunction" });
 	const trail: TrailItem[] = [
 		{ label: tSite("navPro"), href: "/pro" },
-		{ label: t("title"), href: HREF },
+		{ label: t("title"), href: FEE_SPLIT_PATH },
 	];
 	const paragraph = "max-w-[65ch] text-body text-ink";
 	const list = "flex max-w-[65ch] list-disc flex-col gap-2 ps-6 text-body text-ink";
 
 	return (
-		<PublicPage locale={locale} href={HREF}>
+		<PublicPage locale={locale} href={FEE_SPLIT_PATH}>
 			<PageGraph
 				locale={locale}
-				href={HREF}
+				href={FEE_SPLIT_PATH}
 				name={t("title")}
 				description={t("metaDescription")}
 				trail={trail}
@@ -126,6 +127,12 @@ export default async function RetrocessionPage({ params }: Props) {
 				</PageSection>
 
 				<GuideSources locale={locale} sources={RETROCESSION_SOURCES} intro={t("sourcesIntro")} />
+
+				<PublicTools
+					locale={locale}
+					current={FEE_SPLIT_PATH}
+					modules={modulesOf((await params).modules)}
+				/>
 			</PageFrame>
 		</PublicPage>
 	);

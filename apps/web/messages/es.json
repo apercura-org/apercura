@@ -261,12 +261,13 @@
 			"un kit para compartir: enlace, código QR y cartel."
 		]
 	},
+	"PublicTools": {
+		"heading": "Para sustitutos y consultas",
+		"feeSplit": "Reparte los honorarios de una sustitución entre el sustituto y el titular de la consulta, con la fórmula a la vista.",
+		"contract": "Un formulario que da un contrato en PDF para leer, imprimir y firmar, sin cuenta.",
+		"openings": "Los anuncios que las consultas han decidido mostrar a todos, por tipo y por departamento."
+	},
 	"Retrocession": {
-		"promo": {
-			"heading": "Al final de una sustitución",
-			"body": "La calculadora reparte los honorarios entre el sustituto y el titular de la consulta, con la fórmula a la vista. Sin cuenta, y sus importes no se envían ni se guardan.",
-			"link": "Calcular el reparto de honorarios"
-		},
 		"page": {
 			"metaTitle": "Reparto de honorarios en sustituciones · Apercura",
 			"metaDescription": "Calcule qué parte conservan el sustituto y el titular al final de una sustitución en Francia. Gratis y sin cuenta: sus importes no se envían ni se guardan.",

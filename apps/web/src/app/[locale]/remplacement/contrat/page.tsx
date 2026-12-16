@@ -7,17 +7,19 @@ import { ContractNotice, DentistContract } from "~/components/locum-contract/not
 import { PageFrame, PageSection } from "~/components/page-frame";
 import { PageGraph } from "~/components/page-graph";
 import { PublicPage } from "~/components/public-page";
+import { PublicTools } from "~/components/public-tools";
 import { Trail, type TrailItem } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
 import { localeOf } from "~/lib/institutional";
 import { CONTRACT_GENERATOR_PATH } from "~/lib/locum-contract-path";
+import { type ModulesParams, modulesOf } from "~/lib/public-modules";
 import { pageMetadata } from "~/lib/seo";
 
 // Static as the other public pages: the proxy answers 404 here while the contracts are switched
-// off (`locumNotFound`), so the flag is read for each request and not once at build time.
+// off (`switchedOffPage`), so the flag is read for each request and not once at build time.
 export const ensureStatic = "navigation";
 
-type Props = PageProps<"/[locale]/remplacement/contrat">;
+type Props = { params: ModulesParams };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const locale = await localeOf(params);
@@ -85,6 +87,11 @@ export default async function ContractGeneratorPage({ params }: Props) {
 						))}
 					</ol>
 				</PageSection>
+				<PublicTools
+					locale={locale}
+					current={CONTRACT_GENERATOR_PATH}
+					modules={modulesOf((await params).modules)}
+				/>
 			</PageFrame>
 		</PublicPage>
 	);

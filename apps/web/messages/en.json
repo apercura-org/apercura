@@ -261,12 +261,13 @@
 			"a share kit: link, QR code and poster."
 		]
 	},
+	"PublicTools": {
+		"heading": "For locums and practices",
+		"feeSplit": "Splits the fees of a locum period between the locum and the practice owner, with the formula printed.",
+		"contract": "A form that gives a contract as a PDF, to read, print and sign, without an account.",
+		"openings": "The openings practices chose to show to everyone, by type and by department."
+	},
 	"Retrocession": {
-		"promo": {
-			"heading": "End of a locum period",
-			"body": "The calculator splits the fees between the locum and the practice owner, with the formula printed. No account, and your amounts are neither sent nor stored.",
-			"link": "Work out the fee split"
-		},
 		"page": {
 			"metaTitle": "Locum fee split calculator (France) · Apercura",
 			"metaDescription": "Work out what the locum and the practice owner each keep at the end of a locum period in France. Free, no account: amounts are neither sent nor stored.",

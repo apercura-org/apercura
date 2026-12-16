@@ -140,8 +140,8 @@ plan: [docs/guides/editorial-plan.md](guides/editorial-plan.md).
 ### Locum fee split calculator
 
 `/fr/remplacement/calcul-retrocession` splits the fees of a locum period between the locum and
-the practice owner ("rétrocession d'honoraires"), in France's market only (404 elsewhere); the
-practitioners' page (`/fr/pro`) links to it. The arithmetic is `@apercura/core/retrocession`:
+the practice owner ("rétrocession d'honoraires"), in France's market only (404 elsewhere). The
+arithmetic is `@apercura/core/retrocession`:
 integer cents, shares in basis points, one rounding (half up) on the total of the period, the
 owner taking the rest, so the two shares always add up to the total.
 
@@ -157,9 +157,8 @@ them), then move its date.
 `/fr/remplacement/contrat` makes a replacement contract as a PDF, without an account, in France's
 market only and while `FEATURE_LOCUM_CONTRACTS` is on (the proxy answers 404 otherwise, and the
 sitemap leaves it out). The page is static; its form posts once to `/api/locum/contract`, behind a
-proof of work and 10 requests an hour per client, and nothing is stored or logged. No page links to
-it yet: static pages are built before the flag is known. The text and its rules:
-[locum.md](locum.md#contracts).
+proof of work and 10 requests an hour per client, and nothing is stored or logged. The text and its
+rules: [locum.md](locum.md#contracts).
 
 ### Practices to take over and collaborations
 
@@ -168,6 +167,19 @@ them, in France's market only and while `FEATURE_OPENINGS` is on (the proxy answ
 and the sitemap leaves it out). Rendered on the server for each request, with no script of its own, and kept
 a minute by a shared cache, as the pages of on-duty pharmacies. What it prints, and whom it never
 names: [openings.md](openings.md#the-public-page).
+
+### Links between these tools
+
+France's practitioners' page (`/fr/pro`) and these three pages end with the same list (`PublicTools`):
+the calculator, the generator and the openings, without the page itself nor a tool whose module is
+off. The flags are only known when the app runs, and a static page cannot read them: `/fr/pro`, the
+calculator and the generator have a copy per set of modules switched on
+(`app/[locale]/with-modules/[modules]`), as static as they are, and the proxy serves the copy for the
+flags it reads at each request (`src/server/public-modules.ts`). The address stays the page's own;
+the copy's answers 404. The build prerenders the copies with every module on, the others are rendered
+on their first request, then cached. The openings page, rendered for each request, reads the flags
+itself. After a flag changes, a shared cache may serve the former list for as long as it keeps any
+[public page](#caching).
 
 ### The international home
 

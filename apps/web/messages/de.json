@@ -261,12 +261,13 @@
 			"ein Teilen-Paket: Link, QR-Code und Aushang."
 		]
 	},
+	"PublicTools": {
+		"heading": "Für Vertretungen und Praxen",
+		"feeSplit": "Teilt die Honorare einer Vertretung zwischen Vertretung und Praxisinhaber auf und zeigt die Formel dazu.",
+		"contract": "Ein Formular, das einen Vertrag als PDF liefert, zum Lesen, Drucken und Unterschreiben, ohne Konto.",
+		"openings": "Die Anzeigen, die Praxen für alle sichtbar gemacht haben, nach Art und Departement."
+	},
 	"Retrocession": {
-		"promo": {
-			"heading": "Am Ende einer Praxisvertretung",
-			"body": "Der Rechner teilt die Honorare zwischen Vertretung und Praxisinhaber auf und zeigt die Formel dazu. Ohne Konto, und Ihre Beträge werden weder gesendet noch gespeichert.",
-			"link": "Honoraraufteilung berechnen"
-		},
 		"page": {
 			"metaTitle": "Honoraraufteilung bei Vertretung (Frankreich) · Apercura",
 			"metaDescription": "Berechnen Sie, was Vertretung und Praxisinhaber am Ende einer Praxisvertretung in Frankreich behalten. Kostenlos, ohne Konto, ohne Übertragung der Beträge.",
