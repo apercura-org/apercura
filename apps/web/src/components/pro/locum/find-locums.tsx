@@ -19,6 +19,7 @@ import type { AppRouter } from "~/trpc/routers/_app";
 import { ActionStatus } from "../agenda/agenda-shared";
 import { FavouriteButton } from "./favourite-button";
 import { PagedList, ProposalState, type Result, useLocumError, useLocumText } from "./locum-shared";
+import { MessageButton } from "./message-button";
 
 type Outputs = inferRouterOutputs<AppRouter>["locum"];
 type Found = Outputs["proposals"]["locums"]["items"][number];
@@ -330,7 +331,10 @@ export function SentProposals({
 								</span>
 							) : null}
 						</div>
-						<ProposalState status={item.status} reason={item.reason} />
+						<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+							<MessageButton link="proposal" id={item.id} name={item.name} />
+							<ProposalState status={item.status} reason={item.reason} />
+						</div>
 					</li>
 				))}
 			</ul>

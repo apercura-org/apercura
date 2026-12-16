@@ -13,6 +13,7 @@ import type { AppRouter } from "~/trpc/routers/_app";
 import { ActionStatus } from "../agenda/agenda-shared";
 import { FavouriteButton } from "./favourite-button";
 import { EngagementBadge, type Result, useLocumError } from "./locum-shared";
+import { MessageButton } from "./message-button";
 import { MissionFacts } from "./mission-facts";
 import { useFocusInvalid } from "./use-focus-invalid";
 
@@ -107,6 +108,9 @@ export function EngagementView({
 								void queryClient.invalidateQueries({ queryKey: trpc.locum.pathKey() });
 							}}
 						/>
+					) : null}
+					{engagement.other ? (
+						<MessageButton link="engagement" id={engagement.id} name={other} />
 					) : null}
 					{engagement.other ? (
 						<FavouriteButton

@@ -30,13 +30,13 @@ one cannot apply. The matches, the search for locums and direct proposals follow
 | Organization permission | What it allows                                                                                                        | Roles                          |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
 | `locum: read`           | missions, their applications, the locums that suit them, engagements, favourites                                      | owner, practitioner, assistant |
-| `locum: write`          | write, publish and withdraw missions, decline, keep favourites, prepare statements                                    | owner, practitioner, assistant |
+| `locum: write`          | write, publish and withdraw missions, decline, keep favourites, prepare statements, message locums                    | owner, practitioner, assistant |
 | `locum: engage`         | accept an application, propose a mission to locums, cancel an engagement, send and answer statements, issue fee notes | owner, practitioner            |
 
 ## Tables
 
-Schema `locum` (`packages/db/src/schema/locum.ts`, migrations `0062_locum`, `0065_locum_matching`
-and `0066_locum_statements`). Only `apercura_app` has access to it.
+Schema `locum` (`packages/db/src/schema/locum.ts`, migrations `0062_locum`, `0065_locum_matching`,
+`0066_locum_statements` and `0067_locum_messages`). Only `apercura_app` has access to it.
 
 | Table                                     | Content                                                                                     |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -55,6 +55,9 @@ and `0066_locum_statements`). Only `apercura_app` has access to it.
 | `mission_alerts`                          | who was already told about a mission, and on which terms                                    |
 | `proposals`                               | a mission proposed directly to a locum, with the last moment to answer                      |
 | `favourite_locums`, `favourite_practices` | the private list of each side                                                               |
+| `conversations`                           | one per practice and locum, with who closed it and when                                     |
+| `messages`                                | their messages, numbered, each text encrypted                                               |
+| `conversation_reads`                      | how far each person has read                                                                |
 
 An engagement is a copy, so editing a mission, deleting an account or purging a page rewrites
 nothing: its foreign keys are all `set null`. It does not need a mission, so that a later module can
@@ -135,6 +138,34 @@ score, and no way to pay for a place.
 **Favourites** are a private list on each side, of people already met or visible: a name, the last
 replacement done together, no note and no rating. The other side is never told.
 
+## Messages
+
+A practice and a locum have **one conversation**, whatever brought them together
+(`apps/web/src/server/locum/messages.ts`). It is opened from an application, a proposal or an
+engagement between them, never from a name in a list: there is no way to write to someone one has
+nothing in common with.
+
+- **Who.** The locum, and the members of the practice with `locum: write`, who share it. Each
+  message names its author. Anyone else, administrators included, gets `NOT_FOUND`.
+- **What.** Plain text, 2,000 characters at most, no attachment. An address is printed as text;
+  only a page of this instance becomes a link. The page says "No patient data here" above the field.
+- **Encrypted** with the platform key (`ENCRYPTION_KEYS`), each text bound to its own row: a
+  conversation belongs to two sides, so neither practice's key fits. `jobs:tick rotate-keys` moves
+  them to a new key. Without `ENCRYPTION_KEYS`, sending fails. No text is written to a notification,
+  a log or an error.
+- **Kept as written.** A message is never edited. Its author may delete it: the text is erased, and
+  "Message deleted" stays in its place.
+- **Read state** is each person's own, and shown to nobody else. The page asks for new messages every
+  15 seconds while it is in front.
+- **Closing.** Either side may close the conversation, and nobody writes in it any more. It opens
+  again with an application or an engagement created after that. A proposal does not open it: the
+  practice alone decides to send one, so it would undo what the locum closed.
+- **Reporting** sends the administrators what the person writes, with the other side's page and the
+  person's e-mail address, in the queue of the directory's reports. They do not see the messages.
+
+Messages are numbered under a lock on their conversation, so two sent at once, or one sent while the
+other side closes, are always in one order.
+
 ## Notifications
 
 With [notifications](./configuration.md) on, each event below writes one, in the topic `locum`
@@ -148,9 +179,11 @@ at most, urgent ones at once. Everything works without them.
 | The locum    | a mission they answered or were asked for is filled by someone else, or withdrawn |
 | The practice | an application arrives; a proposal is accepted or declined                        |
 | Either side  | the other side cancels the engagement                                             |
+| Either side  | the other side writes: one alert per person and conversation, until they read it  |
 
 They hold a first day or a count, never a name or a place: the page they open says the rest to
-whoever may read it. A locum is told of a mission once; again only if its days, rate or place change.
+whoever may read it. The one exception is a message, "New message from" the name on the sender's
+public page, without its text; once read, its e-mail is not sent. A locum is told of a mission once; again only if its days, rate or place change.
 
 ## Who sees what
 
@@ -169,7 +202,7 @@ place, else to the centre of its town. A mission with no position at all is list
 distance.
 
 Limits: 10 missions published or reopened and 20 direct proposals a day per practice, 30 applications
-a day per person, 200 favourites (`apps/web/src/server/locum/config.ts`).
+a day per person, 200 favourites, 60 messages an hour and 5 reports a day per person (`apps/web/src/server/locum/config.ts`).
 
 ## Statements
 
@@ -238,6 +271,11 @@ official texts, not legal advice. Add a rule only with its verified source.
   its page has an owner with a verified claim.
 - **Statements** follow the engagement. When a side leaves, the statements not yet accepted and its
   billing details are erased; accepted ones and fee notes stay for the other side.
+- **Their messages** go with them, on either side: the text and the author's name are erased, with
+  the alerts that named them. The other side keeps reading what it wrote itself, and nobody can write
+  any more. Once both sides are gone, the conversation is deleted. When a member deletes their account
+  and the practice goes on, only that member's messages are erased and the conversation stays open.
+- **Conversations** are deleted `LOCUM_RETENTION_MONTHS` after their last message.
 - **Past engagements** keep the names they copied until `LOCUM_RETENTION_MONTHS` (24 by default)
   after their last day. `jobs:tick locum` then deletes them, with their statements and fee notes and
   the missions, applications and proposals of the same age. Accounting records must be kept for
@@ -246,9 +284,9 @@ official texts, not legal advice. Add a rule only with its verified source.
 - The **account export** holds both sides: profile, marked days, matches, applications, proposals,
   favourites, engagements, statements, fee notes and billing details, and the missions of the
   practices the person owns. The people who applied to those, were asked or are in a practice's list
-  are only counted.
+  are only counted. So are the messages received: it holds the text of those the person wrote.
 
 ## Not there yet
 
-Messaging, licences of students allowed to replace, contracts and countries other than France are in
-the [roadmap](../ROADMAP.md#locum-marketplace).
+Licences of students allowed to replace, contracts and countries other than France are in the
+[roadmap](../ROADMAP.md#locum-marketplace).

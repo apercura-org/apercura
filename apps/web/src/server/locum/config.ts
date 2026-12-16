@@ -8,6 +8,10 @@ export const LOCUM_LIMITS = {
 	applicationsPerUser: { max: 30, windowSeconds: 86_400 } satisfies RateLimitRule,
 	/** Locums one practice may propose a mission to. */
 	proposalsPerOrganization: { max: 20, windowSeconds: 86_400 } satisfies RateLimitRule,
+	/** Messages one person may write, in all their conversations. */
+	messagesPerUser: { max: 60, windowSeconds: 3_600 } satisfies RateLimitRule,
+	/** Conversations one person may report to the administrators. */
+	reportsPerUser: { max: 5, windowSeconds: 86_400 } satisfies RateLimitRule,
 	/** Practices or locums one side may keep in mind. */
 	favourites: 200,
 	/** Missions, then profiles, the job matches in one run; the rest waits for the next one. */
@@ -16,6 +20,8 @@ export const LOCUM_LIMITS = {
 	alertBatch: 500,
 	/** Rows of a list before "show more". */
 	pageSize: 20,
+	/** Messages of a conversation before "show earlier ones". */
+	messagePageSize: 30,
 } as const;
 
 /**

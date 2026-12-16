@@ -665,3 +665,92 @@ export const locumFeeNotes = locum.table(
 		check("fee_notes_vat_check", sql`${table.vat} in ('care', 'occasional')`),
 	],
 );
+
+/**
+ * The messages between one practice and one locum who already have something in common: an
+ * application, a direct proposal or a replacement. Locked before its messages, after everything
+ * else of the module (the mission, the profile, the answer): see `locum/messages.ts` in the app.
+ */
+export const locumConversations = locum.table(
+	"conversations",
+	{
+		id: uuid().primaryKey().defaultRandom(),
+		/** Null once that side has left: the other keeps what it wrote, and nobody writes any more. */
+		organizationId: text().references(() => organization.id, { onDelete: "set null" }),
+		profileId: uuid().references(() => locumProfiles.id, { onDelete: "set null" }),
+		/** Number of the last message, 0 before the first one. */
+		lastNumber: integer().notNull().default(0),
+		/** Date of the last message, of the opening before the first one: the retention's start. */
+		lastMessageAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+		/**
+		 * The last time a side closed it, at the database's clock. An application or a replacement
+		 * created later opens it again: nothing is written here, reads compare the dates.
+		 */
+		closedAt: timestamp({ withTimezone: true }),
+		/** `practice` or `locum`. */
+		closedBy: text(),
+		createdAt: createdAt(),
+	},
+	(table) => [
+		uniqueIndex("conversations_pair_uq").on(table.organizationId, table.profileId),
+		index("conversations_profile_idx").on(table.profileId),
+		index("conversations_last_message_at_idx").on(table.lastMessageAt),
+		check("conversations_closed_by_check", sql`${table.closedBy} in ('practice', 'locum')`),
+		check(
+			"conversations_closed_check",
+			sql`(${table.closedAt} is null) = (${table.closedBy} is null)`,
+		),
+	],
+);
+
+/** Append-only, but for its author who may delete one: the row stays, its text does not. */
+export const locumMessages = locum.table(
+	"messages",
+	{
+		id: uuid().primaryKey().defaultRandom(),
+		conversationId: uuid()
+			.notNull()
+			.references(() => locumConversations.id, { onDelete: "cascade" }),
+		/** 1, 2, 3… in its conversation: the order, the pages and what each person has read. */
+		number: integer().notNull(),
+		/** `practice` or `locum`. */
+		side: text().notNull(),
+		/** Null once the account is deleted or its side has left: the name goes with it. */
+		authorUserId: text().references(() => user.id, { onDelete: "set null" }),
+		/** Encrypted plain text (the platform key). Null once deleted. Never patient data. */
+		bodyEnc: text(),
+		deletedAt: timestamp({ withTimezone: true }),
+		createdAt: createdAt(),
+	},
+	(table) => [
+		uniqueIndex("messages_conversation_number_uq").on(table.conversationId, table.number),
+		index("messages_author_idx").on(table.authorUserId),
+		check("messages_side_check", sql`${table.side} in ('practice', 'locum')`),
+		check(
+			"messages_deleted_check",
+			sql`(${table.bodyEnc} is null) = (${table.deletedAt} is not null)`,
+		),
+	],
+);
+
+/** How far each person has read a conversation: every member of a practice reads for themselves. */
+export const locumConversationReads = locum.table(
+	"conversation_reads",
+	{
+		conversationId: uuid()
+			.notNull()
+			.references(() => locumConversations.id, { onDelete: "cascade" }),
+		userId: text()
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		/** Number of the last message they have seen. */
+		readUpTo: integer().notNull(),
+	},
+	(table) => [
+		primaryKey({
+			name: "conversation_reads_pk",
+			columns: [table.conversationId, table.userId],
+		}),
+		index("conversation_reads_user_idx").on(table.userId),
+	],
+);

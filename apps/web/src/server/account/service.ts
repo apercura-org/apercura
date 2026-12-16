@@ -25,6 +25,7 @@ import { recordAudit } from "../audit";
 import { closeOrganization, finalizeClosures } from "../booking/closure";
 import { revokeOrganizationFeeds } from "../booking/feeds";
 import { eraseLocumProfile, exportLocum } from "../locum/lifecycle";
+import { eraseAuthor } from "../locum/message-lifecycle";
 import type { StorageDriver } from "../storage";
 
 /**
@@ -285,6 +286,8 @@ export async function deletionPlan(db: Database, userId: string) {
  * - its replacements as a locum: confirmed ones that are not over are cancelled, the profile and
  *   its applications erased; past ones keep the copied names until their own retention. A practice
  *   handed to a member keeps its missions, a closed one loses them;
+ * - the messages it wrote to the other side of a replacement lose their text and their author,
+ *   whichever side it wrote for; the other side still reads its own;
  * - claims and their documents are deleted with the account;
  * - the last platform administrator cannot delete their account.
  * The platform audit log keeps the pseudonymous account id, and the access
@@ -393,6 +396,7 @@ export async function deleteAccount(
 		});
 		// After the practices: their missions are locked before the person's own profile.
 		await eraseLocumProfile(tx, { userId: input.userId, cause: "account_closed", nowMs });
+		await eraseAuthor(tx, input.userId);
 		// Sessions, sign-in methods, memberships, claims, checks and documents cascade.
 		await tx.delete(user).where(eq(user.id, input.userId));
 	});

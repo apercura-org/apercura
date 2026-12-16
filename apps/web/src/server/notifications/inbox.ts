@@ -2,6 +2,7 @@ import type { Database } from "@apercura/db";
 import { notificationPreferences, notifications } from "@apercura/db/schema";
 import { and, eq, isNull, sql } from "drizzle-orm";
 import type { Locale } from "~/i18n/locales";
+import type { Executor } from "~/server/db-executor";
 import { type Channels, DEFAULT_CHANNELS, type NotificationTopic, offeredTopics } from "./kinds";
 import { notificationText } from "./text";
 
@@ -69,6 +70,20 @@ export async function markRead(db: Database, userId: string, id?: string): Promi
 				eq(notifications.userId, userId),
 				isNull(notifications.readAt),
 				id ? eq(notifications.id, id) : undefined,
+			),
+		);
+}
+
+/** Marks read what led to a page whose content the account has now seen. */
+export async function markPathRead(db: Executor, userId: string, path: string): Promise<void> {
+	await db
+		.update(notifications)
+		.set({ readAt: new Date() })
+		.where(
+			and(
+				eq(notifications.userId, userId),
+				isNull(notifications.readAt),
+				eq(notifications.path, path),
 			),
 		);
 }

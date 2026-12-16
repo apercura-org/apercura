@@ -14,6 +14,7 @@ import type { AppRouter } from "~/trpc/routers/_app";
 import { ActionStatus } from "../agenda/agenda-shared";
 import { FavouriteButton } from "./favourite-button";
 import { type Result, useLocumError } from "./locum-shared";
+import { MessageButton } from "./message-button";
 import { MissionFacts } from "./mission-facts";
 import { ProposalAnswer } from "./proposal-answer";
 import { useFocusInvalid } from "./use-focus-invalid";
@@ -42,6 +43,12 @@ export function LocumMission({
 	const { proposal, practice, replaced } = mission;
 	// Asked directly, there is nothing to apply for: the answer above settles the mission.
 	const asked = proposal?.status === "pending" || proposal?.status === "accepted";
+	// The two sides may write once they have something in common, never before.
+	const link = mission.application
+		? ({ link: "application", id: mission.application.id } as const)
+		: proposal
+			? ({ link: "proposal", id: proposal.id } as const)
+			: null;
 	return (
 		<div className="flex flex-col gap-12">
 			{mission.urgent ? (
@@ -55,14 +62,17 @@ export function LocumMission({
 				replacedName={mission.replaced?.name ?? null}
 				distanceKm={mission.distanceKm}
 			/>
-			{replaced && (mission.open || practice.favourite) ? (
+			{replaced && (link || mission.open || practice.favourite) ? (
 				<div className="flex flex-col items-start gap-2">
-					<FavouriteButton
-						target={{ practiceId: practice.organizationId }}
-						name={replaced.name}
-						kept={practice.favourite}
-						onDone={setKept}
-					/>
+					{link ? <MessageButton {...link} name={replaced.name} /> : null}
+					{mission.open || practice.favourite ? (
+						<FavouriteButton
+							target={{ practiceId: practice.organizationId }}
+							name={replaced.name}
+							kept={practice.favourite}
+							onDone={setKept}
+						/>
+					) : null}
 					{kept ? <ActionStatus result={kept} /> : null}
 				</div>
 			) : null}

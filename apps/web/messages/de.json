@@ -4701,7 +4701,8 @@
 				"wrong_info": "Falsche Angaben",
 				"retired": "Im Ruhestand",
 				"deceased": "Verstorben",
-				"impersonation": "Identitätsanmaßung"
+				"impersonation": "Identitätsanmaßung",
+				"conversation": "Nachrichten zwischen Behandelnden"
 			},
 			"resolve": "Als erledigt markieren",
 			"dismiss": "Schließen"
@@ -5258,7 +5259,7 @@
 			"owner": "Alles: die Seite, das Team, die Buchungseinstellungen, das Zugriffsprotokoll.",
 			"practitioner": "Den Terminkalender und die öffentliche Seite. Nicht das Team, die Buchungseinstellungen oder das Zugriffsprotokoll.",
 			"assistant": "Nur den Terminkalender: Tag, Woche, Anfragen, Termine und Sperrzeiten. Nicht die Seite, das Team, die Buchungseinstellungen oder das Zugriffsprotokoll.",
-			"locum": "Vertretungen: Die Assistenz kann Einsätze vorbereiten und veröffentlichen, Bewerbungen lesen und ablehnen. Eine Bewerbung annehmen, einer Vertretung einen Einsatz anbieten oder eine Vertretung absagen können nur der Inhaber und die Gesundheitsfachkräfte."
+			"locum": "Vertretungen: Die Assistenz kann Einsätze vorbereiten und veröffentlichen, Bewerbungen lesen und ablehnen sowie Nachrichten mit den Vertretungen austauschen. Eine Bewerbung annehmen, einer Vertretung einen Einsatz anbieten oder eine Vertretung absagen können nur der Inhaber und die Gesundheitsfachkräfte."
 		},
 		"invite": {
 			"heading": "Jemanden einladen",
@@ -5352,7 +5353,8 @@
 				"applications": "Meine Bewerbungen",
 				"engagements": "Meine Vertretungen",
 				"forYou": "Für Sie",
-				"proposals": "Direkte Anfragen"
+				"proposals": "Direkte Anfragen",
+				"messages": "{count, plural, =0 {Nachrichten} one {Nachrichten, # ungelesen} other {Nachrichten, # ungelesen}}"
 			}
 		},
 		"profilePage": {
@@ -5408,7 +5410,8 @@
 			"INVALID_DAYS": "Diese Tage können nicht angegeben werden: Wählen Sie einen Zeitraum in den nächsten 12 Monaten.",
 			"PROPOSAL_CLOSED": "Diese Anfrage ist beendet: Sie wurde beantwortet, oder die Frist ist vorbei.",
 			"PROPOSAL_LIMIT": "Ihre Praxis kann 20 direkte Anfragen am Tag senden, und diese würden darüber liegen. Wählen Sie weniger Personen, oder versuchen Sie es morgen wieder.",
-			"FAVOURITES_FULL": "Ihre Liste ist voll. Entfernen Sie jemanden, und versuchen Sie es erneut."
+			"FAVOURITES_FULL": "Ihre Liste ist voll. Entfernen Sie jemanden, und versuchen Sie es erneut.",
+			"CONVERSATION_CLOSED": "Diese Unterhaltung ist geschlossen: Niemand kann mehr darin schreiben."
 		},
 		"common": {
 			"generatedTitle": "{occupation}, {town}",
@@ -5854,6 +5857,68 @@
 			},
 			"last": "Letzte gemeinsame Vertretung: {period}"
 		},
+		"conversationPage": {
+			"metaTitle": "Nachrichten · Vertretungen",
+			"title": "Nachrichten mit {name}",
+			"titleGone": "Nachrichten",
+			"practiceLead": "Gemeinsam genutzt von den Mitgliedern Ihrer Praxis, die die Vertretungen verwalten.",
+			"locumLead": "Gelesen von den Mitgliedern der Praxis, die die Vertretungen verwalten.",
+			"back": "Zurück zu den Vertretungen"
+		},
+		"messages": {
+			"write": "Nachricht schreiben",
+			"writeTo": "Nachricht an {name} schreiben",
+			"heading": "Nachrichten",
+			"noneAsLocum": "Noch keine Nachricht. Sie können einer Praxis aus einem Einsatz, auf den Sie sich beworben haben, einer direkten Anfrage oder einer Vertretung schreiben.",
+			"noneForPractice": "Noch keine Nachricht. Sie können einer Vertretung aus ihrer Bewerbung, einer gesendeten Anfrage oder einer Vertretung schreiben.",
+			"gone": "Eine Person, die Apercura verlassen hat",
+			"unread": "{count, plural, one {# ungelesen} other {# ungelesen}}",
+			"closedBadge": "Geschlossen",
+			"last": "Letzte Nachricht am {date}",
+			"writeLabel": "Schreiben",
+			"noPatientData": "Keine Patientendaten an dieser Stelle.",
+			"message": "Ihre Nachricht",
+			"messageHint": "Einfacher Text, höchstens {max, number} Zeichen. Die andere Seite erfährt, dass Sie geschrieben haben, nie was.",
+			"messageInvalid": "Schreiben Sie eine Nachricht als einfachen Text mit höchstens {max, number} Zeichen.",
+			"send": "Senden",
+			"sending": "Wird gesendet…",
+			"sent": "Ihre Nachricht ist gesendet.",
+			"limit": "Sie haben innerhalb einer Stunde 60 Nachrichten gesendet. Warten Sie etwas und versuchen Sie es dann erneut.",
+			"closedByYou": "Diese Unterhaltung wurde von Ihrer Seite geschlossen.",
+			"closedByOther": "Diese Unterhaltung wurde von der anderen Seite geschlossen.",
+			"reopens": "Eine neue Bewerbung oder eine neue Vertretung zwischen Ihnen öffnet sie wieder. Die Nachrichten bleiben lesbar.",
+			"left": "Die andere Seite hat Apercura verlassen. Ihre Nachrichten sind gelöscht, und niemand kann hier mehr schreiben.",
+			"order": "Neueste zuerst.",
+			"empty": "Noch keine Nachricht.",
+			"arrived": "{count, plural, one {# neue Nachricht} other {# neue Nachrichten}}",
+			"you": "Sie",
+			"deleted": "Nachricht gelöscht",
+			"delete": "Löschen",
+			"deleteLabel": "Ihre Nachricht vom {date} löschen",
+			"deletedNow": "Ihre Nachricht ist gelöscht.",
+			"deleteDialog": {
+				"title": "Diese Nachricht löschen?",
+				"body": "Ihr Text wird für beide Seiten endgültig gelöscht. An ihrer Stelle bleibt „Nachricht gelöscht“ stehen.",
+				"confirm": "Nachricht löschen"
+			},
+			"close": "Unterhaltung schließen",
+			"closedNow": "Die Unterhaltung ist geschlossen.",
+			"closeDialog": {
+				"title": "Diese Unterhaltung schließen?",
+				"body": "Keine Seite kann mehr schreiben, bis es zwischen Ihnen eine neue Bewerbung oder eine neue Vertretung gibt. Die Nachrichten bleiben lesbar.",
+				"confirm": "Unterhaltung schließen",
+				"keep": "Offen lassen"
+			},
+			"report": "Problem melden",
+			"reported": "Ihre Meldung ist bei der Administration eingegangen.",
+			"reportDialog": {
+				"title": "Ein Problem in dieser Unterhaltung melden",
+				"body": "Die Administration dieser Website sieht die Nachrichten nicht. Sie erhält, was Sie hier schreiben, den Namen der anderen Seite und Ihre E-Mail-Adresse, um Ihnen zu antworten.",
+				"message": "Was ist passiert",
+				"hint": "Zitieren Sie die entscheidenden Worte. Niemals Patientendaten.",
+				"confirm": "Meldung senden"
+			}
+		},
 		"availabilityPage": {
 			"metaTitle": "Ihre Verfügbarkeit",
 			"title": "Ihre Verfügbarkeit",
@@ -6276,7 +6341,7 @@
 			},
 			"locum": {
 				"name": "Vertretungen",
-				"description": "Vertretungsangebote und die Antworten darauf."
+				"description": "Vertretungsangebote, die Antworten darauf und Nachrichten."
 			}
 		},
 		"kinds": {
@@ -6339,6 +6404,10 @@
 			"locum_proposal_declined": {
 				"title": "Ihre Anfrage ist abgelehnt",
 				"body": "Eine Vertretung hat den Einsatz ab dem {date} abgelehnt."
+			},
+			"locum_message": {
+				"title": "Neue Nachricht",
+				"body": "Neue Nachricht von {sender}."
 			},
 			"unknown": {
 				"title": "Neue Benachrichtigung",

@@ -2,19 +2,24 @@ import "server-only";
 import type { Database } from "@apercura/db";
 import {
 	claimDocuments,
+	locumMessages,
 	practitionerContactRequests,
 	removalRequests,
 	reports,
 } from "@apercura/db/schema";
-import { eq, isNull } from "drizzle-orm";
+import { and, asc, eq, gt, isNotNull, isNull } from "drizzle-orm";
 import { resealBytes, resealText } from "../crypto/platform";
+import { resealMessage } from "../locum/message-text";
 import { rewrapDataKeys } from "../phi";
 import type { StorageDriver } from "../storage";
 
 export interface RotationResult {
 	/** Organization data keys re-wrapped by the active master key, and those left. */
 	dataKeys: { rewrapped: number; remaining: number };
-	/** Platform-key texts (reports, removal and contact requests) re-encrypted with the active key. */
+	/**
+	 * Platform-key texts (reports, removal and contact requests, messages about replacements)
+	 * re-encrypted with the active key.
+	 */
 	texts: number;
 	/** Claim documents re-encrypted in object storage (null: no storage configured). */
 	documents: number | null;
@@ -26,7 +31,8 @@ export interface RotationResult {
  *
  * 1. organization data keys are re-wrapped (patient data itself is encrypted
  *    with them and does not change);
- * 2. the platform-key texts of reports, removal requests and contact requests are re-encrypted;
+ * 2. the platform-key texts of reports, removal requests, contact requests and messages about
+ *    replacements are re-encrypted;
  * 3. claim documents still held in object storage are re-encrypted.
  *
  * Idempotent: a second run finds nothing to do. Once `dataKeys.remaining` is 0
@@ -87,6 +93,29 @@ export async function rotateKeys(
 			.set({ contentEnc: content })
 			.where(eq(practitionerContactRequests.id, row.id));
 		texts += 1;
+	}
+	// Page by page: these are the only texts that can be many.
+	let after = "00000000-0000-0000-0000-000000000000";
+	for (;;) {
+		const rows = await db
+			.select({ id: locumMessages.id, bodyEnc: locumMessages.bodyEnc })
+			.from(locumMessages)
+			.where(and(isNotNull(locumMessages.bodyEnc), gt(locumMessages.id, after)))
+			.orderBy(asc(locumMessages.id))
+			.limit(500);
+		for (const row of rows) {
+			const body = row.bodyEnc && resealMessage(row.bodyEnc, row.id);
+			if (!body) continue;
+			// Not if its author deleted it meanwhile: the text never comes back.
+			await db
+				.update(locumMessages)
+				.set({ bodyEnc: body })
+				.where(and(eq(locumMessages.id, row.id), isNotNull(locumMessages.bodyEnc)));
+			texts += 1;
+		}
+		const last = rows.at(-1);
+		if (!last) break;
+		after = last.id;
 	}
 
 	let documents: number | null = null;

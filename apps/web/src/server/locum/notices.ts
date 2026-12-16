@@ -8,14 +8,20 @@ import { type NotifyInput, notify } from "~/server/notifications/notify";
 /*
  * What the two sides of a replacement are told of. A notification carries the first day of the
  * mission and nothing else: who, where and why are on the page it opens, behind its own checks.
+ * Messages have their own (`messages.ts`): who wrote, and never what.
  */
 
 export const missionPath = (missionId: string) => `/pro/remplacements/missions/${missionId}`;
 export const engagementPath = (engagementId: string) =>
 	`/pro/remplacements/engagements/${engagementId}`;
+export const conversationPath = (conversationId: string) =>
+	`/pro/remplacements/messages/${conversationId}`;
 
 /** Kinds about one mission or one replacement: all of them carry its first day. */
-type LocumNoticeKind = Exclude<Extract<NotifyInput["kind"], `locum_${string}`>, "locum_missions">;
+type LocumNoticeKind = Exclude<
+	Extract<NotifyInput["kind"], `locum_${string}`>,
+	"locum_missions" | "locum_message"
+>;
 
 interface Notice {
 	kind: LocumNoticeKind;
