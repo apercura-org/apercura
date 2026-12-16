@@ -6308,7 +6308,7 @@
 			"state": {
 				"confirmed": "Ambas partes están de acuerdo.",
 				"completed": "El último día ha pasado.",
-				"cancelled": "Esta sustitución no tendrá lugar."
+				"cancelled": "Los días que quedaban no tendrán lugar."
 			},
 			"cancelledByLocum": "Cancelada por el sustituto el {date}.",
 			"cancelledByPractice": "Cancelada por la consulta el {date}.",

@@ -525,7 +525,7 @@ function ChoiceForm({
 					<Switch isSelected={withReason} onChange={setWithReason}>
 						{t("withReason")}
 					</Switch>
-					<p className="max-w-[65ch] ps-15 text-meta text-ink-muted">{t("withReasonHint")}</p>
+					<p className="max-w-[65ch] ps-12 text-meta text-ink-muted">{t("withReasonHint")}</p>
 				</div>
 			)}
 			{choose.isError ? <Notice tone="error">{messageOf(choose.error)}</Notice> : null}

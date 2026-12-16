@@ -6312,7 +6312,7 @@
 			"state": {
 				"confirmed": "Beide Seiten haben zugestimmt.",
 				"completed": "Der letzte Tag ist vorbei.",
-				"cancelled": "Diese Vertretung findet nicht statt."
+				"cancelled": "Die noch ausstehenden Tage finden nicht statt."
 			},
 			"cancelledByLocum": "Von der Vertretung am {date} abgesagt.",
 			"cancelledByPractice": "Von der Praxis am {date} abgesagt.",

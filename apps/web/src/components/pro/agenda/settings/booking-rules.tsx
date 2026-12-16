@@ -135,7 +135,7 @@ export function BookingRules({
 				<Switch isSelected={manual} onChange={setManual}>
 					{t("manual")}
 				</Switch>
-				<p className="ps-15 text-meta text-ink-muted">{t("manualHint")}</p>
+				<p className="ps-12 text-meta text-ink-muted">{t("manualHint")}</p>
 				<Switch isSelected={newPatients} onChange={setNewPatients}>
 					{t("newPatients")}
 				</Switch>
@@ -150,7 +150,7 @@ export function BookingRules({
 						<Switch isSelected={waitlist} onChange={setWaitlist}>
 							{t("waitlist")}
 						</Switch>
-						<p className="ps-15 text-meta text-ink-muted">{t("waitlistHint")}</p>
+						<p className="ps-12 text-meta text-ink-muted">{t("waitlistHint")}</p>
 					</>
 				) : null}
 				{patientMessagesOffered ? (
@@ -158,7 +158,7 @@ export function BookingRules({
 						<Switch isSelected={patientMessages} onChange={setPatientMessages}>
 							{tMessages("switch")}
 						</Switch>
-						<p className="ps-15 text-meta text-ink-muted">{tMessages("hint")}</p>
+						<p className="ps-12 text-meta text-ink-muted">{tMessages("hint")}</p>
 					</>
 				) : null}
 			</div>
