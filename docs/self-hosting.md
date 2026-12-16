@@ -869,6 +869,17 @@ before an opening expires needs the scheduler, and `FEATURE_NOTIFICATIONS` to re
 the feature off hides it at once and deletes nothing: the scheduler goes on deleting what reaches the
 end of its retention.
 
+## Messages between professionals
+
+Set `FEATURE_MESSAGING=true` and recreate the app and the scheduler (`apercura-compose up -d`) to let
+French health professionals with a verified page write to each other ([messaging.md](./messaging.md)).
+It is off by default and works with or without `FEATURE_LOCUM`. Messages are encrypted with
+`ENCRYPTION_KEYS`: without it, they cannot be sent. `FEATURE_NOTIFICATIONS` tells people about a new
+message. `MESSAGING_RETENTION_MONTHS` (24 by default) sets how long a conversation is kept after its
+last message. It is not a secure health messaging service, and its pages say so. Turning the feature
+off hides it at once and deletes nothing: the scheduler goes on deleting what reaches the end of its
+retention.
+
 ## Pages managed by their structure
 
 Set `FEATURE_STRUCTURES=true` and recreate the app: the person in charge of a French health centre

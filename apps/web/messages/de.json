@@ -3717,7 +3717,8 @@
 				"adminSection": "Verwaltung",
 				"structures": "Einrichtungen",
 				"adminLicences": "Vertretungslizenzen",
-				"adminFigures": "Zahlen"
+				"adminFigures": "Zahlen",
+				"messages": "Nachrichten"
 			},
 			"practicesHeading": "Ihre Praxen",
 			"columns": {
@@ -7327,6 +7328,10 @@
 			"locum": {
 				"name": "Vertretungen",
 				"description": "Vertretungsangebote, Mitarbeit und Nachfolge, die Antworten darauf, Nachrichten und Honorarabrechnungen."
+			},
+			"messages": {
+				"name": "Nachrichten",
+				"description": "Nachrichten von Kolleginnen und Kollegen und ihre Kontaktanfragen."
 			}
 		},
 		"kinds": {
@@ -7457,6 +7462,18 @@
 			"opening_expiring": {
 				"title": "Gilt Ihr Angebot noch?",
 				"body": "In einer Woche wird ein Angebot Ihrer Praxis nicht mehr angezeigt. Bestätigen Sie es, um es zu behalten."
+			},
+			"message_received": {
+				"title": "Neue Nachricht",
+				"body": "Neue Nachricht von {sender}."
+			},
+			"message_request": {
+				"title": "Eine Kontaktanfrage",
+				"body": "{sender} schreibt Ihnen zum ersten Mal. Nehmen Sie die Anfrage an oder lehnen Sie sie ab."
+			},
+			"message_request_accepted": {
+				"title": "Anfrage angenommen",
+				"body": "{sender} hat Ihre Anfrage angenommen. Sie können jetzt beide schreiben."
 			},
 			"unknown": {
 				"title": "Neue Benachrichtigung",
@@ -19234,6 +19251,121 @@
 			"body": "Geantwortet und veröffentlicht wird von einer geprüften Seite eines dieser fünf Berufe aus. Das ist kostenlos, und die E-Mail-Adresse der Praxis wird erst mitgeteilt, wenn sie den Kontakt annimmt.",
 			"claim": "Ihre Seite finden und übernehmen",
 			"open": "Ihre Seite ist bereits geprüft: Angebote öffnen"
+		}
+	},
+	"Messaging": {
+		"inboxPage": {
+			"metaTitle": "Nachrichten",
+			"title": "Nachrichten",
+			"lead": "Ihre Unterhaltungen mit anderen Gesundheitsfachkräften.",
+			"write": "Kollegin oder Kollegen anschreiben",
+			"notEligible": {
+				"title": "Zum Schreiben brauchen Sie eine eigene Seite",
+				"body": "Übernehmen Sie Ihre Seite. Sobald sie geprüft und online ist, können Sie Kolleginnen und Kollegen schreiben und Nachrichten erhalten.",
+				"action": "Zurück zu Ihrem Bereich"
+			}
+		},
+		"inbox": {
+			"heading": "Unterhaltungen",
+			"none": "Noch keine Unterhaltung. Suchen Sie eine Kollegin oder einen Kollegen nach Namen, um zu schreiben.",
+			"noneOfReplacements": "Noch keine Unterhaltung. Sie können der anderen Seite aus einer Bewerbung, einer Anfrage oder einer Vertretung schreiben.",
+			"replacement": "Vertretung",
+			"state": {
+				"request": "Annehmen oder ablehnen",
+				"declined": "Abgelehnt",
+				"waiting": "Wartet auf Antwort",
+				"blocked": "Blockiert",
+				"closed": "Geschlossen"
+			}
+		},
+		"setting": {
+			"heading": "Nachrichten erhalten",
+			"label": "Kolleginnen und Kollegen dürfen mir schreiben",
+			"hint": "Ausgeschaltet findet man Sie hier nicht mehr und kann Ihnen keine erste Nachricht senden. Ihre offenen Unterhaltungen gehen weiter.",
+			"on": "Kolleginnen und Kollegen dürfen Ihnen schreiben.",
+			"off": "Niemand kann Ihnen mehr eine erste Nachricht senden."
+		},
+		"findPage": {
+			"title": "Kollegin oder Kollegen anschreiben",
+			"lead": "Suchen Sie eine Person, deren Seite geprüft ist und die Nachrichten annimmt.",
+			"back": "Alle Ihre Nachrichten",
+			"firstTitle": "An {name} schreiben",
+			"unavailable": {
+				"title": "Sie können dieser Person hier nicht schreiben",
+				"body": "Schreiben können Sie nur Personen, deren Seite geprüft ist und die Nachrichten annehmen.",
+				"action": "Kollegin oder Kollegen suchen"
+			}
+		},
+		"find": {
+			"name": "Name",
+			"nameHint": "Nachname, Vorname oder beides.",
+			"nameInvalid": "Geben Sie mindestens zwei Buchstaben des Namens ein.",
+			"profession": "Beruf",
+			"allProfessions": "Alle Berufe",
+			"town": "Ort (optional)",
+			"townInvalid": "Wählen Sie einen Ort aus der Liste oder leeren Sie das Feld.",
+			"submit": "Suchen",
+			"searching": "Suche läuft…",
+			"results": "Kolleginnen und Kollegen",
+			"none": "Unter diesem Namen können Sie hier niemandem schreiben. Prüfen Sie die Schreibweise oder erweitern Sie die Suche.",
+			"count": "{count, plural, one {# Person gefunden.} other {# Personen gefunden.}}",
+			"most": "Die ersten {count, number} Personen. Ergänzen Sie den Namen, einen Beruf oder einen Ort, um andere zu finden.",
+			"write": "Schreiben",
+			"writeTo": "An {name} schreiben"
+		},
+		"first": {
+			"explains": "{name} erhält Ihre Nachricht mit Ihrem Namen, wie er auf Ihrer öffentlichen Seite steht, und nimmt sie an oder lehnt sie ab. Nach der Annahme können Sie wieder schreiben.",
+			"limit": "Sie können 10 erste Nachrichten am Tag und 60 Nachrichten in der Stunde senden. Warten Sie etwas und versuchen Sie es dann erneut."
+		},
+		"conversationPage": {
+			"metaTitle": "Nachrichten",
+			"title": "Nachrichten mit {name}",
+			"titleGone": "Nachrichten",
+			"back": "Alle Ihre Nachrichten",
+			"page": "Öffentliche Seite"
+		},
+		"conversation": {
+			"secureMessaging": "Gesundheitsdaten zwischen Fachkräften gehören in einen sicheren Nachrichtendienst des Gesundheitswesens: in Frankreich MSSanté.",
+			"state": {
+				"request": "{name} schreibt Ihnen zum ersten Mal. Mit einer Antwort nehmen Sie die Anfrage an. Wenn Sie ablehnen, erfährt {name} nichts davon.",
+				"declined": "Sie haben diese Anfrage abgelehnt. {name} erfährt nichts davon und kann nicht erneut schreiben. Sie können sie noch annehmen.",
+				"waiting": "{name} hat noch nicht geantwortet. Sie können wieder schreiben, sobald Ihre Anfrage angenommen ist.",
+				"blocked": "Sie haben {name} blockiert. Niemand kann hier schreiben.",
+				"closed": "Diese Unterhaltung ist geschlossen. Niemand kann hier mehr schreiben.",
+				"left": "Diese Person nimmt nicht mehr teil: Ihr Konto oder ihre Seite besteht nicht mehr. Niemand kann hier mehr schreiben."
+			},
+			"actions": {
+				"accept": "Annehmen",
+				"decline": "Ablehnen",
+				"unblock": "Blockierung aufheben",
+				"block": "Diese Person blockieren"
+			},
+			"done": {
+				"accept": "Die Anfrage ist angenommen. Sie können beide schreiben.",
+				"decline": "Die Anfrage ist abgelehnt.",
+				"unblock": "{name} ist nicht mehr blockiert.",
+				"block": "{name} ist blockiert."
+			},
+			"blockDialog": {
+				"title": "{name} blockieren?",
+				"body": "Niemand kann hier mehr schreiben, und Sie finden einander nicht mehr in der Suche. Die andere Person liest, dass die Unterhaltung geschlossen ist, aber nicht von wem. Sie können es hier rückgängig machen.",
+				"confirm": "Blockieren",
+				"keep": "Nicht blockieren"
+			}
+		},
+		"opening": {
+			"write": "Nachricht schreiben",
+			"writeTo": "Nachricht an {name} schreiben",
+			"showsName": "Ihr Angebot nennt Ihren Namen nicht: Mit einer Nachricht erfährt ihn diese Person."
+		},
+		"errors": {
+			"NOT_ELIGIBLE": "Zum Schreiben brauchen Sie eine geprüfte Seite, die online ist.",
+			"NOT_FOUND": "Diese Unterhaltung ist für Sie nicht mehr verfügbar.",
+			"UNAVAILABLE": "Sie können dieser Person hier nicht schreiben.",
+			"ALREADY_ASKED": "Ihre Anfrage ist noch nicht beantwortet. Sie können wieder schreiben, sobald sie angenommen ist.",
+			"ALREADY_OPEN": "Diese Unterhaltung ist bereits offen.",
+			"CONVERSATION_CLOSED": "Diese Unterhaltung ist geschlossen: Niemand kann hier mehr schreiben.",
+			"TOO_MANY_REQUESTS": "Zu viele Versuche. Warten Sie etwas und versuchen Sie es dann erneut."
 		}
 	}
 }

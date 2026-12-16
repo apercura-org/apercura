@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { locumEnabled } from "~/server/locum/config";
+import { messagingEnabled } from "~/server/messaging/config";
 import { openingsEnabled } from "~/server/openings/config";
 
 /**
@@ -13,7 +14,7 @@ import { openingsEnabled } from "~/server/openings/config";
  */
 
 /** What a person chooses the channels of. */
-export const NOTIFICATION_TOPICS = ["bookings", "account", "locum"] as const;
+export const NOTIFICATION_TOPICS = ["bookings", "account", "locum", "messages"] as const;
 export type NotificationTopic = (typeof NOTIFICATION_TOPICS)[number];
 
 /** Name of a practitioner as their public page prints it. */
@@ -123,6 +124,15 @@ export const NOTIFICATION_KINDS = {
 	opening_closed: define({ topic: "locum", params: z.strictObject({}) }),
 	/** To the practice: an opening stops being shown in a week unless confirmed. */
 	opening_expiring: define({ topic: "locum", params: z.strictObject({}) }),
+	/** A colleague wrote: one until the conversation is read, and never a word of the message. */
+	message_received: define({ topic: "messages", params: z.strictObject({ sender: publicName }) }),
+	/** The first message of a colleague, to accept or decline. */
+	message_request: define({ topic: "messages", params: z.strictObject({ sender: publicName }) }),
+	/** To who wrote first: both may write from now on. A refusal is never told. */
+	message_request_accepted: define({
+		topic: "messages",
+		params: z.strictObject({ sender: publicName }),
+	}),
 } as const;
 
 export type NotificationKind = keyof typeof NOTIFICATION_KINDS;
@@ -136,9 +146,11 @@ export function isNotificationKind(value: string): value is NotificationKind {
 
 /** Topics the settings offer: none that a module switched off would never send about. */
 export function offeredTopics(): NotificationTopic[] {
-	return NOTIFICATION_TOPICS.filter(
-		(topic) => topic !== "locum" || locumEnabled() || openingsEnabled(),
-	);
+	const offered: Partial<Record<NotificationTopic, boolean>> = {
+		locum: locumEnabled() || openingsEnabled(),
+		messages: messagingEnabled(),
+	};
+	return NOTIFICATION_TOPICS.filter((topic) => offered[topic] ?? true);
 }
 
 export interface Channels {
@@ -154,6 +166,7 @@ export const DEFAULT_CHANNELS: Record<NotificationTopic, Channels> = {
 	bookings: { email: false, push: true },
 	account: { email: false, push: true },
 	locum: { email: true, push: true },
+	messages: { email: true, push: true },
 };
 
 /** A page of the practitioner space, without locale prefix (same rule as the database's check). */

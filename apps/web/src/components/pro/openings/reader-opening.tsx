@@ -12,6 +12,7 @@ import type { AppRouter } from "~/trpc/routers/_app";
 import { ActionStatus } from "../agenda/agenda-shared";
 import type { Result } from "../locum/locum-shared";
 import { useFocusInvalid } from "../locum/use-focus-invalid";
+import { WriteFromAnswer } from "../messages/write-from-answer";
 import { OpeningFacts } from "./opening-facts";
 import { AnswerBadge, useOpeningError } from "./openings-shared";
 
@@ -21,10 +22,13 @@ type Opening = inferRouterOutputs<AppRouter>["openings"]["get"];
 export function ReaderOpening({
 	initial,
 	labels,
+	messaging,
 	children,
 }: {
 	initial: Opening;
 	labels: LocumLabels;
+	/** Messages between professionals are on: an accepted contact may be written to here. */
+	messaging: boolean;
 	/** What the texts ask of the contract, rendered on the server. */
 	children: ReactNode;
 }) {
@@ -48,14 +52,14 @@ export function ReaderOpening({
 				<h2 id="opening-answer" className="type-title text-ink">
 					{t("heading")}
 				</h2>
-				<MyAnswer opening={opening} />
+				<MyAnswer opening={opening} messaging={messaging} />
 			</section>
 		</div>
 	);
 }
 
 /** Where the person stands on this opening, and what they can do about it. */
-function MyAnswer({ opening }: { opening: Opening }) {
+function MyAnswer({ opening, messaging }: { opening: Opening; messaging: boolean }) {
 	const t = useTranslations("Openings.answer");
 	const tAgenda = useTranslations("Agenda.common");
 	const errorText = useOpeningError();
@@ -101,6 +105,13 @@ function MyAnswer({ opening }: { opening: Opening }) {
 								{answer.email}
 							</a>
 						</p>
+					) : null}
+					{messaging && answer.email ? (
+						<WriteFromAnswer
+							openingId={opening.id}
+							answerId={answer.id}
+							name={opening.practitioner?.name ?? null}
+						/>
 					) : null}
 					{answer.message ? (
 						<p className="whitespace-pre-line break-words text-body text-ink-muted">

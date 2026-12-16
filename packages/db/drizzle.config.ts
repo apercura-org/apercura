@@ -6,7 +6,7 @@ export default defineConfig({
 	dialect: "postgresql",
 	schema: "./src/schema/index.ts",
 	out: "./drizzle",
-	schemaFilter: ["directory", "care", "locum"],
+	schemaFilter: ["directory", "care", "locum", "messaging"],
 	casing: "snake_case",
 	strict: true,
 	verbose: true,

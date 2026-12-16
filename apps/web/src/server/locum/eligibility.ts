@@ -2,6 +2,7 @@ import "server-only";
 import { LOCUM_PROFESSIONS } from "@apercura/core/locum";
 import type { LocalDate } from "@apercura/core/time";
 import { type SQL, sql } from "drizzle-orm";
+import { claimedPage, heldPage, ownedPage as ownedPageThat } from "~/server/claims/standing";
 import type { Executor } from "~/server/db-executor";
 import { todayInParis } from "./clock";
 import { LocumError } from "./errors";
@@ -11,53 +12,20 @@ import { LocumError } from "./errors";
  * database on every call, and again inside the transaction that commits the two sides.
  */
 
-/** Replacements are a French feature: the Ordres' rules and the professions are France's. */
+/** The departments and the councils are France's, like the feature. */
 const COUNTRY = "FR";
 
 const professions = sql.join(
 	LOCUM_PROFESSIONS.map((code) => sql`${code}`),
 	sql`, `,
 );
+const counts = (p: SQL) => sql`${p}.profession_code in (${professions})`;
 
-/**
- * Condition on a `directory.practitioners` alias: a live page of one of the five professions,
- * owned by an organization, whose verified claim belongs to an account that is not frozen.
- */
-function ownedPage(p: SQL): SQL {
-	return sql`(
-		${p}.country = ${COUNTRY} and ${p}.profession_code in (${professions})
-		and ${p}.listing_slug is not null
-		and ${p}.status = 'active' and ${p}.withheld_at is null
-		and ${p}.claim_status = 'claimed' and ${p}.owner_org_id is not null
-		and exists (
-			select 1 from directory.claims c join directory."user" u on u.id = c.user_id
-			where c.practitioner_id = ${p}.id and c.status = 'verified' and u.frozen_at is null
-		)
-	)`;
-}
+/** Condition on a `directory.practitioners` alias: a live, owned page of one of the five professions. */
+const ownedPage = (p: SQL) => ownedPageThat(p, counts(p));
 
-/**
- * Condition on a `directory.practitioners` alias: the page lets this account take replacements.
- * The account holds the page's verified claim and owns the organization it belongs to.
- */
-function mayReplace(p: SQL, userId: SQL): SQL {
-	return sql`(${ownedPage(p)} and exists (
-		select 1 from directory.claims c
-		join directory.member mb on mb.organization_id = ${p}.owner_org_id and mb.user_id = c.user_id
-			and 'owner' = any (regexp_split_to_array(mb.role, '\\s*,\\s*'))
-		where c.practitioner_id = ${p}.id and c.status = 'verified' and c.user_id = ${userId}
-	))`;
-}
-
-/**
- * Condition on a `directory.practitioners` alias: one of the pages this account claimed. Read first
- * as a list of ids, it goes before `mayReplace` wherever the page itself is looked for: an account
- * without any would otherwise have the whole directory read.
- */
-const claimedPage = (p: SQL, userId: SQL): SQL => sql`${p}.id = any (array(
-	select c.practitioner_id from directory.claims c
-	where c.user_id = ${userId} and c.status = 'verified'
-))`;
+/** Condition on a `directory.practitioners` alias: the page lets this account take replacements. */
+const mayReplace = (p: SQL, userId: SQL) => heldPage(p, userId, counts(p));
 
 /** Condition on aliases `m` (missions) and `p` (its practitioner): the practice may offer it. */
 export const practiceMayOffer = sql`(${ownedPage(sql.raw("p"))} and p.owner_org_id = m.organization_id)`;

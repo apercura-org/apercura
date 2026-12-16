@@ -8,3 +8,6 @@ export const care = pgSchema("care");
 
 /** Replacements between practitioners: profiles, missions, applications. Never patient data. */
 export const locum = pgSchema("locum");
+
+/** Messages between health professionals. Never patient data. */
+export const messaging = pgSchema("messaging");

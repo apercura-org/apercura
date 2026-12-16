@@ -94,8 +94,8 @@ check() { # label, SQL returning a single boolean
 
 check "extensions postgis, pg_trgm, unaccent, btree_gist" \
 	"select count(*) = 4 from pg_extension where extname in ('postgis', 'pg_trgm', 'unaccent', 'btree_gist')"
-check "schemas directory, care and locum" \
-	"select count(*) = 3 from pg_namespace where nspname in ('directory', 'care', 'locum')"
+check "schemas directory, care, locum and messaging" \
+	"select count(*) = 4 from pg_namespace where nspname in ('directory', 'care', 'locum', 'messaging')"
 check "$expected_migrations migrations recorded" \
 	"select count(*) = $expected_migrations from drizzle.__drizzle_migrations"
 check "booking overlap constraint (care.appointments_no_overlap)" \
@@ -112,6 +112,8 @@ check "import role cannot reach patient data" \
 	"select not has_schema_privilege('apercura_etl', 'care', 'USAGE')"
 check "only the app role reaches the replacements (schema locum)" \
 	"select has_table_privilege('apercura_app', 'locum.engagements', 'INSERT') and not (has_schema_privilege('apercura_etl', 'locum', 'USAGE') or has_schema_privilege('apercura_readonly', 'locum', 'USAGE') or has_schema_privilege('apercura_jobs', 'locum', 'USAGE'))"
+check "only the app role reaches the messages between colleagues (schema messaging)" \
+	"select has_table_privilege('apercura_app', 'messaging.messages', 'INSERT') and not (has_schema_privilege('apercura_etl', 'messaging', 'USAGE') or has_schema_privilege('apercura_readonly', 'messaging', 'USAGE') or has_schema_privilege('apercura_jobs', 'messaging', 'USAGE'))"
 check "import role writes the directory" \
 	"select has_table_privilege('apercura_etl', 'directory.practitioners', 'INSERT')"
 check "read-only role reads the directory and writes nothing" \
@@ -134,6 +136,7 @@ sql -F ' ' -c "
 	union all select 'care.audit_events', count(*) from care.audit_events
 	union all select 'locum.missions', count(*) from locum.missions
 	union all select 'locum.engagements', count(*) from locum.engagements
+	union all select 'messaging.conversations', count(*) from messaging.conversations
 " | sed 's/^/  /'
 last_import=$(sql -c "select coalesce(max(finished_at)::text, 'none') from directory.etl_runs where status = 'succeeded'" 2>/dev/null || echo "unknown")
 echo "  latest succeeded import: $last_import"

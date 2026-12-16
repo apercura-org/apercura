@@ -519,6 +519,13 @@
       "when": 1798061650000,
       "tag": "0073_openings",
       "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1798061750000,
+      "tag": "0074_messaging",
+      "breakpoints": true
     }
   ]
 }

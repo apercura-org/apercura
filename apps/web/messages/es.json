@@ -3715,7 +3715,8 @@
 				"adminSection": "Administración",
 				"structures": "Centros",
 				"adminLicences": "Licencias de estudiante",
-				"adminFigures": "Cifras"
+				"adminFigures": "Cifras",
+				"messages": "Mensajes"
 			},
 			"practicesHeading": "Sus consultas",
 			"columns": {
@@ -7323,6 +7324,10 @@
 			"locum": {
 				"name": "Sustituciones",
 				"description": "Las ofertas de sustitución, las colaboraciones y traspasos, sus respuestas, los mensajes y las liquidaciones de honorarios."
+			},
+			"messages": {
+				"name": "Mensajes",
+				"description": "Los mensajes de colegas y sus solicitudes de contacto."
 			}
 		},
 		"kinds": {
@@ -7453,6 +7458,18 @@
 			"opening_expiring": {
 				"title": "¿Sigue vigente su anuncio?",
 				"body": "Dentro de una semana, un anuncio de su consulta dejará de mostrarse. Confírmelo para conservarlo."
+			},
+			"message_received": {
+				"title": "Nuevo mensaje",
+				"body": "Nuevo mensaje de {sender}."
+			},
+			"message_request": {
+				"title": "Una solicitud de contacto",
+				"body": "{sender} le escribe por primera vez. Acepte o rechace la solicitud."
+			},
+			"message_request_accepted": {
+				"title": "Solicitud aceptada",
+				"body": "{sender} ha aceptado su solicitud. Ya pueden escribir los dos."
 			},
 			"unknown": {
 				"title": "Nueva notificación",
@@ -19228,6 +19245,121 @@
 			"body": "Se responde y se publica desde una página verificada de una de estas cinco profesiones. Es gratis, y el correo electrónico de la consulta solo se da una vez aceptado el contacto.",
 			"claim": "Encontrar y reclamar su página",
 			"open": "Su página ya está verificada: abrir los anuncios"
+		}
+	},
+	"Messaging": {
+		"inboxPage": {
+			"metaTitle": "Mensajes",
+			"title": "Mensajes",
+			"lead": "Sus conversaciones con otros profesionales de la salud.",
+			"write": "Escribir a un colega",
+			"notEligible": {
+				"title": "Para escribir a sus colegas necesita una página propia",
+				"body": "Reclame su página. Cuando esté verificada y en línea, podrá escribir a sus colegas y ellos podrán escribirle.",
+				"action": "Volver a su espacio"
+			}
+		},
+		"inbox": {
+			"heading": "Conversaciones",
+			"none": "Todavía no hay ninguna conversación. Busque a un colega por su nombre para escribirle.",
+			"noneOfReplacements": "Todavía no hay ninguna conversación. Puede escribir a la otra parte desde una candidatura, una solicitud o una sustitución.",
+			"replacement": "Sustitución",
+			"state": {
+				"request": "Por aceptar o rechazar",
+				"declined": "Rechazada",
+				"waiting": "A la espera de respuesta",
+				"blocked": "Bloqueada",
+				"closed": "Cerrada"
+			}
+		},
+		"setting": {
+			"heading": "Recibir mensajes",
+			"label": "Mis colegas pueden escribirme",
+			"hint": "Si lo desactiva, sus colegas ya no le encuentran aquí ni pueden enviarle un primer mensaje. Sus conversaciones abiertas continúan.",
+			"on": "Sus colegas pueden escribirle.",
+			"off": "Sus colegas ya no pueden enviarle un primer mensaje."
+		},
+		"findPage": {
+			"title": "Escribir a un colega",
+			"lead": "Busque a un profesional cuya página esté verificada y que acepte mensajes.",
+			"back": "Todos sus mensajes",
+			"firstTitle": "Escribir a {name}",
+			"unavailable": {
+				"title": "No puede escribir a esta persona aquí",
+				"body": "Solo puede escribir a profesionales cuya página está verificada y que aceptan mensajes.",
+				"action": "Buscar a un colega"
+			}
+		},
+		"find": {
+			"name": "Nombre",
+			"nameHint": "Apellido, nombre o ambos.",
+			"nameInvalid": "Escriba al menos dos letras del nombre.",
+			"profession": "Profesión",
+			"allProfessions": "Todas las profesiones",
+			"town": "Ciudad (opcional)",
+			"townInvalid": "Elija una ciudad de la lista o vacíe el campo.",
+			"submit": "Buscar",
+			"searching": "Buscando…",
+			"results": "Colegas",
+			"none": "No hay nadie con ese nombre a quien escribir aquí. Compruebe la ortografía o amplíe la búsqueda.",
+			"count": "{count, plural, one {# persona encontrada.} many {# personas encontradas.} other {# personas encontradas.}}",
+			"most": "Las primeras {count, number} personas. Complete el nombre o añada una profesión o una ciudad para encontrar otras.",
+			"write": "Escribir",
+			"writeTo": "Escribir a {name}"
+		},
+		"first": {
+			"explains": "{name} recibe su mensaje con su nombre, tal como figura en su página pública, y lo acepta o lo rechaza. Podrá volver a escribir cuando la solicitud se acepte.",
+			"limit": "Puede enviar 10 primeros mensajes al día y 60 mensajes por hora. Espere un poco e inténtelo de nuevo."
+		},
+		"conversationPage": {
+			"metaTitle": "Mensajes",
+			"title": "Mensajes con {name}",
+			"titleGone": "Mensajes",
+			"back": "Todos sus mensajes",
+			"page": "Página pública"
+		},
+		"conversation": {
+			"secureMessaging": "Los datos de salud entre profesionales se envían por un servicio de mensajería sanitaria segura: MSSanté en Francia.",
+			"state": {
+				"request": "{name} le escribe por primera vez. Responder acepta la solicitud. Si la rechaza, {name} no recibe ningún aviso.",
+				"declined": "Ha rechazado esta solicitud. {name} no recibe ningún aviso y no puede volver a escribirle. Todavía puede aceptarla.",
+				"waiting": "{name} todavía no ha respondido. Podrá volver a escribir cuando se acepte su solicitud.",
+				"blocked": "Ha bloqueado a {name}. Nadie puede escribir aquí.",
+				"closed": "Esta conversación está cerrada. Ya nadie puede escribir aquí.",
+				"left": "Esta persona ya no participa: su cuenta o su página ya no existe. Ya nadie puede escribir aquí."
+			},
+			"actions": {
+				"accept": "Aceptar",
+				"decline": "Rechazar",
+				"unblock": "Desbloquear",
+				"block": "Bloquear a esta persona"
+			},
+			"done": {
+				"accept": "La solicitud está aceptada. Pueden escribir los dos.",
+				"decline": "La solicitud está rechazada.",
+				"unblock": "Ha desbloqueado a {name}.",
+				"block": "Ha bloqueado a {name}."
+			},
+			"blockDialog": {
+				"title": "¿Bloquear a {name}?",
+				"body": "Ya nadie podrá escribir aquí y dejarán de encontrarse en la búsqueda. La otra persona lee que la conversación está cerrada, pero no por quién. Puede deshacerlo aquí.",
+				"confirm": "Bloquear",
+				"keep": "No bloquear"
+			}
+		},
+		"opening": {
+			"write": "Escribir un mensaje",
+			"writeTo": "Escribir un mensaje a {name}",
+			"showsName": "Su anuncio no da su nombre: al escribir, esta persona lo verá."
+		},
+		"errors": {
+			"NOT_ELIGIBLE": "Para escribir a sus colegas necesita una página verificada y en línea.",
+			"NOT_FOUND": "Ya no tiene acceso a esta conversación.",
+			"UNAVAILABLE": "No puede escribir a esta persona aquí.",
+			"ALREADY_ASKED": "Su solicitud todavía no tiene respuesta. Podrá volver a escribir cuando se acepte.",
+			"ALREADY_OPEN": "Esta conversación ya está abierta.",
+			"CONVERSATION_CLOSED": "Esta conversación está cerrada: ya nadie puede escribir aquí.",
+			"TOO_MANY_REQUESTS": "Demasiados intentos. Espere un poco e inténtelo de nuevo."
 		}
 	}
 }

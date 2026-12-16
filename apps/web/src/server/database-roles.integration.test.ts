@@ -11,6 +11,7 @@
  * - apercura_app cannot rewrite or erase the audit logs.
  * - schema `locum` (migrations 0062, 0066 and 0070) is the app's alone, which cannot rewrite or
  *   erase the trail of a contract's signatures.
+ * - schema `messaging` (migration 0074) is the app's alone.
  * - apercura_jobs (audit log retention) holds no table privilege: it may only
  *   call care.purge_audit_events(), which nobody else may call.
  * - practitioner sessions keep a truncated IP, unreadable by the read-only role.
@@ -24,7 +25,7 @@ import { truncateIp } from "./auth/client-ip";
 
 const url = process.env.DATABASE_URL_TEST;
 
-const SCHEMAS = ["directory", "care", "locum"] as const;
+const SCHEMAS = ["directory", "care", "locum", "messaging"] as const;
 
 /** Column names that hold secrets (tokens, hashes of tokens, keys, codes, passwords). */
 const SECRET_COLUMN =
@@ -323,6 +324,35 @@ describe.skipIf(!url)("database roles (database)", () => {
 				}
 			}
 			expect(await can("apercura_app", `locum.${table}`, "TRUNCATE"), table).toBe(false);
+		}
+		expect(reachable).toEqual([]);
+	});
+
+	it("keeps the messages between colleagues to the app's role", async () => {
+		const messaging = tables.filter((t) => t.schema === "messaging").map((t) => t.table);
+		expect(messaging.sort()).toEqual([
+			"conversation_reads",
+			"conversations",
+			"messages",
+			"settings",
+		]);
+		for (const role of ["apercura_etl", "apercura_readonly", "apercura_jobs", "public"]) {
+			const [schema] = await db.$client<{ ok: boolean }[]>`
+				SELECT has_schema_privilege(${role}, 'messaging', 'USAGE') AS ok
+			`;
+			expect(schema?.ok, role).toBe(false);
+		}
+		const reachable: string[] = [];
+		for (const table of messaging) {
+			for (const privilege of ["SELECT", "INSERT", "UPDATE", "DELETE"]) {
+				expect(await can("apercura_app", `messaging.${table}`, privilege), table).toBe(true);
+				for (const role of ["apercura_etl", "apercura_readonly", "apercura_jobs"]) {
+					if (await can(role, `messaging.${table}`, privilege)) {
+						reachable.push(`${role} ${table} ${privilege}`);
+					}
+				}
+			}
+			expect(await can("apercura_app", `messaging.${table}`, "TRUNCATE"), table).toBe(false);
 		}
 		expect(reachable).toEqual([]);
 	});

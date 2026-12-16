@@ -6,6 +6,7 @@ import {
 	locumMessages,
 	locumOpeningAnswers,
 	locumStudentLicences,
+	messagingMessages,
 	practitionerContactRequests,
 	removalRequests,
 	reports,
@@ -13,7 +14,8 @@ import {
 import { and, asc, eq, gt, isNotNull, isNull } from "drizzle-orm";
 import { resealBytes, resealText } from "../crypto/platform";
 import { resealDocument } from "../locum/contract-store";
-import { resealMessage } from "../locum/message-text";
+import { resealMessage as resealLocumMessage } from "../locum/message-text";
+import { resealMessage } from "../messaging/message-text";
 import { resealAnswer } from "../openings/answer-text";
 import { rewrapDataKeys } from "../phi";
 import type { StorageDriver } from "../storage";
@@ -22,7 +24,7 @@ export interface RotationResult {
 	/** Organization data keys re-wrapped by the active master key, and those left. */
 	dataKeys: { rewrapped: number; remaining: number };
 	/**
-	 * Platform-key texts (reports, removal and contact requests, messages about replacements)
+	 * Platform-key texts (reports, removal and contact requests, messages of practitioners)
 	 * re-encrypted with the active key.
 	 */
 	texts: number;
@@ -36,8 +38,8 @@ export interface RotationResult {
  *
  * 1. organization data keys are re-wrapped (patient data itself is encrypted
  *    with them and does not change);
- * 2. the platform-key texts of reports, removal requests, contact requests and messages about
- *    replacements are re-encrypted;
+ * 2. the platform-key texts of reports, removal requests, contact requests and messages of
+ *    practitioners are re-encrypted;
  * 3. claim documents, student licences and replacement contracts held in object storage are
  *    re-encrypted.
  *
@@ -100,29 +102,8 @@ export async function rotateKeys(
 			.where(eq(practitionerContactRequests.id, row.id));
 		texts += 1;
 	}
-	// Page by page: these are the only texts that can be many.
-	let after = "00000000-0000-0000-0000-000000000000";
-	for (;;) {
-		const rows = await db
-			.select({ id: locumMessages.id, bodyEnc: locumMessages.bodyEnc })
-			.from(locumMessages)
-			.where(and(isNotNull(locumMessages.bodyEnc), gt(locumMessages.id, after)))
-			.orderBy(asc(locumMessages.id))
-			.limit(500);
-		for (const row of rows) {
-			const body = row.bodyEnc && resealMessage(row.bodyEnc, row.id);
-			if (!body) continue;
-			// Not if its author deleted it meanwhile: the text never comes back.
-			await db
-				.update(locumMessages)
-				.set({ bodyEnc: body })
-				.where(and(eq(locumMessages.id, row.id), isNotNull(locumMessages.bodyEnc)));
-			texts += 1;
-		}
-		const last = rows.at(-1);
-		if (!last) break;
-		after = last.id;
-	}
+	texts += await rotateMessages(db, locumMessages, resealLocumMessage);
+	texts += await rotateMessages(db, messagingMessages, resealMessage);
 
 	for (const row of await db
 		.select({ id: locumOpeningAnswers.id, messageEnc: locumOpeningAnswers.messageEnc })
@@ -171,4 +152,35 @@ export async function rotateKeys(
 		}
 	}
 	return { dataKeys, texts, documents };
+}
+
+/** The messages of one module, page by page: these are the only texts that can be many. */
+async function rotateMessages(
+	db: Database,
+	table: typeof locumMessages | typeof messagingMessages,
+	reseal: (token: string, messageId: string) => string | null,
+): Promise<number> {
+	let count = 0;
+	let after = "00000000-0000-0000-0000-000000000000";
+	for (;;) {
+		const rows = await db
+			.select({ id: table.id, bodyEnc: table.bodyEnc })
+			.from(table)
+			.where(and(isNotNull(table.bodyEnc), gt(table.id, after)))
+			.orderBy(asc(table.id))
+			.limit(500);
+		for (const row of rows) {
+			const body = row.bodyEnc && reseal(row.bodyEnc, row.id);
+			if (!body) continue;
+			// Not if its author deleted it meanwhile: the text never comes back.
+			await db
+				.update(table)
+				.set({ bodyEnc: body })
+				.where(and(eq(table.id, row.id), isNotNull(table.bodyEnc)));
+			count += 1;
+		}
+		const last = rows.at(-1);
+		if (!last) return count;
+		after = last.id;
+	}
 }

@@ -7,6 +7,7 @@ import {
 	AUDIT_LOG_RETENTION,
 	CONTACT_REQUEST_RETENTION,
 	LOCUM_RETENTION,
+	MESSAGING_RETENTION,
 	OPENINGS_RETENTION,
 	PAGE_VIEW_RETENTION,
 	REMOVAL_REQUEST_RETENTION,
@@ -91,6 +92,8 @@ const serverFields = z.object({
 	LOCUM_RETENTION_MONTHS: months(LOCUM_RETENTION),
 	/** Openings of practices and the answers to them, after their end (12 by default). */
 	OPENINGS_RETENTION_MONTHS: months(OPENINGS_RETENTION),
+	/** Messages between professionals, after the last one of a conversation (24 by default). */
+	MESSAGING_RETENTION_MONTHS: months(MESSAGING_RETENTION),
 
 	S3_ENDPOINT: optionalUrl,
 	S3_BUCKET: optionalString,
@@ -257,6 +260,15 @@ const serverFields = z.object({
 	 * cleanup of existing rows runs either way.
 	 */
 	FEATURE_OPENINGS: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
+	 * Messages between professionals who claimed their page (France, docs/messaging.md). Off by
+	 * default: the pages answer 404 and the procedures NOT_FOUND; the cleanup of existing rows runs
+	 * either way.
+	 */
+	FEATURE_MESSAGING: z
 		.enum(["true", "false", "1", "0"])
 		.default("false")
 		.transform((value) => value === "true" || value === "1"),

@@ -3715,7 +3715,8 @@
 				"adminSection": "Administration",
 				"structures": "Structures",
 				"adminLicences": "Licences d’étudiant",
-				"adminFigures": "Chiffres"
+				"adminFigures": "Chiffres",
+				"messages": "Messages"
 			},
 			"practicesHeading": "Vos cabinets",
 			"columns": {
@@ -7325,6 +7326,10 @@
 			"locum": {
 				"name": "Remplacements",
 				"description": "Les offres de remplacement, les collaborations et successions, leurs réponses, les messages et les relevés de rétrocession."
+			},
+			"messages": {
+				"name": "Messages",
+				"description": "Les messages de vos confrères et consœurs, et leurs demandes de contact."
 			}
 		},
 		"kinds": {
@@ -7455,6 +7460,18 @@
 			"opening_expiring": {
 				"title": "Votre annonce est-elle toujours d’actualité ?",
 				"body": "Dans une semaine, une annonce de votre cabinet ne sera plus affichée. Confirmez-la pour la garder."
+			},
+			"message_received": {
+				"title": "Nouveau message",
+				"body": "Nouveau message de {sender}."
+			},
+			"message_request": {
+				"title": "Une demande de contact",
+				"body": "{sender} vous écrit pour la première fois. Acceptez ou refusez la demande."
+			},
+			"message_request_accepted": {
+				"title": "Demande acceptée",
+				"body": "{sender} accepte votre demande. Vous pouvez tous les deux écrire."
 			},
 			"unknown": {
 				"title": "Nouvelle notification",
@@ -19232,6 +19249,121 @@
 			"body": "On répond et on publie depuis une page vérifiée de l’une de ces cinq professions. C’est gratuit, et l’adresse e-mail du cabinet n’est donnée qu’une fois le contact accepté.",
 			"claim": "Trouver et revendiquer votre page",
 			"open": "Votre page est déjà vérifiée : ouvrir les annonces"
+		}
+	},
+	"Messaging": {
+		"inboxPage": {
+			"metaTitle": "Messages",
+			"title": "Messages",
+			"lead": "Vos conversations avec d’autres professionnels de santé.",
+			"write": "Écrire à un confrère",
+			"notEligible": {
+				"title": "Écrire à vos confrères demande une page à votre nom",
+				"body": "Revendiquez votre page. Une fois qu’elle est vérifiée et en ligne, vous pouvez écrire à vos confrères, et ils peuvent vous écrire.",
+				"action": "Retour à votre espace"
+			}
+		},
+		"inbox": {
+			"heading": "Conversations",
+			"none": "Aucune conversation pour le moment. Cherchez un confrère par son nom pour lui écrire.",
+			"noneOfReplacements": "Aucune conversation pour le moment. Vous pouvez écrire à l’autre partie depuis une candidature, une demande ou un remplacement.",
+			"replacement": "Remplacement",
+			"state": {
+				"request": "À accepter ou refuser",
+				"declined": "Refusée",
+				"waiting": "En attente de réponse",
+				"blocked": "Bloquée",
+				"closed": "Close"
+			}
+		},
+		"setting": {
+			"heading": "Recevoir des messages",
+			"label": "Mes confrères peuvent m’écrire",
+			"hint": "Si vous le désactivez, vos confrères ne vous trouvent plus ici et ne peuvent plus vous envoyer de premier message. Vos conversations ouvertes continuent.",
+			"on": "Vos confrères peuvent vous écrire.",
+			"off": "Vos confrères ne peuvent plus vous envoyer de premier message."
+		},
+		"findPage": {
+			"title": "Écrire à un confrère",
+			"lead": "Cherchez un praticien dont la page est vérifiée et qui accepte les messages.",
+			"back": "Tous vos messages",
+			"firstTitle": "Écrire à {name}",
+			"unavailable": {
+				"title": "Vous ne pouvez pas écrire à cette personne ici",
+				"body": "Vous pouvez écrire aux praticiens dont la page est vérifiée et qui acceptent les messages.",
+				"action": "Chercher un confrère"
+			}
+		},
+		"find": {
+			"name": "Nom",
+			"nameHint": "Le nom, le prénom, ou les deux.",
+			"nameInvalid": "Saisissez au moins deux lettres du nom.",
+			"profession": "Profession",
+			"allProfessions": "Toutes les professions",
+			"town": "Ville (facultatif)",
+			"townInvalid": "Choisissez une ville dans la liste ou videz le champ.",
+			"submit": "Rechercher",
+			"searching": "Recherche…",
+			"results": "Confrères",
+			"none": "Personne de ce nom à qui écrire ici. Vérifiez l’orthographe ou élargissez la recherche.",
+			"count": "{count, plural, one {# personne trouvée.} many {# personnes trouvées.} other {# personnes trouvées.}}",
+			"most": "Les {count, number} premières personnes. Complétez le nom, ou ajoutez une profession ou une ville, pour en trouver d’autres.",
+			"write": "Écrire",
+			"writeTo": "Écrire à {name}"
+		},
+		"first": {
+			"explains": "{name} reçoit votre message avec votre nom, tel qu’il figure sur votre page publique, puis l’accepte ou le refuse. Vous pourrez écrire à nouveau une fois la demande acceptée.",
+			"limit": "Vous pouvez envoyer 10 premiers messages par jour et 60 messages par heure. Patientez un peu, puis réessayez."
+		},
+		"conversationPage": {
+			"metaTitle": "Messages",
+			"title": "Messages avec {name}",
+			"titleGone": "Messages",
+			"back": "Tous vos messages",
+			"page": "Page publique"
+		},
+		"conversation": {
+			"secureMessaging": "Les données de santé entre professionnels passent par une messagerie sécurisée de santé : MSSanté en France.",
+			"state": {
+				"request": "{name} vous écrit pour la première fois. Répondre accepte la demande. Si vous refusez, {name} n’en saura rien.",
+				"declined": "Vous avez refusé cette demande. {name} n’en saura rien et ne peut plus vous écrire. Vous pouvez encore l’accepter.",
+				"waiting": "{name} n’a pas encore répondu. Vous pourrez écrire à nouveau une fois votre demande acceptée.",
+				"blocked": "Vous avez bloqué {name}. Personne ne peut écrire ici.",
+				"closed": "Cette conversation est close. Plus personne ne peut y écrire.",
+				"left": "Cette personne ne participe plus : son compte ou sa page n’existe plus. Plus personne ne peut écrire ici."
+			},
+			"actions": {
+				"accept": "Accepter",
+				"decline": "Refuser",
+				"unblock": "Débloquer",
+				"block": "Bloquer cette personne"
+			},
+			"done": {
+				"accept": "La demande est acceptée. Vous pouvez tous les deux écrire.",
+				"decline": "La demande est refusée.",
+				"unblock": "Vous avez débloqué {name}.",
+				"block": "Vous avez bloqué {name}."
+			},
+			"blockDialog": {
+				"title": "Bloquer {name} ?",
+				"body": "Plus personne ne peut écrire ici, et vous ne vous trouvez plus l’un l’autre dans la recherche. L’autre personne lit que la conversation est close, sans savoir par qui. Vous pouvez revenir en arrière ici.",
+				"confirm": "Bloquer",
+				"keep": "Ne pas bloquer"
+			}
+		},
+		"opening": {
+			"write": "Écrire un message",
+			"writeTo": "Écrire un message à {name}",
+			"showsName": "Votre annonce ne donne pas votre nom : écrire le montre à cette personne."
+		},
+		"errors": {
+			"NOT_ELIGIBLE": "Écrire à vos confrères demande une page vérifiée et en ligne.",
+			"NOT_FOUND": "Cette conversation ne vous est plus accessible.",
+			"UNAVAILABLE": "Vous ne pouvez pas écrire à cette personne ici.",
+			"ALREADY_ASKED": "Votre demande n’a pas encore de réponse. Vous pourrez écrire à nouveau une fois qu’elle est acceptée.",
+			"ALREADY_OPEN": "Cette conversation est déjà ouverte.",
+			"CONVERSATION_CLOSED": "Cette conversation est close : plus personne ne peut y écrire.",
+			"TOO_MANY_REQUESTS": "Trop de tentatives. Patientez un peu, puis réessayez."
 		}
 	}
 }

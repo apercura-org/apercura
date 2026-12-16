@@ -36,7 +36,8 @@ export function locumWorld(database: () => Database) {
 	/** The rate limiter: the keys it was asked about, and its answer. */
 	const limits = { allowed: true, keys: [] as string[] };
 
-	function as(userId: string) {
+	/** Signed in as this person, for a router other than the replacements' too. */
+	function contextOf(userId: string): Context {
 		const current: SessionContext = {
 			session: {
 				id: `session-${userId}`,
@@ -46,7 +47,7 @@ export function locumWorld(database: () => Database) {
 			},
 			user: { id: userId, email: `${userId}@example.test`, name: userId, emailVerified: true },
 		};
-		const ctx: Context = {
+		return {
 			headers: new Headers(),
 			db: database,
 			getSession: async () => current,
@@ -57,8 +58,8 @@ export function locumWorld(database: () => Database) {
 			},
 			now: () => clock.now,
 		};
-		return createCaller(ctx);
 	}
+	const as = (userId: string) => createCaller(contextOf(userId));
 
 	async function codeOf(promise: Promise<unknown>) {
 		try {
@@ -249,6 +250,7 @@ export function locumWorld(database: () => Database) {
 		clock,
 		limits,
 		day,
+		contextOf,
 		as,
 		codeOf,
 		addUser,

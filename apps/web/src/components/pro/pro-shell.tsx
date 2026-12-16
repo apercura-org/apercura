@@ -12,6 +12,8 @@ import { getDb } from "~/server/db";
 import { locumEnabled } from "~/server/locum/config";
 import { hasLicence } from "~/server/locum/licences";
 import { locumPractice } from "~/server/locum/practice";
+import { messagingEnabled } from "~/server/messaging/config";
+import { standing } from "~/server/messaging/people";
 import { notificationsOffered } from "~/server/notifications/config";
 import { unreadCount } from "~/server/notifications/inbox";
 import { openingsPractice } from "~/server/openings/practice";
@@ -61,13 +63,15 @@ export async function ProShell({
 	const t = await getTranslations({ locale, namespace: "auth" });
 	const session = showNav ? await getServerSession() : null;
 	const userId = session?.session.mfaVerifiedAt ? session.user.id : null;
-	const [context, unread, licence] = userId
+	const [context, unread, licence, colleague] = userId
 		? await Promise.all([
 				getProContext(userId),
 				notificationsOffered(locale) ? unreadCount(getDb(), userId) : null,
 				locumEnabled() && hasLicence(getDb(), userId),
+				messagingEnabled() ? standing(getDb(), userId) : null,
 			])
-		: [null, null, false];
+		: [null, null, false, null];
+	const locum = licence || (context !== null && locumPractice(context.practices) !== undefined);
 	const items: ProNavItem[] = [
 		{ href: PRO_ROUTES.home, label: t("app.nav.home") },
 		...(context?.practice
@@ -76,9 +80,11 @@ export async function ProShell({
 					{ href: PRO_ROUTES.agenda, label: t("app.nav.agenda") },
 				]
 			: []),
-		...(licence || (context && locumPractice(context.practices))
-			? [{ href: PRO_ROUTES.locum, label: t("app.nav.locum") }]
+		// Also whoever only writes about replacements: the inbox lists those conversations.
+		...(colleague || (messagingEnabled() && locum)
+			? [{ href: PRO_ROUTES.messages, label: t("app.nav.messages") }]
 			: []),
+		...(locum ? [{ href: PRO_ROUTES.locum, label: t("app.nav.locum") }] : []),
 		...(context && openingsPractice(context.practices)
 			? [{ href: PRO_ROUTES.openings, label: t("app.nav.openings") }]
 			: []),

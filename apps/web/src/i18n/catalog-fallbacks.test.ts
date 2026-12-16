@@ -158,6 +158,9 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	OpeningRules: ["FR"],
 	OpeningsPage: ["FR"],
 	"auth.app.nav.openings": ["FR"],
+	// Messages between professionals: open to the pages claimed in France.
+	Messaging: ["FR"],
+	"auth.app.nav.messages": ["FR"],
 	// The replacement a practitioner's page names, which only an engagement enters.
 	"Schedule.replaced": ["FR"],
 	"Schedule.replacedDay": ["FR"],
