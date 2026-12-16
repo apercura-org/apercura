@@ -49,6 +49,16 @@ function mayReplace(p: SQL, userId: SQL): SQL {
 	))`;
 }
 
+/**
+ * Condition on a `directory.practitioners` alias: one of the pages this account claimed. Read first
+ * as a list of ids, it goes before `mayReplace` wherever the page itself is looked for: an account
+ * without any would otherwise have the whole directory read.
+ */
+const claimedPage = (p: SQL, userId: SQL): SQL => sql`${p}.id = any (array(
+	select c.practitioner_id from directory.claims c
+	where c.user_id = ${userId} and c.status = 'verified'
+))`;
+
 /** Condition on aliases `m` (missions) and `p` (its practitioner): the practice may offer it. */
 export const practiceMayOffer = sql`(${ownedPage(sql.raw("p"))} and p.owner_org_id = m.organization_id)`;
 
@@ -73,7 +83,8 @@ export const locumPerson = sql`lateral (
 	(select 2, p.id, p.first_name, p.last_name, p.slug, p.profession_code, p.listing_slug,
 		p.civility_code, null, null, false
 	from directory.practitioners p
-	where f.practitioner_id is null and ${mayReplace(sql.raw("p"), sql.raw("f.user_id"))}
+	where f.practitioner_id is null and ${claimedPage(sql.raw("p"), sql.raw("f.user_id"))}
+		and ${mayReplace(sql.raw("p"), sql.raw("f.user_id"))}
 	order by p.id limit 1)
 	union all
 	(select 3, null, l.first_name, l.last_name, null, l.profession_code, l.listing_slug, null,
@@ -187,7 +198,7 @@ export async function pageStanding(
 			array(select x.organization_id from directory.member x where x.user_id = ${userId})
 				as organization_ids
 		from directory.practitioners p
-		where ${mayReplace(sql.raw("p"), sql`${userId}`)}
+		where ${claimedPage(sql.raw("p"), sql`${userId}`)} and ${mayReplace(sql.raw("p"), sql`${userId}`)}
 			${practitionerId ? sql`and p.id = ${practitionerId}` : sql``}
 		order by p.id
 		limit 1
