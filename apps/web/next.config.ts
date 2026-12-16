@@ -35,6 +35,9 @@ const nextConfig: NextConfig = {
 		"/site/**": SITE_FONT_FILES.map((file) => `./${file}`),
 		"/api/pro/site/**": SITE_FONT_FILES.map((file) => `./${file}`),
 		"/api/pro/locum/**": Object.values(PDF_FONT_FILES).map((file) => `./${file}`),
+		// Contracts: proposing and signing one writes its PDF, the public generator returns it.
+		"/api/trpc/**": Object.values(PDF_FONT_FILES).map((file) => `./${file}`),
+		"/api/locum/**": Object.values(PDF_FONT_FILES).map((file) => `./${file}`),
 	},
 	// Pages, route responses and "use cache" results go to Valkey when CACHE_REDIS_URL is set
 	// at run time, bounded by its memory limit; otherwise these handlers hand every call to

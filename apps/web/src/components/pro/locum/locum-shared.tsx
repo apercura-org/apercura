@@ -7,10 +7,12 @@ import type {
 	ProposalStatus,
 } from "@apercura/core/locum";
 import { Badge, Button, Notice, SkeletonText } from "@apercura/ui";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { type DateTimeFormatOptions, useFormatter, useTranslations } from "next-intl";
-import { type ReactNode, useSyncExternalStore } from "react";
+import { type ReactNode, useEffect, useRef, useSyncExternalStore } from "react";
 import { noonOf, parseIsoDate } from "~/lib/agenda-time";
 import type { LocumLabels } from "~/lib/locum-labels";
+import { useTRPC } from "~/trpc/client";
 import { errorCode } from "../agenda/agenda-shared";
 
 export type Result = { tone: "success" | "error"; text: string } | null;
@@ -26,6 +28,33 @@ export const useVisible = () =>
 		() => document.visibilityState === "visible",
 		() => false,
 	);
+
+/**
+ * Settles the person's alerts about what is on screen, each time it moves: `shown` names that
+ * state (null: nobody was told of it) and `settle` says it was seen.
+ */
+export function useSettledAlerts(shown: string | null, settle: () => Promise<unknown>) {
+	const trpc = useTRPC();
+	const queryClient = useQueryClient();
+	const visible = useVisible();
+	const { mutate } = useMutation({
+		mutationFn: settle,
+		onSuccess: () => {
+			for (const queryKey of [
+				trpc.notifications.unread.queryKey(),
+				trpc.notifications.list.pathKey(),
+			]) {
+				void queryClient.invalidateQueries({ queryKey });
+			}
+		},
+	});
+	const told = useRef<string | null>(null);
+	useEffect(() => {
+		if (!visible || shown === null || shown === told.current) return;
+		told.current = shown;
+		mutate();
+	}, [visible, shown, mutate]);
+}
 
 /** Codes of the replacement services that have their own sentence. */
 const KNOWN_ERRORS = [

@@ -34,6 +34,9 @@ const BUDGETS_KB: Record<string, number> = {
 	"/fr/remplacement/calcul-retrocession": 35,
 	// A town's list for other sites: its form loads once the page is displayed.
 	"/fr/sur-votre-site": 30,
+	// The replacement contract generator: the same controls and the calendar that lists its days; its
+	// proof of work loads once it is used.
+	"/fr/remplacement/contrat": 41,
 	// The international home: one small island (the language suggestion).
 	"/": 26,
 	// Switzerland (synthetic fixtures): a facility, a canton's listing, the French home.

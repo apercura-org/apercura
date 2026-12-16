@@ -312,11 +312,11 @@ async function takenDates(db: Executor, { missionId, profileId }: Pair): Promise
 }
 
 /** Which side of an engagement the caller is, as the procedure established it. */
-type EngagementParty =
+export type EngagementParty =
 	| { side: "practice"; organizationId: string }
 	| { side: "locum"; userId: string };
 
-async function partyCondition(db: Executor, party: EngagementParty): Promise<SQL> {
+export async function partyCondition(db: Executor, party: EngagementParty): Promise<SQL> {
 	return party.side === "practice"
 		? eq(locumEngagements.organizationId, party.organizationId)
 		: eq(locumEngagements.profileId, await ownProfileId(db, party.userId));

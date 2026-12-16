@@ -275,6 +275,15 @@ const serverFields = z.object({
 		.default("false")
 		.transform((value) => value === "true" || value === "1"),
 	/**
+	 * Contracts of those replacements: prepared, signed and followed up in the practitioner space,
+	 * and the public generator `/remplacement/contrat`. Off by default, nothing without
+	 * FEATURE_LOCUM. Signing needs S3 storage and the encryption keys.
+	 */
+	FEATURE_LOCUM_CONTRACTS: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
 	 * Claims by documents and registry phone callback (needs S3 storage and the
 	 * encryption keys). On by default; `false` leaves Pro Santé Connect and the
 	 * registry email only.

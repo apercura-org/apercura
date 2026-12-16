@@ -9,6 +9,7 @@ import { type Locale, routing } from "./i18n/routing";
 import { canonicalPath } from "./lib/canonical-path";
 import { croatianPageMove, institutionRoute } from "./lib/institution-path";
 import { slugMove, storedSlugPath } from "./lib/localized-slugs";
+import { CONTRACT_GENERATOR_PATH } from "./lib/locum-contract-path";
 import { isPagePath, marketPath, parseHosts } from "./lib/market-path";
 import { hasOwnStaticForm, ownPathnames } from "./lib/own-pathname";
 import { DUTY_PAGES, publicPageCacheControl } from "./lib/public-cache";
@@ -24,7 +25,7 @@ import {
 } from "./lib/security-headers";
 import { BOOKING_COUNTRIES, waitlistEnabled } from "./server/booking/config";
 import { type DutyRouteAnswer, dutyRouteAnswer } from "./server/duty-route";
-import { locumEnabled } from "./server/locum/config";
+import { contractsEnabled, locumEnabled } from "./server/locum/config";
 import { hiddenNotificationsPage } from "./server/notifications/config";
 import {
 	hiddenPracticeSitePage,
@@ -329,21 +330,26 @@ const notFoundPath = (locale: Locale) => `/${locale}/-`;
 
 /** The pages of replacements between practitioners: the same path in every locale. */
 const LOCUM_PAGES = /^\/[^/]+\/pro\/remplacements(?:\/|$)/;
+const LOCUM_CONTRACT_PAGE = /^\/[^/]+\/pro\/remplacements\/engagements\/[^/]+\/contrat$/;
+const CONTRACT_GENERATOR_PAGES = new Set(
+	routing.locales.map((locale) => getPathname({ locale, href: CONTRACT_GENERATOR_PATH })),
+);
 
 /** The pages of the establishments their structure manages: the same path in every locale. */
 const STRUCTURE_PAGES = /^\/[^/]+\/pro\/structures(?:\/|$)/;
 
 /**
- * Replacements (FEATURE_LOCUM) or establishments' pages (FEATURE_STRUCTURES, France) switched
- * off: their addresses are those of pages that do not exist, a real 404 decided here, before the
- * practitioner space starts streaming its own frame.
+ * Replacements (FEATURE_LOCUM), their contracts (FEATURE_LOCUM_CONTRACTS) or establishments' pages
+ * (FEATURE_STRUCTURES, France) switched off: their addresses are those of pages that do not exist,
+ * a real 404 decided here, before the practitioner space starts streaming its own frame.
  */
 function switchedOffPage(request: NextRequest): NextResponse | null {
 	const { pathname } = request.nextUrl;
 	const locale = localeOf(pathname);
 	if (!locale) return null;
+	const contract = LOCUM_CONTRACT_PAGE.test(pathname) || CONTRACT_GENERATOR_PAGES.has(pathname);
 	const off =
-		(LOCUM_PAGES.test(pathname) && !locumEnabled()) ||
+		(contract ? !contractsEnabled() : LOCUM_PAGES.test(pathname) && !locumEnabled()) ||
 		(STRUCTURE_PAGES.test(pathname) && !structuresOffered(locale));
 	if (!off) return null;
 	const target = request.nextUrl.clone();

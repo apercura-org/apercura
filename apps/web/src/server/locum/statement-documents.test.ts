@@ -30,7 +30,12 @@ function statementOf(
 		periodOver: true,
 		today: "2026-11-10",
 		terms,
-		agreed: { locumShareBps: 7_500, travelShareBps: null, dailyMinimumCents: null },
+		agreed: {
+			locumShareBps: 7_500,
+			travelShareBps: null,
+			dailyMinimumCents: null,
+			fromContract: false,
+		},
 		note: "Remise de chèques du 4 novembre.",
 		contestReason: null,
 		sentAt: new Date("2026-11-04T09:00:00Z"),

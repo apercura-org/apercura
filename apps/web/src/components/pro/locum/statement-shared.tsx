@@ -6,13 +6,13 @@ import { Badge, Notice } from "@apercura/ui";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { inferRouterInputs, inferRouterOutputs } from "@trpc/server";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import type { Locale } from "~/i18n/locales";
 import { retrocessionFormat } from "~/lib/retrocession-format";
 import { useTRPC, useTRPCClient } from "~/trpc/client";
 import type { AppRouter } from "~/trpc/routers/_app";
 import { ActionStatus, errorCode } from "../agenda/agenda-shared";
-import { type Result, useVisible } from "./locum-shared";
+import { type Result, useSettledAlerts } from "./locum-shared";
 
 /** The same procedures exist for each side: the locum's are typed here, the practice's alike. */
 type Inputs = inferRouterInputs<AppRouter>["locum"]["statements"]["mine"];
@@ -93,28 +93,9 @@ export function useStatementRead(
 	organizationId: string | null,
 ) {
 	const api = useStatementApi(organizationId);
-	const trpc = useTRPC();
-	const queryClient = useQueryClient();
-	const visible = useVisible();
-	const { mutate } = useMutation({
-		mutationFn: api.read,
-		onSuccess: () => {
-			for (const queryKey of [
-				trpc.notifications.unread.queryKey(),
-				trpc.notifications.list.pathKey(),
-			]) {
-				void queryClient.invalidateQueries({ queryKey });
-			}
-		},
-	});
 	// Nobody is told of a draft.
 	const shown = status === "draft" ? null : `${id}:${revision}:${feeNote.issued?.id ?? ""}`;
-	const told = useRef<string | null>(null);
-	useEffect(() => {
-		if (!visible || shown === null || shown === told.current) return;
-		told.current = shown;
-		mutate({ statementId: id, revision });
-	}, [visible, shown, id, revision, mutate]);
+	useSettledAlerts(shown, () => api.read({ statementId: id, revision }));
 }
 
 /** Refusals that have a sentence of their own on these pages. */

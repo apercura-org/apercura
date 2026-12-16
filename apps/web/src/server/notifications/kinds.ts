@@ -92,6 +92,18 @@ export const NOTIFICATION_KINDS = {
 	locum_message: define({ topic: "locum", params: z.strictObject({ sender: publicName }) }),
 	/** The practitioner's own calendar has not answered for a day. */
 	calendar_sync_failed: define({ topic: "bookings", params: z.strictObject({}) }),
+	/** To the locum: a contract to read and sign; also a new version of it. */
+	locum_contract_proposed: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To the practice: the locum completed their details, so there is a new version to sign. */
+	locum_contract_completed: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To the practice: the locum asks for a change. What they ask is on the page only. */
+	locum_contract_change: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To the side that has not signed yet: the other one has. */
+	locum_contract_partly_signed: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To both sides: the contract is signed and can be downloaded. */
+	locum_contract_signed: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To a side that has not said it sent the contract to its council. */
+	locum_contract_council: define({ topic: "locum", params: z.strictObject(replacement) }),
 } as const;
 
 export type NotificationKind = keyof typeof NOTIFICATION_KINDS;

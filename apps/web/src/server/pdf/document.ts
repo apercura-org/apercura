@@ -64,6 +64,8 @@ export interface PdfWriter {
 	table(table: PdfTable): void;
 	/** Goes on at the top of a new page. */
 	pageBreak(): void;
+	/** The same, unless this many points are left: what comes next is then not cut by a page. */
+	reserve(points: number): void;
 }
 
 const MARGIN = 56;
@@ -329,6 +331,7 @@ function writerOf(doc: Doc, root: Element): PdfWriter {
 		pageBreak() {
 			doc.continueOnNewPage();
 		},
+		reserve: room,
 	};
 }
 

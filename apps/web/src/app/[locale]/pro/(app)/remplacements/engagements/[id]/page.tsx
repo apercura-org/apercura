@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { z } from "zod";
 import { BeforeYouStart } from "~/components/pro/locum/before-you-start";
+import { ContractLink } from "~/components/pro/locum/contract-link";
 import { EngagementView } from "~/components/pro/locum/engagement-view";
 import { StatementSection } from "~/components/pro/locum/statement-section";
 import { PRO_MESSAGES } from "~/components/pro/pro-messages";
@@ -14,7 +15,7 @@ import { NO_INDEX, resolveLocale } from "~/lib/locale";
 import { locumLabels } from "~/lib/locum-labels";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { requireProAccess } from "~/server/auth/guard";
-import { locumEnabled } from "~/server/locum/config";
+import { contractsEnabled, locumEnabled } from "~/server/locum/config";
 import { getProContext } from "~/server/pro-context";
 import { caller } from "~/trpc/server";
 
@@ -68,6 +69,7 @@ async function Engagement({ locale, id }: { locale: Locale; id: string }) {
 				labels={labels}
 				canEngage={canEngage}
 			>
+				{contractsEnabled() ? <ContractLink locale={locale} engagementId={engagement.id} /> : null}
 				<StatementSection
 					engagementId={engagement.id}
 					organizationId={organizationId}

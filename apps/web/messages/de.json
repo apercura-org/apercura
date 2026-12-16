@@ -6262,6 +6262,7 @@
 				"daysRequired": "Füllen Sie vor dem Senden mindestens einen gearbeiteten Tag aus.",
 				"terms": "Bedingungen",
 				"termsHint": "Sie stammen aus der Vertretung. Ändern Sie sie nur, wenn Ihr Vertrag etwas anderes sagt: Die andere Seite sieht den Unterschied.",
+				"termsHintContract": "Sie stammen aus Ihrem Vertrag: Die andere Seite sieht jeden Unterschied.",
 				"share": "Honoraranteil der Vertretung (%)",
 				"shareInvalid": "Geben Sie einen Prozentsatz von 0 bis 100 ein, mit höchstens zwei Nachkommastellen.",
 				"termsRequired": "Geben Sie einen Honoraranteil oder einen Mindestbetrag pro Tag an.",
@@ -6419,6 +6420,326 @@
 			"physioContract": "Der schriftliche Vertrag wird dem Rat innerhalb eines Monats nach der Unterzeichnung übermittelt. Die Kammer bittet darum, ihn vor dem Beginn zu erhalten."
 		}
 	},
+	"LocumContract": {
+		"form": {
+			"byPractice": "Die vertretene Person",
+			"byLocum": "Die Vertretung",
+			"address": "Berufsadresse",
+			"council": "Rat der Kammer (Ordre), bei dem Sie eingetragen sind",
+			"councilHint": "Zum Beispiel: Conseil départemental du Rhône.",
+			"reasonLegend": "Grund der Vertretung",
+			"reason": "Grund der Abwesenheit der vertretenen Pflegefachkraft",
+			"reasonHint": "Steht im Vertrag. Geben Sie nie medizinische Einzelheiten an: „persönlicher Grund“ genügt.",
+			"choose": "Auswählen",
+			"reasons": {
+				"leave": "Urlaub",
+				"training": "Fortbildung",
+				"duties": "Berufliche oder gewählte Ämter",
+				"personal": "Persönlicher Grund"
+			},
+			"feesLegend": "Honorare",
+			"feesHint": "Wir schlagen keinen Satz vor: Tragen Sie ein, was Sie gemeinsam vereinbart haben.",
+			"collectedBy": "Wer die Honorare einnimmt",
+			"retrocession": "Anteil der Vertretung an den Honoraren (%)",
+			"retrocessionHint": "Von 0 bis 100, zum Beispiel 72,5.",
+			"dailyMinimum": "Garantiertes Minimum pro Tag (€, optional)",
+			"dailyMinimumHint": "Die Hälfte für einen halben Tag. Leer lassen, wenn es keines gibt.",
+			"travel": "Wegegelder",
+			"travelLocum": "Vollständig an die Vertretung",
+			"travelShared": "Aufgeteilt wie die Honorare",
+			"paymentDays": "Zahlungsfrist für den Restbetrag, in Tagen nach dem letzten Tag",
+			"upToDays": "Höchstens {max} Tage.",
+			"upToMonths": "Höchstens {max} Monate.",
+			"equipmentLegend": "Räume und Ausstattung",
+			"equipment": "Was die Vertretung nutzen darf",
+			"equipmentHint": "Auf Französisch, so wie es im Vertrag steht. Zum Beispiel: „un cabinet équipé, le logiciel du cabinet et le secrétariat“.",
+			"optionalLegend": "Optionale Klauseln",
+			"optionalHint": "Nur enthalten, wenn Sie sie ankreuzen, und im Vertrag als optional gekennzeichnet.",
+			"notice": "Jede Partei darf den Vertrag mit einer Frist vorzeitig beenden",
+			"noticeDays": "Frist in Tagen",
+			"restriction": "Die Vertretung lässt sich eine Zeit lang nicht in der Nähe nieder",
+			"restrictionHint": "Das Gesetz sieht kein solches Verbot vor: Es besteht nur, wenn Sie es hier festhalten. Begrenzen Sie es zeitlich und räumlich.",
+			"restrictionMonths": "Dauer in Monaten",
+			"restrictionArea": "Betroffenes Gebiet",
+			"restrictionAreaHint": "Auf Französisch, zum Beispiel: „la commune de Lyon“.",
+			"waiver": "Wir schließen das zweijährige Niederlassungsverbot aus",
+			"waiverHintNurse": "Es gilt nach dem Gesetz, wenn dieselbe Pflegefachkraft insgesamt mehr als drei Monate vertreten wurde. Der Vertrag nennt die Regel; diese Vereinbarung wird dem Rat mitgeteilt.",
+			"waiverHintPhysio": "Es gilt nach dem Gesetz, wenn dieselbe Physiotherapeutin oder derselbe Physiotherapeut mindestens drei Monate vertreten wurde. Der Vertrag nennt die Regel; diese Vereinbarung wird dem Rat mitgeteilt.",
+			"errors": {
+				"required": "Füllen Sie dieses Feld aus.",
+				"invalid": "Dieser Wert passt nicht. Prüfen Sie Ihre Eingabe.",
+				"tooLarge": "Dieser Wert liegt über dem Maximum.",
+				"markup": "Schreiben Sie einfachen Text ohne < oder >."
+			}
+		},
+		"days": {
+			"from": "Von",
+			"to": "Bis",
+			"partLabel": "Tageszeit",
+			"part": {
+				"full": "Ganzer Tag",
+				"morning": "Vormittag",
+				"afternoon": "Nachmittag"
+			},
+			"weekdays": "Wochentage",
+			"add": "Diese Tage hinzufügen",
+			"periodInvalid": "Geben Sie einen ersten Tag an und einen letzten, der nicht davor liegt.",
+			"noneFound": "Keiner dieser Wochentage liegt im Zeitraum. Ändern Sie die Daten oder die Wochentage.",
+			"tooMany": "Höchstens {count} Tage in einem Vertrag.",
+			"count": "{count, plural, one {# Tag im Vertrag} other {# Tage im Vertrag}}",
+			"partOf": "Tageszeit am {date}",
+			"remove": "{date} entfernen"
+		},
+		"generator": {
+			"profession": "Ihr Beruf",
+			"professions": {
+				"10": "Ärztin oder Arzt",
+				"50": "Hebamme",
+				"60": "Pflegefachkraft",
+				"70": "Physiotherapeutin oder Physiotherapeut",
+				"40": "Zahnärztin oder Zahnarzt"
+			},
+			"replaced": "Vertretene Person",
+			"locum": "Vertretung",
+			"personHint": "Was Sie leer lassen, wird als „À compléter“ gedruckt und von Hand ergänzt.",
+			"person": {
+				"name": "Vor- und Nachname",
+				"rpps": "RPPS-Nummer",
+				"address": "Berufsadresse",
+				"council": "Rat der Kammer (Ordre)"
+			},
+			"daysLegend": "Ort und Tage",
+			"place": "Ort der Vertretung",
+			"placeHint": "Name und Adresse der Praxis.",
+			"daysMissing": "Fügen Sie mindestens einen Tag hinzu.",
+			"privacy": "Ihre Angaben werden einmal gesendet, um das PDF zu erstellen. Wir speichern und protokollieren sie nicht.",
+			"submit": "Vertrag herunterladen (PDF)",
+			"pending": "PDF wird erstellt …",
+			"outcome": {
+				"done": "Das PDF liegt in Ihren Downloads. Lesen Sie es ganz, bevor jemand unterschreibt.",
+				"invalid": "Einige Angaben wurden abgelehnt. Prüfen Sie das Formular und versuchen Sie es erneut.",
+				"proof": "Die Prüfung gegen Bots ist fehlgeschlagen. Versuchen Sie es erneut.",
+				"tooMany": "Sie haben in kurzer Zeit viele Verträge erstellt. Versuchen Sie es in einer Stunde erneut.",
+				"generic": "Das PDF konnte nicht erstellt werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+			}
+		},
+		"notice": {
+			"title": "Eine Vorlage zum Prüfen, keine Rechtsberatung",
+			"body": "Wir haben diesen Text selbst verfasst. Er ist kein Muster einer Kammer (Ordre), und keine Kammer hat ihn genehmigt. Lesen Sie ihn ganz; Ihr Departementsrat kann Ihnen sagen, was er erwartet.",
+			"french": "Der Vertrag ist auf Französisch, egal in welcher Sprache diese Seite ist: Für ihn gilt französisches Recht, und französische Räte lesen ihn."
+		},
+		"dentists": {
+			"title": "Zahnärzte: Nutzen Sie den Mustervertrag Ihrer Kammer",
+			"body": "Der Vertretungsvertrag von Zahnärzten muss dem Mustervertrag des Ordre national des chirurgiens-dentistes entsprechen (Artikel R. 4127-275 des Code de la santé publique). Wir können keinen anderen Text anbieten.",
+			"link": "Mustervertrag der Kammer öffnen"
+		},
+		"page": {
+			"metaTitle": "Vertretungsvertrag für Frankreich als PDF · Apercura",
+			"metaDescription": "Erstellen Sie einen Vertretungsvertrag für Ärzte, Hebammen, Pflegefachkräfte oder Physiotherapeuten in Frankreich. Kostenlos, ohne Konto, ohne Speicherung.",
+			"title": "Vertretungsvertrag",
+			"lead": "Füllen Sie das Formular aus und erhalten Sie einen Vertrag zum Lesen, Drucken und Unterschreiben, für eine Vertretung unter selbstständigen Gesundheitsberufen in Frankreich.",
+			"formHeading": "Ihr Vertrag",
+			"noScript": "Das Formular braucht JavaScript, das hier ausgeschaltet ist.",
+			"nextHeading": "Nach dem Herunterladen",
+			"next": {
+				"read": "Lesen Sie beide den ganzen Vertrag und korrigieren Sie, was nicht Ihrer Vereinbarung entspricht.",
+				"sign": "Drucken Sie zwei Exemplare und unterschreiben Sie beide. Diese Seite bietet keine elektronische Unterschrift an.",
+				"send": "Senden Sie ihn vor dem ersten Tag an den Departementsrat der Kammer (Ordre). Die gesetzliche Frist endet einen Monat nach der Unterzeichnung (Artikel L. 4113-9 des Code de la santé publique)."
+			}
+		},
+		"pro": {
+			"metaTitle": "Vertretungsvertrag",
+			"title": "Vertrag mit {name}",
+			"dentistTitle": "Vertretungsvertrag",
+			"lead": "Die Praxis bereitet ihn vor, Sie lesen und unterschreiben ihn beide.",
+			"back": "Zurück zur Vertretung",
+			"linkHeading": "Vertrag",
+			"linkBody": "Ein schriftlicher Vertrag auf Grundlage Ihrer Vereinbarung, hier oder auf Papier zu unterschreiben.",
+			"link": "Vertrag öffnen"
+		},
+		"view": {
+			"cancelled": "Diese Vertretung ist abgesagt: Ihr Vertrag gilt nicht mehr. Sie können ihn weiterhin lesen, aber nichts Neues mehr unterschreiben.",
+			"nothingYet": "Die Praxis hat noch keinen Vertrag vorgeschlagen. Sie werden benachrichtigt, sobald es so weit ist.",
+			"contractTitle": "Vertrag {reference}",
+			"amendmentTitle": "Nachtrag {reference} zu {amended}",
+			"terminated": "Beendet",
+			"status": {
+				"draft": "Entwurf",
+				"proposed": "Vorgeschlagen",
+				"partly_signed": "Von einer Seite unterschrieben",
+				"signed": "Unterschrieben",
+				"signed_on_paper": "Auf Papier unterschrieben",
+				"void": "Aufgegeben"
+			},
+			"state": {
+				"practice": {
+					"draft": "Die Vertretung sieht keinen Entwurf. Schlagen Sie ihn vor, wenn er fertig ist.",
+					"proposed": "Die Vertretung kann ihn lesen. Jeder unterschreibt oder bittet um eine Änderung.",
+					"partly_signed": "Eine Unterschrift fehlt.",
+					"signed": "Beide Seiten haben unterschrieben. Er kann nicht mehr geändert werden.",
+					"signed_on_paper": "Bewahren Sie das unterschriebene Papierexemplar auf: Wir speichern nur den Text ohne Unterschriften.",
+					"void": "Er bindet niemanden."
+				},
+				"locum": {
+					"draft": "Die Praxis ändert ihn. Sie werden über die neue Fassung benachrichtigt.",
+					"proposed": "Lesen Sie ihn, dann unterschreiben Sie ihn oder bitten Sie um eine Änderung.",
+					"partly_signed": "Eine Unterschrift fehlt.",
+					"signed": "Beide Seiten haben unterschrieben. Er kann nicht mehr geändert werden.",
+					"signed_on_paper": "Bewahren Sie das unterschriebene Papierexemplar auf: Wir speichern nur den Text ohne Unterschriften.",
+					"void": "Er bindet niemanden."
+				}
+			},
+			"changeByYou": "Sie haben um eine Änderung gebeten",
+			"changeByOther": "Die Vertretung bittet um eine Änderung",
+			"read": "Fassung {version} lesen (PDF)",
+			"readSigned": "Unterschriebenen Vertrag öffnen (PDF)",
+			"readUnsigned": "Zur Unterschrift vorgelegtes Dokument ohne Unterschriftenseite öffnen (PDF)",
+			"party": {
+				"practice": "Vertretene Person",
+				"locum": "Vertretung"
+			},
+			"signedBy": "{party}: unterschrieben von {name}, {date}",
+			"notSigned": "{party}: noch nicht unterschrieben",
+			"none": "keines",
+			"differs": {
+				"title": "Dieser Vertrag weicht von der Vereinbarung zur Vertretung ab",
+				"rate": "Anteil der Vertretung: hier {contract}, vereinbart {agreed}.",
+				"minimum": "Minimum pro Tag: hier {contract}, vereinbart {agreed}."
+			},
+			"draft": {
+				"heading": "Vertrag vorbereiten",
+				"amendHeading": "Nachtrag vorbereiten",
+				"lead": "Namen, RPPS-Nummern, Tage und Ort stammen aus der Vertretung. Nichts verlässt Ihre Praxis, bis Sie den Vertrag vorschlagen.",
+				"detailsLegend": "Vertretene Person",
+				"propose": "Der Vertretung vorschlagen",
+				"save": "Entwurf speichern",
+				"proposed": "Der Vertrag ist vorgeschlagen: Die Vertretung wurde benachrichtigt.",
+				"saved": "Der Entwurf ist gespeichert.",
+				"assistant": "Eine verantwortliche Person oder ein Behandler der Praxis schlägt den Vertrag vor."
+			},
+			"details": {
+				"heading": "Ihre Angaben im Vertrag",
+				"missing": "Ihre Adresse und Ihr Rat stehen im Vertrag. Niemand kann ihn unterschreiben, bevor Sie beides angeben.",
+				"correct": "Eine Korrektur erzeugt eine neue Fassung: Eine bereits geleistete Unterschrift gilt nicht mehr.",
+				"submit": "In den Vertrag übernehmen",
+				"done": "Eine neue Fassung mit Ihren Angaben liegt bereit."
+			},
+			"sign": {
+				"heading": "Unterschreiben",
+				"what": "Dies ist eine einfache elektronische Signatur (eIDAS-Verordnung, Artikel 25). Sie ist gültig, aber keine qualifizierte Signatur: Wird sie bestritten, gilt keine Vermutung ihrer Verlässlichkeit.",
+				"recorded": "Wir speichern Ihr Konto, die Uhrzeit, den Fingerabdruck des Dokuments und den eingegebenen Namen. Sie stehen auf der letzten Seite.",
+				"physio": "Die Kammer der Physiotherapeuten (Ordre) verlangt in ihren häufigen Fragen eine qualifizierte Signatur. Fragen Sie Ihren Rat oder unterschreiben Sie auf Papier.",
+				"legend": "Ihre Unterschrift",
+				"consent": "Ich habe dieses Dokument gelesen und stimme der Unterzeichnung zu.",
+				"consentMissing": "Kreuzen Sie das Feld an, wenn Sie das Dokument gelesen haben.",
+				"name": "Geben Sie Ihren Vor- und Nachnamen ein",
+				"nameHint": "Wie im Vertrag: {name}.",
+				"nameMissing": "Geben Sie zum Unterschreiben Ihren Namen ein.",
+				"hash": "Fingerabdruck des Dokuments (SHA-256): {hash}",
+				"submit": "Vertrag unterschreiben",
+				"done": "Ihre Unterschrift ist gespeichert.",
+				"waiting": "Sie haben unterschrieben. Die andere Unterschrift fehlt noch.",
+				"incompletePractice": "Die Vertretung muss zuerst ihre Adresse und ihren Rat angeben. Sie werden über die neue Fassung zur Unterschrift benachrichtigt.",
+				"incompleteLocum": "Ergänzen Sie zuerst oben Ihre Angaben: Daraus entsteht die Fassung zum Unterschreiben.",
+				"notYou": "Hier kann nur {name} unterschreiben, mit dem eigenen Konto."
+			},
+			"factor": {
+				"heading": "Bestätigen Sie Ihre Identität",
+				"lead": "Ihr zweiter Faktor wurde vor mehr als 15 Minuten geprüft. Prüfen Sie ihn erneut, um zu unterschreiben.",
+				"code": "6-stelliger Code aus Ihrer App",
+				"submit": "Prüfen und unterschreiben",
+				"passkey": "Passkey verwenden und unterschreiben",
+				"signInAgain": "Melden Sie sich ab und wieder an: Danach können Sie 15 Minuten lang unterschreiben."
+			},
+			"onPaper": {
+				"lead": "Niemand muss hier unterschreiben: Sie können den Vertrag ausdrucken und auf Papier unterschreiben.",
+				"label": "Wir haben auf Papier unterschrieben",
+				"body": "Damit endet die Unterzeichnung hier für beide. Bewahren Sie die unterschriebenen Exemplare auf: Sie müssen uns nichts schicken.",
+				"done": "Der Vertrag ist als auf Papier unterschrieben vermerkt."
+			},
+			"notOnPaper": {
+				"label": "Wir haben nicht auf Papier unterschrieben",
+				"body": "Der Vertrag wird wieder ein Entwurf der Praxis.",
+				"request": "Wir haben nicht auf Papier unterschrieben.",
+				"done": "Der Vertrag ist wieder ein Entwurf."
+			},
+			"change": {
+				"heading": "Vertrag ändern",
+				"leadPractice": "Sie bearbeiten ihn als Entwurf und schlagen eine neue Fassung vor. Bereits geleistete Unterschriften gelten nicht mehr.",
+				"leadLocum": "Sagen Sie, was sich ändern soll: Die Praxis bearbeitet ihn und schlägt eine neue Fassung vor. Bereits geleistete Unterschriften gelten nicht mehr.",
+				"label": "Vertrag bearbeiten",
+				"body": "Er wird wieder ein Entwurf, und eine bereits geleistete Unterschrift gilt nicht mehr.",
+				"request": "Was sich ändern soll",
+				"requestHint": "Wird von der Praxis gelesen. Niemals Patientendaten.",
+				"send": "Um diese Änderung bitten",
+				"donePractice": "Der Vertrag ist wieder ein Entwurf: Bearbeiten Sie ihn unten.",
+				"doneLocum": "Ihre Bitte ist bei der Praxis."
+			},
+			"abandon": {
+				"label": "Diesen Vertrag aufgeben",
+				"body": "Er kann nicht mehr unterschrieben werden. Sie können einen anderen vorbereiten.",
+				"done": "Der Vertrag ist aufgegeben."
+			},
+			"amend": "Nachtrag vorbereiten",
+			"council": {
+				"heading": "An den Rat der Kammer (Ordre) senden",
+				"who": {
+					"10": "Außer im Notfall teilt der vertretene Arzt seinem Departementsrat zuerst mit, wer ihn wann vertritt. Danach geht der Vertrag an den Rat. Wir senden ihn nie für Sie.",
+					"50": "Außer im Notfall teilt die vertretene Hebamme ihrem Departementsrat zuerst mit, wer sie wann vertritt. Danach geht der Vertrag an den Rat. Wir senden ihn nie für Sie.",
+					"60": "Beide Pflegefachkräfte senden den Vertrag an den Departementsrat, bei dem sie eingetragen sind. Wir senden ihn nie für Sie.",
+					"70": "Die vertretene physiotherapeutische Fachkraft teilt ihrem Departementsrat zuerst mit, wer sie wann vertritt. Danach geht der Vertrag an den Rat. Wir senden ihn nie für Sie."
+				},
+				"before": "Senden Sie ihn vor dem ersten Tag, dem {date}.",
+				"deadline": "Die gesetzliche Frist endet am {date}, einen Monat nach der Unterzeichnung (Artikel L. 4113-9 des Code de la santé publique).",
+				"otherSent": "Die andere Seite gibt an, ihn am {date} gesendet zu haben.",
+				"otherNotSent": "Die andere Seite hat noch nicht angegeben, ihn gesendet zu haben.",
+				"mineSent": "Sie haben ihn am {date} gesendet.",
+				"address": "E-Mail-Adresse Ihres Rats",
+				"addressHint": "Sie finden sie auf der Website des Rats. Wir speichern sie nicht.",
+				"mail": "Nachricht in meinem E-Mail-Programm vorbereiten",
+				"attach": "Die Nachricht enthält die Datei nicht: Hängen Sie das PDF vor dem Senden an.",
+				"sentOn": "Gesendet am",
+				"sentOnInvalid": "Geben Sie den Tag des Versands an, spätestens heute.",
+				"save": "Ich habe ihn gesendet",
+				"saved": "Vermerkt: Wir erinnern Sie nicht mehr daran.",
+				"undo": "Ich habe ihn nicht gesendet",
+				"undone": "Der Versand ist nicht mehr vermerkt."
+			},
+			"keep": {
+				"heading": "Wie lange wir ihn aufbewahren",
+				"deleted": "Diese Vertretung wird nach dem {date} gelöscht, mit ihren Verträgen, Abrechnungen und Honorarnoten. Laden Sie die PDFs vorher herunter, oder lassen Sie sie von uns aufbewahren.",
+				"keptByYou": "Sie lassen diese Vertretung über den {date} hinaus aufbewahren, mit ihren Verträgen, Abrechnungen und Honorarnoten. Entfernen Sie das Häkchen, damit sie gelöscht werden.",
+				"keptByOther": "Die andere Seite lässt diese Vertretung über den {date} hinaus aufbewahren, mit ihren Verträgen, Abrechnungen und Honorarnoten.",
+				"tick": "Aufbewahren, bis ich es ändere",
+				"kept": "Sie werden aufbewahrt.",
+				"released": "Sie werden nach diesem Datum gelöscht, sofern die andere Seite sie nicht aufbewahrt."
+			},
+			"history": {
+				"heading": "Verlauf",
+				"line": "{date} · {party}: {event}",
+				"kind": {
+					"proposed": "Fassung {version} vorgeschlagen",
+					"completed": "Angaben ergänzt (Fassung {version})",
+					"change_requested": "Änderung der Fassung {version} erbeten",
+					"signed": "Fassung {version} unterschrieben",
+					"signed_on_paper": "Fassung {version} als auf Papier unterschrieben gemeldet",
+					"reopened": "Fassung {version} als nicht auf Papier unterschrieben gemeldet",
+					"voided": "Vertrag aufgegeben",
+					"sent_to_council": "Versand an den Rat gemeldet"
+				}
+			},
+			"errors": {
+				"STALE_REVISION": "Der Vertrag hat sich geändert, seit Sie ihn geöffnet haben. Hier ist der aktuelle Stand: Lesen Sie ihn noch einmal.",
+				"TRANSITION_REFUSED": "Das ist nicht mehr möglich. Die Seite zeigt jetzt den aktuellen Stand des Vertrags.",
+				"ENGAGEMENT_CANCELLED": "Die Vertretung ist abgesagt: Es kann nichts Neues unterschrieben werden.",
+				"CONTRACT_INCOMPLETE": "Im Vertrag fehlen Angaben. Ergänzen Sie sie zuerst.",
+				"CONTRACT_OUTDATED": "Unser Text hat sich geändert, seit dieser Vertrag vorgeschlagen wurde. Die Praxis muss ihn erneut vorschlagen.",
+				"NOT_THE_SIGNER": "Nur die im Vertrag genannte Person kann ihn unterschreiben, mit dem eigenen Konto.",
+				"SIGNER_NAME": "Der eingegebene Name ist nicht der im Vertrag.",
+				"PRACTICE_NOT_ELIGIBLE": "Die Seite der Praxis muss geprüft und online sein, um einen Vertrag vorzubereiten."
+			}
+		}
+	},
 	"Notifications": {
 		"metaTitle": "Benachrichtigungen",
 		"title": "Benachrichtigungen",
@@ -6570,6 +6891,30 @@
 			"calendar_sync_failed": {
 				"title": "Ihr Kalender antwortet nicht mehr",
 				"body": "Er konnte seit einem Tag nicht gelesen werden. Die bereits bekannten belegten Zeiten sperren Buchungen weiterhin."
+			},
+			"locum_contract_proposed": {
+				"title": "Vertrag zum Lesen und Unterschreiben",
+				"body": "Ein Vertrag für die Vertretung ab dem {date} wartet auf Sie."
+			},
+			"locum_contract_completed": {
+				"title": "Neue Fassung zum Unterschreiben",
+				"body": "Die Vertretung hat ihre Angaben im Vertrag für die Vertretung ab dem {date} ergänzt."
+			},
+			"locum_contract_change": {
+				"title": "Änderung an einem Vertrag erbeten",
+				"body": "Die Vertretung bittet um eine Änderung des Vertrags für die Vertretung ab dem {date}."
+			},
+			"locum_contract_partly_signed": {
+				"title": "Ihre Unterschrift fehlt",
+				"body": "Die andere Seite hat den Vertrag für die Vertretung ab dem {date} unterschrieben."
+			},
+			"locum_contract_signed": {
+				"title": "Vertrag unterschrieben",
+				"body": "Beide Seiten haben den Vertrag für die Vertretung ab dem {date} unterschrieben. Senden Sie ihn an Ihren Rat der Kammer (Ordre)."
+			},
+			"locum_contract_council": {
+				"title": "Vertrag an Ihren Rat senden",
+				"body": "Sie haben noch nicht angegeben, den Vertrag für die Vertretung ab dem {date} gesendet zu haben."
 			},
 			"unknown": {
 				"title": "Neue Benachrichtigung",

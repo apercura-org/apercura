@@ -856,8 +856,10 @@ physiotherapists), behind `FEATURE_LOCUM`, off by default. How it works: [docs/l
   the app, by e-mail and on devices), the availability calendar, the search for locums who agreed to
   be found, direct proposals and private favourites. Then the settlement of fees: statements, fee
   notes, yearly summary, PDF and CSV. Messages between a practice and a locum who already have an
-  application, a proposal or a replacement in common.
-- **Remaining**: licences of students allowed to replace and contracts. Countries other than France.
+  application, a proposal or a replacement in common. Behind a flag of their own
+  (`FEATURE_LOCUM_CONTRACTS`), written contracts with a simple electronic signature, and a public
+  generator ([how](docs/locum.md#contracts)).
+- **Remaining**: licences of students allowed to replace. Countries other than France.
 
 ### Scope
 
@@ -888,7 +890,8 @@ physiotherapists), behind `FEATURE_LOCUM`, off by default. How it works: [docs/l
   encryption and audit trail: it has a schema of its own, `locum`.
 - **Countries**: a mission is in its practitioner's country, France only for now; the rules for
   replacements differ by country and profession (in France, a locum contract and a declaration to
-  the Ordre). The module shows those rules; it does not handle the paperwork.
+  the Ordre). The module shows those rules and prepares the contract; each side sends it to its
+  council itself.
 
 ### Not carried over
 

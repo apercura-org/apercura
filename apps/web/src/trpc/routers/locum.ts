@@ -58,6 +58,7 @@ import {
 import { missionForLocum, missionsForYou, searchMissions } from "~/server/locum/search";
 import { createTRPCRouter } from "../init";
 import { limit, nowOf, personProcedure, practiceProcedure } from "../locum-procedures";
+import { locumContractsRouter } from "./locum-contracts";
 import { locumMessagesRouter } from "./locum-messages";
 import { locumStatementsRouter } from "./locum-statements";
 
@@ -549,4 +550,6 @@ export const locumRouter = createTRPCRouter({
 	}),
 
 	statements: locumStatementsRouter,
+
+	contracts: locumContractsRouter,
 });

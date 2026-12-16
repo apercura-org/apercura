@@ -342,6 +342,14 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
   - _Concurrency_: decisions lock the mission, the profile, then the application, and name the
     revision they were taken on; a partial unique index and an exclusion constraint on half-days
     hold whatever the code does. A conflict names dates, never the other practice.
+  - _Contracts_ (`FEATURE_LOCUM_CONTRACTS`): only the holder of the verified claim of the page named
+    in a contract signs it, with a second factor checked in the last 15 minutes and the hash of the
+    document they read; the server makes the PDF again and compares. A trigger keeps a signed
+    contract as it is, and the app's role cannot update or delete its trail. The PDFs are encrypted
+    under the platform key and served by a route to the two sides only. It is a simple signature: the
+    trail is evidence, not a presumption.
+  - _Public generator_: anonymous, behind a proof of work and 10 requests an hour per client, 64 KB
+    at most; the route stores and logs nothing it is sent.
   - _Data_: practitioners' data only, in a schema of its own that the import, read-only and jobs
     roles cannot use. Free texts are bounded, printed as text, and say that patient data is not
     allowed; nothing checks their content. Kept `LOCUM_RETENTION_MONTHS` (24) after the last day.

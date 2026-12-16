@@ -99,7 +99,7 @@ describe("patient data decryption boundary", () => {
 		expect(offenders).toEqual([]);
 	});
 
-	it("opens platform-key data (claim documents, reports, contact requests, messages) from their services only", () => {
+	it("opens platform-key data (claim documents, reports, contact requests, messages, locum contracts) from their services only", () => {
 		const offenders = files.filter((file) => {
 			if (isTest(file) || file.startsWith(PLATFORM)) return false;
 			const text = read(file);
@@ -113,6 +113,7 @@ describe("patient data decryption boundary", () => {
 					"apps/web/src/server/gdpr/service.ts",
 					"apps/web/src/server/contact-requests/service.ts",
 					"apps/web/src/server/locum/message-text.ts",
+					"apps/web/src/server/locum/contract-store.ts",
 				].includes(file)
 			);
 		});

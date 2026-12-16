@@ -270,7 +270,12 @@ function createAuth() {
 					return;
 				}
 				const current = await getSessionFromCtx(ctx);
-				if (!current || current.session.mfaVerifiedAt) {
+				// Checked again in the same session: the time moves, for what asks for a recent check
+				// (the signature of a replacement contract). Adding a passkey checks nothing again.
+				if (
+					!current ||
+					(current.session.mfaVerifiedAt && path === "/passkey/verify-registration")
+				) {
 					return;
 				}
 				await ctx.context.internalAdapter.updateSession(current.session.token, {

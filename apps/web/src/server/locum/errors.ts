@@ -52,6 +52,7 @@ export type LocumErrorCode =
 	| "NO_DAYS"
 	/** No share of the fees nor daily amount, or travel allowances without their share. */
 	| "TERMS_REQUIRED"
+	/** Nothing more is settled nor signed on a cancelled replacement. */
 	| "ENGAGEMENT_CANCELLED"
 	/** The other side's account or practice is gone: nobody could answer. */
 	| "OTHER_SIDE_LEFT"
@@ -60,7 +61,17 @@ export type LocumErrorCode =
 	/** A fee note needs an accepted statement under which the issuer is owed something. */
 	| "NOTHING_DUE"
 	/** A side closed the conversation, or has left. */
-	| "CONVERSATION_CLOSED";
+	| "CONVERSATION_CLOSED"
+	/** A party has not given its address and its council yet. */
+	| "CONTRACT_INCOMPLETE"
+	/** The wording changed since the contract was proposed: it must be proposed again. */
+	| "CONTRACT_OUTDATED"
+	/** Only the practitioner named in the contract signs it. */
+	| "NOT_THE_SIGNER"
+	/** The name typed is not the one printed. */
+	| "SIGNER_NAME"
+	/** The second factor was not checked recently enough. */
+	| "MFA_STALE";
 
 const TRPC_CODES: Record<LocumErrorCode, TRPCError["code"]> = {
 	NOT_FOUND: "NOT_FOUND",
@@ -102,6 +113,11 @@ const TRPC_CODES: Record<LocumErrorCode, TRPCError["code"]> = {
 	BILLING_REQUIRED: "PRECONDITION_FAILED",
 	NOTHING_DUE: "CONFLICT",
 	CONVERSATION_CLOSED: "CONFLICT",
+	CONTRACT_INCOMPLETE: "PRECONDITION_FAILED",
+	CONTRACT_OUTDATED: "CONFLICT",
+	NOT_THE_SIGNER: "FORBIDDEN",
+	SIGNER_NAME: "BAD_REQUEST",
+	MFA_STALE: "FORBIDDEN",
 };
 
 export class LocumError extends Error {
