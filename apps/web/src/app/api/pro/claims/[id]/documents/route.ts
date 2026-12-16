@@ -1,15 +1,20 @@
 import { z } from "zod";
 import { readForm, requireMfaSession } from "~/server/auth/route-guard";
-import { addClaimDocument, ClaimError, MAX_DOCUMENT_BYTES } from "~/server/claims/service";
+import {
+	addClaimDocument,
+	ClaimError,
+	DOCUMENT_KINDS,
+	MAX_DOCUMENT_BYTES,
+} from "~/server/claims/service";
 import { getDb } from "~/server/db";
 import { claimDocumentsEnabled } from "~/server/features";
 import { refuseCrossSite } from "~/server/http/same-origin";
 import { getStorage } from "~/server/storage";
 
-const kind = z.enum(["cps_card", "ordre_attestation"]);
+const kind = z.enum(DOCUMENT_KINDS);
 
 /**
- * Uploads a claim proof (CPS card or Ordre attestation: PDF, JPEG, PNG or
+ * Uploads a claim proof (CPS card, Ordre attestation or a structure's mandate: PDF, JPEG, PNG or
  * WebP, 10 MB at most). The bytes are encrypted with the platform key before
  * they reach object storage; the response never echoes them.
  */

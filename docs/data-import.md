@@ -690,12 +690,13 @@ needs a registered account and is not used.
 
 The import owns the registry columns and never touches practitioner data:
 `practitioner_profiles`, `practitioner_opening_hours`, `practitioner_absences`,
-`practitioner_new_patients`, `practice_sites`, `practitioner_slug_aliases`, `suppressions`,
+`practitioner_new_patients`, `practice_sites`, `structure_professionals`,
+`practitioner_slug_aliases`, `suppressions`,
 `practitioners.slug` (after creation), `claim_status`, `owner_org_id`,
 `next_free_at`, and `activities.hidden`. This is enforced by the database: the `apercura_etl` role
 has column-level `UPDATE` grants on `practitioners` and `activities` and at most
 `SELECT` on practitioner-owned tables (nothing on opening hours, absences, new
-patients and practice sites).
+patients, practice sites and the professionals of structures).
 
 ## Database roles
 

@@ -358,6 +358,7 @@ describe("get_page", () => {
 			commune: null,
 			department: null,
 			establishment: null,
+			structure: null,
 			practitioners: [
 				{
 					id: 1,

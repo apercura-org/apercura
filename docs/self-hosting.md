@@ -844,6 +844,18 @@ encrypted with `ENCRYPTION_KEYS`: without it, they cannot be sent. The scheduler
 five minutes: without it, "For you" stays empty. Alerts need `FEATURE_NOTIFICATIONS` as well. Turning the feature off again hides it at once and
 deletes nothing: the scheduler goes on deleting what reaches the end of its retention.
 
+## Pages managed by their structure
+
+Set `FEATURE_STRUCTURES=true` and recreate the app: the person in charge of a French health centre
+or maison de santé can claim its establishment page with a document, then its team edits it at
+`/pro/structures` ([what it is](./public-site.md#pages-managed-by-their-structure)). An
+administrator decides each claim in the usual queue, after calling the number of the register.
+Documents need the same encryption keys and bucket as practitioners' claims
+(`FEATURE_CLAIM_DOCUMENTS`). Turning the feature off again hides what the structures stated and
+deletes nothing. Public pages already in the [page cache](#page-cache) keep their former content
+until they are rendered again: `apercura-compose restart valkey` empties it, so that they follow at
+once.
+
 ## Practice sites
 
 Set `FEATURE_PRACTICE_SITES=true` and recreate the app: the owner of a claimed

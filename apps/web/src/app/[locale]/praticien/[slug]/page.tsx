@@ -19,6 +19,7 @@ import { PlaceCard } from "~/components/practitioner/place-card";
 import { ProfessionSection } from "~/components/practitioner/profession-section";
 import { factSourcesOf, pageSourcesOf } from "~/components/practitioner/sources";
 import { PublicPage } from "~/components/public-page";
+import { TextLink } from "~/components/text-link";
 import { Trail, type TrailItem, trailEntries } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
 import { getPathname, permanentRedirect } from "~/i18n/navigation";
@@ -66,6 +67,7 @@ import {
 } from "~/lib/structured-data";
 import { databaseAvailable } from "~/server/db";
 import { practitionerOgImageOf } from "~/server/og/practitioner-image";
+import { getStructuresOf } from "~/server/queries/establishment";
 import {
 	getMergedPractitionerSlug,
 	getPractitionerPage,
@@ -280,6 +282,11 @@ export default async function PractitionerPage({ params }: Props) {
 	// What the owner of a claimed page states about their presence: read beside the page's facts,
 	// as it changes with the day.
 	const schedule = await getPractitionerSchedule(payload);
+	// The structures the practitioner agreed to be shown by, while they manage their page.
+	const structures =
+		payload.country === "FR" && payload.claimStatus === "claimed"
+			? await getStructuresOf(payload.id)
+			: [];
 	const ownerStatesHours = (practiceKind: string) =>
 		claimed && payload.profile !== null && statesHours(practiceKind);
 	// The stamp's ink: outlined while unclaimed, hatched while a claim is checked, solid once verified.
@@ -530,6 +537,27 @@ export default async function PractitionerPage({ params }: Props) {
 										columns={3}
 									/>
 								</div>
+							) : null}
+							{structures.length > 0 ? (
+								<p className="text-body text-ink">
+									{t("structures")}{" "}
+									{structures.map((structure, index) => (
+										<span key={structure.id}>
+											{index > 0 ? ", " : null}
+											<TextLink
+												href={getPathname({
+													href: {
+														pathname: "/etablissement/[slug]",
+														params: { slug: structure.slug },
+													},
+													locale,
+												})}
+											>
+												{structure.name}
+											</TextLink>
+										</span>
+									))}
+								</p>
 							) : null}
 						</section>
 						{/* A pharmacy on a rota: its duties over the coming week (Cyprus). */}

@@ -124,6 +124,7 @@ describe.skipIf(!url)("minimisation of removed practitioners (database)", async 
 			"practitioner_absences",
 			"practitioner_new_patients",
 			"practice_sites",
+			"structure_professionals",
 			"practitioner_slug_aliases",
 			"practitioner_pages",
 			"search_docs",
@@ -147,6 +148,7 @@ describe.skipIf(!url)("minimisation of removed practitioners (database)", async 
 		practitioner_absences: 0,
 		practitioner_new_patients: 0,
 		practice_sites: 0,
+		structure_professionals: 0,
 		practitioner_slug_aliases: 0,
 		practitioner_pages: 0,
 		search_docs: 0,
@@ -222,6 +224,13 @@ describe.skipIf(!url)("minimisation of removed practitioners (database)", async 
 		await sql`
 			INSERT INTO directory.practice_sites (practitioner_id, organization_id, user_id, slug, legal_name)
 			VALUES (${page.id}, ${orgId}, ${users.claimant}, ${ids("site")}, 'Camille Exemple')
+		`;
+		// A structure presents them (any other page stands for it: only the link matters here).
+		const structure = await practitioner();
+		await sql`
+			INSERT INTO directory.structure_professionals (structure_id, practitioner_id, status,
+				answered_at)
+			VALUES (${structure.id}, ${page.id}, 'accepted', now())
 		`;
 		const claimId = ids("claim");
 		await sql`

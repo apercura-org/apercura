@@ -32,6 +32,8 @@ export const PRO_MESSAGES = {
 		"Notifications.topics",
 	],
 	team: ["Team", "Agenda.common", "auth.roles"],
+	structures: ["Structures", "Agenda.common"],
+	structurePage: ["Structures", "Editor", "Profile", "Agenda.common"],
 	locum: ["Locum", "Agenda.common"],
 	adminClaim: ["Admin.claim"],
 	adminReports: ["Admin.reports"],

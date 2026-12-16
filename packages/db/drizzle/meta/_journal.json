@@ -484,6 +484,13 @@
       "when": 1798061150000,
       "tag": "0068_calendar_sync",
       "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1798061250000,
+      "tag": "0069_structures",
+      "breakpoints": true
     }
   ]
 }

@@ -45,6 +45,7 @@ async function Home({ locale }: { locale: Locale }) {
 	const t = await getTranslations({ locale, namespace: "auth.app" });
 	const tRoles = await getTranslations({ locale, namespace: "auth.roles" });
 	const tClaim = await getTranslations({ locale, namespace: "Claim" });
+	const tTeam = await getTranslations({ locale, namespace: "Team" });
 	const labels = await getTaxonomyLabels(locale);
 	const memberships = await caller.account.memberships();
 	const invitations = await caller.team.mine();
@@ -52,9 +53,17 @@ async function Home({ locale }: { locale: Locale }) {
 	const liveClaims = claims.filter(
 		(claim) => claim.status === "open" || claim.status === "in_review",
 	);
-	const ownedPage = claims.find((claim) => claim.status === "verified" && claim.ownerOrgId);
+	const { pages, practice, structures } = await getProContext(access.session.user.id);
+	const isStructure = (organizationId: string | null) =>
+		structures.some((structure) => structure.organizationId === organizationId);
+	const verified = claims.filter((claim) => claim.status === "verified" && claim.ownerOrgId);
+	const ownedPage = verified.find((claim) => !isStructure(claim.ownerOrgId));
+	const ownedPages = [
+		...(ownedPage ? [ownedPage] : []),
+		...verified.filter((claim) => isStructure(claim.ownerOrgId)),
+	];
 	// The page this person may edit (owner or practitioner of its practice): its statistics.
-	const editable = (await getProContext(access.session.user.id)).pages[0];
+	const editable = pages[0];
 	const stats = editable
 		? await caller.stats.page({ organizationId: editable.organizationId }).catch(() => null)
 		: null;
@@ -85,7 +94,11 @@ async function Home({ locale }: { locale: Locale }) {
 											.split(",")
 											.map((role) => role.trim())
 											.filter(isRole)
-											.map((role) => tRoles(role))
+											.map((role) =>
+												role !== "owner" && isStructure(item.organizationId)
+													? tTeam("structure.manager")
+													: tRoles(role),
+											)
 											.join(", ")}
 									</DataTableCell>
 								</DataTableRow>
@@ -104,7 +117,7 @@ async function Home({ locale }: { locale: Locale }) {
 					/>
 				)}
 			</section>
-			{ownedPage || liveClaims.length > 0 ? (
+			{ownedPages.length > 0 || liveClaims.length > 0 ? (
 				<section aria-labelledby="home-claims" className="flex flex-col gap-5">
 					<h2 id="home-claims" className="type-title text-ink">
 						{t("claimsHeading")}
@@ -118,7 +131,7 @@ async function Home({ locale }: { locale: Locale }) {
 							</DataTableHeaderCell>
 						</DataTableHeader>
 						<DataTableBody>
-							{[...(ownedPage ? [ownedPage] : []), ...liveClaims].map((claim) => (
+							{[...ownedPages, ...liveClaims].map((claim) => (
 								<DataTableRow key={claim.id}>
 									<DataTableCell>
 										{labels.personName({
@@ -136,7 +149,17 @@ async function Home({ locale }: { locale: Locale }) {
 									</DataTableCell>
 									<DataTableCell align="end">
 										{claim.status === "verified" ? (
-											<Link href={PRO_ROUTES.pageEditor} className="link">
+											<Link
+												href={
+													claim.ownerOrgId && isStructure(claim.ownerOrgId)
+														? {
+																pathname: "/pro/structures/[id]",
+																params: { id: claim.ownerOrgId },
+															}
+														: PRO_ROUTES.pageEditor
+												}
+												className="link"
+											>
 												{t("editPage")}
 											</Link>
 										) : (
@@ -201,7 +224,7 @@ async function Home({ locale }: { locale: Locale }) {
 					</ul>
 				</section>
 			) : null}
-			{memberships.length > 0 ? (
+			{practice ? (
 				<section aria-labelledby="home-agenda" className="flex max-w-[65ch] flex-col gap-3">
 					<h2 id="home-agenda" className="type-title text-ink">
 						{t("agendaHeading")}

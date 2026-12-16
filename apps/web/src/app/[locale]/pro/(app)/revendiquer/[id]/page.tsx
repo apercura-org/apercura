@@ -53,7 +53,11 @@ async function Workspace({
 			messages={PRO_MESSAGES.claim}
 			current={PRO_ROUTES.claimStart}
 			title={t("workspace.title", { name })}
-			lead={t(`workspace.lead.${data.claim.status as "open"}`)}
+			lead={
+				data.isStructure && data.claim.status === "open"
+					? t("structure.workspaceLead")
+					: t(`workspace.lead.${data.claim.status as "open"}`)
+			}
 		>
 			<ClaimWorkspace data={data} pscOutcome={psc} locale={locale} />
 		</ProShell>

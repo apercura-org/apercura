@@ -160,7 +160,11 @@ export function ActionStatus({
 	className?: string;
 }) {
 	return (
-		<div aria-live="polite" aria-atomic="true" className={cn("min-h-[3.75rem]", className)}>
+		<div
+			aria-live="polite"
+			aria-atomic="true"
+			className={cn("min-h-[3.75rem] break-words", className)}
+		>
 			{result ? (
 				<Notice tone={result.tone} role="none">
 					{result.text}

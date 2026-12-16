@@ -68,6 +68,7 @@ const ETL_FORBIDDEN = [
 	"directory.practitioner_absences",
 	"directory.practitioner_new_patients",
 	"directory.practice_sites",
+	"directory.structure_professionals",
 	"directory.storage_deletions",
 	"directory.landing_refresh_requests",
 	"directory.platform_audit_events",

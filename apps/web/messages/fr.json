@@ -963,7 +963,8 @@
 			"bbskPharmacyNote": "The pharmacy’s number in the Banská Bystrica region’s register of human pharmacy (eVÚC).",
 			"ttskPharmacyNote": "The pharmacy’s number in the Trnava region’s register of human pharmacy (eVÚC), as of December 2024.",
 			"ttskFacilityNote": "The facility’s number in the Trnava region’s register of health facilities (eVÚC), as of August 2023."
-		}
+		},
+		"structures": "Présenté par :"
 	},
 	"Institutional": {
 		"toBeCompleted": "À compléter",
@@ -2121,7 +2122,16 @@
 		"otherProfessions": "Autres professions",
 		"source": "Annuaire Santé (ANS) et FINESS+",
 		"sourceFiness": "FINESS+ (ministère de la Santé)",
-		"sourceFinessAmeli": "FINESS+ (ministère de la Santé) et annuaire santé de l’Assurance Maladie"
+		"sourceFinessAmeli": "FINESS+ (ministère de la Santé) et annuaire santé de l’Assurance Maladie",
+		"structure": {
+			"stated": "Déclaré par la structure",
+			"statedOn": "Déclaré par la structure, modifié pour la dernière fois le {date}.",
+			"professionalsHeading": "Les professionnels que la structure présente",
+			"professionalsIntro": "Chacun a accepté de figurer ici. Les rendez-vous se prennent sur sa propre page.",
+			"book": "Prendre rendez-vous",
+			"managed": "Cette page est gérée par la structure : un administrateur a vérifié qui en est responsable.",
+			"claim": "Vous êtes responsable de cette structure ? <link>Gérez sa page</link>"
+		}
 	},
 	"SearchForm": {
 		"specialties": "Spécialités",
@@ -3673,7 +3683,8 @@
 				"hasTeam": "Choisissez ce que devient chaque cabinet qui a une équipe.",
 				"lastAdmin": "Vous êtes le dernier administrateur de la plateforme : désignez-en un autre d’abord.",
 				"failed": "Le compte n’a pas pu être supprimé. Réessayez dans un instant.",
-				"delete": "Supprimer mon compte"
+				"delete": "Supprimer mon compte",
+				"structureEffect": "Une structure que vous transmettez garde sa page. Une structure fermée revient aux informations du registre."
 			}
 		},
 		"app": {
@@ -3697,7 +3708,8 @@
 				"stats": "Statistiques",
 				"share": "Partager",
 				"adminContacts": "Demandes de contact",
-				"adminSection": "Administration"
+				"adminSection": "Administration",
+				"structures": "Structures"
 			},
 			"practicesHeading": "Vos cabinets",
 			"columns": {
@@ -3875,6 +3887,51 @@
 				"Leurs coordonnées, chiffrées, se lisent dans la file d’attente de l’espace praticien."
 			],
 			"action": "Ouvrir les demandes"
+		},
+		"structureVerified": {
+			"subject": "La page de votre structure est vérifiée",
+			"title": "La page de votre structure est vérifiée",
+			"body": [
+				"Bonjour {name},",
+				"Vous gérez désormais la page de votre structure. Vous pouvez y indiquer ses horaires, ses fermetures, ses coordonnées et son accès, inviter votre équipe et présenter les professionnels qui l’acceptent."
+			],
+			"action": "Ouvrir la page"
+		},
+		"structureSuperseded": {
+			"subject": "Votre accès à la page d’une structure a été retiré",
+			"title": "Votre accès à la page d’une structure a été retiré",
+			"body": [
+				"Bonjour {name},",
+				"Une autre personne a prouvé qu’elle est responsable d’une structure dont votre compte gérait la page. Vous et l’équipe que vous aviez invitée n’y avez plus accès. Votre compte reste ouvert.",
+				"S’il s’agit d’une erreur, vous pouvez de nouveau revendiquer la page depuis votre espace."
+			]
+		},
+		"structureInvitation": {
+			"subject": "{structure} souhaite vous présenter sur sa page",
+			"title": "{structure} souhaite vous présenter sur sa page",
+			"body": [
+				"Bonjour {name},",
+				"{structure} demande à afficher votre nom sur sa page Apercura, avec un lien vers la vôtre. Rien ne s’affiche sans votre accord, et vous pouvez vous retirer quand vous le souhaitez.",
+				"La structure ne peut pas modifier votre page, et ne voit ni votre agenda ni vos statistiques."
+			],
+			"action": "Répondre à l’invitation",
+			"notes": [
+				"Vous n’y exercez pas ? Refusez, ou ignorez cet e-mail : rien ne s’affiche sans vous."
+			]
+		},
+		"structureTeamInvitation": {
+			"subject": "{inviter} vous invite à gérer la page de {practice}",
+			"title": "Gérer la page de {practice}",
+			"body": [
+				"Bonjour,",
+				"{inviter} vous invite à tenir à jour la page Apercura de {practice} : sa présentation, ses horaires et ses coordonnées.",
+				"Pour accepter, connectez-vous ou créez votre compte avec cette adresse e-mail, puis configurez un second facteur (application d’authentification ou clé d’accès) : il protège la page."
+			],
+			"action": "Répondre à l’invitation",
+			"notes": [
+				"Cette invitation est valable 48 heures.",
+				"Vous ne l’attendiez pas ? Ignorez cet e-mail : rien ne se passe sans vous."
+			]
 		}
 	},
 	"Profile": {
@@ -4042,7 +4099,8 @@
 		"documents": {
 			"kind": {
 				"cps_card": "Carte CPS",
-				"ordre_attestation": "Attestation d’inscription à l’Ordre"
+				"ordre_attestation": "Attestation d’inscription à l’Ordre",
+				"structure_mandate": "Document désignant la personne responsable, ou son mandat"
 			},
 			"kindLabel": "Type de justificatif",
 			"add": "Choisir un fichier",
@@ -4139,7 +4197,29 @@
 			"SK-TTSK": "Numéro de l’établissement (région de Trnava, eVÚC)",
 			"SK-TTSK-LEK": "Numéro de la pharmacie (région de Trnava, eVÚC)",
 			"IS-UTIBU": "Apercura key of an Icelandic pharmacy branch",
-			"IS-LAEKNASTOD": "Apercura key of an Icelandic medical centre"
+			"IS-LAEKNASTOD": "Apercura key of an Icelandic medical centre",
+			"FR-FINESS": "Numéro FINESS"
+		},
+		"structure": {
+			"title": "Revendiquer la page d’une structure",
+			"lead": "Pour la personne responsable d’un centre ou d’une maison de santé, ou une personne qu’elle mandate. Une revendication vise un numéro FINESS.",
+			"confirm": "Je suis responsable de cette structure : revendiquer la page",
+			"contestBody": "Si vous en êtes désormais responsable, vous pouvez quand même revendiquer la page : un administrateur examine le cas. Si la page change de mains, l’équipe actuelle n’y a plus accès.",
+			"unavailableTitle": "Cette page ne peut pas être revendiquée pour le moment",
+			"noPhone": "Nous appelons chaque structure au numéro du registre national avant de lui confier sa page, et le registre n’en a pas pour celle-ci. Dès qu’il en aura un, vous pourrez revendiquer la page ici.",
+			"noDocuments": "Ce site n’accepte pas de justificatifs pour le moment.",
+			"notFound": "Aucun centre ni aucune maison de santé de l’annuaire ne porte ce numéro FINESS.",
+			"invalidFiness": "Ce numéro FINESS n’est pas valide : il compte 9 caractères.",
+			"howHeading": "Comment nous vérifions que vous êtes responsable",
+			"documentSummary": "Un document qui vous désigne comme responsable, ou le mandat de cette personne, puis un appel au numéro de la structure dans le registre. Examiné sous 48 heures, jours ouvrés.",
+			"workspaceLead": "Prouvez que vous êtes responsable de cette structure avec un document et un appel.",
+			"documentLead": "Envoyez un document qui vous désigne comme responsable de la structure (ses statuts, par exemple), ou un mandat signé par cette personne. Il est chiffré avant d’être stocké, et supprimé 30 jours après la décision.",
+			"phoneLead": "Pendant l’examen, un membre de notre équipe appelle la structure au {phone}, le numéro du registre (jamais un numéro que vous nous donnez). La personne qui répond lit le code affiché ici.",
+			"phoneHint": "Affichez-le quand vous êtes sur place, ou donnez-le à la personne qui répond au téléphone. En demander un nouveau annule le précédent.",
+			"reviewLead": "Un administrateur vérifie votre document et appelle la structure. Vous recevez la réponse par e-mail sous 48 heures, jours ouvrés.",
+			"reviewBody": "Gardez votre code de rappel sous la main : nous appelons la structure au numéro du registre.",
+			"contestReview": "Cette page a déjà un titulaire vérifié : un administrateur tranche, avec votre document et l’appel à la structure.",
+			"continue": "Ouvrir la structure"
 		}
 	},
 	"Onboarding": {
@@ -4666,7 +4746,8 @@
 			"reasonHint": "Dites simplement ce qui manque ou ne va pas.",
 			"decisionFailed": "La décision n’a pas pu être enregistrée. Rechargez la page et réessayez.",
 			"approveAction": "Approuver",
-			"rejectAction": "Refuser"
+			"rejectAction": "Refuser",
+			"contestStructure": "Accepter donne la page à ce compte : l’équipe actuelle n’y a plus accès. Ses comptes ne sont pas gelés, et le contenu de la page est conservé."
 		},
 		"reports": {
 			"metaTitle": "Signalements · Administration · Apercura",
@@ -5361,6 +5442,13 @@
 			"cancelled": "Invitation retirée.",
 			"resend": "Renvoyer",
 			"resendLabel": "Renvoyer l’invitation à {email}"
+		},
+		"structure": {
+			"manager": "Gestionnaire de la page",
+			"lead": "Les personnes qui tiennent à jour la page de la structure. Chacune se connecte avec son propre compte et un second facteur.",
+			"ownerCan": "Tout : la page, les horaires, l’équipe, les professionnels présentés, la transmission de la page.",
+			"managerCan": "La page, les horaires et les fermetures. Ni l’équipe, ni les professionnels présentés.",
+			"removeBody": "Cette personne ne pourra plus modifier la page de la structure, dès maintenant. Vous pourrez l’inviter de nouveau."
 		}
 	},
 	"Locum": {
@@ -6484,6 +6572,22 @@
 			"unknown": {
 				"title": "Nouvelle notification",
 				"body": "Ouvrez-la pour voir de quoi il s’agit."
+			},
+			"structure_invitation": {
+				"title": "Une structure souhaite vous présenter",
+				"body": "{structure} souhaite afficher votre nom sur sa page. Acceptez ou refusez."
+			},
+			"structure_link_accepted": {
+				"title": "Invitation acceptée",
+				"body": "{name} figure désormais sur la page de votre structure."
+			},
+			"structure_link_ended": {
+				"title": "Une présentation a pris fin",
+				"body": "{name} : vous n’êtes plus affichés sur la page l’un de l’autre."
+			},
+			"structure_handed_over": {
+				"title": "Une structure vous est confiée",
+				"body": "Vous êtes désormais responsable de la page de {structure}."
 			}
 		},
 		"email": {
@@ -6509,6 +6613,7 @@
 	"Invitation": {
 		"metaTitle": "Invitation",
 		"title": "Rejoindre un cabinet",
+		"structureTitle": "Rejoindre une équipe",
 		"open": {
 			"lead": "{inviter} vous invite à rejoindre {practice} en tant que {role}.",
 			"practitioner": "Page de {name}.",
@@ -6520,7 +6625,8 @@
 		"accepted": {
 			"title": "Vous faites partie de l’équipe",
 			"body": "Vous avez rejoint {practice}.",
-			"action": "Ouvrir l’agenda"
+			"action": "Ouvrir l’agenda",
+			"structureAction": "Ouvrir la structure"
 		},
 		"declined": "Invitation refusée. Rien ne change.",
 		"other_address": {
@@ -17778,6 +17884,105 @@
 				"doctorStock": "Lorsqu’aucune pharmacie n’est ouverte dans le secteur, une pharmacie peut confier des médicaments à un médecin, qui les délivre en dehors des horaires d’ouverture.",
 				"laeknavaktin": "Dans la région de la capitale, Læknavaktin, le service de médecine générale de garde, est ouvert en semaine de 17 h à 22 h et le week-end et les jours fériés de 9 h à 22 h ; les visites à domicile se demandent au 1700 et se terminent avant 23 h 30."
 			}
+		}
+	},
+	"Structures": {
+		"metaTitle": "Structures · Apercura",
+		"title": "Structures",
+		"lead": "Un centre ou une maison de santé peut gérer sa propre page : ses horaires, ses coordonnées et les professionnels qu’elle présente.",
+		"viewPublic": "Voir la page publique",
+		"mine": "Les structures que vous gérez",
+		"scheduleLead": "La semaine habituelle et les fermetures de la structure, telles que sa page publique les affiche.",
+		"tabs": {
+			"label": "Pages de {name}",
+			"page": "Page",
+			"schedule": "Horaires et fermetures",
+			"professionals": "Professionnels",
+			"team": "Équipe"
+		},
+		"claim": {
+			"heading": "Revendiquer la page d’une structure",
+			"lead": "Pour la personne responsable d’un centre ou d’une maison de santé en France, ou une personne qu’elle mandate.",
+			"finess": "Numéro FINESS",
+			"finessHint": "9 caractères, imprimés sur la page de la structure. Vous pouvez aussi coller l’adresse de cette page.",
+			"submit": "Trouver la structure"
+		},
+		"answers": {
+			"heading": "Les structures qui vous présentent",
+			"lead": "Une structure n’affiche votre nom, avec un lien vers votre page, qu’une fois que vous avez accepté, et vous pouvez vous retirer quand vous le souhaitez. Elle ne peut pas modifier votre page, et ne voit ni votre agenda ni vos statistiques.",
+			"empty": "Aucune structure ne vous a invité.",
+			"pending": "Vous a invité le {date}",
+			"accepted": "Affichée sur votre page, et vous sur la sienne",
+			"accept": "Accepter",
+			"acceptLabel": "Accepter l’invitation de {name}",
+			"decline": "Refuser",
+			"declineLabel": "Refuser l’invitation de {name}",
+			"leave": "Se retirer",
+			"leaveLabel": "Se retirer de {name}",
+			"done": {
+				"accepted": "{name} affiche désormais votre nom, et votre page la mentionne.",
+				"declined": "Invitation de {name} refusée. Rien ne s’affiche.",
+				"left": "{name} n’affiche plus votre nom."
+			}
+		},
+		"editor": {
+			"lead": "Ce que la structure déclare sur elle-même. Son nom et son adresse viennent du registre national.",
+			"presentationLead": "Des faits seulement : ce que la structure propose, et à qui. Ni publicité, ni témoignages, ni comparaisons.",
+			"phone": "Téléphone",
+			"phoneHint": "Affiché à la place du numéro du registre, {phone}. Laissez vide pour garder celui du registre.",
+			"phoneHintNoRegister": "Le registre n’a pas de numéro à afficher pour la structure.",
+			"showPhone": "Afficher un numéro de téléphone sur la page",
+			"websiteHint": "Le site de la structure, commençant par https://",
+			"gone": "Le registre national ne recense plus cette structure : sa page publique n’est donc plus affichée. Ce que vous avez déclaré est conservé, et la page revient si le registre la recense de nouveau."
+		},
+		"professionals": {
+			"lead": "Présentez les praticiens qui exercent ici. Chacun accepte ou refuse, et peut se retirer à tout moment.",
+			"inviteHeading": "Inviter un praticien",
+			"reference": "Numéro RPPS ou adresse de la page",
+			"referenceHint": "Sa page doit déjà être revendiquée : il répond depuis son propre espace.",
+			"invite": "Envoyer l’invitation",
+			"invited": "Invitation envoyée.",
+			"rateLimited": "Trop d’invitations aujourd’hui. Réessayez demain.",
+			"listHeading": "Praticiens invités ou présentés",
+			"empty": "Personne pour l’instant.",
+			"status": {
+				"pending": "Invitation du {date}, sans réponse",
+				"accepted": "Présentation depuis le {date}",
+				"declined": "Refus ou retrait le {date}"
+			},
+			"withdraw": "Annuler",
+			"withdrawLabel": "Annuler l’invitation de {name}",
+			"withdrawn": "Invitation de {name} annulée.",
+			"remove": "Retirer",
+			"removeLabel": "Retirer {name} de la page",
+			"removed": "{name} ne figure plus sur la page.",
+			"errors": {
+				"NOT_FOUND": "Aucune page de praticien ne correspond à ce numéro ou à cette adresse.",
+				"NOT_CLAIMED": "Personne ne gère encore la page de ce praticien : il doit la revendiquer avant de pouvoir répondre.",
+				"ALREADY_INVITED": "Ce praticien est déjà invité et n’a pas encore répondu.",
+				"ALREADY_LINKED": "Ce praticien figure déjà sur la page.",
+				"DECLINED": "Ce praticien a refusé ou s’est retiré récemment : vous pourrez l’inviter de nouveau 90 jours après sa réponse.",
+				"TOO_MANY": "La structure a atteint le nombre de praticiens qu’elle peut inviter."
+			}
+		},
+		"ownership": {
+			"heading": "Qui est responsable",
+			"transferHeading": "Transmettre la page",
+			"transferLead": "La personne que vous choisissez devient responsable. Vous restez dans l’équipe comme gestionnaire de la page, et tout le contenu de la page est conservé.",
+			"transferAlone": "Pour transmettre la page, invitez d’abord dans l’équipe la prochaine personne responsable.",
+			"transferTo": "Nouvelle personne responsable",
+			"member": "{name} ({email})",
+			"transfer": "Transmettre la page",
+			"transferTitle": "Transmettre {name} à {member} ?",
+			"transferBody": "Vous ne gérerez plus l’équipe ni les professionnels, et seule la nouvelle personne responsable pourra vous rendre la page.",
+			"transferConfirm": "Transmettre",
+			"closeHeading": "Ne plus gérer cette page",
+			"closeLead": "L’équipe perd l’accès aussitôt, et tout ce que la structure a déclaré est supprimé. La page reste, avec les informations du registre.",
+			"close": "Ne plus gérer cette page",
+			"closeTitle": "Ne plus gérer la page de {name} ?",
+			"closeBody": "La présentation, les horaires, les fermetures, les coordonnées et les professionnels présentés sont supprimés définitivement. Pour gérer de nouveau la page, il faudra la revendiquer à nouveau.",
+			"closeConfirm": "Supprimer et arrêter",
+			"cancel": "Annuler"
 		}
 	}
 }

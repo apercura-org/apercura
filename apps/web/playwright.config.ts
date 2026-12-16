@@ -26,10 +26,10 @@ import { E2E_PRACTICE_SITE_ENV } from "./e2e/practice-site-env";
  * Booking (`booking.spec.ts`, `manage.spec.ts`) needs the synthetic fixtures too
  * (`bun run etl:fr --source-dir packages/etl/fixtures/fr --offline`): the global
  * setup opens agendas for four fictitious practitioners (`e2e/booking-seed.ts`).
- * That server runs without the notifications, the practice sites and the waiting list, as by
- * default: `notifications.spec.ts`, `practice-site.spec.ts` and `waitlist.spec.ts` have a second
- * one, of the same build, where they are on (`e2e/notifications-env.ts`,
- * `e2e/practice-site-env.ts`).
+ * That server runs without the notifications, the practice sites, the waiting list and the pages
+ * managed by their structure, as by default: `notifications.spec.ts`, `practice-site.spec.ts`,
+ * `waitlist.spec.ts` and `structures.spec.ts` have a second one, of the same build, where they are
+ * on (`e2e/notifications-env.ts`, `e2e/practice-site-env.ts`).
  * E2E_PORT moves the servers (production on it, development and the second one on the next two).
  * `--shard=i/N` runs a share of the tests, the sitemap's parts dealt across the shards
  * (e2e/shard-reporter.ts): CI runs the shards in parallel, each with its own database (#191).

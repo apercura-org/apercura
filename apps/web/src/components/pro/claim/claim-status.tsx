@@ -45,8 +45,11 @@ export function ClaimStatus({ data }: { data: ClaimData }) {
 						</p>
 					) : null}
 					<div>
-						<Link href={PRO_ROUTES.onboarding} className={buttonClass("stamp")}>
-							{t("status.continue")}
+						<Link
+							href={data.isStructure ? PRO_ROUTES.structures : PRO_ROUTES.onboarding}
+							className={buttonClass("stamp")}
+						>
+							{t(data.isStructure ? "structure.continue" : "status.continue")}
 						</Link>
 					</div>
 				</div>
@@ -56,7 +59,9 @@ export function ClaimStatus({ data }: { data: ClaimData }) {
 	if (claim.status === "in_review") {
 		return (
 			<Notice tone="info" title={t("status.in_review")} role="status">
-				{claim.contest ? t("status.contestReview") : t("status.reviewBody")}
+				{data.isStructure
+					? t(claim.contest ? "structure.contestReview" : "structure.reviewBody")
+					: t(claim.contest ? "status.contestReview" : "status.reviewBody")}
 			</Notice>
 		);
 	}
@@ -72,7 +77,7 @@ export function ClaimStatus({ data }: { data: ClaimData }) {
 	}
 	return claim.contest ? (
 		<Notice tone="info" title={t("status.contestTitle")} role="none">
-			{t("status.contestBody")}
+			{t(data.isStructure ? "structure.contestReview" : "status.contestBody")}
 		</Notice>
 	) : null;
 }

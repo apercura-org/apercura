@@ -180,6 +180,20 @@ export function isFrEstablishmentProfession(
 	return Boolean(code && Object.hasOwn(FR_ESTABLISHMENT_KINDS, code));
 }
 
+/**
+ * The establishments a person in charge may claim and manage: the health centres and the maisons de
+ * santé, where practitioners work together. The other kinds keep their register's facts only.
+ */
+export const FR_STRUCTURE_PROFESSIONS = [
+	"FR_HEALTH_CENTRE",
+	"FR_MULTIPROFESSIONAL_PRACTICE",
+] as const satisfies readonly FrEstablishmentProfession[];
+
+/** True for the profession of an establishment its own team may manage. */
+export function isFrStructureProfession(code: string | null | undefined): boolean {
+	return (FR_STRUCTURE_PROFESSIONS as readonly (string | null | undefined)[]).includes(code);
+}
+
 /** The schema.org type of an establishment's page (`FR_PHARMACY` → `Pharmacy`), or null. */
 export function frEstablishmentSchemaTypeOf(
 	code: string | null | undefined,

@@ -16,6 +16,18 @@ describe("return after sign-in", () => {
 		expect(serializeReturnTo(claim as NonNullable<typeof claim>)).toBe(`/pro/revendiquer/${id}`);
 	});
 
+	it("accepts the claim of one establishment, by its FINESS number", () => {
+		const target = parseReturnTo("/pro/revendiquer?finess=759999106");
+		expect(target).toEqual({ pathname: "/pro/revendiquer", query: { finess: "759999106" } });
+		expect(serializeReturnTo(target as NonNullable<typeof target>)).toBe(
+			"/pro/revendiquer?finess=759999106",
+		);
+		expect(parseReturnTo("/pro/revendiquer?finess=2A0000001")).not.toBeNull();
+		for (const value of ["75999910", "centre-759999106", "759999106&rpps=19999990047"]) {
+			expect(parseReturnTo(`/pro/revendiquer?finess=${value}`)).toBeNull();
+		}
+	});
+
 	it("accepts one team invitation, so an invited person comes back after signing up", () => {
 		const id = "0b6f6f5e-4d1c-4c55-9a57-3a2f7d8e9c10";
 		const target = parseReturnTo(`/pro/invitation/${id}`);

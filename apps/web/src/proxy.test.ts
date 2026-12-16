@@ -145,3 +145,18 @@ describe("the 404s decided here", () => {
 		}
 	});
 });
+
+describe("the pages of establishments managed by their structure", () => {
+	afterEach(() => vi.unstubAllEnvs());
+
+	it("exist in France with the feature on, and nowhere else", async () => {
+		const at = async (pathname: string) =>
+			rewritten(await ask("apercura.example.org", pathname))?.endsWith("/-") ?? false;
+		const page = "/pro/structures/3f0c1a52-0000-4000-8000-000000000000/horaires";
+		expect(await at("/fr/pro/structures")).toBe(true);
+		vi.stubEnv("FEATURE_STRUCTURES", "true");
+		expect(await at("/fr/pro/structures")).toBe(false);
+		expect(await at(`/fr${page}`)).toBe(false);
+		expect(await at(`/be-fr${page}`)).toBe(true);
+	});
+});

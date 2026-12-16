@@ -82,6 +82,8 @@ describe("the sentences of a notification", () => {
 				{ count: 3 },
 				replacement,
 				{ sender: "Camille Exemple" },
+				{ structure: "Camille Exemple" },
+				{ name: "Camille Exemple" },
 			].find(
 				(candidate) =>
 					NOTIFICATION_KINDS[kind as NotificationKind].params.safeParse(candidate).success,

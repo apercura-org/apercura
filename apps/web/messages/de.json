@@ -963,7 +963,8 @@
 			"bbskPharmacyNote": "The pharmacy’s number in the Banská Bystrica region’s register of human pharmacy (eVÚC).",
 			"ttskPharmacyNote": "The pharmacy’s number in the Trnava region’s register of human pharmacy (eVÚC), as of December 2024.",
 			"ttskFacilityNote": "The facility’s number in the Trnava region’s register of health facilities (eVÚC), as of August 2023."
-		}
+		},
+		"structures": "Vorgestellt von:"
 	},
 	"Institutional": {
 		"toBeCompleted": "Noch zu ergänzen",
@@ -2123,7 +2124,16 @@
 		"otherProfessions": "Weitere Berufe",
 		"source": "Annuaire Santé (ANS) und FINESS+",
 		"sourceFiness": "FINESS+ (französisches Gesundheitsministerium)",
-		"sourceFinessAmeli": "FINESS+ (französisches Gesundheitsministerium) und das Gesundheitsverzeichnis der Assurance Maladie"
+		"sourceFinessAmeli": "FINESS+ (französisches Gesundheitsministerium) und das Gesundheitsverzeichnis der Assurance Maladie",
+		"structure": {
+			"stated": "Angabe der Einrichtung",
+			"statedOn": "Angaben der Einrichtung, zuletzt geändert am {date}.",
+			"professionalsHeading": "Die Fachkräfte, die die Einrichtung vorstellt",
+			"professionalsIntro": "Alle haben zugestimmt, hier zu erscheinen. Termine werden auf ihrer eigenen Seite gebucht.",
+			"book": "Termin buchen",
+			"managed": "Diese Seite wird von der Einrichtung verwaltet: Ein Administrator hat geprüft, wer für sie verantwortlich ist.",
+			"claim": "Sind Sie für diese Einrichtung verantwortlich? <link>Verwalten Sie ihre Seite</link>"
+		}
 	},
 	"SearchForm": {
 		"specialties": "Fachgebiete",
@@ -3675,7 +3685,8 @@
 				"hasTeam": "Wählen Sie, was mit jeder Praxis mit Team geschieht.",
 				"lastAdmin": "Sie sind der letzte Plattform-Administrator: Ernennen Sie zuerst einen weiteren.",
 				"failed": "Das Konto konnte nicht gelöscht werden. Versuchen Sie es gleich noch einmal.",
-				"delete": "Mein Konto löschen"
+				"delete": "Mein Konto löschen",
+				"structureEffect": "Eine Einrichtung, die Sie übergeben, behält ihre Seite. Wird sie geschlossen, zeigt ihre Seite wieder nur die Angaben des Registers."
 			}
 		},
 		"app": {
@@ -3699,7 +3710,8 @@
 				"stats": "Statistiken",
 				"share": "Teilen",
 				"adminContacts": "Kontaktanfragen",
-				"adminSection": "Verwaltung"
+				"adminSection": "Verwaltung",
+				"structures": "Einrichtungen"
 			},
 			"practicesHeading": "Ihre Praxen",
 			"columns": {
@@ -3877,6 +3889,51 @@
 				"Ihre verschlüsselten Kontaktdaten lassen sich in der Warteschlange des Bereichs für Gesundheitsfachkräfte lesen."
 			],
 			"action": "Anfragen öffnen"
+		},
+		"structureVerified": {
+			"subject": "Die Seite Ihrer Einrichtung ist verifiziert",
+			"title": "Die Seite Ihrer Einrichtung ist verifiziert",
+			"body": [
+				"Guten Tag {name},",
+				"Sie verwalten jetzt die Seite Ihrer Einrichtung. Sie können Öffnungszeiten, Schließungen, Kontaktdaten und Zugang angeben, Ihr Team einladen und die Fachkräfte vorstellen, die zustimmen."
+			],
+			"action": "Seite öffnen"
+		},
+		"structureSuperseded": {
+			"subject": "Ihr Zugang zur Seite einer Einrichtung wurde entzogen",
+			"title": "Ihr Zugang zur Seite einer Einrichtung wurde entzogen",
+			"body": [
+				"Guten Tag {name},",
+				"Eine andere Person hat nachgewiesen, dass sie für eine Einrichtung verantwortlich ist, deren Seite Ihr Konto verwaltet hat. Sie und das von Ihnen eingeladene Team haben keinen Zugang mehr. Ihr Konto bleibt bestehen.",
+				"Wenn das ein Irrtum ist, können Sie die Seite in Ihrem Bereich erneut beanspruchen."
+			]
+		},
+		"structureInvitation": {
+			"subject": "{structure} möchte Sie auf der eigenen Seite vorstellen",
+			"title": "{structure} möchte Sie auf der eigenen Seite vorstellen",
+			"body": [
+				"Guten Tag {name},",
+				"{structure} möchte Ihren Namen auf der eigenen Apercura-Seite zeigen, mit einem Link zu Ihrer Seite. Ohne Ihre Zustimmung wird nichts angezeigt, und Sie können sich jederzeit zurückziehen.",
+				"Die Einrichtung kann Ihre Seite nicht ändern und sieht weder Ihren Terminkalender noch Ihre Statistiken."
+			],
+			"action": "Einladung beantworten",
+			"notes": [
+				"Sie arbeiten nicht dort? Lehnen Sie ab oder ignorieren Sie diese E-Mail: Ohne Sie wird nichts angezeigt."
+			]
+		},
+		"structureTeamInvitation": {
+			"subject": "{inviter} lädt Sie ein, die Seite von {practice} zu verwalten",
+			"title": "Die Seite von {practice} verwalten",
+			"body": [
+				"Guten Tag,",
+				"{inviter} lädt Sie ein, die Apercura-Seite von {practice} aktuell zu halten: Vorstellung, Öffnungszeiten und Kontaktdaten.",
+				"Um anzunehmen, melden Sie sich mit dieser E-Mail-Adresse an oder erstellen Sie damit Ihr Konto und richten Sie dann einen zweiten Faktor ein (eine Authenticator-App oder einen Passkey): Er schützt die Seite."
+			],
+			"action": "Einladung beantworten",
+			"notes": [
+				"Diese Einladung ist 48 Stunden gültig.",
+				"Sie haben das nicht erwartet? Ignorieren Sie diese E-Mail: Ohne Sie geschieht nichts."
+			]
 		}
 	},
 	"Profile": {
@@ -4044,7 +4101,8 @@
 		"documents": {
 			"kind": {
 				"cps_card": "CPS-Karte",
-				"ordre_attestation": "Eintragungsbescheinigung der Berufskammer (Ordre)"
+				"ordre_attestation": "Eintragungsbescheinigung der Berufskammer (Ordre)",
+				"structure_mandate": "Dokument, das die verantwortliche Person nennt, oder ihre Vollmacht"
 			},
 			"kindLabel": "Art des Dokuments",
 			"add": "Datei auswählen",
@@ -4141,7 +4199,29 @@
 			"SK-TTSK": "Nummer der Einrichtung (Region Trnava, eVÚC)",
 			"SK-TTSK-LEK": "Nummer der Apotheke (Region Trnava, eVÚC)",
 			"IS-UTIBU": "Apercura key of an Icelandic pharmacy branch",
-			"IS-LAEKNASTOD": "Apercura key of an Icelandic medical centre"
+			"IS-LAEKNASTOD": "Apercura key of an Icelandic medical centre",
+			"FR-FINESS": "FINESS-Nummer"
+		},
+		"structure": {
+			"title": "Seite einer Einrichtung beanspruchen",
+			"lead": "Für die verantwortliche Person eines Gesundheitszentrums oder eine von ihr bevollmächtigte Person. Ein Antrag gilt für eine FINESS-Nummer.",
+			"confirm": "Ich bin für diese Einrichtung verantwortlich: Seite beanspruchen",
+			"contestBody": "Wenn Sie inzwischen verantwortlich sind, können Sie die Seite trotzdem beanspruchen: Ein Administrator prüft den Fall. Wechselt die Seite den Inhaber, verliert das bisherige Team den Zugang.",
+			"unavailableTitle": "Diese Seite kann derzeit nicht beansprucht werden",
+			"noPhone": "Bevor wir eine Seite übergeben, rufen wir jede Einrichtung unter der Nummer des nationalen Registers an, und für diese enthält das Register keine. Sobald es eine gibt, können Sie die Seite hier beanspruchen.",
+			"noDocuments": "Diese Website nimmt derzeit keine Nachweise an.",
+			"notFound": "Kein Gesundheitszentrum des Verzeichnisses hat diese FINESS-Nummer.",
+			"invalidFiness": "Diese FINESS-Nummer ist ungültig: Sie hat 9 Zeichen.",
+			"howHeading": "So prüfen wir, dass Sie verantwortlich sind",
+			"documentSummary": "Ein Dokument, das Sie als verantwortliche Person nennt, oder deren Vollmacht, dann ein Anruf unter der Nummer der Einrichtung im Register. Geprüft innerhalb von 48 Stunden an Werktagen.",
+			"workspaceLead": "Weisen Sie mit einem Dokument und einem Anruf nach, dass Sie für diese Einrichtung verantwortlich sind.",
+			"documentLead": "Senden Sie ein Dokument, das Sie als verantwortliche Person der Einrichtung nennt (zum Beispiel ihre Satzung), oder eine von dieser Person unterschriebene Vollmacht. Es wird vor dem Speichern verschlüsselt und 30 Tage nach der Entscheidung gelöscht.",
+			"phoneLead": "Während der Prüfung ruft unser Team die Einrichtung unter {phone} an, der Nummer des Registers (nie unter einer Nummer, die Sie uns geben). Wer antwortet, liest den hier angezeigten Code vor.",
+			"phoneHint": "Zeigen Sie ihn an, wenn Sie vor Ort sind, oder geben Sie ihn der Person, die ans Telefon geht. Ein neuer Code macht den vorherigen ungültig.",
+			"reviewLead": "Ein Administrator prüft Ihr Dokument und ruft die Einrichtung an. Sie erhalten die Antwort innerhalb von 48 Stunden an Werktagen per E-Mail.",
+			"reviewBody": "Halten Sie Ihren Rückrufcode bereit: Wir rufen die Einrichtung unter der Nummer des Registers an.",
+			"contestReview": "Diese Seite hat bereits einen verifizierten Inhaber: Ein Administrator entscheidet anhand Ihres Dokuments und des Anrufs bei der Einrichtung.",
+			"continue": "Einrichtung öffnen"
 		}
 	},
 	"Onboarding": {
@@ -4668,7 +4748,8 @@
 			"reasonHint": "Beschreiben Sie einfach, was fehlt oder falsch ist.",
 			"decisionFailed": "Die Entscheidung konnte nicht gespeichert werden. Laden Sie die Seite neu und versuchen Sie es erneut.",
 			"approveAction": "Genehmigen",
-			"rejectAction": "Ablehnen"
+			"rejectAction": "Ablehnen",
+			"contestStructure": "Mit der Annahme geht die Seite an dieses Konto: Das bisherige Team verliert den Zugang. Seine Konten werden nicht gesperrt, und die Angaben der Seite bleiben erhalten."
 		},
 		"reports": {
 			"metaTitle": "Meldungen · Verwaltung · Apercura",
@@ -5363,6 +5444,13 @@
 			"cancelled": "Einladung zurückgezogen.",
 			"resend": "Erneut senden",
 			"resendLabel": "Einladung erneut an {email} senden"
+		},
+		"structure": {
+			"manager": "Seitenverwaltung",
+			"lead": "Die Personen, die die Seite der Einrichtung aktuell halten. Jede meldet sich mit ihrem eigenen Konto und einem zweiten Faktor an.",
+			"ownerCan": "Alles: die Seite, die Öffnungszeiten, das Team, die vorgestellten Fachkräfte, die Übergabe der Seite.",
+			"managerCan": "Die Seite, die Öffnungszeiten und die Schließungen. Weder das Team noch die vorgestellten Fachkräfte.",
+			"removeBody": "Diese Person kann die Seite der Einrichtung ab sofort nicht mehr ändern. Sie können sie erneut einladen."
 		}
 	},
 	"Locum": {
@@ -6486,6 +6574,22 @@
 			"unknown": {
 				"title": "Neue Benachrichtigung",
 				"body": "Öffnen Sie sie, um zu sehen, worum es geht."
+			},
+			"structure_invitation": {
+				"title": "Eine Einrichtung möchte Sie vorstellen",
+				"body": "{structure} möchte Ihren Namen auf der eigenen Seite zeigen. Nehmen Sie an oder lehnen Sie ab."
+			},
+			"structure_link_accepted": {
+				"title": "Einladung angenommen",
+				"body": "{name} erscheint jetzt auf der Seite Ihrer Einrichtung."
+			},
+			"structure_link_ended": {
+				"title": "Eine Vorstellung ist beendet",
+				"body": "{name}: Ihre Seiten verweisen nicht mehr aufeinander."
+			},
+			"structure_handed_over": {
+				"title": "Ihnen wurde eine Einrichtung übergeben",
+				"body": "Sie sind jetzt für die Seite von {structure} verantwortlich."
 			}
 		},
 		"email": {
@@ -6511,6 +6615,7 @@
 	"Invitation": {
 		"metaTitle": "Einladung",
 		"title": "Einer Praxis beitreten",
+		"structureTitle": "Einem Team beitreten",
 		"open": {
 			"lead": "{inviter} lädt Sie ein, dem Team von {practice} als {role} beizutreten.",
 			"practitioner": "Seite von {name}.",
@@ -6522,7 +6627,8 @@
 		"accepted": {
 			"title": "Sie sind im Team",
 			"body": "Sie sind dem Team von {practice} beigetreten.",
-			"action": "Terminkalender öffnen"
+			"action": "Terminkalender öffnen",
+			"structureAction": "Einrichtung öffnen"
 		},
 		"declined": "Einladung abgelehnt. Es ändert sich nichts.",
 		"other_address": {
@@ -17780,6 +17886,105 @@
 				"doctorStock": "Wo in der Gegend keine Apotheke geöffnet ist, kann eine Apotheke Arzneimittel bei einem Arzt hinterlegen, der sie außerhalb der Öffnungszeiten abgibt.",
 				"laeknavaktin": "Im Hauptstadtgebiet ist Læknavaktin, der hausärztliche Bereitschaftsdienst, werktags von 17:00 bis 22:00 Uhr und an Wochenenden und Feiertagen von 09:00 bis 22:00 Uhr geöffnet; Hausbesuche werden über die 1700 angefragt und enden vor 23:30 Uhr."
 			}
+		}
+	},
+	"Structures": {
+		"metaTitle": "Einrichtungen · Apercura",
+		"title": "Einrichtungen",
+		"lead": "Ein Gesundheitszentrum kann seine eigene Seite verwalten: die Öffnungszeiten, die Kontaktdaten und die Fachkräfte, die es vorstellt.",
+		"viewPublic": "Öffentliche Seite ansehen",
+		"mine": "Die Einrichtungen, die Sie verwalten",
+		"scheduleLead": "Die übliche Woche und die Schließungen der Einrichtung, wie ihre öffentliche Seite sie zeigt.",
+		"tabs": {
+			"label": "Seiten von {name}",
+			"page": "Seite",
+			"schedule": "Öffnungszeiten und Schließungen",
+			"professionals": "Fachkräfte",
+			"team": "Team"
+		},
+		"claim": {
+			"heading": "Seite einer Einrichtung beanspruchen",
+			"lead": "Für die verantwortliche Person eines Gesundheitszentrums in Frankreich oder eine von ihr bevollmächtigte Person.",
+			"finess": "FINESS-Nummer",
+			"finessHint": "9 Zeichen, auf der Seite der Einrichtung angegeben. Sie können auch die Adresse dieser Seite einfügen.",
+			"submit": "Einrichtung finden"
+		},
+		"answers": {
+			"heading": "Die Einrichtungen, die Sie vorstellen",
+			"lead": "Eine Einrichtung zeigt Ihren Namen mit einem Link zu Ihrer Seite erst, wenn Sie zustimmen, und Sie können sich jederzeit zurückziehen. Sie kann Ihre Seite nicht ändern und sieht weder Ihren Terminkalender noch Ihre Statistiken.",
+			"empty": "Keine Einrichtung hat Sie eingeladen.",
+			"pending": "Hat Sie am {date} eingeladen",
+			"accepted": "Auf ihrer Seite und auf Ihrer angezeigt",
+			"accept": "Annehmen",
+			"acceptLabel": "Annehmen: Einladung von {name}",
+			"decline": "Ablehnen",
+			"declineLabel": "Ablehnen: Einladung von {name}",
+			"leave": "Zurückziehen",
+			"leaveLabel": "Zurückziehen von {name}",
+			"done": {
+				"accepted": "{name} zeigt jetzt Ihren Namen, und Ihre Seite nennt die Einrichtung.",
+				"declined": "Einladung von {name} abgelehnt. Nichts wird angezeigt.",
+				"left": "{name} zeigt Ihren Namen nicht mehr."
+			}
+		},
+		"editor": {
+			"lead": "Was die Einrichtung über sich angibt. Name und Adresse stammen aus dem nationalen Register.",
+			"presentationLead": "Nur Fakten: was die Einrichtung anbietet und für wen. Keine Werbung, keine Erfahrungsberichte, keine Vergleiche.",
+			"phone": "Telefon",
+			"phoneHint": "Wird statt der Nummer des Registers, {phone}, angezeigt. Leer lassen, um die Nummer des Registers zu behalten.",
+			"phoneHintNoRegister": "Das Register enthält keine Nummer, die für die Einrichtung angezeigt werden könnte.",
+			"showPhone": "Eine Telefonnummer auf der Seite anzeigen",
+			"websiteHint": "Die Website der Einrichtung, beginnend mit https://",
+			"gone": "Das nationale Register führt diese Einrichtung nicht mehr, daher wird ihre öffentliche Seite nicht angezeigt. Ihre Angaben bleiben erhalten, und die Seite erscheint wieder, sobald das Register sie erneut führt."
+		},
+		"professionals": {
+			"lead": "Stellen Sie die Fachkräfte vor, die hier arbeiten. Jede nimmt an oder lehnt ab und kann sich jederzeit zurückziehen.",
+			"inviteHeading": "Eine Fachkraft einladen",
+			"reference": "RPPS-Nummer oder Adresse der Seite",
+			"referenceHint": "Ihre Seite muss bereits beansprucht sein: Die Antwort kommt aus dem eigenen Bereich.",
+			"invite": "Einladung senden",
+			"invited": "Einladung gesendet.",
+			"rateLimited": "Zu viele Einladungen heute. Versuchen Sie es morgen erneut.",
+			"listHeading": "Eingeladene oder vorgestellte Fachkräfte",
+			"empty": "Noch niemand.",
+			"status": {
+				"pending": "Eingeladen am {date}, noch keine Antwort",
+				"accepted": "Vorgestellt seit {date}",
+				"declined": "Abgelehnt oder zurückgezogen am {date}"
+			},
+			"withdraw": "Zurücknehmen",
+			"withdrawLabel": "Zurücknehmen: Einladung von {name}",
+			"withdrawn": "Einladung von {name} zurückgenommen.",
+			"remove": "Entfernen",
+			"removeLabel": "Entfernen: {name}",
+			"removed": "{name} wird nicht mehr vorgestellt.",
+			"errors": {
+				"NOT_FOUND": "Keine Seite einer Fachkraft passt zu dieser Nummer oder Adresse.",
+				"NOT_CLAIMED": "Diese Seite wird noch von niemandem verwaltet: Sie muss beansprucht sein, bevor eine Antwort möglich ist.",
+				"ALREADY_INVITED": "Diese Fachkraft ist bereits eingeladen und hat noch nicht geantwortet.",
+				"ALREADY_LINKED": "Diese Fachkraft wird bereits vorgestellt.",
+				"DECLINED": "Diese Fachkraft hat kürzlich abgelehnt oder sich zurückgezogen: 90 Tage nach der Antwort können Sie sie erneut einladen.",
+				"TOO_MANY": "Die Einrichtung hat die Höchstzahl an Einladungen erreicht."
+			}
+		},
+		"ownership": {
+			"heading": "Wer verantwortlich ist",
+			"transferHeading": "Seite übergeben",
+			"transferLead": "Die gewählte Person wird verantwortlich. Sie bleiben als Seitenverwaltung im Team, und alle Angaben der Seite bleiben erhalten.",
+			"transferAlone": "Um die Seite zu übergeben, laden Sie zuerst die nächste verantwortliche Person ins Team ein.",
+			"transferTo": "Neue verantwortliche Person",
+			"member": "{name} ({email})",
+			"transfer": "Seite übergeben",
+			"transferTitle": "{name} an {member} übergeben?",
+			"transferBody": "Sie verwalten dann weder das Team noch die Fachkräfte, und nur die neue verantwortliche Person kann Ihnen die Seite zurückgeben.",
+			"transferConfirm": "Übergeben",
+			"closeHeading": "Diese Seite nicht mehr verwalten",
+			"closeLead": "Das Team verliert sofort den Zugang, und alle Angaben der Einrichtung werden gelöscht. Die Seite bleibt mit den Angaben des Registers bestehen.",
+			"close": "Diese Seite nicht mehr verwalten",
+			"closeTitle": "Seite von {name} nicht mehr verwalten?",
+			"closeBody": "Vorstellung, Öffnungszeiten, Schließungen, Kontaktdaten und vorgestellte Fachkräfte werden endgültig gelöscht. Um die Seite wieder zu verwalten, müssten Sie sie erneut beanspruchen.",
+			"closeConfirm": "Löschen und beenden",
+			"cancel": "Abbrechen"
 		}
 	}
 }

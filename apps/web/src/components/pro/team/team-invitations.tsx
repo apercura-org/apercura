@@ -14,13 +14,14 @@ import type { inferRouterOutputs } from "@trpc/server";
 import { useFormatter, useTranslations } from "next-intl";
 import { useTRPC } from "~/trpc/client";
 import type { AppRouter } from "~/trpc/routers/_app";
-import { ROLES, type Role, type TeamResult } from "./team-roles";
+import { ROLES, type Role, type TeamKind, type TeamResult, useRoleName } from "./team-roles";
 
 type Invitation = inferRouterOutputs<AppRouter>["team"]["list"]["invitations"][number];
 
 /** The open invitations: their address, role and expiry, each one resent or cancelled. */
 export function TeamInvitations({
 	organizationId,
+	kind,
 	invitations,
 	resending,
 	onResend,
@@ -28,6 +29,7 @@ export function TeamInvitations({
 	onChanged,
 }: {
 	organizationId: string;
+	kind: TeamKind;
 	invitations: Invitation[];
 	/** The address an invitation is being sent to, while it is. */
 	resending: string | null;
@@ -36,7 +38,7 @@ export function TeamInvitations({
 	onChanged: () => Promise<unknown>;
 }) {
 	const t = useTranslations("Team");
-	const tRoles = useTranslations("auth.roles");
+	const roleName = useRoleName(kind);
 	const tCommon = useTranslations("Agenda.common");
 	const format = useFormatter();
 	const trpc = useTRPC();
@@ -65,7 +67,7 @@ export function TeamInvitations({
 								return (
 									<DataTableRow key={item.id}>
 										<DataTableCell>{item.email}</DataTableCell>
-										<DataTableCell>{tRoles(itemRole)}</DataTableCell>
+										<DataTableCell>{roleName(itemRole)}</DataTableCell>
 										<DataTableCell className="tabular">
 											{item.expired
 												? t("invitations.expired")

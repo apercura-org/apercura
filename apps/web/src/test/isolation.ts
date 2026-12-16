@@ -34,6 +34,7 @@ export const GLOBAL_MAINTENANCE = [
 	// What those jobs run.
 	"purgeExpiredRateLimits",
 	"purgeClosedRequests",
+	"purgeStructureLinks",
 	"purgePageViews",
 	"runLocumJob",
 	"runWaitlist",

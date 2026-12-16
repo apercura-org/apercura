@@ -37,6 +37,23 @@ export const NOTIFICATION_KINDS = {
 		topic: "account",
 		params: z.strictObject({ practitioner: publicName }),
 	}),
+	/** To a practitioner: a structure says they work there and asks whether to show it. */
+	structure_invitation: define({
+		topic: "account",
+		params: z.strictObject({ structure: publicName }),
+	}),
+	/** To the structure: the practitioner agreed. */
+	structure_link_accepted: define({
+		topic: "account",
+		params: z.strictObject({ name: publicName }),
+	}),
+	/** To the side that did not end it: the other one's page. */
+	structure_link_ended: define({ topic: "account", params: z.strictObject({ name: publicName }) }),
+	/** To a member of a structure: its owner made them the new one. */
+	structure_handed_over: define({
+		topic: "account",
+		params: z.strictObject({ structure: publicName }),
+	}),
 	/** A patient booked a time online. */
 	booking_confirmed: define({ topic: "bookings", params: z.strictObject(slot) }),
 	/** A patient asks for a time the practice must accept. */

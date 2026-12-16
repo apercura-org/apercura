@@ -2,8 +2,9 @@ import { generateKeyPairSync } from "node:crypto";
 
 /**
  * A second server of the same build, with the notifications (`notifications.spec.ts`), the waiting
- * list (`waitlist.spec.ts`) and the practice sites (`practice-site-env.ts`) on: every other spec
- * runs on the first one, where they are off as by default.
+ * list (`waitlist.spec.ts`), the pages managed by their structure (`structures.spec.ts`) and the
+ * practice sites (`practice-site-env.ts`) on: every other spec runs on the first one, where they
+ * are off as by default.
  */
 export const NOTIFICATIONS_PORT = Number(process.env.E2E_PORT ?? 3100) + 2;
 export const NOTIFICATIONS_URL = `http://localhost:${NOTIFICATIONS_PORT}`;
@@ -29,5 +30,6 @@ export const E2E_NOTIFICATIONS_ENV = {
 	// not replace the first one's on the disk. No disk has that much room, so it writes none.
 	CACHE_DISK_MIN_FREE_MB: "10000000",
 	FEATURE_WAITLIST: "true",
+	FEATURE_STRUCTURES: "true",
 	...vapidKeys(),
 };

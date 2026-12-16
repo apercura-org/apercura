@@ -170,8 +170,15 @@ export async function editorData(db: Database, practitionerId: number) {
 
 export type EditorData = Awaited<ReturnType<typeof editorData>>;
 
-/** Saves the owner's content (validated by `profileInputSchema`). */
-export async function saveProfile(db: Database, practitionerId: number, data: ProfileData) {
+/**
+ * Saves the owner's content (validated by `profileInputSchema`, or `structureInputSchema` for a
+ * structure, the only one whose page states a phone of its own).
+ */
+export async function saveProfile(
+	db: Database,
+	practitionerId: number,
+	data: ProfileData & { phone?: string | null },
+) {
 	const values = {
 		headline: data.headline,
 		bio: data.bio,
@@ -183,6 +190,7 @@ export async function saveProfile(db: Database, practitionerId: number, data: Pr
 		paymentMethods: data.paymentMethods,
 		accessibility: data.accessibility,
 		website: data.website,
+		phone: data.phone ?? null,
 		showPhone: data.showPhone,
 		hiddenFields: data.hiddenFields,
 		updatedAt: new Date(),

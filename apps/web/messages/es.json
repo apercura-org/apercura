@@ -963,7 +963,8 @@
 			"bbskPharmacyNote": "The pharmacy’s number in the Banská Bystrica region’s register of human pharmacy (eVÚC).",
 			"ttskPharmacyNote": "The pharmacy’s number in the Trnava region’s register of human pharmacy (eVÚC), as of December 2024.",
 			"ttskFacilityNote": "The facility’s number in the Trnava region’s register of health facilities (eVÚC), as of August 2023."
-		}
+		},
+		"structures": "Presentado por:"
 	},
 	"Institutional": {
 		"toBeCompleted": "Por completar",
@@ -2121,7 +2122,16 @@
 		"otherProfessions": "Otras profesiones",
 		"source": "Annuaire Santé (ANS) y FINESS+",
 		"sourceFiness": "FINESS+ (Ministerio de Sanidad francés)",
-		"sourceFinessAmeli": "FINESS+ (Ministerio de Sanidad francés) y el directorio sanitario de la Assurance Maladie"
+		"sourceFinessAmeli": "FINESS+ (Ministerio de Sanidad francés) y el directorio sanitario de la Assurance Maladie",
+		"structure": {
+			"stated": "Declarado por el centro",
+			"statedOn": "Declarado por el centro, modificado por última vez el {date}.",
+			"professionalsHeading": "Los profesionales que presenta el centro",
+			"professionalsIntro": "Todos han aceptado figurar aquí. Las citas se piden en su propia página.",
+			"book": "Reservar una cita",
+			"managed": "El centro gestiona esta página: un administrador ha comprobado quién es su responsable.",
+			"claim": "¿Es usted responsable de este centro? <link>Gestione su página</link>"
+		}
 	},
 	"SearchForm": {
 		"specialties": "Especialidades",
@@ -3673,7 +3683,8 @@
 				"hasTeam": "Elija qué ocurre con cada consulta que tenga un equipo.",
 				"lastAdmin": "Usted es el último administrador de la plataforma: designe primero a otro.",
 				"failed": "No se ha podido eliminar la cuenta. Inténtelo de nuevo en un momento.",
-				"delete": "Eliminar mi cuenta"
+				"delete": "Eliminar mi cuenta",
+				"structureEffect": "Un centro que usted transfiere conserva su página. La de un centro cerrado vuelve a los datos del registro."
 			}
 		},
 		"app": {
@@ -3697,7 +3708,8 @@
 				"stats": "Estadísticas",
 				"share": "Compartir",
 				"adminContacts": "Solicitudes de contacto",
-				"adminSection": "Administración"
+				"adminSection": "Administración",
+				"structures": "Centros"
 			},
 			"practicesHeading": "Sus consultas",
 			"columns": {
@@ -3875,6 +3887,49 @@
 				"Sus datos, cifrados, se leen en la cola del espacio del profesional."
 			],
 			"action": "Abrir las solicitudes"
+		},
+		"structureVerified": {
+			"subject": "La página de su centro está verificada",
+			"title": "La página de su centro está verificada",
+			"body": [
+				"Hola, {name}:",
+				"Ya gestiona la página de su centro. Puede indicar sus horarios, sus cierres, sus datos de contacto y su acceso, invitar a su equipo y presentar a los profesionales que lo acepten."
+			],
+			"action": "Abrir la página"
+		},
+		"structureSuperseded": {
+			"subject": "Se ha retirado su acceso a la página de un centro",
+			"title": "Se ha retirado su acceso a la página de un centro",
+			"body": [
+				"Hola, {name}:",
+				"Otra persona ha demostrado que es responsable de un centro cuya página gestionaba su cuenta. Ni usted ni el equipo que había invitado tienen ya acceso a ella. Su cuenta sigue abierta.",
+				"Si se trata de un error, puede volver a reclamar la página desde su espacio."
+			]
+		},
+		"structureInvitation": {
+			"subject": "{structure} desea presentarle en su página",
+			"title": "{structure} desea presentarle en su página",
+			"body": [
+				"Hola, {name}:",
+				"{structure} pide mostrar su nombre en su página de Apercura, con un enlace a la de usted. No se muestra nada sin su acuerdo y puede retirarse cuando quiera.",
+				"El centro no puede modificar su página y no ve ni su agenda ni sus estadísticas."
+			],
+			"action": "Responder a la invitación",
+			"notes": ["¿No trabaja allí? Rechácela o ignore este correo: no se muestra nada sin usted."]
+		},
+		"structureTeamInvitation": {
+			"subject": "{inviter} le invita a gestionar la página de {practice}",
+			"title": "Gestionar la página de {practice}",
+			"body": [
+				"Buenos días:",
+				"{inviter} le invita a mantener al día la página de Apercura de {practice}: su presentación, sus horarios y sus datos de contacto.",
+				"Para aceptar, inicie sesión o cree su cuenta con esta dirección de correo electrónico y configure después un segundo factor (una aplicación de autenticación o una llave de acceso): protege la página."
+			],
+			"action": "Responder a la invitación",
+			"notes": [
+				"Esta invitación es válida durante 48 horas.",
+				"¿No la esperaba? Ignore este correo electrónico: no ocurre nada sin usted."
+			]
 		}
 	},
 	"Profile": {
@@ -4042,7 +4097,8 @@
 		"documents": {
 			"kind": {
 				"cps_card": "Tarjeta CPS",
-				"ordre_attestation": "Certificado de inscripción en el Ordre"
+				"ordre_attestation": "Certificado de inscripción en el Ordre",
+				"structure_mandate": "Documento que designa a la persona responsable, o su mandato"
 			},
 			"kindLabel": "Tipo de documento",
 			"add": "Elegir un archivo",
@@ -4139,7 +4195,29 @@
 			"SK-TTSK": "Número del centro (región de Trnava, eVÚC)",
 			"SK-TTSK-LEK": "Número de la farmacia (región de Trnava, eVÚC)",
 			"IS-UTIBU": "Apercura key of an Icelandic pharmacy branch",
-			"IS-LAEKNASTOD": "Apercura key of an Icelandic medical centre"
+			"IS-LAEKNASTOD": "Apercura key of an Icelandic medical centre",
+			"FR-FINESS": "Número FINESS"
+		},
+		"structure": {
+			"title": "Reclamar la página de un centro",
+			"lead": "Para la persona responsable de un centro de salud, o alguien con su mandato. Una reclamación se refiere a un número FINESS.",
+			"confirm": "Soy responsable de este centro: reclamar la página",
+			"contestBody": "Si ahora es usted responsable del centro, puede reclamar la página de todos modos: un administrador examina el caso. Si la página cambia de manos, el equipo actual pierde el acceso.",
+			"unavailableTitle": "Esta página no se puede reclamar por ahora",
+			"noPhone": "Llamamos a cada centro al número del registro nacional antes de confiarle su página, y el registro no tiene ninguno para este. En cuanto lo tenga, podrá reclamar la página aquí.",
+			"noDocuments": "Este sitio no acepta documentos justificativos por el momento.",
+			"notFound": "Ningún centro de salud del directorio tiene este número FINESS.",
+			"invalidFiness": "Este número FINESS no es válido: tiene 9 caracteres.",
+			"howHeading": "Cómo comprobamos que usted es responsable",
+			"documentSummary": "Un documento que le designe como responsable, o el mandato de esa persona, y después una llamada al número del centro en el registro. Se examina en 48 horas, en días laborables.",
+			"workspaceLead": "Demuestre que es responsable de este centro con un documento y una llamada.",
+			"documentLead": "Envíe un documento que le designe como responsable del centro (sus estatutos, por ejemplo) o un mandato firmado por esa persona. Se cifra antes de guardarse y se elimina 30 días después de la decisión.",
+			"phoneLead": "Durante el examen, alguien de nuestro equipo llama al centro al {phone}, el número del registro (nunca un número que usted nos dé). Quien responda lee el código que se muestra aquí.",
+			"phoneHint": "Muéstrelo cuando esté en el centro, o déselo a quien responda al teléfono. Pedir uno nuevo anula el anterior.",
+			"reviewLead": "Un administrador comprueba su documento y llama al centro. Recibirá la respuesta por correo en 48 horas, en días laborables.",
+			"reviewBody": "Tenga a mano su código: llamamos al centro al número del registro.",
+			"contestReview": "Esta página ya tiene un titular verificado: un administrador decide, con su documento y la llamada al centro.",
+			"continue": "Abrir el centro"
 		}
 	},
 	"Onboarding": {
@@ -4666,7 +4744,8 @@
 			"reasonHint": "Indique con sencillez qué falta o qué es incorrecto.",
 			"decisionFailed": "No se ha podido registrar la decisión. Vuelva a cargar la página e inténtelo de nuevo.",
 			"approveAction": "Aprobar",
-			"rejectAction": "Rechazar"
+			"rejectAction": "Rechazar",
+			"contestStructure": "Al aprobarla, la página pasa a esta cuenta: el equipo actual pierde el acceso. Sus cuentas no se bloquean y el contenido de la página se conserva."
 		},
 		"reports": {
 			"metaTitle": "Notificaciones · Administración · Apercura",
@@ -5361,6 +5440,13 @@
 			"cancelled": "Invitación retirada.",
 			"resend": "Volver a enviar",
 			"resendLabel": "Volver a enviar la invitación a {email}"
+		},
+		"structure": {
+			"manager": "Gestor de la página",
+			"lead": "Las personas que mantienen al día la página del centro. Cada una entra con su propia cuenta y un segundo factor.",
+			"ownerCan": "Todo: la página, los horarios, el equipo, los profesionales presentados y la transferencia de la página.",
+			"managerCan": "La página, los horarios y los cierres. Ni el equipo ni los profesionales presentados.",
+			"removeBody": "Esta persona ya no podrá modificar la página del centro, desde ahora mismo. Podrá volver a invitarla."
 		}
 	},
 	"Locum": {
@@ -6484,6 +6570,22 @@
 			"unknown": {
 				"title": "Nueva notificación",
 				"body": "Ábrala para ver de qué se trata."
+			},
+			"structure_invitation": {
+				"title": "Un centro desea presentarle",
+				"body": "{structure} desea mostrar su nombre en su página. Acepte o rechace."
+			},
+			"structure_link_accepted": {
+				"title": "Invitación aceptada",
+				"body": "{name} figura ahora en la página de su centro."
+			},
+			"structure_link_ended": {
+				"title": "Una presentación ha terminado",
+				"body": "{name}: sus páginas ya no se mencionan entre sí."
+			},
+			"structure_handed_over": {
+				"title": "Se le ha confiado un centro",
+				"body": "Ahora es responsable de la página de {structure}."
 			}
 		},
 		"email": {
@@ -6509,6 +6611,7 @@
 	"Invitation": {
 		"metaTitle": "Invitación",
 		"title": "Unirse a una consulta",
+		"structureTitle": "Unirse a un equipo",
 		"open": {
 			"lead": "{inviter} le invita a unirse a {practice} como {role}.",
 			"practitioner": "Página de {name}.",
@@ -6520,7 +6623,8 @@
 		"accepted": {
 			"title": "Forma parte del equipo",
 			"body": "Se ha unido a {practice}.",
-			"action": "Abrir la agenda"
+			"action": "Abrir la agenda",
+			"structureAction": "Abrir el centro"
 		},
 		"declined": "Invitación rechazada. No cambia nada.",
 		"other_address": {
@@ -17776,6 +17880,105 @@
 				"doctorStock": "Donde no hay ninguna farmacia abierta en la zona, una farmacia puede dejar medicamentos a cargo de un médico, que los dispensa fuera del horario de apertura.",
 				"laeknavaktin": "En la zona de la capital, Læknavaktin, el servicio de médicos de cabecera fuera de horario, abre los días laborables de 17:00 a 22:00 y los fines de semana y festivos de 09:00 a 22:00; las visitas a domicilio se solicitan en el 1700 y terminan antes de las 23:30."
 			}
+		}
+	},
+	"Structures": {
+		"metaTitle": "Centros · Apercura",
+		"title": "Centros",
+		"lead": "Un centro de salud puede gestionar su propia página: sus horarios, sus datos de contacto y los profesionales que presenta.",
+		"viewPublic": "Ver la página pública",
+		"mine": "Los centros que gestiona",
+		"scheduleLead": "La semana habitual y los cierres del centro, tal como los muestra su página pública.",
+		"tabs": {
+			"label": "Páginas de {name}",
+			"page": "Página",
+			"schedule": "Horarios y cierres",
+			"professionals": "Profesionales",
+			"team": "Equipo"
+		},
+		"claim": {
+			"heading": "Reclamar la página de un centro",
+			"lead": "Para la persona responsable de un centro de salud en Francia, o alguien con su mandato.",
+			"finess": "Número FINESS",
+			"finessHint": "9 caracteres, impresos en la página del centro. También puede pegar la dirección de esa página.",
+			"submit": "Buscar el centro"
+		},
+		"answers": {
+			"heading": "Los centros que le presentan",
+			"lead": "Un centro solo muestra su nombre, con un enlace a su página, cuando usted acepta, y puede retirarse cuando quiera. No puede modificar su página y no ve ni su agenda ni sus estadísticas.",
+			"empty": "Ningún centro le ha invitado.",
+			"pending": "Le invitó el {date}",
+			"accepted": "Visible en su página y en la de usted",
+			"accept": "Aceptar",
+			"acceptLabel": "Aceptar la invitación de {name}",
+			"decline": "Rechazar",
+			"declineLabel": "Rechazar la invitación de {name}",
+			"leave": "Retirarse",
+			"leaveLabel": "Retirarse de {name}",
+			"done": {
+				"accepted": "{name} muestra ahora su nombre, y su página menciona el centro.",
+				"declined": "Invitación de {name} rechazada. No se muestra nada.",
+				"left": "{name} ya no muestra su nombre."
+			}
+		},
+		"editor": {
+			"lead": "Lo que el centro declara sobre sí mismo. El nombre y la dirección proceden del registro nacional.",
+			"presentationLead": "Solo hechos: qué ofrece el centro y a quién. Sin publicidad, testimonios ni comparaciones.",
+			"phone": "Teléfono",
+			"phoneHint": "Se muestra en lugar del número del registro, {phone}. Déjelo vacío para mantener el del registro.",
+			"phoneHintNoRegister": "El registro no tiene ningún número que mostrar para el centro.",
+			"showPhone": "Mostrar un número de teléfono en la página",
+			"websiteHint": "El sitio del centro, empezando por https://",
+			"gone": "El registro nacional ya no incluye este centro, por lo que su página pública no se muestra. Lo que ha declarado se conserva, y la página vuelve si el registro lo incluye de nuevo."
+		},
+		"professionals": {
+			"lead": "Presente a los profesionales que trabajan aquí. Cada uno acepta o rechaza, y puede retirarse en cualquier momento.",
+			"inviteHeading": "Invitar a un profesional",
+			"reference": "Número RPPS o dirección de la página",
+			"referenceHint": "Su página debe estar ya reclamada: responde desde su propio espacio.",
+			"invite": "Enviar la invitación",
+			"invited": "Invitación enviada.",
+			"rateLimited": "Demasiadas invitaciones hoy. Vuelva a intentarlo mañana.",
+			"listHeading": "Profesionales invitados o presentados",
+			"empty": "Nadie por ahora.",
+			"status": {
+				"pending": "Invitación del {date}, sin respuesta",
+				"accepted": "Presentación desde el {date}",
+				"declined": "Rechazo o retirada el {date}"
+			},
+			"withdraw": "Anular",
+			"withdrawLabel": "Anular la invitación de {name}",
+			"withdrawn": "Invitación de {name} anulada.",
+			"remove": "Quitar",
+			"removeLabel": "Quitar a {name} de la página",
+			"removed": "{name} ya no figura en la página.",
+			"errors": {
+				"NOT_FOUND": "Ninguna página de profesional corresponde a este número o a esta dirección.",
+				"NOT_CLAIMED": "Nadie gestiona todavía la página de este profesional: debe reclamarla antes de poder responder.",
+				"ALREADY_INVITED": "Este profesional ya está invitado y aún no ha respondido.",
+				"ALREADY_LINKED": "Este profesional ya figura en la página.",
+				"DECLINED": "Este profesional rechazó o se retiró hace poco: podrá volver a invitarle 90 días después de su respuesta.",
+				"TOO_MANY": "El centro ha alcanzado el número de profesionales que puede invitar."
+			}
+		},
+		"ownership": {
+			"heading": "Quién es responsable",
+			"transferHeading": "Transferir la página",
+			"transferLead": "La persona que elija pasa a ser la responsable. Usted sigue en el equipo como gestor de la página y todo el contenido se conserva.",
+			"transferAlone": "Para transferir la página, invite primero al equipo a la próxima persona responsable.",
+			"transferTo": "Nueva persona responsable",
+			"member": "{name} ({email})",
+			"transfer": "Transferir la página",
+			"transferTitle": "¿Transferir {name} a {member}?",
+			"transferBody": "Ya no gestionará el equipo ni los profesionales, y solo la nueva persona responsable podrá devolverle la página.",
+			"transferConfirm": "Transferir",
+			"closeHeading": "Dejar de gestionar esta página",
+			"closeLead": "El equipo pierde el acceso de inmediato y se elimina todo lo que el centro ha declarado. La página permanece, con los datos del registro.",
+			"close": "Dejar de gestionar esta página",
+			"closeTitle": "¿Dejar de gestionar la página de {name}?",
+			"closeBody": "La presentación, los horarios, los cierres, los datos de contacto y los profesionales presentados se eliminan definitivamente. Para volver a gestionar la página, tendría que reclamarla de nuevo.",
+			"closeConfirm": "Eliminar y dejar",
+			"cancel": "Cancelar"
 		}
 	}
 }

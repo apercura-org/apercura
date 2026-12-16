@@ -138,6 +138,9 @@ advertising, no resale of data.
   `practice_sites`): its address, its look and sections, a welcome text, and the publisher's name,
   address and SIRET of its legal notice, public while the site is. The site shows the claimed page's
   own data and nothing else; its visitors get no cookie, script nor third-party request.
+- Stated by a structure with `FEATURE_STRUCTURES` on (off by default; `structure_professionals`):
+  that a practitioner works there, public on both pages only once the practitioner accepted, and
+  until either side ends it.
 - Computed: slug, indexability, next free slot (when booking is open), status (active, removed,
   withheld during an objection; `suppressed` only for the bare row an owner's claim or an
   agenda still holds after a removal, see P5).
@@ -270,6 +273,7 @@ IPv6 /48, `apps/web/src/server/auth/client-ip.ts`, rows stored before truncated 
 | Host logs                                                                                                 | **To confirm** with the host                                                                                                                                                                                                         | —                                                                                                                                             |
 | Copies held by third parties (mailboxes, calendar apps)                                                   | Outside the publisher's control; the calendar feed covers the last 30 and next 120 days                                                                                                                                              | `booking/ics-feed.ts`                                                                                                                         |
 | Practice site of a page                                                                                   | Until the owner deletes their account, the practice closes or the page is removed; public only while published                                                                                                                       | `account/service.ts`, `booking/closure.ts`, `directory.purge_suppressed_practitioners`                                                        |
+| Professionals a structure invites or presents                                                             | Accepted: until either side ends it, or one of the two pages loses its owner or is removed. Not answered, declined or left: 90 days                                                                                                  | `structures/lifecycle.ts`, `jobs:tick requests`, `directory.purge_suppressed_practitioners` (migration 0069)                                  |
 
 ### 1.7 Supporting assets
 

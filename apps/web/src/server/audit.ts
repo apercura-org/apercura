@@ -17,6 +17,7 @@ export type AuditAction =
 	| "account.export"
 	| "account.delete"
 	| "organization.close"
+	| "structure.transfer"
 	| "organization.purge"
 	| "practitioner.purge";
 

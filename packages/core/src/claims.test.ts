@@ -144,8 +144,10 @@ describe("claim assessment", () => {
 
 describe("claim policy by market", () => {
 	const all = { pscEnabled: true, documentsEnabled: true };
+	const austria = { country: "AT", idScheme: "AT-WIEN" };
+	const france = { country: "FR", idScheme: "RPPS" };
 	const austrian = (activities: ClaimSubject["activities"]): ClaimSubject => ({
-		country: "AT",
+		page: austria,
 		rpps: "7983",
 		activities,
 	});
@@ -180,20 +182,53 @@ describe("claim policy by market", () => {
 	});
 
 	it("lets an administrator approve an Austrian claim on the document alone", () => {
-		expect(assessClaim({ document: "passed" }, false, "AT")).toEqual({ kind: "reviewable" });
-		expect(assessClaim({}, false, "AT")).toEqual({ kind: "incomplete", missing: ["document"] });
-		expect(canApprove({ document: "passed" }, null, "AT")).toBe(true);
+		expect(assessClaim({ document: "passed" }, false, austria)).toEqual({ kind: "reviewable" });
+		expect(assessClaim({}, false, austria)).toEqual({ kind: "incomplete", missing: ["document"] });
+		expect(canApprove({ document: "passed" }, null, austria)).toBe(true);
 		// France still needs the phone callback too.
-		expect(canApprove({ document: "passed" }, null, "FR")).toBe(false);
+		expect(canApprove({ document: "passed" }, null, france)).toBe(false);
 	});
 
 	it("never verifies an Austrian claim on its own, even with a strong check recorded", () => {
-		expect(assessClaim({ psc: "passed" }, false, "AT")).toEqual({
+		expect(assessClaim({ psc: "passed" }, false, austria)).toEqual({
 			kind: "incomplete",
 			missing: ["document"],
 		});
-		expect(assessClaim({ registry_email: "passed", document: "passed" }, false, "AT")).toEqual({
+		expect(assessClaim({ registry_email: "passed", document: "passed" }, false, austria)).toEqual({
 			kind: "reviewable",
 		});
+	});
+});
+
+describe("claim of a structure", () => {
+	const all = { pscEnabled: true, documentsEnabled: true };
+	const page = { country: "FR", idScheme: "FR-FINESS" };
+	const centre = { ...office, practiceKind: "health_center" };
+	const structure = (activities: ClaimSubject["activities"]): ClaimSubject => ({
+		page,
+		rpps: "759999106",
+		activities,
+	});
+
+	it("takes a document and the register's phone, never an identity or a shared mailbox", () => {
+		expect(availableMethods(structure([centre]), all).map((m) => m.id)).toEqual([
+			"document",
+			"phone_callback",
+		]);
+		expect(availableMethods(structure([{ ...centre, phone: null }]), all).map((m) => m.id)).toEqual(
+			["document"],
+		);
+	});
+
+	it("is never verified on its own, and needs both proofs", () => {
+		for (const checks of [{ psc: "passed" }, { registry_email: "passed" }] as const) {
+			expect(assessClaim(checks, false, page)).toEqual({
+				kind: "incomplete",
+				missing: ["document", "phone_callback"],
+			});
+		}
+		expect(canApprove({ document: "passed" }, null, page)).toBe(false);
+		expect(canApprove({ phone_callback: "passed" }, null, page)).toBe(false);
+		expect(canApprove({ document: "passed", phone_callback: "passed" }, null, page)).toBe(true);
 	});
 });

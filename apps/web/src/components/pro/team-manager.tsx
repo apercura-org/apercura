@@ -23,7 +23,15 @@ import { type FormEvent, useState } from "react";
 import { useTRPC } from "~/trpc/client";
 import { ActionStatus } from "./agenda/agenda-shared";
 import { TeamInvitations } from "./team/team-invitations";
-import { ROLES, type Role, type TeamResult, TeamRoles } from "./team/team-roles";
+import {
+	ROLES,
+	type Role,
+	rolesOf,
+	type TeamKind,
+	type TeamResult,
+	TeamRoles,
+	useRoleName,
+} from "./team/team-roles";
 
 const sectionHeading = "type-title text-ink";
 
@@ -35,15 +43,18 @@ const sectionHeading = "type-title text-ink";
 export function TeamManager({
 	organizationId,
 	userId,
+	kind = "practice",
 	replacements,
 }: {
 	organizationId: string;
 	userId: string;
+	kind?: TeamKind;
 	/** The practice offers replacements: the roles say who may commit it. */
 	replacements: boolean;
 }) {
 	const t = useTranslations("Team");
-	const tRoles = useTranslations("auth.roles");
+	const roleName = useRoleName(kind);
+	const offered = rolesOf(kind);
 	const tCommon = useTranslations("Agenda.common");
 	const locale = useLocale();
 	const trpc = useTRPC();
@@ -53,7 +64,7 @@ export function TeamManager({
 	const updateRole = useMutation(trpc.team.updateRole.mutationOptions());
 	const remove = useMutation(trpc.team.remove.mutationOptions());
 	const [email, setEmail] = useState("");
-	const [role, setRole] = useState<Role>("assistant");
+	const [role, setRole] = useState<Role>(kind === "structure" ? "practitioner" : "assistant");
 	const [submitted, setSubmitted] = useState(false);
 	const [result, setResult] = useState<TeamResult>(null);
 	const [inviteResult, setInviteResult] = useState<TeamResult>(null);
@@ -95,7 +106,7 @@ export function TeamManager({
 
 	return (
 		<div className="flex flex-col gap-12">
-			<TeamRoles replacements={replacements} />
+			<TeamRoles kind={kind} replacements={replacements} />
 
 			<section aria-labelledby="team-invite" className="flex flex-col gap-4">
 				<h2 id="team-invite" className={sectionHeading}>
@@ -115,17 +126,19 @@ export function TeamManager({
 							isInvalid={submitted && emailInvalid}
 							errorMessage={t("invite.invalidEmail")}
 						/>
-						<Select
-							label={t("invite.role")}
-							selectedKey={role}
-							onSelectionChange={(key) => key !== null && setRole(key as Role)}
-						>
-							{ROLES.map((item) => (
-								<ListBoxItem key={item} id={item}>
-									{tRoles(item)}
-								</ListBoxItem>
-							))}
-						</Select>
+						{offered.length > 1 ? (
+							<Select
+								label={t("invite.role")}
+								selectedKey={role}
+								onSelectionChange={(key) => key !== null && setRole(key as Role)}
+							>
+								{offered.map((item) => (
+									<ListBoxItem key={item} id={item}>
+										{roleName(item)}
+									</ListBoxItem>
+								))}
+							</Select>
+						) : null}
 					</div>
 					<div>
 						<Button
@@ -150,7 +163,13 @@ export function TeamManager({
 				) : team.isError ? (
 					<Notice tone="error">{tCommon("loadFailed")}</Notice>
 				) : (
-					<div className="overflow-x-auto">
+					// The owner alone has nothing to press in this table: the keyboard scrolls it all the same.
+					<section
+						// biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be reachable from the keyboard.
+						tabIndex={0}
+						aria-labelledby="team-members"
+						className="overflow-x-auto focus-visible:-outline-offset-3"
+					>
 						<DataTable aria-labelledby="team-members">
 							<DataTableHeader>
 								<DataTableHeaderCell>{t("members.columns.name")}</DataTableHeaderCell>
@@ -182,7 +201,9 @@ export function TeamManager({
 											</DataTableCell>
 											<DataTableCell>
 												{person.owner ? (
-													tRoles("owner")
+													roleName("owner")
+												) : offered.length === 1 ? (
+													roleName(current)
 												) : (
 													<Select
 														aria-label={t("members.roleOf", { name: person.name })}
@@ -198,9 +219,9 @@ export function TeamManager({
 														}
 														className="min-w-40"
 													>
-														{ROLES.map((item) => (
+														{offered.map((item) => (
 															<ListBoxItem key={item} id={item}>
-																{tRoles(item)}
+																{roleName(item)}
 															</ListBoxItem>
 														))}
 													</Select>
@@ -254,7 +275,7 @@ export function TeamManager({
 								})}
 							</DataTableBody>
 						</DataTable>
-					</div>
+					</section>
 				)}
 			</section>
 
@@ -263,6 +284,7 @@ export function TeamManager({
 			{team.data ? (
 				<TeamInvitations
 					organizationId={organizationId}
+					kind={kind}
 					invitations={team.data.invitations}
 					resending={invite.isPending ? (invite.variables?.email ?? null) : null}
 					onResend={send}
@@ -283,7 +305,9 @@ export function TeamManager({
 				>
 					{({ close }) => (
 						<div className="flex flex-col gap-4">
-							<p className="text-body text-ink">{t("members.removeBody")}</p>
+							<p className="text-body text-ink">
+								{t(kind === "structure" ? "structure.removeBody" : "members.removeBody")}
+							</p>
 							<div className="flex flex-wrap gap-3">
 								<Button
 									intent="ink"

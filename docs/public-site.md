@@ -871,6 +871,47 @@ frame that says the page is not available and names nobody. A former name answer
 Its visits are not counted: without a script nor a cookie one visitor is not told from another, and
 a shared cache hides them.
 
+## Pages managed by their structure
+
+With `FEATURE_STRUCTURES` on (off by default), the person in charge of a French health centre
+(_centre de santé_) or multi-professional practice (_maison de santé pluriprofessionnelle_) claims
+the establishment page the directory made from FINESS+, then manages it with their team at
+`/pro/structures`. The other kinds of establishments cannot be claimed.
+
+**The structure owns its page like a practitioner owns theirs.** An establishment of FINESS+ is a
+row of `directory.practitioners` (scheme `FR-FINESS`), so its claim, its profile, its opening hours
+and closures and its team are the same tables and the same code. What differs is in
+`src/server/structures/`. A structure is an organization whose page is an establishment: the
+procedures of practices (agenda, photo, statistics, practice site, replacements, removal of the
+page) refuse it by default (`memberProcedure`, `src/trpc/init.ts`).
+
+**The claim** starts from the FINESS number, never from a name. One way only: a document that names
+the person in charge or their mandate, and a call by an administrator to the number of the register,
+FINESS+'s or else the one the Assurance Maladie's list of health centres gives for the same FINESS
+number. No claim is approved automatically, and a structure for which neither list has a number
+cannot be claimed: the page says so before any document is sent. A contest follows the same way; if it
+is accepted, the former team and its open invitations are removed, the page keeps its content, and
+no account is frozen.
+
+**Two roles.** The owner decides everything. The people they invite (the `practitioner` role,
+shown as "page manager") edit the page, the hours and the closures, nothing else. The owner can hand
+the structure over to one of them, or close it: the page then goes back to the register's facts. An
+establishment that leaves FINESS+ is removed at the second import without it, claimed or not, like any
+other: what the structure stated is kept, and shown again if the register lists it again.
+
+**What the structure states** is shown apart from the register's facts, "stated by the
+establishment", with the date of its last change: a presentation, its opening hours (in the
+structured data too) and closures, a phone number, a web site, the languages spoken and the access.
+The phone number it states replaces the register's on its own page only; listings and search results
+keep the register's. A structure has no photo, fees nor statistics.
+
+**The professionals it presents** (`directory.structure_professionals`) are practitioners whose page
+is claimed. The structure invites one by RPPS number; the owner of the page accepts or declines, and
+either side ends it at any time. Only accepted links are shown, on both pages, and "book" is a link
+to the practitioner's own booking panel. The link gives the structure no access to the
+practitioner's page, agenda or figures. Someone who declined or left is not asked again by the same
+structure for 90 days. The practitioners listed from the register's addresses stay as they are.
+
 ## Practice sites
 
 With `FEATURE_PRACTICE_SITES` on (off by default), the owner of a claimed and published French

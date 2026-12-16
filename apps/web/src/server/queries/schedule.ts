@@ -51,10 +51,13 @@ export async function getPractitionerSchedule(
 	payload: Pick<PractitionerPayload, "id" | "claimStatus" | "profile">,
 ): Promise<PractitionerSchedule | null> {
 	if (payload.claimStatus !== "claimed" || payload.profile === null) return null;
-	return cachedSchedule(payload.id);
+	return getPageSchedule(payload.id);
 }
 
-async function cachedSchedule(practitionerId: number): Promise<PractitionerSchedule | null> {
+/** The same for a page known to be claimed and published (a structure's). */
+export async function getPageSchedule(
+	practitionerId: number,
+): Promise<PractitionerSchedule | null> {
 	"use cache";
 	cacheTag(
 		cacheTags.schedule(practitionerId),

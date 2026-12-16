@@ -33,7 +33,10 @@ export async function requireMfaSession(db: Database, headers: Headers) {
 	return { ok: true, value: current } as const;
 }
 
-/** Membership read from the database, as in `memberProcedure`. */
+/**
+ * Membership read from the database, as in `memberProcedure`: every file served here is a
+ * practitioner's (photo, statements, web site), so a structure's member is refused.
+ */
 export async function requireMember(
 	db: Database,
 	userId: string,
@@ -41,7 +44,9 @@ export async function requireMember(
 	permissions: Permissions,
 ) {
 	const membership = await findMembership(db, userId, organizationId);
-	if (!membership || !roleCan(membership.role, permissions)) return deny(403);
+	if (!membership || membership.isStructure || !roleCan(membership.role, permissions)) {
+		return deny(403);
+	}
 	return { ok: true, value: membership } as const;
 }
 

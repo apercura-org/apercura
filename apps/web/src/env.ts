@@ -301,6 +301,15 @@ const serverFields = z.object({
 		.default("false")
 		.transform((value) => value === "true" || value === "1"),
 	/**
+	 * Pages managed by their structure (France): a health centre or a maison de santé claims its
+	 * establishment page (docs/public-site.md). Off by default: the pages answer 404, the
+	 * procedures NOT_FOUND, and the public pages show the register's facts only.
+	 */
+	FEATURE_STRUCTURES: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
 	 * Domain the sites are also served under, each on its own host: `sites.example.org` gives
 	 * `cabinet-exemple.sites.example.org`. Needs a wildcard DNS record and certificate
 	 * (docs/self-hosting.md), and never holds the app itself. Unset: by path only.

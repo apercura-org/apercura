@@ -80,7 +80,8 @@ function listedNamespaces(page: string): string[] {
 	const keys = new Set(
 		[...source.matchAll(/\bPRO_MESSAGES\.(\w+)/g)].map((match) => match[1] as string),
 	);
-	if (/<ProShell\b/.test(source)) keys.add("shell");
+	// A structure's pages have the shell through their own frame.
+	if (/<(?:ProShell|StructurePage)\b/.test(source)) keys.add("shell");
 	return [...keys].flatMap((key) => {
 		const entry = (PRO_MESSAGES as Record<string, readonly string[]>)[key];
 		if (!entry) throw new Error(`${relative(SRC, page)}: no PRO_MESSAGES.${key}`);

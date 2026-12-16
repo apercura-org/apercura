@@ -3,6 +3,7 @@ import { Button, Input, Label, Notice, PractitionerHeader } from "@apercura/ui";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
+import { StructureStart } from "~/components/pro/claim/structure-start";
 import { ClaimStartButton } from "~/components/pro/claim-start";
 import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
@@ -18,6 +19,7 @@ import { PRO_ROUTES } from "~/lib/pro-routes";
 import { requireProAccess } from "~/server/auth/guard";
 import { claimDocumentsEnabled, pscConfigured } from "~/server/features";
 import { getProContext } from "~/server/pro-context";
+import { structuresOffered } from "~/server/structures/config";
 import { caller } from "~/trpc/server";
 
 export const instant = false;
@@ -224,7 +226,11 @@ async function StartWithParams({
 }) {
 	// The page reference: an RPPS in France, a list key (`w7983`) in Austria, an ODS code or
 	// `gb:` key in the UK.
-	const value = (await searchParams).rpps;
+	const { rpps: value, finess } = await searchParams;
+	// A French establishment its structure claims, by its FINESS number (FEATURE_STRUCTURES).
+	if (typeof finess === "string" && structuresOffered(locale)) {
+		return <StructureStart locale={locale} value={finess} />;
+	}
 	const rpps = typeof value === "string" ? value.trim() : null;
 	return <Start locale={locale} rpps={rpps || null} />;
 }

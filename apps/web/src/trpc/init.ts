@@ -5,6 +5,7 @@ import { z } from "zod";
 import { type Permissions, roleCan } from "~/server/auth/access";
 import { findMembership, isPlatformAdmin } from "~/server/auth/membership";
 import type { RateLimitRule } from "~/server/rate-limit";
+import { structuresEnabled } from "~/server/structures/config";
 import { redactErrorShape, reportProcedureError } from "./error-redaction";
 
 /** The parts of a Better Auth session the procedures rely on. */
@@ -53,7 +54,7 @@ export type ProcedureMeta =
 	| { access: "public" }
 	| { access: "authed" }
 	| { access: "mfa" }
-	| { access: "member"; permissions: Permissions }
+	| { access: "member"; permissions: Permissions; of?: "structure" | "any" }
 	| { access: "platformAdmin" };
 
 const t = initTRPC
@@ -110,10 +111,17 @@ export const mfaProcedure = authedProcedure.meta({ access: "mfa" }).use(async ({
  * The membership is read from the database on every call; the client only
  * says which organization it means, and the session's `activeOrganizationId`
  * is ignored. Data access must use `ctx.organizationId`.
+ *
+ * An organization is a practice (it owns a practitioner's page) or a structure (an
+ * establishment's). A procedure serves practices unless it says otherwise: nothing about an
+ * agenda, its figures or replacements is ever open to a structure by omission.
  */
-export function memberProcedure(permissions: Permissions) {
+export function memberProcedure(
+	permissions: Permissions,
+	{ of = "practice" }: { of?: "practice" | "structure" | "any" } = {},
+) {
 	return mfaProcedure
-		.meta({ access: "member", permissions })
+		.meta({ access: "member", permissions, ...(of === "practice" ? {} : { of }) })
 		.input(z.object({ organizationId: z.string().min(1).max(64) }))
 		.use(async ({ ctx, input, next }) => {
 			const membership = await findMembership(ctx.db(), ctx.user.id, input.organizationId);
@@ -121,11 +129,18 @@ export function memberProcedure(permissions: Permissions) {
 				// Same answer for "not a member" and "not allowed": no probing of organizations.
 				throw new TRPCError({ code: "FORBIDDEN" });
 			}
+			if (of !== "any" && membership.isStructure !== (of === "structure")) {
+				throw new TRPCError({ code: "FORBIDDEN" });
+			}
+			if (membership.isStructure && !structuresEnabled()) {
+				throw new TRPCError({ code: "NOT_FOUND" });
+			}
 			return next({
 				ctx: {
 					organizationId: membership.organizationId,
 					memberId: membership.id,
 					memberRole: membership.role,
+					isStructure: membership.isStructure,
 				},
 			});
 		});

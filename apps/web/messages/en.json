@@ -963,7 +963,8 @@
 			"bbskPharmacyNote": "The pharmacy’s number in the Banská Bystrica region’s register of human pharmacy (eVÚC).",
 			"ttskPharmacyNote": "The pharmacy’s number in the Trnava region’s register of human pharmacy (eVÚC), as of December 2024.",
 			"ttskFacilityNote": "The facility’s number in the Trnava region’s register of health facilities (eVÚC), as of August 2023."
-		}
+		},
+		"structures": "Shown by:"
 	},
 	"Institutional": {
 		"toBeCompleted": "To be completed",
@@ -2121,7 +2122,16 @@
 		"otherProfessions": "Other professions",
 		"source": "Annuaire Santé (ANS) and FINESS+",
 		"sourceFiness": "FINESS+ (French Ministry of Health)",
-		"sourceFinessAmeli": "FINESS+ (French Ministry of Health) and the Assurance Maladie’s health directory"
+		"sourceFinessAmeli": "FINESS+ (French Ministry of Health) and the Assurance Maladie’s health directory",
+		"structure": {
+			"stated": "Stated by the establishment",
+			"statedOn": "Stated by the establishment, last changed on {date}.",
+			"professionalsHeading": "The professionals the establishment presents",
+			"professionalsIntro": "Each of them agreed to appear here. Appointments are booked on their own page.",
+			"book": "Book",
+			"managed": "This page is managed by the establishment: an administrator checked who is in charge of it.",
+			"claim": "Are you in charge of this establishment? <link>Manage its page</link>"
+		}
 	},
 	"SearchForm": {
 		"specialties": "Specialties",
@@ -3673,7 +3683,8 @@
 				"hasTeam": "Choose what happens to each practice with a team.",
 				"lastAdmin": "You are the last platform administrator: name another one first.",
 				"failed": "The account could not be deleted. Try again in a moment.",
-				"delete": "Delete my account"
+				"delete": "Delete my account",
+				"structureEffect": "An establishment you hand over keeps its page. One that is closed goes back to the facts of the register."
 			}
 		},
 		"app": {
@@ -3697,7 +3708,8 @@
 				"stats": "Statistics",
 				"share": "Share",
 				"adminContacts": "Contact requests",
-				"adminSection": "Administration"
+				"adminSection": "Administration",
+				"structures": "Establishments"
 			},
 			"practicesHeading": "Your practices",
 			"columns": {
@@ -3875,6 +3887,51 @@
 				"Their details, encrypted, can be read in the queue of the practitioner space."
 			],
 			"action": "Open the requests"
+		},
+		"structureVerified": {
+			"subject": "Your establishment’s page is verified",
+			"title": "Your establishment’s page is verified",
+			"body": [
+				"Hello {name},",
+				"You now manage the page of your establishment. You can state its hours, its closures, its contact details and its access, invite your team, and present the professionals who agree to it."
+			],
+			"action": "Open the page"
+		},
+		"structureSuperseded": {
+			"subject": "Your access to an establishment’s page was withdrawn",
+			"title": "Your access to an establishment’s page was withdrawn",
+			"body": [
+				"Hello {name},",
+				"Another person proved that they are in charge of an establishment whose page your account managed. You and the team you had invited no longer have access to it. Your account stays open.",
+				"If this is a mistake, you can claim the page again from your space."
+			]
+		},
+		"structureInvitation": {
+			"subject": "{structure} would like to present you on its page",
+			"title": "{structure} would like to present you on its page",
+			"body": [
+				"Hello {name},",
+				"{structure} asks to show your name on its Apercura page, with a link to yours. Nothing is shown unless you accept, and you can leave whenever you like.",
+				"The establishment cannot change your page, and it sees neither your agenda nor your figures."
+			],
+			"action": "Answer the invitation",
+			"notes": [
+				"You do not work there? Decline, or ignore this email: nothing is shown without you."
+			]
+		},
+		"structureTeamInvitation": {
+			"subject": "{inviter} invites you to manage the page of {practice}",
+			"title": "Manage the page of {practice}",
+			"body": [
+				"Hello,",
+				"{inviter} invites you to keep the Apercura page of {practice} up to date: its presentation, its hours and its contact details.",
+				"To accept, sign in or create your account with this email address, then set up a second factor (an authenticator app or a passkey): it protects the page."
+			],
+			"action": "Answer the invitation",
+			"notes": [
+				"This invitation works for 48 hours.",
+				"You did not expect it? Ignore this email: nothing happens without you."
+			]
 		}
 	},
 	"Profile": {
@@ -4042,7 +4099,8 @@
 		"documents": {
 			"kind": {
 				"cps_card": "CPS card",
-				"ordre_attestation": "Ordre registration certificate"
+				"ordre_attestation": "Ordre registration certificate",
+				"structure_mandate": "Document naming the person in charge, or their mandate"
 			},
 			"kindLabel": "Kind of document",
 			"add": "Choose a file",
@@ -4139,7 +4197,29 @@
 			"SK-TTSK": "Facility number (Trnava region, eVÚC)",
 			"SK-TTSK-LEK": "Pharmacy number (Trnava region, eVÚC)",
 			"IS-UTIBU": "Apercura key of an Icelandic pharmacy branch",
-			"IS-LAEKNASTOD": "Apercura key of an Icelandic medical centre"
+			"IS-LAEKNASTOD": "Apercura key of an Icelandic medical centre",
+			"FR-FINESS": "FINESS number"
+		},
+		"structure": {
+			"title": "Claim an establishment’s page",
+			"lead": "For the person in charge of a health centre or a multidisciplinary health centre, or someone they mandate. A claim is for one FINESS number.",
+			"confirm": "I am in charge of this establishment: claim the page",
+			"contestBody": "If you are now in charge of it, you can still claim the page: an administrator reviews the case. If the page changes hands, the current team loses access to it.",
+			"unavailableTitle": "This page cannot be claimed for now",
+			"noPhone": "We call every establishment at the number of the national register before we hand over its page, and the register has none for this one. Once it does, you can claim the page here.",
+			"noDocuments": "This site does not accept supporting documents at the moment.",
+			"notFound": "No health centre or multidisciplinary health centre of the directory has this FINESS number.",
+			"invalidFiness": "This FINESS number is not valid: it has 9 characters.",
+			"howHeading": "How we check that you are in charge",
+			"documentSummary": "A document that names you as the person in charge, or their mandate, then a call to the establishment’s number in the register. Reviewed within 48 hours, on working days.",
+			"workspaceLead": "Prove that you are in charge of this establishment with a document and a call.",
+			"documentLead": "Send a document that names you as the person in charge of the establishment (its statutes, for instance), or a mandate signed by that person. It is encrypted before it is stored, and deleted 30 days after the decision.",
+			"phoneLead": "During the review, a member of our team calls the establishment at {phone}, the register’s number (never a number you give us). Whoever answers reads out the code shown here.",
+			"phoneHint": "Show it when you are at the establishment, or give it to whoever answers the phone. Asking for a new one cancels the previous one.",
+			"reviewLead": "An administrator checks your document and calls the establishment. You get the answer by email within 48 hours, on working days.",
+			"reviewBody": "Keep your callback code at hand: we call the establishment at the register’s number.",
+			"contestReview": "This page already has a verified owner: an administrator decides, with your document and the call to the establishment.",
+			"continue": "Open the establishment"
 		}
 	},
 	"Onboarding": {
@@ -4666,7 +4746,8 @@
 			"reasonHint": "Say what is missing or wrong, plainly.",
 			"decisionFailed": "The decision could not be recorded. Reload the page and try again.",
 			"approveAction": "Approve",
-			"rejectAction": "Reject"
+			"rejectAction": "Reject",
+			"contestStructure": "Approving gives the page to this account: the current team loses access to it. Its accounts are not frozen, and what the page states is kept."
 		},
 		"reports": {
 			"metaTitle": "Reports · Administration · Apercura",
@@ -5361,6 +5442,13 @@
 			"cancelled": "Invitation withdrawn.",
 			"resend": "Send again",
 			"resendLabel": "Send the invitation to {email} again"
+		},
+		"structure": {
+			"manager": "Page manager",
+			"lead": "The people who keep the establishment’s page up to date. Each signs in with their own account and a second factor.",
+			"ownerCan": "Everything: the page, the hours, the team, the professionals presented, handing the page over.",
+			"managerCan": "The page, the opening hours and the closures. Not the team, nor the professionals presented.",
+			"removeBody": "This person can no longer change the establishment’s page, from now on. You can invite them again."
 		}
 	},
 	"Locum": {
@@ -6484,6 +6572,22 @@
 			"unknown": {
 				"title": "New notification",
 				"body": "Open it to see what it is about."
+			},
+			"structure_invitation": {
+				"title": "An establishment asks to present you",
+				"body": "{structure} would like to show your name on its page. Accept or decline."
+			},
+			"structure_link_accepted": {
+				"title": "Invitation accepted",
+				"body": "{name} now appears on your establishment’s page."
+			},
+			"structure_link_ended": {
+				"title": "A presentation has ended",
+				"body": "{name}: you are no longer shown on each other’s page."
+			},
+			"structure_handed_over": {
+				"title": "An establishment is yours to manage",
+				"body": "You are now in charge of the page of {structure}."
 			}
 		},
 		"email": {
@@ -6509,6 +6613,7 @@
 	"Invitation": {
 		"metaTitle": "Invitation",
 		"title": "Join a practice",
+		"structureTitle": "Join a team",
 		"open": {
 			"lead": "{inviter} invites you to join {practice} as {role}.",
 			"practitioner": "Page of {name}.",
@@ -6520,7 +6625,8 @@
 		"accepted": {
 			"title": "You are in the team",
 			"body": "You have joined {practice}.",
-			"action": "Open the agenda"
+			"action": "Open the agenda",
+			"structureAction": "Open the establishment"
 		},
 		"declined": "Invitation declined. Nothing changes.",
 		"other_address": {
@@ -17776,6 +17882,105 @@
 				"doctorStock": "Where no pharmacy is open in the area, a pharmacy may keep medicines with a doctor, who dispenses them outside opening hours.",
 				"laeknavaktin": "In the capital area, Læknavaktin, the out-of-hours GP service, is open on weekdays 17:00–22:00 and at weekends and on public holidays 09:00–22:00; home visits are requested on 1700 and end before 23:30."
 			}
+		}
+	},
+	"Structures": {
+		"metaTitle": "Establishments · Apercura",
+		"title": "Establishments",
+		"lead": "A health centre or a multidisciplinary health centre can manage its own page: its hours, its contact details and the professionals it presents.",
+		"viewPublic": "See the public page",
+		"mine": "The establishments you manage",
+		"scheduleLead": "The usual week and the closures of the establishment, as its public page shows them.",
+		"tabs": {
+			"label": "Pages of {name}",
+			"page": "Page",
+			"schedule": "Hours and closures",
+			"professionals": "Professionals",
+			"team": "Team"
+		},
+		"claim": {
+			"heading": "Claim an establishment’s page",
+			"lead": "For the person in charge of a French health centre or multidisciplinary health centre, or someone they mandate.",
+			"finess": "FINESS number",
+			"finessHint": "9 characters, printed on the establishment’s page. You can also paste that page’s address.",
+			"submit": "Find the establishment"
+		},
+		"answers": {
+			"heading": "The establishments that present you",
+			"lead": "An establishment shows your name with a link to your page only once you accept, and you can leave whenever you like. It cannot change your page, and it sees neither your agenda nor your figures.",
+			"empty": "No establishment has invited you.",
+			"pending": "Invited you on {date}",
+			"accepted": "Shown on its page and on yours",
+			"accept": "Accept",
+			"acceptLabel": "Accept the invitation of {name}",
+			"decline": "Decline",
+			"declineLabel": "Decline the invitation of {name}",
+			"leave": "Leave",
+			"leaveLabel": "Leave {name}",
+			"done": {
+				"accepted": "{name} now shows your name, and your page names it.",
+				"declined": "Invitation of {name} declined. Nothing is shown.",
+				"left": "{name} no longer shows your name."
+			}
+		},
+		"editor": {
+			"lead": "What the establishment states about itself. The name and the address come from the national register.",
+			"presentationLead": "Facts only: what the establishment offers and for whom. No advertising, no testimonials, no comparisons.",
+			"phone": "Phone",
+			"phoneHint": "Shown instead of the register’s number, {phone}. Leave it empty to keep the register’s.",
+			"phoneHintNoRegister": "The register has no number to show for the establishment.",
+			"showPhone": "Show a phone number on the page",
+			"websiteHint": "The establishment’s site, starting with https://",
+			"gone": "The national register no longer lists this establishment, so its public page is not shown. What you stated is kept, and the page comes back if the register lists it again."
+		},
+		"professionals": {
+			"lead": "Present the practitioners who work here. Each of them accepts or declines, and can leave at any time.",
+			"inviteHeading": "Invite a practitioner",
+			"reference": "RPPS number or page address",
+			"referenceHint": "Their page must already be claimed: they answer from their own space.",
+			"invite": "Send the invitation",
+			"invited": "Invitation sent.",
+			"rateLimited": "Too many invitations today. Try again tomorrow.",
+			"listHeading": "Practitioners invited or presented",
+			"empty": "Nobody yet.",
+			"status": {
+				"pending": "Invited on {date}, not answered yet",
+				"accepted": "Presented since {date}",
+				"declined": "Declined or left on {date}"
+			},
+			"withdraw": "Withdraw",
+			"withdrawLabel": "Withdraw the invitation of {name}",
+			"withdrawn": "Invitation of {name} withdrawn.",
+			"remove": "Remove",
+			"removeLabel": "Stop presenting {name}",
+			"removed": "{name} is no longer presented.",
+			"errors": {
+				"NOT_FOUND": "No practitioner’s page matches this number or this address.",
+				"NOT_CLAIMED": "Nobody manages this practitioner’s page yet: they must claim it before they can answer.",
+				"ALREADY_INVITED": "This practitioner is already invited and has not answered yet.",
+				"ALREADY_LINKED": "This practitioner is already presented.",
+				"DECLINED": "This practitioner declined or left recently: you can invite them again 90 days after their answer.",
+				"TOO_MANY": "The establishment has reached the number of practitioners it can invite."
+			}
+		},
+		"ownership": {
+			"heading": "Who is in charge",
+			"transferHeading": "Hand the page over",
+			"transferLead": "The person you choose becomes the one in charge. You stay in the team as a page manager, and everything the page states is kept.",
+			"transferAlone": "To hand the page over, first invite the next person in charge to the team.",
+			"transferTo": "New person in charge",
+			"member": "{name} ({email})",
+			"transfer": "Hand the page over",
+			"transferTitle": "Hand {name} over to {member}?",
+			"transferBody": "You will no longer manage the team or the professionals, and only the new person in charge can give the page back to you.",
+			"transferConfirm": "Hand over",
+			"closeHeading": "Stop managing this page",
+			"closeLead": "The team loses access at once, and everything the establishment stated is deleted. The page stays, with the facts of the register.",
+			"close": "Stop managing this page",
+			"closeTitle": "Stop managing the page of {name}?",
+			"closeBody": "The presentation, the hours, the closures, the contact details and the professionals presented are deleted for good. To manage the page again, you would have to claim it again.",
+			"closeConfirm": "Delete and stop",
+			"cancel": "Cancel"
 		}
 	}
 }

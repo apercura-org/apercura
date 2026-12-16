@@ -293,7 +293,10 @@ export async function describeEstablishment(page: EstablishmentPage, locale: Loc
 			),
 		})),
 		practitionerCount: practitioners.length,
-		sources: [t(establishmentSourceKey(page))],
+		sources: [
+			t(establishmentSourceKey(page)),
+			...(page.phoneSource === "structure" ? [t("structure.stated")] : []),
+		],
 		updatedAt: page.updatedAt,
 		sourcesCheckedAt: await sourcesCheckedAt(market),
 	};

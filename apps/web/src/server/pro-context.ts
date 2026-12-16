@@ -1,25 +1,28 @@
 import "server-only";
+import { FR_FINESS_SCHEME } from "@apercura/core/taxonomy";
 import { member, practitioners, user } from "@apercura/db/schema";
 import { and, eq } from "drizzle-orm";
 import { cache } from "react";
 import { ORGANIZATION_ROLES } from "./auth/access";
 import { getDb } from "./db";
 import { PRACTICE_SITE_COUNTRY } from "./practice-site/config";
+import { structuresEnabled } from "./structures/config";
 
 /**
  * What the signed-in person can reach in the practitioner space: the pages
- * their practices own (with their role) and whether they administer the
- * platform. Navigation only; every procedure checks again.
+ * their practices own (with their role), the structures they manage, which are never one of those
+ * pages, and whether they administer the platform. Navigation only; every procedure checks again.
  */
 export const getProContext = cache(async (userId: string) => {
 	const db = getDb();
-	const pages = await db
+	const owned = await db
 		.select({
 			organizationId: member.organizationId,
 			role: member.role,
 			practitionerId: practitioners.id,
 			slug: practitioners.slug,
 			country: practitioners.country,
+			idScheme: practitioners.idScheme,
 			firstName: practitioners.firstName,
 			lastName: practitioners.lastName,
 			titleCode: practitioners.titleCode,
@@ -34,6 +37,7 @@ export const getProContext = cache(async (userId: string) => {
 			),
 		)
 		.where(eq(member.userId, userId));
+	const pages = owned.filter((page) => page.idScheme !== FR_FINESS_SCHEME);
 	const [row] = await db
 		.select({ isPlatformAdmin: user.isPlatformAdmin })
 		.from(user)
@@ -56,6 +60,17 @@ export const getProContext = cache(async (userId: string) => {
 		/** The page whose web site the person may publish: the one they own, where sites exist. */
 		ownPracticeSite:
 			practices.find((page) => page.isOwner && page.country === PRACTICE_SITE_COUNTRY) ?? null,
+		/** The structures whose page the person manages; `isOwner` also runs its team. */
+		structures: structuresEnabled()
+			? owned
+					.filter((page) => page.idScheme === FR_FINESS_SCHEME)
+					.map(({ organizationId, role, slug, lastName }) => ({
+						organizationId,
+						slug,
+						name: lastName,
+						isOwner: roles(role).includes("owner"),
+					}))
+			: [],
 		/** The practice the agenda pages show (one per person in v1: the first one). */
 		practice: practices[0] ?? null,
 		isPlatformAdmin: row?.isPlatformAdmin === true,

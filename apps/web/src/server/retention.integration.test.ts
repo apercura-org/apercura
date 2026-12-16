@@ -88,7 +88,12 @@ describe.skipIf(!url)("retention (database)", () => {
 			]);
 
 		const first = await purgeClosedRequests(db, now, {});
-		expect(first).toEqual({ reports: 2, removalRequests: 2, contactRequests: 0 });
+		expect(first).toEqual({
+			reports: 2,
+			removalRequests: 2,
+			contactRequests: 0,
+			structureInvitations: 0,
+		});
 		const kept = async () =>
 			[
 				...(await db

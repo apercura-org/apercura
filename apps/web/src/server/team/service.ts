@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { FR_FINESS_SCHEME } from "@apercura/core/taxonomy";
 import type { Database } from "@apercura/db";
 import {
 	invitation,
@@ -260,10 +261,15 @@ export async function invitationFor(
 		return { state: "other_address" as const };
 	}
 	const [page] = await db
-		.select({ firstName: practitioners.firstName, lastName: practitioners.lastName })
+		.select({
+			firstName: practitioners.firstName,
+			lastName: practitioners.lastName,
+			idScheme: practitioners.idScheme,
+		})
 		.from(practitioners)
 		.where(eq(practitioners.ownerOrgId, row.organizationId))
 		.limit(1);
+	const isStructure = page?.idScheme === FR_FINESS_SCHEME;
 	const details = {
 		practiceName: row.practiceName,
 		inviterName: row.inviterName,
@@ -271,7 +277,9 @@ export async function invitationFor(
 			? (row.role as InvitableRole)
 			: "assistant",
 		expiresAt: row.expiresAt,
-		practitioner: page ? `${page.firstName} ${page.lastName}` : null,
+		/** The establishment's own page (FEATURE_STRUCTURES): named like its practice already. */
+		isStructure,
+		practitioner: page && !isStructure ? `${page.firstName} ${page.lastName}` : null,
 	};
 	if (row.status === "accepted") {
 		return { state: "accepted" as const, organizationId: row.organizationId, ...details };

@@ -6,10 +6,11 @@ import {
 	bookingOpensAt,
 	type CheckStatus,
 	type CheckSummary,
+	type ClaimedPage,
 	type ClaimSubject,
 	canApprove,
 	canSubmitForReview,
-	claimPolicyOf,
+	claimPolicyOfPage,
 	formatPhoneFr,
 	type MethodOptions,
 	pscMatchesRpps,
@@ -17,12 +18,14 @@ import {
 	registryPhones,
 	type VerificationMethodId,
 } from "@apercura/core";
+import { FR_FINESS_SCHEME, FR_FINESS_SITE_SOURCE } from "@apercura/core/taxonomy";
 import type { Database } from "@apercura/db";
 import {
 	account,
 	claimChecks,
 	claimDocuments,
 	claims,
+	invitation,
 	member,
 	organization,
 	practiceSites,
@@ -49,6 +52,8 @@ import { eraseLocumProfile } from "../locum/lifecycle";
 import { notify } from "../notifications/notify";
 import { practitionerWhere } from "../practitioner-ref";
 import type { StorageDriver } from "../storage";
+import { structuresEnabled } from "../structures/config";
+import { deleteStructureLinks } from "../structures/lifecycle";
 
 export type Tx = Parameters<Parameters<Database["transaction"]>[0]>[0];
 type Db = Database | Tx;
@@ -78,6 +83,9 @@ export class ClaimError extends Error {
 }
 
 export const DOCUMENT_TYPES = ["application/pdf", "image/jpeg", "image/png", "image/webp"] as const;
+/** What a claim is proved with: a structure's by the mandate of the person who claims it. */
+export const DOCUMENT_KINDS = ["cps_card", "ordre_attestation", "structure_mandate"] as const;
+export type ClaimDocumentKind = (typeof DOCUMENT_KINDS)[number];
 export const MAX_DOCUMENT_BYTES = 10 * 1024 * 1024;
 export const MAX_DOCUMENTS = 4;
 const EMAIL_LINK_TTL_MS = 24 * 60 * 60 * 1000;
@@ -104,7 +112,7 @@ export function sniffDocumentType(bytes: Uint8Array): (typeof DOCUMENT_TYPES)[nu
 
 export type PractitionerSummary = {
 	id: number;
-	/** Market of the practitioner: its claim policy (`claimPolicyOf`) applies. */
+	/** Market of the practitioner: with the scheme, its claim policy (`claimPolicyOfPage`). */
 	country: string;
 	idScheme: string;
 	nationalId: string;
@@ -160,17 +168,28 @@ export type SubjectSite = ClaimSubject["activities"][number] & {
 	place: string | null;
 };
 
+/** Whether a page is a structure's: an establishment, claimed by a person in charge of it. */
+const isStructurePage = (page: { idScheme: string }) => page.idScheme === FR_FINESS_SCHEME;
+
+/** A page's name as plain text: an establishment has no first name. */
+const pageName = (page: { firstName: string; lastName: string }) =>
+	`${page.firstName} ${page.lastName}`.trim();
+
 /**
  * Registry contacts of a practitioner's current activities (for the methods): every imported
- * activity, never one the owner added.
+ * activity, never one the owner added. A structure's phone is FINESS+'s, else the one the Assurance
+ * Maladie lists for the health centre of the same number: two public registers, never what a
+ * structure stated on its page. A practitioner's is never Ameli's.
  */
 export async function claimSubject(
 	db: Db,
-	practitioner: { id: number; country: string; nationalId: string },
+	practitioner: { id: number; country: string; idScheme: string; nationalId: string },
 ) {
 	const rows = [
 		...(await db.execute<SubjectSite>(sql`
-			SELECT a.practice_kind AS "practiceKind", s.email, s.phone, s.phone_kind AS "phoneKind",
+			SELECT a.practice_kind AS "practiceKind", s.email, s.phone_kind AS "phoneKind",
+				coalesce(s.phone, CASE WHEN a.source = ${FR_FINESS_SITE_SOURCE} THEN a.ameli_phone END)
+					AS phone,
 				s.id AS "siteId", coalesce(s.name, s.finess_name) AS "siteName",
 				concat_ws(' ', s.postcode, pl.name) AS place
 			FROM directory.activities a
@@ -182,7 +201,7 @@ export async function claimSubject(
 		`)),
 	];
 	const subject: ClaimSubject = {
-		country: practitioner.country,
+		page: { country: practitioner.country, idScheme: practitioner.idScheme },
 		rpps: practitioner.nationalId,
 		activities: rows,
 	};
@@ -225,9 +244,16 @@ export function summarize(rows: { method: string; status: string }[]): CheckSumm
 	return summary;
 }
 
+/** A claim, or null: also for a structure's while FEATURE_STRUCTURES is off. */
 async function loadClaim(db: Db, claimId: string) {
-	const [row] = await db.select().from(claims).where(eq(claims.id, claimId)).limit(1);
-	return row ?? null;
+	const [row] = await db
+		.select({ claim: claims, idScheme: practitioners.idScheme })
+		.from(claims)
+		.innerJoin(practitioners, eq(practitioners.id, claims.practitionerId))
+		.where(eq(claims.id, claimId))
+		.limit(1);
+	if (!row || (isStructurePage(row) && !structuresEnabled())) return null;
+	return row.claim;
 }
 
 /** The caller's own claim, or NOT_FOUND (same answer for someone else's). */
@@ -287,6 +313,8 @@ export async function claimForClaimant(
 			decisionReason: claim.decisionReason,
 		},
 		practitioner,
+		/** An establishment its structure claims: not a person's page. */
+		isStructure: practitioner.idScheme === FR_FINESS_SCHEME,
 		methods: availableMethods(subject, options).map((method) => method.id),
 		registryEmails: registryEmails(subject).map(maskEmail),
 		registryPhones: registryPhones(subject).map(maskPhone),
@@ -310,12 +338,18 @@ export async function claimsOfUser(db: Database, userId: string) {
 			titleCode: practitioners.titleCode,
 			firstName: practitioners.firstName,
 			lastName: practitioners.lastName,
+			idScheme: practitioners.idScheme,
 			nationalId: practitioners.nationalId,
 			ownerOrgId: practitioners.ownerOrgId,
 		})
 		.from(claims)
 		.innerJoin(practitioners, eq(practitioners.id, claims.practitionerId))
-		.where(eq(claims.userId, userId))
+		.where(
+			and(
+				eq(claims.userId, userId),
+				structuresEnabled() ? undefined : ne(practitioners.idScheme, FR_FINESS_SCHEME),
+			),
+		)
 		.orderBy(desc(claims.createdAt));
 }
 
@@ -336,9 +370,18 @@ async function assertNotFrozen(db: Db, userId: string) {
  */
 export async function startClaim(db: Database, userId: string, ref: string) {
 	if (!parsePractitionerRef(ref)) throw new ClaimError("INVALID_RPPS");
+	return openClaim(db, userId, (tx) => findPractitionerByRef(tx, ref));
+}
+
+/** {@link startClaim} for the page `find` returns (a practitioner's, a structure's). */
+export async function openClaim(
+	db: Database,
+	userId: string,
+	find: (tx: Tx) => Promise<PractitionerSummary | null>,
+) {
 	await assertNotFrozen(db, userId);
 	return db.transaction(async (tx) => {
-		const practitioner = await findPractitionerByRef(tx, ref);
+		const practitioner = await find(tx);
 		if (practitioner?.status !== "active") throw new ClaimError("NOT_FOUND");
 		const incumbent = await verifiedClaimOf(tx, practitioner.id);
 		if (incumbent?.userId === userId) throw new ClaimError("ALREADY_OWNER");
@@ -380,9 +423,9 @@ async function upsertCheck(
 		});
 }
 
-/** Refuses a method the practitioner's market does not offer (Pro Santé Connect in Austria…). */
-function assertOffered(practitioner: { country: string }, method: VerificationMethodId) {
-	if (!claimPolicyOf(practitioner.country).methods.includes(method)) {
+/** Refuses a method the page's policy does not offer (Pro Santé Connect in Austria, or for a structure…). */
+function assertOffered(page: ClaimedPage, method: VerificationMethodId) {
+	if (!claimPolicyOfPage(page).methods.includes(method)) {
 		throw new ClaimError("METHOD_UNAVAILABLE");
 	}
 }
@@ -475,7 +518,11 @@ export async function recordPscResult(db: Database, claimId: string, userId: str
 	const claim = await ownClaim(db, claimId, userId);
 	assertOpen(claim);
 	const [practitioner] = await db
-		.select({ country: practitioners.country, nationalId: practitioners.nationalId })
+		.select({
+			country: practitioners.country,
+			idScheme: practitioners.idScheme,
+			nationalId: practitioners.nationalId,
+		})
 		.from(practitioners)
 		.where(eq(practitioners.id, claim.practitionerId));
 	if (practitioner) assertOffered(practitioner, "psc");
@@ -501,17 +548,22 @@ export async function addClaimDocument(
 	input: {
 		claimId: string;
 		userId: string;
-		kind: "cps_card" | "ordre_attestation";
+		kind: ClaimDocumentKind;
 		bytes: Uint8Array;
 	},
 ) {
 	const claim = await ownClaim(db, input.claimId, input.userId);
 	if (claim.status !== "open") throw new ClaimError("NOT_OPEN");
 	const [owner] = await db
-		.select({ country: practitioners.country })
+		.select({ country: practitioners.country, idScheme: practitioners.idScheme })
 		.from(practitioners)
 		.where(eq(practitioners.id, claim.practitionerId));
-	if (owner) assertOffered(owner, "document");
+	if (!owner) throw new ClaimError("NOT_FOUND");
+	assertOffered(owner, "document");
+	// A person in charge proves their mandate; a practitioner, who they are.
+	if ((input.kind === "structure_mandate") !== isStructurePage(owner)) {
+		throw new ClaimError("BAD_DOCUMENT");
+	}
 	if (input.bytes.byteLength === 0 || input.bytes.byteLength > MAX_DOCUMENT_BYTES) {
 		throw new ClaimError("BAD_DOCUMENT");
 	}
@@ -623,7 +675,9 @@ export type ApprovalResult = {
 	practitionerId: number;
 	organizationId: string;
 	claimantUserId: string;
-	/** The account that lost a contest, now frozen. */
+	/** The page is a structure's. */
+	isStructure: boolean;
+	/** The account that lost a contest: now frozen, unless the page is a structure's. */
 	supersededUserId: string | null;
 	via: "psc" | "registry_email" | "review";
 };
@@ -634,6 +688,10 @@ export type ApprovalResult = {
  * takes over the existing one, so bookings stay attached to the page) with the
  * claimant as owner, sets `claim_status` and `owner_org_id`, schedules the
  * document purge and prepares an unpublished profile prefilled from Ameli.
+ *
+ * A structure's page has no agenda nor onboarding: its profile is published at once, empty. Losing
+ * it in a contest says nothing against the person (a manager changes), so their account is not
+ * frozen: only the former team leaves.
  */
 async function approveInTx(
 	tx: Tx,
@@ -651,9 +709,10 @@ async function approveInTx(
 		.select({
 			id: practitioners.id,
 			country: practitioners.country,
+			idScheme: practitioners.idScheme,
 			owner_org_id: practitioners.ownerOrgId,
-			first_name: practitioners.firstName,
-			last_name: practitioners.lastName,
+			firstName: practitioners.firstName,
+			lastName: practitioners.lastName,
 			slug: practitioners.slug,
 			billing_sector: practitioners.billingSector,
 			optam: practitioners.optam,
@@ -663,19 +722,17 @@ async function approveInTx(
 		.where(eq(practitioners.id, claim.practitionerId))
 		.for("update");
 	if (!practitioner) throw new ClaimError("NOT_FOUND");
+	const isStructure = isStructurePage(practitioner);
+	const name = pageName(practitioner);
 	const summary = summarize(await checksOf(tx, claimId));
 	const incumbent = await verifiedClaimOf(tx, practitioner.id);
 	if (decidedBy === null) {
 		// Automatic decision: never a contest.
-		if (incumbent || assessClaim(summary, false, practitioner.country).kind !== "verified") {
+		if (incumbent || assessClaim(summary, false, practitioner).kind !== "verified") {
 			throw new ClaimError("NOT_APPROVABLE");
 		}
 	} else if (
-		!canApprove(
-			summary,
-			incumbent ? { incumbentViaPsc: incumbent.viaPsc } : null,
-			practitioner.country,
-		)
+		!canApprove(summary, incumbent ? { incumbentViaPsc: incumbent.viaPsc } : null, practitioner)
 	) {
 		throw new ClaimError("NOT_APPROVABLE");
 	}
@@ -694,21 +751,26 @@ async function approveInTx(
 				decisionReason: "contest",
 			})
 			.where(eq(claims.id, incumbent.id));
-		await freezeAccount(tx, incumbent.userId, now);
-		// They offered replacements under a page that was not theirs. The practice's own missions
-		// stay with the organization, like its bookings.
-		await eraseLocumProfile(tx, {
-			userId: incumbent.userId,
-			cause: "page_transferred",
-			nowMs: now.getTime(),
-		});
+		if (!isStructure) {
+			await freezeAccount(tx, incumbent.userId, now);
+			// They offered replacements under a page that was not theirs. The practice's own missions
+			// stay with the organization, like its bookings.
+			await eraseLocumProfile(tx, {
+				userId: incumbent.userId,
+				cause: "page_transferred",
+				nowMs: now.getTime(),
+			});
+			// They agreed to the structures that show this page: its rightful owner answers anew.
+			await deleteStructureLinks(tx, practitioner.id);
+		}
 	}
 
 	let organizationId = practitioner.owner_org_id;
 	if (organizationId) {
 		// Take over the practice: nobody from the previous owner's team keeps access, not even
-		// through a calendar feed link they subscribed to.
+		// through a calendar feed link they subscribed to or an invitation still open.
 		await tx.delete(member).where(eq(member.organizationId, organizationId));
+		await tx.delete(invitation).where(eq(invitation.organizationId, organizationId));
 		await revokeOrganizationFeeds(tx, organizationId);
 		// Their web site names them as its publisher: it is theirs, not the page's.
 		await tx.delete(practiceSites).where(eq(practiceSites.practitionerId, practitioner.id));
@@ -716,7 +778,7 @@ async function approveInTx(
 		organizationId = randomUUID();
 		await tx.insert(organization).values({
 			id: organizationId,
-			name: `${practitioner.first_name} ${practitioner.last_name}`,
+			name,
 			slug: `${practitioner.slug}-${organizationId.slice(0, 8)}`,
 			metadata: JSON.stringify({ practitionerId: practitioner.id }),
 		});
@@ -733,7 +795,7 @@ async function approveInTx(
 		.set({
 			status: "verified",
 			verifiedAt: now,
-			bookingOpensAt: bookingOpensAt(now, viaPsc),
+			bookingOpensAt: isStructure ? null : bookingOpensAt(now, viaPsc),
 			decidedAt: now,
 			decidedBy,
 			decisionReason: reason,
@@ -763,13 +825,14 @@ async function approveInTx(
 			billingSector: practitioner.billing_sector,
 			optam: practitioner.optam,
 			carteVitale: practitioner.carte_vitale,
+			publishedAt: isStructure ? now : null,
 		})
 		.onConflictDoNothing();
 	await notify(tx, {
 		to: [claim.userId],
 		kind: "claim_approved",
-		params: { practitioner: `${practitioner.first_name} ${practitioner.last_name}`.trim() },
-		path: "/pro/bienvenue",
+		params: { practitioner: name },
+		path: isStructure ? `/pro/structures/${organizationId}` : "/pro/bienvenue",
 		dedupeKey: `claim:${claimId}:approved`,
 	});
 
@@ -778,6 +841,7 @@ async function approveInTx(
 		practitionerId: practitioner.id,
 		organizationId,
 		claimantUserId: claim.userId,
+		isStructure,
 		supersededUserId,
 		via: decidedBy === null ? (viaPsc ? "psc" : "registry_email") : "review",
 	};
@@ -802,10 +866,10 @@ export async function evaluateClaim(db: Database, claimId: string): Promise<Appr
 		const incumbent = await verifiedClaimOf(tx, claim.practitionerId);
 		const summary = summarize(await checksOf(tx, claimId));
 		const [practitioner] = await tx
-			.select({ country: practitioners.country })
+			.select({ country: practitioners.country, idScheme: practitioners.idScheme })
 			.from(practitioners)
 			.where(eq(practitioners.id, claim.practitionerId));
-		const assessment = assessClaim(summary, incumbent !== null, practitioner?.country);
+		const assessment = assessClaim(summary, incumbent !== null, practitioner);
 		if (assessment.kind === "verified") return approveInTx(tx, claimId, null, null);
 		if (assessment.kind === "reviewable" && incumbent && claim.status === "open") {
 			await tx
@@ -874,7 +938,7 @@ export async function rejectClaim(
 		await notify(tx, {
 			to: [claim.userId],
 			kind: "claim_rejected",
-			params: { practitioner: `${practitioner?.firstName} ${practitioner?.lastName}`.trim() },
+			params: { practitioner: practitioner ? pageName(practitioner) : "" },
 			path: `/pro/revendiquer/${claimId}`,
 			dedupeKey: `claim:${claimId}:rejected`,
 		});
@@ -972,7 +1036,7 @@ export async function adminClaimQueue(db: Database) {
 		FROM directory.claims c
 		JOIN directory.practitioners p ON p.id = c.practitioner_id
 		JOIN directory."user" u ON u.id = c.user_id
-		WHERE c.status = 'in_review'
+		WHERE c.status = 'in_review' AND (${structuresEnabled()} OR p.id_scheme <> ${FR_FINESS_SCHEME})
 		ORDER BY c.contest DESC, c.submitted_at
 		LIMIT 200
 	`;
@@ -1021,7 +1085,7 @@ export async function adminClaimDetail(db: Database, claimId: string, options: M
 			canApprove(
 				{ ...summary, document: summary.document === "pending" ? "passed" : summary.document },
 				incumbent ? { incumbentViaPsc: incumbent.viaPsc } : null,
-				practitioner.country,
+				practitioner,
 			),
 	};
 }

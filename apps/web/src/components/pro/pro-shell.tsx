@@ -14,6 +14,7 @@ import { notificationsOffered } from "~/server/notifications/config";
 import { unreadCount } from "~/server/notifications/inbox";
 import { practiceSitesOffered } from "~/server/practice-site/config";
 import { getProContext } from "~/server/pro-context";
+import { structuresOffered } from "~/server/structures/config";
 import { TRPCReactProvider } from "~/trpc/client";
 import { NotificationBell } from "./notification-bell";
 import { ProMenu } from "./pro-menu";
@@ -36,6 +37,13 @@ interface ProShellProps {
 	messages?: readonly string[];
 	children: ReactNode;
 }
+
+/**
+ * Who finds the establishments in their navigation: whoever manages one, and the practitioners,
+ * whom one may invite. Anyone else claims one from its public page.
+ */
+const hasStructures = (context: Awaited<ReturnType<typeof getProContext>>) =>
+	context.structures.length > 0 || context.practices.some((page) => page.isOwner);
 
 /** The signed-in practitioner space: the header with navigation and sign out, then the page. */
 export async function ProShell({
@@ -79,6 +87,9 @@ export async function ProShell({
 				]
 			: []),
 		...(context?.practice?.isOwner ? [{ href: PRO_ROUTES.team, label: t("app.nav.team") }] : []),
+		...(structuresOffered(locale) && context && hasStructures(context)
+			? [{ href: PRO_ROUTES.structures, label: t("app.nav.structures") }]
+			: []),
 		{ href: PRO_ROUTES.security, label: t("app.nav.security") },
 	];
 	const admin: ProNavItem[] = context?.isPlatformAdmin

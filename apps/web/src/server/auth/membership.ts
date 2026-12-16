@@ -1,11 +1,22 @@
+import { FR_FINESS_SCHEME } from "@apercura/core/taxonomy";
 import type { Database } from "@apercura/db";
 import { member, passkey, user } from "@apercura/db/schema";
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 
-/** The caller's membership in one organization, read from the database (never from the session). */
+/**
+ * The caller's membership in one organization, read from the database (never from the session), and
+ * whether that organization is a structure: the owner of an establishment's page.
+ */
 export async function findMembership(db: Database, userId: string, organizationId: string) {
 	const [row] = await db
-		.select({ id: member.id, organizationId: member.organizationId, role: member.role })
+		.select({
+			id: member.id,
+			organizationId: member.organizationId,
+			role: member.role,
+			isStructure: sql<boolean>`exists (
+				select 1 from directory.practitioners p
+				where p.owner_org_id = ${member.organizationId} and p.id_scheme = ${FR_FINESS_SCHEME})`,
+		})
 		.from(member)
 		.where(and(eq(member.userId, userId), eq(member.organizationId, organizationId)))
 		.limit(1);

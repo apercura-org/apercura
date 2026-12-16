@@ -17,6 +17,11 @@ const AUTHED = { access: "authed" } as const;
 const MFA = { access: "mfa" } as const;
 const ADMIN = { access: "platformAdmin" } as const;
 const member = (permissions: Permissions) => ({ access: "member", permissions }) as const;
+/** A structure's team only, or a practice's as well: every other procedure refuses a structure. */
+const structure = (permissions: Permissions) =>
+	({ access: "member", permissions, of: "structure" }) as const;
+const anyTeam = (permissions: Permissions) =>
+	({ access: "member", permissions, of: "any" }) as const;
 
 const AGENDA_READ = member({ agenda: ["read"] });
 const AGENDA_WRITE = member({ agenda: ["write"] });
@@ -99,11 +104,11 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"calendarSync.refresh": AGENDA_OWNER,
 	"calendarSync.unlink": AGENDA_OWNER,
 
-	"team.list": member({ member: ["update"] }),
-	"team.invite": member({ invitation: ["create"] }),
-	"team.cancelInvitation": member({ invitation: ["cancel"] }),
-	"team.updateRole": member({ member: ["update"] }),
-	"team.remove": member({ member: ["delete"] }),
+	"team.list": anyTeam({ member: ["update"] }),
+	"team.invite": anyTeam({ invitation: ["create"] }),
+	"team.cancelInvitation": anyTeam({ invitation: ["cancel"] }),
+	"team.updateRole": anyTeam({ member: ["update"] }),
+	"team.remove": anyTeam({ member: ["delete"] }),
 	"team.mine": MFA,
 	"team.invitation": MFA,
 	"team.accept": MFA,
@@ -139,11 +144,25 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"practiceSite.unpublish": ORGANIZATION,
 
 	// Opening hours, new patients and absences, with the rights of the page editor.
-	"schedule.get": PAGE_READ,
-	"schedule.saveHours": PAGE_WRITE,
+	"schedule.get": anyTeam({ page: ["read"] }),
+	"schedule.saveHours": anyTeam({ page: ["update"] }),
 	"schedule.saveNewPatients": PAGE_WRITE,
-	"schedule.saveAbsence": PAGE_WRITE,
-	"schedule.deleteAbsence": PAGE_WRITE,
+	"schedule.saveAbsence": anyTeam({ page: ["update"] }),
+	"schedule.deleteAbsence": anyTeam({ page: ["update"] }),
+
+	// Pages managed by their structure: its claim, then what its team may do, then the answers of
+	// the practitioners it invites, for the page they own.
+	"structures.preview": MFA,
+	"structures.startClaim": MFA,
+	"structures.get": structure({ page: ["read"] }),
+	"structures.save": structure({ page: ["update"] }),
+	"structures.professionals": structure({ organization: ["update"] }),
+	"structures.invite": structure({ organization: ["update"] }),
+	"structures.removeProfessional": structure({ organization: ["update"] }),
+	"structures.transfer": structure({ organization: ["delete"] }),
+	"structures.close": structure({ organization: ["delete"] }),
+	"structures.ofPractice": ORGANIZATION,
+	"structures.answer": ORGANIZATION,
 
 	"gdpr.requestRemoval": PUBLIC,
 	"gdpr.report": PUBLIC,
