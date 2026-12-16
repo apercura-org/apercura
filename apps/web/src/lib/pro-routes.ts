@@ -25,11 +25,13 @@ export const PRO_ROUTES = {
 	notificationsUnsubscribe: "/pro/notifications/desabonnement",
 	locum: "/pro/remplacements",
 	locumProfile: "/pro/remplacements/profil",
+	locumLicence: "/pro/remplacements/licence",
 	locumAvailability: "/pro/remplacements/disponibilites",
 	locumNewMission: "/pro/remplacements/missions/nouvelle",
 	locumStatements: "/pro/remplacements/releves",
 	locumBilling: "/pro/remplacements/facturation",
 	adminClaims: "/pro/admin/revendications",
+	adminLicences: "/pro/admin/licences",
 	adminReports: "/pro/admin/signalements",
 	adminContacts: "/pro/admin/contacts",
 } as const;

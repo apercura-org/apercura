@@ -157,6 +157,12 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"Schedule.replacedDay": ["FR"],
 	"Schedule.replacedDates": ["FR"],
 	"Schedule.replacedSome": ["FR"],
+	"Schedule.replacedByStudent": ["FR"],
+	"auth.app.licence": ["FR"],
+	"emails.licenceApproved": ["FR"],
+	"emails.licenceRefused": ["FR"],
+	"emails.licenceRevoked": ["FR"],
+	"emails.licenceReminder": ["FR"],
 	// Practice sites are France's: their legal notice, and the rules the editor recalls
 	// (`practiceSitesOffered`).
 	"auth.app.nav.practiceSite": ["FR"],
@@ -291,6 +297,8 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	International: [],
 	Gallery: [],
 	Admin: [],
+	"auth.app.nav.adminLicences": [],
+	"emails.adminLicences": [],
 	"Claim.identifiers": [],
 };
 

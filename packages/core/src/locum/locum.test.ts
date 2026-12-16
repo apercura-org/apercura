@@ -26,7 +26,10 @@ import {
 	periodLength,
 	proposalExpiresAt,
 	proposalStatusAt,
+	REGISTERED_ONLY_RULES,
+	STUDENT_RULES,
 	startOfDay,
+	studentsMayReplace,
 } from ".";
 
 const PARIS = "Europe/Paris";
@@ -209,8 +212,15 @@ describe("who may apply", () => {
 		professionCode: "10",
 		listingSlug: "cardiologue",
 		organizationId: "practice",
+		acceptsStudents: true,
+		endsOn: "2027-01-29",
 	};
-	const person = { professionCode: "10", listingSlug: "cardiologue", organizationIds: ["mine"] };
+	const person = {
+		professionCode: "10",
+		listingSlug: "cardiologue",
+		organizationIds: ["mine"],
+		licence: null,
+	};
 
 	it("asks a doctor for the same specialty, the others for the same profession", () => {
 		expect(applicationRefusal(person, mission)).toBeNull();
@@ -235,6 +245,15 @@ describe("who may apply", () => {
 			),
 		).toBe("own_practice");
 	});
+
+	it("asks a student for a practice that takes them, and a licence that covers every day", () => {
+		const student = { ...person, licence: { expiresOn: "2027-01-29" } };
+		expect(applicationRefusal(student, mission)).toBeNull();
+		expect(applicationRefusal(student, { ...mission, endsOn: "2027-01-30" })).toBe("licence");
+		const registeredOnly = { ...mission, acceptsStudents: false };
+		expect(applicationRefusal(student, registeredOnly)).toBe("students");
+		expect(applicationRefusal(person, registeredOnly)).toBeNull();
+	});
 });
 
 describe("software", () => {
@@ -256,12 +275,16 @@ describe("rules", () => {
 	it("cites a source for every rule of every profession", () => {
 		const keys: string[] = [];
 		for (const profession of LOCUM_PROFESSIONS) {
-			const rules = LOCUM_RULES[profession];
-			expect(rules.length, profession).toBeGreaterThan(0);
+			const students = studentsMayReplace(profession)
+				? STUDENT_RULES[profession]
+				: [REGISTERED_ONLY_RULES[profession]];
+			expect(LOCUM_RULES[profession].length, profession).toBeGreaterThan(0);
+			expect(students.length, profession).toBeGreaterThan(0);
+			const rules = [...LOCUM_RULES[profession], ...students];
 			for (const rule of rules) {
 				keys.push(rule.key);
 				expect(rule.articles.length > 0 || rule.source !== undefined, rule.key).toBe(true);
-				for (const article of rule.articles) expect(article).toMatch(/^[LR]\.\d{4}-\d{1,3}$/);
+				for (const article of rule.articles) expect(article).toMatch(/^[DLR]\.\d{4}-\d{1,3}$/);
 			}
 		}
 		expect(new Set(keys).size).toBe(keys.length);

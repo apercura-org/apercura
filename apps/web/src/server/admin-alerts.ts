@@ -8,16 +8,16 @@ import { ADMIN_ALERT_INTERVAL, retentionMonths } from "./retention-config";
 
 /*
  * Alerts to the administrators when a queue gets new work: a claim sent for review, an "I am
- * this practitioner" contact request. Batched so they can never flood a mailbox: at most one
- * email per queue every ADMIN_ALERT_INTERVAL_MINUTES, counting what arrived since the previous
- * alert. The submission tries at once (the first one of a quiet period is alerted within
+ * this practitioner" contact request, a student's licence. Batched so they can never flood a
+ * mailbox: at most one email per queue every ADMIN_ALERT_INTERVAL_MINUTES, counting what arrived
+ * since the previous alert. The submission tries at once (the first one of a quiet period is alerted within
  * seconds); `jobs:tick admin-alerts` sends what arrived during the interval once it has passed.
  *
  * The email names no one: a count and a link to the queue, which sits behind the administrator's
  * second factor. Nothing is sent when no address is configured.
  */
 
-export const ADMIN_ALERT_KINDS = ["claims", "contact_requests"] as const;
+export const ADMIN_ALERT_KINDS = ["claims", "contact_requests", "licences"] as const;
 export type AdminAlertKind = (typeof ADMIN_ALERT_KINDS)[number];
 
 type Env = Record<string, string | undefined>;
@@ -62,7 +62,22 @@ const QUEUES = {
 		`,
 		path: "/pro/admin/contacts",
 	},
+	licences: {
+		pending: (since: string | null) => sql`
+			SELECT count(*)::integer AS count, max(created_at)::text AS latest
+			FROM locum.student_licences
+			WHERE status = 'pending'
+				AND (${since}::timestamptz IS NULL OR created_at > ${since}::timestamptz)
+		`,
+		path: "/pro/admin/licences",
+	},
 } as const satisfies Record<AdminAlertKind, unknown>;
+
+const NOTICES = {
+	claims: "adminClaims",
+	contact_requests: "adminContactRequests",
+	licences: "adminLicences",
+} as const satisfies Record<AdminAlertKind, string>;
 
 async function defaultSend(message: AdminAlertMessage) {
 	const { sendNotice } = await import("./mail/notices");
@@ -70,7 +85,7 @@ async function defaultSend(message: AdminAlertMessage) {
 		to: message.to,
 		// The publisher's own mailbox: the default (French) interface.
 		locale: "fr",
-		kind: message.kind === "claims" ? "adminClaims" : "adminContactRequests",
+		kind: NOTICES[message.kind],
 		values: { count: message.count },
 		actionUrl: message.queueUrl,
 	});

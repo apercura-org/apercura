@@ -1,5 +1,9 @@
 import "server-only";
-import { LOCUM_PROFESSIONS } from "@apercura/core/locum";
+import {
+	LOCUM_PROFESSIONS,
+	SPECIALTY_PROFESSION,
+	type StudentProfession,
+} from "@apercura/core/locum";
 import { FR_PROFESSIONS, FR_SPECIALTIES } from "@apercura/core/taxonomy";
 import type { Locale } from "~/i18n/routing";
 import { getTaxonomyLabels } from "./labels";
@@ -25,4 +29,17 @@ export async function locumLabels(locale: Locale): Promise<LocumLabels> {
 			return slug && label ? [[slug, label]] : [];
 		}),
 	);
+}
+
+/**
+ * The listings a student's licence can be for, by profession: the specialties of doctors, general
+ * practice among them, and the profession itself for the two others. The same slugs as a page's
+ * and a mission's, so that a licence is matched like a page.
+ */
+export function studentListings(): Record<StudentProfession, string[]> {
+	const specialties = Object.values(FR_SPECIALTIES)
+		.filter((specialty) => specialty.profession === SPECIALTY_PROFESSION)
+		.map((specialty) => specialty.slug);
+	const own = (code: StudentProfession) => FR_PROFESSIONS[code]?.slug ?? [];
+	return { "10": [...new Set(specialties)], "40": [own("40")].flat(), "50": [own("50")].flat() };
 }

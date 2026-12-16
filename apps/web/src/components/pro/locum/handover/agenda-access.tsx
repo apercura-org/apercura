@@ -1,7 +1,7 @@
 "use client";
 
 import { accessWindow, MAX_ACCESS_MARGIN_DAYS } from "@apercura/core/locum";
-import { Badge, Button, Dialog, DialogTrigger, ListBoxItem, Select } from "@apercura/ui";
+import { Badge, Button, Dialog, DialogTrigger, ListBoxItem, Notice, Select } from "@apercura/ui";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -9,7 +9,12 @@ import { PageSection } from "~/components/page-frame";
 import { useTRPC } from "~/trpc/client";
 import { ActionStatus } from "../../agenda/agenda-shared";
 import type { Result } from "../locum-shared";
-import { type PracticeHandover, useHandoverError, useHandoverRefresh } from "./handover-shared";
+import {
+	accessState,
+	type PracticeHandover,
+	useHandoverError,
+	useHandoverRefresh,
+} from "./handover-shared";
 import { useWindowText } from "./window-text";
 
 const MARGINS = Array.from({ length: MAX_ACCESS_MARGIN_DAYS + 1 }, (_, days) => days);
@@ -32,7 +37,7 @@ export function AgendaAccess({
 	const windowText = useWindowText(handover.timeZone);
 	const grant = useMutation(trpc.locumHandover.grantAccess.mutationOptions());
 	const revoke = useMutation(trpc.locumHandover.revokeAccess.mutationOptions());
-	const { id: engagementId, locumName: name, access } = handover;
+	const { id: engagementId, locumName: name, access, licenceEnded } = handover;
 	const [margin, setMargin] = useState(access?.marginDays ?? 0);
 	const [result, setResult] = useState<Result>(null);
 	const chosen = accessWindow({ ...handover, marginDays: margin });
@@ -54,14 +59,19 @@ export function AgendaAccess({
 				{access ? (
 					<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
 						<Badge tone={access.open ? "stamp" : "ink"}>
-							{t(access.open ? "state.open" : "state.planned")}
+							{t(`state.${accessState(handover)}`)}
 						</Badge>
 						<p className="text-body text-ink">{t("window", windowText(access))}</p>
 					</div>
 				) : (
 					<p className="text-body text-ink">{t(handover.agenda ? "state.none" : "noAgenda")}</p>
 				)}
-				{canEngage && handover.agenda && handover.status === "confirmed" ? (
+				{licenceEnded && (access || (handover.agenda && handover.status === "confirmed")) ? (
+					<Notice tone="info" role="none">
+						{t("licenceEnded")}
+					</Notice>
+				) : null}
+				{canEngage && handover.agenda && handover.status === "confirmed" && !licenceEnded ? (
 					<div className="flex flex-wrap items-end gap-3">
 						<Select
 							label={t("margin")}

@@ -12,6 +12,13 @@ type Outputs = inferRouterOutputs<AppRouter>["locumHandover"];
 export type PracticeHandover = Outputs["getForPractice"];
 export type LocumHandover = Outputs["get"];
 
+/** What the badge of an access says: closed while the licence of a student does not stand. */
+export const accessState = ({
+	access,
+	licenceEnded,
+}: Pick<PracticeHandover | LocumHandover, "access" | "licenceEnded">) =>
+	licenceEnded ? "closed" : access?.open ? "open" : "planned";
+
 /** Refusals only a handover meets; the others have their sentence with the rest of the space. */
 const KNOWN_ERRORS = [
 	"CONSENT_REQUIRED",

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireMfaSession, requirePlatformAdmin } from "~/server/auth/route-guard";
 import { ClaimError, readClaimDocument } from "~/server/claims/service";
 import { getDb } from "~/server/db";
+import { documentResponse } from "~/server/sealed-documents";
 import { getStorage } from "~/server/storage";
 
 /**
@@ -28,17 +29,7 @@ export async function GET(
 			adminId: guard.value.user.id,
 			headers: request.headers,
 		});
-		return new Response(new Uint8Array(document.body), {
-			headers: {
-				"content-type": document.contentType,
-				"content-disposition": "inline",
-				"cache-control": "no-store, private",
-				"x-content-type-options": "nosniff",
-				// A PDF or image only: no script, no frame, no form, no outgoing request.
-				"content-security-policy":
-					"default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox",
-			},
-		});
+		return documentResponse(document);
 	} catch (error) {
 		if (error instanceof ClaimError) return new Response(null, { status: 404 });
 		throw error;

@@ -9,6 +9,8 @@ import type { Locale } from "~/i18n/routing";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { getServerSession } from "~/server/auth/session";
 import { getDb } from "~/server/db";
+import { locumEnabled } from "~/server/locum/config";
+import { hasLicence } from "~/server/locum/licences";
 import { locumPractice } from "~/server/locum/practice";
 import { notificationsOffered } from "~/server/notifications/config";
 import { unreadCount } from "~/server/notifications/inbox";
@@ -58,12 +60,13 @@ export async function ProShell({
 	const t = await getTranslations({ locale, namespace: "auth" });
 	const session = showNav ? await getServerSession() : null;
 	const userId = session?.session.mfaVerifiedAt ? session.user.id : null;
-	const [context, unread] = userId
+	const [context, unread, licence] = userId
 		? await Promise.all([
 				getProContext(userId),
 				notificationsOffered(locale) ? unreadCount(getDb(), userId) : null,
+				locumEnabled() && hasLicence(getDb(), userId),
 			])
-		: [null, null];
+		: [null, null, false];
 	const items: ProNavItem[] = [
 		{ href: PRO_ROUTES.home, label: t("app.nav.home") },
 		...(context?.practice
@@ -72,7 +75,7 @@ export async function ProShell({
 					{ href: PRO_ROUTES.agenda, label: t("app.nav.agenda") },
 				]
 			: []),
-		...(context && locumPractice(context.practices)
+		...(licence || (context && locumPractice(context.practices))
 			? [{ href: PRO_ROUTES.locum, label: t("app.nav.locum") }]
 			: []),
 		...(context && context.pages.length > 0
@@ -95,6 +98,9 @@ export async function ProShell({
 	const admin: ProNavItem[] = context?.isPlatformAdmin
 		? [
 				{ href: PRO_ROUTES.adminClaims, label: t("app.nav.adminClaims") },
+				...(locumEnabled()
+					? [{ href: PRO_ROUTES.adminLicences, label: t("app.nav.adminLicences") }]
+					: []),
 				{ href: PRO_ROUTES.adminReports, label: t("app.nav.adminReports") },
 				{ href: PRO_ROUTES.adminContacts, label: t("app.nav.adminContacts") },
 			]

@@ -44,14 +44,19 @@ import {
 	generateOtpSalt,
 	hashOtp,
 	hashToken,
-	openBytes,
-	sealBytes,
 	verifyOtp,
 } from "../crypto/platform";
 import { endHandover } from "../locum/handover/ending";
 import { eraseLocumProfile } from "../locum/lifecycle";
 import { notify } from "../notifications/notify";
 import { practitionerWhere } from "../practitioner-ref";
+import {
+	documentPurgeDate,
+	documentType,
+	openDocument,
+	purgeDocuments,
+	storeDocument,
+} from "../sealed-documents";
 import type { StorageDriver } from "../storage";
 import { structuresEnabled } from "../structures/config";
 import { deleteStructureLinks } from "../structures/lifecycle";
@@ -83,30 +88,13 @@ export class ClaimError extends Error {
 	}
 }
 
-export const DOCUMENT_TYPES = ["application/pdf", "image/jpeg", "image/png", "image/webp"] as const;
 /** What a claim is proved with: a structure's by the mandate of the person who claims it. */
 export const DOCUMENT_KINDS = ["cps_card", "ordre_attestation", "structure_mandate"] as const;
 export type ClaimDocumentKind = (typeof DOCUMENT_KINDS)[number];
-export const MAX_DOCUMENT_BYTES = 10 * 1024 * 1024;
 export const MAX_DOCUMENTS = 4;
 const EMAIL_LINK_TTL_MS = 24 * 60 * 60 * 1000;
 const MAX_EMAIL_SENDS = 3;
 const MAX_CODE_ATTEMPTS = 5;
-/** Claim documents are deleted this long after the decision. */
-export const DOCUMENT_RETENTION_DAYS = 30;
-
-/** Magic bytes of the accepted document types (the declared type is never trusted alone). */
-export function sniffDocumentType(bytes: Uint8Array): (typeof DOCUMENT_TYPES)[number] | null {
-	const starts = (...values: number[]) => values.every((value, index) => bytes[index] === value);
-	if (starts(0x25, 0x50, 0x44, 0x46, 0x2d)) return "application/pdf";
-	if (starts(0xff, 0xd8, 0xff)) return "image/jpeg";
-	if (starts(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)) return "image/png";
-	if (starts(0x52, 0x49, 0x46, 0x46) && String.fromCharCode(...bytes.subarray(8, 12)) === "WEBP") {
-		return "image/webp";
-	}
-	return null;
-}
-
 // ---------------------------------------------------------------------------
 // Reading
 // ---------------------------------------------------------------------------
@@ -565,10 +553,7 @@ export async function addClaimDocument(
 	if ((input.kind === "structure_mandate") !== isStructurePage(owner)) {
 		throw new ClaimError("BAD_DOCUMENT");
 	}
-	if (input.bytes.byteLength === 0 || input.bytes.byteLength > MAX_DOCUMENT_BYTES) {
-		throw new ClaimError("BAD_DOCUMENT");
-	}
-	const contentType = sniffDocumentType(input.bytes);
+	const contentType = documentType(input.bytes);
 	if (!contentType) throw new ClaimError("BAD_DOCUMENT");
 	const [count] = await db
 		.select({ n: sql<number>`count(*)::integer` })
@@ -576,9 +561,7 @@ export async function addClaimDocument(
 		.where(and(eq(claimDocuments.claimId, claim.id), isNull(claimDocuments.purgedAt)));
 	if ((count?.n ?? 0) >= MAX_DOCUMENTS) throw new ClaimError("TOO_MANY_ATTEMPTS");
 	const id = randomUUID();
-	const storageKey = `claims/${randomUUID()}`;
-	const sealed = sealBytes(input.bytes, "claim_documents", "object", id);
-	await storage.put(storageKey, sealed, "application/octet-stream");
+	const storageKey = await storeDocument(storage, "claim_documents", id, input.bytes);
 	await db.insert(claimDocuments).values({
 		id,
 		claimId: claim.id,
@@ -663,7 +646,7 @@ async function releasePending(tx: Tx, practitionerId: number) {
 async function scheduleDocumentPurge(tx: Tx, claimId: string, decidedAt: Date) {
 	await tx
 		.update(claimDocuments)
-		.set({ purgeAfter: new Date(decidedAt.getTime() + DOCUMENT_RETENTION_DAYS * 86_400_000) })
+		.set({ purgeAfter: documentPurgeDate(decidedAt.getTime()) })
 		.where(and(eq(claimDocuments.claimId, claimId), isNull(claimDocuments.purgedAt)));
 }
 
@@ -1117,34 +1100,20 @@ export async function readClaimDocument(
 		subjectId: document.id,
 		headers: input.headers,
 	});
-	const object = await storage.get(document.storageKey);
-	if (!object) throw new ClaimError("NOT_FOUND");
-	return {
-		body: openBytes(object.body, "claim_documents", "object", document.id),
-		contentType: document.contentType,
-	};
+	const opened = await openDocument(storage, "claim_documents", document);
+	if (!opened) throw new ClaimError("NOT_FOUND");
+	return opened;
 }
 
 /**
- * Deletes claim documents whose retention ended (30 days after the decision), then the objects
- * a removed practitioner left in the storage (`directory.storage_deletions`). Returns how many
- * objects were deleted.
+ * Deletes the claim documents and the student licences whose retention ended (30 days after the
+ * decision), then the objects a removed practitioner left in the storage
+ * (`directory.storage_deletions`). Returns how many objects were deleted.
  */
 export async function purgeClaimDocuments(db: Database, storage: StorageDriver, now = new Date()) {
-	const due = await db.$client<{ id: string; storage_key: string }[]>`
-		SELECT id, storage_key FROM directory.claim_documents
-		WHERE purged_at IS NULL AND purge_after IS NOT NULL AND purge_after <= ${now.toISOString()}::timestamptz
-		ORDER BY purge_after
-		LIMIT 500
-	`;
-	for (const document of due) {
-		await storage.delete(document.storage_key);
-		await db
-			.update(claimDocuments)
-			.set({ purgedAt: now })
-			.where(eq(claimDocuments.id, document.id));
-	}
-	return due.length + (await drainStorageDeletions(db, storage));
+	const claimed = await purgeDocuments(db, storage, "claim_documents", now.getTime());
+	const licences = await purgeDocuments(db, storage, "student_licences", now.getTime());
+	return claimed + licences + (await drainStorageDeletions(db, storage));
 }
 
 /**

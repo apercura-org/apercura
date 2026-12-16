@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { slotParts } from "~/lib/slot-format";
 import { useTRPCClient } from "~/trpc/client";
+import { ReplacementText } from "./booking-summary";
 import { type ManagedAppointment, replacementOn } from "./booking-types";
 import { SlotWindow } from "./slot-window";
 
@@ -38,7 +39,6 @@ export function ManageReschedule({
 	onCancel: () => void;
 }) {
 	const t = useTranslations("booking.manage");
-	const tSummary = useTranslations("booking.panel.summary");
 	const locale = useLocale();
 	const client = useTRPCClient();
 	const [newSlot, setNewSlot] = useState<number | null>(null);
@@ -102,7 +102,7 @@ export function ManageReschedule({
 			/>
 			{replacement ? (
 				<Notice tone="info" role="status">
-					{tSummary("replacement", { locum: replacement, practitioner: practitionerName })}
+					<ReplacementText replacement={replacement} practitionerName={practitionerName} />
 				</Notice>
 			) : null}
 			<div className="flex flex-wrap-reverse items-center justify-between gap-3">

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { licenceApprovalSchema } from "~/lib/locum-licence-schema";
 import { afterApproval, notifyClaimRejected } from "~/server/claims/notify";
 import {
 	adminClaimDetail,
@@ -24,20 +25,37 @@ import {
 	reportQueue,
 	resolveReport,
 } from "~/server/gdpr/service";
+import { locumTrpc } from "~/server/locum/errors";
+import { tellDecision } from "~/server/locum/licence-notices";
+import {
+	approveLicence,
+	licenceForReview,
+	licenceQueue,
+	refuseLicence,
+	revokeLicence,
+} from "~/server/locum/licences";
 import { mailErrorSummary } from "~/server/mail/error-summary";
 import { sendNotice } from "~/server/mail/notices";
 import { refreshPractitioners } from "~/server/refresh";
 import { getStorage, storageConfigured } from "~/server/storage";
-import { createTRPCRouter, platformAdminProcedure } from "../init";
+import { type Context, createTRPCRouter, platformAdminProcedure } from "../init";
+import { licenceReviewProcedure, nowOf } from "../locum-procedures";
 import { service } from "./errors";
 
 const id = z.object({ id: z.uuid() });
 const reason = z.string().trim().min(3).max(500);
 
+/** Who decides, and when: what every decision on a licence records. */
+const reviewer = (ctx: Context & { user: { id: string } }) => ({
+	adminId: ctx.user.id,
+	nowMs: nowOf(ctx),
+	headers: ctx.headers,
+});
+
 /**
- * Platform administration: the claims queue, error reports, removal requests and the "I am this
- * practitioner" contact requests. Platform administrators carry no organization and never reach
- * patient data; every decryption is written to the platform audit log.
+ * Platform administration: the claims queue, the students' licences, error reports, removal
+ * requests and the "I am this practitioner" contact requests. Platform administrators carry no
+ * organization and never reach patient data; every decryption is written to the platform audit log.
  */
 export const adminRouter = createTRPCRouter({
 	claims: createTRPCRouter({
@@ -91,6 +109,50 @@ export const adminRouter = createTRPCRouter({
 				);
 				await refreshPractitioners(ctx.db().$client, [result.practitionerId]);
 				await notifyClaimRejected(ctx.db(), result.userId, input.reason);
+				return { ok: true as const };
+			}),
+	}),
+
+	/** Students' licences (FEATURE_LOCUM): read beside their document, never approved alone. */
+	licences: createTRPCRouter({
+		queue: licenceReviewProcedure.query(({ ctx }) => licenceQueue(ctx.db(), nowOf(ctx))),
+
+		detail: licenceReviewProcedure
+			.input(id)
+			.query(({ ctx, input }) =>
+				locumTrpc(() =>
+					licenceForReview(ctx.db(), { id: input.id, adminId: ctx.user.id, nowMs: nowOf(ctx) }),
+				),
+			),
+
+		approve: licenceReviewProcedure
+			.input(z.object({ id: z.uuid(), approval: licenceApprovalSchema }))
+			.mutation(async ({ ctx, input }) => {
+				const decided = await locumTrpc(() =>
+					approveLicence(ctx.db(), { ...input, ...reviewer(ctx) }),
+				);
+				await tellDecision(ctx.db(), decided, "licenceApproved");
+				return { ok: true as const };
+			}),
+
+		refuse: licenceReviewProcedure
+			.input(z.object({ id: z.uuid(), reason }))
+			.mutation(async ({ ctx, input }) => {
+				const decided = await locumTrpc(() =>
+					refuseLicence(ctx.db(), { ...input, ...reviewer(ctx) }),
+				);
+				await tellDecision(ctx.db(), decided, "licenceRefused", input.reason);
+				return { ok: true as const };
+			}),
+
+		/** Ends an approved licence before its last day. */
+		revoke: licenceReviewProcedure
+			.input(z.object({ id: z.uuid(), reason }))
+			.mutation(async ({ ctx, input }) => {
+				const decided = await locumTrpc(() =>
+					revokeLicence(ctx.db(), { ...input, ...reviewer(ctx) }),
+				);
+				await tellDecision(ctx.db(), decided, "licenceRevoked", input.reason);
 				return { ok: true as const };
 			}),
 	}),

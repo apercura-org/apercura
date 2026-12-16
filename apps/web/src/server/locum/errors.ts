@@ -4,7 +4,7 @@ import { TRPCError } from "@trpc/server";
 export type LocumErrorCode =
 	/** Nothing by that id that this person or practice may see. */
 	| "NOT_FOUND"
-	/** The person has no verified, published page in one of the five professions. */
+	/** The person has neither a verified, published page in one of the five professions nor a licence. */
 	| "NOT_ELIGIBLE"
 	/** The practice's page is no longer one a replacement may be offered for. */
 	| "PRACTICE_NOT_ELIGIBLE"
@@ -26,6 +26,22 @@ export type LocumErrorCode =
 	| "OWN_PRACTICE"
 	| "WRONG_PROFESSION"
 	| "WRONG_SPECIALTY"
+	/** A licence request of this person already waits for an answer. */
+	| "LICENCE_PENDING"
+	/** The licence's last day is over. */
+	| "LICENCE_OVER"
+	/** A council, a specialty or a last day that cannot be. */
+	| "LICENCE_INVALID"
+	/** The document is empty, too large, or neither a PDF nor an image. */
+	| "BAD_DOCUMENT"
+	/** A page they have claimed lets them replace: no licence is needed. */
+	| "PAGE_HELD"
+	/** An administrator does not decide on their own licence. */
+	| "OWN_LICENCE"
+	/** The practice takes registered practitioners only for this mission. */
+	| "STUDENTS_REFUSED"
+	/** Some days come after the last day of the student's licence, which the error's detail names. */
+	| "LICENCE_ENDS"
 	| "ALREADY_APPLIED"
 	| "DECLINED"
 	| "APPLICATION_CLOSED"
@@ -104,6 +120,14 @@ const TRPC_CODES: Record<LocumErrorCode, TRPCError["code"]> = {
 	OWN_PRACTICE: "FORBIDDEN",
 	WRONG_PROFESSION: "FORBIDDEN",
 	WRONG_SPECIALTY: "FORBIDDEN",
+	LICENCE_PENDING: "CONFLICT",
+	LICENCE_OVER: "CONFLICT",
+	LICENCE_INVALID: "BAD_REQUEST",
+	BAD_DOCUMENT: "BAD_REQUEST",
+	PAGE_HELD: "CONFLICT",
+	OWN_LICENCE: "FORBIDDEN",
+	STUDENTS_REFUSED: "FORBIDDEN",
+	LICENCE_ENDS: "CONFLICT",
 	ALREADY_APPLIED: "CONFLICT",
 	DECLINED: "CONFLICT",
 	APPLICATION_CLOSED: "CONFLICT",
@@ -141,19 +165,23 @@ const TRPC_CODES: Record<LocumErrorCode, TRPCError["code"]> = {
 };
 
 export class LocumError extends Error {
-	constructor(readonly code: LocumErrorCode) {
-		super(code);
+	/** `detail` is a fact the refusal names, never a sentence: it follows the code in the message. */
+	constructor(
+		readonly code: LocumErrorCode,
+		detail?: string,
+	) {
+		super(detail ? `${code}:${detail}` : code);
 		this.name = "LocumError";
 	}
 }
 
-/** Runs a service call and turns its LocumError into a TRPCError whose message is the code. */
+/** Runs a service call and turns its LocumError into a TRPCError whose message is the code and its detail. */
 export async function locumTrpc<T>(run: () => Promise<T>): Promise<T> {
 	try {
 		return await run();
 	} catch (error) {
 		if (error instanceof LocumError) {
-			throw new TRPCError({ code: TRPC_CODES[error.code], message: error.code, cause: error });
+			throw new TRPCError({ code: TRPC_CODES[error.code], message: error.message, cause: error });
 		}
 		throw error;
 	}

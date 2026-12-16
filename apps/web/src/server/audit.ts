@@ -5,6 +5,10 @@ import { clientRateLimitKey } from "./rate-limit-key";
 
 export type AuditAction =
 	| "claim_document.decrypt"
+	| "student_licence.decrypt"
+	| "student_licence.approve"
+	| "student_licence.refuse"
+	| "student_licence.revoke"
 	| "claim.approve"
 	| "claim.reject"
 	| "claim.phone_callback"

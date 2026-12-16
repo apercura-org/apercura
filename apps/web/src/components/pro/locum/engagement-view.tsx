@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Dialog, Fact, FactList, Form, TextField } from "@apercura/ui";
+import { Button, Dialog, Fact, FactList, Form, Notice, TextField } from "@apercura/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { inferRouterOutputs } from "@trpc/server";
 import { useFormatter, useTranslations } from "next-intl";
@@ -12,6 +12,7 @@ import { useTRPC } from "~/trpc/client";
 import type { AppRouter } from "~/trpc/routers/_app";
 import { ActionStatus } from "../agenda/agenda-shared";
 import { FavouriteButton } from "./favourite-button";
+import { StudentLine } from "./locum-person";
 import { EngagementBadge, type Result, useLocumError } from "./locum-shared";
 import { MessageButton } from "./message-button";
 import { MissionFacts } from "./mission-facts";
@@ -64,6 +65,14 @@ export function EngagementView({
 					<EngagementBadge status={engagement.status} />
 					<p className="text-body text-ink">{t(`state.${engagement.status}`)}</p>
 				</div>
+				{engagement.student?.ended ? (
+					<Notice title={t("licenceEnded.title")}>
+						<StudentLine student={engagement.student} />
+						<p>{t("licenceEnded.body")}</p>
+					</Notice>
+				) : (
+					<StudentLine student={engagement.student} />
+				)}
 				{cancelled ? (
 					<div className="flex max-w-[65ch] flex-col gap-1">
 						<p className="text-body text-ink">

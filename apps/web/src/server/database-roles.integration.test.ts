@@ -296,6 +296,7 @@ describe.skipIf(!url)("database roles (database)", () => {
 			"proposals",
 			"statement_days",
 			"statements",
+			"student_licences",
 		]);
 		for (const role of ["apercura_etl", "apercura_readonly", "apercura_jobs", "public"]) {
 			const [schema] = await db.$client<{ ok: boolean }[]>`

@@ -12,6 +12,8 @@ export const LOCUM_LIMITS = {
 	messagesPerUser: { max: 60, windowSeconds: 3_600 } satisfies RateLimitRule,
 	/** Conversations one person may report to the administrators. */
 	reportsPerUser: { max: 5, windowSeconds: 86_400 } satisfies RateLimitRule,
+	/** Licences one person may send, accepted or not: each one is read by an administrator. */
+	licencesPerUser: { max: 5, windowSeconds: 86_400 } satisfies RateLimitRule,
 	/** Practices or locums one side may keep in mind. */
 	favourites: 200,
 	/** Missions, then profiles, the job matches in one run; the rest waits for the next one. */

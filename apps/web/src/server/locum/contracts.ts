@@ -9,6 +9,7 @@ import {
 	contractAfter,
 	hasContract,
 	isSameName,
+	isStudent,
 } from "@apercura/core/locum/contract";
 import type { LocalDate } from "@apercura/core/time";
 import type { Database } from "@apercura/db";
@@ -19,9 +20,10 @@ import {
 	locumEngagements,
 	locumMissions,
 	locumProfiles,
+	locumStudentLicences,
 	practitioners,
 } from "@apercura/db/schema";
-import { and, asc, desc, eq, gt, inArray, isNotNull } from "drizzle-orm";
+import { and, asc, desc, eq, gt, inArray, isNotNull, sql } from "drizzle-orm";
 import { type ContractDetails, type ContractDraft, termsFor } from "~/lib/locum-contract-schema";
 import type { Executor, Transaction } from "~/server/db-executor";
 import { markPathRead } from "~/server/notifications/inbox";
@@ -29,7 +31,12 @@ import { todayIn } from "./clock";
 import { LOCUM_LIMITS } from "./config";
 import { contractPdf, sha256 } from "./contract-pdf";
 import { readDocument, storing } from "./contract-store";
-import { locumStanding, missionSites, requireReplacedPractitioner } from "./eligibility";
+import {
+	departmentName,
+	locumStanding,
+	missionSites,
+	requireReplacedPractitioner,
+} from "./eligibility";
 import { type EngagementParty, partyCondition } from "./engagements";
 import { LocumError } from "./errors";
 import { contractPath, contractReference, tellOfContract } from "./notices";
@@ -141,13 +148,85 @@ const addressLine = (site: {
 		.filter(Boolean)
 		.join(", ");
 
-export async function locumPractitionerId(db: Executor, engagement: EngagementRow) {
+/** The locum's profile: who they are, and their page unless they are a student. */
+async function locumProfileOf(db: Executor, engagement: EngagementRow) {
 	if (!engagement.profileId) return null;
 	const [profile] = await db
-		.select({ practitionerId: locumProfiles.practitionerId })
+		.select({ userId: locumProfiles.userId, practitionerId: locumProfiles.practitionerId })
 		.from(locumProfiles)
 		.where(eq(locumProfiles.id, engagement.profileId));
-	return profile?.practitionerId ?? null;
+	return profile ?? null;
+}
+
+/**
+ * The locum as the contract names them: by their page, or for a student by their licence. The
+ * approved one comes first, then what the engagement copied of it.
+ */
+async function locumPerson(db: Executor, engagement: EngagementRow): Promise<ContractPerson> {
+	const profile = await locumProfileOf(db, engagement);
+	const until = engagement.studentLicenceUntil;
+	if (profile?.practitionerId || !until) {
+		return person(db, engagement.locumName, profile?.practitionerId);
+	}
+	const [licence] = await db
+		.select({
+			until: locumStudentLicences.expiresOn,
+			councilCode: locumStudentLicences.councilCode,
+			rpps: locumStudentLicences.rpps,
+		})
+		.from(locumStudentLicences)
+		.where(
+			and(
+				eq(locumStudentLicences.userId, profile?.userId ?? ""),
+				eq(locumStudentLicences.status, "approved"),
+			),
+		);
+	const councilCode = licence?.councilCode ?? engagement.studentCouncilCode;
+	const [department] = await db.execute<{ name: string }>(
+		sql`select ${departmentName(sql`${councilCode}::text`)} as name`,
+	);
+	return {
+		name: engagement.locumName,
+		rpps: licence?.rpps ?? "",
+		address: "",
+		council: `Conseil départemental de l’Ordre (${department?.name})`,
+		licenceUntil: licence?.until ?? until,
+	};
+}
+
+/**
+ * The locum of a draft made again: what they typed stays, what is known of a student is read again
+ * (their licence may be renewed, or they may have a page since).
+ */
+const refreshed = (typed: ContractPerson, known: ContractPerson): ContractPerson =>
+	isStudent(typed) || isStudent(known)
+		? { ...known, address: typed.address || known.address }
+		: typed;
+
+/** Why this person may not sign for their side today, or null. */
+export async function signatureRefusal(
+	db: Executor,
+	input: {
+		party: ContractParty;
+		engagement: EngagementRow;
+		replacedId: number | null;
+		nowMs: number;
+	},
+): Promise<"NOT_THE_SIGNER" | "LICENCE_ENDS" | null> {
+	const { party, engagement, replacedId } = input;
+	const today = todayIn(engagement.timeZone, input.nowMs);
+	const profile = await locumProfileOf(db, engagement);
+	const locum = profile && (await locumStanding(db, profile.userId, today, profile.practitionerId));
+	// Nobody signs, on either side, a replacement that the student's licence does not cover.
+	if (profile && !profile.practitionerId) {
+		const until = locum?.licence?.expiresOn;
+		if (!locum || (until && until < engagement.endsOn)) return "LICENCE_ENDS";
+	}
+	const signer =
+		party.side === "locum"
+			? profile?.userId === party.userId && locum
+			: replacedId !== null && (await locumStanding(db, party.userId, today, replacedId));
+	return signer ? null : "NOT_THE_SIGNER";
 }
 
 /** The page the replacement is for: the mission's practitioner, else the practice's. */
@@ -179,7 +258,7 @@ export async function engagementFacts(
 	return {
 		profession: engagement.professionCode,
 		replaced: { ...replaced, address: replaced.address || address },
-		locum: await person(db, engagement.locumName, await locumPractitionerId(db, engagement)),
+		locum: await locumPerson(db, engagement),
 		place: [engagement.siteName, address].filter(Boolean).join(", "),
 		days: days as LocumDay[],
 	};
@@ -231,12 +310,14 @@ export async function saveContract(
 			if (open.status !== "draft") throw new LocumError("TRANSITION_REFUSED");
 			if (open.updatedAt.getTime() !== input.draft.seenAt) throw new LocumError("STALE_REVISION");
 			const content = contentOf(open);
+			const locum = refreshed(content.locum, await locumPerson(tx, engagement));
 			const [saved] = await tx
 				.update(locumContracts)
 				.set({
 					content: {
 						...content,
 						replaced: { ...content.replaced, ...input.data.details },
+						locum,
 						terms,
 					} satisfies ContractContent,
 				})
@@ -253,7 +334,7 @@ export async function saveContract(
 		const content: ContractContent = {
 			...facts,
 			replaced: { ...facts.replaced, ...input.data.details },
-			locum: amended ? contentOf(amended).locum : facts.locum,
+			locum: amended ? refreshed(contentOf(amended).locum, facts.locum) : facts.locum,
 			terms,
 			amends: amended?.concludedAt
 				? {
@@ -351,9 +432,18 @@ export async function completeContract(
 			const status = next(engagement, contract, "complete");
 			if (contract.version !== input.version) throw new LocumError("STALE_REVISION");
 			const content = contentOf(contract);
+			const { address, council } = input.details;
 			const document = await newVersion(
 				contract,
-				{ ...content, locum: { ...content.locum, ...input.details } },
+				{
+					...content,
+					locum: {
+						...content.locum,
+						address,
+						// The council of a student is the one of their reviewed licence, never typed.
+						...(isStudent(content.locum) ? {} : { council }),
+					},
+				},
 				input.nowMs,
 				store,
 			);
@@ -498,13 +588,21 @@ export async function signContract(
 			if (contract.documentSha256 !== input.documentSha256) throw new LocumError("STALE_REVISION");
 			const content = contentOf(contract);
 			const signer = party.side === "practice" ? content.replaced : content.locum;
-			const pageId =
-				party.side === "practice"
-					? contract.replacedPractitionerId
-					: await locumPractitionerId(tx, engagement);
-			if (pageId === null || !(await locumStanding(tx, party.userId, pageId))) {
-				throw new LocumError("NOT_THE_SIGNER");
+			if (engagement.studentLicenceUntil && engagement.profileId) {
+				// A licence is not revoked while a signature relies on it.
+				await tx.execute(sql`
+					select 1 from locum.student_licences l
+					join locum.profiles f on f.user_id = l.user_id and f.id = ${engagement.profileId}::uuid
+					where l.status = 'approved' for share of l
+				`);
 			}
+			const refusal = await signatureRefusal(tx, {
+				party,
+				engagement,
+				replacedId: contract.replacedPractitionerId,
+				nowMs,
+			});
+			if (refusal) throw new LocumError(refusal);
 			if (isIncomplete(content)) throw new LocumError("CONTRACT_INCOMPLETE");
 			if (!isSameName(input.name, signer.name)) throw new LocumError("SIGNER_NAME");
 			const { proposedAt, templateVersion } = contract;
@@ -591,7 +689,11 @@ export async function markSentToCouncil(
 ) {
 	await db.transaction(async (tx) => {
 		const { engagement, contract } = await lockContract(tx, input.party, input.contractId);
-		if (!CONCLUDED.includes(statusOf(contract))) throw new LocumError("TRANSITION_REFUSED");
+		// A student is registered with no council: the replaced practitioner sends it to theirs.
+		const asStudent = input.party.side === "locum" && isStudent(contentOf(contract).locum);
+		if (asStudent || !CONCLUDED.includes(statusOf(contract))) {
+			throw new LocumError("TRANSITION_REFUSED");
+		}
 		const { sentOn } = input;
 		if (sentOn && sentOn > todayIn(engagement.timeZone, input.nowMs)) {
 			throw new LocumError("INVALID_DAYS");

@@ -146,6 +146,65 @@ describe("the printed contract", () => {
 	});
 });
 
+describe("the contract of a student", () => {
+	const student = (
+		profession: ContractProfession,
+		locum: Partial<ContractContent["locum"]> = {},
+	): ContractContent => ({
+		...content(profession),
+		locum: {
+			name: "Noé Exemple",
+			rpps: "",
+			address: "2 rue Fictive, 69002 Lyon",
+			council: "Conseil départemental de l’Ordre (Rhône)",
+			licenceUntil: "2027-03-31",
+			...locum,
+		},
+	});
+
+	it.each([
+		["10", "étudiant en médecine", "D. 4131-2"],
+		["50", "étudiant sage-femme", "D. 4151-16"],
+	] as const)("names the licence and the authorisation (%s)", (code, quality, article) => {
+		const printed = text(student(code));
+		expect(printed).toContain(`Qualité ${quality}, titulaire d’une licence de remplacement`);
+		expect(printed).toContain("Licence délivrée par Conseil départemental de l’Ordre (Rhône)");
+		expect(printed).toContain("Dernier jour de la licence 31 mars 2027");
+		expect(printed).toMatch(/l’autorisation du conseil départemental de l’Ordre/);
+		expect(printed).toContain("trois mois au plus et peut être renouvelée");
+		expect(printed).toContain(article);
+		expect(printed).toContain("Le Titulaire s’engage à faire cet envoi");
+		// Registered nowhere, and nothing is missing from their contract.
+		expect(printed).not.toMatch(/inscrits?\b/);
+		expect(printed).not.toContain("Les parties s’engagent à faire cet envoi");
+		expect(printed).not.toContain("À compléter");
+		expect(contractDocument(student(code)).templateVersion).not.toBe(
+			contractDocument(content(code)).templateVersion,
+		);
+	});
+
+	it("prints an RPPS number only when there is one, and what is still to complete", () => {
+		const number = (printed: string) => printed.match(/^Numéro RPPS .*$/gm);
+		expect(number(text(student("10")))).toHaveLength(1);
+		expect(number(text(student("10", { rpps: "19999990013" })))).toHaveLength(2);
+		expect(text(student("10", { licenceUntil: "" }))).toContain(
+			"Dernier jour de la licence À compléter",
+		);
+	});
+
+	it("exists only where the code lets a student replace", () => {
+		expect(() => contractDocument(student("60"))).toThrow();
+		expect(() => contractDocument(student("70"))).toThrow();
+	});
+
+	it("tells the council of the replaced practitioner who the student is", () => {
+		const { body } = councilMessage(student("10"), "practice");
+		expect(body.replaceAll("\u00a0", " ")).toContain(
+			"Remplaçant : Noé Exemple, étudiant en médecine, licence de remplacement délivrée par : Conseil départemental de l’Ordre (Rhône), valable jusqu’au 31 mars 2027\n",
+		);
+	});
+});
+
 describe("the message to the council", () => {
 	it("is signed by its sender and names both parties", () => {
 		const message = councilMessage(content("70"), "locum");

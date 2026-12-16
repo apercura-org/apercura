@@ -1,6 +1,11 @@
 import "server-only";
 import { type EngagementStatus, engagementStatusOn } from "@apercura/core/locum";
-import { type ContractSide, councilMessage, isConcluded } from "@apercura/core/locum/contract";
+import {
+	type ContractSide,
+	councilMessage,
+	isConcluded,
+	isStudent,
+} from "@apercura/core/locum/contract";
 import { type LocalDate, parseLocalDate } from "@apercura/core/time";
 import type { Database } from "@apercura/db";
 import { locumContractEvents, locumContracts } from "@apercura/db/schema";
@@ -16,11 +21,10 @@ import {
 	engagementOf,
 	isIncomplete,
 	latestConcluded,
-	locumPractitionerId,
+	signatureRefusal,
 	statusOf,
 	visibleContracts,
 } from "./contracts";
-import { locumStanding } from "./eligibility";
 import { contractReference } from "./notices";
 
 /** One month after a contract is signed: the limit of the Code de la santé publique (L.4113-9). */
@@ -57,7 +61,6 @@ export async function engagementContracts(
 	const latest = await latestConcluded(db, engagement.id);
 	const replacedId = rows[0]?.replacedPractitionerId ?? null;
 	const facts = await engagementFacts(db, engagement, replacedId);
-	const pageId = party.side === "practice" ? replacedId : await locumPractitionerId(db, engagement);
 	const zone = engagement.timeZone;
 	return {
 		engagementId: engagement.id,
@@ -77,8 +80,10 @@ export async function engagementContracts(
 			retrocessionPercent: engagement.retrocessionPercent,
 			dailyMinimumCents: engagement.dailyMinimumCents,
 		},
-		/** Only the practitioner named in the contract signs; before one exists, nobody is refused. */
-		maySign: pageId === null || (await locumStanding(db, party.userId, pageId)) !== null,
+		/** Only the person named in the contract signs; before one exists, nobody is refused. */
+		signatureRefusal: rows[0]
+			? await signatureRefusal(db, { party, engagement, replacedId, nowMs: input.nowMs })
+			: null,
 		contracts: rows.map((row) =>
 			contractView(
 				row,
@@ -140,6 +145,8 @@ function contractView(
 		/** What is left to do with the councils, once concluded. */
 		council: signedOn
 			? {
+					/** The locum is a student: only the replaced practitioner has a council to write to. */
+					student: isStudent(content.locum),
 					deadline: councilDeadline(signedOn),
 					mine: side === "practice" ? row.practiceSentOn : row.locumSentOn,
 					other: side === "practice" ? row.locumSentOn : row.practiceSentOn,

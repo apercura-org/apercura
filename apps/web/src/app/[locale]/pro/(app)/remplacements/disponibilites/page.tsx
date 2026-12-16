@@ -45,9 +45,9 @@ async function Availability({ locale }: { locale: Locale }) {
 			messages={PRO_MESSAGES.locum}
 			current={PRO_ROUTES.locum}
 			title={t("title")}
-			lead={profile?.active ? t("lead") : undefined}
+			lead={standing && profile?.active ? t("lead") : undefined}
 		>
-			{profile?.active ? (
+			{standing && profile?.active ? (
 				<>
 					<PageSection id="locum-month" title={tDays("monthHeading")}>
 						<AvailabilityCalendar {...bounds} />

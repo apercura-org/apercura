@@ -1,4 +1,5 @@
 import "server-only";
+import { type ContractContent, isStudent } from "@apercura/core/locum/contract";
 import type { Database } from "@apercura/db";
 import { locumContracts, locumEngagements } from "@apercura/db/schema";
 import { eq, type SQL, sql } from "drizzle-orm";
@@ -47,7 +48,8 @@ export async function endContracts(tx: Transaction, engagements: SQL, side: "pra
 /**
  * The two reminders to send a concluded contract to the councils, for each side that has not said
  * it did: three days after the signature (two days before the first day if that is sooner), then
- * three weeks after it, a week before the legal limit. Returns how many contracts were due.
+ * three weeks after it, a week before the legal limit. A student has no council to send it to.
+ * Returns how many contracts were due.
  */
 export async function remindCouncils(db: Database, nowMs: number): Promise<number> {
 	if (!contractsEnabled()) return 0;
@@ -62,7 +64,8 @@ export async function remindCouncils(db: Database, nowMs: number): Promise<numbe
 			select c.id, c.engagement_id, ${round} as round
 			from locum.contracts c join locum.engagements e on e.id = c.engagement_id
 			where c.concluded_at is not null and c.council_reminders < ${round}
-				and e.status <> 'cancelled' and (c.practice_sent_on is null or c.locum_sent_on is null)
+				and e.status <> 'cancelled' and (c.practice_sent_on is null
+					or (c.locum_sent_on is null and not c.content->'locum' ? 'licenceUntil'))
 			order by c.id
 			limit 200
 			for update of c skip locked
@@ -84,7 +87,8 @@ export async function remindCouncils(db: Database, nowMs: number): Promise<numbe
 				nowMs,
 			} as const;
 			if (!contract.practiceSentOn) await tellOfContract(tx, engagement, "practice", notice);
-			if (!contract.locumSentOn) await tellOfContract(tx, engagement, "locum", notice);
+			const student = isStudent((contract.content as ContractContent).locum);
+			if (!contract.locumSentOn && !student) await tellOfContract(tx, engagement, "locum", notice);
 		}
 		return due.length;
 	});

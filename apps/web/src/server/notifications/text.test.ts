@@ -69,7 +69,11 @@ describe("the sentences of a notification", () => {
 	it.each(["fr", "en", "de", "es", "it"] as const)("has every kind in %s", (locale) => {
 		const unknown = notificationText(locale, "from_the_future", {});
 		for (const kind of Object.keys(NOTIFICATION_KINDS)) {
-			if (kind === "calendar_sync_failed") {
+			if (
+				["calendar_sync_failed", "licence_approved", "licence_refused", "licence_revoked"].includes(
+					kind,
+				)
+			) {
 				// About the account itself: it carries nothing.
 				const text = notificationText(locale, kind, {});
 				expect(text.title).not.toMatch(/Notifications\.|\{/);
@@ -84,6 +88,7 @@ describe("the sentences of a notification", () => {
 				{ sender: "Camille Exemple" },
 				{ structure: "Camille Exemple" },
 				{ name: "Camille Exemple" },
+				{ until: "2027-01-12" },
 			].find(
 				(candidate) =>
 					NOTIFICATION_KINDS[kind as NotificationKind].params.safeParse(candidate).success,

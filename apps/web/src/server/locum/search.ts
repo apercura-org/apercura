@@ -13,7 +13,7 @@ import { locumMissions } from "@apercura/db/schema";
 import { eq, type SQL, sql } from "drizzle-orm";
 import { at } from "~/server/booking/sql-time";
 import type { Executor } from "~/server/db-executor";
-import { todaySql } from "./clock";
+import { todayIn, todayInParis, todaySql } from "./clock";
 import { LOCUM_LIMITS } from "./config";
 import { practiceMayOffer } from "./eligibility";
 import { LocumError } from "./errors";
@@ -91,14 +91,17 @@ interface FoundMission {
 	application: ApplicationStatus | null;
 }
 
-/** Open missions of the person's profession, by distance or by start. */
+/**
+ * Open missions of the person's profession, by distance or by start. A student does not see those
+ * that take registered practitioners only.
+ */
 export async function searchMissions(
 	db: Database,
 	userId: string,
 	input: MissionSearch,
 	nowMs: number,
 ) {
-	const { standing, profile } = await requireLocum(db, userId);
+	const { standing, profile } = await requireLocum(db, userId, todayInParis(nowMs));
 	const placeId = input.placeId ?? profile.basePlaceId;
 	const meters = sql`coalesce(round(st_distance(${missionPoint}, base.point))::int, ${NO_DISTANCE}::int)`;
 	const order =
@@ -113,6 +116,7 @@ export async function searchMissions(
 		organization_id: string;
 		profession_code: string;
 		listing_slug: string;
+		accepts_students: boolean;
 		title: string | null;
 		town: string | null;
 		postcode: string | null;
@@ -126,7 +130,7 @@ export async function searchMissions(
 		daily_minimum_cents: number | null;
 		application: ApplicationStatus | null;
 	}>(sql`
-		select m.id, m.organization_id, m.profession_code, m.listing_slug, m.title,
+		select m.id, m.organization_id, m.profession_code, m.listing_slug, m.accepts_students, m.title,
 			coalesce(pl.name, s.commune_label) as town, s.postcode, ${meters} as meters,
 			m.starts_on::text, m.ends_on::text, m.time_zone,
 			(select count(*)::int from locum.mission_days d where d.mission_id = m.id) as days,
@@ -144,6 +148,7 @@ export async function searchMissions(
 			select (select centroid from directory.places where id = ${placeId}::int) as point
 		) base
 		where m.profession_code = ${standing.professionCode} and ${offered(nowMs)}
+			${standing.licence ? sql`and m.accepts_students` : sql``}
 			${input.radiusKm === null ? sql`` : sql`and (${missionPoint} is null or base.point is null or st_dwithin(${missionPoint}, base.point, ${input.radiusKm * 1000}))`}
 			${input.from ? sql`and m.starts_on >= ${input.from}::date` : sql``}
 			${input.to ? sql`and m.ends_on <= ${input.to}::date` : sql``}
@@ -196,7 +201,7 @@ export async function missionsForYou(
 	db: Database,
 	input: { userId: string; cursor: ForYouCursor | null; nowMs: number },
 ) {
-	const { profile } = await requireLocum(db, input.userId);
+	const { profile, standing } = await requireLocum(db, input.userId, todayInParis(input.nowMs));
 	const after = input.cursor
 		? sql`and (m.starts_on, mm.meters, m.id)
 			> (${input.cursor.date}::date, ${input.cursor.meters}::int, ${input.cursor.id}::uuid)`
@@ -237,6 +242,7 @@ export async function missionsForYou(
 		join directory.sites s on s.id = m.site_id
 		left join directory.places pl on pl.id = s.place_id
 		where f.id = ${profile.id}::uuid and ${offered(input.nowMs)} and not ${engagedMeanwhile}
+			${standing.licence ? sql`and m.accepts_students and m.ends_on <= ${standing.licence.expiresOn}::date` : sql``}
 			${after}
 		order by m.starts_on, mm.meters, m.id
 		limit ${LOCUM_LIMITS.pageSize + 1}
@@ -279,12 +285,20 @@ export function toKm(meters: number): number {
 
 const refusalFor = (
 	{ standing }: ActiveLocum,
-	mission: { profession_code: string; listing_slug: string; organization_id: string },
+	mission: {
+		profession_code: string;
+		listing_slug: string;
+		organization_id: string;
+		accepts_students: boolean;
+		ends_on: string;
+	},
 ) =>
 	applicationRefusal(standing, {
 		professionCode: mission.profession_code,
 		listingSlug: mission.listing_slug,
 		organizationId: mission.organization_id,
+		acceptsStudents: mission.accepts_students,
+		endsOn: mission.ends_on,
 	});
 
 /** Whether a mission may be applied to or accepted now (aliases resolved here). */
@@ -327,8 +341,9 @@ export async function missionForLocum(
 	missionId: string,
 	nowMs: number,
 ) {
-	const locum = await requireLocum(db, userId);
 	const [mission] = await db.select().from(locumMissions).where(eq(locumMissions.id, missionId));
+	const today = mission ? todayIn(mission.timeZone, nowMs) : todayInParis(nowMs);
+	const locum = await requireLocum(db, userId, today);
 	if (!mission) throw new LocumError("NOT_FOUND");
 	const [application] = await db.execute<{
 		id: string;
@@ -372,6 +387,8 @@ export async function missionForLocum(
 		replaced: replaced ? { name: replaced.name, slug: replaced.slug } : null,
 		distanceKm: meters === null ? null : toKm(meters),
 		refusal: applicationRefusal(locum.standing, mission),
+		/** Last day of the caller's licence when they are a student: what a refusal names. */
+		licenceUntil: locum.standing.licence?.expiresOn ?? null,
 		application: application
 			? {
 					id: application.id,

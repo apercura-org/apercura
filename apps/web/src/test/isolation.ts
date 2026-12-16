@@ -37,6 +37,12 @@ export const GLOBAL_MAINTENANCE = [
 	"purgeStructureLinks",
 	"purgePageViews",
 	"runLocumJob",
+	// ~/server/locum/licence-lifecycle.ts: every licence that ended or ends soon.
+	"expireLicences",
+	"remindLicences",
+	"purgeLicences",
+	// ~/server/sealed-documents.ts: every document past its retention.
+	"purgeDocuments",
 	"runWaitlist",
 	"sweepWaitlist",
 	"purgeConversations",

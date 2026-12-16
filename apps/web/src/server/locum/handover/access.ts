@@ -1,12 +1,13 @@
 import "server-only";
 import { accessWindow } from "@apercura/core/locum";
 import type { Database } from "@apercura/db";
-import { calendars, locumAgendaAccess, locumProfiles, member } from "@apercura/db/schema";
-import { and, eq, inArray, lte, type SQL } from "drizzle-orm";
+import { calendars, locumAgendaAccess, member } from "@apercura/db/schema";
+import { and, eq, inArray, lte, type SQL, sql } from "drizzle-orm";
 import { bookingEnabled } from "~/server/booking/config";
 import type { Transaction } from "~/server/db-executor";
 import { writeAudit } from "~/server/phi";
 import { LocumError } from "../errors";
+import { licenceStands } from "./active-access";
 import { lockConfirmed, ownedPractitionerId } from "./engagement";
 
 /*
@@ -90,12 +91,11 @@ export async function grantAgendaAccess(
 					.limit(1)
 			: [];
 		if (!practitionerId || !calendar) throw new LocumError("AGENDA_OFF");
-		const [locum] = engagement.profileId
-			? await tx
-					.select({ userId: locumProfiles.userId })
-					.from(locumProfiles)
-					.where(eq(locumProfiles.id, engagement.profileId))
-			: [];
+		const [locum] = await tx.execute<{ userId: string }>(sql`
+			select f.user_id as "userId" from locum.engagements e
+			join locum.profiles f on f.id = e.profile_id
+			where e.id = ${engagementId}::uuid and ${licenceStands(nowMs)}
+		`);
 		if (!locum) throw new LocumError("LOCUM_NOT_ELIGIBLE");
 		const [already] = await tx
 			.select({ id: member.id })

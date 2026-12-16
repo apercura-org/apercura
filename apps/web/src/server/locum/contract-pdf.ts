@@ -6,6 +6,7 @@ import {
 	type ContractSide,
 	contractDocument,
 	frenchDate,
+	isStudent,
 	typeset,
 } from "@apercura/core/locum/contract";
 import { type PdfWriter, renderPdf } from "~/server/pdf/document";
@@ -90,6 +91,7 @@ function writeSignaturePage(
 	contract: ContractDocument,
 	identity: Identity,
 	signed: { documentSha256: string; signatures: readonly PrintedSignature[] },
+	student: boolean,
 ) {
 	pdf.pageBreak();
 	pdf.heading("Page de signature", 2);
@@ -113,7 +115,7 @@ function writeSignaturePage(
 			{
 				label: "Identification",
 				value: typeset(
-					`compte titulaire de la page professionnelle vérifiée ; second facteur contrôlé le ${frenchInstant(signature.mfaVerifiedAt)}`,
+					`${student && signature.side === "locum" ? "compte dont la licence de remplacement a été contrôlée" : "compte titulaire de la page professionnelle vérifiée"} ; second facteur contrôlé le ${frenchInstant(signature.mfaVerifiedAt)}`,
 				),
 			},
 			{ label: "Consentement", value: "a déclaré avoir lu le document et accepter de le signer" },
@@ -148,8 +150,9 @@ export async function contractPdf(
 		},
 		(pdf) => {
 			writeContract(pdf, contract, identity);
-			if (identity && signed) writeSignaturePage(pdf, contract, identity, signed);
-			else writePaperSignatures(pdf);
+			if (identity && signed) {
+				writeSignaturePage(pdf, contract, identity, signed, isStudent(content.locum));
+			} else writePaperSignatures(pdf);
 		},
 	);
 	return { bytes, templateVersion: contract.templateVersion };

@@ -4,7 +4,15 @@ import { locumFavouriteLocums, locumFavouritePractices } from "@apercura/db/sche
 import { and, eq, type SQL, sql } from "drizzle-orm";
 import type { Executor, Transaction } from "~/server/db-executor";
 import { LOCUM_LIMITS } from "./config";
-import { mayReplace, practiceMayOffer } from "./eligibility";
+import {
+	locumPerson,
+	locumStands,
+	practiceMayOffer,
+	type StudentColumns,
+	type StudentNote,
+	studentColumns,
+	studentNote,
+} from "./eligibility";
 import { LocumError } from "./errors";
 import { ownProfileId } from "./profile";
 
@@ -78,9 +86,8 @@ export async function setFavouriteLocum(
 			return;
 		}
 		const [found] = await tx.execute(sql`
-			select 1 from locum.profiles f join directory.practitioners lp on lp.id = f.practitioner_id
-			where f.id = ${profileId}::uuid and f.active and f.findable
-				and ${mayReplace(sql.raw("lp"), sql.raw("f.user_id"))}
+			select 1 from locum.profiles f cross join ${locumPerson}
+			where f.id = ${profileId}::uuid and f.active and f.findable and ${locumStands}
 		`);
 		if (!found && !(await haveMet(tx, organizationId, profileId)))
 			throw new LocumError("NOT_FOUND");
@@ -132,40 +139,48 @@ interface Favourite {
 	/** The locum's profile or the practice's organization. */
 	id: string;
 	name: string;
-	slug: string;
+	/** Null: a student has no page. */
+	slug: string | null;
+	student: StudentNote | null;
 	listingSlug: string | null;
 	civilityCode: string | null;
 	lastEngagement: { id: string; startsOn: string; endsOn: string } | null;
 }
 
-/** Only people whose page is public: one withheld from the directory is not printed here either. */
-async function favourites(db: Database, from: SQL, pair: SQL): Promise<Favourite[]> {
-	const rows = await db.execute<{
-		id: string;
-		name: string;
-		slug: string;
-		listing_slug: string | null;
-		civility_code: string | null;
-		engagement_id: string | null;
-		starts_on: string | null;
-		ends_on: string | null;
-	}>(sql`
-		select k.id, o.first_name || ' ' || o.last_name as name, o.slug, o.listing_slug,
-			o.civility_code, e.id as engagement_id, e.starts_on::text, e.ends_on::text
-		from (${from}) k
-		join directory.practitioners o on o.id = k.practitioner_id
-			and o.status = 'active' and o.withheld_at is null
+/** `people` selects the ids and who each one is; `pair` ties alias `x` (engagements) to alias `k`. */
+async function favourites(
+	db: Database,
+	people: SQL,
+	pair: SQL,
+	nowMs: number,
+): Promise<Favourite[]> {
+	const rows = await db.execute<
+		StudentColumns & {
+			id: string;
+			name: string;
+			slug: string | null;
+			listing_slug: string | null;
+			civility_code: string | null;
+			engagement_id: string | null;
+			starts_on: string | null;
+			ends_on: string | null;
+		}
+	>(sql`
+		select k.*, k.first_name || ' ' || k.last_name as name, e.id as engagement_id,
+			e.starts_on::text, e.ends_on::text
+		from (${people}) k
 		left join lateral (
 			select x.id, x.starts_on, x.ends_on from locum.engagements x
 			where ${pair} and x.status <> 'cancelled'
 			order by x.starts_on desc, x.id limit 1
 		) e on true
-		order by directory.text_norm(o.last_name), directory.text_norm(o.first_name), k.id
+		order by directory.text_norm(k.last_name), directory.text_norm(k.first_name), k.id
 	`);
 	return [...rows].map((row) => ({
 		id: row.id,
 		name: row.name,
 		slug: row.slug,
+		student: studentNote(row, nowMs),
 		listingSlug: row.listing_slug,
 		civilityCode: row.civility_code,
 		lastEngagement:
@@ -175,26 +190,47 @@ async function favourites(db: Database, from: SQL, pair: SQL): Promise<Favourite
 	}));
 }
 
-export function favouriteLocums(db: Database, organizationId: string): Promise<Favourite[]> {
+/** Condition on a `directory.practitioners` alias: one withheld is not printed here either. */
+const published = (p: SQL) => sql`(${p}.status = 'active' and ${p}.withheld_at is null)`;
+
+export function favouriteLocums(
+	db: Database,
+	organizationId: string,
+	nowMs: number,
+): Promise<Favourite[]> {
 	return favourites(
 		db,
-		sql`select f.id::text as id, f.practitioner_id from locum.favourite_locums l
+		sql`select f.id::text as id, lp.first_name, lp.last_name, lp.slug, lp.listing_slug,
+				lp.civility_code, ${studentColumns}
+			from locum.favourite_locums l
 			join locum.profiles f on f.id = l.profile_id
-			where l.organization_id = ${organizationId}`,
+			cross join ${locumPerson}
+			where l.organization_id = ${organizationId} and (lp.licence_until is not null or exists (
+				select 1 from directory.practitioners o
+				where o.id = lp.practitioner_id and ${published(sql.raw("o"))}
+			))`,
 		sql`x.profile_id = k.id::uuid and x.organization_id = ${organizationId}`,
+		nowMs,
 	);
 }
 
 /** A practice is printed by the practitioner it replaces, as on its missions. */
-export async function favouritePractices(db: Database, userId: string): Promise<Favourite[]> {
+export async function favouritePractices(
+	db: Database,
+	userId: string,
+	nowMs: number,
+): Promise<Favourite[]> {
 	const profileId = await ownProfileId(db, userId);
 	return favourites(
 		db,
-		sql`select l.organization_id as id,
-				(select min(p.id) from directory.practitioners p where p.owner_org_id = l.organization_id)
-					as practitioner_id
+		sql`select l.organization_id as id, o.first_name, o.last_name, o.slug, o.listing_slug,
+				o.civility_code, null as licence_until, false as licence_approved, null as licence_council
 			from locum.favourite_practices l
+			join directory.practitioners o on ${published(sql.raw("o"))} and o.id = (
+				select min(p.id) from directory.practitioners p where p.owner_org_id = l.organization_id
+			)
 			where l.profile_id = ${profileId}::uuid`,
 		sql`x.organization_id = k.id and x.profile_id = ${profileId}::uuid`,
+		nowMs,
 	);
 }

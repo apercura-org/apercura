@@ -3277,7 +3277,8 @@
 				"date": "Data",
 				"time": "Ora",
 				"patient": "Paziente",
-				"replacement": "{practitioner} è assente in questo giorno. La riceverà {locum}."
+				"replacement": "{practitioner} è assente in questo giorno. La riceverà {locum}.",
+				"replacementStudent": "{name} studia {profession, select, 10 {medicina} 40 {odontoiatria} other {ostetricia}}."
 			},
 			"reason": {
 				"heading": "Qual è il motivo dell’appuntamento?",
@@ -3710,7 +3711,8 @@
 				"share": "Condividere",
 				"adminContacts": "Richieste di contatto",
 				"adminSection": "Amministrazione",
-				"structures": "Strutture"
+				"structures": "Strutture",
+				"adminLicences": "Licenze da studente"
 			},
 			"practicesHeading": "I suoi studi",
 			"columns": {
@@ -3739,7 +3741,12 @@
 			"pageHeading": "La sua pagina",
 			"pageSummary": "{views, plural, =0 {Nessuna visita} one {# visita} many {# visite} other {# visite}} negli ultimi 30 giorni; pagina completata al {score}%.",
 			"statsLink": "Vedere le statistiche e ciò che manca",
-			"shareLink": "Condividere la pagina: link, codice QR, locandina"
+			"shareLink": "Condividere la pagina: link, codice QR, locandina",
+			"licence": {
+				"heading": "Studente con una licenza di sostituzione?",
+				"body": "Gli studenti di medicina, odontoiatria e ostetricia possono fare sostituzioni in Francia senza avere una pagina, una volta verificata la licenza.",
+				"link": "Inviare la mia licenza"
+			}
 		},
 		"roles": {
 			"owner": "Titolare",
@@ -3933,6 +3940,55 @@
 				"Questo invito è valido per 48 ore.",
 				"Non se lo aspettava? Ignori questa e-mail: non succede nulla senza di lei."
 			]
+		},
+		"licenceApproved": {
+			"subject": "La sua licenza di sostituzione è approvata",
+			"title": "La sua licenza di sostituzione è approvata",
+			"body": [
+				"Gentile {name},",
+				"Il consiglio che l’ha rilasciata ha confermato la sua licenza. Può candidarsi alle sostituzioni fino al {until} compreso.",
+				"Ogni sostituzione richiede anche l’autorizzazione del consiglio, chiesta dal professionista sostituito."
+			],
+			"action": "Aprire la mia licenza"
+		},
+		"licenceRefused": {
+			"subject": "La sua licenza di sostituzione non è stata approvata",
+			"title": "La sua licenza di sostituzione non è stata approvata",
+			"body": [
+				"Gentile {name},",
+				"Motivo indicato: {reason}",
+				"Può correggere la sua richiesta e inviarla di nuovo dal suo spazio."
+			],
+			"action": "Aprire la mia licenza"
+		},
+		"licenceRevoked": {
+			"subject": "La sua licenza di sostituzione non è più valida su Apercura",
+			"title": "La sua licenza di sostituzione non è più valida su Apercura",
+			"body": [
+				"Gentile {name},",
+				"Motivo indicato: {reason}",
+				"Non può più candidarsi alle sostituzioni. Quelle già confermate non sono annullate: l’altra parte è stata avvisata, concordi con lei il seguito."
+			],
+			"action": "Aprire la mia licenza"
+		},
+		"licenceReminder": {
+			"subject": "La sua licenza di sostituzione termina il {until}",
+			"title": "La sua licenza di sostituzione termina il {until}",
+			"body": [
+				"Gentile {name},",
+				"L’ultimo giorno della sua licenza è il {until}. Dopo, non potrà più candidarsi alle sostituzioni.",
+				"Se il suo consiglio l’ha rinnovata, invii la nuova: quella attuale resta valida fino all’approvazione della nuova."
+			],
+			"action": "Aprire la mia licenza"
+		},
+		"adminLicences": {
+			"subject": "{count, plural, one {# licenza da studente da verificare} many {# licenze da studente da verificare} other {# licenze da studente da verificare}}",
+			"title": "{count, plural, one {Una licenza da studente attende una decisione} many {# licenze da studente attendono una decisione} other {# licenze da studente attendono una decisione}}",
+			"body": [
+				"{count, plural, one {Una licenza è stata inviata} many {# licenze sono state inviate} other {# licenze sono state inviate}} per la verifica dall’ultimo avviso.",
+				"Il dettaglio è nella coda dell’area professionisti, dietro il suo secondo fattore."
+			],
+			"action": "Aprire le licenze"
 		}
 	},
 	"Profile": {
@@ -4522,7 +4578,8 @@
 		"replaced": "Sostituzione affidata a <who>{name}</who>.",
 		"replacedDay": "Sostituzione affidata a <who>{name}</who> il {from}.",
 		"replacedDates": "Sostituzione affidata a <who>{name}</who> dal {from} al {until}.",
-		"replacedSome": "Sostituzione affidata a <who>{name}</who> in alcuni giorni, dal {from} al {until}."
+		"replacedSome": "Sostituzione affidata a <who>{name}</who> in alcuni giorni, dal {from} al {until}.",
+		"replacedByStudent": "{name} studia {profession, select, 10 {medicina} 40 {odontoiatria} other {ostetricia}}."
 	},
 	"PracticeSite": {
 		"skip": "Vai al contenuto",
@@ -4827,6 +4884,90 @@
 				"contacted": "Segnare come ricontattata",
 				"closed": "Chiudere"
 			}
+		},
+		"licences": {
+			"metaTitle": "Licenze da studente · Amministrazione · Apercura",
+			"title": "Licenze da studente",
+			"lead": "Le licenze di sostituzione inviate da studenti, dalla più vecchia. Ognuna è confrontata con il suo documento e confermata dal suo consiglio.",
+			"pendingHeading": "{count, plural, =0 {Nessuna licenza in attesa} one {# licenza in attesa} many {# licenze in attesa} other {# licenze in attesa}}",
+			"approvedHeading": "{count, plural, one {# licenza approvata} many {# licenze approvate} other {# licenze approvate}}",
+			"emptyTitle": "Niente da verificare",
+			"emptyBody": "Le licenze inviate per la verifica compaiono qui.",
+			"columns": {
+				"person": "Persona",
+				"council": "Consiglio",
+				"expiresOn": "Ultimo giorno",
+				"sent": "Inviata"
+			}
+		},
+		"licence": {
+			"metaTitle": "Licenza da studente · Amministrazione · Apercura",
+			"title": "Licenza di {name}",
+			"back": "Tornare alle licenze",
+			"typed": "Ciò che la persona ha scritto",
+			"fields": {
+				"empty": "Non indicato",
+				"status": "Stato",
+				"firstName": "Nome",
+				"lastName": "Cognome",
+				"occupation": "Professione e specialità",
+				"council": "Consiglio che l’ha rilasciata",
+				"expiresOn": "Ultimo giorno",
+				"rpps": "Numero RPPS",
+				"sent": "Inviata il",
+				"account": "E-mail dell’account",
+				"accountCreated": "Account creato il",
+				"check": "Confermata dal consiglio",
+				"reason": "Motivo indicato"
+			},
+			"status": {
+				"pending": "In attesa",
+				"approved": "Approvata",
+				"refused": "Respinta",
+				"withdrawn": "Ritirata",
+				"revoked": "Revocata",
+				"replaced": "Sostituita dal rinnovo",
+				"expired": "Scaduta"
+			},
+			"checked": "{channel}, il {date}",
+			"channels": {
+				"phone": "Per telefono",
+				"email": "Per e-mail",
+				"letter": "Per lettera",
+				"online": "Su un servizio online del consiglio"
+			},
+			"renews": "È un rinnovo: la licenza attuale resta valida fino al {date}, o finché non approva questa.",
+			"document": "Il documento",
+			"purged": "Il documento è stato eliminato.",
+			"openDocument": "Aprire la licenza",
+			"newTab": "si apre in una nuova scheda",
+			"auditNote": "L’apertura del documento lo decifra e viene registrata nel registro di audit, con il suo account e l’ora.",
+			"decisionTitle": "Decisione",
+			"decisionLead": "L’approvazione permette a questa persona di fare sostituzioni fino all’ultimo giorno della licenza. Il rifiuto le invia il motivo. Contatti il consiglio a un indirizzo o numero trovato da Lei, mai a quello fornito dalla persona.",
+			"own": "È la sua stessa licenza: decide un altro amministratore.",
+			"frozen": "Questo account è congelato: la licenza non può essere approvata.",
+			"over": "L’ultimo giorno di questa licenza è passato: non può essere approvata.",
+			"decision": "Decisione",
+			"approve": "Approvare la licenza",
+			"refuse": "Respingere la licenza",
+			"documentCheck": "Il nome, la professione e le date sono quelli del documento",
+			"councilCheck": "Il consiglio che l’ha rilasciata me l’ha confermata",
+			"checkRequired": "Spunti una volta verificato.",
+			"choose": "Scegli",
+			"channel": "Come l’ha confermata",
+			"channelRequired": "Scelga come il consiglio ha confermato.",
+			"confirmedOn": "Giorno della conferma",
+			"confirmedOnRequired": "Indichi il giorno della conferma del consiglio, oggi al più tardi.",
+			"reason": "Motivo (inviato alla persona)",
+			"reasonHint": "Indichi con parole semplici che cosa manca o è sbagliato.",
+			"reasonInvalid": "Indichi un motivo, in poche parole.",
+			"approveAction": "Approvare",
+			"refuseAction": "Respingere",
+			"revokeTitle": "Revocare",
+			"revokeLead": "Per una licenza ritirata dal consiglio o approvata per errore. La persona non può più candidarsi; le sue sostituzioni confermate restano, e le due parti di ognuna sono avvisate.",
+			"revokeAction": "Revocare la licenza",
+			"decisionFailed": "Non è stato possibile registrare la decisione. Ricarichi la pagina e riprovi.",
+			"saving": "Salvataggio"
 		}
 	},
 	"Gdpr": {
@@ -5469,11 +5610,12 @@
 		"hub": {
 			"metaTitle": "Sostituzioni",
 			"title": "Sostituzioni",
-			"lead": "Sostituisca un collega, o trovi qualcuno che La sostituisca. Gratuito, tra professionisti con la pagina verificata.",
+			"lead": "Sostituisca un collega, o trovi qualcuno che La sostituisca. Gratuito, tra professionisti con la pagina verificata e studenti con la licenza controllata.",
 			"notEligible": {
-				"title": "Non disponibile per la sua pagina",
-				"body": "Le sostituzioni sono aperte a medici, dentisti, ostetriche, infermieri e fisioterapisti in Francia la cui pagina è verificata e in linea.",
-				"action": "Tornare al suo spazio"
+				"title": "Non ancora disponibile per il suo account",
+				"body": "Le sostituzioni sono aperte a medici, dentisti, ostetriche, infermieri e fisioterapisti in Francia la cui pagina è verificata e in linea, e agli studenti di medicina, odontoiatria e ostetricia che hanno una licenza di sostituzione (licence de remplacement).",
+				"action": "Tornare al suo spazio",
+				"licence": "Ho una licenza da studente"
 			},
 			"sidesLabel": "I suoi due ruoli",
 			"shown": "Visualizzato",
@@ -5498,7 +5640,9 @@
 				"inactive": "Il suo profilo di sostituto non è attivo. Con il profilo vede gli incarichi proposti e può candidarsi.",
 				"editProfile": "Modificare il suo profilo di sostituto",
 				"activate": "Attivare il suo profilo di sostituto",
-				"availability": "Indicare la sua disponibilità"
+				"availability": "Indicare la sua disponibilità",
+				"noStanding": "Per ora non può fare nuove sostituzioni: la sua pagina o la sua licenza non lo consente più. Ciò che ha già concordato resta qui.",
+				"licence": "La sua licenza da studente"
 			},
 			"statements": "Rendiconti e note degli onorari",
 			"tabsLabel": "Sostituzioni",
@@ -5516,7 +5660,8 @@
 			"title": "Il suo profilo di sostituto",
 			"lead": "Non è pubblicato. Uno studio vede la sua città di base, i suoi software e la sua presentazione se si candida a uno dei suoi incarichi: con la sua candidatura, e anche dopo, se è chiusa o ritirata. Se permette agli studi di trovarla, quelli con un incarico entro la sua distanza vedono la sua città di base e i suoi software. Nessun altro li vede.",
 			"fromPage": "Il suo nome e la sua professione vengono dalla sua pagina Apercura.",
-			"back": "Tornare alle sostituzioni"
+			"back": "Tornare alle sostituzioni",
+			"fromLicence": "Il suo nome e la sua professione vengono dalla sua licenza da studente approvata."
 		},
 		"newMission": {
 			"metaTitle": "Proporre una sostituzione",
@@ -5542,9 +5687,9 @@
 			"locumLead": "Che cosa avete concordato, e come contattarvi."
 		},
 		"errors": {
-			"NOT_ELIGIBLE": "La sua pagina non consente sostituzioni in questo momento. Deve essere verificata, in linea e di una delle cinque professioni interessate.",
+			"NOT_ELIGIBLE": "Non può fare sostituzioni in questo momento: serve una pagina verificata, in linea e di una delle cinque professioni interessate, oppure una licenza da studente approvata.",
 			"PRACTICE_NOT_ELIGIBLE": "La pagina dello studio non consente sostituzioni in questo momento. Deve essere verificata e in linea.",
-			"LOCUM_NOT_ELIGIBLE": "Questa persona non può più fare sostituzioni: la sua pagina o il suo profilo non è più attivo.",
+			"LOCUM_NOT_ELIGIBLE": "Questa persona non può più fare sostituzioni: la sua pagina, la sua licenza o il suo profilo non è più attivo.",
 			"PROFILE_REQUIRED": "Attivi prima il suo profilo di sostituto.",
 			"UNKNOWN_SITE": "Questo luogo non è più tra i luoghi visibili del professionista. Ne scelga un altro.",
 			"SITE_NOT_LOCATED": "Questo luogo non ha un indirizzo utilizzabile. Lo corregga sulla pagina, o scelga un altro luogo.",
@@ -5565,7 +5710,14 @@
 			"PROPOSAL_CLOSED": "Questa richiesta è terminata: ha avuto risposta, o il termine è passato.",
 			"PROPOSAL_LIMIT": "Il suo studio può inviare 20 richieste dirette al giorno, e così si supererebbero. Scelga meno persone, o riprovi domani.",
 			"FAVOURITES_FULL": "La sua lista è piena. Tolga qualcuno, poi riprovi.",
-			"CONVERSATION_CLOSED": "Questa conversazione è chiusa: nessuno può più scrivervi."
+			"CONVERSATION_CLOSED": "Questa conversazione è chiusa: nessuno può più scrivervi.",
+			"STUDENTS_REFUSED": "Lo studio non accetta studenti per questo incarico.",
+			"LICENCE_ENDS": "La licenza dello studente è valida fino al {date}: non copre tutti i giorni di questo incarico. Non è stato inviato né confermato nulla.",
+			"LICENCE_PENDING": "Una licenza che ha inviato è già in attesa di risposta.",
+			"LICENCE_OVER": "L’ultimo giorno di questa licenza è passato.",
+			"LICENCE_INVALID": "La specialità, il consiglio o l’ultimo giorno non può essere corretto. Li verifichi, poi invii di nuovo.",
+			"BAD_DOCUMENT": "Questo documento non è leggibile. Invii un file PDF, JPEG, PNG o WebP di 10 MB al massimo.",
+			"PAGE_HELD": "La sua pagina verificata Le consente già di fare sostituzioni: non serve alcuna licenza."
 		},
 		"common": {
 			"generatedTitle": "{occupation}, {town}",
@@ -5705,7 +5857,12 @@
 			"publishHint": "Una volta pubblicato, lo vedono i professionisti della stessa professione con un profilo di sostituto attivo, con il nome del professionista sostituito.",
 			"save": "Salvare le modifiche",
 			"saving": "Salvataggio",
-			"close": "Chiudere senza salvare"
+			"close": "Chiudere senza salvare",
+			"students": {
+				"heading": "Studenti",
+				"hint": "Studenti la cui licenza di sostituzione è stata verificata con il consiglio che l’ha rilasciata. Prima di rispondere legge sempre che la persona è uno studente e l’ultimo giorno della licenza.",
+				"accept": "Possono candidarsi gli studenti con una licenza di sostituzione"
+			}
 		},
 		"facts": {
 			"heading": "La sostituzione",
@@ -5723,7 +5880,10 @@
 			"onCall": "Guardie",
 			"yes": "Sì",
 			"no": "No",
-			"days": "{count, plural, one {# giorno} many {# giorni} other {# giorni}}"
+			"days": "{count, plural, one {# giorno} many {# giorni} other {# giorni}}",
+			"students": "Studenti",
+			"studentsYes": "Accettati, con una licenza valida per tutti i giorni",
+			"studentsNo": "Non accettati per questo incarico"
 		},
 		"search": {
 			"town": "Vicino a",
@@ -5756,7 +5916,9 @@
 			"refusal": {
 				"own_practice": "Il suo studio",
 				"profession": "Altra professione",
-				"specialty": "Altra specialità"
+				"specialty": "Altra specialità",
+				"students": "Studenti non accettati",
+				"licence": "Finisce dopo la sua licenza"
 			},
 			"noDistance": "Non nota",
 			"km": "{km} km"
@@ -5875,7 +6037,9 @@
 			"refusal": {
 				"own_practice": "Questo incarico è proposto dal suo stesso studio: non può candidarsi.",
 				"profession": "Questo incarico riguarda un’altra professione.",
-				"specialty": "Questo incarico riguarda un’altra specialità: non può candidarsi."
+				"specialty": "Questo incarico riguarda un’altra specialità: non può candidarsi.",
+				"students": "Lo studio non accetta studenti per questo incarico.",
+				"licence": "La sua licenza è valida fino al {date}: non copre tutti i giorni di questo incarico, quindi non può candidarsi."
 			},
 			"message": "Messaggio allo studio",
 			"messageHint": "Facoltativo. Mai dati di pazienti.",
@@ -5883,7 +6047,8 @@
 			"shared": "Lo studio vede il suo nome, la sua pagina, la sua città di base, i suoi software, la sua presentazione e il suo messaggio. Vede la sua e-mail e il suo telefono solo se La accetta.",
 			"submit": "Inviare la mia candidatura",
 			"sending": "Invio",
-			"sent": "La sua candidatura è inviata. La risposta comparirà qui."
+			"sent": "La sua candidatura è inviata. La risposta comparirà qui.",
+			"sharedStudent": "Lo studio vede il suo nome, che è studente, l’ultimo giorno della sua licenza e il consiglio che l’ha rilasciata, la sua città di base, i suoi software, la sua presentazione e il suo messaggio. Non vede mai la licenza. Vede la sua e-mail e il suo telefono solo se La accetta."
 		},
 		"engagement": {
 			"stateLabel": "Stato della sostituzione",
@@ -5921,7 +6086,11 @@
 				"confirm": "Annullare la sostituzione"
 			},
 			"handoverPractice": "Consegne: pagina pubblica, agenda, note pratiche",
-			"handoverLocum": "Consegne: il suo nome, l’agenda, le note dello studio"
+			"handoverLocum": "Consegne: il suo nome, l’agenda, le note dello studio",
+			"licenceEnded": {
+				"title": "La licenza dello studente non copre più questa sostituzione",
+				"body": "La sostituzione non viene annullata d’ufficio. Una licenza rinnovata la copre di nuovo, una volta approvata qui. Altrimenti concordate il seguito con il consiglio che ha dato l’autorizzazione, e la annulli qui sotto se non può avere luogo."
+			}
 		},
 		"forYou": {
 			"intro": "Gli incarichi entro la sua distanza, in giorni che non ha già impegnato: prima i più prossimi nel tempo, poi i più vicini. Nessuno può pagare per comparire prima.",
@@ -6409,6 +6578,104 @@
 					"hint": "In Francia gli onorari versati a una stessa persona oltre {amount} all’anno sono dichiarati da chi li versa (DAS2; BOI-BIC-DECLA-30-70-20, § 140). La dichiarazione conta i pagamenti effettuati nell’anno, anche quelli fuori da Apercura. Queste cifre sono un aiuto, non una dichiarazione."
 				}
 			}
+		},
+		"student": {
+			"valid": "Studente, licenza di sostituzione valida fino al {date}, rilasciata dal consiglio dipartimentale dell’Ordine ({council}).",
+			"ended": "Studente, licenza di sostituzione non più valida. È stata rilasciata dal consiglio dipartimentale dell’Ordine ({council}), fino al {date}."
+		},
+		"licence": {
+			"metaTitle": "Licenza da studente",
+			"title": "La sua licenza di sostituzione",
+			"lead": "Per gli studenti di medicina, odontoiatria e ostetricia ai quali il consiglio ha rilasciato una licenza («licence de remplacement»). Una volta approvata, può candidarsi alle sostituzioni fino al suo ultimo giorno.",
+			"pageHeld": {
+				"title": "Nessuna licenza necessaria",
+				"body": "La sua pagina verificata Le consente già di fare sostituzioni.",
+				"action": "Aprire le sostituzioni"
+			},
+			"facts": {
+				"name": "Nome",
+				"occupation": "Professione",
+				"council": "Consiglio che l’ha rilasciata",
+				"expiresOn": "Ultimo giorno",
+				"rpps": "Numero RPPS",
+				"notGiven": "Non indicato"
+			},
+			"approved": {
+				"heading": "Licenza approvata",
+				"body": "Può fare sostituzioni fino al {date} compreso.",
+				"seen": "Gli studi a cui si candida leggono che è uno studente, l’ultimo giorno della sua licenza e il consiglio che l’ha rilasciata. Ogni sostituzione richiede anche l’autorizzazione del consiglio, chiesta dal professionista sostituito.",
+				"action": "Vedere le sostituzioni"
+			},
+			"pending": {
+				"heading": "Licenza in verifica",
+				"title": "La sua richiesta è stata ricevuta",
+				"body": "Inviata il {date}. Un amministratore la confronta con il documento e interpella il consiglio che l’ha rilasciata. Riceverà la risposta per e-mail.",
+				"renewal": "Nel frattempo la sua licenza attuale resta valida, fino al {date}."
+			},
+			"withdraw": {
+				"action": "Ritirare la richiesta",
+				"pending": "Ritiro in corso",
+				"title": "Ritirare questa richiesta?",
+				"body": "Nessuno la verificherà e il documento sarà eliminato. Potrà poi inviarne un’altra.",
+				"confirm": "Ritirare la richiesta"
+			},
+			"ended": {
+				"refused": {
+					"title": "La sua licenza non è stata approvata",
+					"body": "Può correggere la sua richiesta e inviarla di nuovo qui sotto."
+				},
+				"revoked": {
+					"title": "La sua licenza non è più valida qui",
+					"body": "Non può più candidarsi alle sostituzioni. Quelle già confermate non sono annullate: entrambe le parti sono state avvisate."
+				},
+				"expired": {
+					"title": "La sua licenza è scaduta",
+					"body": "Il suo ultimo giorno era il {date}. Invii quella rinnovata per riprendere le sostituzioni."
+				},
+				"reason": "Motivo indicato: {reason}"
+			},
+			"disabled": {
+				"title": "Qui non è possibile inviare una licenza",
+				"body": "Questa istanza di Apercura non riceve documenti, quindi qui non è possibile verificare una licenza."
+			},
+			"handling": {
+				"heading": "Che cosa ne viene fatto",
+				"review": "Un amministratore di questo sito legge la licenza e chiede al consiglio che l’ha rilasciata di confermarla. Nessuna licenza è approvata automaticamente.",
+				"document": "Il documento è cifrato ed eliminato 30 giorni dopo la decisione, o non appena ritira la richiesta o elimina il suo account.",
+				"practices": "Gli studi non vedono mai il documento: solo il suo nome, che è uno studente, l’ultimo giorno e il consiglio."
+			},
+			"form": {
+				"heading": "Inviare la sua licenza",
+				"intro": "Riporti ciò che è stampato sulla licenza.",
+				"renewHeading": "Rinnovare la sua licenza",
+				"renewIntro": "Invii la nuova licenza appena l’ha ricevuta: quella attuale resta valida fino all’approvazione della nuova, o fino al suo ultimo giorno.",
+				"profession": "Professione",
+				"choose": "Scegli",
+				"professionInvalid": "Scelga la professione della licenza.",
+				"registeredOnly": "In questa professione può sostituire solo un collega iscritto all’Ordine",
+				"specialty": "Specialità della licenza",
+				"specialtyHint": "Medicina generale, o la specialità stampata sulla licenza.",
+				"specialtyInvalid": "Scelga la specialità della licenza.",
+				"firstName": "Nome",
+				"lastName": "Cognome",
+				"nameInvalid": "Lo scriva come è stampato sulla licenza, in testo semplice.",
+				"council": "Consiglio che l’ha rilasciata",
+				"councilHint": "Il dipartimento del consiglio dell’Ordine.",
+				"councilInvalid": "Scelga il consiglio che ha rilasciato la licenza.",
+				"expiresOn": "Ultimo giorno della licenza",
+				"expiresOnHint": "L’ultimo giorno in cui è valida.",
+				"expiresOnInvalid": "Indichi l’ultimo giorno, oggi o più tardi.",
+				"rpps": "Numero RPPS (facoltativo)",
+				"rppsHint": "11 cifre, se ne ha già uno.",
+				"rppsInvalid": "Non è un numero RPPS. Verifichi le 11 cifre o lasci il campo vuoto.",
+				"file": "La licenza",
+				"fileChoose": "Scegliere il file",
+				"fileChange": "Scegliere un altro file",
+				"fileHint": "PDF, JPEG, PNG o WebP, 10 MB al massimo. Solo la licenza: nessun documento di identità.",
+				"fileInvalid": "Scelga il file della licenza.",
+				"submit": "Inviare per la verifica",
+				"sending": "Invio in corso"
+			}
 		}
 	},
 	"LocumHandover": {
@@ -6446,6 +6713,7 @@
 		"consent": {
 			"heading": "Il suo nome sulla pagina pubblica",
 			"lead": "Se accetta, lo studio può indicare sulla pagina di {name} che la sostituzione è affidata a lei, con le date e un link alla sua pagina se è online. I pazienti lo leggono anche prima di prenotare.",
+			"student": "La pagina dice anche che lei è studente.",
 			"label": "Accetto che il mio nome sia mostrato",
 			"hint": "Può cambiare idea in qualsiasi momento: il suo nome viene tolto subito.",
 			"printed": "Il suo nome compare per questi giorni:",
@@ -6461,6 +6729,7 @@
 			"state": {
 				"none": "Nessun accesso è aperto.",
 				"open": "Aperto",
+				"closed": "Chiuso: licenza",
 				"planned": "Previsto"
 			},
 			"window": "Dal {from} al {until} incluso.",
@@ -6481,7 +6750,9 @@
 			},
 			"openAgenda": "Aprire l’agenda",
 			"locumRule": "Vi legge dati sanitari: consulti solo ciò che serve alle cure del giorno. Ogni lettura è annotata nel registro degli accessi dello studio.",
-			"locumNone": "Lo studio non le ha aperto la sua agenda."
+			"locumNone": "Lo studio non le ha aperto la sua agenda.",
+			"licenceEnded": "La licenza dello studente non è più valida: il suo accesso all’agenda è chiuso, anche se la sostituzione resta confermata. Si riapre se viene approvata una licenza rinnovata.",
+			"locumLicenceEnded": "La sua licenza non è più valida: l’agenda le è chiusa. Si riapre se viene approvata una licenza rinnovata."
 		},
 		"appointments": {
 			"heading": "Appuntamenti già presi",
@@ -6598,7 +6869,13 @@
 			"nurseContract": "È obbligatorio un contratto scritto oltre le 24 ore, o per sostituzioni più brevi ma ripetute. I due infermieri lo trasmettono al loro consiglio dipartimentale.",
 			"nurseFund": "Il sostituto presenta la sua pratica alla sua cassa di assicurazione malattia (caisse) prima dell’inizio.",
 			"physioCouncil": "Il fisioterapista sostituito informa prima il suo consiglio dipartimentale dell’Ordine. Cessa ogni cura durante la sostituzione.",
-			"physioContract": "Il contratto scritto è trasmesso al consiglio entro un mese dalla firma. L’Ordine lo chiede prima dell’inizio."
+			"physioContract": "Il contratto scritto è trasmesso al consiglio entro un mese dalla firma. L’Ordine lo chiede prima dell’inizio.",
+			"doctorStudentAuthorisation": "Il sostituto è uno studente: il medico sostituito chiede prima l’autorizzazione del suo consiglio dipartimentale dell’Ordine. È data per questa sostituzione, per tre mesi al massimo, e può essere rinnovata.",
+			"doctorStudentLicence": "La licenza di sostituzione da sola non basta: senza questa autorizzazione lo studente non può sostituire.",
+			"dentistStudentAuthorisation": "Il sostituto è uno studente: il dentista sostituito chiede prima l’autorizzazione del consiglio dipartimentale dell’Ordine del luogo in cui esercita. È data per questa sostituzione, per tre mesi al massimo, e può essere rinnovata.",
+			"midwifeStudentAuthorisation": "Il sostituto è uno studente: l’ostetrica sostituita chiede prima l’autorizzazione del consiglio dipartimentale dell’Ordine del luogo della sostituzione. È data per questa sostituzione, per tre mesi al massimo, e può essere rinnovata.",
+			"nurseRegisteredOnly": "Un infermiere è sostituito da un collega iscritto all’Ordine. Le regole della professione non prevedono una licenza per gli studenti: uno studente infermiere non può sostituire.",
+			"physioRegisteredOnly": "Un fisioterapista è sostituito da un collega iscritto all’Ordine. Le regole della professione non prevedono una licenza per gli studenti: uno studente di fisioterapia non può sostituire."
 		}
 	},
 	"LocumContract": {
@@ -6606,6 +6883,7 @@
 			"byPractice": "La persona sostituita",
 			"byLocum": "Il sostituto",
 			"address": "Indirizzo professionale",
+			"studentAddress": "Il suo indirizzo",
 			"council": "Consiglio dell’Ordine a cui è iscritto",
 			"councilHint": "Per esempio: Conseil départemental du Rhône.",
 			"reasonLegend": "Motivo della sostituzione",
@@ -6688,6 +6966,19 @@
 				"rpps": "Numero RPPS",
 				"address": "Indirizzo professionale",
 				"council": "Consiglio dell’Ordine"
+			},
+			"quality": "Chi sostituisce è",
+			"qualities": {
+				"registered": "un professionista iscritto all’Ordine",
+				"student": "uno studente con licenza di sostituzione"
+			},
+			"student": {
+				"rpps": "Numero RPPS (facoltativo)",
+				"address": "Indirizzo",
+				"council": "Consiglio che ha rilasciato la licenza",
+				"until": "Ultimo giorno della licenza",
+				"untilHint": "Stampato nel contratto. Se lasciato vuoto, resta da completare.",
+				"untilShort": "La licenza deve coprire l’ultimo giorno della sostituzione."
 			},
 			"daysLegend": "Luogo e giorni",
 			"place": "Luogo della sostituzione",
@@ -6801,6 +7092,7 @@
 			"details": {
 				"heading": "I suoi dati nel contratto",
 				"missing": "Il suo indirizzo e il suo consiglio figurano nel contratto. Nessuno può firmarlo prima che li indichi.",
+				"missingStudent": "Il suo indirizzo figura nel contratto. Nessuno può firmarlo prima che lei lo indichi. La sua licenza e il suo consiglio ci sono già.",
 				"correct": "Correggerli crea una nuova versione: una firma già data non vale più.",
 				"submit": "Aggiungerli al contratto",
 				"done": "Una nuova versione è pronta, con i suoi dati."
@@ -6821,6 +7113,7 @@
 				"done": "La sua firma è registrata.",
 				"waiting": "Lei ha firmato. Manca l’altra firma.",
 				"incompletePractice": "Il sostituto deve prima aggiungere il suo indirizzo e il suo consiglio. Riceverà una notifica per la nuova versione da firmare.",
+				"incompleteStudent": "Lo studente deve prima aggiungere il suo indirizzo. Riceverà una notifica per la nuova versione da firmare.",
 				"incompleteLocum": "Aggiunga prima i suoi dati qui sopra: creano la versione da firmare.",
 				"notYou": "Qui può firmare solo {name}, dal proprio account."
 			},
@@ -6870,6 +7163,10 @@
 					"60": "Entrambi gli infermieri inviano il contratto, ciascuno al consiglio dipartimentale a cui è iscritto. Non lo inviamo mai al posto suo.",
 					"70": "Il fisioterapista sostituito comunica prima al suo consiglio dipartimentale chi lo sostituisce e quando. Poi il contratto va al consiglio. Non lo inviamo mai al posto suo."
 				},
+				"student": {
+					"practice": "Chi sostituisce è uno studente: questa sostituzione richiede anche l’autorizzazione del consiglio, che chiede lei. Il contratto non la sostituisce.",
+					"locum": "Come studente non è iscritto ad alcun consiglio: il professionista sostituito invia il contratto al suo."
+				},
 				"before": "Lo invii prima del primo giorno, il {date}.",
 				"deadline": "Il limite legale è il {date}, un mese dopo la firma (articolo L. 4113-9 del Code de la santé publique).",
 				"otherSent": "L’altra parte indica di averlo inviato il {date}.",
@@ -6916,6 +7213,7 @@
 				"CONTRACT_INCOMPLETE": "Nel contratto mancano dei dati. Li completi prima.",
 				"CONTRACT_OUTDATED": "Il nostro testo è cambiato da quando questo contratto è stato proposto. Lo studio deve proporlo di nuovo.",
 				"NOT_THE_SIGNER": "Solo il professionista indicato nel contratto può firmarlo, dal proprio account.",
+				"LICENCE_ENDS": "La licenza di sostituzione dello studente non copre, o non copre più, tutti i giorni di questa sostituzione. Qui non si può firmare nulla.",
 				"SIGNER_NAME": "Il nome inserito non è quello del contratto.",
 				"PRACTICE_NOT_ELIGIBLE": "La pagina dello studio deve essere verificata e online per preparare un contratto."
 			}
@@ -6981,7 +7279,7 @@
 			},
 			"account": {
 				"name": "Il suo account",
-				"description": "Le decisioni sulle pagine che rivendica."
+				"description": "Le decisioni sulle pagine che rivendica e sulla sua licenza da studente."
 			},
 			"locum": {
 				"name": "Sostituzioni",
@@ -7116,6 +7414,26 @@
 			"structure_handed_over": {
 				"title": "Le è stata affidata una struttura",
 				"body": "Ora è responsabile della pagina di {structure}."
+			},
+			"licence_approved": {
+				"title": "La sua licenza è approvata",
+				"body": "Ora può candidarsi alle sostituzioni, fino al suo ultimo giorno."
+			},
+			"licence_refused": {
+				"title": "La sua licenza non è stata approvata",
+				"body": "Il motivo è sulla pagina della sua licenza, dove può inviarla di nuovo."
+			},
+			"licence_revoked": {
+				"title": "La sua licenza non è più valida qui",
+				"body": "Non può più candidarsi alle sostituzioni. Il motivo è sulla pagina della sua licenza."
+			},
+			"licence_expiring": {
+				"title": "La sua licenza scade presto",
+				"body": "Il suo ultimo giorno è il {date}. Invii quella rinnovata per continuare a fare sostituzioni."
+			},
+			"locum_licence_ended": {
+				"title": "Una licenza da studente non copre più una sostituzione",
+				"body": "La sostituzione che inizia il {date} non è annullata: concordi il seguito con l’altra parte."
 			}
 		},
 		"email": {

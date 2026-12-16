@@ -22,6 +22,7 @@ import { and, eq, inArray, ne, sql } from "drizzle-orm";
 import { recordAudit } from "../audit";
 import { closeOrganization, finalizeClosures } from "../booking/closure";
 import { revokeOrganizationFeeds } from "../booking/feeds";
+import { takeLicenceDocuments } from "../locum/licence-lifecycle";
 import { eraseLocumProfile, exportLocum } from "../locum/lifecycle";
 import { eraseAuthor } from "../locum/message-lifecycle";
 import { releasePage } from "../profile/release";
@@ -334,7 +335,7 @@ export async function deletionPlan(db: Database, userId: string) {
  *   handed to a member keeps its missions, a closed one loses them;
  * - the messages it wrote to the other side of a replacement lose their text and their author,
  *   whichever side it wrote for; the other side still reads its own;
- * - claims and their documents are deleted with the account;
+ * - claims, student licences and their documents are deleted with the account;
  * - the last platform administrator cannot delete their account.
  * The platform audit log keeps the pseudonymous account id, and the access
  * log of a closed practice stays until its own retention.
@@ -442,7 +443,8 @@ export async function deleteAccount(
 			nowMs,
 		}));
 		await eraseAuthor(tx, input.userId);
-		// Sessions, sign-in methods, memberships, claims, checks and documents cascade.
+		objects.push(...(await takeLicenceDocuments(tx, input.userId)));
+		// Sessions, sign-in methods, memberships, claims, licences, checks and documents cascade.
 		await tx.delete(user).where(eq(user.id, input.userId));
 	});
 	// Practices with no email left to send go at once; the others with the jobs.

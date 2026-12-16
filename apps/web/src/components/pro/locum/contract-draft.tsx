@@ -19,15 +19,17 @@ export interface Details {
 export const detailsReady = ({ address, council }: Details) =>
 	!textProblem(address) && !textProblem(council);
 
-/** A party's own address and council, printed in the contract. */
+/** A party's own address and council, printed in the contract. A student's council is known. */
 export function DetailsFields({
 	values,
 	onChange,
 	submitted,
+	student = false,
 }: {
 	values: Details;
 	onChange: (values: Details) => void;
 	submitted: boolean;
+	student?: boolean;
 }) {
 	const t = useTranslations("LocumContract.form");
 	const problemText = useProblemText();
@@ -36,21 +38,23 @@ export function DetailsFields({
 		<>
 			<TextBox
 				id="contract-address"
-				label={t("address")}
+				label={t(student ? "studentAddress" : "address")}
 				error={error(values.address)}
 				maxLength={CONTRACT_FIELDS.address}
 				value={values.address}
 				onChange={(address) => onChange({ ...values, address })}
 			/>
-			<TextBox
-				id="contract-council"
-				label={t("council")}
-				hint={t("councilHint")}
-				error={error(values.council)}
-				maxLength={CONTRACT_FIELDS.council}
-				value={values.council}
-				onChange={(council) => onChange({ ...values, council })}
-			/>
+			{student ? null : (
+				<TextBox
+					id="contract-council"
+					label={t("council")}
+					hint={t("councilHint")}
+					error={error(values.council)}
+					maxLength={CONTRACT_FIELDS.council}
+					value={values.council}
+					onChange={(council) => onChange({ ...values, council })}
+				/>
+			)}
 		</>
 	);
 }

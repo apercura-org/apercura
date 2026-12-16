@@ -3,6 +3,7 @@ import { bookingEnabled } from "~/server/booking/config";
 import { at } from "~/server/booking/sql-time";
 import type { Executor } from "~/server/db-executor";
 import { locumEnabled } from "../config";
+import { locumPerson } from "../eligibility";
 
 /** A temporary access to the agenda of a replaced practitioner that is open now. */
 export interface ActiveAccess {
@@ -19,15 +20,32 @@ export interface ActiveAccess {
 }
 
 /**
- * Condition on aliases `a` (locum.agenda_access) and `e` (locum.engagements): the engagement still
- * stands between the practice and this very person, whose account is not frozen. Cancelling it
- * closes the access at once, even for a row left behind.
+ * Condition on aliases `f` (locum.profiles) and `e` (locum.engagements): the licence of a student
+ * is approved and not past its last day, as the practice counts days. Always true for someone who
+ * holds a page.
  */
-export const accessStands: SQL = sql`(
+export const licenceStands = (nowMs: number): SQL => sql`(
+	f.via <> 'student_licence' or exists (
+		select 1 from ${locumPerson}
+		where lp.licence_until is null or (
+			lp.licence_approved
+			and lp.licence_until >= (${at(nowMs)} at time zone e.time_zone)::date
+		)
+	)
+)`;
+
+/**
+ * Condition on aliases `a` (locum.agenda_access) and `e` (locum.engagements): the engagement still
+ * stands between the practice and this very person, whose account is not frozen and whose licence,
+ * for a student, still stands. Cancelling it or revoking the licence closes the access at once,
+ * even for a row left behind.
+ */
+export const accessStands = (nowMs: number): SQL => sql`(
 	e.id = a.engagement_id and e.organization_id = a.organization_id and e.status <> 'cancelled'
 	and exists (
 		select 1 from locum.profiles f join directory."user" u on u.id = f.user_id
 		where f.id = e.profile_id and f.user_id = a.user_id and u.frozen_at is null
+			and ${licenceStands(nowMs)}
 	)
 )`;
 
@@ -56,7 +74,7 @@ export async function activeAgendaAccess(
 			(array_agg(e.replaced_name order by a.expires_at desc))[1] as replaced_name,
 			(array_agg(e.time_zone order by a.expires_at desc))[1] as time_zone,
 			min(a.starts_at) as starts_at, max(a.expires_at) as expires_at
-		from locum.agenda_access a join locum.engagements e on ${accessStands}
+		from locum.agenda_access a join locum.engagements e on ${accessStands(input.nowMs)}
 		where a.user_id = ${input.userId}
 			${input.organizationId === undefined ? sql`` : sql`and a.organization_id = ${input.organizationId}`}
 			and a.starts_at <= ${at(input.nowMs)} and a.expires_at > ${at(input.nowMs)}

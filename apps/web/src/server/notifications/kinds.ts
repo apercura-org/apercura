@@ -54,6 +54,13 @@ export const NOTIFICATION_KINDS = {
 		topic: "account",
 		params: z.strictObject({ structure: publicName }),
 	}),
+	/** A student's licence: they may take replacements until its last day. */
+	licence_approved: define({ topic: "account", params: z.strictObject({}) }),
+	/** The reason is on the licence's page and in the email, as for a claim. */
+	licence_refused: define({ topic: "account", params: z.strictObject({}) }),
+	licence_revoked: define({ topic: "account", params: z.strictObject({}) }),
+	/** A month before the last day: time to send the next one. */
+	licence_expiring: define({ topic: "account", params: z.strictObject({ until: z.iso.date() }) }),
 	/** A patient booked a time online. */
 	booking_confirmed: define({ topic: "bookings", params: z.strictObject(slot) }),
 	/** A patient asks for a time the practice must accept. */
@@ -76,6 +83,8 @@ export const NOTIFICATION_KINDS = {
 	locum_mission_withdrawn: define({ topic: "locum", params: z.strictObject(replacement) }),
 	/** To the side that did not cancel. */
 	locum_engagement_cancelled: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To both sides of a confirmed replacement: the student's licence no longer covers it. */
+	locum_licence_ended: define({ topic: "locum", params: z.strictObject(replacement) }),
 	/** To the locum: a practice asks them directly. */
 	locum_proposal_received: define({ topic: "locum", params: z.strictObject(replacement) }),
 	/** To the practice: the locum it asked said yes, the replacement is confirmed. */

@@ -86,6 +86,8 @@ export const missionSchema = z
 		secretariat: z.boolean().nullable(),
 		housing: z.boolean().nullable(),
 		onCall: z.boolean().nullable(),
+		/** Whether a student with a licence may take it; nothing for nurses and physiotherapists. */
+		acceptsStudents: z.boolean().default(true),
 		days: z.array(locumDaySchema).min(1).max(MAX_MISSION_DAYS),
 	})
 	.refine((data) => data.retrocessionPercent !== null || data.dailyMinimumCents !== null, {

@@ -8,6 +8,7 @@ import { notify } from "~/server/notifications/notify";
 import { activeLocum, missionsAndLocums, suits } from "./candidates";
 import { todaySql } from "./clock";
 import { LOCUM_LIMITS } from "./config";
+import { locumPerson } from "./eligibility";
 import { missionPath, notice } from "./notices";
 import { currentMatch, engagedMeanwhile, offered } from "./search";
 
@@ -114,7 +115,7 @@ const untold = (nowMs: number) => sql`
 	join locum.missions m on ${currentMatch}
 	join directory.practitioners p on p.id = m.practitioner_id
 	join locum.profiles f on f.id = mm.profile_id
-	join directory.practitioners lp on lp.id = f.practitioner_id
+	cross join ${locumPerson}
 	where ${offered(nowMs)} and ${activeLocum} and not ${engagedMeanwhile}
 		and not exists (select 1 from locum.applications a
 			where a.mission_id = m.id and a.profile_id = f.id)

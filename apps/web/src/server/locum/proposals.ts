@@ -12,10 +12,12 @@ import type { Database } from "@apercura/db";
 import { locumMissions, locumProposals } from "@apercura/db/schema";
 import { and, eq, sql } from "drizzle-orm";
 import { at } from "~/server/booking/sql-time";
+import type { Transaction } from "~/server/db-executor";
 import { engagedDays } from "./applications";
 import { missionLocums } from "./candidates";
 import { closeProposals } from "./closing";
 import { LOCUM_LIMITS } from "./config";
+import { locumPerson, type StudentColumns, studentColumns, studentNote } from "./eligibility";
 import { LocumError } from "./errors";
 import { lockMission, missionDays } from "./missions";
 import { missionPath, notice, tellLocums, tellPractice } from "./notices";
@@ -53,7 +55,10 @@ export async function sendProposals(
 		if (!(await isOffered(tx, mission.id, input.nowMs))) throw new LocumError("MISSION_NOT_OPEN");
 		const { items } = await missionLocums(tx, { ...input, cursor: null, only: asked });
 		const to = items.filter((locum) => locum.refusal === null).map((locum) => locum.profileId);
-		if (to.length === 0) return { sent: 0, skipped: asked.length };
+		if (to.length === 0) {
+			await refuseEndedLicence(tx, mission, asked);
+			return { sent: 0, skipped: asked.length };
+		}
 
 		// Counted on the rows, under a lock of the practice's own: one request may hold several.
 		await tx.execute(sql`
@@ -99,6 +104,28 @@ export async function sendProposals(
 	});
 }
 
+/**
+ * Nobody could be asked: when the reason is a student's licence that ends before the mission does,
+ * the practice is told so, with the day.
+ */
+async function refuseEndedLicence(
+	tx: Transaction,
+	mission: { id: string },
+	profileIds: readonly string[],
+) {
+	const [short] = await tx.execute<{ until: string }>(sql`
+		select lp.licence_until::text as until
+		from locum.profiles f cross join ${locumPerson}
+		join locum.missions m on m.id = ${mission.id}::uuid
+		where f.id in (${sql.join(
+			profileIds.map((id) => sql`${id}::uuid`),
+			sql`, `,
+		)}) and lp.licence_until < m.ends_on
+		order by lp.licence_until desc limit 1
+	`);
+	if (short) throw new LocumError("LICENCE_ENDS", short.until);
+}
+
 /** The locum says no: the practice reads it, and never asks them again for this mission. */
 export async function declineProposal(
 	db: Database,
@@ -142,26 +169,29 @@ export async function missionProposals(
 	db: Database,
 	input: { organizationId: string; missionId: string; nowMs: number },
 ) {
-	const rows = await db.execute<{
-		id: string;
-		status: ProposalStatus;
-		reason: string | null;
-		expires_at: number;
-		time_zone: string;
-		name: string;
-		slug: string;
-		listing_slug: string | null;
-		civility_code: string | null;
-		town: string | null;
-		meters: number | null;
-	}>(sql`
-		select q.id, q.status, q.reason, ${ms("q.expires_at")} as expires_at, m.time_zone, lp.first_name || ' ' || lp.last_name as name, lp.slug,
+	const rows = await db.execute<
+		StudentColumns & {
+			id: string;
+			status: ProposalStatus;
+			reason: string | null;
+			expires_at: number;
+			time_zone: string;
+			name: string;
+			slug: string | null;
+			listing_slug: string | null;
+			civility_code: string | null;
+			town: string | null;
+			meters: number | null;
+		}
+	>(sql`
+		select q.id, q.status, q.reason, ${ms("q.expires_at")} as expires_at, m.time_zone,
+			${studentColumns}, lp.first_name || ' ' || lp.last_name as name, lp.slug,
 			lp.listing_slug, lp.civility_code, base.name as town,
 			round(st_distance(coalesce(s.location, pl.centroid), base.centroid))::int as meters
 		from locum.proposals q
 		join locum.missions m on m.id = q.mission_id
 		join locum.profiles f on f.id = q.profile_id
-		join directory.practitioners lp on lp.id = f.practitioner_id
+		cross join ${locumPerson}
 		left join directory.places base on base.id = f.base_place_id
 		left join directory.sites s on s.id = m.site_id
 		left join directory.places pl on pl.id = s.place_id
@@ -178,6 +208,7 @@ export async function missionProposals(
 			timeZone: row.time_zone,
 			name: row.name,
 			slug: row.slug,
+			student: studentNote(row, input.nowMs),
 			listingSlug: row.listing_slug,
 			civilityCode: row.civility_code,
 			town: row.town,

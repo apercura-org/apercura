@@ -39,6 +39,7 @@ import {
 	setFavouriteLocum,
 	setFavouritePractice,
 } from "~/server/locum/favourites";
+import { myLicences, withdrawLicence } from "~/server/locum/licences";
 import {
 	cancelMission,
 	createMission,
@@ -88,18 +89,30 @@ const dateCursor = z.object({ date: z.iso.date(), id: z.uuid() }).nullish();
  */
 export const locumRouter = createTRPCRouter({
 	profile: createTRPCRouter({
-		get: personProcedure.query(({ ctx }) => locumProfile(ctx.db(), ctx.user.id)),
+		get: personProcedure.query(({ ctx }) => locumProfile(ctx.db(), ctx.user.id, nowOf(ctx))),
 
 		save: personProcedure
 			.input(locumProfileSchema)
 			.mutation(({ ctx, input }) =>
-				locumTrpc(() => saveLocumProfile(ctx.db(), ctx.user.id, input)),
+				locumTrpc(() => saveLocumProfile(ctx.db(), ctx.user.id, input, nowOf(ctx))),
 			),
 
 		/** Towns for the base and the search: public names, no personal data. */
 		towns: personProcedure
 			.input(z.object({ q: z.string().trim().min(2).max(60) }))
 			.query(({ ctx, input }) => searchTowns(ctx.db(), input.q)),
+	}),
+
+	/**
+	 * The caller's student licences. Sending one carries a document, so it goes through
+	 * `/api/pro/locum/licence`.
+	 */
+	licence: createTRPCRouter({
+		mine: personProcedure.query(({ ctx }) => myLicences(ctx.db(), ctx.user.id, nowOf(ctx))),
+
+		withdraw: personProcedure.mutation(({ ctx }) =>
+			locumTrpc(() => withdrawLicence(ctx.db(), ctx.user.id, nowOf(ctx))),
+		),
 	}),
 
 	/** The days a locum can work. Only theirs, and only they read them. */
@@ -294,6 +307,7 @@ export const locumRouter = createTRPCRouter({
 				missionApplications(ctx.db(), {
 					organizationId: ctx.organizationId,
 					missionId: input.missionId,
+					nowMs: nowOf(ctx),
 				}),
 			),
 	}),
@@ -383,7 +397,7 @@ export const locumRouter = createTRPCRouter({
 	/** Who each side keeps in mind. Never shown to the other. */
 	favourites: createTRPCRouter({
 		locums: practiceProcedure("read").query(({ ctx }) =>
-			favouriteLocums(ctx.db(), ctx.organizationId),
+			favouriteLocums(ctx.db(), ctx.organizationId, nowOf(ctx)),
 		),
 
 		setLocum: practiceProcedure("write")
@@ -399,7 +413,7 @@ export const locumRouter = createTRPCRouter({
 			),
 
 		practices: personProcedure.query(({ ctx }) =>
-			locumTrpc(() => favouritePractices(ctx.db(), ctx.user.id)),
+			locumTrpc(() => favouritePractices(ctx.db(), ctx.user.id, nowOf(ctx))),
 		),
 
 		setPractice: personProcedure
@@ -460,6 +474,7 @@ export const locumRouter = createTRPCRouter({
 						userId: ctx.user.id,
 						applicationId: input.applicationId,
 						revision: input.revision,
+						nowMs: nowOf(ctx),
 					}),
 				),
 			),

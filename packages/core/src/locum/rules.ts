@@ -1,4 +1,4 @@
-import type { LocumProfession } from "./professions";
+import type { LocumProfession, StudentProfession } from "./professions";
 
 /*
  * "Before you start": the steps each profession's code of conduct asks for around a replacement.
@@ -7,7 +7,7 @@ import type { LocumProfession } from "./professions";
  * against its official text.
  */
 
-interface LocumRule {
+export interface LocumRule {
 	/** Message key of the sentence, unique across professions. */
 	key: string;
 	/** Articles of the Code de la santé publique, as cited. */
@@ -40,4 +40,22 @@ export const LOCUM_RULES: Readonly<Record<LocumProfession, readonly LocumRule[]>
 		{ key: "physioCouncil", articles: ["R.4321-107"] },
 		{ key: "physioContract", articles: ["L.4113-9"] },
 	],
+};
+
+/** The steps added when the locum is a student with a licence, after those above. */
+export const STUDENT_RULES: Readonly<Record<StudentProfession, readonly LocumRule[]>> = {
+	"10": [
+		{ key: "doctorStudentAuthorisation", articles: ["L.4131-2", "D.4131-2"] },
+		{ key: "doctorStudentLicence", articles: ["D.4131-2"] },
+	],
+	"40": [{ key: "dentistStudentAuthorisation", articles: ["L.4141-4", "D.4141-2"] }],
+	"50": [{ key: "midwifeStudentAuthorisation", articles: ["L.4151-6", "D.4151-16"] }],
+};
+
+/** Why a student cannot replace in the two other professions. */
+export const REGISTERED_ONLY_RULES: Readonly<
+	Record<Exclude<LocumProfession, StudentProfession>, LocumRule>
+> = {
+	"60": { key: "nurseRegisteredOnly", articles: ["R.4312-83", "L.4311-15"] },
+	"70": { key: "physioRegisteredOnly", articles: ["R.4321-107"] },
 };

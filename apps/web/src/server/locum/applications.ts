@@ -15,6 +15,13 @@ import { isUniqueViolation } from "~/server/booking/errors";
 import type { Executor, Transaction } from "~/server/db-executor";
 import { todayIn } from "./clock";
 import { LOCUM_LIMITS } from "./config";
+import {
+	type LocumStanding,
+	locumPerson,
+	type StudentColumns,
+	studentColumns,
+	studentNote,
+} from "./eligibility";
 import { LocumError, type LocumErrorCode } from "./errors";
 import { missionPath, notice, tellLocums, tellPractice } from "./notices";
 import { ownProfileId, requireLocum } from "./profile";
@@ -30,7 +37,14 @@ const REFUSALS: Record<ApplicationRefusal, LocumErrorCode> = {
 	own_practice: "OWN_PRACTICE",
 	profession: "WRONG_PROFESSION",
 	specialty: "WRONG_SPECIALTY",
+	students: "STUDENTS_REFUSED",
+	licence: "LICENCE_ENDS",
 };
+
+/** The refusal as an error; a licence that ends too early is named by its last day. */
+export function refusalError(refusal: ApplicationRefusal, { licence }: LocumStanding): LocumError {
+	return new LocumError(REFUSALS[refusal], refusal === "licence" ? licence?.expiresOn : undefined);
+}
 
 /** Serialises what one locum commits to; the row itself is not changed. */
 export async function lockProfile(tx: Transaction, profileId: string) {
@@ -74,9 +88,9 @@ export async function applyToMission(
 				.where(eq(locumMissions.id, input.missionId))
 				.for("share");
 			if (!mission || mission.status === "draft") throw new LocumError("NOT_FOUND");
-			const locum = await requireLocum(tx, input.userId);
+			const locum = await requireLocum(tx, input.userId, todayIn(mission.timeZone, input.nowMs));
 			const refusal = applicationRefusal(locum.standing, mission);
-			if (refusal) throw new LocumError(REFUSALS[refusal]);
+			if (refusal) throw refusalError(refusal, locum.standing);
 			if (
 				missionStatusOn(
 					{ status: mission.status as "open", startsOn: mission.startsOn },
@@ -155,7 +169,7 @@ export async function withdrawApplication(
 /** The locum agrees to the mission as it now stands, after the practice changed its terms. */
 export async function confirmTerms(
 	db: Database,
-	input: { userId: string; applicationId: string; revision: number },
+	input: { userId: string; applicationId: string; revision: number; nowMs: number },
 ) {
 	const profileId = await ownProfileId(db, input.userId);
 	await db.transaction(async (tx) => {
@@ -170,12 +184,17 @@ export async function confirmTerms(
 			);
 		if (!found) throw new LocumError("NOT_FOUND");
 		const [mission] = await tx
-			.select({ termsRevision: locumMissions.termsRevision })
+			.select()
 			.from(locumMissions)
 			.where(eq(locumMissions.id, found.missionId))
 			.for("share");
 		if (!mission) throw new LocumError("NOT_FOUND");
 		if (input.revision < mission.termsRevision) throw new LocumError("STALE_REVISION");
+		// The new days may come after the licence the person applied with.
+		const today = todayIn(mission.timeZone, input.nowMs);
+		const { standing } = await requireLocum(tx, input.userId, today);
+		const refusal = applicationRefusal(standing, mission);
+		if (refusal) throw refusalError(refusal, standing);
 		const updated = await tx
 			.update(locumApplications)
 			.set({ termsRevision: mission.termsRevision })
@@ -231,28 +250,30 @@ export async function declineApplication(
  */
 export async function missionApplications(
 	db: Database,
-	input: { organizationId: string; missionId: string },
+	input: { organizationId: string; missionId: string; nowMs: number },
 ) {
-	const rows = await db.execute<{
-		id: string;
-		profile_id: string;
-		favourite: boolean;
-		status: ApplicationStatus;
-		reason: string | null;
-		message: string | null;
-		name: string;
-		slug: string;
-		listing_slug: string | null;
-		civility_code: string | null;
-		town: string | null;
-		meters: number | null;
-		software: string[];
-		mission_software: string | null;
-		presentation: string | null;
-		terms_current: boolean;
-		created_at: string;
-	}>(sql`
-		select a.id, f.id as profile_id,
+	const rows = await db.execute<
+		StudentColumns & {
+			id: string;
+			profile_id: string;
+			favourite: boolean;
+			status: ApplicationStatus;
+			reason: string | null;
+			message: string | null;
+			name: string;
+			slug: string | null;
+			listing_slug: string | null;
+			civility_code: string | null;
+			town: string | null;
+			meters: number | null;
+			software: string[];
+			mission_software: string | null;
+			presentation: string | null;
+			terms_current: boolean;
+			created_at: string;
+		}
+	>(sql`
+		select a.id, f.id as profile_id, ${studentColumns},
 			exists (
 				select 1 from locum.favourite_locums k
 				where k.organization_id = m.organization_id and k.profile_id = f.id
@@ -266,7 +287,7 @@ export async function missionApplications(
 		from locum.applications a
 		join locum.missions m on m.id = a.mission_id
 		join locum.profiles f on f.id = a.profile_id
-		join directory.practitioners lp on lp.id = f.practitioner_id
+		cross join ${locumPerson}
 		left join directory.places base on base.id = f.base_place_id
 		left join directory.sites s on s.id = m.site_id
 		left join directory.places pl on pl.id = s.place_id
@@ -283,6 +304,7 @@ export async function missionApplications(
 		message: row.message,
 		name: row.name,
 		slug: row.slug,
+		student: studentNote(row, input.nowMs),
 		listingSlug: row.listing_slug,
 		civilityCode: row.civility_code,
 		town: row.town,

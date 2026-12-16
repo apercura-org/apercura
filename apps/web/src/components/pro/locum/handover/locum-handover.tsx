@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Switch } from "@apercura/ui";
+import { Badge, Notice, Switch } from "@apercura/ui";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -11,6 +11,7 @@ import { useTRPC } from "~/trpc/client";
 import { ActionStatus } from "../../agenda/agenda-shared";
 import type { Result } from "../locum-shared";
 import {
+	accessState,
 	type LocumHandover as Handover,
 	useHandoverError,
 	useHandoverRefresh,
@@ -43,7 +44,7 @@ export function LocumHandover({ initial }: { initial: Handover }) {
 					<div className="flex flex-col gap-3">
 						<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
 							<Badge tone={access.open ? "stamp" : "ink"}>
-								{t(access.open ? "access.state.open" : "access.state.planned")}
+								{t(`access.state.${accessState(handover)}`)}
 							</Badge>
 							<p className="text-body text-ink">{t("access.window", windowText(access))}</p>
 						</div>
@@ -59,6 +60,11 @@ export function LocumHandover({ initial }: { initial: Handover }) {
 									{t("access.openAgenda")}
 								</Link>
 							</p>
+						) : null}
+						{handover.licenceEnded ? (
+							<Notice tone="info" role="none">
+								{t("access.locumLicenceEnded")}
+							</Notice>
 						) : null}
 						<p className="max-w-[65ch] text-meta text-ink-muted">{t("access.locumRule")}</p>
 					</div>
@@ -100,6 +106,9 @@ function NameConsent({ handover }: { handover: Handover }) {
 			intro={t("lead", { name: handover.replacedName })}
 		>
 			<div className="flex flex-col gap-3">
+				{handover.student ? (
+					<p className="max-w-[65ch] text-body text-ink">{t("student")}</p>
+				) : null}
 				{confirmed || handover.nameConsent ? (
 					<Switch
 						isSelected={given}

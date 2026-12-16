@@ -11,6 +11,13 @@ import { locumEnabled } from "./config";
 import { contractKept, endContracts, exportContracts, remindCouncils } from "./contract-lifecycle";
 import { expireAgendaAccess } from "./handover/access";
 import { endHandover } from "./handover/ending";
+import {
+	expireLicences,
+	exportLicences,
+	profilesWithoutLicence,
+	purgeLicences,
+	remindLicences,
+} from "./licence-lifecycle";
 import { alertLocums, matchLocums } from "./matching";
 import {
 	exportMessages,
@@ -166,8 +173,9 @@ export async function closeLocumPractice(
  * A person leaves, or loses their page to its rightful owner: their confirmed engagements that
  * are not over are cancelled, then their profile is erased with their applications, the days they
  * marked, the proposals they received, the messages they wrote, the favourites on both sides and
- * the billing details of the practices they own. The other side keeps the concluded contracts and
- * the accepted statements. Returns the practitioners whose page named them, for the caller to
+ * the billing details of the practices they own, or their own as a student. The other side keeps the
+ * concluded contracts and the accepted statements. Their licences go with the account
+ * (`takeLicenceDocuments`). Returns the practitioners whose page named them, for the caller to
  * expire.
  */
 export async function eraseLocumProfile(
@@ -207,9 +215,10 @@ export async function eraseLocumProfile(
  * the matches of missions that are not open, the memory of alerts about missions that are over. The
  * applications and the proposals go with their mission; the days, the contracts, the statements and
  * the fee notes with their engagement, all of it kept while a side asks for that (`contractKept`).
- * A conversation goes as long after its last message. With the feature on, it then matches what
- * changed and tells the people concerned (matching.ts), and reminds both sides to send a concluded
- * contract to their council.
+ * A conversation goes as long after its last message, a student's licence as long after its end,
+ * with the profile nothing names any more. With the feature on, it then reminds the students whose
+ * licence ends soon, matches what changed and tells the people concerned (matching.ts), and reminds
+ * both sides to send a concluded contract to their council.
  */
 export async function runLocumJob(db: Database, nowMs: number) {
 	const expired = await db.transaction(async (tx) => {
@@ -267,6 +276,13 @@ export async function runLocumJob(db: Database, nowMs: number) {
 	`);
 	const missions = await db.execute(sql`delete from locum.missions where ends_on < ${limit}`);
 	const conversations = await purgeConversations(db, limit);
+	const licences = {
+		expired: await expireLicences(db, nowMs),
+		purged: await purgeLicences(db, limit),
+	};
+	for (const userId of await profilesWithoutLicence(db)) {
+		await db.transaction((tx) => eraseLocumProfile(tx, { userId, cause: "account_closed", nowMs }));
+	}
 	return {
 		expired,
 		completed: completed.count ?? 0,
@@ -275,8 +291,13 @@ export async function runLocumJob(db: Database, nowMs: number) {
 		engagements: engagements.count ?? 0,
 		missions: missions.count ?? 0,
 		conversations,
+		licences,
 		...(locumEnabled()
-			? { matched: await matchLocums(db, nowMs), alerted: await alertLocums(db, nowMs) }
+			? {
+					reminded: await remindLicences(db, nowMs),
+					matched: await matchLocums(db, nowMs),
+					alerted: await alertLocums(db, nowMs),
+				}
 			: {}),
 		reminded: await remindCouncils(db, nowMs),
 	};
@@ -284,9 +305,10 @@ export async function runLocumJob(db: Database, nowMs: number) {
 
 /**
  * The account's replacements for its data export (GDPR art. 15 and 20), on both sides: the
- * person's profile, the days they marked, their matches, applications, proposals, favourites,
- * engagements and the messages they wrote, then the missions and engagements of the practices they own. The people who
- * applied to those, were asked or are kept in mind are other people: they are only counted.
+ * person's profile and student licences, the days they marked, their matches, applications,
+ * proposals, favourites, engagements and the messages they wrote, then the missions and engagements
+ * of the practices they own. The people who applied to those, were asked or are kept in mind are
+ * other people: they are only counted.
  */
 export async function exportLocum(
 	db: Executor,
@@ -298,7 +320,7 @@ export async function exportLocum(
 	)`;
 	const [profile] = await db.execute<Record<string, unknown>>(sql`
 		select p.name as "baseTown", x.travel_radius_km as "travelRadiusKm", x.software, x.phone,
-			x.presentation, x.active, x.findable, x.created_at as "createdAt", x.updated_at as "updatedAt"
+			x.presentation, x.active, x.findable, x.via as "standsOn", x.created_at as "createdAt", x.updated_at as "updatedAt"
 		from locum.profiles x left join directory.places p on p.id = x.base_place_id
 		where x.user_id = ${input.userId}
 	`);
@@ -342,6 +364,7 @@ export async function exportLocum(
 		x.daily_minimum_cents as "dailyMinimumCents", x.software,
 		x.patients_per_day as "patientsPerDay", x.home_visits as "homeVisits", x.secretariat,
 		x.housing, x.on_call as "onCall", ${days("engagement")} as days, x.status,
+		x.student_council_code as "studentLicenceCouncil", x.student_licence_until as "studentLicenceUntil",
 		x.cancelled_at as "cancelledAt", x.cancelled_by as "cancelledBy",
 		x.cancel_reason as "cancelReason", x.name_consent_at as "nameConsentAt",
 		(select json_build_object('from', a.starts_at, 'until', a.expires_at)
@@ -365,7 +388,8 @@ export async function exportLocum(
 		select x.id, x.title, x.description, x.retrocession_percent as "retrocessionPercent",
 			x.daily_minimum_cents as "dailyMinimumCents", x.software,
 			x.patients_per_day as "patientsPerDay", x.home_visits as "homeVisits", x.secretariat,
-			x.housing, x.on_call as "onCall", ${days("mission")} as days, x.status,
+			x.housing, x.on_call as "onCall", x.accepts_students as "acceptsStudents",
+			${days("mission")} as days, x.status,
 			x.published_at as "publishedAt", x.created_at as "createdAt",
 			(select count(*)::int from locum.applications a where a.mission_id = x.id)
 				as "applicationsReceived",
@@ -378,6 +402,7 @@ export async function exportLocum(
 	`);
 	return {
 		profile: profile ?? null,
+		licences: await exportLicences(db, input.userId),
 		availability: [...availability],
 		matches: [...matches],
 		applications: [...applications],

@@ -1,9 +1,11 @@
 import "server-only";
+import type { LocalDate } from "@apercura/core/time";
 import type { Database } from "@apercura/db";
 import { locumProfiles, places } from "@apercura/db/schema";
 import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { LOCUM_FIELDS, type LocumProfileData } from "~/lib/locum-schema";
-import type { Executor } from "~/server/db-executor";
+import type { Executor, Transaction } from "~/server/db-executor";
+import { todayInParis } from "./clock";
 import { type LocumStanding, locumStanding } from "./eligibility";
 import { LocumError } from "./errors";
 
@@ -82,12 +84,17 @@ export interface ActiveLocum {
 }
 
 /**
- * The caller as a locum, or a refusal: no eligible page (`NOT_ELIGIBLE`), or no active profile
- * (`PROFILE_REQUIRED`). Called by every procedure that offers missions or sends an application.
+ * The caller as a locum on a civil day, or a refusal: no eligible page nor licence
+ * (`NOT_ELIGIBLE`), or no active profile (`PROFILE_REQUIRED`). Called by every procedure that
+ * offers missions or sends an application.
  */
-export async function requireLocum(db: Executor, userId: string): Promise<ActiveLocum> {
+export async function requireLocum(
+	db: Executor,
+	userId: string,
+	today: LocalDate,
+): Promise<ActiveLocum> {
 	const profile = await profileRow(db, userId);
-	const standing = await locumStanding(db, userId, profile?.practitionerId);
+	const standing = await locumStanding(db, userId, today, profile?.practitionerId);
 	if (!standing) throw new LocumError("NOT_ELIGIBLE");
 	if (!profile?.active) throw new LocumError("PROFILE_REQUIRED");
 	return { standing, profile };
@@ -108,19 +115,20 @@ export async function hasLocumProfile(db: Executor, userId: string): Promise<boo
 	return (await profileRow(db, userId)) !== null;
 }
 
-/** What the profile form shows: the facts read from the page, then the person's own answers. */
-export async function locumProfile(db: Database, userId: string) {
+/** What the profile form shows: the facts read from the page or licence, then the person's answers. */
+export async function locumProfile(db: Database, userId: string, nowMs: number) {
 	const row = await profileRow(db, userId);
-	const standing = await locumStanding(db, userId, row?.practitionerId);
-	if (!standing) return { standing: null, profile: null };
+	const standing = await locumStanding(db, userId, todayInParis(nowMs), row?.practitionerId);
 	const town = row?.basePlaceId ? await townById(db, row.basePlaceId) : null;
 	return {
-		standing: {
+		// Without it, the profile still leads to what the person agreed to before.
+		standing: standing && {
 			name: standing.name,
 			slug: standing.slug,
 			professionCode: standing.professionCode,
 			listingSlug: standing.listingSlug,
 			civilityCode: standing.civilityCode,
+			licence: standing.licence,
 		},
 		profile: row
 			? {
@@ -137,26 +145,57 @@ export async function locumProfile(db: Database, userId: string) {
 	};
 }
 
-/** Creates or updates the caller's profile. The page it stands on never changes afterwards. */
-export async function saveLocumProfile(db: Database, userId: string, data: LocumProfileData) {
+/**
+ * Creates or updates the caller's profile. The page it stands on never changes afterwards; a
+ * student's moves to their page once they have claimed one.
+ */
+export async function saveLocumProfile(
+	db: Database,
+	userId: string,
+	data: LocumProfileData,
+	nowMs: number,
+) {
 	await db.transaction(async (tx) => {
 		const existing = await profileRow(tx, userId);
-		const standing = await locumStanding(tx, userId, existing?.practitionerId);
+		const standing = await locumStanding(tx, userId, todayInParis(nowMs), existing?.practitionerId);
 		if (!standing) throw new LocumError("NOT_ELIGIBLE");
 		if (data.basePlaceId !== null && !(await townById(tx, data.basePlaceId))) {
 			throw new LocumError("UNKNOWN_PLACE");
 		}
-		await tx
+		const { via, practitionerId } = standing;
+		const [saved] = await tx
 			.insert(locumProfiles)
-			.values({ userId, practitionerId: standing.practitionerId, ...data })
+			.values({ userId, via, practitionerId, ...data })
 			.onConflictDoUpdate({
 				target: locumProfiles.userId,
 				// The revision makes the job match the profile again: the distance may have changed.
 				set: {
 					...data,
+					via,
+					practitionerId,
 					revision: sql`${locumProfiles.revision} + 1`,
 					updatedAt: new Date(),
 				},
-			});
+			})
+			.returning({ id: locumProfiles.id });
+		if (saved && existing?.via === "student_licence" && via === "claimed_page") {
+			await moveBillingToPractice(tx, saved.id, practitionerId);
+		}
 	});
+}
+
+/**
+ * A student who now has a page goes on with one single series of fee notes: their billing details
+ * become those of their practice, unless it has its own already.
+ */
+async function moveBillingToPractice(tx: Transaction, profileId: string, practitionerId: number) {
+	await tx.execute(sql`
+		update locum.billing_details b
+		set organization_id = p.owner_org_id, profile_id = null, updated_at = now()
+		from directory.practitioners p
+		where b.profile_id = ${profileId}::uuid and p.id = ${practitionerId}
+			and not exists (
+				select 1 from locum.billing_details x where x.organization_id = p.owner_org_id
+			)
+	`);
 }

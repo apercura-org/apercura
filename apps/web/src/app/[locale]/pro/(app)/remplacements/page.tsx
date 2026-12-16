@@ -52,14 +52,16 @@ async function Hub({
 	const { standing, profile } = await caller.locum.profile.get();
 	const labels = await locumLabels(locale);
 	const sides: Side[] = [
-		...(standing ? (["locum"] as const) : []),
+		// Without a standing any more, what was agreed before stays in reach.
+		...(standing || profile ? (["locum"] as const) : []),
 		...(practice ? (["practice"] as const) : []),
 	];
+	const active = standing !== null && profile?.active === true;
 	const asked = (await searchParams).cote;
 	const side =
 		sides.find((item) => SIDES[item] === asked) ??
 		// Without a choice: the side the person already works on.
-		(sides.includes("locum") && profile?.active ? "locum" : sides.at(-1));
+		(sides.includes("locum") && active ? "locum" : sides.at(-1));
 
 	return (
 		<ProShell
@@ -74,9 +76,14 @@ async function Hub({
 					title={t("notEligible.title")}
 					description={t("notEligible.body")}
 					action={
-						<Link href={PRO_ROUTES.home} className={buttonClass("ink")}>
-							{t("notEligible.action")}
-						</Link>
+						<div className="flex flex-wrap justify-center gap-3">
+							<Link href={PRO_ROUTES.locumLicence} className={buttonClass("ink")}>
+								{t("notEligible.licence")}
+							</Link>
+							<Link href={PRO_ROUTES.home} className={buttonClass("ink")}>
+								{t("notEligible.action")}
+							</Link>
+						</div>
 					}
 				/>
 			) : (
@@ -138,20 +145,27 @@ async function Hub({
 						<PageSection
 							id="locum-person"
 							title={t("locum.heading")}
-							intro={profile?.active ? t("locum.intro") : t("locum.inactive")}
+							intro={t(standing ? (active ? "locum.intro" : "locum.inactive") : "locum.noStanding")}
 						>
 							<div className="flex flex-wrap gap-3">
-								<Link
-									href={PRO_ROUTES.locumProfile}
-									className={buttonClass(profile?.active ? "ink" : "stamp")}
-								>
-									{profile ? t("locum.editProfile") : t("locum.activate")}
-								</Link>
-								{profile?.active ? (
+								{standing ? (
+									<Link
+										href={PRO_ROUTES.locumProfile}
+										className={buttonClass(active ? "ink" : "stamp")}
+									>
+										{profile ? t("locum.editProfile") : t("locum.activate")}
+									</Link>
+								) : null}
+								{active ? (
 									<Link href={PRO_ROUTES.locumAvailability} className={buttonClass("ink")}>
 										{t("locum.availability")}
 									</Link>
 								) : null}
+								{standing && !standing.licence ? null : (
+									<Link href={PRO_ROUTES.locumLicence} className={buttonClass("ink")}>
+										{t("locum.licence")}
+									</Link>
+								)}
 							</div>
 							{profile ? (
 								<LocumTabs
@@ -160,8 +174,8 @@ async function Hub({
 									labels={labels}
 									base={profile.town}
 									radiusKm={profile.travelRadiusKm}
-									active={profile.active}
-									findable={profile.findable}
+									active={active}
+									unlisted={standing !== null && !profile.findable}
 								/>
 							) : null}
 						</PageSection>

@@ -3,15 +3,15 @@
 import { Badge, Button, Dialog, Notice, SkeletonText } from "@apercura/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { inferRouterOutputs } from "@trpc/server";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { practitionerPageLocale, toLocale } from "~/i18n/locales";
-import { Link, useRouter } from "~/i18n/navigation";
+import { useRouter } from "~/i18n/navigation";
 import type { LocumLabels } from "~/lib/locum-labels";
 import { useTRPC } from "~/trpc/client";
 import type { AppRouter } from "~/trpc/routers/_app";
 import { ActionStatus } from "../agenda/agenda-shared";
 import { FavouriteButton } from "./favourite-button";
+import { LocumName, StudentLine } from "./locum-person";
 import { type Result, useLocumError, useLocumText } from "./locum-shared";
 import { MessageButton } from "./message-button";
 
@@ -43,7 +43,6 @@ export function MissionApplications({
 	const t = useTranslations("Locum.received");
 	const tCommon = useTranslations("Locum.common");
 	const tAgenda = useTranslations("Agenda.common");
-	const locale = toLocale(useLocale());
 	const text = useLocumText(labels);
 	const errorText = useLocumError();
 	const trpc = useTRPC();
@@ -126,13 +125,7 @@ export function MissionApplications({
 						<li key={item.id} className="flex max-w-3xl flex-col gap-2">
 							<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
 								<h3 className="type-subtitle text-ink">
-									<Link
-										href={{ pathname: "/praticien/[slug]", params: { slug: item.slug } }}
-										locale={practitionerPageLocale("FR", locale)}
-										className="link"
-									>
-										{item.name}
-									</Link>
+									<LocumName name={item.name} slug={item.slug} />
 								</h3>
 								<Badge>{tCommon(`applicationStatus.${item.status}`)}</Badge>
 								<MessageButton link="application" id={item.id} name={item.name} />
@@ -143,6 +136,7 @@ export function MissionApplications({
 									onDone={setResult}
 								/>
 							</div>
+							<StudentLine student={item.student} />
 							<p className="text-meta text-ink-muted">
 								{[
 									item.listingSlug ? text.occupation(item.listingSlug) : null,
@@ -217,6 +211,7 @@ export function MissionApplications({
 				>
 					{({ close }) => (
 						<div className="flex flex-col gap-4">
+							<StudentLine student={asking.to.student} />
 							<p className="text-body text-ink">{t(`${asking.answer}Dialog.body`)}</p>
 							<div className="flex flex-wrap gap-3">
 								{asking.answer === "accept" ? (

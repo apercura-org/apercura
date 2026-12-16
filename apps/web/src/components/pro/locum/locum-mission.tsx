@@ -13,7 +13,7 @@ import { useTRPC } from "~/trpc/client";
 import type { AppRouter } from "~/trpc/routers/_app";
 import { ActionStatus } from "../agenda/agenda-shared";
 import { FavouriteButton } from "./favourite-button";
-import { type Result, useLocumError } from "./locum-shared";
+import { type Result, useCivilDate, useLocumError } from "./locum-shared";
 import { MessageButton } from "./message-button";
 import { MissionFacts } from "./mission-facts";
 import { ProposalAnswer } from "./proposal-answer";
@@ -96,6 +96,7 @@ function MyApplication({ mission }: { mission: Mission }) {
 	const tCommon = useTranslations("Locum.common");
 	const tAgenda = useTranslations("Agenda.common");
 	const errorText = useLocumError();
+	const { shortDay } = useCivilDate();
 	const trpc = useTRPC();
 	const queryClient = useQueryClient();
 	const { form, focusInvalid } = useFocusInvalid();
@@ -220,7 +221,11 @@ function MyApplication({ mission }: { mission: Mission }) {
 			{live || application?.reason === "declined" ? null : !mission.open ? (
 				<p className="text-body text-ink">{t("closed")}</p>
 			) : mission.refusal ? (
-				<p className="text-body text-ink">{t(`refusal.${mission.refusal}`)}</p>
+				<p className="text-body text-ink">
+					{t(`refusal.${mission.refusal}`, {
+						date: mission.licenceUntil ? shortDay(mission.licenceUntil) : "",
+					})}
+				</p>
 			) : (
 				<div ref={form}>
 					<Form onSubmit={onSubmit} validationBehavior="aria" className="gap-4">
@@ -234,7 +239,9 @@ function MyApplication({ mission }: { mission: Mission }) {
 							isInvalid={submitted && !parsed.success}
 							errorMessage={t("messageInvalid")}
 						/>
-						<p className="max-w-[65ch] text-meta text-ink-muted">{t("shared")}</p>
+						<p className="max-w-[65ch] text-meta text-ink-muted">
+							{t(mission.licenceUntil ? "sharedStudent" : "shared")}
+						</p>
 						<div>
 							<Button
 								intent="stamp"

@@ -45,6 +45,7 @@ export const PRO_MESSAGES = {
 	],
 	locumHandover: ["LocumHandover", "Locum", "Agenda.common"],
 	adminClaim: ["Admin.claim"],
+	adminLicence: ["Admin.licence"],
 	adminReports: ["Admin.reports"],
 	adminContacts: ["Admin.contacts"],
 } as const satisfies Record<string, readonly string[]>;

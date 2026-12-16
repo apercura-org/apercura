@@ -20,11 +20,21 @@ import {
 import { and, asc, eq, type SQL, sql } from "drizzle-orm";
 import { isExclusionViolation } from "~/server/booking/errors";
 import type { Executor, Transaction } from "~/server/db-executor";
-import { lockProfile, matchAgain } from "./applications";
-import { todayIn } from "./clock";
+import { lockProfile, matchAgain, refusalError } from "./applications";
+import { todayIn, todayInParis } from "./clock";
 import { closeProposals } from "./closing";
 import { LOCUM_LIMITS } from "./config";
-import { locumStanding, missionSites, requireReplacedPractitioner } from "./eligibility";
+import {
+	departmentName,
+	locumPerson,
+	locumStanding,
+	missionSites,
+	requireReplacedPractitioner,
+	type StudentColumns,
+	type StudentNote,
+	studentColumns,
+	studentNote,
+} from "./eligibility";
 import { LocumError } from "./errors";
 import { isFavourite } from "./favourites";
 import { endHandover } from "./handover/ending";
@@ -102,14 +112,21 @@ export async function acceptProposal(
 	db: Database,
 	input: { userId: string; proposalId: string; revision: number; nowMs: number },
 ): Promise<AcceptResult> {
-	const { profile } = await requireLocum(db, input.userId);
 	const [target] = await db
-		.select({ missionId: locumProposals.missionId, profileId: locumProposals.profileId })
+		.select({
+			missionId: locumProposals.missionId,
+			profileId: locumProposals.profileId,
+			timeZone: locumMissions.timeZone,
+		})
 		.from(locumProposals)
-		.where(and(eq(locumProposals.id, input.proposalId), eq(locumProposals.profileId, profile.id)));
-	if (!target) throw new LocumError("NOT_FOUND");
+		.innerJoin(locumMissions, eq(locumMissions.id, locumProposals.missionId))
+		.where(eq(locumProposals.id, input.proposalId));
+	const today = target ? todayIn(target.timeZone, input.nowMs) : todayInParis(input.nowMs);
+	const { profile } = await requireLocum(db, input.userId, today);
+	if (target?.profileId !== profile.id) throw new LocumError("NOT_FOUND");
 	return engage(db, {
-		...target,
+		missionId: target.missionId,
+		profileId: target.profileId,
 		side: "locum",
 		nowMs: input.nowMs,
 		async checkOffer(tx, mission) {
@@ -157,9 +174,10 @@ async function accept(tx: Transaction, input: Acceptance): Promise<AcceptResult>
 		.where(eq(locumMissions.id, input.missionId))
 		.for("update");
 	if (!mission) throw new LocumError("NOT_FOUND");
+	const today = todayIn(mission.timeZone, input.nowMs);
 	const status = missionStatusOn(
 		{ status: mission.status as "open", startsOn: mission.startsOn },
-		todayIn(mission.timeZone, input.nowMs),
+		today,
 	);
 	if (status === "expired") throw new LocumError("MISSION_EXPIRED");
 	if (status !== "open") throw new LocumError("MISSION_NOT_OPEN");
@@ -172,11 +190,12 @@ async function accept(tx: Transaction, input: Acceptance): Promise<AcceptResult>
 	const site = (await missionSites(tx, practitioner.id)).find((row) => row.id === mission.siteId);
 	if (!site) throw new LocumError("UNKNOWN_SITE");
 	const locum = profile?.active
-		? await locumStanding(tx, profile.userId, profile.practitionerId)
+		? await locumStanding(tx, profile.userId, today, profile.practitionerId)
 		: null;
-	if (!profile || !locum || applicationRefusal(locum, mission)) {
-		throw new LocumError("LOCUM_NOT_ELIGIBLE");
-	}
+	if (!profile || !locum) throw new LocumError("LOCUM_NOT_ELIGIBLE");
+	const refusal = applicationRefusal(locum, mission);
+	if (refusal === "students" || refusal === "licence") throw refusalError(refusal, locum);
+	if (refusal) throw new LocumError("LOCUM_NOT_ELIGIBLE");
 
 	const [engagement] = await tx
 		.insert(locumEngagements)
@@ -185,6 +204,8 @@ async function accept(tx: Transaction, input: Acceptance): Promise<AcceptResult>
 			organizationId: mission.organizationId,
 			profileId: profile.id,
 			locumName: locum.name,
+			studentCouncilCode: locum.licence?.councilCode ?? null,
+			studentLicenceUntil: locum.licence?.expiresOn ?? null,
 			replacedName: practitioner.name,
 			organizationName: practitioner.organizationName,
 			siteName: site.name,
@@ -444,6 +465,7 @@ export async function engagement(
 				}
 			: null,
 		locumName: row.locumName,
+		student: await engagedStudent(db, row, input.nowMs),
 		replacedName: row.replacedName,
 		organizationName: row.organizationName,
 		site: {
@@ -483,6 +505,34 @@ export async function engagement(
 			: null,
 	};
 }
+
+/**
+ * What both sides read of a student's licence: as it was that day, then as it is now while the
+ * replacement is not over (renewed, or ended before the last day).
+ */
+async function engagedStudent(
+	db: Executor,
+	row: typeof locumEngagements.$inferSelect,
+	nowMs: number,
+): Promise<StudentNote | null> {
+	if (!row.studentLicenceUntil || !row.studentCouncilCode) return null;
+	const [then] = await db.execute<{ council: string }>(
+		sql`select ${departmentName(sql`${row.studentCouncilCode}::text`)} as council`,
+	);
+	const past = {
+		until: row.studentLicenceUntil,
+		council: then?.council ?? row.studentCouncilCode,
+		ended: false,
+	};
+	const [person] = await db.execute<StudentColumns>(sql`
+		select ${studentColumns} from locum.profiles f cross join ${locumPerson}
+		where f.id = ${row.profileId}::uuid
+	`);
+	const now = person ? studentNote(person, nowMs) : null;
+	const over = row.status !== "confirmed" || row.endsOn < todayIn(row.timeZone, nowMs);
+	return now && !over ? { ...now, ended: now.ended || now.until < row.endsOn } : past;
+}
+
 export type Engagement = Awaited<ReturnType<typeof engagement>>;
 
 export interface Contacts {

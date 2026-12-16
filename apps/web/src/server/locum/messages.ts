@@ -9,6 +9,7 @@ import { storeReport } from "~/server/gdpr/service";
 import { markPathRead } from "~/server/notifications/inbox";
 import { notify } from "~/server/notifications/notify";
 import { LOCUM_LIMITS } from "./config";
+import { locumPerson } from "./eligibility";
 import { LocumError } from "./errors";
 import { openMessage, sealMessage } from "./message-text";
 import { conversationPath } from "./notices";
@@ -39,7 +40,7 @@ interface Pair {
 	profileId: string | null;
 }
 
-/** Reads of a conversation aliased `c`: its state, then each side as its public page prints it. */
+/** Reads of a conversation aliased `c`: its state, then each side by name. */
 const state = sql`case
 	when c.organization_id is null or c.profile_id is null then 'left'
 	when c.closed_at is null
@@ -61,8 +62,8 @@ const practiceName = sql`(
 	), o.name) from directory.organization o where o.id = c.organization_id
 )`;
 const locumName = sql`(
-	select p.first_name || ' ' || p.last_name from locum.profiles f
-	join directory.practitioners p on p.id = f.practitioner_id where f.id = c.profile_id
+	select lp.first_name || ' ' || lp.last_name from locum.profiles f
+	cross join ${locumPerson} where f.id = c.profile_id
 )`;
 /** The practice's clock, from its missions: the dates of the messages are printed at it. */
 const timeZone = sql`coalesce((
@@ -451,11 +452,13 @@ export async function reportConversation(
 		profile_id: string | null;
 		practice_page: number | null;
 		locum_page: number | null;
+		locum_name: string | null;
 	}>(sql`
 		select c.organization_id, c.profile_id,
 			(select min(p.id) from directory.practitioners p where p.owner_org_id = c.organization_id)
 				as practice_page,
-			(select f.practitioner_id from locum.profiles f where f.id = c.profile_id) as locum_page
+			(select f.practitioner_id from locum.profiles f where f.id = c.profile_id) as locum_page,
+			${locumName} as locum_name
 		from locum.conversations c where c.id = ${input.conversationId}::uuid
 	`);
 	if (!row) throw new LocumError("NOT_FOUND");
@@ -463,10 +466,13 @@ export async function reportConversation(
 		organizationId: row.organization_id,
 		profileId: row.profile_id,
 	});
+	const page = side === "practice" ? row.locum_page : row.practice_page;
+	// A student has no page for the report to point at: their name opens it instead.
+	const unnamed = side === "practice" && page === null ? row.locum_name : null;
 	await storeReport(db, {
-		practitionerId: side === "practice" ? row.locum_page : row.practice_page,
+		practitionerId: page,
 		kind: "conversation",
-		message: input.text,
+		message: unnamed ? `[${unnamed}]\n\n${input.text}` : input.text,
 		contact: input.contact,
 	});
 }

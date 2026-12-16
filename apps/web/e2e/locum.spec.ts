@@ -309,12 +309,14 @@ test.describe("with the feature off", () => {
 		if (server?.pid) process.kill(-server.pid, "SIGTERM");
 	});
 
-	test("its pages answer 404, its API says so and nothing leads there", async () => {
+	test("its pages answer 404, its API says so and nothing leads there", async ({ baseURL }) => {
 		const page = pageOf(practice);
 		for (const path of [
 			HUB,
 			`${HUB}/profil`,
 			`${HUB}/disponibilites`,
+			`${HUB}/licence`,
+			"/fr/pro/admin/licences",
 			`${HUB}/missions/nouvelle`,
 			missionPath,
 			engagementPath,
@@ -330,6 +332,14 @@ test.describe("with the feature off", () => {
 		const api = await page.request.get(`${origin}/api/trpc/locum.profile.get?input=${input}`);
 		expect(api.status()).toBe(404);
 		expect(await api.text()).toContain("LOCUM_DISABLED");
+		const sent = await page.request.post(`${origin}/api/pro/locum/licence`, {
+			headers: { origin: baseURL ?? "" },
+		});
+		expect(sent.status()).toBe(404);
+		const read = await page.request.get(
+			`${origin}/api/admin/licence-documents/00000000-0000-4000-8000-000000000000`,
+		);
+		expect(read.status()).toBe(404);
 
 		await page.goto(`${origin}/fr/pro/tableau-de-bord`);
 		const menu = page.getByRole("navigation", { name: "Espace praticien" });

@@ -3,18 +3,19 @@
 import { Button, Notice, SkeletonText } from "@apercura/ui";
 import { useQuery } from "@tanstack/react-query";
 import type { inferRouterOutputs } from "@trpc/server";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
-import { practitionerPageLocale, toLocale } from "~/i18n/locales";
 import { Link } from "~/i18n/navigation";
 import type { LocumLabels } from "~/lib/locum-labels";
 import { useTRPC } from "~/trpc/client";
 import type { AppRouter } from "~/trpc/routers/_app";
 import { ActionStatus } from "../agenda/agenda-shared";
 import { FavouriteButton, type FavouriteTarget } from "./favourite-button";
+import { LocumName, StudentLine } from "./locum-person";
 import { type Result, useLocumText } from "./locum-shared";
 
-type Favourite = inferRouterOutputs<AppRouter>["locum"]["favourites"]["practices"][number];
+type Lists = inferRouterOutputs<AppRouter>["locum"]["favourites"];
+type Favourite = Lists["practices"][number] & Partial<Pick<Lists["locums"][number], "student">>;
 
 /** The locums a practice keeps in mind. */
 export function FavouriteLocums({
@@ -64,7 +65,6 @@ function Favourites({
 	const t = useTranslations("Locum.favourites");
 	const tCommon = useTranslations("Locum.common");
 	const tAgenda = useTranslations("Agenda.common");
-	const locale = toLocale(useLocale());
 	const text = useLocumText(labels);
 	const id = useId();
 	const [result, setResult] = useState<Result>(null);
@@ -95,13 +95,8 @@ function Favourites({
 							className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3"
 						>
 							<div className="flex min-w-0 flex-col">
-								<Link
-									href={{ pathname: "/praticien/[slug]", params: { slug: item.slug } }}
-									locale={practitionerPageLocale("FR", locale)}
-									className="link w-fit"
-								>
-									{item.name}
-								</Link>
+								<LocumName name={item.name} slug={item.slug} />
+								<StudentLine student={item.student ?? null} />
 								{item.listingSlug ? (
 									<span className="text-meta text-ink-muted">
 										{text.occupation(item.listingSlug)}

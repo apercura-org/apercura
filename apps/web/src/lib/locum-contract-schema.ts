@@ -13,7 +13,13 @@ import {
 	type ContractTerms,
 } from "@apercura/core/locum/contract";
 import { z } from "zod";
-import { CONTRACT_FIELDS, mayRestrictInstallation, needsReason } from "./locum-contract-fields";
+import {
+	CONTRACT_FIELDS,
+	licenceEndsBefore,
+	mayBeStudent,
+	mayRestrictInstallation,
+	needsReason,
+} from "./locum-contract-fields";
 import { LOCUM_FIELDS } from "./locum-schema";
 import { plainText } from "./profile-schema";
 
@@ -83,6 +89,11 @@ const postedPerson = z.object({
 	council: plainText(CONTRACT_FIELDS.council),
 });
 
+/** A student gives the last day of their licence, blank or not; anyone else has no such field. */
+const postedLocum = postedPerson.extend({
+	licenceUntil: z.union([z.literal(""), z.iso.date()]).optional(),
+});
+
 /**
  * The public generator's form: everything is typed, and what identifies a person may be left blank
  * ("À compléter" is then printed, to fill in by hand).
@@ -91,7 +102,7 @@ export const postedContractSchema = z
 	.object({
 		profession: z.enum(CONTRACT_PROFESSIONS),
 		replaced: postedPerson,
-		locum: postedPerson,
+		locum: postedLocum,
 		place: required(CONTRACT_FIELDS.address),
 		days: z
 			.array(z.object({ date: z.iso.date(), part: z.enum(DAY_PARTS) }))
@@ -102,6 +113,12 @@ export const postedContractSchema = z
 			}),
 		terms: contractTermsSchema,
 	})
+	.refine(
+		({ profession, locum, days }) =>
+			locum.licenceUntil === undefined ||
+			(mayBeStudent(profession) && !licenceEndsBefore(locum.licenceUntil, days)),
+		{ path: ["locum", "licenceUntil"], message: "licence" },
+	)
 	.transform((posted, context): ContractContent => {
 		const terms = termsFor(posted.profession, posted.terms);
 		if (!terms) {

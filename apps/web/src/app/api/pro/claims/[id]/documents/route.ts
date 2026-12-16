@@ -1,14 +1,10 @@
 import { z } from "zod";
 import { readForm, requireMfaSession } from "~/server/auth/route-guard";
-import {
-	addClaimDocument,
-	ClaimError,
-	DOCUMENT_KINDS,
-	MAX_DOCUMENT_BYTES,
-} from "~/server/claims/service";
+import { addClaimDocument, ClaimError, DOCUMENT_KINDS } from "~/server/claims/service";
 import { getDb } from "~/server/db";
 import { claimDocumentsEnabled } from "~/server/features";
 import { refuseCrossSite } from "~/server/http/same-origin";
+import { MAX_DOCUMENT_BYTES } from "~/server/sealed-documents";
 import { getStorage } from "~/server/storage";
 
 const kind = z.enum(DOCUMENT_KINDS);
