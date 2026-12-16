@@ -63,6 +63,17 @@ export const PAGE_VIEW_RETENTION: RetentionSetting = {
 };
 
 /**
+ * Replacements between practitioners (engagements, missions and their applications), counted from
+ * their last day: two years, so both sides can look back at a season of replacements.
+ */
+export const LOCUM_RETENTION: RetentionSetting = {
+	variable: "LOCUM_RETENTION_MONTHS",
+	fallback: 24,
+	min: 6,
+	max: 120,
+};
+
+/**
  * Not a retention but read the same way, in minutes: at most one administrators' alert per queue
  * in this interval (`server/admin-alerts.ts`).
  */

@@ -11,6 +11,7 @@ import type { Locale } from "~/i18n/routing";
 import { NO_INDEX, resolveLocale } from "~/lib/locale";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { requireProAccess } from "~/server/auth/guard";
+import { locumPractice } from "~/server/locum/practice";
 import { getProContext } from "~/server/pro-context";
 
 export const instant = false;
@@ -38,7 +39,11 @@ async function Team({ locale }: { locale: Locale }) {
 			{!practice ? (
 				<NoPractice locale={locale} />
 			) : practice.isOwner ? (
-				<TeamManager organizationId={practice.organizationId} userId={access.session.user.id} />
+				<TeamManager
+					organizationId={practice.organizationId}
+					userId={access.session.user.id}
+					replacements={locumPractice([practice]) !== undefined}
+				/>
 			) : (
 				<EmptyState title={t("ownerOnly.title")} description={t("ownerOnly.body")} />
 			)}

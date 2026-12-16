@@ -8,6 +8,7 @@ import { purgeExpiredRateLimits } from "~/server/rate-limit";
 import { sendAdminAlerts } from "../admin-alerts";
 import { purgeClaimDocuments } from "../claims/service";
 import { runQueuedLandingRefresh } from "../gdpr/minimise";
+import { runLocumJob } from "../locum/lifecycle";
 import { type NotificationsJobOptions, runNotifications } from "../notifications/job";
 import { purgeAuditLogs, purgeClosedRequests, purgePageViews } from "../retention";
 import { refreshAbsences } from "../schedule/job";
@@ -398,6 +399,14 @@ export function pageViewsJob(db: Database, nowMs: number) {
 }
 
 /**
+ * Replacements: open missions past their first day expire, engagements past their last one are
+ * completed, and both are deleted past their retention. Runs whatever FEATURE_LOCUM says.
+ */
+export function locumJob(db: Database, nowMs: number) {
+	return withAdvisoryLock(db, "jobs:locum", () => runLocumJob(db, nowMs));
+}
+
+/**
  * The administrators' alerts of new claims and contact requests, batched (one email per queue
  * and ADMIN_ALERT_INTERVAL_MINUTES at most): sends what arrived during the last interval.
  */
@@ -421,8 +430,8 @@ export function auditLogJob(db: Database) {
 
 /**
  * One `jobs:tick`: expirations, reminders, outbox, notifications, closed practices, absences,
- * statements about new patients, next free slots, purges, queued listing counts, retention and
- * expired rate-limit counters.
+ * statements about new patients, next free slots, purges, queued listing counts, retention,
+ * replacements and expired rate-limit counters.
  */
 export async function runTick(db: Database, options: TickOptions = {}) {
 	const now = options.nowMs ?? Date.now;
@@ -448,6 +457,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 	const landingCounts = await landingCountsJob(db);
 	const requests = await requestsJob(db, now());
 	const pageViews = await pageViewsJob(db, now());
+	const locum = await locumJob(db, now());
 	const adminAlerts = await adminAlertsJob(db, now());
 	const rateLimits = await rateLimitsJob(db, now());
 	const auditLog = await auditLogJob(options.auditDb ?? db);
@@ -471,6 +481,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 		landingCounts,
 		requests,
 		pageViews,
+		locum,
 		adminAlerts,
 		rateLimits,
 		auditLog,

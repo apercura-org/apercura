@@ -23,6 +23,9 @@ const AGENDA_WRITE = member({ agenda: ["write"] });
 const AGENDA_OWNER = member({ agenda: ["open"] });
 const PAGE_READ = member({ page: ["read"] });
 const PAGE_WRITE = member({ page: ["update"] });
+const LOCUM_READ = member({ locum: ["read"] });
+const LOCUM_WRITE = member({ locum: ["write"] });
+const LOCUM_ENGAGE = member({ locum: ["engage"] });
 
 const EXPECTED: Record<string, ProcedureMeta> = {
 	"health.ping": PUBLIC,
@@ -132,6 +135,33 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 
 	// Aggregated counts and the checklist, for those who may read the page (not assistants).
 	"stats.page": PAGE_READ,
+
+	// Replacements: the person as a locum (their own profile), then the practice's side.
+	"locum.profile.get": MFA,
+	"locum.profile.save": MFA,
+	"locum.profile.towns": MFA,
+	"locum.search.list": MFA,
+	"locum.search.get": MFA,
+	"locum.applications.mine": MFA,
+	"locum.applications.send": MFA,
+	"locum.applications.withdraw": MFA,
+	"locum.applications.confirmTerms": MFA,
+	"locum.engagements.mine": MFA,
+	"locum.engagements.get": MFA,
+	"locum.engagements.cancel": MFA,
+	"locum.missions.form": LOCUM_WRITE,
+	"locum.missions.list": LOCUM_READ,
+	"locum.missions.get": LOCUM_READ,
+	"locum.missions.create": LOCUM_WRITE,
+	"locum.missions.update": LOCUM_WRITE,
+	"locum.missions.open": LOCUM_WRITE,
+	"locum.missions.cancel": LOCUM_WRITE,
+	"locum.missions.applications": LOCUM_READ,
+	"locum.applications.decline": LOCUM_WRITE,
+	// Committing the practice, or ending what it committed to: never an assistant.
+	"locum.applications.accept": LOCUM_ENGAGE,
+	"locum.engagements.getForPractice": LOCUM_READ,
+	"locum.engagements.cancelForPractice": LOCUM_ENGAGE,
 
 	"admin.claims.queue": ADMIN,
 	"admin.claims.detail": ADMIN,

@@ -44,6 +44,7 @@ import {
 	sealBytes,
 	verifyOtp,
 } from "../crypto/platform";
+import { eraseLocumProfile } from "../locum/lifecycle";
 import { notify } from "../notifications/notify";
 import { practitionerWhere } from "../practitioner-ref";
 import type { StorageDriver } from "../storage";
@@ -693,6 +694,13 @@ async function approveInTx(
 			})
 			.where(eq(claims.id, incumbent.id));
 		await freezeAccount(tx, incumbent.userId, now);
+		// They offered replacements under a page that was not theirs. The practice's own missions
+		// stay with the organization, like its bookings.
+		await eraseLocumProfile(tx, {
+			userId: incumbent.userId,
+			cause: "page_transferred",
+			nowMs: now.getTime(),
+		});
 	}
 
 	let organizationId = practitioner.owner_org_id;

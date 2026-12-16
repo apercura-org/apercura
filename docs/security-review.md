@@ -250,6 +250,24 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
     `directory.suppressions` row (`FR`, `RPPS`) that every import honours (ETL integration
     test: hidden while checked, only the suppression left through two imports, the page back
     once it is withdrawn).
+- **Replacements between practitioners (`FEATURE_LOCUM`, off by default, [locum.md](locum.md))**:
+  - _Scoping_: every procedure needs a second factor; the practice's are scoped by the caller's
+    organization and permission (`locum`), the locum's by the caller's own profile. An unknown id and
+    somebody else's get the same `NOT_FOUND`. A draft and another practice's applications are never
+    returned, nor one applicant to another.
+  - _Eligibility_: the verified claim, the page, its owner and the account (not frozen) are read on
+    every call and again in the transaction that accepts an application. A person who loses a page
+    to its rightful owner loses their profile and their engagements that are not over.
+  - _Contact details_: account e-mails and the locum's phone are read only for the two sides of an
+    engagement, until 30 days after its end, and not once it is cancelled. A locum's software and
+    presentation reach a practice only with an application it received.
+  - _Concurrency_: decisions lock the mission, the profile, then the application, and name the
+    revision they were taken on; a partial unique index and an exclusion constraint on half-days
+    hold whatever the code does. A conflict names dates, never the other practice.
+  - _Data_: practitioners' data only, in a schema of its own that the import, read-only and jobs
+    roles cannot use. Free texts are bounded, printed as text, and say that patient data is not
+    allowed; nothing checks their content. Kept `LOCUM_RETENTION_MONTHS` (24) after the last day.
+  - _Abuse_: 10 publications a day per practice, 30 applications a day per person.
 - **Minimisation of removed practitioners (issue #116, GDPR art. 5(1)(c))**:
   - _What stays_: the `directory.suppressions` row only (country, id scheme, national id,
     reason `objection` or `owner`, who recorded it, when). On a confirmed objection

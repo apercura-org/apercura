@@ -35,9 +35,12 @@ const sectionHeading = "type-title text-ink";
 export function TeamManager({
 	organizationId,
 	userId,
+	replacements,
 }: {
 	organizationId: string;
 	userId: string;
+	/** The practice offers replacements: the roles say who may commit it. */
+	replacements: boolean;
 }) {
 	const t = useTranslations("Team");
 	const tRoles = useTranslations("auth.roles");
@@ -92,7 +95,7 @@ export function TeamManager({
 
 	return (
 		<div className="flex flex-col gap-12">
-			<TeamRoles />
+			<TeamRoles replacements={replacements} />
 
 			<section aria-labelledby="team-invite" className="flex flex-col gap-4">
 				<h2 id="team-invite" className={sectionHeading}>

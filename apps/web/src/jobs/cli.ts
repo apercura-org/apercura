@@ -3,12 +3,12 @@
  *
  *   bun run jobs:tick            expirations, reminders, outbox, notifications, closed
  *                                practices, absences, new patients, next free slots, purges,
- *                                queued listing counts, retention, admin alerts and expired
- *                                rate-limit counters
+ *                                queued listing counts, retention, replacements, admin alerts
+ *                                and expired rate-limit counters
  *   bun run jobs:tick outbox     one sub-job only (expire | reminders | outbox | notifications |
  *                                closures | absences | new-patients | next-free | purge |
  *                                claim-documents | landing-counts | requests | page-views |
- *                                admin-alerts | rate-limits | audit-log)
+ *                                locum | admin-alerts | rate-limits | audit-log)
  *   bun run jobs:tick rotate-keys after a master key rotation, never scheduled: moves every
  *                                key and platform ciphertext to ENCRYPTION_ACTIVE_KEY
  *   bun run jobs:tick warm       the next slice of the cache warm-up (its own schedule; see
@@ -36,6 +36,7 @@ const SUB_JOBS = [
 	"closures",
 	"requests",
 	"page-views",
+	"locum",
 	"admin-alerts",
 	"rate-limits",
 	"audit-log",
@@ -86,6 +87,7 @@ async function main() {
 			closures: () => jobs.closuresJob(db, now()),
 			requests: () => jobs.requestsJob(db, now()),
 			"page-views": () => jobs.pageViewsJob(db, now()),
+			locum: () => jobs.locumJob(db, now()),
 			"admin-alerts": () => jobs.adminAlertsJob(db, now()),
 			"rate-limits": () => jobs.rateLimitsJob(db, now()),
 			"audit-log": () => jobs.auditLogJob(auditDb),

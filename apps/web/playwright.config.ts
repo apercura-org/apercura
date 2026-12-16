@@ -63,6 +63,9 @@ const PROD_ENV = {
 	// that day's duty, and a test moves it with the `x-apercura-duty-now` header
 	// (src/server/duty-clock.ts). Test servers only: production reads the real time.
 	DUTY_TEST_NOW: E2E_DUTY_NOW,
+	// Replacements between practitioners (locum.spec.ts, which also starts a server of its
+	// own with the feature off).
+	FEATURE_LOCUM: "true",
 	...PSC,
 	...E2E_BOOKING_ENV,
 };

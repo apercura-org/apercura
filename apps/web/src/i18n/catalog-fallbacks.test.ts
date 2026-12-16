@@ -146,6 +146,10 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	// The family doctor a patient declares (médecin traitant) is France's.
 	"Schedule.newPatients.familyDoctor": ["FR"],
 	"Schedule.newPatients.notFamilyDoctor": ["FR"],
+	// Replacements between practitioners: France's professions and the rules of its Ordres.
+	Locum: ["FR"],
+	LocumRules: ["FR"],
+	"auth.app.nav.locum": ["FR"],
 	Invitation: ["FR"],
 	"Onboarding.steps.booking": ["FR"],
 	"Claim.psc": ["FR"],

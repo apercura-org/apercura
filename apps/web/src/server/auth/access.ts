@@ -5,6 +5,9 @@
  * - practitioner: their agenda and their public page.
  * - assistant: the agenda only; no page edits, no security settings.
  *
+ * Replacements (`locum`): an assistant prepares missions and reads the applications; only the
+ * owner and the practitioners commit the practice (`engage`: accept or cancel an engagement).
+ *
  * Platform administrators are not an organization role: see `user.isPlatformAdmin`.
  * Pure module, safe to import from tests and client code.
  */
@@ -17,6 +20,7 @@ export const statements = {
 	page: ["read", "update"],
 	security: ["read", "update"],
 	audit: ["read"],
+	locum: ["read", "write", "engage"],
 } as const;
 
 export const ac = createAccessControl(statements);
@@ -29,15 +33,18 @@ export const owner = ac.newRole({
 	page: ["read", "update"],
 	security: ["read", "update"],
 	audit: ["read"],
+	locum: ["read", "write", "engage"],
 });
 
 export const practitioner = ac.newRole({
 	agenda: ["read", "write"],
 	page: ["read", "update"],
+	locum: ["read", "write", "engage"],
 });
 
 export const assistant = ac.newRole({
 	agenda: ["read", "write"],
+	locum: ["read", "write"],
 });
 
 export const roles = { owner, practitioner, assistant };

@@ -18,6 +18,7 @@ import {
 	originOf,
 } from "./lib/security-headers";
 import { type DutyRouteAnswer, dutyNotFoundPath, dutyRouteAnswer } from "./server/duty-route";
+import { locumEnabled } from "./server/locum/config";
 import { hiddenNotificationsPage } from "./server/notifications/config";
 import { SEARCH_CHECKED_HEADER, searchRedirect } from "./server/search-redirect";
 import { timed, withServerTiming } from "./server/server-timing";
@@ -27,16 +28,22 @@ const intl = createMiddleware(routing);
 /** The middleware that reads a path with one locale's route table only (~/lib/own-pathname). */
 const ownIntl = new Map<Locale, ReturnType<typeof createMiddleware>>();
 
+/** The locale a page path is under (`/ch-fr/…`), if any. */
+function localeOf(pathname: string): Locale | undefined {
+	const segment = pathname.split("/")[1] ?? "";
+	return (Object.keys(LOCALE_PREFIXES) as Locale[]).find(
+		(candidate) => LOCALE_PREFIXES[candidate] === `/${segment.toLowerCase()}`,
+	);
+}
+
 /**
  * next-intl's middleware for a page path: its locale's own table when the path is that locale's
  * own form of a page (France's `/fr/etablissement/…` is never read as the Swiss French form of a
  * facility's page and redirected), else the shared one.
  */
 function intlFor(pathname: string) {
-	const [, segment = "", ...rest] = pathname.split("/");
-	const locale = (Object.keys(LOCALE_PREFIXES) as Locale[]).find(
-		(candidate) => LOCALE_PREFIXES[candidate] === `/${segment.toLowerCase()}`,
-	);
+	const rest = pathname.split("/").slice(2);
+	const locale = localeOf(pathname);
 	if (!locale || !hasOwnStaticForm(routing.pathnames, locale, `/${rest.join("/")}`)) return intl;
 	let middleware = ownIntl.get(locale);
 	if (!middleware) {
@@ -63,6 +70,12 @@ function cspOptions() {
 
 let staticPolicy: string | undefined;
 
+/** The policy of the pages served from a cache, whose scripts carry no nonce. */
+function cachedPagePolicy(): { csp: string } {
+	staticPolicy ??= contentSecurityPolicy(cspOptions());
+	return { csp: staticPolicy };
+}
+
 /**
  * The page's Content-Security-Policy (see ~/lib/security-headers): with a
  * fresh nonce for the practitioner space and the appointment page, rendered
@@ -72,10 +85,7 @@ function pagePolicy(request: NextRequest): { csp: string; nonce?: string } {
 	const perRequest =
 		(request.method === "GET" || request.method === "HEAD") &&
 		NONCE_PATHS.test(request.nextUrl.pathname);
-	if (!perRequest) {
-		staticPolicy ??= contentSecurityPolicy(cspOptions());
-		return { csp: staticPolicy };
-	}
+	if (!perRequest) return cachedPagePolicy();
 	const nonce = newNonce();
 	return { csp: contentSecurityPolicy({ ...cspOptions(), nonce }), nonce };
 }
@@ -290,6 +300,22 @@ function cacheable<T extends Response>(request: NextRequest, response: T, dutyGu
 	return response;
 }
 
+/** The pages of replacements between practitioners: the same path in every locale. */
+const LOCUM_PAGES = /^\/[^/]+\/pro\/remplacements(?:\/|$)/;
+
+/**
+ * Replacements switched off (FEATURE_LOCUM): their addresses are those of pages that do not
+ * exist, a real 404 decided here, before the practitioner space starts streaming its own frame.
+ */
+function locumNotFound(request: NextRequest): NextResponse | null {
+	const { pathname } = request.nextUrl;
+	const locale = LOCUM_PAGES.test(pathname) && !locumEnabled() ? localeOf(pathname) : undefined;
+	if (!locale) return null;
+	const target = request.nextUrl.clone();
+	target.pathname = `/${locale}/-`;
+	return secured(NextResponse.rewrite(target), cachedPagePolicy());
+}
+
 const LOCALE_PREFIX = new RegExp(`^/(?:${LOCALE_SEGMENTS.join("|")})(?:/|$)`, "i");
 
 /**
@@ -310,6 +336,7 @@ const LOCALE_PREFIX = new RegExp(`^/(?:${LOCALE_SEGMENTS.join("|")})(?:/|$)`, "i
  * 6b. Pages of on-duty pharmacies: their 404 (the prerendered one) and 308 decided here, as
  *    they render for each request (`dutyRouteAnswer`). So is the 404 of the notifications' pages
  *    where there are none (`hiddenNotificationsPage`).
+ * 6c. Replacements between practitioners when they are switched off: a 404 (`locumNotFound`).
  * 7. Locale routing (next-intl): every locale under its prefix (`/fr`, `/fr-en`, `/fr-de`…).
  *    Its redirects of a localized path in the wrong form (`/fr-en/annuaire` →
  *    `/fr-en/directory`) are permanent.
@@ -343,6 +370,8 @@ export default async function proxy(request: NextRequest) {
 		target.pathname = path;
 		return secured(NextResponse.redirect(target, 308), policy);
 	}
+	const locumOff = locumNotFound(request);
+	if (locumOff) return locumOff;
 	const shortcut = await searchShortcut(request);
 	const timing = <T extends Response>(answer: T): T => {
 		if (shortcut.serverTiming) answer.headers.set("Server-Timing", shortcut.serverTiming);

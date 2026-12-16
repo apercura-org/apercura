@@ -5,3 +5,6 @@ export const directory = pgSchema("directory");
 
 /** Care side: accounts, bookings and anything touching health data. */
 export const care = pgSchema("care");
+
+/** Replacements between practitioners: profiles, missions, applications. Never patient data. */
+export const locum = pgSchema("locum");

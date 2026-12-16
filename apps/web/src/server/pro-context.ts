@@ -22,6 +22,7 @@ export const getProContext = cache(async (userId: string) => {
 			firstName: practitioners.firstName,
 			lastName: practitioners.lastName,
 			titleCode: practitioners.titleCode,
+			professionCode: practitioners.professionCode,
 		})
 		.from(member)
 		.innerJoin(

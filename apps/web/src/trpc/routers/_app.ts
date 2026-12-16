@@ -8,6 +8,7 @@ import { calendarRouter } from "./calendar";
 import { claimsRouter } from "./claims";
 import { gdprRouter } from "./gdpr";
 import { healthRouter } from "./health";
+import { locumRouter } from "./locum";
 import { notificationsRouter } from "./notifications";
 import { practitionerContactRouter } from "./practitioner-contact";
 import { profileRouter } from "./profile";
@@ -32,6 +33,7 @@ export const appRouter = createTRPCRouter({
 	gdpr: gdprRouter,
 	practitionerContact: practitionerContactRouter,
 	stats: statsRouter,
+	locum: locumRouter,
 	admin: adminRouter,
 });
 

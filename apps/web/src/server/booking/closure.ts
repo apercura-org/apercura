@@ -11,6 +11,7 @@ import {
 import { and, eq, gt, inArray, sql } from "drizzle-orm";
 import { recordAudit } from "~/server/audit";
 import type { Transaction } from "~/server/db-executor";
+import { closeLocumPractice } from "~/server/locum/lifecycle";
 import { deleteOrganizationKeys, writeAudit } from "~/server/phi";
 import { revokeOrganizationFeeds } from "./feeds";
 import { practitionerLockKey } from "./locks";
@@ -23,8 +24,8 @@ import { applyTransition, lifecycleEntry, recordEvents } from "./transitions";
  * 1. At once, in the caller's transaction (`closeOrganization`): the calendars stop taking
  *    bookings and their feeds are revoked; live holds expire; every upcoming appointment and
  *    request is cancelled by the practice, its patient told by email under the rule of
- *    `agenda.cancel` (only to an address the patient proved); the team loses access (memberships
- *    and invitations deleted).
+ *    `agenda.cancel` (only to an address the patient proved); its replacements are withdrawn or
+ *    cancelled (`locum/lifecycle.ts`); the team loses access (memberships and invitations deleted).
  * 2. Then (`finalizeClosures`, by `jobs:tick` and right after the account deletion): once no
  *    email of the practice is waiting in the outbox, or at the latest `CLOSURE_PURGE_DEADLINE_MS`
  *    after the closure, every booking row is deleted (appointments and their patient data,
@@ -144,6 +145,7 @@ export async function closeOrganization(
 		if (notify) notified += 1;
 	}
 
+	await closeLocumPractice(tx, { organizationId, nowMs });
 	await tx.delete(invitation).where(eq(invitation.organizationId, organizationId));
 	await tx.delete(member).where(eq(member.organizationId, organizationId));
 	return { cancelled, notified, feeds };
@@ -204,7 +206,8 @@ async function finalizeClosure(db: Database, organizationId: string) {
 			subjectType: "organization",
 			subjectId: organizationId,
 		});
-		// Memberships, invitations and the closure row cascade.
+		// Memberships, invitations, the closure row and the missions cascade; past replacements stay
+		// with their copied names until their own retention.
 		await tx.execute(sql`delete from directory.organization where id = ${organizationId}`);
 		return { appointments: deleted.count ?? 0, practitionerIds };
 	});

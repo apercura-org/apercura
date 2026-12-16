@@ -5,6 +5,7 @@ import {
 	ADMIN_ALERT_INTERVAL,
 	AUDIT_LOG_RETENTION,
 	CONTACT_REQUEST_RETENTION,
+	LOCUM_RETENTION,
 	PAGE_VIEW_RETENTION,
 	REMOVAL_REQUEST_RETENTION,
 	REPORT_RETENTION,
@@ -84,6 +85,8 @@ const serverFields = z.object({
 	CONTACT_REQUEST_RETENTION_MONTHS: months(CONTACT_REQUEST_RETENTION),
 	/** Daily view counters of claimed pages (13 by default). */
 	PAGE_VIEW_RETENTION_MONTHS: months(PAGE_VIEW_RETENTION),
+	/** Replacements, missions and applications, after their last day (24 by default). */
+	LOCUM_RETENTION_MONTHS: months(LOCUM_RETENTION),
 
 	S3_ENDPOINT: optionalUrl,
 	S3_BUCKET: optionalString,
@@ -233,6 +236,14 @@ const serverFields = z.object({
 		.transform((value) => value === "true" || value === "1"),
 
 	FEATURE_BOOKING: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
+	 * Replacements between practitioners (France, docs/locum.md). Off by default: the pages answer
+	 * 404 and the procedures NOT_FOUND; the cleanup of existing rows runs either way.
+	 */
+	FEATURE_LOCUM: z
 		.enum(["true", "false", "1", "0"])
 		.default("false")
 		.transform((value) => value === "true" || value === "1"),

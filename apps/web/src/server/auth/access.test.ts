@@ -11,6 +11,9 @@ const cases: Array<[Permissions, { owner: boolean; practitioner: boolean; assist
 	[{ security: ["update"] }, { owner: true, practitioner: false, assistant: false }],
 	[{ member: ["create"] }, { owner: true, practitioner: false, assistant: false }],
 	[{ invitation: ["create"] }, { owner: true, practitioner: false, assistant: false }],
+	[{ locum: ["read"] }, { owner: true, practitioner: true, assistant: true }],
+	[{ locum: ["write"] }, { owner: true, practitioner: true, assistant: true }],
+	[{ locum: ["engage"] }, { owner: true, practitioner: true, assistant: false }],
 	[{ audit: ["read"] }, { owner: true, practitioner: false, assistant: false }],
 	[{ organization: ["delete"] }, { owner: true, practitioner: false, assistant: false }],
 	[
