@@ -1,25 +1,12 @@
 import {
 	computeRetrocession,
-	FULL_SHARE_BPS,
 	type RetrocessionInput,
 	type RetrocessionSplit,
 } from "@apercura/core/retrocession";
 import { Fact, FactList } from "@apercura/ui";
 import { useLocale, useTranslations } from "next-intl";
-import { LOCALE_TAGS, type Locale } from "~/i18n/locales";
-
-/** Money and shares as the page's language writes them. */
-export function retrocessionFormat(locale: Locale) {
-	const money = new Intl.NumberFormat(LOCALE_TAGS[locale], { style: "currency", currency: "EUR" });
-	const percent = new Intl.NumberFormat(LOCALE_TAGS[locale], {
-		style: "percent",
-		maximumFractionDigits: 2,
-	});
-	return {
-		money: (cents: number) => money.format(cents / 100),
-		percent: (bps: number) => percent.format(bps / FULL_SHARE_BPS),
-	};
-}
+import type { Locale } from "~/i18n/locales";
+import { retrocessionFormat } from "~/lib/retrocession-format";
 
 /** An operator never ends a line: it stays with the amount after it. */
 const PLUS = "+\u00a0";

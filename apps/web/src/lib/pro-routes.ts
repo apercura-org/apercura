@@ -26,6 +26,8 @@ export const PRO_ROUTES = {
 	locumProfile: "/pro/remplacements/profil",
 	locumAvailability: "/pro/remplacements/disponibilites",
 	locumNewMission: "/pro/remplacements/missions/nouvelle",
+	locumStatements: "/pro/remplacements/releves",
+	locumBilling: "/pro/remplacements/facturation",
 	adminClaims: "/pro/admin/revendications",
 	adminReports: "/pro/admin/signalements",
 	adminContacts: "/pro/admin/contacts",

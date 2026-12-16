@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { z } from "zod";
 import { BeforeYouStart } from "~/components/pro/locum/before-you-start";
 import { EngagementView } from "~/components/pro/locum/engagement-view";
+import { StatementSection } from "~/components/pro/locum/statement-section";
 import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
@@ -48,6 +49,7 @@ async function Engagement({ locale, id }: { locale: Locale; id: string }) {
 	if (!found) notFound();
 	const t = await getTranslations({ locale, namespace: "Locum.engagementPage" });
 	const { engagement, organizationId, canEngage } = found;
+	const labels = await locumLabels(locale);
 	return (
 		<ProShell
 			locale={locale}
@@ -63,9 +65,16 @@ async function Engagement({ locale, id }: { locale: Locale; id: string }) {
 			<EngagementView
 				initial={engagement}
 				organizationId={organizationId}
-				labels={await locumLabels(locale)}
+				labels={labels}
 				canEngage={canEngage}
 			>
+				<StatementSection
+					engagementId={engagement.id}
+					organizationId={organizationId}
+					names={{ locum: engagement.locumName, practice: engagement.replacedName }}
+					labels={labels}
+					canEngage={canEngage}
+				/>
 				<BeforeYouStart locale={locale} professionCode={engagement.professionCode} />
 			</EngagementView>
 		</ProShell>

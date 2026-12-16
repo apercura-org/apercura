@@ -182,6 +182,7 @@ async function joinWaitingList(page: Page, email: string) {
 	});
 	const code = await readCode(page.request, email);
 	await dialog.getByLabel("Code à 6 chiffres").fill(code);
+	return code;
 }
 
 const confirmAddress = (page: Page) =>
@@ -274,7 +275,7 @@ test.describe("with the feature on", () => {
 		await expectAccessibleStep(page, "errors");
 		await dialog.getByRole("checkbox", { name: /^Matin/ }).click({ force: true });
 
-		await joinWaitingList(page, who.email);
+		const joinedWith = await joinWaitingList(page, who.email);
 		// The address is not proved yet: nobody waits.
 		expect((await waiting(organizationId))?.entries).toBe(0);
 		await expectAccessibleStep(page, "code");
@@ -326,7 +327,12 @@ test.describe("with the feature on", () => {
 		await expect(again.getByRole("heading", { name: "Saisissez votre code" })).toBeVisible({
 			timeout: 20_000,
 		});
-		const confirmation = await waitForEmail(request, who.email, /code/i);
+		// The code that joined the list is already in this inbox: wait for the one of the appointment.
+		const confirmation = await waitForEmail(
+			request,
+			who.email,
+			new RegExp(`^(?!.*${joinedWith}).*code`, "i"),
+		);
 		await again
 			.getByLabel("Code à 6 chiffres")
 			.fill(confirmation.subject.match(/\d{6}/)?.[0] ?? "");

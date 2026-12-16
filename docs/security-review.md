@@ -332,6 +332,11 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
   - _Data_: practitioners' data only, in a schema of its own that the import, read-only and jobs
     roles cannot use. Free texts are bounded, printed as text, and say that patient data is not
     allowed; nothing checks their content. Kept `LOCUM_RETENTION_MONTHS` (24) after the last day.
+  - _Statements and fee notes_: read by the two sides of the engagement only, a draft by its writer
+    only, the same `NOT_FOUND` for anyone else, downloads included (`/api/pro/locum/**`, private and
+    never cached). Sending, answering and billing need `locum: engage`. Triggers refuse any change to
+    an accepted statement and the app's role can neither update nor delete a fee note; numbers come
+    from a row-locked counter. The CSV neutralises cells that a spreadsheet would run as a formula.
   - _Abuse_: 10 publications and 20 direct proposals a day per practice, counted under a lock; 30
     applications a day per person; one digest of new missions an hour at most per person.
 - **Minimisation of removed practitioners (issue #116, GDPR art. 5(1)(c))**:

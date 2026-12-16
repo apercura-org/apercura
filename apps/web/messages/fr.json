@@ -5343,6 +5343,7 @@
 				"activate": "Activer votre profil de remplaçant",
 				"availability": "Indiquer vos disponibilités"
 			},
+			"statements": "Relevés et notes d’honoraires",
 			"tabsLabel": "Remplacements",
 			"tabs": {
 				"missions": "Toutes les missions",
@@ -5890,6 +5891,300 @@
 			"skipped": "{count, plural, one {# jour était déjà pris par un remplacement : il ne change pas.} many {# jours étaient déjà pris par un remplacement : ils ne changent pas.} other {# jours étaient déjà pris par un remplacement : ils ne changent pas.}}",
 			"saving": "Enregistrement",
 			"saved": "Vos jours sont enregistrés."
+		},
+		"statements": {
+			"noPatientData": "Des montants, rien d’autre : jamais de nom de patient, d’acte ni d’autre donnée de patient, y compris dans la note.",
+			"due": "{from} doit {amount} à {to}.",
+			"nothingDue": "Aucune somme n’est due entre les parties.",
+			"sides": {
+				"locum": "Vous, comme remplaçant",
+				"practice": "Votre cabinet"
+			},
+			"errors": {
+				"NOT_FOUND": "Ce relevé n’est plus disponible.",
+				"STALE_REVISION": "Le relevé a changé depuis que vous l’avez ouvert. Rechargez la page, puis réessayez.",
+				"TRANSITION_REFUSED": "Ce n’est pas possible dans l’état actuel. La page affiche maintenant la situation réelle.",
+				"COLLECTOR_REQUIRED": "Indiquez d’abord qui encaisse les honoraires.",
+				"NOT_COLLECTOR": "C’est la partie qui encaisse les honoraires qui établit le relevé.",
+				"COLLECTOR_LOCKED": "Un relevé est en cours. Terminez-le avant de changer qui encaisse les honoraires.",
+				"PERIOD_TAKEN": "Un relevé couvre déjà ces jours.",
+				"PERIOD_NOT_STARTED": "Cette période n’a pas encore commencé.",
+				"PERIOD_NOT_OVER": "Le dernier jour de cette période n’est pas encore arrivé.",
+				"FUTURE_DAY": "Un jour à venir ne peut pas encore avoir de montant.",
+				"NO_DAYS": "Remplissez au moins un jour travaillé.",
+				"TERMS_REQUIRED": "Indiquez la part des honoraires ou le minimum par jour, et la part des indemnités de déplacement s’il y en a.",
+				"ENGAGEMENT_CANCELLED": "Ce remplacement a été annulé : aucun nouveau relevé ne peut y être établi ici.",
+				"OTHER_SIDE_LEFT": "L’autre partie a fermé son compte : personne ne pourrait répondre à ce relevé.",
+				"NOT_ELIGIBLE": "Votre page vérifiée est nécessaire pour enregistrer des coordonnées de facturation.",
+				"NOTHING_DUE": "Ce relevé ne vous donne rien à facturer, ou sa note est déjà établie."
+			},
+			"status": {
+				"draft": "Brouillon",
+				"sent": "En attente de réponse",
+				"contested": "Contesté",
+				"accepted": "Accepté",
+				"superseded": "Remplacé"
+			},
+			"section": {
+				"heading": "Relevés de rétrocession",
+				"intro": "La partie qui a encaissé les honoraires saisit un total par jour ; l’autre accepte ou conteste. Apercura calcule qui doit combien à qui, et ne détient aucun argent.",
+				"wholeEngagement": "Tout le remplacement",
+				"collector": {
+					"is": "{name} encaisse les honoraires.",
+					"youWrite": "C’est à vous d’établir le relevé.",
+					"theyWrite": "{name} établit le relevé et vous y répondez.",
+					"unknown": "Personne n’a encore indiqué qui encaisse les honoraires.",
+					"change": "Modifier",
+					"question": "Qui reçoit les paiements des patients et des caisses ?",
+					"usual": "Dans le contrat type de votre Ordre, c’est {name}. Votre contrat seul décide.",
+					"noUsual": "Votre Ordre publie un contrat type pour chaque cas. Votre contrat seul décide.",
+					"party": {
+						"locum": "{name}, qui remplace",
+						"practice": "{name}, qui est remplacé"
+					},
+					"required": "Choisissez l’une des deux réponses.",
+					"save": "Enregistrer",
+					"saved": "C’est enregistré. L’autre partie le voit aussi."
+				},
+				"caption": "Relevés de ce remplacement",
+				"columns": {
+					"period": "Période",
+					"status": "État",
+					"due": "Résultat"
+				},
+				"correction": "Correction",
+				"notSent": "Pas encore envoyé",
+				"create": {
+					"heading": "Établir un relevé",
+					"hint": "Pour tout le remplacement ou, s’il s’étend sur plusieurs mois, mois par mois.",
+					"later": "{period}, à partir du {date}"
+				},
+				"waitingForThem": "{name} n’a pas encore envoyé de relevé. Il apparaîtra ici. Apercura n’envoie pas d’e-mail à ce sujet : revenez sur cette page."
+			},
+			"page": {
+				"metaTitle": "Relevé de rétrocession",
+				"titleDay": "Relevé du {date}",
+				"titlePeriod": "Relevé du {from} au {to}",
+				"lead": "Remplacement de {replaced} par {locum}.",
+				"stateLabel": "État du relevé",
+				"state": {
+					"writer": {
+						"draft": "Vous seul voyez ce brouillon.",
+						"sent": "{name} peut maintenant l’accepter ou le contester. Apercura n’envoie pas d’e-mail : prévenez l’autre partie.",
+						"contested": "{name} n’est pas d’accord. Reprenez le relevé, puis renvoyez-le.",
+						"accepted": "Les deux parties sont d’accord : il ne change plus.",
+						"superseded": "Un relevé corrigé l’a remplacé. Il est conservé tel quel."
+					},
+					"reader": {
+						"draft": "Ce relevé est un brouillon.",
+						"sent": "{name} attend votre réponse. Vérifiez les jours et les montants.",
+						"contested": "Vous l’avez contesté. {name} peut le reprendre et le renvoyer.",
+						"accepted": "Les deux parties sont d’accord : il ne change plus.",
+						"superseded": "Un relevé corrigé l’a remplacé. Il est conservé tel quel."
+					}
+				},
+				"acceptedOn": "Accepté le {date}",
+				"sentOn": "Envoyé le {date}",
+				"corrects": "Remplacera le relevé accepté le {date}, une fois accepté",
+				"corrected": "Remplace le relevé accepté le {date}",
+				"correctedBy": "Voir sa correction",
+				"contestedBecause": "Motif indiqué",
+				"accept": "Accepter",
+				"acceptDialog": {
+					"title": "Accepter ce relevé ?",
+					"body": "Il devient définitif pour vous deux. Une erreur découverte plus tard se corrige par un nouveau relevé, à accepter lui aussi.",
+					"confirm": "Accepter le relevé",
+					"cancel": "Pas maintenant"
+				},
+				"accepted": "Le relevé est accepté.",
+				"contest": "Contester",
+				"contestDialog": {
+					"title": "Contester ce relevé ?",
+					"body": "L’autre partie lit votre motif, reprend le relevé et vous le renvoie.",
+					"reason": "Motif",
+					"reasonHint": "Le jour ou le montant à revoir, en une phrase. Jamais de donnée de patient.",
+					"reasonInvalid": "Indiquez un motif, en texte simple.",
+					"confirm": "Contester le relevé",
+					"cancel": "Pas maintenant"
+				},
+				"contested": "Le relevé est contesté.",
+				"takeBack": "Le reprendre pour le modifier",
+				"rework": "Reprendre le relevé",
+				"revised": "Le relevé est de nouveau un brouillon.",
+				"correct": "Corriger par un nouveau relevé",
+				"download": "Télécharger le relevé (PDF)",
+				"assistantNote": "Le titulaire ou un praticien du cabinet répond à un relevé.",
+				"note": "Note comptable",
+				"back": "Retour au remplacement"
+			},
+			"days": {
+				"heading": "Jour par jour",
+				"day": "Jour",
+				"part": "Moment",
+				"fees": "Honoraires",
+				"travel": "Indemnités de déplacement",
+				"notWorked": "Non travaillé"
+			},
+			"breakdown": {
+				"heading": "Qui doit combien",
+				"fees": "Honoraires encaissés",
+				"feesShare": "Part du remplaçant, {share} des honoraires",
+				"travel": "Indemnités de déplacement encaissées",
+				"travelShare": "Part du remplaçant, {share} des indemnités",
+				"topUp": "Complément pour atteindre {amount} par jour",
+				"total": "Total pour {name}",
+				"changed": "Les conditions diffèrent de celles du remplacement",
+				"agreedShare": "Part des honoraires convenue : {share}.",
+				"agreedNoShare": "Aucune part des honoraires n’était convenue.",
+				"agreedMinimum": "Minimum par jour convenu : {amount}.",
+				"agreedNoMinimum": "Aucun minimum par jour n’était convenu."
+			},
+			"form": {
+				"amounts": "Sommes encaissées chaque jour",
+				"amountsHint": "Un total par jour, en euros. Laissez vide un jour non travaillé ; tapez 0 pour un jour travaillé sans honoraires.",
+				"withTravel": "Il y a des indemnités de déplacement, à compter à part",
+				"partOfDay": "{day}, {part}",
+				"on": "{day} (€)",
+				"feesOn": "Honoraires, {day} (€)",
+				"travelOn": "Déplacements, {day} (€)",
+				"toCome": "Ce jour n’est pas encore arrivé.",
+				"amountInvalid": "Saisissez un montant en euros, {max} au plus.",
+				"travelWithoutFees": "Indiquez aussi les honoraires de ce jour, 0 s’il n’y en a pas.",
+				"daysRequired": "Remplissez au moins un jour travaillé avant d’envoyer.",
+				"terms": "Conditions",
+				"termsHint": "Elles viennent du remplacement. Ne les changez que si votre contrat dit autre chose : l’autre partie voit la différence.",
+				"share": "Part des honoraires pour le remplaçant (%)",
+				"shareInvalid": "Saisissez un pourcentage de 0 à 100, avec deux décimales au plus.",
+				"termsRequired": "Indiquez une part des honoraires ou un minimum par jour.",
+				"minimum": "Minimum par jour pour le remplaçant (€)",
+				"minimumHint": "Comparé chaque jour à la part des honoraires ; la moitié pour une demi-journée. Vide si rien n’est convenu.",
+				"minimumInvalid": "Saisissez un montant en euros, ou laissez le champ vide.",
+				"travelShare": "Part des indemnités de déplacement pour le remplaçant (%)",
+				"note": "Note comptable (facultatif)",
+				"noteHint": "Une ligne courte, lue par l’autre partie et imprimée sur le relevé. Jamais de donnée de patient.",
+				"noteInvalid": "Du texte simple uniquement, dans la longueur permise.",
+				"notOver": "Vous pourrez l’envoyer à partir du {date}, dernier jour de la période. D’ici là, enregistrez votre brouillon.",
+				"assistantNote": "Le titulaire ou un praticien du cabinet envoie le relevé.",
+				"send": "Envoyer le relevé",
+				"save": "Enregistrer le brouillon",
+				"saved": "Le brouillon est enregistré.",
+				"discard": "Supprimer le brouillon",
+				"discardDialog": {
+					"title": "Supprimer ce brouillon ?",
+					"body": "Ses montants sont perdus. Vous pourrez établir un autre relevé pour la même période.",
+					"confirm": "Supprimer le brouillon"
+				}
+			},
+			"feeNote": {
+				"heading": "Note d’honoraires",
+				"intro": "Cette somme vous est due : vous pouvez établir la note correspondante, à partir du relevé et de vos coordonnées de facturation.",
+				"start": "Préparer la note d’honoraires",
+				"theirs": "Cette somme est due à {name}, qui peut établir une note d’honoraires ici. Elle apparaîtra sur cette page.",
+				"assistantNote": "Le titulaire ou un praticien du cabinet établit la note d’honoraires.",
+				"issued": "Note {number}, établie le {date}.",
+				"superseded": "Ce relevé a été remplacé : sa note ne s’applique plus. Si la correction donne encore quelque chose à facturer à la même partie, la nouvelle note annule celle-ci. Sinon, voyez avec votre comptable comment l’annuler.",
+				"download": "Télécharger la note d’honoraires (PDF)",
+				"keep": "Gardez votre propre copie dans votre comptabilité : Apercura supprime les relevés et les notes avec le remplacement, quelque temps après sa fin.",
+				"issuer": "Émetteur",
+				"issuerFirst": "Vos coordonnées de facturation sont imprimées sur la note. Vous les saisissez une seule fois ; elles sont gardées pour les suivantes.",
+				"soleTrader": "{name}, EI",
+				"siren": "SIREN {siren}",
+				"editIssuer": "Modifier mes coordonnées de facturation",
+				"client": "Destinataire",
+				"clientHint": "Vérifiez le nom et l’adresse : ils viennent des coordonnées de facturation de l’autre partie ou, à défaut, du remplacement.",
+				"vat": {
+					"label": "TVA sur cette somme",
+					"care": "Exonérée : ces honoraires rémunèrent des soins (article 261, 4, 1° du code général des impôts)",
+					"careHint": "Apercura ne décide pas à votre place. L’administration fiscale exonère les sommes versées à un remplaçant pour des soins.",
+					"occasional": "Non soumise : ce remplacement est occasionnel",
+					"occasionalHint": "Apercura ne décide pas à votre place. La part gardée par le praticien remplacé est soumise à la TVA, sauf si le remplacement est occasionnel, et la doctrine officielle ne chiffre pas « occasionnel » : en cas de doute, demandez à votre comptable.",
+					"other": "Un autre cas, ou je ne sais pas",
+					"otherHint": "Apercura n’établit pas cette note. Donnez le relevé accepté à votre comptable, qui vous dira ce que la note doit mentionner.",
+					"required": "Choisissez le cas qui s’applique."
+				},
+				"dueOn": "À régler au plus tard le (facultatif)",
+				"dueOnHint": "La date de votre contrat, s’il en prévoit une. La note n’indique ni escompte ni conditions de retard de paiement : demandez à votre comptable s’il en faut.",
+				"final": "Une fois établie, la note prend le numéro suivant de votre série et ne change plus.",
+				"issue": "Établir la note d’honoraires"
+			},
+			"billing": {
+				"name": "Nom ou raison sociale",
+				"nameHint": "Comme sur vos autres notes.",
+				"required": "Remplissez ce champ, en texte simple.",
+				"soleTrader": "J’exerce en entrepreneur individuel",
+				"soleTraderHint": "La mention « EI » est alors imprimée après votre nom.",
+				"addressLine": "Adresse",
+				"postcode": "Code postal",
+				"postcodeInvalid": "Saisissez les cinq chiffres du code postal.",
+				"town": "Commune",
+				"siren": "Numéro SIREN",
+				"sirenHint": "Neuf chiffres : les neuf premiers de votre SIRET.",
+				"sirenInvalid": "Ce numéro SIREN n’est pas valide. Vérifiez ses neuf chiffres.",
+				"save": "Enregistrer mes coordonnées",
+				"saved": "Vos coordonnées de facturation sont enregistrées."
+			},
+			"billingPage": {
+				"metaTitle": "Coordonnées de facturation",
+				"title": "Vos coordonnées de facturation",
+				"lead": "Elles sont imprimées sur les notes que vous établissez, et proposées à l’autre partie d’un relevé comme nom et adresse à facturer. Les notes déjà établies ne changent pas.",
+				"back": "Retour aux relevés",
+				"empty": {
+					"title": "Aucune note d’honoraires à établir",
+					"body": "Les coordonnées de facturation sont enregistrées par un remplaçant qui a un profil, ou par le titulaire ou un praticien d’un cabinet.",
+					"action": "Retour aux remplacements"
+				}
+			},
+			"yearPage": {
+				"metaTitle": "Relevés et notes d’honoraires",
+				"title": "Relevés et notes d’honoraires",
+				"lead": "Ce que les remplacements ont rapporté et qui devait combien, année par année. Un relevé s’établit depuis la page de son remplacement.",
+				"billing": "Mes coordonnées de facturation",
+				"back": "Retour aux remplacements",
+				"empty": {
+					"title": "Pas encore de relevé",
+					"body": "Les relevés apparaissent ici quand vous remplacez un confrère, ou qu’on vous remplace."
+				}
+			},
+			"year": {
+				"waiting": {
+					"heading": "À faire",
+					"none": "Aucun relevé ne vous attend."
+				},
+				"heading": "Acceptés en {year}",
+				"intro": "Seuls comptent les relevés acceptés par les deux parties, au jour de leur acceptation. Une correction compte à la place du relevé qu’elle remplace.",
+				"yearsLabel": "Années",
+				"none": "Aucun relevé n’a été accepté en {year}.",
+				"fees": "Honoraires encaissés",
+				"travel": "Indemnités de déplacement encaissées",
+				"own": "Votre part",
+				"columns": {
+					"period": "Période",
+					"accepted": "Accepté le",
+					"note": "Note d’honoraires",
+					"fees": "Encaissé",
+					"due": "Somme due",
+					"person": "Personne",
+					"statements": "Relevés",
+					"total": "Total"
+				},
+				"noNote": "Aucune",
+				"youOwe": "Vous la devez",
+				"owedToYou": "Vous est due",
+				"export": "Télécharger l’année pour mon comptable (CSV)",
+				"paid": {
+					"heading": "Ce que vous deviez, par personne, en {year}",
+					"intro": "Les sommes dues d’après les relevés acceptés, qu’elles aient été réglées ou non."
+				},
+				"received": {
+					"heading": "Ce qui vous était dû, par personne, en {year}",
+					"intro": "Les sommes qui vous sont dues d’après les relevés acceptés, qu’elles aient été réglées ou non."
+				},
+				"das2": {
+					"title": "Pensez à la DAS2",
+					"above": "Au moins une personne dépasse ici {amount}. Si vous lui avez bien versé cette somme dans l’année, vous devez la déclarer.",
+					"hint": "Les honoraires versés à une même personne au-delà de {amount} par an sont déclarés par celui qui les verse (DAS2 ; BOI-BIC-DECLA-30-70-20, § 140). La déclaration compte les paiements faits dans l’année, y compris hors d’Apercura. Ces chiffres sont une aide, pas une déclaration."
+				}
+			}
 		}
 	},
 	"LocumRules": {

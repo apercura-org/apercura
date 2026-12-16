@@ -5343,6 +5343,7 @@
 				"activate": "Activar su perfil de sustituto",
 				"availability": "Indicar su disponibilidad"
 			},
+			"statements": "Liquidaciones y notas de honorarios",
 			"tabsLabel": "Sustituciones",
 			"tabs": {
 				"missions": "Todas las ofertas",
@@ -5890,6 +5891,300 @@
 			"skipped": "{count, plural, one {# día ya estaba ocupado por una sustitución: no cambia.} many {# días ya estaban ocupados por una sustitución: no cambian.} other {# días ya estaban ocupados por una sustitución: no cambian.}}",
 			"saving": "Guardando",
 			"saved": "Sus días están guardados."
+		},
+		"statements": {
+			"noPatientData": "Solo importes: nunca el nombre de un paciente, un acto ni ningún otro dato de pacientes, tampoco en la nota.",
+			"due": "{from} debe {amount} a {to}.",
+			"nothingDue": "Ninguna parte debe nada a la otra.",
+			"sides": {
+				"locum": "Usted, como sustituto",
+				"practice": "Su consulta"
+			},
+			"errors": {
+				"NOT_FOUND": "Esta liquidación ya no está disponible.",
+				"STALE_REVISION": "La liquidación ha cambiado desde que la abrió. Vuelva a cargar la página e inténtelo de nuevo.",
+				"TRANSITION_REFUSED": "No es posible en el estado actual. La página muestra ahora la situación real.",
+				"COLLECTOR_REQUIRED": "Indique primero quién cobra los honorarios.",
+				"NOT_COLLECTOR": "La parte que cobra los honorarios prepara la liquidación.",
+				"COLLECTOR_LOCKED": "Hay una liquidación en curso. Termínela antes de cambiar quién cobra los honorarios.",
+				"PERIOD_TAKEN": "Ya hay una liquidación para estos días.",
+				"PERIOD_NOT_STARTED": "Este periodo todavía no ha empezado.",
+				"PERIOD_NOT_OVER": "Todavía no ha llegado el último día de este periodo.",
+				"FUTURE_DAY": "Un día futuro no puede tener todavía un importe.",
+				"NO_DAYS": "Rellene al menos un día trabajado.",
+				"TERMS_REQUIRED": "Indique la parte de los honorarios o el mínimo por día, y la parte de los desplazamientos si los hay.",
+				"ENGAGEMENT_CANCELLED": "Esta sustitución se canceló: aquí ya no se puede preparar ninguna liquidación nueva.",
+				"OTHER_SIDE_LEFT": "La otra parte ha cerrado su cuenta: nadie podría responder a esta liquidación.",
+				"NOT_ELIGIBLE": "Necesita su página verificada para guardar datos de facturación.",
+				"NOTHING_DUE": "Esta liquidación no le da nada que facturar, o su nota ya se ha emitido."
+			},
+			"status": {
+				"draft": "Borrador",
+				"sent": "A la espera de respuesta",
+				"contested": "Impugnada",
+				"accepted": "Aceptada",
+				"superseded": "Reemplazada"
+			},
+			"section": {
+				"heading": "Liquidaciones de honorarios",
+				"intro": "La parte que ha cobrado los honorarios anota un total por día; la otra acepta o impugna. Apercura calcula quién debe cuánto a quién y no guarda dinero.",
+				"wholeEngagement": "Toda la sustitución",
+				"collector": {
+					"is": "{name} cobra los honorarios.",
+					"youWrite": "Le corresponde a usted preparar la liquidación.",
+					"theyWrite": "{name} prepara la liquidación y usted responde.",
+					"unknown": "Todavía no se ha indicado quién cobra los honorarios.",
+					"change": "Cambiar",
+					"question": "¿Quién recibe los pagos de los pacientes y de los seguros?",
+					"usual": "En el contrato modelo de su Ordre es {name}. Decide su propio contrato.",
+					"noUsual": "Su Ordre publica un contrato modelo para cada caso. Decide su propio contrato.",
+					"party": {
+						"locum": "{name}, que sustituye",
+						"practice": "{name}, a quien se sustituye"
+					},
+					"required": "Elija una de las dos.",
+					"save": "Guardar",
+					"saved": "Guardado. La otra parte también lo ve."
+				},
+				"caption": "Liquidaciones de esta sustitución",
+				"columns": {
+					"period": "Periodo",
+					"status": "Estado",
+					"due": "Resultado"
+				},
+				"correction": "Corrección",
+				"notSent": "Sin enviar todavía",
+				"create": {
+					"heading": "Preparar una liquidación",
+					"hint": "Para toda la sustitución o, si abarca varios meses, mes a mes.",
+					"later": "{period}, a partir del {date}"
+				},
+				"waitingForThem": "{name} todavía no ha enviado ninguna liquidación. Aparecerá aquí. Apercura no envía ningún correo al respecto: vuelva a esta página."
+			},
+			"page": {
+				"metaTitle": "Liquidación de honorarios",
+				"titleDay": "Liquidación del {date}",
+				"titlePeriod": "Liquidación del {from} al {to}",
+				"lead": "Sustitución de {replaced} a cargo de {locum}.",
+				"stateLabel": "Estado de la liquidación",
+				"state": {
+					"writer": {
+						"draft": "Solo su parte ve este borrador.",
+						"sent": "{name} ya puede aceptarla o impugnarla. Apercura no envía ningún correo: avise a la otra parte.",
+						"contested": "{name} no está de acuerdo. Revise la liquidación y envíela de nuevo.",
+						"accepted": "Ambas partes están de acuerdo: ya no cambia.",
+						"superseded": "Una liquidación corregida la ha reemplazado. Se conserva tal cual."
+					},
+					"reader": {
+						"draft": "Esta liquidación es un borrador.",
+						"sent": "{name} espera su respuesta. Compruebe los días y los importes.",
+						"contested": "Usted la ha impugnado. {name} puede revisarla y enviarla de nuevo.",
+						"accepted": "Ambas partes están de acuerdo: ya no cambia.",
+						"superseded": "Una liquidación corregida la ha reemplazado. Se conserva tal cual."
+					}
+				},
+				"acceptedOn": "Aceptada el {date}",
+				"sentOn": "Enviada el {date}",
+				"corrects": "Reemplazará la liquidación aceptada el {date}, una vez aceptada",
+				"corrected": "Reemplaza la liquidación aceptada el {date}",
+				"correctedBy": "Ver su corrección",
+				"contestedBecause": "Motivo indicado",
+				"accept": "Aceptar",
+				"acceptDialog": {
+					"title": "¿Aceptar esta liquidación?",
+					"body": "Pasa a ser definitiva para ambas partes. Un error descubierto más tarde se corrige con una nueva liquidación, que también hay que aceptar.",
+					"confirm": "Aceptar la liquidación",
+					"cancel": "Ahora no"
+				},
+				"accepted": "La liquidación está aceptada.",
+				"contest": "Impugnar",
+				"contestDialog": {
+					"title": "¿Impugnar esta liquidación?",
+					"body": "La otra parte lee su motivo, revisa la liquidación y la envía de nuevo.",
+					"reason": "Motivo",
+					"reasonHint": "Qué día o qué importe hay que revisar, en una frase. Nunca datos de pacientes.",
+					"reasonInvalid": "Indique un motivo, en texto sin formato.",
+					"confirm": "Impugnar la liquidación",
+					"cancel": "Ahora no"
+				},
+				"contested": "La liquidación está impugnada.",
+				"takeBack": "Recuperarla para modificarla",
+				"rework": "Revisar la liquidación",
+				"revised": "La liquidación vuelve a ser un borrador.",
+				"correct": "Corregir con una nueva liquidación",
+				"download": "Descargar la liquidación (PDF, en francés)",
+				"assistantNote": "El titular o un profesional de la consulta responde a una liquidación.",
+				"note": "Nota contable",
+				"back": "Volver a la sustitución"
+			},
+			"days": {
+				"heading": "Día a día",
+				"day": "Día",
+				"part": "Parte del día",
+				"fees": "Honorarios",
+				"travel": "Desplazamientos",
+				"notWorked": "No trabajado"
+			},
+			"breakdown": {
+				"heading": "Quién debe cuánto",
+				"fees": "Honorarios cobrados",
+				"feesShare": "Parte del sustituto, {share} de los honorarios",
+				"travel": "Desplazamientos cobrados",
+				"travelShare": "Parte del sustituto, {share} de los desplazamientos",
+				"topUp": "Complemento para llegar a {amount} por día",
+				"total": "Total para {name}",
+				"changed": "Las condiciones no son las de la sustitución",
+				"agreedShare": "Parte de los honorarios acordada: {share}.",
+				"agreedNoShare": "No se acordó ninguna parte de los honorarios.",
+				"agreedMinimum": "Mínimo por día acordado: {amount}.",
+				"agreedNoMinimum": "No se acordó ningún mínimo por día."
+			},
+			"form": {
+				"amounts": "Importes cobrados cada día",
+				"amountsHint": "Un total por día, en euros. Deje vacío un día no trabajado; escriba 0 si se trabajó sin honorarios.",
+				"withTravel": "Hay desplazamientos que contar aparte",
+				"partOfDay": "{day}, {part}",
+				"on": "{day} (€)",
+				"feesOn": "Honorarios, {day} (€)",
+				"travelOn": "Desplazamientos, {day} (€)",
+				"toCome": "Este día todavía no ha llegado.",
+				"amountInvalid": "Escriba un importe en euros, {max} como máximo.",
+				"travelWithoutFees": "Indique también los honorarios de ese día, 0 si no hubo.",
+				"daysRequired": "Rellene al menos un día trabajado antes de enviar.",
+				"terms": "Condiciones",
+				"termsHint": "Proceden de la sustitución. Cámbielas solo si su contrato dice otra cosa: la otra parte ve la diferencia.",
+				"share": "Parte de los honorarios para el sustituto (%)",
+				"shareInvalid": "Escriba un porcentaje de 0 a 100, con dos decimales como máximo.",
+				"termsRequired": "Indique una parte de los honorarios o un mínimo por día.",
+				"minimum": "Mínimo por día para el sustituto (€)",
+				"minimumHint": "Se compara día a día con la parte de los honorarios; la mitad para medio día. Vacío si no se acordó ninguno.",
+				"minimumInvalid": "Escriba un importe en euros, o deje el campo vacío.",
+				"travelShare": "Parte de los desplazamientos para el sustituto (%)",
+				"note": "Nota contable (opcional)",
+				"noteHint": "Una línea breve, que lee la otra parte y se imprime en la liquidación. Nunca datos de pacientes.",
+				"noteInvalid": "Solo texto sin formato, dentro de la longitud permitida.",
+				"notOver": "Podrá enviarla a partir del {date}, último día del periodo. Hasta entonces, guarde su borrador.",
+				"assistantNote": "El titular o un profesional de la consulta envía la liquidación.",
+				"send": "Enviar la liquidación",
+				"save": "Guardar el borrador",
+				"saved": "El borrador está guardado.",
+				"discard": "Eliminar el borrador",
+				"discardDialog": {
+					"title": "¿Eliminar este borrador?",
+					"body": "Sus importes se pierden. Podrá preparar otra liquidación para el mismo periodo.",
+					"confirm": "Eliminar el borrador"
+				}
+			},
+			"feeNote": {
+				"heading": "Nota de honorarios",
+				"intro": "Se le debe este importe: puede emitir la nota correspondiente, a partir de la liquidación y de sus datos de facturación.",
+				"start": "Preparar la nota de honorarios",
+				"theirs": "Este importe se debe a {name}, que puede emitir aquí una nota de honorarios. Aparecerá en esta página.",
+				"assistantNote": "El titular o un profesional de la consulta emite la nota de honorarios.",
+				"issued": "Nota {number}, emitida el {date}.",
+				"superseded": "Esta liquidación se ha reemplazado: su nota ya no es válida. Si la corrección deja algo que facturar a la misma parte, la nueva nota anula esta. Si no, consulte con su contable cómo anularla.",
+				"download": "Descargar la nota de honorarios (PDF, en francés)",
+				"keep": "Guarde su propia copia en su contabilidad: Apercura elimina las liquidaciones y las notas junto con la sustitución, un tiempo después de que termine.",
+				"issuer": "Emisor",
+				"issuerFirst": "Sus datos de facturación se imprimen en la nota. Los escribe una sola vez; se guardan para las siguientes.",
+				"soleTrader": "{name}, EI",
+				"siren": "SIREN {siren}",
+				"editIssuer": "Modificar mis datos de facturación",
+				"client": "Destinatario",
+				"clientHint": "Compruebe el nombre y la dirección: proceden de los datos de facturación de la otra parte o, en su defecto, de la sustitución.",
+				"vat": {
+					"label": "IVA sobre este importe",
+					"care": "Exento: son honorarios por cuidados (artículo 261, 4, 1° del código fiscal francés)",
+					"careHint": "Apercura no decide por usted. La administración fiscal francesa exime las sumas pagadas a un sustituto por cuidados.",
+					"occasional": "No sujeto: esta sustitución es ocasional",
+					"occasionalHint": "Apercura no decide por usted. La parte que conserva el profesional sustituido está sujeta al IVA salvo si la sustitución es ocasional, y la doctrina oficial no da ninguna cifra para «ocasional»: en caso de duda, pregunte a su contable.",
+					"other": "Otro caso, o no lo sé",
+					"otherHint": "Apercura no prepara esta nota. Entregue la liquidación aceptada a su contable, que le dirá qué debe indicar la nota.",
+					"required": "Elija el caso que corresponda."
+				},
+				"dueOn": "A pagar antes del (opcional)",
+				"dueOnHint": "La fecha de su contrato, si la prevé. La nota no indica descuentos ni condiciones de demora: pregunte a su contable si hacen falta.",
+				"final": "Una vez emitida, la nota toma el siguiente número de su serie y ya no cambia.",
+				"issue": "Emitir la nota de honorarios"
+			},
+			"billing": {
+				"name": "Nombre o razón social",
+				"nameHint": "Como en sus demás notas.",
+				"required": "Rellene este campo, en texto sin formato.",
+				"soleTrader": "Ejerzo como empresario individual (entrepreneur individuel)",
+				"soleTraderHint": "En ese caso se imprime la abreviatura «EI» después de su nombre.",
+				"addressLine": "Dirección",
+				"postcode": "Código postal",
+				"postcodeInvalid": "Escriba las cinco cifras de un código postal francés.",
+				"town": "Localidad",
+				"siren": "Número SIREN",
+				"sirenHint": "Nueve cifras: las nueve primeras de su SIRET.",
+				"sirenInvalid": "Este número SIREN no es válido. Compruebe sus nueve cifras.",
+				"save": "Guardar mis datos",
+				"saved": "Sus datos de facturación están guardados."
+			},
+			"billingPage": {
+				"metaTitle": "Datos de facturación",
+				"title": "Sus datos de facturación",
+				"lead": "Se imprimen en las notas que emite y se proponen a la otra parte de una liquidación como nombre y dirección de facturación. Las notas ya emitidas no cambian.",
+				"back": "Volver a las liquidaciones",
+				"empty": {
+					"title": "Ninguna nota de honorarios que emitir",
+					"body": "Los datos de facturación los guarda un sustituto con perfil, o el titular o un profesional de una consulta.",
+					"action": "Volver a las sustituciones"
+				}
+			},
+			"yearPage": {
+				"metaTitle": "Liquidaciones y notas de honorarios",
+				"title": "Liquidaciones y notas de honorarios",
+				"lead": "Lo que han aportado las sustituciones y quién debía cuánto, año por año. Una liquidación se prepara desde la página de su sustitución.",
+				"billing": "Mis datos de facturación",
+				"back": "Volver a las sustituciones",
+				"empty": {
+					"title": "Todavía no hay liquidaciones",
+					"body": "Las liquidaciones aparecen aquí cuando usted sustituye a un colega o alguien le sustituye."
+				}
+			},
+			"year": {
+				"waiting": {
+					"heading": "Pendiente",
+					"none": "Ninguna liquidación le espera."
+				},
+				"heading": "Aceptadas en {year}",
+				"intro": "Solo cuentan las liquidaciones aceptadas por ambas partes, en el día de su aceptación. Una corrección cuenta en lugar de la liquidación que reemplaza.",
+				"yearsLabel": "Años",
+				"none": "No se aceptó ninguna liquidación en {year}.",
+				"fees": "Honorarios cobrados",
+				"travel": "Desplazamientos cobrados",
+				"own": "Su parte",
+				"columns": {
+					"period": "Periodo",
+					"accepted": "Aceptada el",
+					"note": "Nota de honorarios",
+					"fees": "Cobrado",
+					"due": "Importe debido",
+					"person": "Persona",
+					"statements": "Liquidaciones",
+					"total": "Total"
+				},
+				"noNote": "Ninguna",
+				"youOwe": "Lo debe usted",
+				"owedToYou": "Se le debe a usted",
+				"export": "Descargar el año para mi contable (CSV, en francés)",
+				"paid": {
+					"heading": "Lo que usted debía, por persona, en {year}",
+					"intro": "Las sumas debidas según las liquidaciones aceptadas, se hayan pagado o no."
+				},
+				"received": {
+					"heading": "Lo que se le debía, por persona, en {year}",
+					"intro": "Las sumas que se le deben según las liquidaciones aceptadas, se hayan pagado o no."
+				},
+				"das2": {
+					"title": "Piense en la DAS2",
+					"above": "Al menos una persona supera aquí {amount}. Si realmente le ha pagado esa suma en el año, debe declararla.",
+					"hint": "En Francia, los honorarios pagados a una misma persona por encima de {amount} al año los declara quien los paga (DAS2; BOI-BIC-DECLA-30-70-20, § 140). La declaración cuenta los pagos hechos en el año, también los hechos fuera de Apercura. Estas cifras son una ayuda, no una declaración."
+				}
+			}
 		}
 	},
 	"LocumRules": {

@@ -130,10 +130,10 @@ test("the figures and the links are those of the town's page", async ({
 	const open = frame.getByRole("link", { name: "Voir la page sur Apercura" });
 	const [tab] = await Promise.all([context.waitForEvent("page"), open.click()]);
 	await expect(tab).toHaveURL(/\/fr\/annuaire\/75-paris$/);
-	const onPage = await tab
-		.getByRole("region", { name: "Par spécialité" })
-		.getByRole("listitem")
-		.allInnerTexts();
+	const listed = tab.getByRole("region", { name: "Par spécialité" }).getByRole("listitem");
+	// The new tab has its address before its content.
+	await expect(listed).toHaveCount(all.length);
+	const onPage = await listed.allInnerTexts();
 	const flat = (texts: string[]) =>
 		texts.map((text) => text.replace("(ouvre un nouvel onglet)", "").replace(/\s+/g, " ").trim());
 	expect(flat(all)).toEqual(flat(onPage));

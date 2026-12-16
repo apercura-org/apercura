@@ -7,11 +7,12 @@ import { GuideSources } from "~/components/guides";
 import { PageFrame, PageSection } from "~/components/page-frame";
 import { PageGraph } from "~/components/page-graph";
 import { PublicPage } from "~/components/public-page";
-import { RetrocessionBreakdown, retrocessionFormat } from "~/components/retrocession/breakdown";
+import { RetrocessionBreakdown } from "~/components/retrocession/breakdown";
 import { RetrocessionCalculator } from "~/components/retrocession/calculator";
 import { Trail, type TrailItem } from "~/components/trail";
 import { LOCALE_TAGS, marketOf } from "~/i18n/locales";
 import { localeOf } from "~/lib/institutional";
+import { retrocessionFormat } from "~/lib/retrocession-format";
 import { RETROCESSION_SOURCES } from "~/lib/retrocession-sources";
 import { pageMetadata } from "~/lib/seo";
 

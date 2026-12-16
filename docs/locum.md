@@ -2,7 +2,8 @@
 
 A practice that needs a replacement publishes a mission; a practitioner who takes replacements
 applies, or is asked directly; once one side has accepted the other, both get an engagement with the
-agreed terms. This page describes the model. What comes next is in the [roadmap](../ROADMAP.md#locum-marketplace).
+agreed terms, then settle the fees with [statements](#statements). This page describes the model.
+What comes next is in the [roadmap](../ROADMAP.md#locum-marketplace).
 
 - **Off by default**: `FEATURE_LOCUM=true` turns it on ([configuration](./configuration.md)). Off,
   the pages answer 404, the procedures `NOT_FOUND`, and nothing links to them. The cleanup below
@@ -26,17 +27,16 @@ A person can be on both sides, but cannot apply to a practice they belong to. Ap
 same profession and, for doctors, the same specialty: other specialties are listed with the reason
 one cannot apply. The matches, the search for locums and direct proposals follow the same rule.
 
-| Organization permission | What it allows                                                                   | Roles                          |
-| ----------------------- | -------------------------------------------------------------------------------- | ------------------------------ |
-| `locum: read`           | missions, their applications, the locums that suit them, engagements, favourites | owner, practitioner, assistant |
-| `locum: write`          | write, publish and withdraw missions, decline, keep favourites                   | owner, practitioner, assistant |
-| `locum: engage`         | accept an application, propose a mission to locums, cancel an engagement         | owner, practitioner            |
+| Organization permission | What it allows                                                                                                        | Roles                          |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `locum: read`           | missions, their applications, the locums that suit them, engagements, favourites                                      | owner, practitioner, assistant |
+| `locum: write`          | write, publish and withdraw missions, decline, keep favourites, prepare statements                                    | owner, practitioner, assistant |
+| `locum: engage`         | accept an application, propose a mission to locums, cancel an engagement, send and answer statements, issue fee notes | owner, practitioner            |
 
 ## Tables
 
-Schema `locum` (`packages/db/src/schema/locum.ts`, migrations `0062_locum` and
-`0065_locum_matching`). Only `apercura_app`
-has access to it.
+Schema `locum` (`packages/db/src/schema/locum.ts`, migrations `0062_locum`, `0065_locum_matching`
+and `0066_locum_statements`). Only `apercura_app` has access to it.
 
 | Table                                     | Content                                                                                     |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -46,6 +46,10 @@ has access to it.
 | `applications`                            | a locum's answer, with a message; one live application per profile and mission              |
 | `engagements`                             | the agreement: terms, place and names of both parties, copied as printed that day           |
 | `engagement_days`                         | its days, with the half-days they take                                                      |
+| `statements`                              | what was collected over an engagement or one of its months, the terms, and who owes whom    |
+| `statement_days`                          | one amount of fees and one of travel allowances per worked day                              |
+| `billing_details`                         | an organization's name, address and SIREN on its fee notes, and the last number it used     |
+| `fee_notes`                               | a fee note as issued: its number, a copy of both parties, the VAT choice                    |
 | `availability`                            | the days a locum marked, each `full`, `morning` or `afternoon`; no row means unknown        |
 | `mission_matches`                         | the open missions that suit each locum, with the distance and the days that fit             |
 | `mission_alerts`                          | who was already told about a mission, and on which terms                                    |
@@ -59,12 +63,13 @@ practitioner always goes through.
 
 ## Statuses
 
-| Object      | Statuses                                          |
-| ----------- | ------------------------------------------------- |
-| Mission     | `draft`, `open`, `filled`, `cancelled`, `expired` |
-| Application | `pending`, `accepted`, `rejected`, `withdrawn`    |
-| Proposal    | `pending`, `accepted`, `declined`, `closed`       |
-| Engagement  | `confirmed`, `completed`, `cancelled`             |
+| Object      | Statuses                                               |
+| ----------- | ------------------------------------------------------ |
+| Mission     | `draft`, `open`, `filled`, `cancelled`, `expired`      |
+| Application | `pending`, `accepted`, `rejected`, `withdrawn`         |
+| Proposal    | `pending`, `accepted`, `declined`, `closed`            |
+| Engagement  | `confirmed`, `completed`, `cancelled`                  |
+| Statement   | `draft`, `sent`, `contested`, `accepted`, `superseded` |
 
 Days are civil dates in the time zone of the place. `expired` (the first day of an open mission has
 passed), a proposal whose time is over and `completed` (the last day of an engagement has passed) are
@@ -166,6 +171,56 @@ distance.
 Limits: 10 missions published or reopened and 20 direct proposals a day per practice, 30 applications
 a day per person, 200 favourites (`apps/web/src/server/locum/config.ts`).
 
+## Statements
+
+Once the replacement has started, the side that received the patients' payments writes what it
+collected, and the other side accepts or contests it. The result says who owes whom how much. The
+code is in `apps/web/src/server/locum/statements.ts` and `packages/core/src/locum/statement.ts`,
+which uses the same fee split as the public calculator (`packages/core/src/retrocession`).
+
+- **Who collects**, the locum or the practice, is said once on the engagement by either side. It
+  cannot change while a statement is being written or waits for an answer.
+- **The amounts** are one total of fees and one of travel allowances per worked day, never a patient
+  or an act. A day left blank was not worked; 0 was worked without fees. Two foreign keys refuse a
+  day outside the engagement, and a day to come is refused too. The only free text is one accounting
+  note of 300 characters.
+- **The terms** (share of the fees, share of the travel allowances, guaranteed daily minimum) come
+  from the engagement and may be adjusted: the other side then reads both. The minimum tops up each
+  worked day below it. The split is rounded once, on the total of the period.
+- **The period** is the whole engagement or one calendar month of it, and a statement is sent from
+  its last day on. Exclusion constraints allow one statement being written and one accepted
+  over the same days.
+- **Draft, sent, accepted.** A draft is invisible to the other side. Once sent it no longer changes;
+  contested, with a short reason, it goes back to its writer. An answer names the revision it was
+  given on. Once accepted it is final: triggers refuse any change to it or to its days.
+- **Correcting** an accepted statement is a new one over the same period. The first one counts until
+  the correction is accepted, then becomes `superseded`.
+- **A cancelled engagement**, or one whose other side left, accepts no new statement.
+
+### Fee notes
+
+The side that is owed the money may issue one note per accepted statement
+(`statement-billing.ts`). Its own name, address and SIREN are typed once, per organization.
+
+- **Numbers** are continuous per issuer: the counter is a column of `billing_details`, incremented
+  under its row lock in the transaction that writes the note, so a failure leaves no gap. A database
+  sequence would. The app's role can neither update nor delete a note.
+- **After a correction**, the new note names the one it cancels and replaces.
+- **VAT is never decided here.** The issuer picks one of two exemption sentences; any other case
+  gets no note from Apercura and is sent to an accountant.
+- A note prints what `statement-text.ts` holds, and states no late-payment term or discount. Add a
+  mention only with its verified source. The documents are in French whatever the language of the
+  interface.
+
+### Year and exports
+
+`/pro/remplacements/releves` adds up the accepted statements of a year by beneficiary, with a
+reminder of the DAS2 threshold: a help for the declaration, not a declaration. Statements and notes
+download as PDF, the year as CSV (`/api/pro/locum/**`). The PDF helpers, usable by any other
+document, are in `apps/web/src/server/pdf/document.ts`; they embed static cuts of Allo
+(`apps/web/src/fonts/allo/pdf`, made by `build.sh`), which `next.config.ts` adds to the standalone
+output.
+
 ## Before you start
 
 The pages of a mission and of an engagement list the steps that the profession's code of conduct
@@ -181,15 +236,19 @@ official texts, not legal advice. Add a rule only with its verified source.
 - **Practice closed**: its missions are withdrawn, the applications and proposals closed, its
   engagements that are not over cancelled, and the favourites on both sides deleted. A transferred practice keeps its missions; they are not offered again until
   its page has an owner with a verified claim.
+- **Statements** follow the engagement. When a side leaves, the statements not yet accepted and its
+  billing details are erased; accepted ones and fee notes stay for the other side.
 - **Past engagements** keep the names they copied until `LOCUM_RETENTION_MONTHS` (24 by default)
-  after their last day. `jobs:tick locum` then deletes them, with the missions, applications and
-  proposals of the same age. Days gone by and the matches of a mission that is no longer open are
-  deleted at once.
+  after their last day. `jobs:tick locum` then deletes them, with their statements and fee notes and
+  the missions, applications and proposals of the same age. Accounting records must be kept for
+  longer than that: the pages tell both sides to download theirs. Days gone by and the matches of a
+  mission that is no longer open are deleted at once.
 - The **account export** holds both sides: profile, marked days, matches, applications, proposals,
-  favourites, engagements, and the missions of the practices the person owns. The people who applied to
-  those, were asked or are in a practice's list are only counted.
+  favourites, engagements, statements, fee notes and billing details, and the missions of the
+  practices the person owns. The people who applied to those, were asked or are in a practice's list
+  are only counted.
 
 ## Not there yet
 
-Messaging, licences of students allowed to replace, contracts, fee statements and countries other
-than France are in the [roadmap](../ROADMAP.md#locum-marketplace).
+Messaging, licences of students allowed to replace, contracts and countries other than France are in
+the [roadmap](../ROADMAP.md#locum-marketplace).

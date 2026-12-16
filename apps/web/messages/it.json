@@ -5343,6 +5343,7 @@
 				"activate": "Attivare il suo profilo di sostituto",
 				"availability": "Indicare la sua disponibilità"
 			},
+			"statements": "Rendiconti e note degli onorari",
 			"tabsLabel": "Sostituzioni",
 			"tabs": {
 				"missions": "Tutti gli incarichi",
@@ -5890,6 +5891,300 @@
 			"skipped": "{count, plural, one {# giorno era già occupato da una sostituzione: resta com’è.} many {# giorni erano già occupati da una sostituzione: restano come sono.} other {# giorni erano già occupati da una sostituzione: restano come sono.}}",
 			"saving": "Salvataggio",
 			"saved": "I suoi giorni sono salvati."
+		},
+		"statements": {
+			"noPatientData": "Solo importi: mai il nome di un paziente, una prestazione o altri dati di pazienti, nemmeno nella nota.",
+			"due": "{from} deve {amount} a {to}.",
+			"nothingDue": "Nessuna delle due parti deve nulla all’altra.",
+			"sides": {
+				"locum": "Lei, come sostituto",
+				"practice": "Il suo studio"
+			},
+			"errors": {
+				"NOT_FOUND": "Questo rendiconto non è più disponibile.",
+				"STALE_REVISION": "Il rendiconto è cambiato da quando l’ha aperto. Ricarichi la pagina, poi riprovi.",
+				"TRANSITION_REFUSED": "Non è possibile nello stato attuale. La pagina mostra ora la situazione reale.",
+				"COLLECTOR_REQUIRED": "Indichi prima chi incassa gli onorari.",
+				"NOT_COLLECTOR": "È la parte che incassa gli onorari a preparare il rendiconto.",
+				"COLLECTOR_LOCKED": "C’è un rendiconto in corso. Lo concluda prima di cambiare chi incassa gli onorari.",
+				"PERIOD_TAKEN": "Esiste già un rendiconto per questi giorni.",
+				"PERIOD_NOT_STARTED": "Questo periodo non è ancora iniziato.",
+				"PERIOD_NOT_OVER": "L’ultimo giorno di questo periodo non è ancora arrivato.",
+				"FUTURE_DAY": "Un giorno futuro non può ancora avere un importo.",
+				"NO_DAYS": "Compili almeno un giorno lavorato.",
+				"TERMS_REQUIRED": "Indichi la quota degli onorari o il minimo al giorno, e la quota delle indennità di trasferta se ce ne sono.",
+				"ENGAGEMENT_CANCELLED": "Questa sostituzione è stata annullata: qui non si può più preparare un nuovo rendiconto.",
+				"OTHER_SIDE_LEFT": "L’altra parte ha chiuso il suo account: nessuno potrebbe rispondere a questo rendiconto.",
+				"NOT_ELIGIBLE": "Per salvare i dati di fatturazione serve la sua pagina verificata.",
+				"NOTHING_DUE": "Questo rendiconto non le dà nulla da fatturare, o la nota è già stata emessa."
+			},
+			"status": {
+				"draft": "Bozza",
+				"sent": "In attesa di risposta",
+				"contested": "Contestato",
+				"accepted": "Accettato",
+				"superseded": "Sostituito"
+			},
+			"section": {
+				"heading": "Rendiconti degli onorari",
+				"intro": "La parte che ha incassato gli onorari inserisce un totale al giorno; l’altra accetta o contesta. Apercura calcola chi deve quanto a chi e non detiene denaro.",
+				"wholeEngagement": "Tutta la sostituzione",
+				"collector": {
+					"is": "{name} incassa gli onorari.",
+					"youWrite": "Spetta a lei preparare il rendiconto.",
+					"theyWrite": "{name} prepara il rendiconto e lei risponde.",
+					"unknown": "Nessuno ha ancora indicato chi incassa gli onorari.",
+					"change": "Modificare",
+					"question": "Chi riceve i pagamenti dei pazienti e delle casse?",
+					"usual": "Nel contratto tipo del suo Ordre è {name}. Decide il vostro contratto.",
+					"noUsual": "Il suo Ordre pubblica un contratto tipo per ciascun caso. Decide il vostro contratto.",
+					"party": {
+						"locum": "{name}, che sostituisce",
+						"practice": "{name}, che viene sostituito"
+					},
+					"required": "Scelga una delle due risposte.",
+					"save": "Salvare",
+					"saved": "Salvato. Lo vede anche l’altra parte."
+				},
+				"caption": "Rendiconti di questa sostituzione",
+				"columns": {
+					"period": "Periodo",
+					"status": "Stato",
+					"due": "Risultato"
+				},
+				"correction": "Correzione",
+				"notSent": "Non ancora inviato",
+				"create": {
+					"heading": "Preparare un rendiconto",
+					"hint": "Per tutta la sostituzione o, se si estende su più mesi, mese per mese.",
+					"later": "{period}, dal {date}"
+				},
+				"waitingForThem": "{name} non ha ancora inviato un rendiconto. Apparirà qui. Apercura non invia e-mail a questo proposito: torni su questa pagina."
+			},
+			"page": {
+				"metaTitle": "Rendiconto degli onorari",
+				"titleDay": "Rendiconto del {date}",
+				"titlePeriod": "Rendiconto dal {from} al {to}",
+				"lead": "Sostituzione di {replaced} da parte di {locum}.",
+				"stateLabel": "Stato del rendiconto",
+				"state": {
+					"writer": {
+						"draft": "Solo la sua parte vede questa bozza.",
+						"sent": "{name} può ora accettarlo o contestarlo. Apercura non invia e-mail: avvisi l’altra parte.",
+						"contested": "{name} non è d’accordo. Riveda il rendiconto, poi lo invii di nuovo.",
+						"accepted": "Le due parti sono d’accordo: non cambia più.",
+						"superseded": "Un rendiconto corretto l’ha sostituito. Resta conservato così com’era."
+					},
+					"reader": {
+						"draft": "Questo rendiconto è una bozza.",
+						"sent": "{name} attende la sua risposta. Verifichi i giorni e gli importi.",
+						"contested": "Lei l’ha contestato. {name} può rivederlo e inviarlo di nuovo.",
+						"accepted": "Le due parti sono d’accordo: non cambia più.",
+						"superseded": "Un rendiconto corretto l’ha sostituito. Resta conservato così com’era."
+					}
+				},
+				"acceptedOn": "Accettato il {date}",
+				"sentOn": "Inviato il {date}",
+				"corrects": "Sostituirà il rendiconto accettato il {date}, una volta accettato",
+				"corrected": "Sostituisce il rendiconto accettato il {date}",
+				"correctedBy": "Vedere la correzione",
+				"contestedBecause": "Motivo indicato",
+				"accept": "Accettare",
+				"acceptDialog": {
+					"title": "Accettare questo rendiconto?",
+					"body": "Diventa definitivo per entrambe le parti. Un errore scoperto più tardi si corregge con un nuovo rendiconto, anch’esso da accettare.",
+					"confirm": "Accettare il rendiconto",
+					"cancel": "Non ora"
+				},
+				"accepted": "Il rendiconto è accettato.",
+				"contest": "Contestare",
+				"contestDialog": {
+					"title": "Contestare questo rendiconto?",
+					"body": "L’altra parte legge il suo motivo, rivede il rendiconto e lo invia di nuovo.",
+					"reason": "Motivo",
+					"reasonHint": "Quale giorno o importo va rivisto, in una frase. Mai dati di pazienti.",
+					"reasonInvalid": "Indichi un motivo, in testo semplice.",
+					"confirm": "Contestare il rendiconto",
+					"cancel": "Non ora"
+				},
+				"contested": "Il rendiconto è contestato.",
+				"takeBack": "Riprenderlo per modificarlo",
+				"rework": "Rivedere il rendiconto",
+				"revised": "Il rendiconto è di nuovo una bozza.",
+				"correct": "Correggere con un nuovo rendiconto",
+				"download": "Scaricare il rendiconto (PDF, in francese)",
+				"assistantNote": "Risponde a un rendiconto il titolare o un professionista dello studio.",
+				"note": "Nota contabile",
+				"back": "Tornare alla sostituzione"
+			},
+			"days": {
+				"heading": "Giorno per giorno",
+				"day": "Giorno",
+				"part": "Parte della giornata",
+				"fees": "Onorari",
+				"travel": "Indennità di trasferta",
+				"notWorked": "Non lavorato"
+			},
+			"breakdown": {
+				"heading": "Chi deve quanto",
+				"fees": "Onorari incassati",
+				"feesShare": "Quota del sostituto, {share} degli onorari",
+				"travel": "Indennità di trasferta incassate",
+				"travelShare": "Quota del sostituto, {share} delle indennità",
+				"topUp": "Integrazione per arrivare a {amount} al giorno",
+				"total": "Totale per {name}",
+				"changed": "Le condizioni non sono quelle della sostituzione",
+				"agreedShare": "Quota degli onorari concordata: {share}.",
+				"agreedNoShare": "Non era concordata alcuna quota degli onorari.",
+				"agreedMinimum": "Minimo al giorno concordato: {amount}.",
+				"agreedNoMinimum": "Non era concordato alcun minimo al giorno."
+			},
+			"form": {
+				"amounts": "Importi incassati ogni giorno",
+				"amountsHint": "Un totale al giorno, in euro. Lasci vuoto un giorno non lavorato; scriva 0 per un giorno lavorato senza onorari.",
+				"withTravel": "Ci sono indennità di trasferta da contare a parte",
+				"partOfDay": "{day}, {part}",
+				"on": "{day} (€)",
+				"feesOn": "Onorari, {day} (€)",
+				"travelOn": "Trasferte, {day} (€)",
+				"toCome": "Questo giorno non è ancora arrivato.",
+				"amountInvalid": "Inserisca un importo in euro, {max} al massimo.",
+				"travelWithoutFees": "Indichi anche gli onorari di quel giorno, 0 se non ce ne sono.",
+				"daysRequired": "Compili almeno un giorno lavorato prima di inviare.",
+				"terms": "Condizioni",
+				"termsHint": "Vengono dalla sostituzione. Le cambi solo se il vostro contratto dice altro: l’altra parte vede la differenza.",
+				"share": "Quota degli onorari al sostituto (%)",
+				"shareInvalid": "Inserisca una percentuale da 0 a 100, con al massimo due decimali.",
+				"termsRequired": "Indichi una quota degli onorari o un minimo al giorno.",
+				"minimum": "Minimo al giorno per il sostituto (€)",
+				"minimumHint": "Confrontato giorno per giorno con la quota degli onorari; la metà per mezza giornata. Vuoto se non concordato.",
+				"minimumInvalid": "Inserisca un importo in euro, o lasci il campo vuoto.",
+				"travelShare": "Quota delle indennità di trasferta al sostituto (%)",
+				"note": "Nota contabile (facoltativa)",
+				"noteHint": "Una riga breve, letta dall’altra parte e stampata sul rendiconto. Mai dati di pazienti.",
+				"noteInvalid": "Solo testo semplice, entro la lunghezza consentita.",
+				"notOver": "Potrà inviarlo dal {date}, ultimo giorno del periodo. Fino ad allora, salvi la bozza.",
+				"assistantNote": "Invia il rendiconto il titolare o un professionista dello studio.",
+				"send": "Inviare il rendiconto",
+				"save": "Salvare la bozza",
+				"saved": "La bozza è salvata.",
+				"discard": "Eliminare la bozza",
+				"discardDialog": {
+					"title": "Eliminare questa bozza?",
+					"body": "I suoi importi vanno persi. Potrà preparare un altro rendiconto per lo stesso periodo.",
+					"confirm": "Eliminare la bozza"
+				}
+			},
+			"feeNote": {
+				"heading": "Nota degli onorari",
+				"intro": "Questa somma le è dovuta: può emettere la nota corrispondente, a partire dal rendiconto e dai suoi dati di fatturazione.",
+				"start": "Preparare la nota degli onorari",
+				"theirs": "Questa somma è dovuta a {name}, che può emettere qui una nota degli onorari. Apparirà su questa pagina.",
+				"assistantNote": "Emette la nota degli onorari il titolare o un professionista dello studio.",
+				"issued": "Nota {number}, emessa il {date}.",
+				"superseded": "Questo rendiconto è stato sostituito: la sua nota non vale più. Se la correzione lascia ancora qualcosa da fatturare alla stessa parte, la nuova nota annulla questa. Altrimenti chieda al suo commercialista come annullarla.",
+				"download": "Scaricare la nota degli onorari (PDF, in francese)",
+				"keep": "Conservi una copia nella sua contabilità: Apercura elimina i rendiconti e le note insieme alla sostituzione, qualche tempo dopo la fine.",
+				"issuer": "Emittente",
+				"issuerFirst": "I suoi dati di fatturazione sono stampati sulla nota. Li inserisce una sola volta; restano salvati per le successive.",
+				"soleTrader": "{name}, EI",
+				"siren": "SIREN {siren}",
+				"editIssuer": "Modificare i miei dati di fatturazione",
+				"client": "Destinatario",
+				"clientHint": "Verifichi il nome e l’indirizzo: vengono dai dati di fatturazione dell’altra parte o, in mancanza, dalla sostituzione.",
+				"vat": {
+					"label": "IVA su questa somma",
+					"care": "Esente: sono onorari per cure (articolo 261, 4, 1° del codice fiscale francese)",
+					"careHint": "Apercura non decide al suo posto. L’amministrazione fiscale francese esenta le somme versate a un sostituto per le cure.",
+					"occasional": "Non soggetta: questa sostituzione è occasionale",
+					"occasionalHint": "Apercura non decide al suo posto. La quota che il professionista sostituito trattiene è soggetta a IVA, salvo se la sostituzione è occasionale, e la dottrina ufficiale non quantifica «occasionale»: in caso di dubbio, chieda al suo commercialista.",
+					"other": "Un altro caso, o non lo so",
+					"otherHint": "Apercura non prepara questa nota. Dia il rendiconto accettato al suo commercialista, che le dirà che cosa deve indicare la nota.",
+					"required": "Scelga il caso che si applica."
+				},
+				"dueOn": "Da pagare entro il (facoltativo)",
+				"dueOnHint": "La data del vostro contratto, se ne prevede una. La nota non indica sconti né condizioni di ritardo nel pagamento: chieda al suo commercialista se servono.",
+				"final": "Una volta emessa, la nota prende il numero successivo della sua serie e non cambia più.",
+				"issue": "Emettere la nota degli onorari"
+			},
+			"billing": {
+				"name": "Nome o ragione sociale",
+				"nameHint": "Come sulle altre sue note.",
+				"required": "Compili questo campo, in testo semplice.",
+				"soleTrader": "Esercito come imprenditore individuale (entrepreneur individuel)",
+				"soleTraderHint": "In tal caso la sigla «EI» è stampata dopo il suo nome.",
+				"addressLine": "Indirizzo",
+				"postcode": "Codice postale",
+				"postcodeInvalid": "Inserisca le cinque cifre di un codice postale francese.",
+				"town": "Comune",
+				"siren": "Numero SIREN",
+				"sirenHint": "Nove cifre: le prime nove del suo SIRET.",
+				"sirenInvalid": "Questo numero SIREN non è valido. Verifichi le nove cifre.",
+				"save": "Salvare i miei dati",
+				"saved": "I suoi dati di fatturazione sono salvati."
+			},
+			"billingPage": {
+				"metaTitle": "Dati di fatturazione",
+				"title": "I suoi dati di fatturazione",
+				"lead": "Sono stampati sulle note che emette e proposti all’altra parte di un rendiconto come nome e indirizzo da fatturare. Le note già emesse non cambiano.",
+				"back": "Tornare ai rendiconti",
+				"empty": {
+					"title": "Nessuna nota degli onorari da emettere",
+					"body": "I dati di fatturazione sono salvati da un sostituto con un profilo, o dal titolare o da un professionista di uno studio.",
+					"action": "Tornare alle sostituzioni"
+				}
+			},
+			"yearPage": {
+				"metaTitle": "Rendiconti e note degli onorari",
+				"title": "Rendiconti e note degli onorari",
+				"lead": "Quanto hanno reso le sostituzioni e chi doveva quanto, anno per anno. Un rendiconto si prepara dalla pagina della sua sostituzione.",
+				"billing": "I miei dati di fatturazione",
+				"back": "Tornare alle sostituzioni",
+				"empty": {
+					"title": "Ancora nessun rendiconto",
+					"body": "I rendiconti appaiono qui quando sostituisce un collega, o quando qualcuno la sostituisce."
+				}
+			},
+			"year": {
+				"waiting": {
+					"heading": "Da fare",
+					"none": "Nessun rendiconto la attende."
+				},
+				"heading": "Accettati nel {year}",
+				"intro": "Contano solo i rendiconti accettati dalle due parti, nel giorno dell’accettazione. Una correzione conta al posto del rendiconto che sostituisce.",
+				"yearsLabel": "Anni",
+				"none": "Nessun rendiconto è stato accettato nel {year}.",
+				"fees": "Onorari incassati",
+				"travel": "Indennità di trasferta incassate",
+				"own": "La sua quota",
+				"columns": {
+					"period": "Periodo",
+					"accepted": "Accettato il",
+					"note": "Nota degli onorari",
+					"fees": "Incassato",
+					"due": "Somma dovuta",
+					"person": "Persona",
+					"statements": "Rendiconti",
+					"total": "Totale"
+				},
+				"noNote": "Nessuna",
+				"youOwe": "La deve lei",
+				"owedToYou": "È dovuta a lei",
+				"export": "Scaricare l’anno per il commercialista (CSV, in francese)",
+				"paid": {
+					"heading": "Quanto doveva, per persona, nel {year}",
+					"intro": "Le somme dovute secondo i rendiconti accettati, pagate o meno."
+				},
+				"received": {
+					"heading": "Quanto le era dovuto, per persona, nel {year}",
+					"intro": "Le somme a lei dovute secondo i rendiconti accettati, pagate o meno."
+				},
+				"das2": {
+					"title": "Si ricordi della DAS2",
+					"above": "Almeno una persona supera qui {amount}. Se le ha davvero versato questa somma nell’anno, deve dichiararla.",
+					"hint": "In Francia gli onorari versati a una stessa persona oltre {amount} all’anno sono dichiarati da chi li versa (DAS2; BOI-BIC-DECLA-30-70-20, § 140). La dichiarazione conta i pagamenti effettuati nell’anno, anche quelli fuori da Apercura. Queste cifre sono un aiuto, non una dichiarazione."
+				}
+			}
 		}
 	},
 	"LocumRules": {

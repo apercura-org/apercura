@@ -5343,6 +5343,7 @@
 				"activate": "Activate your locum profile",
 				"availability": "Mark the days you can work"
 			},
+			"statements": "Statements and fee notes",
 			"tabsLabel": "Replacements",
 			"tabs": {
 				"missions": "All missions",
@@ -5890,6 +5891,300 @@
 			"skipped": "{count, plural, one {# day was already taken by a replacement: it stays as it is.} other {# days were already taken by a replacement: they stay as they are.}}",
 			"saving": "Saving",
 			"saved": "Your days are saved."
+		},
+		"statements": {
+			"noPatientData": "Amounts only: never a patient’s name, an act or any other patient data, the note included.",
+			"due": "{from} owes {to} {amount}.",
+			"nothingDue": "Neither side owes the other anything.",
+			"sides": {
+				"locum": "You, as a locum",
+				"practice": "Your practice"
+			},
+			"errors": {
+				"NOT_FOUND": "This statement is no longer available.",
+				"STALE_REVISION": "The statement has changed since you opened it. Reload the page, then try again.",
+				"TRANSITION_REFUSED": "This is not possible in the present state. The page now shows it as it is.",
+				"COLLECTOR_REQUIRED": "First say who collects the fees.",
+				"NOT_COLLECTOR": "The side that collects the fees writes the statement.",
+				"COLLECTOR_LOCKED": "A statement is being written or answered. Finish it before changing who collects the fees.",
+				"PERIOD_TAKEN": "A statement already covers these days.",
+				"PERIOD_NOT_STARTED": "This period has not begun yet.",
+				"PERIOD_NOT_OVER": "The last day of this period has not come yet.",
+				"FUTURE_DAY": "A day to come cannot have an amount yet.",
+				"NO_DAYS": "Fill in at least one worked day.",
+				"TERMS_REQUIRED": "Give the share of the fees or the daily minimum, and the share of the travel allowances if there are any.",
+				"ENGAGEMENT_CANCELLED": "This replacement was cancelled: no new statement can be made for it here.",
+				"OTHER_SIDE_LEFT": "The other side has closed its account: nobody could answer this statement.",
+				"NOT_ELIGIBLE": "Your verified page is needed to keep billing details.",
+				"NOTHING_DUE": "This statement gives you nothing to bill, or its note is already issued."
+			},
+			"status": {
+				"draft": "Draft",
+				"sent": "Waiting for an answer",
+				"contested": "Contested",
+				"accepted": "Accepted",
+				"superseded": "Replaced"
+			},
+			"section": {
+				"heading": "Fee statements",
+				"intro": "The side that collected the fees enters one total per day; the other side accepts or contests. Apercura works out who owes whom how much, and holds no money.",
+				"wholeEngagement": "The whole replacement",
+				"collector": {
+					"is": "{name} collects the fees.",
+					"youWrite": "Your side writes the statement.",
+					"theyWrite": "{name} writes the statement and you answer it.",
+					"unknown": "Nobody has said yet who collects the fees.",
+					"change": "Change",
+					"question": "Who receives the patients’ and the insurers’ payments?",
+					"usual": "In the model contract of your Ordre, it is {name}. Your own contract decides.",
+					"noUsual": "Your Ordre publishes a model contract for each case. Your own contract decides.",
+					"party": {
+						"locum": "{name}, the locum",
+						"practice": "{name}, the replaced practitioner"
+					},
+					"required": "Choose one of the two.",
+					"save": "Save",
+					"saved": "Saved. The other side sees it too."
+				},
+				"caption": "Statements of this replacement",
+				"columns": {
+					"period": "Period",
+					"status": "Status",
+					"due": "Result"
+				},
+				"correction": "Correction",
+				"notSent": "Not sent yet",
+				"create": {
+					"heading": "Start a statement",
+					"hint": "For the whole replacement or, when it lasts over several months, month by month.",
+					"later": "{period}, from {date}"
+				},
+				"waitingForThem": "{name} has not sent a statement yet. It will appear here. Apercura sends no e-mail about it: come back to this page."
+			},
+			"page": {
+				"metaTitle": "Fee statement",
+				"titleDay": "Statement for {date}",
+				"titlePeriod": "Statement from {from} to {to}",
+				"lead": "Replacement of {replaced} by {locum}.",
+				"stateLabel": "State of the statement",
+				"state": {
+					"writer": {
+						"draft": "Only your side sees this draft.",
+						"sent": "{name} can now accept or contest it. Apercura sends no e-mail: let them know.",
+						"contested": "{name} does not agree. Rework the statement, then send it again.",
+						"accepted": "Both sides agree: it no longer changes.",
+						"superseded": "A corrected statement has replaced it. It is kept as it was."
+					},
+					"reader": {
+						"draft": "This statement is a draft.",
+						"sent": "{name} is waiting for your answer. Check the days and the amounts.",
+						"contested": "You contested it. {name} can rework it and send it again.",
+						"accepted": "Both sides agree: it no longer changes.",
+						"superseded": "A corrected statement has replaced it. It is kept as it was."
+					}
+				},
+				"acceptedOn": "Accepted on {date}",
+				"sentOn": "Sent on {date}",
+				"corrects": "Will replace the statement accepted on {date}, once accepted",
+				"corrected": "Replaces the statement accepted on {date}",
+				"correctedBy": "See its correction",
+				"contestedBecause": "Reason given",
+				"accept": "Accept",
+				"acceptDialog": {
+					"title": "Accept this statement?",
+					"body": "It becomes final for both of you. A mistake found later is corrected by a new statement, which has to be accepted too.",
+					"confirm": "Accept the statement",
+					"cancel": "Not now"
+				},
+				"accepted": "The statement is accepted.",
+				"contest": "Contest",
+				"contestDialog": {
+					"title": "Contest this statement?",
+					"body": "The other side reads your reason, reworks the statement and sends it again.",
+					"reason": "Reason",
+					"reasonHint": "Which day or which amount is wrong, in a sentence. Never any patient data.",
+					"reasonInvalid": "Give a reason, in plain text.",
+					"confirm": "Contest the statement",
+					"cancel": "Not now"
+				},
+				"contested": "The statement is contested.",
+				"takeBack": "Take it back to change it",
+				"rework": "Rework the statement",
+				"revised": "The statement is a draft again.",
+				"correct": "Correct with a new statement",
+				"download": "Download the statement (PDF, in French)",
+				"assistantNote": "The owner or a practitioner of the practice answers a statement.",
+				"note": "Accounting note",
+				"back": "Back to the replacement"
+			},
+			"days": {
+				"heading": "Day by day",
+				"day": "Day",
+				"part": "Part of the day",
+				"fees": "Fees",
+				"travel": "Travel allowances",
+				"notWorked": "Not worked"
+			},
+			"breakdown": {
+				"heading": "Who owes whom",
+				"fees": "Fees collected",
+				"feesShare": "The locum’s share, {share} of the fees",
+				"travel": "Travel allowances collected",
+				"travelShare": "The locum’s share, {share} of the travel allowances",
+				"topUp": "Added to reach {amount} a day",
+				"total": "Total for {name}",
+				"changed": "The terms are not those of the replacement",
+				"agreedShare": "Agreed share of the fees: {share}.",
+				"agreedNoShare": "No share of the fees was agreed.",
+				"agreedMinimum": "Agreed daily minimum: {amount}.",
+				"agreedNoMinimum": "No daily minimum was agreed."
+			},
+			"form": {
+				"amounts": "Amounts collected each day",
+				"amountsHint": "One total a day, in euros. Leave a day empty if it was not worked; type 0 if it was worked without fees.",
+				"withTravel": "There are travel allowances, to count apart",
+				"partOfDay": "{day}, {part}",
+				"on": "{day} (€)",
+				"feesOn": "Fees, {day} (€)",
+				"travelOn": "Travel, {day} (€)",
+				"toCome": "This day has not come yet.",
+				"amountInvalid": "Enter an amount in euros, {max} at most.",
+				"travelWithoutFees": "Also give that day’s fees, 0 if there were none.",
+				"daysRequired": "Fill in at least one worked day before sending.",
+				"terms": "Terms",
+				"termsHint": "They come from the replacement. Change them only if your contract says otherwise: the other side sees the difference.",
+				"share": "Locum’s share of the fees (%)",
+				"shareInvalid": "Enter a percentage from 0 to 100, with two decimals at most.",
+				"termsRequired": "Enter a share of the fees or a daily minimum.",
+				"minimum": "Minimum for the locum per day (€)",
+				"minimumHint": "Compared day by day with the share of the fees; half of it for half a day. Empty if none was agreed.",
+				"minimumInvalid": "Enter an amount in euros, or leave the field empty.",
+				"travelShare": "Locum’s share of the travel allowances (%)",
+				"note": "Accounting note (optional)",
+				"noteHint": "One short line, read by the other side and printed on the statement. Never any patient data.",
+				"noteInvalid": "Plain text only, within the length allowed.",
+				"notOver": "You can send it from {date}, the last day of the period. Until then, save your draft.",
+				"assistantNote": "The owner or a practitioner of the practice sends the statement.",
+				"send": "Send the statement",
+				"save": "Save the draft",
+				"saved": "The draft is saved.",
+				"discard": "Delete the draft",
+				"discardDialog": {
+					"title": "Delete this draft?",
+					"body": "Its amounts are lost. You can start another statement for the same period.",
+					"confirm": "Delete the draft"
+				}
+			},
+			"feeNote": {
+				"heading": "Fee note",
+				"intro": "You are owed this amount: you can issue the note that goes with it, from the statement and your billing details.",
+				"start": "Prepare the fee note",
+				"theirs": "{name} is owed this amount, and may issue a fee note here. It will appear on this page.",
+				"assistantNote": "The owner or a practitioner of the practice issues the fee note.",
+				"issued": "Note {number}, issued on {date}.",
+				"superseded": "This statement has been replaced: its note no longer applies. If the correction gives the same side something to bill, the new note cancels this one. Otherwise, ask your accountant how to cancel it.",
+				"download": "Download the fee note (PDF, in French)",
+				"keep": "Keep your own copy with your accounts: Apercura deletes statements and notes with the replacement, some time after it ends.",
+				"issuer": "From",
+				"issuerFirst": "Your billing details are printed on the note. You type them once; they are kept for the next ones.",
+				"soleTrader": "{name}, EI",
+				"siren": "SIREN {siren}",
+				"editIssuer": "Edit my billing details",
+				"client": "To",
+				"clientHint": "Check the name and the address: they come from the other side’s billing details, or else from the replacement.",
+				"vat": {
+					"label": "VAT on this amount",
+					"care": "Exempt: these are fees for care (article 261, 4, 1° of the French tax code)",
+					"careHint": "Apercura does not decide for you. The tax office exempts sums paid to a locum for care.",
+					"occasional": "Not subject to VAT: this replacement is occasional",
+					"occasionalHint": "Apercura does not decide for you. The share a replaced practitioner keeps is subject to VAT unless the replacement is occasional, and the official doctrine gives no figure for “occasional”: if in doubt, ask your accountant.",
+					"other": "Another case, or I do not know",
+					"otherHint": "Apercura does not write this note. Give the accepted statement to your accountant, who will tell you what the note must say.",
+					"required": "Choose the case that applies."
+				},
+				"dueOn": "To be paid by (optional)",
+				"dueOnHint": "The date of your contract, if it has one. The note states no discount and no late-payment terms: ask your accountant whether yours needs them.",
+				"final": "Once issued, the note takes the next number of your series and no longer changes.",
+				"issue": "Issue the fee note"
+			},
+			"billing": {
+				"name": "Name or business name",
+				"nameHint": "As on your other notes.",
+				"required": "Fill in this field, in plain text.",
+				"soleTrader": "I practise as a sole trader (entrepreneur individuel)",
+				"soleTraderHint": "The abbreviation “EI” is then printed after your name.",
+				"addressLine": "Address",
+				"postcode": "Postcode",
+				"postcodeInvalid": "Enter the five digits of a French postcode.",
+				"town": "Town",
+				"siren": "SIREN number",
+				"sirenHint": "Nine digits: the first nine of your SIRET.",
+				"sirenInvalid": "This is not a valid SIREN number. Check its nine digits.",
+				"save": "Save my details",
+				"saved": "Your billing details are saved."
+			},
+			"billingPage": {
+				"metaTitle": "Billing details",
+				"title": "Your billing details",
+				"lead": "Printed on the fee notes you issue, and offered to the other side of a statement as the name and address to bill. Notes already issued do not change.",
+				"back": "Back to the statements",
+				"empty": {
+					"title": "No fee note to issue",
+					"body": "Billing details are kept by a locum with a profile, or by the owner or a practitioner of a practice.",
+					"action": "Back to replacements"
+				}
+			},
+			"yearPage": {
+				"metaTitle": "Statements and fee notes",
+				"title": "Statements and fee notes",
+				"lead": "What the replacements brought in and who owed whom, year by year. A statement starts from the page of its replacement.",
+				"billing": "My billing details",
+				"back": "Back to replacements",
+				"empty": {
+					"title": "No statement yet",
+					"body": "Statements appear here once you replace a colleague, or someone replaces you."
+				}
+			},
+			"year": {
+				"waiting": {
+					"heading": "To do",
+					"none": "No statement is waiting for you."
+				},
+				"heading": "Accepted in {year}",
+				"intro": "Only statements both sides agreed on count, on the day they were accepted. A correction counts in place of the statement it replaces.",
+				"yearsLabel": "Years",
+				"none": "No statement was accepted in {year}.",
+				"fees": "Fees collected",
+				"travel": "Travel allowances collected",
+				"own": "Your share",
+				"columns": {
+					"period": "Period",
+					"accepted": "Accepted on",
+					"note": "Fee note",
+					"fees": "Collected",
+					"due": "Owed",
+					"person": "Person",
+					"statements": "Statements",
+					"total": "Total"
+				},
+				"noNote": "None",
+				"youOwe": "You owe it",
+				"owedToYou": "Owed to you",
+				"export": "Download the year for my accountant (CSV, in French)",
+				"paid": {
+					"heading": "What you owed, by person, in {year}",
+					"intro": "The sums due under the accepted statements, whether or not they have been paid."
+				},
+				"received": {
+					"heading": "What you were owed, by person, in {year}",
+					"intro": "The sums due to you under the accepted statements, whether or not they have been paid."
+				},
+				"das2": {
+					"title": "Think of the DAS2",
+					"above": "At least one person is above {amount} here. If you really paid them that much during the year, you must declare it.",
+					"hint": "In France, fees paid to one person above {amount} a year are declared by whoever pays them (DAS2; BOI-BIC-DECLA-30-70-20, § 140). The declaration counts payments made in the year, and those made outside Apercura too. These figures are a help, not a declaration."
+				}
+			}
 		}
 	},
 	"LocumRules": {
