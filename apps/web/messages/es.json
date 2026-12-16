@@ -4309,7 +4309,7 @@
 		},
 		"presentation": {
 			"title": "Presentación",
-			"lead": "Solo información factual: sin testimonios ni comparaciones (R.4127-19-1).",
+			"lead": "Solo información factual: sin testimonios ni comparaciones (para los médicos: artículo R.4127-19-1 del código de salud pública).",
 			"headline": "Frase de presentación",
 			"headlineHint": "Una línea bajo su profesión, {max} caracteres como máximo.",
 			"bio": "Presentación",

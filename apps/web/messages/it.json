@@ -4311,7 +4311,7 @@
 		},
 		"presentation": {
 			"title": "Presentazione",
-			"lead": "Solo informazioni oggettive: nessuna testimonianza, nessun confronto (R.4127-19-1).",
+			"lead": "Solo informazioni oggettive: nessuna testimonianza, nessun confronto (per i medici: articolo R.4127-19-1 del codice della sanità pubblica francese).",
 			"headline": "Titolo",
 			"headlineHint": "Una riga sotto la sua professione, al massimo {max} caratteri.",
 			"bio": "Presentazione",

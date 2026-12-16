@@ -4313,7 +4313,7 @@
 		},
 		"presentation": {
 			"title": "Vorstellung",
-			"lead": "Nur sachliche Informationen: keine Erfahrungsberichte, keine Vergleiche (R.4127-19-1).",
+			"lead": "Nur sachliche Informationen: keine Erfahrungsberichte, keine Vergleiche (für Ärzte: Artikel R.4127-19-1 des französischen Gesetzbuchs über die öffentliche Gesundheit, Code de la santé publique).",
 			"headline": "Überschrift",
 			"headlineHint": "Eine Zeile unter Ihrem Beruf, höchstens {max} Zeichen.",
 			"bio": "Vorstellung",

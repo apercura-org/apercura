@@ -4311,7 +4311,7 @@
 		},
 		"presentation": {
 			"title": "Présentation",
-			"lead": "Des informations factuelles uniquement : ni témoignages, ni comparaisons (R.4127-19-1).",
+			"lead": "Des informations factuelles uniquement : ni témoignages, ni comparaisons (pour les médecins : article R.4127-19-1 du code de la santé publique).",
 			"headline": "Accroche",
 			"headlineHint": "Une ligne sous votre profession, {max} caractères au plus.",
 			"bio": "Présentation",
