@@ -6078,7 +6078,7 @@
 					"hint": "Per tutta la sostituzione o, se si estende su più mesi, mese per mese.",
 					"later": "{period}, dal {date}"
 				},
-				"waitingForThem": "{name} non ha ancora inviato un rendiconto. Apparirà qui. Apercura non invia e-mail a questo proposito: torni su questa pagina."
+				"waitingForThem": "{name} non ha ancora inviato un rendiconto. Apparirà qui."
 			},
 			"page": {
 				"metaTitle": "Rendiconto degli onorari",
@@ -6089,7 +6089,7 @@
 				"state": {
 					"writer": {
 						"draft": "Solo la sua parte vede questa bozza.",
-						"sent": "{name} può ora accettarlo o contestarlo. Apercura non invia e-mail: avvisi l’altra parte.",
+						"sent": "{name} può ora accettarlo o contestarlo.",
 						"contested": "{name} non è d’accordo. Riveda il rendiconto, poi lo invii di nuovo.",
 						"accepted": "Le due parti sono d’accordo: non cambia più.",
 						"superseded": "Un rendiconto corretto l’ha sostituito. Resta conservato così com’era."
@@ -6393,7 +6393,7 @@
 			},
 			"locum": {
 				"name": "Sostituzioni",
-				"description": "Le offerte di sostituzione, le relative risposte e i messaggi."
+				"description": "Le offerte di sostituzione, le relative risposte, i messaggi e i rendiconti degli onorari."
 			}
 		},
 		"kinds": {
@@ -6456,6 +6456,22 @@
 			"locum_proposal_declined": {
 				"title": "La sua richiesta è rifiutata",
 				"body": "Un sostituto ha rifiutato la sostituzione che inizia il {date}."
+			},
+			"locum_statement_sent": {
+				"title": "Un rendiconto da verificare",
+				"body": "Il rendiconto degli onorari della sostituzione iniziata il {date} attende la sua risposta."
+			},
+			"locum_statement_accepted": {
+				"title": "Il suo rendiconto è accettato",
+				"body": "L’altra parte ha accettato il suo rendiconto degli onorari per la sostituzione iniziata il {date}."
+			},
+			"locum_statement_contested": {
+				"title": "Il suo rendiconto è contestato",
+				"body": "L’altra parte contesta il suo rendiconto degli onorari per la sostituzione iniziata il {date}. Il motivo è sulla pagina del rendiconto."
+			},
+			"locum_fee_note_issued": {
+				"title": "Una nota degli onorari è emessa",
+				"body": "La nota degli onorari per la sostituzione iniziata il {date} può essere scaricata."
 			},
 			"locum_message": {
 				"title": "Nuovo messaggio",

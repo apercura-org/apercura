@@ -8,12 +8,24 @@ import type {
 } from "@apercura/core/locum";
 import { Badge, Button, Notice, SkeletonText } from "@apercura/ui";
 import { type DateTimeFormatOptions, useFormatter, useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import { type ReactNode, useSyncExternalStore } from "react";
 import { noonOf, parseIsoDate } from "~/lib/agenda-time";
 import type { LocumLabels } from "~/lib/locum-labels";
 import { errorCode } from "../agenda/agenda-shared";
 
 export type Result = { tone: "success" | "error"; text: string } | null;
+
+const onVisibility = (changed: () => void) => {
+	document.addEventListener("visibilitychange", changed);
+	return () => document.removeEventListener("visibilitychange", changed);
+};
+/** Whether someone can be looking: what loaded in a tab behind has not been read. */
+export const useVisible = () =>
+	useSyncExternalStore(
+		onVisibility,
+		() => document.visibilityState === "visible",
+		() => false,
+	);
 
 /** Codes of the replacement services that have their own sentence. */
 const KNOWN_ERRORS = [

@@ -34,6 +34,7 @@ import {
 	useStatementAction,
 	useStatementApi,
 	useStatementKey,
+	useStatementRead,
 } from "./statement-shared";
 import { useFocusInvalid } from "./use-focus-invalid";
 
@@ -64,6 +65,7 @@ export function StatementView({
 		queryFn: () => api.get({ statementId: initial.id }),
 		initialData: initial,
 	});
+	useStatementRead(statement, organizationId);
 	const { status, writer, engagement, corrects } = statement;
 	const names: Record<LocumParty, string> = {
 		locum: engagement.locumName,

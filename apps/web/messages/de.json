@@ -6080,7 +6080,7 @@
 					"hint": "Für die ganze Vertretung oder, wenn sie mehrere Monate umfasst, Monat für Monat.",
 					"later": "{period}, ab {date}"
 				},
-				"waitingForThem": "{name} hat noch keine Abrechnung gesendet. Sie erscheint dann hier. Apercura verschickt dazu keine E-Mail: Schauen Sie wieder auf dieser Seite vorbei."
+				"waitingForThem": "{name} hat noch keine Abrechnung gesendet. Sie erscheint dann hier."
 			},
 			"page": {
 				"metaTitle": "Honorarabrechnung",
@@ -6091,7 +6091,7 @@
 				"state": {
 					"writer": {
 						"draft": "Nur Ihre Seite sieht diesen Entwurf.",
-						"sent": "{name} kann sie jetzt annehmen oder beanstanden. Apercura verschickt keine E-Mail: Geben Sie Bescheid.",
+						"sent": "{name} kann sie jetzt annehmen oder beanstanden.",
 						"contested": "{name} ist nicht einverstanden. Überarbeiten Sie die Abrechnung und senden Sie sie erneut.",
 						"accepted": "Beide Seiten sind einverstanden: Sie ändert sich nicht mehr.",
 						"superseded": "Eine korrigierte Abrechnung hat sie ersetzt. Sie bleibt unverändert erhalten."
@@ -6395,7 +6395,7 @@
 			},
 			"locum": {
 				"name": "Vertretungen",
-				"description": "Vertretungsangebote, die Antworten darauf und Nachrichten."
+				"description": "Vertretungsangebote, die Antworten darauf, Nachrichten und Honorarabrechnungen."
 			}
 		},
 		"kinds": {
@@ -6458,6 +6458,22 @@
 			"locum_proposal_declined": {
 				"title": "Ihre Anfrage ist abgelehnt",
 				"body": "Eine Vertretung hat den Einsatz ab dem {date} abgelehnt."
+			},
+			"locum_statement_sent": {
+				"title": "Eine Abrechnung zu prüfen",
+				"body": "Die Honorarabrechnung der Vertretung, die am {date} begonnen hat, wartet auf Ihre Antwort."
+			},
+			"locum_statement_accepted": {
+				"title": "Ihre Abrechnung ist angenommen",
+				"body": "Die andere Seite hat Ihre Honorarabrechnung für die Vertretung, die am {date} begonnen hat, angenommen."
+			},
+			"locum_statement_contested": {
+				"title": "Ihre Abrechnung ist beanstandet",
+				"body": "Die andere Seite beanstandet Ihre Honorarabrechnung für die Vertretung, die am {date} begonnen hat. Der Grund steht auf der Seite der Abrechnung."
+			},
+			"locum_fee_note_issued": {
+				"title": "Eine Honorarnote ist ausgestellt",
+				"body": "Die Honorarnote für die Vertretung, die am {date} begonnen hat, steht zum Herunterladen bereit."
 			},
 			"locum_message": {
 				"title": "Neue Nachricht",

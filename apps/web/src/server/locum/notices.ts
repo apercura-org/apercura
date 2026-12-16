@@ -1,7 +1,8 @@
 import "server-only";
-import { isUrgent } from "@apercura/core/locum";
+import { isUrgent, type LocumParty } from "@apercura/core/locum";
 import { locumProfiles } from "@apercura/db/schema";
-import { inArray } from "drizzle-orm";
+import { inArray, sql } from "drizzle-orm";
+import type { Permissions } from "~/server/auth/access";
 import type { Transaction } from "~/server/db-executor";
 import { type NotifyInput, notify } from "~/server/notifications/notify";
 
@@ -16,6 +17,7 @@ export const engagementPath = (engagementId: string) =>
 	`/pro/remplacements/engagements/${engagementId}`;
 export const conversationPath = (conversationId: string) =>
 	`/pro/remplacements/messages/${conversationId}`;
+export const statementPath = (statementId: string) => `/pro/remplacements/releves/${statementId}`;
 
 /** Kinds about one mission or one replacement: all of them carry its first day. */
 type LocumNoticeKind = Exclude<
@@ -55,22 +57,46 @@ export async function tellLocums(tx: Transaction, profileIds: readonly string[],
 	await notify(tx, { ...event, to: rows.map((row) => row.userId) });
 }
 
-/** Every member who may read the practice's replacements. */
-export async function tellPractice(tx: Transaction, organizationId: string, event: Notice) {
-	await notify(tx, { ...event, to: { membersWho: { locum: ["read"] } }, organizationId });
+type LocumAction = NonNullable<Permissions["locum"]>[number];
+
+/** The practice's members whose role allows `action`: by default, whoever reads its replacements. */
+export async function tellPractice(
+	tx: Transaction,
+	organizationId: string,
+	event: Notice,
+	action: LocumAction = "read",
+) {
+	await notify(tx, { ...event, to: { membersWho: { locum: [action] } }, organizationId });
 }
 
-/** Tells the side that did not end a replacement, if it is still there to be told. */
+interface EngagementSides {
+	id: string;
+	organizationId: string | null;
+	profileId: string | null;
+	startsOn: string;
+	timeZone: string;
+}
+
+/** Tells the side across from `from`, if it is still there to be told. */
+async function tellAcross(
+	tx: Transaction,
+	{ organizationId, profileId }: EngagementSides,
+	from: LocumParty,
+	event: Notice,
+	action?: LocumAction,
+) {
+	if (from === "locum") {
+		if (organizationId) await tellPractice(tx, organizationId, event, action);
+	} else if (profileId) {
+		await tellLocums(tx, [profileId], event);
+	}
+}
+
+/** Tells the side that did not end a replacement. */
 export async function tellOtherSide(
 	tx: Transaction,
-	engagement: {
-		id: string;
-		organizationId: string | null;
-		profileId: string | null;
-		startsOn: string;
-		timeZone: string;
-	},
-	endedBy: "practice" | "locum",
+	engagement: EngagementSides,
+	endedBy: LocumParty,
 	nowMs: number,
 ) {
 	const event = notice(
@@ -82,9 +108,51 @@ export async function tellOtherSide(
 		},
 		nowMs,
 	);
-	if (endedBy === "locum") {
-		if (engagement.organizationId) await tellPractice(tx, engagement.organizationId, event);
-	} else if (engagement.profileId) {
-		await tellLocums(tx, [engagement.profileId], event);
-	}
+	await tellAcross(tx, engagement, endedBy, event);
+}
+
+/**
+ * Tells the side across from `by` what became of a statement. In a practice, a statement to answer
+ * goes to those who may answer it, the rest to those who prepare statements. Never urgent: the
+ * replacement has taken place.
+ */
+export async function tellOfStatement(
+	tx: Transaction,
+	engagement: EngagementSides,
+	by: LocumParty,
+	event: {
+		kind: Extract<LocumNoticeKind, `locum_statement_${string}` | "locum_fee_note_issued">;
+		statementId: string;
+		/** The revision the event made; a fee note is issued once, on one that no longer moves. */
+		revision: number;
+	},
+) {
+	const { kind, statementId, revision } = event;
+	await tellAcross(
+		tx,
+		engagement,
+		by,
+		{
+			kind,
+			path: statementPath(statementId),
+			dedupeKey: `${kind}:${statementId}:${revision}`,
+			params: { startsOn: engagement.startsOn },
+			urgent: false,
+		},
+		kind === "locum_statement_sent" ? "engage" : "write",
+	);
+}
+
+/**
+ * Forgets what was told of statements that are drafts again or gone: their page no longer opens,
+ * and an e-mail not sent yet would lead to it.
+ */
+export async function dropStatementNotices(tx: Transaction, statementIds: readonly string[]) {
+	if (statementIds.length === 0) return;
+	await tx.execute(sql`
+		delete from directory.notifications where path in (${sql.join(
+			statementIds.map((id) => sql`${statementPath(id)}`),
+			sql`, `,
+		)})
+	`);
 }

@@ -64,6 +64,13 @@ export const NOTIFICATION_KINDS = {
 	/** To the practice: the locum it asked said yes, the replacement is confirmed. */
 	locum_proposal_accepted: define({ topic: "locum", params: z.strictObject(replacement) }),
 	locum_proposal_declined: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To the side that did not collect the fees: a statement awaits its answer. */
+	locum_statement_sent: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To the side that wrote it. The reason of a disagreement is on the statement's page. */
+	locum_statement_accepted: define({ topic: "locum", params: z.strictObject(replacement) }),
+	locum_statement_contested: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To the side that owes the money. */
+	locum_fee_note_issued: define({ topic: "locum", params: z.strictObject(replacement) }),
 	/** Someone wrote: one until the conversation is read, and never a word of the message. */
 	locum_message: define({ topic: "locum", params: z.strictObject({ sender: publicName }) }),
 	/** The practitioner's own calendar has not answered for a day. */

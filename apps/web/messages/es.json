@@ -6078,7 +6078,7 @@
 					"hint": "Para toda la sustitución o, si abarca varios meses, mes a mes.",
 					"later": "{period}, a partir del {date}"
 				},
-				"waitingForThem": "{name} todavía no ha enviado ninguna liquidación. Aparecerá aquí. Apercura no envía ningún correo al respecto: vuelva a esta página."
+				"waitingForThem": "{name} todavía no ha enviado ninguna liquidación. Aparecerá aquí."
 			},
 			"page": {
 				"metaTitle": "Liquidación de honorarios",
@@ -6089,7 +6089,7 @@
 				"state": {
 					"writer": {
 						"draft": "Solo su parte ve este borrador.",
-						"sent": "{name} ya puede aceptarla o impugnarla. Apercura no envía ningún correo: avise a la otra parte.",
+						"sent": "{name} ya puede aceptarla o impugnarla.",
 						"contested": "{name} no está de acuerdo. Revise la liquidación y envíela de nuevo.",
 						"accepted": "Ambas partes están de acuerdo: ya no cambia.",
 						"superseded": "Una liquidación corregida la ha reemplazado. Se conserva tal cual."
@@ -6393,7 +6393,7 @@
 			},
 			"locum": {
 				"name": "Sustituciones",
-				"description": "Las ofertas de sustitución, sus respuestas y los mensajes."
+				"description": "Las ofertas de sustitución, sus respuestas, los mensajes y las liquidaciones de honorarios."
 			}
 		},
 		"kinds": {
@@ -6456,6 +6456,22 @@
 			"locum_proposal_declined": {
 				"title": "Su solicitud ha sido rechazada",
 				"body": "Un sustituto ha rechazado la sustitución que empieza el {date}."
+			},
+			"locum_statement_sent": {
+				"title": "Una liquidación por comprobar",
+				"body": "La liquidación de honorarios de la sustitución que empezó el {date} espera su respuesta."
+			},
+			"locum_statement_accepted": {
+				"title": "Su liquidación ha sido aceptada",
+				"body": "La otra parte ha aceptado su liquidación de honorarios de la sustitución que empezó el {date}."
+			},
+			"locum_statement_contested": {
+				"title": "Su liquidación ha sido impugnada",
+				"body": "La otra parte ha impugnado su liquidación de honorarios de la sustitución que empezó el {date}. El motivo figura en la página de la liquidación."
+			},
+			"locum_fee_note_issued": {
+				"title": "Se ha emitido una nota de honorarios",
+				"body": "La nota de honorarios de la sustitución que empezó el {date} ya se puede descargar."
 			},
 			"locum_message": {
 				"title": "Nuevo mensaje",

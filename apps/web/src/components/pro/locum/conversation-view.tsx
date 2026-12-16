@@ -4,13 +4,13 @@ import { Button, Dialog, DialogTrigger, Form, Notice, TextAreaField } from "@ape
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { inferRouterOutputs } from "@trpc/server";
 import { useFormatter, useTranslations } from "next-intl";
-import { type FormEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import { conversationMessageSchema, LOCUM_FIELDS } from "~/lib/locum-schema";
 import { messageParts } from "~/lib/message-links";
 import { useTRPC } from "~/trpc/client";
 import type { AppRouter } from "~/trpc/routers/_app";
 import { ActionStatus, errorCode } from "../agenda/agenda-shared";
-import { PagedList, type Result, useLocumError } from "./locum-shared";
+import { PagedList, type Result, useLocumError, useVisible } from "./locum-shared";
 import { useFocusInvalid } from "./use-focus-invalid";
 
 type Conversation = inferRouterOutputs<AppRouter>["locum"]["messages"]["get"];
@@ -18,18 +18,6 @@ type Message = Conversation["messages"][number];
 
 /** New messages are asked for this often while the page is in front, never behind. */
 const REFRESH_MS = 15_000;
-
-const onVisibility = (changed: () => void) => {
-	document.addEventListener("visibilitychange", changed);
-	return () => document.removeEventListener("visibilitychange", changed);
-};
-/** Whether someone can be looking: a message loaded in a tab behind has not been read. */
-const useVisible = () =>
-	useSyncExternalStore(
-		onVisibility,
-		() => document.visibilityState === "visible",
-		() => false,
-	);
 
 /** The messages of a practice and a locum, latest first under the field that adds one. */
 export function ConversationView({

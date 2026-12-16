@@ -1,6 +1,7 @@
 import "server-only";
 import { type SQL, sql } from "drizzle-orm";
 import type { Executor, Transaction } from "~/server/db-executor";
+import { dropStatementNotices } from "./notices";
 
 /*
  * What happens to statements when a side leaves, and in the data export. Time needs nothing here:
@@ -21,11 +22,16 @@ export async function endStatements(
 	await tx.execute(sql`
 		select 1 from locum.engagements e where ${scope.engagements} order by e.id for update
 	`);
-	await tx.execute(sql`
+	const erased = await tx.execute<{ id: string }>(sql`
 		delete from locum.statements s using locum.engagements e
 		where e.id = s.engagement_id and s.status in ('draft', 'sent', 'contested')
 			and ${scope.engagements}
+		returning s.id
 	`);
+	await dropStatementNotices(
+		tx,
+		[...erased].map((row) => row.id),
+	);
 	await tx.execute(
 		sql`delete from locum.billing_details where organization_id in ${scope.billedOrganizations}`,
 	);
