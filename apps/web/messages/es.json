@@ -3713,7 +3713,8 @@
 				"adminContacts": "Solicitudes de contacto",
 				"adminSection": "Administración",
 				"structures": "Centros",
-				"adminLicences": "Licencias de estudiante"
+				"adminLicences": "Licencias de estudiante",
+				"adminFigures": "Cifras"
 			},
 			"practicesHeading": "Sus consultas",
 			"columns": {
@@ -4967,6 +4968,44 @@
 			"revokeAction": "Revocar la licencia",
 			"decisionFailed": "No se ha podido registrar la decisión. Vuelva a cargar la página e inténtelo de nuevo.",
 			"saving": "Guardando"
+		},
+		"figures": {
+			"metaTitle": "Cifras · Administración · Apercura",
+			"title": "Cifras",
+			"lead": "Lo que se usa en la plataforma, ahora y semana a semana. Solo recuentos.",
+			"nowHeading": "Ahora",
+			"now": {
+				"accounts": "Cuentas con la dirección de correo confirmada",
+				"pages": "Páginas de profesionales reclamadas",
+				"claimsInReview": "Reclamaciones pendientes de revisión",
+				"structures": "Centros con la página reclamada",
+				"agendas": "Consultas abiertas a la reserva en línea",
+				"sites": "Sitios web de consulta publicados",
+				"locums": "Perfiles de sustituto activos",
+				"missions": "Ofertas de sustitución abiertas",
+				"replacements": "Sustituciones en curso o próximas",
+				"openings": "Anuncios visibles"
+			},
+			"weeksHeading": "Las últimas {count} semanas",
+			"columns": {
+				"week": "Semana",
+				"accounts": "Cuentas nuevas",
+				"claims": "Reclamaciones aprobadas",
+				"missions": "Ofertas de sustitución publicadas",
+				"replacements": "Sustituciones acordadas",
+				"openings": "Anuncios publicados",
+				"appointments": "Citas reservadas en línea"
+			},
+			"week": "Semana {number}",
+			"ongoing": "En curso",
+			"csv": {
+				"monday": "Primer día",
+				"sunday": "Último día",
+				"state": "Estado",
+				"over": "Terminada"
+			},
+			"note": "Estas cifras cuentan lo que todavía existe: las cuentas eliminadas y lo que llegó al final de su plazo de conservación ya no figuran en ellas.",
+			"download": "Descargar las semanas (CSV)"
 		}
 	},
 	"Gdpr": {

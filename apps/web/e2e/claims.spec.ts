@@ -77,7 +77,11 @@ test("signed-out visitors and non-administrators cannot reach the practitioner a
 		await expect(page).toHaveURL(/\/pro\/connexion$/);
 	}
 	const plain = await reviewerSession(browser, request, baseURL as string, { admin: false });
-	for (const path of ["/fr/pro/admin/revendications", "/fr/pro/admin/signalements"]) {
+	for (const path of [
+		"/fr/pro/admin/revendications",
+		"/fr/pro/admin/signalements",
+		"/fr/pro/admin/chiffres",
+	]) {
 		await plain.goto(path);
 		await expect(plain).toHaveURL(/\/pro\/tableau-de-bord$/);
 	}
@@ -85,6 +89,8 @@ test("signed-out visitors and non-administrators cannot reach the practitioner a
 		"/api/admin/claim-documents/00000000-0000-4000-8000-000000000000",
 	);
 	expect(document.status()).toBe(403);
+	expect((await plain.request.get("/api/admin/figures")).status()).toBe(403);
+	expect((await page.request.get("/api/admin/figures")).status()).toBe(401);
 });
 
 test("a visitor from “Claim this page” comes back to the claim of that RPPS after signing in", async ({

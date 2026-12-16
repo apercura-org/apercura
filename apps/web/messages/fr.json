@@ -3713,7 +3713,8 @@
 				"adminContacts": "Demandes de contact",
 				"adminSection": "Administration",
 				"structures": "Structures",
-				"adminLicences": "Licences d’étudiant"
+				"adminLicences": "Licences d’étudiant",
+				"adminFigures": "Chiffres"
 			},
 			"practicesHeading": "Vos cabinets",
 			"columns": {
@@ -4969,6 +4970,44 @@
 			"revokeAction": "Révoquer la licence",
 			"decisionFailed": "La décision n’a pas pu être enregistrée. Rechargez la page et réessayez.",
 			"saving": "Enregistrement"
+		},
+		"figures": {
+			"metaTitle": "Chiffres · Administration · Apercura",
+			"title": "Chiffres",
+			"lead": "Ce qui est utilisé sur la plateforme, aujourd’hui et semaine par semaine. Des nombres uniquement.",
+			"nowHeading": "Aujourd’hui",
+			"now": {
+				"accounts": "Comptes dont l’adresse e-mail est confirmée",
+				"pages": "Pages de praticiens revendiquées",
+				"claimsInReview": "Revendications en attente d’examen",
+				"structures": "Structures dont la page est revendiquée",
+				"agendas": "Cabinets ouverts à la réservation en ligne",
+				"sites": "Sites de cabinet publiés",
+				"locums": "Profils de remplaçant actifs",
+				"missions": "Missions ouvertes",
+				"replacements": "Remplacements en cours ou à venir",
+				"openings": "Annonces en ligne"
+			},
+			"weeksHeading": "Les {count} dernières semaines",
+			"columns": {
+				"week": "Semaine",
+				"accounts": "Nouveaux comptes",
+				"claims": "Revendications approuvées",
+				"missions": "Missions publiées",
+				"replacements": "Remplacements conclus",
+				"openings": "Annonces publiées",
+				"appointments": "Rendez-vous pris en ligne"
+			},
+			"week": "Semaine {number}",
+			"ongoing": "En cours",
+			"csv": {
+				"monday": "Premier jour",
+				"sunday": "Dernier jour",
+				"state": "État",
+				"over": "Terminée"
+			},
+			"note": "Ces chiffres comptent ce qui existe encore : les comptes supprimés et ce qui a atteint la fin de sa durée de conservation n’y figurent plus.",
+			"download": "Télécharger les semaines (CSV)"
 		}
 	},
 	"Gdpr": {

@@ -3713,7 +3713,8 @@
 				"adminContacts": "Contact requests",
 				"adminSection": "Administration",
 				"structures": "Establishments",
-				"adminLicences": "Student licences"
+				"adminLicences": "Student licences",
+				"adminFigures": "Figures"
 			},
 			"practicesHeading": "Your practices",
 			"columns": {
@@ -4969,6 +4970,44 @@
 			"revokeAction": "Revoke the licence",
 			"decisionFailed": "The decision could not be recorded. Reload the page and try again.",
 			"saving": "Saving"
+		},
+		"figures": {
+			"metaTitle": "Figures · Administration · Apercura",
+			"title": "Figures",
+			"lead": "What is used on the platform, now and week by week. Counts only.",
+			"nowHeading": "Now",
+			"now": {
+				"accounts": "Accounts with a confirmed e-mail address",
+				"pages": "Practitioners’ pages claimed",
+				"claimsInReview": "Claims waiting for a review",
+				"structures": "Establishments with a claimed page",
+				"agendas": "Practices open to online booking",
+				"sites": "Practice sites published",
+				"locums": "Active locum profiles",
+				"missions": "Open missions",
+				"replacements": "Replacements under way or to come",
+				"openings": "Openings on show"
+			},
+			"weeksHeading": "The last {count} weeks",
+			"columns": {
+				"week": "Week",
+				"accounts": "New accounts",
+				"claims": "Claims approved",
+				"missions": "Missions published",
+				"replacements": "Replacements agreed",
+				"openings": "Openings published",
+				"appointments": "Appointments taken online"
+			},
+			"week": "Week {number}",
+			"ongoing": "Not over yet",
+			"csv": {
+				"monday": "First day",
+				"sunday": "Last day",
+				"state": "State",
+				"over": "Over"
+			},
+			"note": "These figures count what still exists: deleted accounts and what reached the end of its retention are no longer in them.",
+			"download": "Download the weeks (CSV)"
 		}
 	},
 	"Gdpr": {

@@ -303,6 +303,7 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	Gallery: [],
 	Admin: [],
 	"auth.app.nav.adminLicences": [],
+	"auth.app.nav.adminFigures": [],
 	"emails.adminLicences": [],
 	"Claim.identifiers": [],
 };

@@ -737,6 +737,12 @@ Administrators review claims and reports. There is no sign-up for them:
 
 The admin pages are then under `/pro/admin`.
 
+One of them, "Figures" (`/pro/admin/chiffres`), tells whether the platform is used: what stands now
+and what came in each of the last 12 weeks (Monday to Sunday, Paris time), also as a CSV file. It
+holds counts only, of the rows that still exist, and the columns of a module only while its
+`FEATURE_…` variable is on. A mission or an opening published again counts in the week of its last
+publication.
+
 ## Reverse proxy
 
 The app only listens on `127.0.0.1:${APP_PORT}`. Put a reverse proxy in front

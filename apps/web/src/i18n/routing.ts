@@ -724,6 +724,7 @@ export const routing = defineRouting({
 		"/pro/admin/licences/[id]": "/pro/admin/licences/[id]",
 		"/pro/admin/signalements": "/pro/admin/signalements",
 		"/pro/admin/contacts": "/pro/admin/contacts",
+		"/pro/admin/chiffres": "/pro/admin/chiffres",
 		"/_ui": "/_ui",
 		// Manage an appointment from the email link (token in the fragment, never indexed).
 		"/rdv": "/rdv",
