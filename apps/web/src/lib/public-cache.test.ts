@@ -71,6 +71,7 @@ describe("public page Cache-Control", () => {
 			"/fr-en/pro/tableau-de-bord",
 			"/fr/rdv",
 			"/fr-it/rdv",
+			"/fr/rdv/liste-attente",
 			"/fr/recherche",
 			"/fr-en/search",
 			"/fr-de/suche",

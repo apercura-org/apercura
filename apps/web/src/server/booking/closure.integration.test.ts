@@ -186,6 +186,9 @@ describe.skipIf(!url)("closing a practice (database)", { timeout: 30_000 }, asyn
 				(select count(*)::int from care.appointment_events where organization_id = ${orgId}) as events,
 				(select count(*)::int from care.otp_challenges where organization_id = ${orgId}) as codes,
 				(select count(*)::int from care.outbox where organization_id = ${orgId}) as outbox,
+				(select count(*)::int from care.waitlist_entries where organization_id = ${orgId}) as waiting,
+				(select count(*)::int from care.waitlist_alerts where organization_id = ${orgId}) as "waitingAlerts",
+				(select count(*)::int from care.waitlist_ended_counts where organization_id = ${orgId}) as "waitingCounts",
 				(select count(*)::int from care.organization_keys where organization_id = ${orgId}) as keys,
 				(select count(*)::int from care.organization_closures where organization_id = ${orgId}) as closures,
 				(select count(*)::int from directory.member where organization_id = ${orgId}) as members,
@@ -268,6 +271,14 @@ describe.skipIf(!url)("closing a practice (database)", { timeout: 30_000 }, asyn
 			.update(appointments)
 			.set({ emailVerifiedAt: new Date(base) })
 			.where(eq(appointments.id, notified));
+		// Somebody waits for an earlier slot: erased at once, only their number stays for a while.
+		await db.execute(sql`
+			insert into care.waitlist_entries (organization_id, calendar_id, appointment_type_id, status,
+				email_enc, email_bidx, last_date, weekdays, day_halves, access_token_hash, confirmed_at)
+			values (${p.orgId}, ${slot.calendarId}, ${slot.typeId}, 'active', 'sealed', 'index',
+				'2099-01-01', '{1}', '{morning}', ${id("waiting")}, now())
+		`);
+		expect(await leftovers(p.orgId)).toMatchObject({ waiting: 1, waitingCounts: 0 });
 		expect(
 			(await readFeed(db, token, { nowMs: base, rateLimit: async () => true, requestId: run }))
 				.status,
@@ -284,7 +295,13 @@ describe.skipIf(!url)("closing a practice (database)", { timeout: 30_000 }, asyn
 
 		// At once: account gone, team out, feed revoked, calendar closed, page unclaimed.
 		expect(await db.select().from(user).where(eq(user.id, p.owner))).toEqual([]);
-		expect(await leftovers(p.orgId)).toMatchObject({ members: 0, organizations: 1, closures: 1 });
+		expect(await leftovers(p.orgId)).toMatchObject({
+			members: 0,
+			organizations: 1,
+			closures: 1,
+			waiting: 0,
+			waitingCounts: 1,
+		});
 		const [calendar] = await db.select().from(calendars).where(eq(calendars.id, slot.calendarId));
 		expect(calendar).toMatchObject({ status: "paused", icsTokenHash: null });
 		expect(
@@ -333,6 +350,9 @@ describe.skipIf(!url)("closing a practice (database)", { timeout: 30_000 }, asyn
 			events: 0,
 			codes: 0,
 			outbox: 0,
+			waiting: 0,
+			waitingAlerts: 0,
+			waitingCounts: 0,
 			keys: 0,
 			closures: 0,
 			members: 0,

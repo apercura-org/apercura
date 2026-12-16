@@ -1,3 +1,6 @@
+import type { DayHalf } from "@apercura/core/booking";
+import type { IsoWeekday } from "@apercura/core/time";
+
 /** State of the booking panel, kept while it is closed so a patient finds their step again. */
 
 export interface PatientDetails {
@@ -26,7 +29,32 @@ export interface BookingResult {
 	pendingUntil: Date | null;
 }
 
-export type Step = "reason" | "slot" | "details" | "code" | "done" | "taken";
+/** What suits a person who asks to be told of an earlier slot. */
+export interface WaitlistDetails {
+	email: string;
+	/** Local day `YYYY-MM-DD`, or null while not chosen. */
+	lastDate: string | null;
+	weekdays: readonly IsoWeekday[];
+	dayHalves: readonly DayHalf[];
+}
+
+/** An entry of the waiting list whose code is on its way. */
+export interface WaitlistRequest {
+	token: string;
+	/** Client clock of the last code email. */
+	sentAt: number;
+}
+
+export type Step =
+	| "reason"
+	| "slot"
+	| "details"
+	| "code"
+	| "done"
+	| "taken"
+	| "waitlist"
+	| "waitlistCode"
+	| "waitlistDone";
 
 export interface BookingState {
 	step: Step;
@@ -41,6 +69,8 @@ export interface BookingState {
 	alternatives: Date[];
 	/** A short message carried to the next step ("New time: …"). */
 	notice: string | null;
+	waitlist: WaitlistDetails;
+	waitlistRequest: WaitlistRequest | null;
 }
 
 export const EMPTY_DETAILS: PatientDetails = {
@@ -50,4 +80,12 @@ export const EMPTY_DETAILS: PatientDetails = {
 	phone: "",
 	firstVisit: "",
 	address: "",
+};
+
+/** Every day and both halves suit until the person says otherwise. */
+export const EMPTY_WAITLIST: WaitlistDetails = {
+	email: "",
+	lastDate: null,
+	weekdays: [1, 2, 3, 4, 5, 6, 7],
+	dayHalves: ["morning", "afternoon"],
 };

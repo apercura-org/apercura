@@ -25,6 +25,9 @@ export type PracticeEmailKind =
 
 export type OutboxKind = PatientEmailKind | PracticeEmailKind;
 
+/** Templates of the waiting list, sent to people who have no appointment. */
+export type WaitlistEmailKind = "waitlist_code" | "waitlist_joined" | "waitlist_alert";
+
 export interface OutboxEntry {
 	organizationId: string;
 	kind: OutboxKind;
@@ -62,6 +65,38 @@ export async function enqueueOutbox(db: Executor, entries: readonly OutboxEntry[
 				appointmentRevision: entry.revision,
 				expectedStatuses: [...entry.expectedStatuses],
 				dedupeKey: entry.dedupeKey ?? `${entry.kind}:${entry.appointmentId}:${entry.revision ?? 0}`,
+			})),
+		)
+		.onConflictDoNothing({ target: outbox.dedupeKey })
+		.returning({ id: outbox.id });
+	return rows.map((row) => row.id);
+}
+
+export interface WaitlistOutboxEntry {
+	organizationId: string;
+	kind: WaitlistEmailKind;
+	entryId: string;
+	otpChallengeId?: string;
+	alertId?: string;
+	dedupeKey: string;
+}
+
+/** Same as {@link enqueueOutbox} for the emails of the waiting list. */
+export async function enqueueWaitlistMail(db: Executor, entries: readonly WaitlistOutboxEntry[]) {
+	if (entries.length === 0) {
+		return [];
+	}
+	const rows = await db
+		.insert(outbox)
+		.values(
+			entries.map((entry) => ({
+				organizationId: entry.organizationId,
+				kind: entry.kind,
+				recipient: "patient",
+				waitlistEntryId: entry.entryId,
+				waitlistAlertId: entry.alertId ?? null,
+				otpChallengeId: entry.otpChallengeId ?? null,
+				dedupeKey: entry.dedupeKey,
 			})),
 		)
 		.onConflictDoNothing({ target: outbox.dedupeKey })

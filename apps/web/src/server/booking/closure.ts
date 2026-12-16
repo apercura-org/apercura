@@ -18,6 +18,7 @@ import { revokeOrganizationFeeds } from "./feeds";
 import { practitionerLockKey } from "./locks";
 import { at } from "./sql-time";
 import { applyTransition, lifecycleEntry, recordEvents } from "./transitions";
+import { closeWaitlist } from "./waitlist/lifecycle";
 
 /*
  * Closing a practice that holds booking data (its owner deletes their account and closes it).
@@ -25,14 +26,14 @@ import { applyTransition, lifecycleEntry, recordEvents } from "./transitions";
  * 1. At once, in the caller's transaction (`closeOrganization`): the calendars stop taking
  *    bookings and their feeds are revoked; live holds expire; every upcoming appointment and
  *    request is cancelled by the practice, its patient told by email under the rule of
- *    `agenda.cancel` (only to an address the patient proved); its web site is deleted; its
- *    replacements are withdrawn or cancelled (`locum/lifecycle.ts`); the team loses access
- *    (memberships and invitations deleted).
+ *    `agenda.cancel` (only to an address the patient proved); its waiting lists are emptied,
+ *    without an email; its web site is deleted; its replacements are withdrawn or cancelled
+ *    (`locum/lifecycle.ts`); the team loses access (memberships and invitations deleted).
  * 2. Then (`finalizeClosures`, by `jobs:tick` and right after the account deletion): once no
  *    email of the practice is waiting in the outbox, or at the latest `CLOSURE_PURGE_DEADLINE_MS`
  *    after the closure, every booking row is deleted (appointments and their patient data,
- *    events, codes, outbox, calendars and their settings), then the practice's data keys, then
- *    the organization. The purge is written to `care.audit_events`, whose rows (like those of
+ *    events, codes, outbox, waiting-list counts, calendars and their settings), then the
+ *    practice's data keys, then the organization. The purge is written to `care.audit_events`, whose rows (like those of
  *    `platform_audit_events`) carry no foreign key and stay until their own retention.
  */
 
@@ -147,6 +148,7 @@ export async function closeOrganization(
 		if (notify) notified += 1;
 	}
 
+	await closeWaitlist(tx, { organizationId }, nowMs);
 	await closeLocumPractice(tx, { organizationId, nowMs });
 	// The practice's web site goes down with it, not with its last email.
 	await tx.delete(practiceSites).where(eq(practiceSites.organizationId, organizationId));
@@ -196,6 +198,9 @@ async function finalizeClosure(db: Database, organizationId: string) {
 		const deleted = await scoped("appointments");
 		await scoped("availability_exceptions");
 		await scoped("availability_rules");
+		await scoped("waitlist_alerts");
+		await scoped("waitlist_entries");
+		await scoped("waitlist_ended_counts");
 		await scoped("appointment_types");
 		await scoped("calendars");
 		// Only once nothing encrypted with them is left.

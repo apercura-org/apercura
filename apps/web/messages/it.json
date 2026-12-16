@@ -1376,7 +1376,8 @@
 					"Dati: nome, cognome, indirizzo e-mail, telefono, se si tratta o meno della prima visita, motivo scelto tra quelli del professionista, data e ora dell’appuntamento. Il professionista può chiedere meno dati; non viene creato alcun account paziente.",
 					"Finalità: prenotare l’appuntamento, inviare il codice di conferma, la conferma e il promemoria, e permettere di annullare o spostare l’appuntamento. Il professionista, titolare del trattamento, ne stabilisce la base giuridica; questi dati sono dati relativi alla salute (articolo 9 del GDPR).",
 					"Protezione: questi dati sono cifrati a livello applicativo, con una chiave propria per ogni studio, e ogni lettura viene registrata. Le e-mail non contengono né la specialità né il motivo.",
-					"Durate: una prenotazione non confermata viene cancellata dopo 24 ore; i dati di un appuntamento vengono cancellati per impostazione predefinita 90 giorni dopo la sua data (da 30 a 365 giorni secondo l’impostazione del professionista)."
+					"Durate: una prenotazione non confermata viene cancellata dopo 24 ore; i dati di un appuntamento vengono cancellati per impostazione predefinita 90 giorni dopo la sua data (da 30 a 365 giorni secondo l’impostazione del professionista).",
+					"Lista d’attesa, quando uno studio la propone: una persona senza account indica il proprio indirizzo e-mail, il motivo, l’ultima data utile e i giorni che le vanno bene, per ricevere un avviso quando si libera prima un orario. L’indirizzo è cifrato come quello di un appuntamento; lo studio vede solo quante persone attendono. Tutto viene cancellato entro 24 ore quando la persona prenota, esce dalla lista, ha ricevuto cinque messaggi o la sua data è passata; resta solo un numero."
 				]
 			},
 			"reports": {
@@ -3107,7 +3108,8 @@
 				"time": "Ora",
 				"address": "Indirizzo",
 				"until": "Rispondere entro",
-				"place": "Luogo"
+				"place": "Luogo",
+				"lastDate": "Fino al"
 			},
 			"manageAction": "Vedere o modificare il mio appuntamento",
 			"agendaAction": "Aprire l’agenda",
@@ -3210,7 +3212,33 @@
 			},
 			"bookAgainAction": "Scegliere un altro orario",
 			"atHome": "A domicilio",
-			"atHomeIn": "A domicilio — {commune}"
+			"atHomeIn": "A domicilio — {commune}",
+			"waitlistRunningHead": "Lista d’attesa",
+			"waitlistWithdrawAction": "Uscire dalla lista d’attesa",
+			"waitlistCode": {
+				"preview": "Inserisca questo codice per confermare il suo indirizzo e-mail.",
+				"title": "Il suo codice di conferma",
+				"body": "Inserisca questo codice nella pagina di prenotazione per ricevere un avviso se si libera prima un orario.",
+				"ignore": "Non ha chiesto nulla? Ignori questa e-mail: il suo indirizzo viene cancellato dopo 24 ore."
+			},
+			"waitlistJoined": {
+				"subject": "È nella lista d’attesa",
+				"preview": "Le scriveremo se si libera prima un orario.",
+				"title": "È nella lista d’attesa",
+				"body": "Le scriveremo se in questa agenda si libera un orario che le va bene.",
+				"frequency": "Al massimo un’e-mail ogni 6 ore e 5 in tutto.",
+				"erased": "La sua iscrizione termina in quella data, quando prenota un appuntamento o quando esce dalla lista. Il suo indirizzo viene allora cancellato."
+			},
+			"waitlistAlert": {
+				"subject": "Si è liberato un orario il {date}",
+				"preview": "Può vederlo su Apercura. Non è prenotato nulla.",
+				"title": "Si è liberato un orario",
+				"body": "In questa agenda si è liberato un orario che le va bene.",
+				"action": "Vedere questo orario",
+				"shared": "Anche altre persone nella lista d’attesa potrebbero essere state avvisate. Non è prenotato nulla: la prima persona che prenota ottiene questo orario.",
+				"move": "Ha già un appuntamento con questo professionista? Può spostarlo con il link nella sua e-mail di conferma.",
+				"last": "Questo è il quinto e ultimo messaggio: la sua iscrizione è terminata e il suo indirizzo è stato cancellato dalla lista. Può iscriversi di nuovo nella pagina del professionista."
+			}
 		},
 		"panel": {
 			"title": "Prenotare un appuntamento",
@@ -3366,6 +3394,38 @@
 				"generic": "Si è verificato un problema da parte nostra. Riprovi tra un momento o telefoni allo studio.",
 				"restart": "Scegliere di nuovo un orario",
 				"OUTSIDE_AREA": "Le visite a domicilio non coprono questo comune. Ne scelga un altro, o chiami lo studio."
+			},
+			"waitlist": {
+				"offer": "Se qualcuno annulla, può liberarsi prima un orario.",
+				"action": "Avvisarmi se si libera prima un orario",
+				"heading": "Ricevere un avviso se si libera prima un orario",
+				"lead": "Indichi il suo indirizzo e-mail e ciò che le va bene: le scriviamo quando si libera un orario in questa agenda. Non viene prenotato nulla e non viene creato alcun account.",
+				"reason": "Motivo: {reason}",
+				"emailHint": "Il codice e poi i messaggi sugli orari che si liberano vengono inviati qui.",
+				"lastDate": "Ultima data utile",
+				"lastDateHint": "Dopo questa data non riceve più avvisi e il suo indirizzo viene cancellato.",
+				"lastDateInvalid": "Scelga una data tra oggi e il {date}.",
+				"weekdays": "Giorni che le vanno bene",
+				"weekdaysRequired": "Selezioni almeno un giorno.",
+				"weekdaysTooLate": "Nessuno di questi giorni cade prima della sua ultima data utile. Selezioni un altro giorno o scelga una data successiva.",
+				"halves": "Momenti della giornata che le vanno bene",
+				"morning": "Mattina (prima delle 12:00)",
+				"afternoon": "Pomeriggio (dalle 12:00)",
+				"halvesRequired": "Selezioni la mattina, il pomeriggio o entrambi.",
+				"frequency": "Al massimo un’e-mail ogni 6 ore e 5 in tutto. Ognuna contiene un link per uscire dalla lista.",
+				"privacy": "Il suo indirizzo è cifrato e usato solo per questo. Lo studio vede quante persone attendono, mai chi sono.",
+				"codeSubmit": "Confermare il mio indirizzo",
+				"restart": "Ricominciare",
+				"doneTitle": "È nella lista d’attesa",
+				"doneBody": "Scriveremo a {email} se si libera un orario che le va bene entro il {date}.",
+				"doneNote": "Un’e-mail di conferma è in arrivo. Contiene il link per uscire dalla lista.",
+				"errors": {
+					"WAITLIST_FULL": "Questa lista d’attesa è completa. Riprovi tra qualche giorno o telefoni allo studio.",
+					"NOT_FOUND": "Questa iscrizione non esiste più o lo studio non propone più la lista d’attesa. Ricominci.",
+					"CODE_EXPIRED": "Questo codice è scaduto. Ricominci per riceverne uno nuovo.",
+					"TOO_MANY_ATTEMPTS": "Troppi codici errati. Ricominci per riceverne uno nuovo.",
+					"RESEND_LIMIT": "Non è possibile inviare altri codici per questa iscrizione. Ricominci."
+				}
 			}
 		},
 		"manage": {
@@ -3436,6 +3496,17 @@
 			"currentSpoken": "il suo orario attuale",
 			"currentLegend": "Il suo orario attuale, {slot}, è indicato come «attuale» nella griglia.",
 			"searchAction": "Trovare un professionista"
+		},
+		"waitlistPage": {
+			"metaTitle": "Uscire dalla lista d’attesa",
+			"title": "Uscire dalla lista d’attesa?",
+			"body": "Non riceverà più avvisi quando si libera un orario e il suo indirizzo e-mail verrà cancellato dalla lista.",
+			"confirm": "Uscire dalla lista d’attesa",
+			"doneTitle": "Non è più nella lista d’attesa",
+			"doneBody": "Il suo indirizzo e-mail è stato cancellato. Non riceverà altri messaggi in proposito.",
+			"invalidTitle": "Questo link non funziona",
+			"invalidBody": "È incompleto. Lo apra di nuovo dall’e-mail.",
+			"loading": "Caricamento…"
 		}
 	},
 	"auth": {
@@ -4872,7 +4943,12 @@
 				"block": "Bloccato",
 				"closed": "Fuori dagli orari di apertura"
 			},
-			"loading": "Caricamento dell’agenda"
+			"loading": "Caricamento dell’agenda",
+			"waitlist": {
+				"title": "Lista d’attesa",
+				"people": "{count, plural, one {# persona} many {# persone} other {# persone}}",
+				"none": "Nessuno in attesa."
+			}
 		},
 		"add": {
 			"title": "Aggiungere all’agenda",
@@ -5100,7 +5176,9 @@
 				"instructionsHint": "Testo semplice: l’ingresso, che cosa portare.",
 				"save": "Salvare le regole di prenotazione",
 				"saved": "Regole di prenotazione salvate.",
-				"invalid": "Verifichi i valori evidenziati."
+				"invalid": "Verifichi i valori evidenziati.",
+				"waitlist": "Proporre la lista d’attesa",
+				"waitlistHint": "I pazienti possono chiedere un avviso via e-mail quando si libera prima un orario. Vede quanti attendono, mai chi sono. Disattivandola, la lista viene svuotata."
 			},
 			"feed": {
 				"heading": "Feed del calendario privato",

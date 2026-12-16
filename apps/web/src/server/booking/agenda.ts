@@ -49,6 +49,8 @@ import {
 	recordEvents,
 } from "./transitions";
 import { assertTravelFree } from "./travel";
+import { waitlistCounts } from "./waitlist/counts";
+import { endForBooking } from "./waitlist/lifecycle";
 
 const DAY_MS = 86_400_000;
 
@@ -343,6 +345,7 @@ export async function createEntry(
 					revision: 1,
 				},
 			]);
+			await endForBooking(tx, { calendarId: calendar.id, emailBidx }, nowMs);
 			return email
 				? enqueueOutbox(tx, [
 						{
@@ -511,6 +514,9 @@ export async function decideRequest(
 				],
 			},
 		);
+		if (approve) {
+			await endForBooking(tx, updated, nowMs);
+		}
 		return updated;
 	});
 	drainLater(rt, await pendingOutboxOf(rt, row.id));
@@ -586,7 +592,7 @@ export async function listAgendaCalendars(rt: BookingRuntime, staff: StaffContex
 		return [];
 	}
 	const ids = rows.map((row) => row.id);
-	const [types, rules] = await Promise.all([
+	const [types, rules, waiting] = await Promise.all([
 		rt.db
 			.select({
 				id: appointmentTypes.id,
@@ -611,6 +617,7 @@ export async function listAgendaCalendars(rt: BookingRuntime, staff: StaffContex
 			})
 			.from(availabilityRules)
 			.where(inArray(availabilityRules.calendarId, ids)),
+		waitlistCounts(rt.db, staff.organizationId),
 	]);
 	const communes = new Map(
 		(await areaCommunes(rt.db, [...new Set(types.flatMap((type) => type.serviceAreaCodes))])).map(
@@ -628,5 +635,9 @@ export async function listAgendaCalendars(rt: BookingRuntime, staff: StaffContex
 				serviceArea: serviceAreaCodes.map((code) => ({ code, name: communes.get(code) ?? code })),
 			})),
 		rules: rules.filter((rule) => rule.calendarId === row.id),
+		/**
+		 * People on the waiting list by reason, and only how many; null where it is not offered.
+		 */
+		waitlist: waiting.get(row.id) ?? null,
 	}));
 }

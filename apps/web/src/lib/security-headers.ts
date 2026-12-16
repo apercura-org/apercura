@@ -187,12 +187,13 @@ export function baseSecurityHeaders(options: {
 }
 
 /**
- * The practitioner space and the appointment page, under any locale prefix (`fr`, `fr-en`…):
+ * The practitioner space, the appointment page and the page that leaves a waiting list, under any
+ * locale prefix (`fr`, `fr-en`…):
  * rendered per request.
  */
 export function noncePathPattern(prefixes: readonly string[]): RegExp {
 	// `/pro` itself is the public, cached presentation page: static policy.
-	return new RegExp(`^/${prefixGroup(prefixes)}/(?:pro/.+|rdv/?)$`);
+	return new RegExp(`^/${prefixGroup(prefixes)}/(?:pro/.+|rdv(?:/liste-attente)?/?)$`);
 }
 
 /** A fresh nonce: 16 random bytes in base64. */

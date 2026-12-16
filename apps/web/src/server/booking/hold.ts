@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { appointmentEnd, createHold, occupancy } from "@apercura/core/booking";
-import { appointments, otpChallenges } from "@apercura/db/schema";
+import { appointments } from "@apercura/db/schema";
 import { and, count, eq, gt, inArray, sql } from "drizzle-orm";
 import type { Locale } from "~/i18n/locales";
 import type { Transaction } from "~/server/db-executor";
@@ -8,12 +8,10 @@ import {
 	ensureOrganizationKey,
 	hashOpaqueToken,
 	newOpaqueToken,
-	newOtp,
 	normalizePatientEmail,
 	normalizePatientPhone,
 	patientIndexes,
 	sealAppointment,
-	sealOtpCode,
 } from "~/server/phi";
 import {
 	findCalendar,
@@ -23,6 +21,7 @@ import {
 	occupiesAt,
 	toCoreType,
 } from "./availability";
+import { createCode } from "./codes";
 import { BOOKING_LIMITS, bookingEnabled } from "./config";
 import { ensureBookingConstraints } from "./constraints";
 import { BookingError, isExclusionViolation, isUniqueViolation } from "./errors";
@@ -90,19 +89,11 @@ export async function issueCode(
 	tx: Transaction,
 	options: { organizationId: string; appointmentId: string; emailBidx: string; nowMs: number },
 ) {
-	const challengeId = randomUUID();
-	const otp = newOtp();
-	await tx.insert(otpChallenges).values({
-		id: challengeId,
+	const challengeId = await createCode(tx, {
 		organizationId: options.organizationId,
-		purpose: "booking_email",
-		appointmentId: options.appointmentId,
-		targetBidx: options.emailBidx,
-		codeHash: otp.hash,
-		salt: otp.salt,
-		codeEnc: await sealOtpCode(tx, options.organizationId, challengeId, otp.code),
-		expiresAt: new Date(options.nowMs + BOOKING_LIMITS.codeValidityMs),
-		createdAt: new Date(options.nowMs),
+		subject: { appointmentId: options.appointmentId },
+		emailBidx: options.emailBidx,
+		nowMs: options.nowMs,
 	});
 	return enqueueOutbox(tx, [
 		{

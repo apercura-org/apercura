@@ -22,6 +22,7 @@ import {
 	WIDGET_CONTENT_SECURITY_POLICY,
 	widgetPathPattern,
 } from "./lib/security-headers";
+import { BOOKING_COUNTRIES, waitlistEnabled } from "./server/booking/config";
 import { type DutyRouteAnswer, dutyNotFoundPath, dutyRouteAnswer } from "./server/duty-route";
 import { locumEnabled } from "./server/locum/config";
 import { hiddenNotificationsPage } from "./server/notifications/config";
@@ -363,6 +364,19 @@ function practiceSiteAnswer(request: NextRequest, host: string | null): NextResp
 const PROXIED =
 	/^\/(?!api|trpc|mcp(?:\/|$)|_next|_vercel|icon\/|apple-icon|.*\.)|^\/(?:(?:robots\.txt|sitemap\.xml|manifest\.webmanifest|icon\.svg|apple-icon)$|(?:sitemaps|og|\.well-known|icon|brand)(?:\/|$))/;
 
+/** The page that takes someone off a waiting list: the same path in every locale. */
+const WAITLIST_PAGE = /^\/[^/]+\/rdv\/liste-attente\/?$/;
+
+/** Waiting list switched off (FEATURE_WAITLIST), or a market without online booking: a real 404. */
+function waitlistNotFound(request: NextRequest): NextResponse | null {
+	const { pathname } = request.nextUrl;
+	const locale = WAITLIST_PAGE.test(pathname) ? localeOf(pathname) : undefined;
+	if (!locale || (waitlistEnabled() && BOOKING_COUNTRIES.includes(marketOf(locale)))) return null;
+	const target = request.nextUrl.clone();
+	target.pathname = `/${locale}/-`;
+	return secured(NextResponse.rewrite(target), cachedPagePolicy());
+}
+
 const LOCALE_PREFIX = new RegExp(`^/(?:${LOCALE_SEGMENTS.join("|")})(?:/|$)`, "i");
 
 /**
@@ -425,6 +439,8 @@ export default async function proxy(request: NextRequest) {
 	}
 	const locumOff = locumNotFound(request);
 	if (locumOff) return locumOff;
+	const waitlistOff = waitlistNotFound(request);
+	if (waitlistOff) return waitlistOff;
 	const shortcut = await searchShortcut(request);
 	const timing = <T extends Response>(answer: T): T => {
 		if (shortcut.serverTiming) answer.headers.set("Server-Timing", shortcut.serverTiming);

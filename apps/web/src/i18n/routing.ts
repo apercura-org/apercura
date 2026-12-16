@@ -693,6 +693,7 @@ export const routing = defineRouting({
 		"/_ui": "/_ui",
 		// Manage an appointment from the email link (token in the fragment, never indexed).
 		"/rdv": "/rdv",
+		"/rdv/liste-attente": "/rdv/liste-attente",
 		"/recherche": {
 			fr: "/recherche",
 			en: "/search",

@@ -2,7 +2,7 @@ import { appointmentTypes, calendars, sites } from "@apercura/db/schema";
 import { and, asc, eq, inArray } from "drizzle-orm";
 import { siteAddressLine } from "~/server/queries/site-address";
 import { findCalendar, findType, slotGrid } from "./availability";
-import { BOOKING_LIMITS, bookingEnabled, inBookingMarket } from "./config";
+import { BOOKING_LIMITS, bookingEnabled, inBookingMarket, waitlistEnabled } from "./config";
 import { BookingError } from "./errors";
 import { areaCommunes } from "./home-visit";
 import { type BookingRuntime, limit } from "./runtime";
@@ -36,6 +36,7 @@ export async function bookingOptions(
 			acceptsNewPatients: calendars.acceptsNewPatients,
 			manualValidation: calendars.manualValidation,
 			publicInstructions: calendars.publicInstructions,
+			waitlistEnabled: calendars.waitlistEnabled,
 			siteName: sites.name,
 			addressLine: siteAddressLine,
 			postcode: sites.postcode,
@@ -90,8 +91,10 @@ export async function bookingOptions(
 		).map((commune) => [commune.code, commune]),
 	);
 	return {
-		calendars: rows.map((row) => ({
+		calendars: rows.map(({ waitlistEnabled: switchedOn, ...row }) => ({
 			...row,
+			/** Patients may ask to be told when an earlier slot comes free. */
+			waitlist: switchedOn && waitlistEnabled(),
 			types: types
 				.filter((type) => type.calendarId === row.id)
 				.map(({ calendarId: _calendar, serviceAreaCodes, ...type }) => ({

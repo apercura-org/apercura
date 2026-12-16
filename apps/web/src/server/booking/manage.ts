@@ -42,6 +42,7 @@ import {
 	recordEvents,
 } from "./transitions";
 import { assertTravelFree } from "./travel";
+import { endForBooking } from "./waitlist/lifecycle";
 
 const DAY_MS = 86_400_000;
 
@@ -403,6 +404,10 @@ export async function rescheduleManaged(
 					expectedStatuses: [updated.status],
 				},
 			]);
+			if (updated.status === "confirmed" && updated.startsAt < row.startsAt) {
+				// An earlier time is what the waiting list is for.
+				await endForBooking(tx, updated, nowMs);
+			}
 			return { updated, ids };
 		});
 		drainLater(rt, result.ids);

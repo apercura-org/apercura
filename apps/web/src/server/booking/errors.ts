@@ -17,6 +17,8 @@ export type BookingErrorCode =
 	| "TRANSITION_REFUSED"
 	| "IDEMPOTENCY_CONFLICT"
 	| "AGENDA_NOT_READY"
+	/** A calendar's waiting list holds as many people as it may. */
+	| "WAITLIST_FULL"
 	/** A home visit asked for a commune outside the type's service area. */
 	| "OUTSIDE_AREA"
 	/** An active home visit without any commune. */
@@ -42,6 +44,7 @@ const TRPC_CODES: Record<BookingErrorCode, TRPCError["code"]> = {
 	TRANSITION_REFUSED: "CONFLICT",
 	IDEMPOTENCY_CONFLICT: "CONFLICT",
 	AGENDA_NOT_READY: "PRECONDITION_FAILED",
+	WAITLIST_FULL: "CONFLICT",
 	OUTSIDE_AREA: "BAD_REQUEST",
 	AREA_REQUIRED: "BAD_REQUEST",
 	UNKNOWN_COMMUNE: "BAD_REQUEST",

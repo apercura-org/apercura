@@ -18,6 +18,7 @@ export function SlotStep({
 	onChange,
 	onBack,
 	onSubmit,
+	onWaitlist,
 }: {
 	calendar: BookingCalendar;
 	type: BookingType;
@@ -28,6 +29,8 @@ export function SlotStep({
 	onChange: (slotMs: number) => void;
 	onBack: (() => void) | null;
 	onSubmit: () => void;
+	/** "Tell me if an earlier slot comes free", where the practice offers the waiting list. */
+	onWaitlist: (() => void) | null;
 }) {
 	const t = useTranslations("booking.panel");
 	const client = useTRPCClient();
@@ -48,6 +51,18 @@ export function SlotStep({
 				}}
 				emptyHint={callHint}
 			/>
+			{onWaitlist ? (
+				<div className="flex flex-col items-start gap-2">
+					<p className="max-w-[60ch] text-body text-ink">{t("waitlist.offer")}</p>
+					<Button
+						intent="ink"
+						className="h-auto min-h-11 max-w-full whitespace-normal py-2 text-start leading-snug"
+						onPress={onWaitlist}
+					>
+						{t("waitlist.action")}
+					</Button>
+				</div>
+			) : null}
 			{missing ? <Notice tone="error" title={t("slot.required")} /> : null}
 			<StepActions
 				onBack={onBack}

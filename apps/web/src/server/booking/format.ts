@@ -19,6 +19,16 @@ export function manageUrl(locale: Locale, token: string): string {
 	return `${appOrigin()}${localePath(locale, "/rdv")}#t=${token}`;
 }
 
+/** The page that asks before taking someone off the waiting list. */
+export function waitlistWithdrawalPage(locale: Locale, token: string): string {
+	return `${localePath(locale, "/rdv/liste-attente")}?${new URLSearchParams({ token })}`;
+}
+
+/** Where its button, and mail clients, post. */
+export function waitlistWithdrawalAction(locale: Locale, token: string): string {
+	return `/api/waitlist/withdraw?${new URLSearchParams({ locale, token })}`;
+}
+
 /** The practitioner's public page, where a patient can choose another time. */
 export function practitionerPageUrl(locale: Locale, slug: string): string {
 	return `${appOrigin()}${localePath(locale, "/praticien/[slug]", { slug })}`;

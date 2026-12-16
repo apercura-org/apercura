@@ -8,7 +8,15 @@ import { useTRPC } from "~/trpc/client";
 import { ActionStatus } from "../agenda-shared";
 import { type CalendarEditorProps, int } from "./settings-shared";
 
-export function BookingRules({ organizationId, calendar, onChanged }: CalendarEditorProps) {
+export function BookingRules({
+	organizationId,
+	calendar,
+	waitlistOffered,
+	onChanged,
+}: CalendarEditorProps & {
+	/** Whether this server has the waiting list: its switch is shown. */
+	waitlistOffered: boolean;
+}) {
 	const t = useTranslations("Agenda.settings.booking");
 	const tCommon = useTranslations("Agenda.common");
 	const trpc = useTRPC();
@@ -22,6 +30,7 @@ export function BookingRules({ organizationId, calendar, onChanged }: CalendarEd
 	const [newPatients, setNewPatients] = useState(calendar.acceptsNewPatients);
 	const [requirePhone, setRequirePhone] = useState(calendar.requirePhone);
 	const [askFirstVisit, setAskFirstVisit] = useState(calendar.askFirstVisit);
+	const [waitlist, setWaitlist] = useState(calendar.waitlistEnabled);
 	const [instructions, setInstructions] = useState(calendar.publicInstructions ?? "");
 	const [result, setResult] = useState<{ tone: "success" | "error"; text: string } | null>(null);
 	const values = {
@@ -60,6 +69,7 @@ export function BookingRules({ organizationId, calendar, onChanged }: CalendarEd
 					acceptsNewPatients: newPatients,
 					requirePhone,
 					askFirstVisit,
+					...(waitlistOffered ? { waitlistEnabled: waitlist } : {}),
 					publicInstructions: instructions.trim() || null,
 				},
 			},
@@ -129,6 +139,14 @@ export function BookingRules({ organizationId, calendar, onChanged }: CalendarEd
 				<Switch isSelected={askFirstVisit} onChange={setAskFirstVisit}>
 					{t("askFirstVisit")}
 				</Switch>
+				{waitlistOffered ? (
+					<>
+						<Switch isSelected={waitlist} onChange={setWaitlist}>
+							{t("waitlist")}
+						</Switch>
+						<p className="ps-15 text-meta text-ink-muted">{t("waitlistHint")}</p>
+					</>
+				) : null}
 			</div>
 			<TextAreaField
 				label={t("instructions")}

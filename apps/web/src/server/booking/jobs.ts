@@ -22,6 +22,7 @@ import { type MailTransport, processOutbox } from "./outbox-worker";
 import { sendRevalidation } from "./revalidate-remote";
 import { at } from "./sql-time";
 import { type ExpiredEntry, recordEvents, recordExpiries } from "./transitions";
+import { runWaitlist } from "./waitlist/job";
 
 /*
  * Scheduled work, chained by `bun run jobs:tick`. Each sub-job runs under its
@@ -407,6 +408,14 @@ export function locumJob(db: Database, nowMs: number) {
 }
 
 /**
+ * The waiting list: what time ends is deleted whatever FEATURE_WAITLIST says, then the people
+ * waiting are told of the starts that came free.
+ */
+export function waitlistJob(db: Database, nowMs: number) {
+	return withAdvisoryLock(db, "jobs:waitlist", () => runWaitlist(db, nowMs));
+}
+
+/**
  * The administrators' alerts of new claims and contact requests, batched (one email per queue
  * and ADMIN_ALERT_INTERVAL_MINUTES at most): sends what arrived during the last interval.
  */
@@ -429,13 +438,15 @@ export function auditLogJob(db: Database) {
 }
 
 /**
- * One `jobs:tick`: expirations, reminders, outbox, notifications, closed practices, absences,
+ * One `jobs:tick`: expirations, waiting list, reminders, outbox, notifications, closed practices, absences,
  * statements about new patients, next free slots, purges, queued listing counts, retention,
  * replacements and expired rate-limit counters.
  */
 export async function runTick(db: Database, options: TickOptions = {}) {
 	const now = options.nowMs ?? Date.now;
 	const expirations = await withAdvisoryLock(db, "jobs:expire", () => expireLapsed(db, now()));
+	// After the expirations, which free slots, and before the outbox, which sends its emails.
+	const waitlist = await waitlistJob(db, now());
 	const reminders = await withAdvisoryLock(db, "jobs:reminders", () => enqueueReminders(db, now()));
 	const outbox = await withAdvisoryLock(db, "jobs:outbox", () =>
 		drainOutbox(db, now(), options.transport),
@@ -466,6 +477,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 			expired: expirations.expired,
 			completed: expirations.completed,
 		},
+		waitlist,
 		reminders,
 		outbox,
 		notifications,

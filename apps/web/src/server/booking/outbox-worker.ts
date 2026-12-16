@@ -6,6 +6,7 @@ import { mailErrorSummary } from "~/server/mail/error-summary";
 import { composeMail, type OutboxRow, type RenderedMail } from "./mail-content";
 import type { BookingRuntime } from "./runtime";
 import { at } from "./sql-time";
+import { waitlistDelivery } from "./waitlist/mail";
 
 /** Sends one rendered email. Throw {@link PermanentMailError} when retrying is pointless. */
 export type MailTransport = (mail: RenderedMail) => Promise<void>;
@@ -99,19 +100,70 @@ export interface ProcessResult {
 	dead: number;
 }
 
+/** What a claimed row has to send, and what follows. */
+export interface MailDelivery {
+	compose: () => Promise<RenderedMail[]>;
+	/** Runs once the emails have left. */
+	sent: () => Promise<void>;
+	/** No attempt is left; `permanent` when the address does not exist. */
+	failed: (permanent: boolean) => Promise<void>;
+}
+
 type ClaimedRow = OutboxRow & {
 	appointment_id: string | null;
+	waitlist_entry_id: string | null;
+	waitlist_alert_id: string | null;
 	appointment_revision: number | null;
 	expected_statuses: string[];
 	attempts: number;
 	lease_token: string;
 };
 
+/** The emails of an appointment; null when it was erased or moved on since the row was written. */
+async function appointmentDelivery(
+	db: Database,
+	row: ClaimedRow,
+	nowMs: number,
+): Promise<MailDelivery | null> {
+	const [appointment] = row.appointment_id
+		? await db.select().from(appointments).where(eq(appointments.id, row.appointment_id)).limit(1)
+		: [];
+	if (
+		!appointment ||
+		appointment.purgedAt !== null ||
+		(row.appointment_revision !== null && appointment.revision !== row.appointment_revision) ||
+		(row.expected_statuses.length > 0 && !row.expected_statuses.includes(appointment.status))
+	) {
+		return null;
+	}
+	return {
+		compose: () => composeMail(db, row, appointment, nowMs),
+		sent: async () => {
+			if (row.kind === "booking_code" && row.otpChallengeId) {
+				// The code is only kept encrypted until its email is out.
+				await db
+					.update(otpChallenges)
+					.set({ codeEnc: null })
+					.where(eq(otpChallenges.id, row.otpChallengeId));
+			}
+		},
+		failed: async () => {
+			if (row.recipient === "patient") {
+				await db
+					.update(appointments)
+					.set({ patientUnreachableAt: new Date(nowMs) })
+					.where(eq(appointments.id, appointment.id));
+			}
+		},
+	};
+}
+
 /**
  * Claims due rows with `FOR UPDATE SKIP LOCKED` and a 2-minute lease (one short statement, so no
- * transaction stays open while talking to SMTP), then for each row reloads the appointment and
- * skips the email when its status or revision changed. Failures are retried after 1 min, 5 min,
- * 15 min, 1 h and 4 h (with jitter), then the row is `dead` and the appointment flagged.
+ * transaction stays open while talking to SMTP), then for each row reloads what it is about (an
+ * appointment, an entry of the waiting list) and skips the email when that changed. Failures are
+ * retried after 1 min, 5 min, 15 min, 1 h and 4 h (with jitter), then the row is `dead` and its
+ * subject told (`MailDelivery.failed`).
  */
 export async function processOutbox(db: Database, options: ProcessOptions): Promise<ProcessResult> {
 	const result: ProcessResult = { sent: 0, skipped: 0, retried: 0, dead: 0 };
@@ -142,6 +194,7 @@ export async function processOutbox(db: Database, options: ProcessOptions): Prom
 		where o.id = due.id
 		returning o.id, o.organization_id as "organizationId", o.kind, o.recipient,
 			o.otp_challenge_id as "otpChallengeId", o.appointment_id, o.appointment_revision,
+			o.waitlist_entry_id, o.waitlist_alert_id,
 			o.expected_statuses, o.attempts, o.lease_token
 	`)),
 	];
@@ -157,24 +210,30 @@ export async function processOutbox(db: Database, options: ProcessOptions): Prom
 				.set({ leaseToken: null, leaseUntil: null, ...set })
 				.where(and(eq(outbox.id, row.id), eq(outbox.leaseToken, row.lease_token)));
 
-		const [appointment] = row.appointment_id
-			? await db.select().from(appointments).where(eq(appointments.id, row.appointment_id)).limit(1)
-			: [];
-		const stale =
-			!appointment ||
-			appointment.purgedAt !== null ||
-			(row.appointment_revision !== null && appointment.revision !== row.appointment_revision) ||
-			(row.expected_statuses.length > 0 && !row.expected_statuses.includes(appointment.status));
-		if (stale || !appointment) {
+		const delivery = row.waitlist_entry_id
+			? await waitlistDelivery(
+					db,
+					{
+						...row,
+						waitlistEntryId: row.waitlist_entry_id,
+						waitlistAlertId: row.waitlist_alert_id,
+					},
+					options.nowMs,
+				)
+			: await appointmentDelivery(db, row, options.nowMs);
+		if (!delivery) {
 			await finish({ status: "skipped" });
 			result.skipped += 1;
 			continue;
 		}
 
 		try {
-			const mails = await composeMail(db, row, appointment, options.nowMs);
+			const mails = await delivery.compose();
 			for (const mail of mails) {
 				await transport(mail);
+			}
+			if (mails.length > 0) {
+				await delivery.sent();
 			}
 			await finish({
 				status: mails.length > 0 ? "sent" : "skipped",
@@ -186,13 +245,6 @@ export async function processOutbox(db: Database, options: ProcessOptions): Prom
 			} else {
 				result.skipped += 1;
 			}
-			if (row.kind === "booking_code" && row.otpChallengeId) {
-				// The code is only kept encrypted until its email is out.
-				await db
-					.update(otpChallenges)
-					.set({ codeEnc: null })
-					.where(eq(otpChallenges.id, row.otpChallengeId));
-			}
 		} catch (error) {
 			// Never the SMTP reply itself: it quotes the patient's address.
 			const message = mailErrorSummary(error);
@@ -200,12 +252,7 @@ export async function processOutbox(db: Database, options: ProcessOptions): Prom
 				error instanceof PermanentMailError ? null : retryDelay(row.attempts, options.random);
 			if (delay === null) {
 				await finish({ status: "dead", lastError: message.slice(0, 500) });
-				if (row.recipient === "patient") {
-					await db
-						.update(appointments)
-						.set({ patientUnreachableAt: now })
-						.where(eq(appointments.id, appointment.id));
-				}
+				await delivery.failed(error instanceof PermanentMailError);
 				result.dead += 1;
 			} else {
 				await finish({

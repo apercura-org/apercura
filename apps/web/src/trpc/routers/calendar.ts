@@ -42,6 +42,7 @@ const settings = z.object({
 	retentionDays: z.number().int().min(30).max(365).optional(),
 	publicInstructions: z.string().trim().max(1000).nullish(),
 	icsFullNames: z.boolean().optional(),
+	waitlistEnabled: z.boolean().optional(),
 });
 
 const typeFields = {

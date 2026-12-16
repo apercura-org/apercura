@@ -785,6 +785,33 @@ Set `FEATURE_BOOKING=true` and recreate the app and the scheduler
 start if the booking overlap constraint is missing. Read
 [Health data and HDS](#health-data-and-hds) first.
 
+### Waiting list
+
+Set `FEATURE_WAITLIST=true` as well, for the app and the scheduler, and each practice gets a switch
+"Offer the waiting list" in its agenda settings, off until it is turned on. Patients of that agenda
+can then ask, from the booking panel and without an account, to be told when an earlier slot comes
+free:
+
+- They give an e-mail address, the latest date that is useful, and the weekdays and halves of the
+  day that suit, for the reason they chose. Nothing is active before they enter the code sent to
+  the address.
+- `jobs:tick waitlist` (every 5 minutes with the rest) reads the slots that can really be booked,
+  so it does not matter what freed one: a cancellation, a declined or lapsed request, a removed
+  block or wider hours. People are told in the order they confirmed, three at most per freed slot,
+  and the next three 30 minutes later if it is still free. The slot is checked again when the
+  e-mail leaves.
+- Nothing is reserved: the e-mail opens the booking panel on the slot, and the first person who
+  books gets it.
+- One e-mail every 6 hours per person at most, and 5 in all. An entry ends on its latest date, when
+  the person books in that agenda with the same address, after the fifth e-mail, when they leave
+  through the link of any of the e-mails, or when the practice turns the switch off or closes. It
+  is deleted at that moment; only a count per agenda, month and reason stays. An address never
+  confirmed is deleted after 24 hours.
+- The practice sees how many people wait for each reason, never who they are.
+
+While an agenda is paused, its list is kept and nobody is told. Turning the feature off hides it at
+once and tells nobody any more; the scheduler still deletes each entry on its latest date.
+
 ## Notifications
 
 Set `FEATURE_NOTIFICATIONS=true` and recreate the app and the scheduler: the

@@ -33,6 +33,7 @@ const KNOWN = new Set([
 	"TRANSITION_REFUSED",
 	"IDEMPOTENCY_CONFLICT",
 	"OUTSIDE_AREA",
+	"WAITLIST_FULL",
 ]);
 
 /** The booking error code of a failed call, or `generic` (network, validation, server fault). */

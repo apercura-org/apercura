@@ -108,11 +108,7 @@ interface Place {
 	timeZone: string;
 }
 
-async function loadPlace(
-	db: Executor,
-	appointment: AppointmentRow,
-	locale: Locale,
-): Promise<Place> {
+export async function loadPlace(db: Executor, calendarId: string, locale: Locale): Promise<Place> {
 	const [row] = await db
 		.select({
 			timeZone: calendars.timeZone,
@@ -128,10 +124,10 @@ async function loadPlace(
 		.from(calendars)
 		.innerJoin(practitioners, eq(practitioners.id, calendars.practitionerId))
 		.innerJoin(sites, eq(sites.id, calendars.siteId))
-		.where(eq(calendars.id, appointment.calendarId))
+		.where(eq(calendars.id, calendarId))
 		.limit(1);
 	if (!row) {
-		throw new Error("Calendar of the appointment is missing");
+		throw new Error("Calendar of the email is missing");
 	}
 	const titles = messagesFor(locale).taxonomy.title as Record<string, string>;
 	const title = row.titleCode ? titles[row.titleCode] : undefined;
@@ -144,13 +140,13 @@ async function loadPlace(
 	};
 }
 
-function translator(locale: Locale) {
+export function translator(locale: Locale) {
 	const t = createTranslator({ locale, messages: messagesFor(locale), namespace: "booking.email" });
 	// Template keys are chosen at run time from the outbox kind.
 	return (key: string, values?: Record<string, string>) => t(key as never, values as never);
 }
 
-async function renderMail(props: BookingEmailProps) {
+export async function renderMail(props: BookingEmailProps) {
 	const element = <BookingEmail {...props} />;
 	const [html, text] = await Promise.all([render(element), render(element, { plainText: true })]);
 	return { html, text };
@@ -204,7 +200,7 @@ async function composePatientMail(
 	if (!patient?.email) {
 		return [];
 	}
-	const place = await loadPlace(db, appointment, locale);
+	const place = await loadPlace(db, appointment.calendarId, locale);
 	const slot = formatSlot(appointment.startsAt.getTime(), place.timeZone, locale);
 	const key = TEMPLATE[kind];
 	const values = { practitioner: place.practitionerName, date: slot.shortDate };
@@ -349,7 +345,7 @@ async function composePracticeMail(
 	const mails: RenderedMail[] = [];
 	for (const [locale, to] of byLocale) {
 		const t = translator(locale);
-		const place = await loadPlace(db, appointment, locale);
+		const place = await loadPlace(db, appointment.calendarId, locale);
 		const slot = formatSlot(appointment.startsAt.getTime(), place.timeZone, locale);
 		const key = TEMPLATE[kind];
 		// A home visit says so, without the patient's commune or street: practice emails carry no

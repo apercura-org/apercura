@@ -60,3 +60,15 @@ export type {
 	TimeException,
 	VisitLocation,
 } from "./types";
+export {
+	type DayHalf,
+	nextKnownFree,
+	planWaitlistAlerts,
+	WAITLIST_MAX_ALERTS,
+	WAITLIST_WAVE_MS,
+	type WaitlistCriteria,
+	type WaitlistOffer,
+	type WaitlistPerson,
+	waitlistStart,
+	weekdaysUntil,
+} from "./waitlist";
