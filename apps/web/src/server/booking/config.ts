@@ -51,6 +51,13 @@ export const BOOKING_LIMITS = {
 	agendaListsPerUser: { max: 120, windowSeconds: 60 } satisfies RateLimitRule,
 	/** Reads of one private calendar feed (`/api/ics/{token}`), per token. */
 	feedReadsPerToken: { max: 60, windowSeconds: 3600 } satisfies RateLimitRule,
+	/** `booking.waitlist.join`, per client IP and per address: the limits of a hold. */
+	waitlistJoinsPerIp: { max: 5, windowSeconds: 600 } satisfies RateLimitRule,
+	waitlistJoinsPerEmail: { max: 3, windowSeconds: 3600 } satisfies RateLimitRule,
+	/** People one calendar's waiting list may hold. */
+	waitlistPerCalendar: 1_000,
+	/** Latest useful date a person may give, in days from today. */
+	waitlistMaxDays: 180,
 	/** Invitations one practice may send in a day. */
 	invitationsPerOrganization: { max: 20, windowSeconds: 86_400 } satisfies RateLimitRule,
 } as const;
@@ -58,6 +65,14 @@ export const BOOKING_LIMITS = {
 /** Whether online booking is enabled (FEATURE_BOOKING). */
 export function bookingEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
 	return env.FEATURE_BOOKING === "true" || env.FEATURE_BOOKING === "1";
+}
+
+/**
+ * Whether the waiting list is offered (FEATURE_WAITLIST, off by default): part of online booking,
+ * so never without it. The clean-up does not ask: an entry ends and is erased with the flag off.
+ */
+export function waitlistEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
+	return bookingEnabled(env) && (env.FEATURE_WAITLIST === "true" || env.FEATURE_WAITLIST === "1");
 }
 
 /** Name of the cookie behind "one live hold per browser". */

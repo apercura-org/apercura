@@ -1376,7 +1376,8 @@
 					"Daten: Vorname, Name, E-Mail-Adresse, Telefon, ob es sich um eine Erstkonsultation handelt, aus den Vorgaben der Gesundheitsfachkraft gewählter Terminanlass, Datum und Uhrzeit des Termins. Die Gesundheitsfachkraft kann weniger abfragen; es wird kein Patientenkonto angelegt.",
 					"Zwecke: den Termin buchen, den Bestätigungscode, die Bestätigung und die Erinnerung senden und das Absagen oder Verschieben des Termins ermöglichen. Die Gesundheitsfachkraft legt als Verantwortliche die Rechtsgrundlage fest; diese Daten sind Gesundheitsdaten (Artikel 9 DSGVO).",
 					"Schutz: Diese Daten werden auf Anwendungsebene verschlüsselt, mit einem eigenen Schlüssel für jede Praxis, und jeder Lesezugriff wird protokolliert. Die E-Mails enthalten weder Fachgebiet noch Terminanlass.",
-					"Speicherdauer: Eine nicht bestätigte Buchung wird nach 24 Stunden gelöscht; die Daten eines Termins werden standardmäßig 90 Tage nach dessen Datum gelöscht (je nach Einstellung der Gesundheitsfachkraft 30 bis 365 Tage)."
+					"Speicherdauer: Eine nicht bestätigte Buchung wird nach 24 Stunden gelöscht; die Daten eines Termins werden standardmäßig 90 Tage nach dessen Datum gelöscht (je nach Einstellung der Gesundheitsfachkraft 30 bis 365 Tage).",
+					"Warteliste, wenn eine Praxis sie anbietet: Eine Person ohne Konto gibt ihre E-Mail-Adresse, den Terminanlass, das späteste passende Datum und die passenden Tage an, um benachrichtigt zu werden, wenn früher ein Termin frei wird. Die Adresse wird wie die eines Termins verschlüsselt; die Praxis sieht nur, wie viele Personen warten. Alles wird innerhalb von 24 Stunden gelöscht, sobald die Person einen Termin bucht, die Liste verlässt, fünf Nachrichten erhalten hat oder ihr Datum vorbei ist; es bleibt nur eine Anzahl."
 				]
 			},
 			"reports": {
@@ -3109,7 +3110,8 @@
 				"time": "Uhrzeit",
 				"address": "Adresse",
 				"until": "Antwort bis",
-				"place": "Ort"
+				"place": "Ort",
+				"lastDate": "Bis"
 			},
 			"manageAction": "Meinen Termin ansehen oder ändern",
 			"agendaAction": "Terminkalender öffnen",
@@ -3212,7 +3214,33 @@
 			},
 			"bookAgainAction": "Andere Uhrzeit wählen",
 			"atHome": "Hausbesuch",
-			"atHomeIn": "Hausbesuch — {commune}"
+			"atHomeIn": "Hausbesuch — {commune}",
+			"waitlistRunningHead": "Warteliste",
+			"waitlistWithdrawAction": "Warteliste verlassen",
+			"waitlistCode": {
+				"preview": "Geben Sie diesen Code ein, um Ihre E-Mail-Adresse zu bestätigen.",
+				"title": "Ihr Bestätigungscode",
+				"body": "Geben Sie diesen Code auf der Buchungsseite ein, um benachrichtigt zu werden, wenn früher ein Termin frei wird.",
+				"ignore": "Sie haben das nicht angefordert? Ignorieren Sie diese E-Mail: Ihre Adresse wird nach 24 Stunden gelöscht."
+			},
+			"waitlistJoined": {
+				"subject": "Sie stehen auf der Warteliste",
+				"preview": "Wir schreiben Ihnen, wenn früher ein Termin frei wird.",
+				"title": "Sie stehen auf der Warteliste",
+				"body": "Wir schreiben Ihnen, wenn in diesem Kalender ein passender Termin frei wird.",
+				"frequency": "Höchstens eine E-Mail alle 6 Stunden und insgesamt 5.",
+				"erased": "Ihre Anmeldung endet an diesem Datum, wenn Sie einen Termin buchen oder wenn Sie die Liste verlassen. Ihre Adresse wird dann gelöscht."
+			},
+			"waitlistAlert": {
+				"subject": "Am {date} ist ein Termin frei geworden",
+				"preview": "Sie können ihn auf Apercura ansehen. Es ist nichts reserviert.",
+				"title": "Ein Termin ist frei geworden",
+				"body": "In diesem Kalender ist ein Termin frei geworden, der Ihnen passt.",
+				"action": "Diesen Termin ansehen",
+				"shared": "Möglicherweise wurden auch andere Personen auf der Warteliste benachrichtigt. Es ist nichts reserviert: Wer zuerst bucht, erhält diesen Termin.",
+				"move": "Sie haben bereits einen Termin bei dieser Gesundheitsfachkraft? Sie können ihn über den Link in der Bestätigungs-E-Mail verschieben.",
+				"last": "Dies ist die fünfte und letzte Nachricht: Ihre Anmeldung ist beendet und Ihre Adresse ist aus der Liste gelöscht. Sie können sich auf der Seite der Gesundheitsfachkraft erneut anmelden."
+			}
 		},
 		"panel": {
 			"title": "Termin buchen",
@@ -3368,6 +3396,38 @@
 				"generic": "Bei uns ist etwas schiefgelaufen. Versuchen Sie es gleich noch einmal oder rufen Sie die Praxis an.",
 				"restart": "Erneut eine Uhrzeit wählen",
 				"OUTSIDE_AREA": "Hausbesuche gibt es in diesem Ort nicht. Wählen Sie einen anderen oder rufen Sie die Praxis an."
+			},
+			"waitlist": {
+				"offer": "Wenn jemand absagt, kann früher ein Termin frei werden.",
+				"action": "Benachrichtigen, wenn früher ein Termin frei wird",
+				"heading": "Benachrichtigung, wenn früher ein Termin frei wird",
+				"lead": "Geben Sie Ihre E-Mail-Adresse an und was Ihnen passt: Wir schreiben Ihnen, wenn in diesem Kalender ein Termin frei wird. Es wird nichts reserviert und kein Konto angelegt.",
+				"reason": "Terminanlass: {reason}",
+				"emailHint": "Der Code und danach die Nachrichten zu frei werdenden Terminen gehen an diese Adresse.",
+				"lastDate": "Spätestes passendes Datum",
+				"lastDateHint": "Nach diesem Datum werden Sie nicht mehr benachrichtigt und Ihre Adresse wird gelöscht.",
+				"lastDateInvalid": "Wählen Sie ein Datum zwischen heute und dem {date}.",
+				"weekdays": "Tage, die Ihnen passen",
+				"weekdaysRequired": "Wählen Sie mindestens einen Tag aus.",
+				"weekdaysTooLate": "Keiner dieser Tage liegt vor Ihrem spätesten Datum. Wählen Sie einen anderen Tag oder ein späteres Datum.",
+				"halves": "Tageszeiten, die Ihnen passen",
+				"morning": "Vormittag (vor 12:00)",
+				"afternoon": "Nachmittag (ab 12:00)",
+				"halvesRequired": "Wählen Sie den Vormittag, den Nachmittag oder beides aus.",
+				"frequency": "Höchstens eine E-Mail alle 6 Stunden und insgesamt 5. Jede enthält einen Link, um die Liste zu verlassen.",
+				"privacy": "Ihre Adresse wird verschlüsselt und nur hierfür verwendet. Die Praxis sieht, wie viele Personen warten, niemals wer sie sind.",
+				"codeSubmit": "Meine Adresse bestätigen",
+				"restart": "Neu beginnen",
+				"doneTitle": "Sie stehen auf der Warteliste",
+				"doneBody": "Wir schreiben an {email}, wenn bis zum {date} ein passender Termin frei wird.",
+				"doneNote": "Eine Bestätigung ist per E-Mail unterwegs. Sie enthält den Link, um die Liste zu verlassen.",
+				"errors": {
+					"WAITLIST_FULL": "Diese Warteliste ist voll. Versuchen Sie es in einigen Tagen erneut oder rufen Sie die Praxis an.",
+					"NOT_FOUND": "Diese Anmeldung existiert nicht mehr oder die Praxis bietet die Warteliste nicht mehr an. Beginnen Sie neu.",
+					"CODE_EXPIRED": "Dieser Code ist abgelaufen. Beginnen Sie neu, um einen neuen zu erhalten.",
+					"TOO_MANY_ATTEMPTS": "Zu viele falsche Codes. Beginnen Sie neu, um einen neuen zu erhalten.",
+					"RESEND_LIMIT": "Für diese Anmeldung können keine weiteren Codes gesendet werden. Beginnen Sie neu."
+				}
 			}
 		},
 		"manage": {
@@ -3438,6 +3498,17 @@
 			"currentSpoken": "Ihre aktuelle Uhrzeit",
 			"currentLegend": "Ihre aktuelle Uhrzeit, {slot}, ist im Raster als „aktuell“ markiert.",
 			"searchAction": "Gesundheitsfachkraft finden"
+		},
+		"waitlistPage": {
+			"metaTitle": "Warteliste verlassen",
+			"title": "Warteliste verlassen?",
+			"body": "Sie werden nicht mehr benachrichtigt, wenn ein Termin frei wird, und Ihre E-Mail-Adresse wird aus der Liste gelöscht.",
+			"confirm": "Warteliste verlassen",
+			"doneTitle": "Sie stehen nicht mehr auf der Warteliste",
+			"doneBody": "Ihre E-Mail-Adresse ist daraus gelöscht. Sie erhalten dazu keine weitere Nachricht.",
+			"invalidTitle": "Dieser Link funktioniert nicht",
+			"invalidBody": "Er ist unvollständig. Öffnen Sie ihn erneut aus der E-Mail.",
+			"loading": "Wird geladen…"
 		}
 	},
 	"auth": {
@@ -4874,7 +4945,12 @@
 				"block": "Gesperrt",
 				"closed": "Außerhalb der Öffnungszeiten"
 			},
-			"loading": "Terminkalender wird geladen"
+			"loading": "Terminkalender wird geladen",
+			"waitlist": {
+				"title": "Warteliste",
+				"people": "{count, plural, one {# Person} other {# Personen}}",
+				"none": "Niemand wartet."
+			}
 		},
 		"add": {
 			"title": "In den Terminkalender eintragen",
@@ -5102,7 +5178,9 @@
 				"instructionsHint": "Reiner Text: der Eingang, was mitzubringen ist.",
 				"save": "Buchungsregeln speichern",
 				"saved": "Buchungsregeln gespeichert.",
-				"invalid": "Prüfen Sie die markierten Werte."
+				"invalid": "Prüfen Sie die markierten Werte.",
+				"waitlist": "Warteliste anbieten",
+				"waitlistHint": "Patienten können sich per E-Mail benachrichtigen lassen, wenn früher ein Termin frei wird. Sie sehen, wie viele warten, niemals wer. Beim Ausschalten wird die Liste geleert."
 			},
 			"feed": {
 				"heading": "Privates Kalender-Abo",

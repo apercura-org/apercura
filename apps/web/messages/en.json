@@ -1376,7 +1376,8 @@
 					"Data: first name, last name, email address, phone, whether it is a first visit, the reason chosen among the practitioner’s, date and time of the appointment. The practitioner may ask for less; no patient account is created.",
 					"Purposes: booking the appointment, sending the confirmation code, the confirmation and the reminder, and letting the patient cancel or move it. The practitioner, as controller, sets the legal basis; this data is health data (GDPR article 9).",
 					"Protection: this data is encrypted at the application level, with a key of its own for each practice, and every reading is logged. Emails contain neither the specialty nor the reason.",
-					"Retention: an unconfirmed booking is erased after 24 hours; the data of an appointment is erased 90 days after its date by default (30 to 365 days, as the practitioner sets it)."
+					"Retention: an unconfirmed booking is erased after 24 hours; the data of an appointment is erased 90 days after its date by default (30 to 365 days, as the practitioner sets it).",
+					"Waiting list, where a practice offers it: a person without an account gives their email address, the reason, the latest useful date and the days that suit them, to be told when an earlier time comes free. The address is encrypted like that of an appointment; the practice only sees how many people are waiting. Everything is erased within 24 hours once the person books, leaves the list, has received five messages or their date has passed; only a count remains."
 				]
 			},
 			"reports": {
@@ -3107,7 +3108,8 @@
 				"time": "Time",
 				"address": "Address",
 				"until": "Answer by",
-				"place": "Place"
+				"place": "Place",
+				"lastDate": "Until"
 			},
 			"manageAction": "See or change my appointment",
 			"agendaAction": "Open the agenda",
@@ -3210,7 +3212,33 @@
 			},
 			"bookAgainAction": "Choose another time",
 			"atHome": "At home",
-			"atHomeIn": "At home — {commune}"
+			"atHomeIn": "At home — {commune}",
+			"waitlistRunningHead": "Waiting list",
+			"waitlistWithdrawAction": "Leave the waiting list",
+			"waitlistCode": {
+				"preview": "Enter this code to confirm your email address.",
+				"title": "Your confirmation code",
+				"body": "Enter this code on the booking page to be told if an earlier time comes free.",
+				"ignore": "You did not ask for this? Ignore this email: your address is erased after 24 hours."
+			},
+			"waitlistJoined": {
+				"subject": "You are on the waiting list",
+				"preview": "We will write to you if an earlier time comes free.",
+				"title": "You are on the waiting list",
+				"body": "We will write to you if a time that suits you comes free in this agenda.",
+				"frequency": "At most one email every 6 hours, and 5 in all.",
+				"erased": "Your registration ends on that date, when you book an appointment, or when you leave the list. Your address is then erased."
+			},
+			"waitlistAlert": {
+				"subject": "A time has come free on {date}",
+				"preview": "You can see it on Apercura. Nothing is reserved.",
+				"title": "A time has come free",
+				"body": "A time that suits you has come free in this agenda.",
+				"action": "See this time",
+				"shared": "Other people on the waiting list may have been told too. Nothing is reserved: the first person to book gets this time.",
+				"move": "You already have an appointment with this practitioner? You can move it with the link in its confirmation email.",
+				"last": "This is the fifth and last message: your registration has ended and your address is erased from the list. You can register again on the practitioner’s page."
+			}
 		},
 		"panel": {
 			"title": "Book an appointment",
@@ -3366,6 +3394,38 @@
 				"generic": "Something went wrong on our side. Try again in a moment, or call the practice.",
 				"restart": "Choose a time again",
 				"OUTSIDE_AREA": "Home visits do not cover this commune. Choose another one, or call the practice."
+			},
+			"waitlist": {
+				"offer": "If someone cancels, an earlier time may come free.",
+				"action": "Tell me if an earlier slot comes free",
+				"heading": "Be told if an earlier slot comes free",
+				"lead": "Give your email address and what suits you: we write to you when a time comes free in this agenda. Nothing is reserved, and no account is created.",
+				"reason": "Reason: {reason}",
+				"emailHint": "The code, then the messages about times that come free, are sent here.",
+				"lastDate": "Latest useful date",
+				"lastDateHint": "After this date, you are no longer told and your address is erased.",
+				"lastDateInvalid": "Choose a date from today to {date}.",
+				"weekdays": "Days that suit you",
+				"weekdaysRequired": "Tick at least one day.",
+				"weekdaysTooLate": "None of these days falls before your latest date. Tick another day, or choose a later date.",
+				"halves": "Times of day that suit you",
+				"morning": "Morning (before 12:00)",
+				"afternoon": "Afternoon (from 12:00)",
+				"halvesRequired": "Tick the morning, the afternoon or both.",
+				"frequency": "At most one email every 6 hours, and 5 in all. Each one has a link to leave the list.",
+				"privacy": "Your address is encrypted and used only for this. The practice sees how many people are waiting, never who they are.",
+				"codeSubmit": "Confirm my address",
+				"restart": "Start again",
+				"doneTitle": "You are on the waiting list",
+				"doneBody": "We will write to {email} if a time that suits you comes free by {date}.",
+				"doneNote": "A confirmation email is on its way. It contains the link to leave the list.",
+				"errors": {
+					"WAITLIST_FULL": "This waiting list is full. Try again in a few days, or call the practice.",
+					"NOT_FOUND": "This registration no longer exists, or the practice no longer offers the waiting list. Start again.",
+					"CODE_EXPIRED": "This code has expired. Start again to receive a new one.",
+					"TOO_MANY_ATTEMPTS": "Too many wrong codes. Start again to receive a new one.",
+					"RESEND_LIMIT": "No more codes can be sent for this registration. Start again."
+				}
 			}
 		},
 		"manage": {
@@ -3436,6 +3496,17 @@
 			"currentSpoken": "your current time",
 			"currentLegend": "Your current time, {slot}, is marked “current” in the grid.",
 			"searchAction": "Find a practitioner"
+		},
+		"waitlistPage": {
+			"metaTitle": "Leave the waiting list",
+			"title": "Leave the waiting list?",
+			"body": "You will no longer be told when a time comes free, and your email address will be erased from the list.",
+			"confirm": "Leave the waiting list",
+			"doneTitle": "You are no longer on the waiting list",
+			"doneBody": "Your email address is erased from it. You will receive no other message about it.",
+			"invalidTitle": "This link does not work",
+			"invalidBody": "It is incomplete. Open it again from the email.",
+			"loading": "Loading…"
 		}
 	},
 	"auth": {
@@ -4872,7 +4943,12 @@
 				"block": "Blocked",
 				"closed": "Outside opening hours"
 			},
-			"loading": "Loading the agenda"
+			"loading": "Loading the agenda",
+			"waitlist": {
+				"title": "Waiting list",
+				"people": "{count, plural, one {# person} other {# people}}",
+				"none": "Nobody is waiting."
+			}
 		},
 		"add": {
 			"title": "Add to the agenda",
@@ -5100,7 +5176,9 @@
 				"instructionsHint": "Plain text: the entrance, what to bring.",
 				"save": "Save booking rules",
 				"saved": "Booking rules saved.",
-				"invalid": "Check the highlighted values."
+				"invalid": "Check the highlighted values.",
+				"waitlist": "Offer the waiting list",
+				"waitlistHint": "Patients can ask to be told by email when an earlier time comes free. You see how many are waiting, never who they are. Turning it off empties the list."
 			},
 			"feed": {
 				"heading": "Private calendar feed",

@@ -1,19 +1,14 @@
-import {
-	appointments,
-	type appointmentTypes,
-	type calendars,
-	otpChallenges,
-} from "@apercura/db/schema";
-import { and, asc, eq, gt, isNull, sql } from "drizzle-orm";
+import { appointments, type appointmentTypes, type calendars } from "@apercura/db/schema";
+import { and, eq } from "drizzle-orm";
 import { notify } from "~/server/notifications/notify";
 import {
 	ensureOrganizationKey,
 	hashOpaqueToken,
 	manageTokenFor,
 	newManageNonce,
-	otpMatches,
 } from "~/server/phi";
 import { findCalendar, findType, nearestAlternatives } from "./availability";
+import { assertMaySendCode, consumeCodes, countWrongCode, matchesCode } from "./codes";
 import { BOOKING_LIMITS, bookingEnabled } from "./config";
 import { ensureBookingConstraints } from "./constraints";
 import { BookingError, isExclusionViolation } from "./errors";
@@ -30,6 +25,7 @@ import {
 	lockAppointment,
 } from "./transitions";
 import { assertTravelFree } from "./travel";
+import { endForBooking } from "./waitlist/lifecycle";
 
 const DAY_MS = 86_400_000;
 
@@ -65,20 +61,6 @@ async function findHold(rt: BookingRuntime, ref: HoldRef): Promise<AppointmentRo
 		throw new BookingError("NOT_FOUND");
 	}
 	return row;
-}
-
-async function liveChallenges(rt: BookingRuntime, appointmentId: string, now: Date) {
-	return rt.db
-		.select()
-		.from(otpChallenges)
-		.where(
-			and(
-				eq(otpChallenges.appointmentId, appointmentId),
-				isNull(otpChallenges.consumedAt),
-				gt(otpChallenges.expiresAt, now),
-			),
-		)
-		.orderBy(asc(otpChallenges.createdAt));
 }
 
 /**
@@ -127,19 +109,7 @@ export async function verify(
 		};
 	}
 
-	const challenges = await liveChallenges(rt, held.id, now);
-	if (challenges.length === 0) {
-		throw new BookingError("CODE_EXPIRED");
-	}
-	const attempts = Math.max(...challenges.map((challenge) => challenge.attempts));
-	if (attempts >= BOOKING_LIMITS.codeAttempts) {
-		throw new BookingError("TOO_MANY_ATTEMPTS");
-	}
-	const code = input.code.trim();
-	const match = challenges.find((challenge) =>
-		otpMatches(code, challenge.salt, challenge.codeHash),
-	);
-	if (!match) {
+	if (!(await matchesCode(rt.db, { appointmentId: held.id }, input.code, now))) {
 		return wrongCode(rt, held, nowMs);
 	}
 
@@ -218,10 +188,10 @@ export async function verify(
 				path: pending ? "/pro/aujourdhui" : "/pro/agenda",
 				dedupeKey: `appointment:${updated.id}:${updated.status}`,
 			});
-			await tx
-				.update(otpChallenges)
-				.set({ consumedAt: now, codeEnc: null })
-				.where(and(eq(otpChallenges.appointmentId, row.id), isNull(otpChallenges.consumedAt)));
+			await consumeCodes(tx, { appointmentId: row.id }, now);
+			if (!pending) {
+				await endForBooking(tx, updated, nowMs);
+			}
 			return { row: updated, outboxIds: ids };
 		});
 	} catch (error) {
@@ -258,26 +228,11 @@ async function wrongCode(
 	nowMs: number,
 ): Promise<VerifyResult> {
 	const now = new Date(nowMs);
-	const rows = await rt.db
-		.update(otpChallenges)
-		.set({ attempts: sql`${otpChallenges.attempts} + 1` })
-		.where(
-			and(
-				eq(otpChallenges.appointmentId, held.id),
-				isNull(otpChallenges.consumedAt),
-				gt(otpChallenges.expiresAt, now),
-			),
-		)
-		.returning({ attempts: otpChallenges.attempts });
-	const attempts = Math.max(0, ...rows.map((row) => row.attempts));
-	const attemptsLeft = Math.max(0, BOOKING_LIMITS.codeAttempts - attempts);
+	const attemptsLeft = await countWrongCode(rt.db, { appointmentId: held.id }, now);
 	if (attemptsLeft === 0) {
 		await practitionerTransaction(rt.db, held.practitionerId, async (tx) => {
 			const row = await lockAppointment(tx, held.id);
-			await tx
-				.update(otpChallenges)
-				.set({ consumedAt: now, codeEnc: null })
-				.where(and(eq(otpChallenges.appointmentId, row.id), isNull(otpChallenges.consumedAt)));
+			await consumeCodes(tx, { appointmentId: row.id }, now);
 			if (row.status === "held") {
 				await applyTransition(
 					tx,
@@ -310,21 +265,7 @@ export async function resendCode(
 	await ensureOrganizationKey(rt.db, held.organizationId);
 	const ids = await practitionerTransaction(rt.db, held.practitionerId, async (tx) => {
 		await lockAppointment(tx, held.id);
-		const sent = await tx
-			.select({ createdAt: otpChallenges.createdAt, consumedAt: otpChallenges.consumedAt })
-			.from(otpChallenges)
-			.where(eq(otpChallenges.appointmentId, held.id))
-			.orderBy(asc(otpChallenges.createdAt));
-		if (sent.some((challenge) => challenge.consumedAt !== null)) {
-			throw new BookingError("TOO_MANY_ATTEMPTS");
-		}
-		if (sent.length >= BOOKING_LIMITS.codeSends) {
-			throw new BookingError("RESEND_LIMIT");
-		}
-		const last = sent.at(-1);
-		if (last && nowMs - last.createdAt.getTime() < BOOKING_LIMITS.resendIntervalMs) {
-			throw new BookingError("RESEND_TOO_SOON");
-		}
+		const sendsLeft = await assertMaySendCode(tx, { appointmentId: held.id }, nowMs);
 		return {
 			outbox: await issueCode(tx, {
 				organizationId: held.organizationId,
@@ -332,7 +273,7 @@ export async function resendCode(
 				emailBidx: held.emailBidx ?? "",
 				nowMs,
 			}),
-			sendsLeft: BOOKING_LIMITS.codeSends - sent.length - 1,
+			sendsLeft,
 		};
 	});
 	drainLater(rt, ids.outbox);

@@ -249,6 +249,14 @@ const serverFields = z.object({
 		.default("false")
 		.transform((value) => value === "true" || value === "1"),
 	/**
+	 * Waiting list of online booking, a switch of each calendar (docs/self-hosting.md). Off by
+	 * default: nothing is offered nor sent; the clean-up of existing entries runs either way.
+	 */
+	FEATURE_WAITLIST: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
 	 * Claims by documents and registry phone callback (needs S3 storage and the
 	 * encryption keys). On by default; `false` leaves Pro Santé Connect and the
 	 * registry email only.

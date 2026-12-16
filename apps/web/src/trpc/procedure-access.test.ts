@@ -63,6 +63,9 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"booking.manage.cancel": PUBLIC,
 	"booking.manage.slots": PUBLIC,
 	"booking.manage.reschedule": PUBLIC,
+	"booking.waitlist.join": PUBLIC,
+	"booking.waitlist.resendCode": PUBLIC,
+	"booking.waitlist.verify": PUBLIC,
 
 	"agenda.list": AGENDA_READ,
 	"agenda.calendars": AGENDA_READ,

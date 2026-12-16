@@ -118,6 +118,7 @@ describe("nonce routes", () => {
 			"/fr-de/pro/inscription",
 			"/fr/rdv",
 			"/fr-en/rdv",
+			"/fr/rdv/liste-attente",
 		]) {
 			expect(pattern.test(path), path).toBe(true);
 		}

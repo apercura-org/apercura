@@ -4,6 +4,8 @@ import {
 	Button,
 	buttonClass,
 	EmptyState,
+	FieldList,
+	FieldRow,
 	Notice,
 	SkeletonText,
 	WeekGrid,
@@ -14,7 +16,7 @@ import {
 import type { CalendarDate } from "@internationalized/date";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { Link } from "~/i18n/navigation";
 import {
 	dayBounds,
@@ -305,6 +307,7 @@ export function WeekView({
 					nowLabel={t("now")}
 				/>
 			</div>
+			{calendar.waitlist ? <WaitlistNote counts={calendar.waitlist} /> : null}
 			<AccessNote isOwner={isOwner} />
 			{isOwner ? (
 				<p>
@@ -339,5 +342,32 @@ export function WeekView({
 				/>
 			) : null}
 		</div>
+	);
+}
+
+/** How many people wait for an earlier slot, by reason: all the practice learns of them. */
+function WaitlistNote({ counts }: { counts: NonNullable<AgendaCalendar["waitlist"]> }) {
+	const t = useTranslations("Agenda.week.waitlist");
+	const headingId = useId();
+	return (
+		<section aria-labelledby={headingId} className="flex flex-col gap-2">
+			<h2 id={headingId} className="type-subtitle text-ink">
+				{t("title")}
+			</h2>
+			{counts.length === 0 ? (
+				<p className="text-body text-ink">{t("none")}</p>
+			) : (
+				<FieldList>
+					{counts.map((count) => (
+						<FieldRow
+							key={count.typeId}
+							label={count.name}
+							value={t("people", { count: count.people })}
+							emptyLabel={t("none")}
+						/>
+					))}
+				</FieldList>
+			)}
+		</section>
 	);
 }

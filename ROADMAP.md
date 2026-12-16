@@ -124,7 +124,12 @@ test, reflow at 390 px and a Lighthouse CI score of 100. What is left is manual:
    and what remains are in its own section below.
 6. **Two-way calendar sync** with Google and Microsoft calendars. The private `.ics` feed exists
    today; this adds the other direction.
-7. **Waiting list** and "earlier slot available" alerts for patients.
+7. **Waiting list** and "earlier slot available" alerts for patients: built, off by default
+   (`FEATURE_WAITLIST`), without an account and by e-mail
+   ([how it works](docs/self-hosting.md#waiting-list)). Before it is turned on: the legal basis and
+   the processor agreement, marked "to confirm" in the
+   [records of processing](docs/legal/records-of-processing.md). Not planned yet: alerts by SMS, and
+   an alert that covers several practitioners.
 8. **Optional patient accounts**: booking history, booking for relatives. Booking without an
    account stays the default.
 9. **Claim by post** (a code mailed to the registry address), and optional **end-to-end

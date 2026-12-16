@@ -279,6 +279,29 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
     `directory.suppressions` row (`FR`, `RPPS`) that every import honours (ETL integration
     test: hidden while checked, only the suppression left through two imports, the page back
     once it is withdrawn).
+- **Waiting list (`FEATURE_WAITLIST`, off by default, [self-hosting.md](self-hosting.md#waiting-list))**:
+  - _Data_: an e-mail address, the reason for the visit, dates and days: health data, like an
+    appointment. The address is encrypted with the organization's data key, bound to its row
+    (`waitlist_entries.email_enc.<id>`), and found again through the same blind index; only
+    `server/phi` decrypts it, with an audit row, to write to it. Destroying the keys makes it
+    unreadable; closing the practice deletes it. The read-only role sees neither the address, its
+    index, the token hash, nor what suits the person.
+  - _Proof_: nothing is active before the code sent to the address is entered (the codes of a
+    booking: 5 attempts, 3 e-mails). The registration is named by a 256-bit token of which only the
+    hash is stored.
+  - _Enumeration_: joining answers the same whether or not the address already waits; what differs
+    (its place kept, its dates replaced) happens after the code, and nothing says so. The practice
+    reads a number of people by reason.
+  - _Links_: the withdrawal link holds the entry's random id and an HMAC. GET shows a page and
+    changes nothing, so a mail scanner cannot withdraw anybody; POST withdraws, from that page or
+    through `List-Unsubscribe-Post`. Whoever holds a forwarded e-mail can withdraw its recipient,
+    and no more. The booking link names the agenda, the reason's id and the slot, never the person;
+    it reserves nothing, and booking goes through the usual proof, code and overlap constraint.
+  - _Abuse_: a proof of work, 5 registrations per 10 minutes per IP and 3 an hour per address, as for
+    a hold; 1,000 people per agenda; 5 alerts per registration, 6 hours apart.
+  - _Concurrency_: the job holds an advisory lock, then locks the agenda's row and its entries
+    (`SKIP LOCKED`), so two runs never tell the same person twice. The slot is checked again when
+    the e-mail leaves.
 - **Replacements between practitioners (`FEATURE_LOCUM`, off by default, [locum.md](locum.md))**:
   - _Scoping_: every procedure needs a second factor; the practice's are scoped by the caller's
     organization and permission (`locum`), the locum's by the caller's own profile. An unknown id and

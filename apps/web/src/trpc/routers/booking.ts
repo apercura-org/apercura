@@ -15,6 +15,11 @@ import { createProofChallenge } from "~/server/booking/proof";
 import { bookingOptions, bookingSlots } from "~/server/booking/public";
 import { limit } from "~/server/booking/runtime";
 import { release, resendCode, verify } from "~/server/booking/verify";
+import {
+	joinWaitlist,
+	resendWaitlistCode,
+	verifyWaitlist,
+} from "~/server/booking/waitlist/register";
 import { newOpaqueToken } from "~/server/phi";
 import { assertSameOrigin, bookingRuntime, readCookie } from "../booking-runtime";
 import { type Context, createTRPCRouter, publicProcedure } from "../init";
@@ -77,6 +82,54 @@ const manageRouter = createTRPCRouter({
 	reschedule: publicMutation
 		.input(z.object({ token: manageToken, startsAt: z.date() }))
 		.mutation(({ ctx, input }) => asTrpc(() => rescheduleManaged(bookingRuntime(ctx), input))),
+});
+
+const waitlistToken = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
+
+/**
+ * "Tell me if an earlier slot comes free", without an account: an address, proved by a code, and
+ * what suits the person. NOT_FOUND unless FEATURE_WAITLIST is on and the calendar offers it.
+ */
+const waitlistRouter = createTRPCRouter({
+	join: publicMutation
+		.input(
+			z.object({
+				calendarId: z.uuid(),
+				typeId: z.uuid(),
+				email: z.string().trim().min(3).max(254),
+				/** Latest day that is still useful, in the calendar's time zone. */
+				lastDate: localDate,
+				/** ISO weekdays that suit. */
+				weekdays: z.array(z.number().int().min(1).max(7)).min(1).max(7),
+				dayHalves: z
+					.array(z.enum(["morning", "afternoon"]))
+					.min(1)
+					.max(2),
+				locale: z.enum(LOCALES),
+				altcha: z.string().min(16).max(8192),
+				/** Honeypot: hidden from people, filled by naive bots. */
+				website: z.string().max(0).optional(),
+			}),
+		)
+		.mutation(({ ctx, input: { altcha, website: _honeypot, ...input } }) =>
+			asTrpc(() => joinWaitlist(bookingRuntime(ctx), { ...input, proof: altcha })),
+		),
+	resendCode: publicMutation
+		.input(z.object({ token: waitlistToken }))
+		.mutation(({ ctx, input }) =>
+			asTrpc(() => resendWaitlistCode(bookingRuntime(ctx), input.token)),
+		),
+	verify: publicMutation
+		.input(
+			z.object({
+				token: waitlistToken,
+				code: z
+					.string()
+					.trim()
+					.regex(/^\d{6}$/),
+			}),
+		)
+		.mutation(({ ctx, input }) => asTrpc(() => verifyWaitlist(bookingRuntime(ctx), input))),
 });
 
 /** Online booking for patients (plan §9). Public, rate limited, disabled with FEATURE_BOOKING. */
@@ -173,4 +226,5 @@ export const bookingRouter = createTRPCRouter({
 		.mutation(({ ctx, input }) => asTrpc(() => release(bookingRuntime(ctx), input))),
 
 	manage: manageRouter,
+	waitlist: waitlistRouter,
 });

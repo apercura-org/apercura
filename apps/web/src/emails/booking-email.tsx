@@ -18,6 +18,8 @@ export interface BookingEmailProps {
 	code?: string | null;
 	action?: { href: string; label: string; fallback: string } | null;
 	notes?: string[];
+	/** A plain link under the notes (leaving the waiting list). */
+	secondary?: { href: string; label: string } | null;
 }
 
 /**
@@ -114,6 +116,13 @@ export function BookingEmail(props: BookingEmailProps) {
 					{note}
 				</EmailParagraph>
 			))}
+			{props.secondary ? (
+				<EmailParagraph muted>
+					<Link href={props.secondary.href} style={{ color: emailColors.ink }}>
+						{props.secondary.label}
+					</Link>
+				</EmailParagraph>
+			) : null}
 		</BookletEmail>
 	);
 }

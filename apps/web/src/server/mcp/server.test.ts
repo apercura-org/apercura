@@ -404,6 +404,7 @@ describe("list_appointment_slots", () => {
 				askFirstVisit: false,
 				acceptsNewPatients: true,
 				manualValidation: false,
+				waitlist: false,
 				publicInstructions: null,
 				siteName: "Cabinet Fictif Aa",
 				addressLine: "1 Rue du Jeu d'Essai",

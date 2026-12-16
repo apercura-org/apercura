@@ -69,6 +69,7 @@ export const PRIVATE_PAGES = privatePagePattern(
 				// Any page below `/pro`, never `/pro` itself.
 				["/pro", "/[page]"],
 				["/rdv", ""],
+				["/rdv/liste-attente", ""],
 				["/recherche", ""],
 				["/praticien/[slug]/signaler", ""],
 				["/praticien/[slug]/retrait", ""],

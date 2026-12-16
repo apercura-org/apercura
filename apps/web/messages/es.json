@@ -1376,7 +1376,8 @@
 					"Datos: nombre, apellidos, correo electrónico, teléfono, si es o no la primera consulta, motivo elegido entre los del profesional, fecha y hora de la cita. El profesional puede pedir menos; no se crea ninguna cuenta de paciente.",
 					"Finalidades: reservar la cita, enviar el código de confirmación, la confirmación y el recordatorio, y permitir anular o cambiar la cita. El profesional, responsable del tratamiento, determina su base jurídica; estos datos son datos de salud (artículo 9 del RGPD).",
 					"Protección: estos datos se cifran a nivel de la aplicación, con una clave propia de cada consulta, y cada lectura queda registrada. Los correos electrónicos no contienen ni la especialidad ni el motivo.",
-					"Plazos: una reserva no confirmada se borra al cabo de 24 horas; los datos de una cita se borran por defecto 90 días después de su fecha (de 30 a 365 días según la configuración del profesional)."
+					"Plazos: una reserva no confirmada se borra al cabo de 24 horas; los datos de una cita se borran por defecto 90 días después de su fecha (de 30 a 365 días según la configuración del profesional).",
+					"Lista de espera, cuando una consulta la ofrece: una persona sin cuenta indica su correo electrónico, el motivo, la última fecha útil y los días que le convienen, para recibir un aviso cuando queda libre una hora antes. La dirección se cifra como la de una cita; la consulta solo ve cuántas personas esperan. Todo se borra en un plazo de 24 horas cuando la persona reserva, sale de la lista, ha recibido cinco mensajes o ha pasado su fecha; solo queda un número."
 				]
 			},
 			"reports": {
@@ -3107,7 +3108,8 @@
 				"time": "Hora",
 				"address": "Dirección",
 				"until": "Responder antes del",
-				"place": "Lugar"
+				"place": "Lugar",
+				"lastDate": "Hasta el"
 			},
 			"manageAction": "Ver o modificar mi cita",
 			"agendaAction": "Abrir la agenda",
@@ -3210,7 +3212,33 @@
 			},
 			"bookAgainAction": "Elegir otra hora",
 			"atHome": "A domicilio",
-			"atHomeIn": "A domicilio — {commune}"
+			"atHomeIn": "A domicilio — {commune}",
+			"waitlistRunningHead": "Lista de espera",
+			"waitlistWithdrawAction": "Salir de la lista de espera",
+			"waitlistCode": {
+				"preview": "Introduzca este código para confirmar su correo electrónico.",
+				"title": "Su código de confirmación",
+				"body": "Introduzca este código en la página de reserva para recibir un aviso si queda libre una hora antes.",
+				"ignore": "¿No ha solicitado nada? Ignore este correo electrónico: su dirección se borra al cabo de 24 horas."
+			},
+			"waitlistJoined": {
+				"subject": "Está en la lista de espera",
+				"preview": "Le escribiremos si queda libre una hora antes.",
+				"title": "Está en la lista de espera",
+				"body": "Le escribiremos si queda libre en esta agenda una hora que le convenga.",
+				"frequency": "Un correo electrónico cada 6 horas como máximo, y 5 en total.",
+				"erased": "Su inscripción termina en esa fecha, cuando reserva una cita o cuando sale de la lista. Su dirección se borra entonces."
+			},
+			"waitlistAlert": {
+				"subject": "Ha quedado libre una hora el {date}",
+				"preview": "Puede verla en Apercura. No hay nada reservado.",
+				"title": "Ha quedado libre una hora",
+				"body": "Ha quedado libre en esta agenda una hora que le conviene.",
+				"action": "Ver esta hora",
+				"shared": "Es posible que también se haya avisado a otras personas de la lista de espera. No hay nada reservado: la primera persona que reserve obtiene esta hora.",
+				"move": "¿Ya tiene una cita con este profesional? Puede cambiarla con el enlace de su correo electrónico de confirmación.",
+				"last": "Este es el quinto y último mensaje: su inscripción ha terminado y su dirección se ha borrado de la lista. Puede inscribirse de nuevo en la página del profesional."
+			}
 		},
 		"panel": {
 			"title": "Reservar una cita",
@@ -3366,6 +3394,38 @@
 				"generic": "Se ha producido un error por nuestra parte. Inténtelo de nuevo en un momento o llame a la consulta.",
 				"restart": "Elegir de nuevo una hora",
 				"OUTSIDE_AREA": "Las visitas a domicilio no cubren este municipio. Elija otro, o llame a la consulta."
+			},
+			"waitlist": {
+				"offer": "Si alguien anula, puede quedar libre una hora antes.",
+				"action": "Avisarme si queda libre una cita antes",
+				"heading": "Recibir un aviso si queda libre una cita antes",
+				"lead": "Indique su correo electrónico y lo que le conviene: le escribimos cuando queda libre una hora en esta agenda. No se reserva nada ni se crea ninguna cuenta.",
+				"reason": "Motivo: {reason}",
+				"emailHint": "Aquí se envían el código y, después, los mensajes sobre las horas que quedan libres.",
+				"lastDate": "Última fecha útil",
+				"lastDateHint": "Después de esta fecha ya no recibe avisos y su dirección se borra.",
+				"lastDateInvalid": "Elija una fecha entre hoy y el {date}.",
+				"weekdays": "Días que le convienen",
+				"weekdaysRequired": "Marque al menos un día.",
+				"weekdaysTooLate": "Ninguno de estos días cae antes de su última fecha útil. Marque otro día o elija una fecha posterior.",
+				"halves": "Momentos del día que le convienen",
+				"morning": "Mañana (antes de las 12:00)",
+				"afternoon": "Tarde (a partir de las 12:00)",
+				"halvesRequired": "Marque la mañana, la tarde o ambas.",
+				"frequency": "Un correo electrónico cada 6 horas como máximo, y 5 en total. Cada uno contiene un enlace para salir de la lista.",
+				"privacy": "Su dirección se cifra y solo se usa para esto. La consulta ve cuántas personas esperan, nunca quiénes son.",
+				"codeSubmit": "Confirmar mi dirección",
+				"restart": "Empezar de nuevo",
+				"doneTitle": "Está en la lista de espera",
+				"doneBody": "Escribiremos a {email} si queda libre una hora que le convenga hasta el {date}.",
+				"doneNote": "Le estamos enviando un correo electrónico de confirmación. Contiene el enlace para salir de la lista.",
+				"errors": {
+					"WAITLIST_FULL": "Esta lista de espera está completa. Inténtelo de nuevo dentro de unos días o llame a la consulta.",
+					"NOT_FOUND": "Esta inscripción ya no existe o la consulta ya no ofrece la lista de espera. Empiece de nuevo.",
+					"CODE_EXPIRED": "Este código ha caducado. Empiece de nuevo para recibir otro.",
+					"TOO_MANY_ATTEMPTS": "Demasiados códigos erróneos. Empiece de nuevo para recibir otro.",
+					"RESEND_LIMIT": "No se pueden enviar más códigos para esta inscripción. Empiece de nuevo."
+				}
 			}
 		},
 		"manage": {
@@ -3436,6 +3496,17 @@
 			"currentSpoken": "su hora actual",
 			"currentLegend": "Su hora actual, {slot}, está marcada como «actual» en la cuadrícula.",
 			"searchAction": "Encontrar un profesional sanitario"
+		},
+		"waitlistPage": {
+			"metaTitle": "Salir de la lista de espera",
+			"title": "¿Salir de la lista de espera?",
+			"body": "Ya no recibirá avisos cuando quede libre una hora y su correo electrónico se borrará de la lista.",
+			"confirm": "Salir de la lista de espera",
+			"doneTitle": "Ya no está en la lista de espera",
+			"doneBody": "Su correo electrónico se ha borrado de ella. No recibirá ningún otro mensaje al respecto.",
+			"invalidTitle": "Este enlace no funciona",
+			"invalidBody": "Está incompleto. Ábralo de nuevo desde el correo electrónico.",
+			"loading": "Cargando…"
 		}
 	},
 	"auth": {
@@ -4872,7 +4943,12 @@
 				"block": "Bloqueado",
 				"closed": "Fuera del horario de apertura"
 			},
-			"loading": "Cargando la agenda"
+			"loading": "Cargando la agenda",
+			"waitlist": {
+				"title": "Lista de espera",
+				"people": "{count, plural, one {# persona} many {# personas} other {# personas}}",
+				"none": "No espera nadie."
+			}
 		},
 		"add": {
 			"title": "Añadir a la agenda",
@@ -5100,7 +5176,9 @@
 				"instructionsHint": "Texto sin formato: la entrada, qué debe llevar.",
 				"save": "Guardar normas de reserva",
 				"saved": "Normas de reserva guardadas.",
-				"invalid": "Compruebe los valores resaltados."
+				"invalid": "Compruebe los valores resaltados.",
+				"waitlist": "Ofrecer la lista de espera",
+				"waitlistHint": "Los pacientes pueden pedir un aviso por correo electrónico cuando queda libre una hora antes. Usted ve cuántos esperan, nunca quiénes son. Al desactivarla, la lista se vacía."
 			},
 			"feed": {
 				"heading": "Suscripción de calendario privada",

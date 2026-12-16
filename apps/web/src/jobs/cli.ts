@@ -1,14 +1,15 @@
 /**
  * Scheduled jobs, run by the host's scheduler (same image as the app):
  *
- *   bun run jobs:tick            expirations, reminders, outbox, notifications, closed
- *                                practices, absences, new patients, next free slots, purges,
- *                                queued listing counts, retention, replacements, admin alerts
- *                                and expired rate-limit counters
- *   bun run jobs:tick outbox     one sub-job only (expire | reminders | outbox | notifications |
- *                                closures | absences | new-patients | next-free | purge |
- *                                claim-documents | landing-counts | requests | page-views |
- *                                locum | admin-alerts | rate-limits | audit-log)
+ *   bun run jobs:tick            expirations, waiting list, reminders, outbox, notifications,
+ *                                closed practices, absences, new patients, next free slots,
+ *                                purges, queued listing counts, retention, replacements, admin
+ *                                alerts and expired rate-limit counters
+ *   bun run jobs:tick outbox     one sub-job only (expire | waitlist | reminders | outbox |
+ *                                notifications | closures | absences | new-patients |
+ *                                next-free | purge | claim-documents | landing-counts |
+ *                                requests | page-views | locum | admin-alerts |
+ *                                rate-limits | audit-log)
  *   bun run jobs:tick rotate-keys after a master key rotation, never scheduled: moves every
  *                                key and platform ciphertext to ENCRYPTION_ACTIVE_KEY
  *   bun run jobs:tick warm       the next slice of the cache warm-up (its own schedule; see
@@ -24,6 +25,7 @@ import { loadRootEnv } from "../server/load-root-env";
 const SUB_JOBS = [
 	"tick",
 	"expire",
+	"waitlist",
 	"reminders",
 	"outbox",
 	"notifications",
@@ -73,6 +75,7 @@ async function main() {
 		const run: Record<SubJob, () => Promise<unknown>> = {
 			tick: () => jobs.runTick(db, { nowMs: now, auditDb }),
 			expire: () => jobs.withAdvisoryLock(db, "jobs:expire", () => jobs.expireLapsed(db, now())),
+			waitlist: () => jobs.waitlistJob(db, now()),
 			reminders: () =>
 				jobs.withAdvisoryLock(db, "jobs:reminders", () => jobs.enqueueReminders(db, now())),
 			outbox: () => jobs.withAdvisoryLock(db, "jobs:outbox", () => jobs.drainOutbox(db, now())),

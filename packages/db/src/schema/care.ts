@@ -104,6 +104,10 @@ export const calendars = care.table(
 		 * provider's servers (Google, Apple), so it carries the reason and initials only.
 		 */
 		icsFullNames: boolean().notNull().default(false),
+		/** "Offer the waiting list": patients may ask to be told of a slot that comes free. */
+		waitlistEnabled: boolean().notNull().default(false),
+		/** Last pass of the waiting-list job: each run takes the calendars checked longest ago. */
+		waitlistCheckedAt: timestamp({ withTimezone: true }),
 		createdAt: createdAt(),
 		updatedAt: updatedAt(),
 	},
@@ -386,15 +390,152 @@ export const appointmentEvents = care.table(
 	(table) => [index("appointment_events_appointment_idx").on(table.appointmentId, table.id)],
 );
 
+// ---------------------------------------------------------------------------
+// Waiting list
+// ---------------------------------------------------------------------------
+
+/**
+ * People who asked to be told when an earlier slot comes free in a calendar, without an account.
+ * That someone waits for this practitioner is health data: the address is encrypted like an
+ * appointment's, and nothing else about the person is kept beyond the reason they chose.
+ * `unconfirmed` until the code sent to the address is entered (erased after 24 hours); an entry
+ * that ends is deleted in the transaction that ends it (`waitlist_ended_counts` keeps a number).
+ */
+export const waitlistEntries = care.table(
+	"waitlist_entries",
+	{
+		id: uuid().primaryKey().defaultRandom(),
+		organizationId: text().notNull(),
+		calendarId: uuid()
+			.notNull()
+			.references(() => calendars.id, { onDelete: "cascade" }),
+		appointmentTypeId: uuid()
+			.notNull()
+			.references(() => appointmentTypes.id, { onDelete: "cascade" }),
+		/** `unconfirmed` or `active`. */
+		status: text().notNull().default("unconfirmed"),
+		/** Encrypted address (AAD `waitlist_entries.email_enc.<id>`). */
+		emailEnc: text().notNull(),
+		/** Blind index of the address, keyed per organization: duplicates, and "has booked". */
+		emailBidx: text().notNull(),
+		/** Locale of the emails (an interface locale). */
+		locale: text().notNull().default("fr"),
+		/** Latest local day that is still useful; the entry ends after it. */
+		lastDate: date({ mode: "string" }).notNull(),
+		/** ISO weekdays that suit (1 = Monday … 7 = Sunday). */
+		weekdays: smallint().array().notNull(),
+		/** Halves of the day that suit: `morning`, `afternoon`. */
+		dayHalves: text().array().notNull(),
+		/** SHA-256 of the token the browser that registered enters the code with. */
+		accessTokenHash: text().notNull(),
+		/**
+		 * The first suitable start that was already free: only earlier ones are news. It moves to
+		 * the next free one when it is taken; null when nothing suitable is free.
+		 */
+		knownFreeAt: timestamp({ withTimezone: true }),
+		/** Alert emails sent (the entry ends after the fifth) and when the last one left. */
+		alertsSent: integer().notNull().default(0),
+		lastAlertAt: timestamp({ withTimezone: true }),
+		/** When the address was proved: the order of the waiting list. */
+		confirmedAt: timestamp({ withTimezone: true }),
+		createdAt: createdAt(),
+		updatedAt: updatedAt(),
+	},
+	(table) => [
+		uniqueIndex("waitlist_entries_access_token_hash_uq").on(table.accessTokenHash),
+		// One active entry per address and reason: registering again updates it.
+		uniqueIndex("waitlist_entries_active_uq")
+			.on(table.calendarId, table.appointmentTypeId, table.emailBidx)
+			.where(sql`${table.status} = 'active'`),
+		index("waitlist_entries_order_idx")
+			.on(table.calendarId, table.confirmedAt)
+			.where(sql`${table.status} = 'active'`),
+		index("waitlist_entries_type_idx").on(table.appointmentTypeId),
+		index("waitlist_entries_unconfirmed_idx")
+			.on(table.createdAt)
+			.where(sql`${table.status} = 'unconfirmed'`),
+		check("waitlist_entries_status_check", sql`${table.status} in ('unconfirmed', 'active')`),
+		check(
+			"waitlist_entries_confirmed_check",
+			sql`(${table.status} = 'active') = (${table.confirmedAt} is not null)`,
+		),
+		check("waitlist_entries_locale_check", sql`${table.locale} in ('fr', 'en', 'de', 'es', 'it')`),
+		check(
+			"waitlist_entries_weekdays_check",
+			sql`cardinality(${table.weekdays}) between 1 and 7 and ${table.weekdays} <@ '{1,2,3,4,5,6,7}'::smallint[]`,
+		),
+		check(
+			"waitlist_entries_day_halves_check",
+			sql`cardinality(${table.dayHalves}) between 1 and 2 and ${table.dayHalves} <@ '{morning,afternoon}'::text[]`,
+		),
+		check("waitlist_entries_alerts_check", sql`${table.alertsSent} between 0 and 5`),
+	],
+);
+
+/**
+ * Who was told of which start, without any personal data: it keeps the groups of three and the
+ * 30 minutes between them, even once an entry is gone. Deleted a day after the start.
+ */
+export const waitlistAlerts = care.table(
+	"waitlist_alerts",
+	{
+		id: uuid().primaryKey().defaultRandom(),
+		organizationId: text().notNull(),
+		calendarId: uuid()
+			.notNull()
+			.references(() => calendars.id, { onDelete: "cascade" }),
+		entryId: uuid().references(() => waitlistEntries.id, { onDelete: "set null" }),
+		appointmentTypeId: uuid()
+			.notNull()
+			.references(() => appointmentTypes.id, { onDelete: "cascade" }),
+		startsAt: timestamp({ withTimezone: true }).notNull(),
+		/** `queued`, `sent` or `skipped` (the slot was taken before the email left). */
+		status: text().notNull().default("queued"),
+		sentAt: timestamp({ withTimezone: true }),
+		/** When the start stopped being offered: if it comes free again, it is news again. */
+		goneAt: timestamp({ withTimezone: true }),
+		createdAt: createdAt(),
+	},
+	(table) => [
+		index("waitlist_alerts_calendar_idx").on(table.calendarId, table.startsAt),
+		index("waitlist_alerts_entry_idx").on(table.entryId),
+		index("waitlist_alerts_type_idx").on(table.appointmentTypeId),
+		check("waitlist_alerts_status_check", sql`${table.status} in ('queued', 'sent', 'skipped')`),
+	],
+);
+
+/** How many people left a calendar's waiting list, by month and reason: all that is kept. */
+export const waitlistEndedCounts = care.table(
+	"waitlist_ended_counts",
+	{
+		organizationId: text().notNull(),
+		calendarId: uuid()
+			.notNull()
+			.references(() => calendars.id, { onDelete: "cascade" }),
+		/** First day of the month (UTC). */
+		month: date({ mode: "string" }).notNull(),
+		reason: text().notNull(),
+		people: integer().notNull(),
+	},
+	(table) => [
+		primaryKey({ columns: [table.calendarId, table.month, table.reason] }),
+		check(
+			"waitlist_ended_counts_reason_check",
+			sql`${table.reason} in ('booked', 'expired', 'alert_limit', 'withdrawn', 'calendar_closed', 'undeliverable')`,
+		),
+	],
+);
+
 /** Email codes: only the HMAC of the code is kept, plus its encrypted copy until it is sent. */
 export const otpChallenges = care.table(
 	"otp_challenges",
 	{
 		id: uuid().primaryKey().defaultRandom(),
 		organizationId: text().notNull(),
-		/** `booking_email`. */
+		/** `booking_email` (a hold) or `waitlist_email` (an entry of the waiting list). */
 		purpose: text().notNull(),
 		appointmentId: uuid().references(() => appointments.id, { onDelete: "cascade" }),
+		waitlistEntryId: uuid().references(() => waitlistEntries.id, { onDelete: "cascade" }),
 		/** Blind index of the address the code was sent to. */
 		targetBidx: text().notNull(),
 		codeHash: text().notNull(),
@@ -406,7 +547,12 @@ export const otpChallenges = care.table(
 		consumedAt: timestamp({ withTimezone: true }),
 		createdAt: createdAt(),
 	},
-	(table) => [index("otp_challenges_appointment_idx").on(table.appointmentId, table.createdAt)],
+	(table) => [
+		index("otp_challenges_appointment_idx").on(table.appointmentId, table.createdAt),
+		index("otp_challenges_waitlist_entry_idx")
+			.on(table.waitlistEntryId, table.createdAt)
+			.where(sql`${table.waitlistEntryId} is not null`),
+	],
 );
 
 /** Organization data keys (DEK), wrapped by a master key (AAD `organization_keys.dek.<orgId>`). */
@@ -441,6 +587,9 @@ export const outbox = care.table(
 		recipient: text().notNull(),
 		appointmentId: uuid().references(() => appointments.id, { onDelete: "cascade" }),
 		otpChallengeId: uuid().references(() => otpChallenges.id, { onDelete: "cascade" }),
+		/** Waiting-list emails: the entry written to, and the alert when it is one. */
+		waitlistEntryId: uuid().references(() => waitlistEntries.id, { onDelete: "cascade" }),
+		waitlistAlertId: uuid().references(() => waitlistAlerts.id, { onDelete: "cascade" }),
 		/** Revision of the appointment when the row was enqueued. */
 		appointmentRevision: integer(),
 		/** Statuses the appointment must still have when the email is sent. */
@@ -464,6 +613,12 @@ export const outbox = care.table(
 			.on(table.nextAttemptAt)
 			.where(sql`${table.status} in ('pending', 'sending')`),
 		index("outbox_appointment_idx").on(table.appointmentId),
+		index("outbox_waitlist_entry_idx")
+			.on(table.waitlistEntryId)
+			.where(sql`${table.waitlistEntryId} is not null`),
+		index("outbox_waitlist_alert_idx")
+			.on(table.waitlistAlertId)
+			.where(sql`${table.waitlistAlertId} is not null`),
 		check(
 			"outbox_status_check",
 			sql`${table.status} in ('pending', 'sending', 'sent', 'skipped', 'dead')`,

@@ -5,7 +5,13 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTRPC, useTRPCClient } from "~/trpc/client";
-import { type BookingResult, type BookingState, EMPTY_DETAILS, type Step } from "./booking-state";
+import {
+	type BookingResult,
+	type BookingState,
+	EMPTY_DETAILS,
+	EMPTY_WAITLIST,
+	type Step,
+} from "./booking-state";
 import { type BookingCalendar, type BookingType, homeCommune } from "./booking-types";
 import { CodeStep } from "./code-step";
 import { DetailsStep } from "./details-step";
@@ -13,6 +19,7 @@ import { DoneStep, TakenStep } from "./outcome-steps";
 import type { BookingPreselection } from "./preselection";
 import { ReasonStep } from "./reason-step";
 import { SlotStep } from "./slot-step";
+import { WaitlistCodeStep, WaitlistDoneStep, WaitlistStep } from "./waitlist-steps";
 
 const initialState: BookingState = {
 	step: "reason",
@@ -25,6 +32,8 @@ const initialState: BookingState = {
 	result: null,
 	alternatives: [],
 	notice: null,
+	waitlist: EMPTY_WAITLIST,
+	waitlistRequest: null,
 };
 
 export interface BookingPanelProps {
@@ -103,7 +112,8 @@ export function BookingPanel({
 					}
 				: current,
 		);
-		if (atSite) setPreselectSlotMs(preselect.slotMs);
+		// A home visit's time waits until its commune is chosen; another reason drops it (below).
+		setPreselectSlotMs(reason ? preselect.slotMs : null);
 	}, [preselect, options.data]);
 
 	// One calendar with one reason: nothing to choose, start at the time.
@@ -148,6 +158,9 @@ export function BookingPanel({
 		code: t("steps.code"),
 		done: t("steps.done"),
 		taken: t("steps.slot"),
+		waitlist: t("waitlist.heading"),
+		waitlistCode: t("steps.code"),
+		waitlistDone: t("steps.done"),
 	};
 
 	const releaseHold = () => {
@@ -164,7 +177,7 @@ export function BookingPanel({
 	};
 
 	const close = (open: boolean) => {
-		if (!open && state.step === "done") {
+		if (!open && (state.step === "done" || state.step === "waitlistDone")) {
 			setState(initialState);
 		}
 		onOpenChange(open);
@@ -215,6 +228,18 @@ export function BookingPanel({
 				onChange={(slotMs) => update({ slotMs })}
 				onBack={onlyChoice ? null : () => update({ step: "reason" })}
 				onSubmit={() => update({ step: "details", notice: null })}
+				onWaitlist={
+					calendar.waitlist
+						? () =>
+								update({
+									step: "waitlist",
+									waitlist: {
+										...state.waitlist,
+										email: state.waitlist.email || state.details.email,
+									},
+								})
+						: null
+				}
 			/>
 		);
 	} else if (state.step === "details" && calendar && type && state.slotMs !== null) {
@@ -276,6 +301,30 @@ export function BookingPanel({
 				onClose={() => close(false)}
 			/>
 		);
+	} else if (state.step === "waitlist" && calendar && type) {
+		body = (
+			<WaitlistStep
+				calendar={calendar}
+				type={type}
+				details={state.waitlist}
+				onDetails={(waitlist) => update({ waitlist })}
+				onBack={() => update({ step: "slot" })}
+				onJoined={(waitlistRequest) => update({ waitlistRequest, step: "waitlistCode" })}
+			/>
+		);
+	} else if (state.step === "waitlistCode" && state.waitlistRequest) {
+		const request = state.waitlistRequest;
+		body = (
+			<WaitlistCodeStep
+				email={state.waitlist.email}
+				request={request}
+				onResent={(sentAt) => update({ waitlistRequest: { ...request, sentAt } })}
+				onBack={() => update({ step: "waitlist", waitlistRequest: null })}
+				onDone={() => update({ step: "waitlistDone", waitlistRequest: null })}
+			/>
+		);
+	} else if (state.step === "waitlistDone") {
+		body = <WaitlistDoneStep details={state.waitlist} onClose={() => close(false)} />;
 	} else {
 		body = <SkeletonText lines={5} label={t("loading")} />;
 	}
@@ -325,6 +374,9 @@ function StepHeading({
 		code: t("code.heading"),
 		taken: t("taken.title"),
 		done: result?.status === "pending" ? t("done.pendingTitle") : t("done.confirmedTitle"),
+		waitlist: t("waitlist.heading"),
+		waitlistCode: t("code.heading"),
+		waitlistDone: t("waitlist.doneTitle"),
 	};
 	return (
 		<h3 ref={ref} tabIndex={-1} className="type-title text-ink outline-none">

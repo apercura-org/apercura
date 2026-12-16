@@ -81,6 +81,7 @@ x-app-env: &app-env
   PUBLIC_HDS_HOST: ${PUBLIC_HDS_HOST:-}
   FEATURE_BOOKING: ${FEATURE_BOOKING:-false}
   FEATURE_LOCUM: ${FEATURE_LOCUM:-false}
+  FEATURE_WAITLIST: ${FEATURE_WAITLIST:-false}
   FEATURE_CLAIM_DOCUMENTS: ${FEATURE_CLAIM_DOCUMENTS:-true}
   # Notifications of the practitioner space; the VAPID variables (all three or none) add Web Push.
   FEATURE_NOTIFICATIONS: ${FEATURE_NOTIFICATIONS:-false}

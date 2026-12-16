@@ -23,11 +23,13 @@ import type { Locale } from "~/i18n/locales";
 import { hashOpaqueToken, newOpaqueToken } from "~/server/phi";
 import { siteAddressLine } from "~/server/queries/site-address";
 import { findCalendar } from "./availability";
+import { waitlistEnabled } from "./config";
 import { BookingError, isUniqueViolation } from "./errors";
 import { agendaRequirements } from "./gate";
 import { areaCommunes, assertKnownCommunes, communesAround } from "./home-visit";
 import { refreshNextFreeFor } from "./next-free";
 import type { BookingRuntime } from "./runtime";
+import { closeWaitlist } from "./waitlist/lifecycle";
 
 /*
  * Calendar settings for owners (`calendar.*`): calendars per site (time zone
@@ -48,9 +50,15 @@ export interface CalendarSettingsInput {
 	retentionDays?: number | undefined;
 	publicInstructions?: string | null | undefined;
 	icsFullNames?: boolean | undefined;
+	/** "Offer the waiting list". */
+	waitlistEnabled?: boolean | undefined;
 }
 
 function settingsPatch(input: CalendarSettingsInput) {
+	// Without the feature the switch is not shown; it can still be turned off.
+	if (input.waitlistEnabled && !waitlistEnabled()) {
+		throw new BookingError("NOT_FOUND");
+	}
 	return Object.fromEntries(Object.entries(input).filter(([, value]) => value !== undefined));
 }
 
@@ -227,7 +235,12 @@ export async function updateCalendar(
 	const calendar = await findCalendar(rt.db, calendarId, { organizationId });
 	const patch = settingsPatch(settings);
 	if (Object.keys(patch).length > 0) {
-		await rt.db.update(calendars).set(patch).where(eq(calendars.id, calendar.id));
+		await rt.db.transaction(async (tx) => {
+			await tx.update(calendars).set(patch).where(eq(calendars.id, calendar.id));
+			if (settings.waitlistEnabled === false) {
+				await closeWaitlist(tx, { calendarId: calendar.id }, rt.nowMs());
+			}
+		});
 	}
 	await refreshNextFreeFor(rt, calendar.practitionerId);
 	return findCalendar(rt.db, calendarId, { organizationId });
@@ -634,6 +647,8 @@ export async function agendaOverview(
 		calendars: calendarList,
 		presets,
 		requirements,
+		/** Whether calendars have the switch "Offer the waiting list" (FEATURE_WAITLIST). */
+		waitlistOffered: waitlistEnabled(),
 	};
 }
 

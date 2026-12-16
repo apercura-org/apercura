@@ -1,13 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { signRevalidation } from "@apercura/core/revalidation";
-import {
-	type APIRequestContext,
-	type BrowserContext,
-	expect,
-	type Page,
-	test,
-} from "@playwright/test";
-import { E2E_BOOKING_ENV } from "./booking-env";
+import { type BrowserContext, expect, type Page, test } from "@playwright/test";
 import { capture, ownClientAddress } from "./booking-helpers";
 import { waitForEmail } from "./mailpit";
 import {
@@ -18,6 +10,7 @@ import {
 	resetPractitioner,
 	testDb,
 } from "./pro";
+import { revalidate } from "./revalidate";
 
 /*
  * The owner experience (issue #92) on the synthetic fixtures: the "Is this you?" block, the
@@ -40,20 +33,6 @@ let owner: { context: BrowserContext; page: Page; account: ProAccount } | undefi
 let ownedId = 0;
 /** The professional email of the contact request sent by the second test. */
 let contactEmail = "";
-
-async function revalidate(request: APIRequestContext, tags: string[]) {
-	const body = JSON.stringify({ tags });
-	const timestamp = Math.floor(Date.now() / 1000);
-	const response = await request.post("/api/revalidate", {
-		data: body,
-		headers: {
-			"content-type": "application/json",
-			"x-apercura-timestamp": String(timestamp),
-			"x-apercura-signature": signRevalidation(E2E_BOOKING_ENV.REVALIDATE_SECRET, timestamp, body),
-		},
-	});
-	expect(response.ok()).toBe(true);
-}
 
 test.afterAll(async () => {
 	await owner?.context.close();

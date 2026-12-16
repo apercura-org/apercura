@@ -54,6 +54,7 @@ export const APP_SEGMENTS = [
 	"invitation",
 	"jobs",
 	"journal",
+	"liste-attente",
 	"mcp",
 	"media",
 	"mentions-legales",
@@ -106,6 +107,8 @@ export const APP_SEGMENTS = [
 	"verification",
 	"verification-email",
 	"widget",
+	"waitlist",
+	"withdraw",
 	"_ui",
 ] as const;
 

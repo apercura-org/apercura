@@ -32,7 +32,13 @@ import {
 	wrapDek,
 } from "@apercura/core/crypto";
 import type { Database } from "@apercura/db";
-import { appointments, auditEvents, organizationKeys, otpChallenges } from "@apercura/db/schema";
+import {
+	appointments,
+	auditEvents,
+	organizationKeys,
+	otpChallenges,
+	waitlistEntries,
+} from "@apercura/db/schema";
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import type { Executor } from "~/server/db-executor";
 import { dataKeyCache, keyring, manageTokenMac, organizationIndexKey } from "./keys";
@@ -293,6 +299,52 @@ export async function readAppointmentPatients(
 }
 
 // ---------------------------------------------------------------------------
+// Waiting list
+// ---------------------------------------------------------------------------
+
+/** Encrypts the address of a waiting-list entry (AAD `waitlist_entries.email_enc.<id>`). */
+export async function sealWaitlistEmail(
+	db: Executor,
+	organizationId: string,
+	entryId: string,
+	email: string,
+): Promise<string> {
+	const dek = await activeDataKey(db, organizationId);
+	return encryptField(email, dek, fieldAad("waitlist_entries", "email_enc", entryId));
+}
+
+/** Decrypts the address of a waiting-list entry to write to it, with its audit row. */
+export async function readWaitlistEmail(
+	db: Executor,
+	audit: AuditContext,
+	entryId: string,
+): Promise<string | null> {
+	return db.transaction(async (tx) => {
+		await writeAudit(tx, audit, {
+			action: "decrypt",
+			subjectTable: "waitlist_entries",
+			subjectIds: [entryId],
+			fields: ["email_enc"],
+		});
+		const [row] = await tx
+			.select({ emailEnc: waitlistEntries.emailEnc })
+			.from(waitlistEntries)
+			.where(
+				and(
+					eq(waitlistEntries.id, entryId),
+					eq(waitlistEntries.organizationId, audit.organizationId),
+				),
+			)
+			.limit(1);
+		if (!row) {
+			return null;
+		}
+		const keys = await dataKeys(tx, audit.organizationId);
+		return decryptField(row.emailEnc, keys, fieldAad("waitlist_entries", "email_enc", entryId));
+	});
+}
+
+// ---------------------------------------------------------------------------
 // Audit
 // ---------------------------------------------------------------------------
 
@@ -418,6 +470,14 @@ export function newManageNonce(): string {
  */
 export function manageTokenFor(appointmentId: string, nonce: string): string {
 	return manageTokenMac(`manage:v1:${appointmentId}:${nonce}`);
+}
+
+/**
+ * Signature of the link that takes an entry off the waiting list. Nothing is stored: the link
+ * names the entry, and only this server could have signed it.
+ */
+export function waitlistWithdrawalMac(entryId: string): string {
+	return manageTokenMac(`waitlist-withdraw:v1:${entryId}`);
 }
 
 export interface NewOtp {
