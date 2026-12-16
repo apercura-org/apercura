@@ -92,7 +92,7 @@ export const claimChecks = directory.table(
 		claimId: text()
 			.notNull()
 			.references(() => claims.id, { onDelete: "cascade" }),
-		/** `psc`, `registry_email`, `document` or `phone_callback`. */
+		/** `psc`, `registry_email`, `document`, `phone_callback` or `letter` (`claim_letters`). */
 		method: text().notNull(),
 		/** `pending`, `passed` or `failed`. */
 		status: text().notNull().default("pending"),
@@ -109,7 +109,7 @@ export const claimChecks = directory.table(
 		uniqueIndex("claim_checks_method_uq").on(table.claimId, table.method),
 		check(
 			"claim_checks_method_check",
-			sql`${table.method} in ('psc', 'registry_email', 'document', 'phone_callback')`,
+			sql`${table.method} in ('psc', 'registry_email', 'document', 'phone_callback', 'letter')`,
 		),
 		check("claim_checks_status_check", sql`${table.status} in ('pending', 'passed', 'failed')`),
 	],
@@ -312,7 +312,7 @@ export const adminAlerts = directory.table(
 	(table) => [
 		check(
 			"admin_alerts_kind_check",
-			sql`${table.kind} in ('claims', 'contact_requests', 'licences')`,
+			sql`${table.kind} in ('claims', 'contact_requests', 'licences', 'letters')`,
 		),
 	],
 );

@@ -61,6 +61,7 @@ const ETL_FORBIDDEN = [
 	"directory.claims",
 	"directory.claim_checks",
 	"directory.claim_documents",
+	"directory.claim_letters",
 	"directory.removal_requests",
 	"directory.reports",
 	"directory.practitioner_contact_requests",

@@ -483,6 +483,15 @@ const serverFields = z.object({
 		.default("false")
 		.transform((value) => value === "true" || value === "1"),
 	/**
+	 * Claiming a page with a code sent by post to the register's address, in France
+	 * (docs/claim-by-post.md). Off by default: the pages answer 404 and the procedures NOT_FOUND.
+	 * Needs ENCRYPTION_KEYS and BLIND_INDEX_KEY, and administrators who print and post the letters.
+	 */
+	FEATURE_CLAIM_BY_POST: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
 	 * Domain the sites are also served under, each on its own host: `sites.example.org` gives
 	 * `cabinet-exemple.sites.example.org`. Needs a wildcard DNS record and certificate
 	 * (docs/self-hosting.md), and never holds the app itself. Unset: by path only.

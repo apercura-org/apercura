@@ -1,4 +1,5 @@
 import "server-only";
+import { createHmac, hkdfSync } from "node:crypto";
 import {
 	type BlindIndexKind,
 	blindIndex,
@@ -103,6 +104,20 @@ export function contactFingerprint(value: string, kind: BlindIndexKind, list: st
 	if (!process.env.BLIND_INDEX_KEY) throw new Error("BLIND_INDEX_KEY is not configured");
 	const master = decodeKey(process.env.BLIND_INDEX_KEY, "BLIND_INDEX_KEY");
 	return blindIndex(value, deriveBlindIndexKey(master, `platform:${list}`), kind);
+}
+
+/**
+ * Fingerprint of a secret short enough to be guessed (the code of a letter): HMAC-SHA256 bound to
+ * its table, column and row, so that the database alone does not tell which one it is. Its key
+ * comes from BLIND_INDEX_KEY, by HKDF with a salt of its own: unlike the master keys that one never
+ * rotates, and a fingerprint cannot be made again without its secret.
+ */
+export function macText(text: string, table: string, column: string, rowId: string): string {
+	const master = decodeKey(process.env.BLIND_INDEX_KEY ?? "", "BLIND_INDEX_KEY");
+	const key = hkdfSync("sha256", master, "apercura.platform-mac", "platform-mac:v1", 32);
+	return createHmac("sha256", Buffer.from(key))
+		.update(`${aadOf(table, column, rowId)}:${text}`, "utf8")
+		.digest("base64url");
 }
 
 /** For tests: forget the parsed keyring. */

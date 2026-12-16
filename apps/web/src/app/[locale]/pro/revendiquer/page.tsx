@@ -17,6 +17,7 @@ import { displayId } from "~/lib/practitioner-key";
 import { parsePractitionerRef, practitionerRefOf } from "~/lib/practitioner-ref";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { requireProAccess } from "~/server/auth/guard";
+import { claimLettersEnabled } from "~/server/claims/letters/config";
 import { claimDocumentsEnabled, pscConfigured } from "~/server/features";
 import { getProContext } from "~/server/pro-context";
 import { structuresOffered } from "~/server/structures/config";
@@ -65,10 +66,11 @@ async function Start({ locale, rpps }: { locale: Locale; rpps: string | null }) 
 				(page) => page.practitionerId === practitioner.id,
 			)
 		: false;
-	const methods = (["psc", "registry_email", "document"] as const).filter(
+	const methods = (["psc", "registry_email", "letter", "document"] as const).filter(
 		(method) =>
 			policy.methods.includes(method) &&
 			(method !== "psc" || pscConfigured()) &&
+			(method !== "letter" || claimLettersEnabled()) &&
 			(method !== "document" || claimDocumentsEnabled()),
 	);
 

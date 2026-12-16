@@ -3722,6 +3722,7 @@
 				"structures": "Strutture",
 				"adminLicences": "Licenze da studente",
 				"adminFigures": "Cifre",
+				"adminLetters": "Lettere",
 				"adminApi": "Accesso all’API",
 				"adminOptouts": "Opposizioni commerciali",
 				"messages": "Messaggi"
@@ -4002,6 +4003,55 @@
 			],
 			"action": "Aprire le licenze"
 		},
+		"claimLetterSent": {
+			"subject": "La sua lettera è in viaggio",
+			"title": "La sua lettera è in viaggio",
+			"body": [
+				"Gentile {name},",
+				"la lettera con il codice per la pagina di {page} è stata spedita all’indirizzo che figura nel registro nazionale.",
+				"Quando arriva, apra la sua rivendicazione e inserisca il codice. È valido fino al {until}."
+			],
+			"action": "Aprire la mia rivendicazione"
+		},
+		"claimLetterReminder": {
+			"subject": "Il codice della sua lettera scade il {until}",
+			"title": "Il codice della sua lettera scade il {until}",
+			"body": [
+				"Gentile {name},",
+				"il codice inviato per posta per la pagina di {page} non è ancora stato usato. È valido fino al {until}.",
+				"Se la lettera non è arrivata, potrà richiederne un’altra alla scadenza del codice, o usare un’altra prova."
+			],
+			"action": "Aprire la mia rivendicazione"
+		},
+		"claimLetterReturned": {
+			"subject": "La sua lettera è tornata indietro",
+			"title": "La sua lettera è tornata indietro",
+			"body": [
+				"Gentile {name},",
+				"la posta ha restituito la lettera spedita per la pagina di {page}: il suo codice non è più valido.",
+				"Verifichi l’indirizzo presso il registro nazionale o usi un’altra prova."
+			],
+			"action": "Aprire la mia rivendicazione"
+		},
+		"claimLetterCancelled": {
+			"subject": "La sua lettera è stata annullata",
+			"title": "La sua lettera è stata annullata",
+			"body": [
+				"Gentile {name},",
+				"la lettera richiesta per rivendicare la pagina di {page} è stata annullata: il suo codice non funziona. La pagina della rivendicazione indica il motivo.",
+				"La rivendicazione resta aperta: può usare un’altra prova."
+			],
+			"action": "Aprire la mia rivendicazione"
+		},
+		"adminLetters": {
+			"subject": "{count, plural, one {# lettera da spedire} many {# lettere da spedire} other {# lettere da spedire}}",
+			"title": "{count, plural, one {Una lettera da stampare e spedire} many {# lettere da stampare e spedire} other {# lettere da stampare e spedire}}",
+			"body": [
+				"{count, plural, one {È stata richiesta una lettera} many {Sono state richieste # lettere} other {Sono state richieste # lettere}} dall’ultimo avviso.",
+				"Il file da stampare è nell’area professionisti, dietro il suo secondo fattore."
+			],
+			"action": "Aprire le lettere"
+		},
 		"billingCapReached": {
 			"subject": "Ha raggiunto il suo limite di spesa",
 			"title": "Ha raggiunto il suo limite di spesa",
@@ -4139,6 +4189,11 @@
 				"codeLabel": "Codice da leggere ad alta voce",
 				"codeHint": "Lo tenga sullo schermo o lo annoti: per la sua sicurezza lo mostriamo solo adesso.",
 				"done": "La richiamata telefonica ha confermato la rivendicazione."
+			},
+			"letter": {
+				"title": "Un codice inviato per posta",
+				"short": "Lettera",
+				"summary": "Scriviamo all’indirizzo dello studio che figura nel registro nazionale, con un codice da inserire nel suo spazio. Calcoli qualche giorno per la consegna; la prenotazione apre 7 giorni dopo la convalida del codice."
 			}
 		},
 		"check": {
@@ -4291,11 +4346,14 @@
 			"invalidFiness": "Questo numero FINESS non è valido: ha 9 caratteri.",
 			"howHeading": "Come verifichiamo che lei sia responsabile",
 			"documentSummary": "Un documento che la indica come responsabile, o la delega di quella persona, poi una chiamata al numero della struttura nel registro. Esaminato entro 48 ore, nei giorni lavorativi.",
+			"letterSummary": "Al posto della chiamata, un codice spedito per posta all’indirizzo della struttura nel registro, da inserire nel suo spazio. Il documento resta necessario, e decide un amministratore.",
 			"workspaceLead": "Dimostri di essere responsabile di questa struttura con un documento e una chiamata.",
+			"workspaceLeadByPost": "Dimostri di essere responsabile di questa struttura con un documento, e una chiamata o un codice spedito per posta.",
 			"documentLead": "Invii un documento che la indica come responsabile della struttura (il suo statuto, per esempio) o una delega firmata da quella persona. Viene cifrato prima di essere archiviato ed eliminato 30 giorni dopo la decisione.",
 			"phoneLead": "Durante l’esame, una persona del nostro team chiama la struttura al {phone}, il numero del registro (mai un numero che ci dà lei). Chi risponde legge il codice mostrato qui.",
 			"phoneHint": "Lo mostri quando è sul posto, o lo dia a chi risponde al telefono. Chiederne uno nuovo annulla il precedente.",
 			"reviewLead": "Un amministratore verifica il suo documento e chiama la struttura. Riceve la risposta via e-mail entro 48 ore, nei giorni lavorativi.",
+			"reviewLeadByPost": "Il codice della lettera sostituisce la chiamata: un amministratore verifica il suo documento e decide. Riceve la risposta via e-mail entro 48 ore, nei giorni lavorativi.",
 			"reviewBody": "Tenga a portata di mano il suo codice: chiamiamo la struttura al numero del registro.",
 			"contestReview": "Questa pagina ha già un titolare verificato: decide un amministratore, con il suo documento e la chiamata alla struttura.",
 			"continue": "Aprire la struttura"
@@ -4825,6 +4883,7 @@
 			"approve": "Approvare la rivendicazione",
 			"reject": "Respingere la rivendicazione",
 			"notApprovable": "L’approvazione richiede Pro Santé Connect, l’e-mail del registro, oppure un documento e una richiamata telefonica riuscita (Pro Santé Connect in caso di contestazione contro un titolare verificato con esso).",
+			"notApprovableStructure": "L’approvazione richiede un documento, e una richiamata telefonica riuscita o il codice di una lettera.",
 			"reasonRequired": "Motivo (inviato al richiedente)",
 			"reasonOptional": "Nota (facoltativa)",
 			"reasonHint": "Indichi con parole semplici che cosa manca o è sbagliato.",
@@ -19422,6 +19481,89 @@
 			"body": "Si risponde e si pubblica da una pagina verificata di una di queste cinque professioni. È gratuito, e l’indirizzo e-mail dello studio è dato solo dopo che ha accettato il contatto.",
 			"claim": "Trovare e rivendicare la sua pagina",
 			"open": "La sua pagina è già verificata: aprire gli annunci"
+		}
+	},
+	"ClaimLetter": {
+		"claimant": {
+			"metaTitle": "Codice ricevuto per posta · Apercura",
+			"title": "Un codice inviato per posta",
+			"lead": "Inviamo una lettera all’indirizzo che il registro nazionale indica per questa pagina. Il codice che contiene conferma la rivendicazione.",
+			"structureLead": "Inviamo una lettera all’indirizzo che il registro nazionale indica per questa struttura. Il codice che contiene sostituisce la chiamata; il suo documento resta necessario, e decide un amministratore.",
+			"done": "Il codice della lettera ha confermato la rivendicazione.",
+			"structureDone": "Il codice è corretto: non serve alcuna chiamata. Aggiunga il suo documento se non l’ha ancora fatto, poi invii la rivendicazione per l’esame.",
+			"addressLabel": "Indirizzo della lettera",
+			"addressHint": "Questo indirizzo proviene dal registro nazionale e non può essere modificato qui. Se non è aggiornato, faccia prima correggere il registro o usi un’altra prova.",
+			"request": "Richiedere la lettera",
+			"requestAgain": "Richiedere una nuova lettera",
+			"requestHint": "La lettera viene stampata e spedita da una persona. Riporta il suo nome, perché chi la apre sappia chi l’ha richiesta.",
+			"giveUp": "Rinunciare a questa lettera",
+			"pending": "Attendere",
+			"state": {
+				"requested": "Lettera richiesta il {date}. Sarà stampata e spedita.",
+				"sent": "Lettera spedita il {sent}. Il suo codice è valido fino al {until}.",
+				"returned": "La posta ha restituito la lettera: nessuno è stato trovato a questo indirizzo.",
+				"expired": "Il codice dell’ultima lettera è scaduto.",
+				"failed": "Troppi codici errati: l’ultima lettera non è più valida.",
+				"cancelled": {
+					"claimant": "Ha rinunciato all’ultima lettera.",
+					"admin": "Non abbiamo potuto spedire questa lettera.",
+					"address_changed": "L’indirizzo è cambiato nel registro dopo la richiesta della lettera: il suo codice non è più valido.",
+					"claim_closed": "L’ultima lettera è stata annullata con la sua rivendicazione."
+				}
+			},
+			"code": {
+				"label": "Codice della lettera",
+				"hint": "8 caratteri, con o senza trattino. {count, plural, one {Resta # tentativo} many {Restano # tentativi} other {Restano # tentativi}}.",
+				"submit": "Convalidare il codice"
+			},
+			"errors": {
+				"generic": "Si è verificato un errore. Riprovi tra un momento.",
+				"MALFORMED": "Il codice ha 8 caratteri, lettere e cifre. Lo controlli sulla lettera.",
+				"INVALID_CODE": "Non è il codice della lettera. Controlli ogni carattere.",
+				"LETTER_PENDING": "Una lettera è già in corso per questa pagina.",
+				"LETTER_LIMIT": "Sono state spedite troppe lettere negli ultimi dodici mesi. Usi un’altra prova.",
+				"METHOD_UNAVAILABLE": "Questa prova non è disponibile per questa pagina.",
+				"NOT_OPEN": "Questa rivendicazione è chiusa: non può più cambiare.",
+				"FROZEN": "Questo account è congelato e non può rivendicare una pagina.",
+				"TOO_MANY": "Troppi tentativi. Riprovi più tardi."
+			}
+		},
+		"admin": {
+			"metaTitle": "Lettere · Amministrazione · Apercura",
+			"title": "Lettere",
+			"lead": "Le lettere che portano il codice di una rivendicazione, da stampare, spedire e seguire.",
+			"failed": "L’operazione non è riuscita. Riprovi.",
+			"steps": {
+				"print": "Scarichi il file del giorno e lo stampi solo fronte: un foglio per lettera. Legga prima i nomi: qualcuno li ha digitati.",
+				"post": "Pieghi ogni foglio in tre, lo metta in una busta con finestra, lo spedisca e lo segni come spedito.",
+				"returned": "Quando la posta restituisce una busta, segni la sua lettera come restituita. Il riferimento è stampato sulla lettera."
+			},
+			"auditNote": "Il file contiene i codici. Il download è annotato nel registro di controllo, con il suo account e l’ora. Lo elimini dopo aver stampato le lettere.",
+			"empty": {
+				"title": "Nessuna lettera da stampare",
+				"body": "Le lettere richieste appaiono qui."
+			},
+			"dayHeading": "{day}: {count, plural, one {# lettera da spedire} many {# lettere da spedire} other {# lettere da spedire}}",
+			"sentHeading": "{count, plural, one {# lettera in corso} many {# lettere in corso} other {# lettere in corso}}",
+			"print": "{count, plural, one {Scaricare la lettera (PDF)} many {Scaricare le # lettere (PDF)} other {Scaricare le # lettere (PDF)}}",
+			"markAllSent": "{count, plural, one {Segnare la lettera stampata come spedita} many {Segnare le # lettere stampate come spedite} other {Segnare le # lettere stampate come spedite}}",
+			"markSent": "Segnare come spedita",
+			"markReturned": "Segnare come restituita",
+			"cancel": "Annullare",
+			"reference": "Riferimento {reference}",
+			"own": "La sua richiesta: se ne occupa un altro amministratore.",
+			"columns": {
+				"address": "Indirizzo",
+				"claimant": "Richiesta da",
+				"state": "Stato",
+				"actions": "Azioni"
+			},
+			"state": {
+				"waiting": "Da stampare",
+				"printed": "Stampata il {date}, non ancora spedita",
+				"sent": "Spedita il {date}",
+				"until": "Codice valido fino al {date}"
+			}
 		}
 	},
 	"Territories": {

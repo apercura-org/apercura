@@ -25,7 +25,7 @@ export const instant = false;
 type Props = PageProps<"/[locale]/pro/admin/revendications/[id]">;
 
 const sectionHeading = "type-title text-ink";
-const METHODS = ["psc", "registry_email", "document", "phone_callback"] as const;
+const METHODS = ["psc", "registry_email", "letter", "document", "phone_callback"] as const;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const locale = resolveLocale((await params).locale);
@@ -239,7 +239,11 @@ async function Detail({ locale, id }: { locale: Locale; id: string }) {
 						<p className="max-w-[60ch] text-body text-ink">{t("claim.decisionLead")}</p>
 					</div>
 					<div className="md:col-span-7">
-						<ClaimDecision claimId={claim.id} approvable={detail.approvable} />
+						<ClaimDecision
+							claimId={claim.id}
+							approvable={detail.approvable}
+							isStructure={practitioner.idScheme === FR_FINESS_SCHEME}
+						/>
 					</div>
 				</section>
 			) : (

@@ -64,6 +64,9 @@ import {
 import type { StorageDriver } from "../storage";
 import { structuresEnabled } from "../structures/config";
 import { deleteStructureLinks } from "../structures/lifecycle";
+import { letterAddress } from "./letters/address";
+import { claimLettersEnabled } from "./letters/config";
+import { endLettersOfClaim } from "./letters/lifecycle";
 
 export type Tx = Parameters<Parameters<Database["transaction"]>[0]>[0];
 type Db = Database | Tx;
@@ -85,7 +88,11 @@ export class ClaimError extends Error {
 			| "NOT_APPROVABLE"
 			| "BAD_DOCUMENT"
 			| "PSC_MISMATCH"
-			| "PSC_MISSING",
+			| "PSC_MISSING"
+			// A code sent by post (./letters).
+			| "LETTER_PENDING"
+			| "LETTER_LIMIT"
+			| "ADDRESS_CHANGED",
 	) {
 		super(code);
 		this.name = "ClaimError";
@@ -176,7 +183,14 @@ const pageName = (page: { firstName: string; lastName: string }) =>
  */
 export async function claimSubject(
 	db: Db,
-	practitioner: { id: number; country: string; idScheme: string; nationalId: string },
+	practitioner: {
+		id: number;
+		country: string;
+		idScheme: string;
+		nationalId: string;
+		firstName: string;
+		lastName: string;
+	},
 ) {
 	const rows = [
 		...(await db.execute<SubjectSite>(sql`
@@ -197,6 +211,10 @@ export async function claimSubject(
 		page: { country: practitioner.country, idScheme: practitioner.idScheme },
 		rpps: practitioner.nationalId,
 		activities: rows,
+		hasPostalAddress:
+			claimLettersEnabled() &&
+			claimPolicyOfPage(practitioner).methods.includes("letter") &&
+			(await letterAddress(db, practitioner)) !== null,
 	};
 	return { subject, sites: rows };
 }
@@ -250,7 +268,7 @@ async function loadClaim(db: Db, claimId: string) {
 }
 
 /** The caller's own claim, or NOT_FOUND (same answer for someone else's). */
-async function ownClaim(db: Db, claimId: string, userId: string) {
+export async function ownClaim(db: Db, claimId: string, userId: string) {
 	const claim = await loadClaim(db, claimId);
 	if (!claim || claim.userId !== userId) throw new ClaimError("NOT_FOUND");
 	return claim;
@@ -313,7 +331,7 @@ export async function claimForClaimant(
 		registryPhones: registryPhones(subject).map(maskPhone),
 		checks: summary,
 		documents,
-		canSubmit: claim.status === "open" && canSubmitForReview(summary, claim.contest),
+		canSubmit: claim.status === "open" && canSubmitForReview(summary, claim.contest, practitioner),
 	};
 }
 
@@ -350,7 +368,7 @@ export async function claimsOfUser(db: Database, userId: string) {
 // Claimant actions
 // ---------------------------------------------------------------------------
 
-async function assertNotFrozen(db: Db, userId: string) {
+export async function assertNotFrozen(db: Db, userId: string) {
 	const [row] = await db.select({ frozenAt: user.frozenAt }).from(user).where(eq(user.id, userId));
 	if (row?.frozenAt) throw new ClaimError("FROZEN");
 }
@@ -401,7 +419,7 @@ export async function openClaim(
 	});
 }
 
-async function upsertCheck(
+export async function upsertCheck(
 	db: Db,
 	claimId: string,
 	method: VerificationMethodId,
@@ -423,7 +441,7 @@ function assertOffered(page: ClaimedPage, method: VerificationMethodId) {
 	}
 }
 
-function assertOpen(claim: { status: string }) {
+export function assertOpen(claim: { status: string }) {
 	if (claim.status !== "open" && claim.status !== "in_review") throw new ClaimError("NOT_OPEN");
 }
 
@@ -610,7 +628,11 @@ export async function submitClaim(db: Database, claimId: string, userId: string)
 		const claim = await ownClaim(tx, claimId, userId);
 		if (claim.status !== "open") throw new ClaimError("NOT_OPEN");
 		const summary = summarize(await checksOf(tx, claimId));
-		if (!canSubmitForReview(summary, claim.contest)) throw new ClaimError("NOT_SUBMITTABLE");
+		const [page] = await tx
+			.select({ country: practitioners.country, idScheme: practitioners.idScheme })
+			.from(practitioners)
+			.where(eq(practitioners.id, claim.practitionerId));
+		if (!canSubmitForReview(summary, claim.contest, page)) throw new ClaimError("NOT_SUBMITTABLE");
 		await tx
 			.update(claims)
 			.set({ status: "in_review", submittedAt: new Date() })
@@ -631,6 +653,7 @@ export async function withdrawClaim(db: Database, claimId: string, userId: strin
 		const decidedAt = new Date();
 		await tx.update(claims).set({ status: "withdrawn", decidedAt }).where(eq(claims.id, claimId));
 		await scheduleDocumentPurge(tx, claimId, decidedAt);
+		await endLettersOfClaim(tx, claimId, decidedAt);
 		await releasePending(tx, claim.practitionerId);
 	});
 }
@@ -669,7 +692,7 @@ export type ApprovalResult = {
 	supersededUserId: string | null;
 	/** Pages that printed a replacement that went with the account that lost: to expire. */
 	namedOn: number[];
-	via: "psc" | "registry_email" | "review";
+	via: "psc" | "registry_email" | "letter" | "review";
 };
 
 /**
@@ -716,11 +739,12 @@ async function approveInTx(
 	const name = pageName(practitioner);
 	const summary = summarize(await checksOf(tx, claimId));
 	const incumbent = await verifiedClaimOf(tx, practitioner.id);
+	let via: ApprovalResult["via"] = "review";
 	if (decidedBy === null) {
 		// Automatic decision: never a contest.
-		if (incumbent || assessClaim(summary, false, practitioner).kind !== "verified") {
-			throw new ClaimError("NOT_APPROVABLE");
-		}
+		const assessment = assessClaim(summary, false, practitioner);
+		if (incumbent || assessment.kind !== "verified") throw new ClaimError("NOT_APPROVABLE");
+		via = assessment.via;
 	} else if (
 		!canApprove(summary, incumbent ? { incumbentViaPsc: incumbent.viaPsc } : null, practitioner)
 	) {
@@ -802,6 +826,7 @@ async function approveInTx(
 		})
 		.where(eq(claims.id, claimId));
 	await scheduleDocumentPurge(tx, claimId, now);
+	await endLettersOfClaim(tx, claimId, now);
 	if (incumbent) await scheduleDocumentPurge(tx, incumbent.id, now);
 	// Other people's live claims on this page are contests from now on.
 	await tx
@@ -844,7 +869,7 @@ async function approveInTx(
 		isStructure,
 		supersededUserId,
 		namedOn,
-		via: decidedBy === null ? (viaPsc ? "psc" : "registry_email") : "review",
+		via,
 	};
 }
 
@@ -856,9 +881,10 @@ export async function freezeAccount(tx: Tx, userId: string, at = new Date()) {
 }
 
 /**
- * Verifies a claim automatically when its proofs allow it (Pro Santé Connect
- * or the registry email, outside a contest). In a contest the claim goes to
- * the administrators' queue instead. Returns the approval, if any.
+ * Verifies a claim automatically when its proofs allow it (Pro Santé Connect,
+ * the registry email or the code of a letter, outside a contest; never a structure's). In a
+ * practitioner's contest the claim goes to the administrators' queue instead. Returns the approval,
+ * if any.
  */
 export async function evaluateClaim(db: Database, claimId: string): Promise<ApprovalResult | null> {
 	return db.transaction(async (tx) => {
@@ -930,6 +956,7 @@ export async function rejectClaim(
 			.set({ status: "rejected", decidedAt: now, decidedBy: adminId, decisionReason: reason })
 			.where(eq(claims.id, claimId));
 		await scheduleDocumentPurge(tx, claimId, now);
+		await endLettersOfClaim(tx, claimId, now);
 		await releasePending(tx, claim.practitionerId);
 		const [practitioner] = await tx
 			.select({ firstName: practitioners.firstName, lastName: practitioners.lastName })

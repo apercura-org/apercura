@@ -13,6 +13,7 @@ import { getTaxonomyLabels } from "~/lib/labels";
 import { NO_INDEX, resolveLocale } from "~/lib/locale";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { requireProAccess } from "~/server/auth/guard";
+import { claimLettersEnabled } from "~/server/claims/letters/config";
 import { caller } from "~/trpc/server";
 
 export const instant = false;
@@ -43,6 +44,7 @@ async function Workspace({
 	const labels = await getTaxonomyLabels(locale);
 	const data = await caller.claims.get({ claimId: id }).catch(() => null);
 	if (!data) notFound();
+	const letter = claimLettersEnabled() ? await caller.claimLetters.get({ claimId: id }) : null;
 	const name = labels.personName({
 		...data.practitioner,
 		lastName: formatPersonName(data.practitioner.lastName, { familyName: true }),
@@ -55,11 +57,11 @@ async function Workspace({
 			title={t("workspace.title", { name })}
 			lead={
 				data.isStructure && data.claim.status === "open"
-					? t("structure.workspaceLead")
+					? t(letter?.address ? "structure.workspaceLeadByPost" : "structure.workspaceLead")
 					: t(`workspace.lead.${data.claim.status as "open"}`)
 			}
 		>
-			<ClaimWorkspace data={data} pscOutcome={psc} locale={locale} />
+			<ClaimWorkspace data={data} letter={letter} pscOutcome={psc} locale={locale} />
 		</ProShell>
 	);
 }

@@ -56,7 +56,12 @@ export interface PdfTable {
 export interface PdfWriter {
 	/** A title; kept on the page of what follows it. */
 	heading(text: string, level?: 1 | 2 | 3): void;
-	paragraph(text: string, options?: { strong?: boolean; muted?: boolean }): void;
+	paragraph(text: string, options?: { strong?: boolean; muted?: boolean; large?: boolean }): void;
+	/**
+	 * The addressee of a letter, one line each, where the window of a French envelope shows it once
+	 * the sheet is folded in three; what follows starts below. Near the top of a page only.
+	 */
+	postalAddress(lines: readonly string[]): void;
 	list(items: readonly string[], options?: { ordered?: boolean }): void;
 	/** Labels and their values, side by side. */
 	facts(facts: readonly PdfFact[]): void;
@@ -69,8 +74,15 @@ export interface PdfWriter {
 }
 
 const MARGIN = 56;
-const SIZE = { body: 10, 1: 18, 2: 12.5, 3: 10.5, footer: 8 } as const;
+const SIZE = { body: 10, large: 22, 1: 18, 2: 12.5, 3: 10.5, footer: 8 } as const;
 const GAP = { line: 3, block: 8, item: 4, cell: 5 } as const;
+/**
+ * The window of a French DL envelope (110 x 220 mm) is 35 x 100 mm, 20 mm from its right and bottom
+ * edges. A sheet folded in three slides by 11 mm in it: the window shows from 44 to 79 mm of the
+ * sheet, or from 55 to 90. An address centred on 67 mm is whole either way up to 24 mm high, and
+ * what follows, below 91 mm, never shows.
+ */
+const ADDRESS = { left: 297, top: 130, middle: 190, bottom: 260 } as const;
 const INK = "#1a1a1a";
 const MUTED = "#555555";
 const RULE = "#b3b3b3";
@@ -230,12 +242,26 @@ function writerOf(doc: Doc, root: Element): PdfWriter {
 			block(`H${level}`, text);
 			doc.y += level === 1 ? GAP.block : GAP.item;
 		},
-		paragraph(text, options = {}) {
-			style(options);
+		paragraph(text, { large = false, ...options } = {}) {
+			style({ ...options, ...(large ? { size: SIZE.large } : {}) });
 			// Two lines at least before the page ends: pdfkit carries the rest of the paragraph over.
 			room(Math.min(height(text, width), 2 * (SIZE.body + GAP.line)));
 			block("P", text);
 			doc.y += GAP.block;
+		},
+		postalAddress(lines) {
+			style({});
+			const inWidth = left + width - ADDRESS.left;
+			const tall = lines.reduce((sum, line) => sum + height(line, inWidth), 0);
+			doc.y = Math.max(doc.y, ADDRESS.top, ADDRESS.middle - tall / 2);
+			for (const line of lines) {
+				const top = doc.y;
+				const element = child(root, "P");
+				element.add(() => draw(line, ADDRESS.left, top, inWidth));
+				element.end();
+				doc.y = top + height(line, inWidth);
+			}
+			doc.y = Math.max(doc.y + GAP.block, ADDRESS.bottom);
 		},
 		list(items, { ordered = false } = {}) {
 			const list = child(root, "L");

@@ -56,7 +56,15 @@ export function PhoneCallback({
 }
 
 /** Approve (reason optional) or reject (reason required, sent to the claimant). */
-export function ClaimDecision({ claimId, approvable }: { claimId: string; approvable: boolean }) {
+export function ClaimDecision({
+	claimId,
+	approvable,
+	isStructure,
+}: {
+	claimId: string;
+	approvable: boolean;
+	isStructure: boolean;
+}) {
 	const t = useTranslations("Admin.claim");
 	const router = useRouter();
 	const trpc = useTRPC();
@@ -89,7 +97,11 @@ export function ClaimDecision({ claimId, approvable }: { claimId: string; approv
 				</Radio>
 				<Radio value="reject">{t("reject")}</Radio>
 			</RadioGroup>
-			{approvable ? null : <p className="text-meta text-ink-muted">{t("notApprovable")}</p>}
+			{approvable ? null : (
+				<p className="text-meta text-ink-muted">
+					{t(isStructure ? "notApprovableStructure" : "notApprovable")}
+				</p>
+			)}
 			<TextAreaField
 				label={decision === "reject" ? t("reasonRequired") : t("reasonOptional")}
 				description={decision === "reject" ? t("reasonHint") : undefined}

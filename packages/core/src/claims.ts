@@ -9,6 +9,8 @@
  *   on its own; booking opens 7 days later.
  * - Otherwise two methods are needed (a document reviewed by a person and a
  *   callback to the registry phone), and booking opens 7 days later.
+ * - A code sent by post to the address the register holds verifies a practitioner of France on its
+ *   own too (`claim-letter.ts`); booking opens 7 days later.
  * - A page that already has a verified owner is a contest: an administrator
  *   decides, and Pro Santé Connect wins against any other method.
  *
@@ -18,13 +20,18 @@
  * administrator, and nothing else.
  *
  * A structure of France (a health centre, a maison de santé) is claimed by a person in charge of it,
- * who proves that they act for it: a document and a callback to the register's phone, both
- * reviewed by an administrator (`claimPolicyOfPage`).
+ * who proves that they act for it: a document, and a callback to the register's phone or the code of
+ * a letter to its address, both reviewed by an administrator (`claimPolicyOfPage`).
  */
 import { FR_FINESS_SCHEME } from "./taxonomy/fr-establishments";
 import type { PracticeKind } from "./taxonomy/types";
 
-export type VerificationMethodId = "psc" | "registry_email" | "document" | "phone_callback";
+export type VerificationMethodId =
+	| "psc"
+	| "registry_email"
+	| "document"
+	| "phone_callback"
+	| "letter";
 
 export type CheckStatus = "pending" | "passed" | "failed";
 
@@ -51,6 +58,8 @@ export interface ClaimSubject {
 		/** `direct` or `switchboard`. */
 		phoneKind: string | null;
 	}[];
+	/** The register holds a whole postal address for the page (`postalLines`). */
+	hasPostalAddress?: boolean;
 }
 
 export interface MethodOptions {
@@ -58,15 +67,17 @@ export interface MethodOptions {
 	pscEnabled: boolean;
 	/** Document claims are enabled (FEATURE_CLAIM_DOCUMENTS). */
 	documentsEnabled: boolean;
+	/** Codes sent by post are enabled (FEATURE_CLAIM_BY_POST): off when absent. */
+	lettersEnabled?: boolean;
 }
 
 /**
  * One way to prove that the account holder is the practitioner. New countries
- * or methods (letter with a code, foreign e-ID) add an entry here.
+ * or methods (foreign e-ID) add an entry here.
  */
 export interface VerificationMethod {
 	id: VerificationMethodId;
-	/** Verifies a claim on its own, without an administrator. */
+	/** Verifies a practitioner's claim on its own, without an administrator. */
 	sufficient: boolean;
 	/** Opens booking at once (only an identity provider of the profession does). */
 	opensBookingAtOnce: boolean;
@@ -76,7 +87,7 @@ export interface VerificationMethod {
 }
 
 /** Kinds of practice whose registry email belongs to the practitioner's own structure. */
-const REGISTRY_EMAIL_KINDS: readonly string[] = ["office", "health_center"];
+export const REGISTRY_EMAIL_KINDS: readonly string[] = ["office", "health_center"];
 
 /** `local@domain.tld` without spaces — checked by splitting, in linear time. */
 function isPlainEmail(email: string): boolean {
@@ -139,23 +150,39 @@ export const VERIFICATION_METHODS: Readonly<Record<VerificationMethodId, Verific
 		isAvailable: (subject, options) =>
 			options.documentsEnabled && registryPhones(subject).length > 0,
 	},
+	letter: {
+		id: "letter",
+		sufficient: true,
+		opensBookingAtOnce: false,
+		runBy: "claimant",
+		isAvailable: (subject, options) =>
+			options.lettersEnabled === true && subject.hasPostalAddress === true,
+	},
 };
+
+type StrongMethod = "psc" | "registry_email" | "letter";
 
 /** How a market's practitioners claim their page. */
 export interface ClaimPolicy {
 	/** Methods the market offers, in the order the claim page lists them. */
 	readonly methods: readonly VerificationMethodId[];
+	/** Methods that verify a claim on their own outside a contest, strongest first. */
+	readonly verifiedBy: readonly StrongMethod[];
 	/**
 	 * Proofs an administrator needs to approve a claim without a method that
-	 * verifies on its own.
+	 * verifies on its own: one of each group.
 	 */
-	readonly reviewRequires: readonly ("document" | "phone_callback")[];
+	readonly reviewRequires: readonly (readonly VerificationMethodId[])[];
 }
 
-/** France: Pro Santé Connect, the registry email, or a document and a callback to the registry phone. */
+/**
+ * France: Pro Santé Connect, the registry email, a code sent by post, or a document and a callback
+ * to the registry phone.
+ */
 const FRANCE_POLICY: ClaimPolicy = {
-	methods: ["psc", "registry_email", "document", "phone_callback"],
-	reviewRequires: ["document", "phone_callback"],
+	methods: ["psc", "registry_email", "letter", "document", "phone_callback"],
+	verifiedBy: ["psc", "registry_email", "letter"],
+	reviewRequires: [["document"], ["phone_callback"]],
 };
 
 /**
@@ -165,16 +192,20 @@ const FRANCE_POLICY: ClaimPolicy = {
  */
 const DOCUMENT_REVIEW_POLICY: ClaimPolicy = {
 	methods: ["document"],
-	reviewRequires: ["document"],
+	verifiedBy: [],
+	reviewRequires: [["document"]],
 };
 
 /**
  * A structure of France: somebody in charge of it, never one person's professional identity (Pro
- * Santé Connect) nor whoever reads its shared mailbox. Both proofs, and always an administrator.
+ * Santé Connect) nor whoever reads its shared mailbox. A document says who may act for it; the call
+ * or the letter, that the place knows of the claim: neither says the other, and an administrator
+ * always decides.
  */
 const STRUCTURE_POLICY: ClaimPolicy = {
-	methods: ["document", "phone_callback"],
-	reviewRequires: ["document", "phone_callback"],
+	methods: ["document", "phone_callback", "letter"],
+	verifiedBy: [],
+	reviewRequires: [["document"], ["phone_callback", "letter"]],
 };
 
 export const CLAIM_POLICIES: Readonly<Record<string, ClaimPolicy>> = {
@@ -260,16 +291,16 @@ export const BOOKING_DELAY_DAYS = 7;
 /** How a claim's proofs stand. */
 export type ClaimAssessment =
 	/** Verified automatically, no administrator needed. */
-	| { kind: "verified"; via: "psc" | "registry_email" }
+	| { kind: "verified"; via: StrongMethod }
 	/** Enough proofs for an administrator to approve. */
 	| { kind: "reviewable" }
-	/** Not enough proofs yet. */
+	/** Not enough proofs yet: those that would help. */
 	| { kind: "incomplete"; missing: VerificationMethodId[] };
 
 /**
- * Assesses a claim from its checks. Pro Santé Connect or the registry email
- * verify on their own, except in a contest, which an administrator always
- * decides. Without them a document and the phone callback are both needed.
+ * Assesses a claim from its checks. Pro Santé Connect, the registry email or the code of a letter
+ * verify a practitioner's on their own, except in a contest, which an administrator always
+ * decides. Otherwise the policy's review proofs are all needed.
  */
 export function assessClaim(
 	checks: CheckSummary,
@@ -277,16 +308,12 @@ export function assessClaim(
 	page?: ClaimedPage,
 ): ClaimAssessment {
 	const policy = claimPolicyOfPage(page);
-	const offers = (id: VerificationMethodId) => policy.methods.includes(id);
-	const strong =
-		offers("psc") && passed(checks, "psc")
-			? "psc"
-			: offers("registry_email") && passed(checks, "registry_email")
-				? "registry_email"
-				: null;
+	const strong = policy.verifiedBy.find((id) => passed(checks, id));
 	if (strong && !contest) return { kind: "verified", via: strong };
 	if (strong) return { kind: "reviewable" };
-	const missing = policy.reviewRequires.filter((id) => !passed(checks, id));
+	const missing = policy.reviewRequires
+		.filter((group) => !group.some((id) => passed(checks, id)))
+		.flat();
 	return missing.length === 0 ? { kind: "reviewable" } : { kind: "incomplete", missing };
 }
 
@@ -295,8 +322,12 @@ export function assessClaim(
  * uploaded (the phone callback is run by the administrator during the review),
  * or a strong method passed in a contest.
  */
-export function canSubmitForReview(checks: CheckSummary, contest: boolean): boolean {
-	if (contest && (passed(checks, "psc") || passed(checks, "registry_email"))) return true;
+export function canSubmitForReview(
+	checks: CheckSummary,
+	contest: boolean,
+	page?: ClaimedPage,
+): boolean {
+	if (contest && claimPolicyOfPage(page).verifiedBy.some((id) => passed(checks, id))) return true;
 	return passed(checks, "document") || checks.document === "pending";
 }
 

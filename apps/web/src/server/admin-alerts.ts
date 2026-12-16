@@ -8,16 +8,16 @@ import { ADMIN_ALERT_INTERVAL, retentionMonths } from "./retention-config";
 
 /*
  * Alerts to the administrators when a queue gets new work: a claim sent for review, an "I am
- * this practitioner" contact request, a student's licence. Batched so they can never flood a
- * mailbox: at most one email per queue every ADMIN_ALERT_INTERVAL_MINUTES, counting what arrived
- * since the previous alert. The submission tries at once (the first one of a quiet period is alerted within
+ * this practitioner" contact request, a student's licence, a letter to post. Batched so they can
+ * never flood a mailbox: at most one email per queue every ADMIN_ALERT_INTERVAL_MINUTES, counting
+ * what arrived since the previous alert. The submission tries at once (the first one of a quiet period is alerted within
  * seconds); `jobs:tick admin-alerts` sends what arrived during the interval once it has passed.
  *
  * The email names no one: a count and a link to the queue, which sits behind the administrator's
  * second factor. Nothing is sent when no address is configured.
  */
 
-export const ADMIN_ALERT_KINDS = ["claims", "contact_requests", "licences"] as const;
+export const ADMIN_ALERT_KINDS = ["claims", "contact_requests", "licences", "letters"] as const;
 export type AdminAlertKind = (typeof ADMIN_ALERT_KINDS)[number];
 
 type Env = Record<string, string | undefined>;
@@ -71,12 +71,22 @@ const QUEUES = {
 		`,
 		path: "/pro/admin/licences",
 	},
+	letters: {
+		pending: (since: string | null) => sql`
+			SELECT count(*)::integer AS count, max(requested_at)::text AS latest
+			FROM directory.claim_letters
+			WHERE status = 'requested'
+				AND (${since}::timestamptz IS NULL OR requested_at > ${since}::timestamptz)
+		`,
+		path: "/pro/admin/courriers",
+	},
 } as const satisfies Record<AdminAlertKind, unknown>;
 
 const NOTICES = {
 	claims: "adminClaims",
 	contact_requests: "adminContactRequests",
 	licences: "adminLicences",
+	letters: "adminLetters",
 } as const satisfies Record<AdminAlertKind, string>;
 
 async function defaultSend(message: AdminAlertMessage) {

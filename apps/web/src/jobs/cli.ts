@@ -9,10 +9,10 @@
  *                                and expired rate-limit counters
  *   bun run jobs:tick outbox     one sub-job only (expire | waitlist | reminders | outbox |
  *                                notifications | closures | absences | new-patients |
- *                                new-patient-alerts | calendar-sync | next-free | purge | claim-documents |
- *                                landing-counts | requests | page-views | locum |
- *                                openings | messaging | pro-api | billing | admin-alerts |
- *                                rate-limits | audit-log)
+ *                                new-patient-alerts | calendar-sync | next-free | purge |
+ *                                claim-documents | claim-letters | landing-counts | requests |
+ *                                page-views | locum | openings | messaging | pro-api | billing |
+ *                                admin-alerts | rate-limits | audit-log)
  *   bun run jobs:tick sms        reminders by text message (FEATURE_SMS), part of every tick
  *   bun run jobs:tick rotate-keys after a master key rotation, never scheduled: moves every
  *                                key and platform ciphertext to ENCRYPTION_ACTIVE_KEY
@@ -41,6 +41,7 @@ const SUB_JOBS = [
 	"next-free",
 	"purge",
 	"claim-documents",
+	"claim-letters",
 	"landing-counts",
 	"closures",
 	"requests",
@@ -100,6 +101,7 @@ async function main() {
 				jobs.withAdvisoryLock(db, "jobs:next-free", () => jobs.refreshAllNextFree(db, now())),
 			purge: () => jobs.withAdvisoryLock(db, "jobs:purge", () => jobs.purge(db, now())),
 			"claim-documents": () => jobs.purgeClaimDocumentsJob(db, now()),
+			"claim-letters": () => jobs.claimLettersJob(db, now()),
 			"landing-counts": () => jobs.landingCountsJob(db),
 			closures: () => jobs.closuresJob(db, now()),
 			requests: () => jobs.requestsJob(db, now()),

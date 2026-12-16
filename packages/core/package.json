@@ -11,6 +11,7 @@
 		"./billing": "./src/billing/index.ts",
 		"./booking": "./src/booking/index.ts",
 		"./claims": "./src/claims.ts",
+		"./claim-letter": "./src/claim-letter.ts",
 		"./country": "./src/country/index.ts",
 		"./crypto": "./src/crypto/index.ts",
 		"./duty": "./src/duty/index.ts",

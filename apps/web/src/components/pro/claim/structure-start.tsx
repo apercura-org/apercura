@@ -16,8 +16,9 @@ const sectionHeading = "type-title text-ink";
 
 /**
  * `/pro/revendiquer?finess=…`: the claim of a health centre or a maison de santé by its person in
- * charge (FEATURE_STRUCTURES). One way only: a document, then a call to the register's number; a
- * structure without one is told so here, before anyone sends a document for nothing.
+ * charge (FEATURE_STRUCTURES). A document, then a call to the register's number or a code posted to
+ * its address (FEATURE_CLAIM_BY_POST); a structure with neither is told so here, before anyone sends
+ * a document for nothing.
  */
 export async function StructureStart({ locale, value }: { locale: Locale; value: string }) {
 	const finess = parseFinessRef(value);
@@ -117,6 +118,12 @@ export async function StructureStart({ locale, value }: { locale: Locale; value:
 					<p className="type-subtitle text-ink">{t("methods.document.title")}</p>
 					<p className="text-body text-ink">{t("structure.documentSummary")}</p>
 				</div>
+				{structure?.byPost ? (
+					<div className="flex flex-col gap-1">
+						<p className="type-subtitle text-ink">{t("methods.letter.title")}</p>
+						<p className="text-body text-ink">{t("structure.letterSummary")}</p>
+					</div>
+				) : null}
 				<p className="text-meta text-ink-muted">{t("start.factorNote")}</p>
 			</section>
 		</ProShell>

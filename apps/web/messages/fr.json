@@ -3722,6 +3722,7 @@
 				"structures": "Structures",
 				"adminLicences": "Licences d’étudiant",
 				"adminFigures": "Chiffres",
+				"adminLetters": "Courriers",
 				"adminApi": "Accès à l’API",
 				"adminOptouts": "Oppositions au démarchage",
 				"messages": "Messages"
@@ -4002,6 +4003,55 @@
 			],
 			"action": "Ouvrir les licences"
 		},
+		"claimLetterSent": {
+			"subject": "Votre courrier est parti",
+			"title": "Votre courrier est parti",
+			"body": [
+				"Bonjour {name},",
+				"Le courrier qui contient le code pour la page de {page} a été posté à l’adresse que le registre national indique.",
+				"À sa réception, ouvrez votre revendication et saisissez le code. Il est valable jusqu’au {until}."
+			],
+			"action": "Ouvrir ma revendication"
+		},
+		"claimLetterReminder": {
+			"subject": "Le code de votre courrier expire le {until}",
+			"title": "Le code de votre courrier expire le {until}",
+			"body": [
+				"Bonjour {name},",
+				"Le code envoyé par courrier pour la page de {page} n’a pas encore servi. Il est valable jusqu’au {until}.",
+				"Si le courrier n’est pas arrivé, vous pourrez en demander un autre une fois le code expiré, ou utiliser une autre preuve."
+			],
+			"action": "Ouvrir ma revendication"
+		},
+		"claimLetterReturned": {
+			"subject": "Votre courrier nous est revenu",
+			"title": "Votre courrier nous est revenu",
+			"body": [
+				"Bonjour {name},",
+				"La poste a retourné le courrier envoyé pour la page de {page} : son code n’est plus valable.",
+				"Vérifiez l’adresse auprès du registre national, ou utilisez une autre preuve."
+			],
+			"action": "Ouvrir ma revendication"
+		},
+		"claimLetterCancelled": {
+			"subject": "Votre courrier a été annulé",
+			"title": "Votre courrier a été annulé",
+			"body": [
+				"Bonjour {name},",
+				"Le courrier demandé pour revendiquer la page de {page} a été annulé : son code ne fonctionne pas. La page de votre revendication indique pourquoi.",
+				"La revendication reste ouverte : vous pouvez utiliser une autre preuve."
+			],
+			"action": "Ouvrir ma revendication"
+		},
+		"adminLetters": {
+			"subject": "{count, plural, one {# courrier à poster} many {# courriers à poster} other {# courriers à poster}}",
+			"title": "{count, plural, one {Un courrier à imprimer et à poster} many {# courriers à imprimer et à poster} other {# courriers à imprimer et à poster}}",
+			"body": [
+				"{count, plural, one {Un courrier a été demandé} many {# courriers ont été demandés} other {# courriers ont été demandés}} depuis la dernière alerte.",
+				"Le fichier à imprimer est dans l’espace praticien, derrière votre second facteur."
+			],
+			"action": "Ouvrir les courriers"
+		},
 		"billingCapReached": {
 			"subject": "Votre plafond de dépense est atteint",
 			"title": "Votre plafond de dépense est atteint",
@@ -4139,6 +4189,11 @@
 				"codeLabel": "Code à lire",
 				"codeHint": "Gardez-le à l’écran ou notez-le : pour votre sécurité, nous ne l’affichons que maintenant.",
 				"done": "Le rappel téléphonique a confirmé la revendication."
+			},
+			"letter": {
+				"title": "Un code envoyé par courrier",
+				"short": "Courrier",
+				"summary": "Nous écrivons à l’adresse du cabinet que publie le registre national, avec un code à saisir dans votre espace. Comptez quelques jours d’acheminement ; la réservation ouvre 7 jours après la validation du code."
 			}
 		},
 		"check": {
@@ -4291,11 +4346,14 @@
 			"invalidFiness": "Ce numéro FINESS n’est pas valide : il compte 9 caractères.",
 			"howHeading": "Comment nous vérifions que vous êtes responsable",
 			"documentSummary": "Un document qui vous désigne comme responsable, ou le mandat de cette personne, puis un appel au numéro de la structure dans le registre. Examiné sous 48 heures, jours ouvrés.",
+			"letterSummary": "À la place de l’appel, un code envoyé par courrier à l’adresse de la structure dans le registre, à saisir dans votre espace. Le document reste nécessaire, et un administrateur décide.",
 			"workspaceLead": "Prouvez que vous êtes responsable de cette structure avec un document et un appel.",
+			"workspaceLeadByPost": "Prouvez que vous êtes responsable de cette structure avec un document, et un appel ou un code envoyé par courrier.",
 			"documentLead": "Envoyez un document qui vous désigne comme responsable de la structure (ses statuts, par exemple), ou un mandat signé par cette personne. Il est chiffré avant d’être stocké, et supprimé 30 jours après la décision.",
 			"phoneLead": "Pendant l’examen, un membre de notre équipe appelle la structure au {phone}, le numéro du registre (jamais un numéro que vous nous donnez). La personne qui répond lit le code affiché ici.",
 			"phoneHint": "Affichez-le quand vous êtes sur place, ou donnez-le à la personne qui répond au téléphone. En demander un nouveau annule le précédent.",
 			"reviewLead": "Un administrateur vérifie votre document et appelle la structure. Vous recevez la réponse par e-mail sous 48 heures, jours ouvrés.",
+			"reviewLeadByPost": "Le code du courrier remplace l’appel : un administrateur vérifie votre document et décide. Vous recevez la réponse par e-mail sous 48 heures, jours ouvrés.",
 			"reviewBody": "Gardez votre code de rappel sous la main : nous appelons la structure au numéro du registre.",
 			"contestReview": "Cette page a déjà un titulaire vérifié : un administrateur tranche, avec votre document et l’appel à la structure.",
 			"continue": "Ouvrir la structure"
@@ -4825,6 +4883,7 @@
 			"approve": "Approuver la revendication",
 			"reject": "Refuser la revendication",
 			"notApprovable": "L’approbation demande Pro Santé Connect, l’e-mail du registre, ou un justificatif et un rappel réussi (Pro Santé Connect en cas de contestation face à un titulaire vérifié avec lui).",
+			"notApprovableStructure": "L’approbation demande un justificatif, et un rappel réussi ou le code d’un courrier.",
 			"reasonRequired": "Motif (envoyé au demandeur)",
 			"reasonOptional": "Note (facultative)",
 			"reasonHint": "Dites simplement ce qui manque ou ne va pas.",
@@ -19422,6 +19481,89 @@
 			"body": "On répond et on publie depuis une page vérifiée de l’une de ces cinq professions. C’est gratuit, et l’adresse e-mail du cabinet n’est donnée qu’une fois le contact accepté.",
 			"claim": "Trouver et revendiquer votre page",
 			"open": "Votre page est déjà vérifiée : ouvrir les annonces"
+		}
+	},
+	"ClaimLetter": {
+		"claimant": {
+			"metaTitle": "Code reçu par courrier · Apercura",
+			"title": "Un code envoyé par courrier",
+			"lead": "Nous envoyons une lettre à l’adresse que le registre national indique pour cette page. Le code qu’elle contient confirme la revendication.",
+			"structureLead": "Nous envoyons une lettre à l’adresse que le registre national indique pour cette structure. Le code qu’elle contient remplace l’appel ; votre document reste nécessaire, et un administrateur décide.",
+			"done": "Le code du courrier a confirmé la revendication.",
+			"structureDone": "Le code est juste : aucun appel n’est nécessaire. Ajoutez votre document si ce n’est pas fait, puis envoyez la revendication pour examen.",
+			"addressLabel": "Adresse du courrier",
+			"addressHint": "Cette adresse vient du registre national et ne peut pas être modifiée ici. Si elle n’est plus à jour, faites d’abord corriger le registre, ou utilisez une autre preuve.",
+			"request": "Demander le courrier",
+			"requestAgain": "Demander un nouveau courrier",
+			"requestHint": "Le courrier est imprimé et posté par une personne. Il indique votre nom, pour que la personne qui l’ouvre sache qui l’a demandé.",
+			"giveUp": "Renoncer à ce courrier",
+			"pending": "Veuillez patienter",
+			"state": {
+				"requested": "Courrier demandé le {date}. Il va être imprimé et posté.",
+				"sent": "Courrier envoyé le {sent}. Son code est valable jusqu’au {until}.",
+				"returned": "La poste a retourné le courrier : personne n’a pu être joint à cette adresse.",
+				"expired": "Le code du dernier courrier a expiré.",
+				"failed": "Trop de codes erronés : le dernier courrier n’est plus valable.",
+				"cancelled": {
+					"claimant": "Vous avez renoncé au dernier courrier.",
+					"admin": "Nous n’avons pas pu envoyer ce courrier.",
+					"address_changed": "L’adresse a changé dans le registre depuis la demande du courrier : son code n’est plus valable.",
+					"claim_closed": "Le dernier courrier a été annulé avec sa revendication."
+				}
+			},
+			"code": {
+				"label": "Code du courrier",
+				"hint": "8 caractères, avec ou sans le tiret. {count, plural, one {# tentative restante} many {# tentatives restantes} other {# tentatives restantes}}.",
+				"submit": "Valider le code"
+			},
+			"errors": {
+				"generic": "Une erreur est survenue. Réessayez dans un instant.",
+				"MALFORMED": "Le code compte 8 caractères, lettres et chiffres. Vérifiez-le sur le courrier.",
+				"INVALID_CODE": "Ce n’est pas le code du courrier. Vérifiez chaque caractère.",
+				"LETTER_PENDING": "Un courrier est déjà en cours pour cette page.",
+				"LETTER_LIMIT": "Trop de courriers ont été envoyés au cours des douze derniers mois. Utilisez une autre preuve.",
+				"METHOD_UNAVAILABLE": "Cette preuve n’est pas disponible pour cette page.",
+				"NOT_OPEN": "Cette revendication est close : elle ne peut plus changer.",
+				"FROZEN": "Ce compte est gelé et ne peut pas revendiquer de page.",
+				"TOO_MANY": "Trop de tentatives. Réessayez plus tard."
+			}
+		},
+		"admin": {
+			"metaTitle": "Courriers · Administration · Apercura",
+			"title": "Courriers",
+			"lead": "Les courriers qui portent le code d’une revendication, à imprimer, poster et suivre.",
+			"failed": "L’action n’a pas abouti. Réessayez.",
+			"steps": {
+				"print": "Téléchargez le fichier du jour et imprimez-le en recto : une feuille par courrier. Lisez d’abord les noms : quelqu’un les a saisis.",
+				"post": "Pliez chaque feuille en trois, glissez-la dans une enveloppe à fenêtre, postez-la, puis marquez-la comme envoyée.",
+				"returned": "Quand la poste retourne une enveloppe, marquez son courrier comme retourné. La référence est imprimée sur le courrier."
+			},
+			"auditNote": "Le fichier contient les codes. Son téléchargement est inscrit au journal d’audit, avec votre compte et l’heure. Supprimez-le une fois les courriers imprimés.",
+			"empty": {
+				"title": "Aucun courrier à imprimer",
+				"body": "Les courriers que demandent les praticiens apparaissent ici."
+			},
+			"dayHeading": "{day} : {count, plural, one {# courrier à poster} many {# courriers à poster} other {# courriers à poster}}",
+			"sentHeading": "{count, plural, one {# courrier en cours} many {# courriers en cours} other {# courriers en cours}}",
+			"print": "{count, plural, one {Télécharger le courrier (PDF)} many {Télécharger les # courriers (PDF)} other {Télécharger les # courriers (PDF)}}",
+			"markAllSent": "{count, plural, one {Marquer le courrier imprimé comme envoyé} many {Marquer les # courriers imprimés comme envoyés} other {Marquer les # courriers imprimés comme envoyés}}",
+			"markSent": "Marquer comme envoyé",
+			"markReturned": "Marquer comme retourné",
+			"cancel": "Annuler",
+			"reference": "Référence {reference}",
+			"own": "Votre propre demande : un autre administrateur s’en charge.",
+			"columns": {
+				"address": "Adresse",
+				"claimant": "Demandé par",
+				"state": "Statut",
+				"actions": "Actions"
+			},
+			"state": {
+				"waiting": "À imprimer",
+				"printed": "Imprimé le {date}, pas encore envoyé",
+				"sent": "Envoyé le {date}",
+				"until": "Code valable jusqu’au {date}"
+			}
 		}
 	},
 	"Territories": {

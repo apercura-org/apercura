@@ -8,6 +8,7 @@ export const PRO_ROUTES = {
 	home: "/pro/tableau-de-bord",
 	claimStart: "/pro/revendiquer",
 	claimEmail: "/pro/revendication-email",
+	claimLetter: "/pro/courrier",
 	onboarding: "/pro/bienvenue",
 	pageEditor: "/pro/page",
 	schedule: "/pro/horaires",
@@ -45,6 +46,7 @@ export const PRO_ROUTES = {
 	adminOptouts: "/pro/admin/opposition-demarchage",
 	adminTerritories: "/pro/admin/territoires",
 	territory: "/pro/territoire",
+	adminLetters: "/pro/admin/courriers",
 } as const;
 
 export type ProRoute = (typeof PRO_ROUTES)[keyof typeof PRO_ROUTES];

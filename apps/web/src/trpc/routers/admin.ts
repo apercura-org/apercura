@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { licenceApprovalSchema } from "~/lib/locum-licence-schema";
+import { claimLettersEnabled } from "~/server/claims/letters/config";
 import { afterApproval, notifyClaimRejected } from "~/server/claims/notify";
 import {
 	adminClaimDetail,
@@ -71,6 +72,7 @@ export const adminRouter = createTRPCRouter({
 				adminClaimDetail(ctx.db(), input.id, {
 					pscEnabled: pscConfigured(),
 					documentsEnabled: claimDocumentsEnabled(),
+					lettersEnabled: claimLettersEnabled(),
 				}),
 			),
 		),

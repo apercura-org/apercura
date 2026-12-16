@@ -14,7 +14,7 @@ export const PRO_MESSAGES = {
 	verifyEmail: [],
 	claimEmail: ["Claim.emailLink"],
 	claimStart: ["Claim"],
-	claim: ["Claim"],
+	claim: ["Claim", "ClaimLetter.claimant"],
 	invitation: ["Invitation"],
 	onboarding: ["Onboarding"],
 	pageEditor: ["Editor", "Profile", "Practitioner", "PractitionerPage", "Site", "taxonomy"],
@@ -78,4 +78,5 @@ export const PRO_MESSAGES = {
 	adminOptouts: ["ProApi.admin", "ProApi.optoutFields"],
 	territory: ["Territories.manage", "Territories.errors", "Agenda.common", "Share", "Site.theme"],
 	adminTerritories: ["Territories.admin", "Territories.errors", "Agenda.common"],
+	adminLetters: ["ClaimLetter.admin"],
 } as const satisfies Record<string, readonly string[]>;

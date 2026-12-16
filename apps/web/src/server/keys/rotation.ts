@@ -4,6 +4,7 @@ import {
 	apiRequests,
 	calendarRevocations,
 	claimDocuments,
+	claimLetters,
 	locumContracts,
 	locumMessages,
 	locumOpeningAnswers,
@@ -15,6 +16,7 @@ import {
 	reports,
 } from "@apercura/db/schema";
 import { and, asc, eq, gt, isNotNull, isNull } from "drizzle-orm";
+import { resealLetterCode } from "../claims/letters/code";
 import { resealBytes, resealText } from "../crypto/platform";
 import { resealDocument } from "../locum/contract-store";
 import { resealMessage as resealLocumMessage } from "../locum/message-text";
@@ -29,7 +31,8 @@ export interface RotationResult {
 	dataKeys: { rewrapped: number; remaining: number };
 	/**
 	 * Platform-key texts (reports, removal, contact and API requests, messages of practitioners,
-	 * addresses of the alerts about new patients) re-encrypted with the active key.
+	 * addresses of the alerts about new patients, codes of the letters not posted yet) re-encrypted
+	 * with the active key.
 	 */
 	texts: number;
 	/** Claim documents, student licences and contracts re-encrypted in the storage (null: none configured). */
@@ -43,8 +46,8 @@ export interface RotationResult {
  * 1. organization data keys are re-wrapped (patient data itself is encrypted
  *    with them and does not change);
  * 2. the platform-key texts of reports, removal requests, contact requests, requests for the API
- *    and messages of practitioners, the addresses of the alerts about new patients and the calendar
- *    accesses waiting to be given back are re-encrypted;
+ *    and messages of practitioners, the addresses of the alerts about new patients, the codes of the
+ *    letters not posted yet and the calendar accesses waiting to be given back are re-encrypted;
  * 3. claim documents, student licences and replacement contracts held in object storage are
  *    re-encrypted.
  *
@@ -164,6 +167,20 @@ export async function rotateKeys(
 		const last = rows.at(-1);
 		if (!last) break;
 		after = last.id;
+	}
+
+	for (const row of await db
+		.select({ id: claimLetters.id, codeEnc: claimLetters.codeEnc })
+		.from(claimLetters)
+		.where(isNotNull(claimLetters.codeEnc))) {
+		const code = row.codeEnc && resealLetterCode(row.codeEnc, row.id);
+		if (!code) continue;
+		// Not if the letter left or ended meanwhile: its code never comes back.
+		await db
+			.update(claimLetters)
+			.set({ codeEnc: code })
+			.where(and(eq(claimLetters.id, row.id), isNotNull(claimLetters.codeEnc)));
+		texts += 1;
 	}
 
 	let documents: number | null = null;

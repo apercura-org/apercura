@@ -76,6 +76,50 @@ describe("available methods", () => {
 	});
 });
 
+describe("a code sent by post", () => {
+	const options = { pscEnabled: false, documentsEnabled: false, lettersEnabled: true };
+	const structure = { country: "FR", idScheme: "FR-FINESS" };
+	const addressed = { ...subject([hospital]), hasPostalAddress: true };
+
+	it("needs the feature on and a whole address in the register", () => {
+		expect(availableMethods(addressed, options).map((m) => m.id)).toEqual(["letter"]);
+		expect(availableMethods(subject([hospital]), options)).toEqual([]);
+		expect(availableMethods(addressed, { pscEnabled: false, documentsEnabled: false })).toEqual([]);
+	});
+
+	it("is offered in France only", () => {
+		expect(marketOffers("FR", "letter")).toBe(true);
+		expect(marketOffers("AT", "letter")).toBe(false);
+	});
+
+	it("verifies a practitioner's page, never a contest", () => {
+		expect(assessClaim({ letter: "passed" }, false)).toEqual({ kind: "verified", via: "letter" });
+		expect(assessClaim({ letter: "passed" }, true)).toEqual({ kind: "reviewable" });
+		expect(assessClaim({ letter: "failed" }, false).kind).toBe("incomplete");
+		expect(canSubmitForReview({ letter: "passed" }, true)).toBe(true);
+		expect(canSubmitForReview({ letter: "passed" }, false)).toBe(false);
+		expect(canApprove({ letter: "passed" }, { incumbentViaPsc: true })).toBe(false);
+		expect(canApprove({ letter: "passed" }, { incumbentViaPsc: false })).toBe(true);
+	});
+
+	it("stands for the call in the claim of a structure, never for the document", () => {
+		for (const contest of [false, true]) {
+			expect(assessClaim({ letter: "passed" }, contest, structure)).toEqual({
+				kind: "incomplete",
+				missing: ["document"],
+			});
+			expect(canSubmitForReview({ letter: "passed" }, contest, structure)).toBe(false);
+			// With both, an administrator still decides.
+			expect(assessClaim({ letter: "passed", document: "passed" }, contest, structure)).toEqual({
+				kind: "reviewable",
+			});
+		}
+		expect(canApprove({ letter: "passed" }, null, structure)).toBe(false);
+		expect(canApprove({ letter: "passed", phone_callback: "passed" }, null, structure)).toBe(false);
+		expect(canApprove({ letter: "passed", document: "passed" }, null, structure)).toBe(true);
+	});
+});
+
 describe("Pro Santé Connect identity", () => {
 	it("reads SubjectNameID or preferred_username, never sub", () => {
 		expect(pscIdentifierOf({ SubjectNameID: `8${RPPS}`, sub: "f81d4fae-7dec" })).toBe(`8${RPPS}`);
@@ -157,6 +201,7 @@ describe("claim policy by market", () => {
 		expect(claimPolicyOf("FR").methods).toEqual([
 			"psc",
 			"registry_email",
+			"letter",
 			"document",
 			"phone_callback",
 		]);
@@ -224,7 +269,7 @@ describe("claim of a structure", () => {
 		for (const checks of [{ psc: "passed" }, { registry_email: "passed" }] as const) {
 			expect(assessClaim(checks, false, page)).toEqual({
 				kind: "incomplete",
-				missing: ["document", "phone_callback"],
+				missing: ["document", "phone_callback", "letter"],
 			});
 		}
 		expect(canApprove({ document: "passed" }, null, page)).toBe(false);

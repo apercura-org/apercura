@@ -953,6 +953,15 @@ Before selling anything with it, read [what each licence allows](./pro-api.md#li
 leaves out. Turning either off deletes nothing: keys, objections and requests stay, and the scheduler goes
 on deleting requests after 12 months.
 
+## Claims by post
+
+Set `FEATURE_CLAIM_BY_POST=true` and recreate the app and the scheduler: a page of France can then be
+claimed with a code posted to the address the register holds
+([what it is](./claim-by-post.md)). It needs the encryption keys, and someone who prints the letters
+at `/pro/admin/courriers` and posts them, about once a week: nothing is sent by itself. Give
+`LEGAL_PUBLISHER_ADDRESS`, which the letters print as the sender's. Letters under way when the
+feature is turned off again can no longer be used.
+
 ## Practice sites
 
 Set `FEATURE_PRACTICE_SITES=true` and recreate the app: the owner of a claimed
@@ -1097,7 +1106,7 @@ To move to a new PostgreSQL major version, dump, change the image in
 | Secret                                  | How                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `ENCRYPTION_KEYS`                       | Add a new version (`1:old,2:new`), set `ENCRYPTION_ACTIVE_KEY=2`, `apercura-compose up -d`. New data uses version 2. Then run `apercura-compose run --rm scheduler jobs:tick rotate-keys`: it re-wraps the practices' data keys and re-encrypts the other encrypted texts and claim documents with version 2. Once a second run reports `"rewrapped": 0, "remaining": 0, "texts": 0, "documents": 0`, remove version 1. |
-| `BLIND_INDEX_KEY`                       | Do not rotate it: existing indexes (search of encrypted emails and phones) would stop matching.                                                                                                                                                                                                                                                                                                                         |
+| `BLIND_INDEX_KEY`                       | Do not rotate it: existing indexes (search of encrypted emails and phones) would stop matching, and so would the codes of the letters on their way.                                                                                                                                                                                                                                                                     |
 | `BETTER_AUTH_SECRET`                    | Replace it: every session ends, users sign in again (without `RATE_LIMIT_KEY`, the sign-in rate-limit counters reset too).                                                                                                                                                                                                                                                                                              |
 | `RATE_LIMIT_KEY`, `ALTCHA_HMAC_KEY`     | Replace at any time: rate-limit counters reset, pending booking challenges fail once.                                                                                                                                                                                                                                                                                                                                   |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | Only if the private key leaked: replace both. The push services refuse messages to the devices registered with the old pair until their owners turn notifications on again.                                                                                                                                                                                                                                             |

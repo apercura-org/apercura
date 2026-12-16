@@ -959,10 +959,11 @@ page) refuse it by default (`memberProcedure`, `src/trpc/init.ts`).
 **The claim** starts from the FINESS number, never from a name. One way only: a document that names
 the person in charge or their mandate, and a call by an administrator to the number of the register,
 FINESS+'s or else the one the Assurance Maladie's list of health centres gives for the same FINESS
-number. No claim is approved automatically, and a structure for which neither list has a number
-cannot be claimed: the page says so before any document is sent. A contest follows the same way; if it
-is accepted, the former team and its open invitations are removed, the page keeps its content, and
-no account is frozen.
+number. With `FEATURE_CLAIM_BY_POST`, a code posted to the structure at the register's address can
+stand for the call ([claim-by-post.md](./claim-by-post.md)). No claim is approved automatically, and
+a structure nobody can call nor write to that way cannot be claimed: the page says so before any
+document is sent. A contest follows the same way; if it is accepted, the former team and its open
+invitations are removed, the page keeps its content, and no account is frozen.
 
 **Two roles.** The owner decides everything. The people they invite (the `practitioner` role,
 shown as "page manager") edit the page, the hours and the closures, nothing else. The owner can hand

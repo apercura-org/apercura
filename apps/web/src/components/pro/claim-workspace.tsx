@@ -11,21 +11,25 @@ import { authClient } from "~/lib/auth-client";
 import { useTRPC } from "~/trpc/client";
 import type { AppRouter } from "~/trpc/routers/_app";
 import { ClaimDocuments } from "./claim/claim-documents";
+import { ClaimLetter, type LetterData } from "./claim/claim-letter";
 import { CheckBadge, ClaimSection, errorKeys } from "./claim/claim-section";
 import { ClaimStatus } from "./claim/claim-status";
 import { ClaimWithdraw } from "./claim/claim-withdraw";
 
 type ClaimData = inferRouterOutputs<AppRouter>["claims"]["get"];
 /**
- * The claimant's side of a claim: Pro Santé Connect, the registry email link,
+ * The claimant's side of a claim: Pro Santé Connect, the registry email link, a code sent by post,
  * or documents plus the registry phone callback, then the review.
  */
 export function ClaimWorkspace({
 	data,
+	letter,
 	pscOutcome,
 	locale,
 }: {
 	data: ClaimData;
+	/** The proof by post (FEATURE_CLAIM_BY_POST); null where it does not exist. */
+	letter: LetterData | null;
 	pscOutcome: "verified" | "passed" | "mismatch" | "linkedElsewhere" | "error" | null;
 	locale: Locale;
 }) {
@@ -85,6 +89,16 @@ export function ClaimWorkspace({
 	};
 
 	const has = (method: string) => data.methods.includes(method as never);
+	// Listed where the policy puts it: a practitioner's proof on its own, a structure's other proof.
+	const byPost =
+		live && letter && (letter.address || letter.letter) ? (
+			<ClaimLetter
+				claimId={claim.id}
+				data={letter}
+				status={checks.letter}
+				isStructure={data.isStructure}
+			/>
+		) : null;
 	const errorNotice = error ? <Notice tone="error" title={t(`errors.${error}` as never)} /> : null;
 
 	return (
@@ -159,6 +173,8 @@ export function ClaimWorkspace({
 				</ClaimSection>
 			) : null}
 
+			{data.isStructure ? null : byPost}
+
 			{live && has("document") ? <ClaimDocuments data={data} onError={setError} /> : null}
 
 			{live && has("phone_callback") ? (
@@ -205,11 +221,19 @@ export function ClaimWorkspace({
 				</ClaimSection>
 			) : null}
 
+			{data.isStructure ? byPost : null}
+
 			{claim.status === "open" ? (
 				<ClaimSection
 					id="claim-review"
 					title={t("review.title")}
-					lead={t(data.isStructure ? "structure.reviewLead" : "review.lead")}
+					lead={t(
+						!data.isStructure
+							? "review.lead"
+							: checks.letter === "passed"
+								? "structure.reviewLeadByPost"
+								: "structure.reviewLead",
+					)}
 				>
 					<div className="flex flex-wrap items-center gap-4">
 						<Button

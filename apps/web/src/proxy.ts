@@ -32,6 +32,7 @@ import {
 	patientMessagesOffered,
 	waitlistEnabled,
 } from "./server/booking/config";
+import { claimLettersEnabled } from "./server/claims/letters/config";
 import { type DutyRouteAnswer, dutyRouteAnswer } from "./server/duty-route";
 import { contractsEnabled, locumEnabled } from "./server/locum/config";
 import { messagingEnabled } from "./server/messaging/config";
@@ -399,6 +400,9 @@ const NEW_PATIENT_ALERT_PAGES = /^\/[^/]+\/alerte-nouveaux-patients(?:\/|$)/;
 /** Where a territory writes its page and an administrator sets it up: the same path in every locale. */
 const TERRITORY_PRO_PAGES = /^\/[^/]+\/pro\/(?:territoire|admin\/territoires)(?:\/|$)/;
 
+/** The page a claim letter names, and the administrators' letters: the same path in every locale. */
+const CLAIM_LETTER_PAGES = /^\/[^/]+\/pro\/(?:courrier|admin\/courriers)\/?$/;
+
 /**
  * A page of a module that is switched off (or not offered in the locale's market), or the guide
  * that explains one (`isSwitchedOffGuide`): its address is that of a page that does not exist, a
@@ -418,6 +422,7 @@ function switchedOffPage(request: NextRequest): NextResponse | null {
 		(MESSAGING_PAGES.test(pathname) && !messagingEnabled()) ||
 		(PATIENT_MESSAGE_PAGES.test(pathname) && !patientMessagesOffered(locale)) ||
 		(STRUCTURE_PAGES.test(pathname) && !structuresOffered(locale)) ||
+		(CLAIM_LETTER_PAGES.test(pathname) && !claimLettersEnabled()) ||
 		(TERRITORY_PRO_PAGES.test(pathname) && !territoriesOffered(locale)) ||
 		(PRO_API_PAGES.has(pathname) && !proApiPageEnabled()) ||
 		(PRO_API_ADMIN_PAGES.test(pathname) && !proApiAdminEnabled()) ||

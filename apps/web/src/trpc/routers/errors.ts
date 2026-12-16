@@ -18,6 +18,9 @@ const CODE_FOR: Record<ClaimError["code"], TRPCError["code"]> = {
 	BAD_DOCUMENT: "BAD_REQUEST",
 	PSC_MISMATCH: "FORBIDDEN",
 	PSC_MISSING: "PRECONDITION_FAILED",
+	LETTER_PENDING: "CONFLICT",
+	LETTER_LIMIT: "TOO_MANY_REQUESTS",
+	ADDRESS_CHANGED: "CONFLICT",
 };
 
 /** Runs a service call and turns its business errors into tRPC errors (message = code). */

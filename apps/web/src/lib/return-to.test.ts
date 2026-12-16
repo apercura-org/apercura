@@ -38,6 +38,15 @@ describe("return after sign-in", () => {
 		expect(parseReturnTo("/pro/invitation/not-an-id")).toBeNull();
 	});
 
+	it("accepts the short page printed on a claim letter, and nothing added to it", () => {
+		const target = parseReturnTo("/pro/courrier");
+		expect(target).toEqual({ pathname: "/pro/courrier" });
+		expect(serializeReturnTo(target as NonNullable<typeof target>)).toBe("/pro/courrier");
+		expect(parseReturnTo("/en/pro/courrier")?.pathname).toBe("/pro/courrier");
+		expect(parseReturnTo("/pro/courrier?code=ACDEFGHJ")).toBeNull();
+		expect(parseReturnTo("/pro/courriers")).toBeNull();
+	});
+
 	it("refuses anything else, including open redirects", () => {
 		for (const value of [
 			"https://evil.example/pro/revendiquer?rpps=19999990047",
