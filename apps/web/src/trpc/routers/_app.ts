@@ -17,6 +17,7 @@ import { profileRouter } from "./profile";
 import { scheduleRouter } from "./schedule";
 import { searchRouter } from "./search";
 import { statsRouter } from "./stats";
+import { structuresRouter } from "./structures";
 import { teamRouter } from "./team";
 
 export const appRouter = createTRPCRouter({
@@ -34,6 +35,7 @@ export const appRouter = createTRPCRouter({
 	profile: profileRouter,
 	practiceSite: practiceSiteRouter,
 	schedule: scheduleRouter,
+	structures: structuresRouter,
 	gdpr: gdprRouter,
 	practitionerContact: practitionerContactRouter,
 	stats: statsRouter,

@@ -10,4 +10,5 @@ export * from "./schedule";
 export * from "./schemas";
 export * from "./staging";
 export * from "./stats";
+export * from "./structures";
 export * from "./types";

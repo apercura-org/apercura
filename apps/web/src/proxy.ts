@@ -34,6 +34,7 @@ import {
 import { PRACTICE_SITE_ROBOTS, practiceSiteHostAnswer } from "./server/practice-site/paths";
 import { SEARCH_CHECKED_HEADER, searchRedirect } from "./server/search-redirect";
 import { timed, withServerTiming } from "./server/server-timing";
+import { structuresOffered } from "./server/structures/config";
 
 const intl = createMiddleware(routing);
 
@@ -329,14 +330,22 @@ const notFoundPath = (locale: Locale) => `/${locale}/-`;
 /** The pages of replacements between practitioners: the same path in every locale. */
 const LOCUM_PAGES = /^\/[^/]+\/pro\/remplacements(?:\/|$)/;
 
+/** The pages of the establishments their structure manages: the same path in every locale. */
+const STRUCTURE_PAGES = /^\/[^/]+\/pro\/structures(?:\/|$)/;
+
 /**
- * Replacements switched off (FEATURE_LOCUM): their addresses are those of pages that do not
- * exist, a real 404 decided here, before the practitioner space starts streaming its own frame.
+ * Replacements (FEATURE_LOCUM) or establishments' pages (FEATURE_STRUCTURES, France) switched
+ * off: their addresses are those of pages that do not exist, a real 404 decided here, before the
+ * practitioner space starts streaming its own frame.
  */
-function locumNotFound(request: NextRequest): NextResponse | null {
+function switchedOffPage(request: NextRequest): NextResponse | null {
 	const { pathname } = request.nextUrl;
-	const locale = LOCUM_PAGES.test(pathname) && !locumEnabled() ? localeOf(pathname) : undefined;
+	const locale = localeOf(pathname);
 	if (!locale) return null;
+	const off =
+		(LOCUM_PAGES.test(pathname) && !locumEnabled()) ||
+		(STRUCTURE_PAGES.test(pathname) && !structuresOffered(locale));
+	if (!off) return null;
 	const target = request.nextUrl.clone();
 	target.pathname = notFoundPath(locale);
 	return secured(NextResponse.rewrite(target), cachedPagePolicy());
@@ -417,7 +426,8 @@ const LOCALE_PREFIX = new RegExp(`^/(?:${LOCALE_SEGMENTS.join("|")})(?:/|$)`, "i
  *    they render for each request (`dutyRouteAnswer`). So is the 404 of the notifications' pages
  *    and of the practice site's editor where there are none (`hiddenNotificationsPage`,
  *    `hiddenPracticeSitePage`).
- * 6c. Replacements between practitioners when they are switched off: a 404 (`locumNotFound`).
+ * 6c. Replacements between practitioners and the establishments' pages when they are switched
+ *    off: a 404 (`switchedOffPage`).
  * 7. Locale routing (next-intl): every locale under its prefix (`/fr`, `/fr-en`, `/fr-de`…).
  *    Its redirects of a localized path in the wrong form (`/fr-en/annuaire` →
  *    `/fr-en/directory`) are permanent.
@@ -454,8 +464,8 @@ export default async function proxy(request: NextRequest) {
 		target.pathname = path;
 		return secured(NextResponse.redirect(target, 308), policy);
 	}
-	const locumOff = locumNotFound(request);
-	if (locumOff) return locumOff;
+	const switchedOff = switchedOffPage(request);
+	if (switchedOff) return switchedOff;
 	const waitlistOff = waitlistNotFound(request);
 	if (waitlistOff) return waitlistOff;
 	const shortcut = await searchShortcut(request);

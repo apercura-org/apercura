@@ -1,5 +1,5 @@
 import { parseEstablishmentSegment, withoutTrunkZero } from "@apercura/core";
-import { frEstablishmentSchemaTypeOf } from "@apercura/core/taxonomy";
+import { frEstablishmentSchemaTypeOf, isFrStructureProfession } from "@apercura/core/taxonomy";
 import {
 	Fact,
 	FactList,
@@ -16,8 +16,14 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ActionLink } from "~/components/action-link";
+import {
+	StructureClaimLine,
+	StructureProfessionals,
+	StructureSection,
+} from "~/components/establishment-structure";
 import { JsonLd } from "~/components/json-ld";
 import { PageFrame, PageSection } from "~/components/page-frame";
+import { AbsenceNotice } from "~/components/practitioner/absence-notice";
 import { PublicPage } from "~/components/public-page";
 import { TextLink } from "~/components/text-link";
 import { Trail, type TrailItem, trailEntries } from "~/components/trail";
@@ -36,6 +42,7 @@ import { getMapStrings } from "~/lib/map-strings";
 import { placeText } from "~/lib/places";
 import { addressLines, formatPhone } from "~/lib/practitioner-view";
 import { rhythm, standaloneLink } from "~/lib/rhythm";
+import { openingHoursInput } from "~/lib/schedule-structured-data";
 import {
 	CONTENT_LANGUAGES,
 	DESCRIPTION_MAX,
@@ -49,6 +56,8 @@ import { breadcrumbNode, establishmentNode, graph, ids, webPageNode } from "~/li
 import { databaseAvailable } from "~/server/db";
 import { establishmentOgImageOf } from "~/server/og/establishment-image";
 import { getEstablishment, sampleEstablishmentSlugs } from "~/server/queries/establishment";
+import { getPageSchedule } from "~/server/queries/schedule";
+import { structuresOffered } from "~/server/structures/config";
 
 export const ensureStatic = "navigation";
 /**
@@ -149,6 +158,9 @@ export default async function EstablishmentPage({ params }: Props) {
 	const kind = kindOf(page, labels);
 	const own = page.establishment;
 	const place = page.commune ? shortPlaceName(page.commune.name) : null;
+	// What the structure that manages the page states (FEATURE_STRUCTURES), apart from the facts.
+	const { structure } = page;
+	const schedule = own && structure ? await getPageSchedule(own.id) : null;
 	// Where the facts come from and when they were imported, printed under them: the registry
 	// and FINESS+ for a place where practitioners work, FINESS+ (and Ameli's list of health
 	// centres for its phone or its care) for an establishment alone (#323).
@@ -234,6 +246,7 @@ export default async function EstablishmentPage({ params }: Props) {
 						placeName: page.placeName,
 						coordinates,
 						phone: page.phone,
+						openingHours: own && schedule ? openingHoursInput(schedule, own.siteId) : undefined,
 					}),
 				])}
 			/>
@@ -265,6 +278,15 @@ export default async function EstablishmentPage({ params }: Props) {
 					</div>
 				}
 			>
+				{own && schedule ? (
+					<AbsenceNotice
+						absences={schedule.absences}
+						places={[{ siteId: own.siteId, name: page.name }]}
+						closes
+						country="FR"
+						locale={locale}
+					/>
+				) : null}
 				{/*
 				 * The next step first, in reading order on every screen: the page's one contained block,
 				 * held in the side column from 1024 px. Then the address, its facts and the map.
@@ -338,9 +360,19 @@ export default async function EstablishmentPage({ params }: Props) {
 									label={tP("fields.phone")}
 									value={
 										phone ? (
-											<TextLink href={`tel:${phone.e164}`} className={`${standaloneLink} tabular`}>
-												{phone.display}
-											</TextLink>
+											<>
+												<TextLink
+													href={`tel:${phone.e164}`}
+													className={`${standaloneLink} tabular`}
+												>
+													{phone.display}
+												</TextLink>
+												{page.phoneSource === "structure" ? (
+													<span className="block text-meta text-ink-muted">
+														{t("structure.stated")}
+													</span>
+												) : null}
+											</>
 										) : null
 									}
 								/>
@@ -351,8 +383,29 @@ export default async function EstablishmentPage({ params }: Props) {
 							</FactList>
 							{provenance}
 						</Place>
+						{own && structure ? (
+							<StructureSection
+								structure={structure}
+								hours={schedule?.hours.find((item) => item.siteId === own.siteId) ?? null}
+								locale={locale}
+							/>
+						) : null}
 					</div>
 				</div>
+
+				{structure && structure.professionals.length > 0 ? (
+					<PageSection
+						id="structure-professionals"
+						title={t("structure.professionalsHeading")}
+						intro={t("structure.professionalsIntro")}
+					>
+						<StructureProfessionals
+							professionals={structure.professionals}
+							labels={labels}
+							locale={locale}
+						/>
+					</PageSection>
+				) : null}
 
 				{page.practitioners.length > 0 ? (
 					<PageSection
@@ -383,6 +436,9 @@ export default async function EstablishmentPage({ params }: Props) {
 							))}
 						</div>
 					</PageSection>
+				) : null}
+				{own && structuresOffered(locale) && isFrStructureProfession(own.professionCode) ? (
+					<StructureClaimLine page={page} locale={locale} />
 				) : null}
 			</PageFrame>
 		</PublicPage>

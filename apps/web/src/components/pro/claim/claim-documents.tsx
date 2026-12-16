@@ -10,6 +10,11 @@ import { CheckBadge, ClaimSection, errorKeys } from "./claim-section";
 
 type ClaimData = inferRouterOutputs<AppRouter>["claims"]["get"];
 
+const PERSON_KINDS = ["cps_card", "ordre_attestation"] as const;
+/** A structure has one: the document that names its person in charge, or mandates them. */
+const STRUCTURE_KINDS = ["structure_mandate"] as const;
+type DocumentKind = (typeof PERSON_KINDS | typeof STRUCTURE_KINDS)[number];
+
 /**
  * Proof by document: the documents sent so far, and while the claim is open, the kind of the
  * next one and its upload (PDF or image, checked by the server).
@@ -26,7 +31,8 @@ export function ClaimDocuments({
 	const format = useFormatter();
 	const router = useRouter();
 	const { claim, checks } = data;
-	const [kind, setKind] = useState<"cps_card" | "ordre_attestation">("cps_card");
+	const kinds = data.isStructure ? STRUCTURE_KINDS : PERSON_KINDS;
+	const [kind, setKind] = useState<DocumentKind>(kinds[0]);
 	const [uploading, setUploading] = useState(false);
 
 	const upload = async (files: FileList | null) => {
@@ -66,14 +72,14 @@ export function ClaimDocuments({
 			id="claim-documents"
 			title={t("methods.document.title")}
 			status={<CheckBadge status={checks.document} />}
-			lead={t("methods.document.lead")}
+			lead={t(data.isStructure ? "structure.documentLead" : "methods.document.lead")}
 		>
 			{data.documents.length > 0 ? (
 				<ul className="flex flex-col gap-2">
 					{data.documents.map((document) => (
 						<li key={document.id} className="flex flex-wrap items-baseline justify-between gap-2">
 							<span className="text-body text-ink">
-								{t(`documents.kind.${document.kind as "cps_card" | "ordre_attestation"}`)}
+								{t(`documents.kind.${document.kind as DocumentKind}`)}
 							</span>
 							<span className="text-meta text-ink-muted tabular">
 								{format.dateTime(new Date(document.createdAt), { dateStyle: "medium" })} ·{" "}
@@ -86,14 +92,19 @@ export function ClaimDocuments({
 			) : null}
 			{claim.status === "open" ? (
 				<div className="flex flex-col gap-4">
-					<RadioGroup
-						label={t("documents.kindLabel")}
-						value={kind}
-						onChange={(value) => setKind(value as typeof kind)}
-					>
-						<Radio value="cps_card">{t("documents.kind.cps_card")}</Radio>
-						<Radio value="ordre_attestation">{t("documents.kind.ordre_attestation")}</Radio>
-					</RadioGroup>
+					{kinds.length > 1 ? (
+						<RadioGroup
+							label={t("documents.kindLabel")}
+							value={kind}
+							onChange={(value) => setKind(value as DocumentKind)}
+						>
+							{kinds.map((item) => (
+								<Radio key={item} value={item}>
+									{t(`documents.kind.${item}`)}
+								</Radio>
+							))}
+						</RadioGroup>
+					) : null}
 					<div className="flex flex-col gap-2">
 						<div>
 							<FileTrigger

@@ -2,10 +2,13 @@ import "server-only";
 
 import { FR_FINESS_SCHEME } from "@apercura/core/taxonomy";
 import { cacheLife, cacheTag } from "next/cache";
+import type { Accessibility } from "~/lib/owner-content";
 import { OWNER_SHOWS_PHONE } from "~/lib/owner-phone";
 import { label } from "~/lib/practitioner-view";
+import { bookingEnabled } from "../booking/config";
 import { cacheTags } from "../cache-tags";
 import { getSql } from "../db";
+import { structuresEnabled } from "../structures/config";
 import type { PlaceRef, PractitionerLink } from "./types";
 
 /**
@@ -28,6 +31,23 @@ export type EstablishmentOwn = {
 	specialties: string[];
 };
 
+/** A practitioner who agreed to be shown by the structure. */
+export type StructureProfessional = PractitionerLink & {
+	/** They take online bookings: the link to their own page opens there. */
+	bookable: boolean;
+};
+
+/** What the structure that manages the page states (FEATURE_STRUCTURES). */
+export type StructureStatements = {
+	bio: string | null;
+	languages: string[];
+	accessibility: Accessibility | null;
+	website: string | null;
+	/** Date (YYYY-MM-DD, Europe/Paris) of its last statement: content or opening hours. */
+	statedOn: string;
+	professionals: StructureProfessional[];
+};
+
 export type EstablishmentPage = {
 	siteId: number;
 	slug: string;
@@ -43,15 +63,20 @@ export type EstablishmentPage = {
 	geoPrecision: string | null;
 	/**
 	 * Its number; its own page's (FINESS+, Ameli's) only while that page's owner shows its phone
-	 * (`OWNER_SHOWS_PHONE`).
+	 * (`OWNER_SHOWS_PHONE`), and first the one that owner states.
 	 */
 	phone: string | null;
-	/** Where the phone comes from: the registry's site or FINESS+ (`registry`), or Ameli's list. */
-	phoneSource: "registry" | "ameli" | null;
+	/**
+	 * Where the phone comes from: the structure itself, the registry's site or FINESS+
+	 * (`registry`), or Ameli's list.
+	 */
+	phoneSource: "structure" | "registry" | "ameli" | null;
 	commune: PlaceRef | null;
 	department: PlaceRef | null;
 	/** The establishment's own page of FINESS+, when it is one of the kinds listed. */
 	establishment: EstablishmentOwn | null;
+	/** What the structure that manages the page states; null while nobody does. */
+	structure: StructureStatements | null;
 	/** Practitioners with a public page and a patient-facing activity here, alphabetical. */
 	practitioners: (PractitionerLink & { indexable: boolean })[];
 	updatedAt: string;
@@ -143,7 +168,8 @@ export async function getEstablishment(slug: string, finess: string): Promise<Es
 	`;
 	const canonical = own?.slug ?? held?.slug ?? null;
 	if (!canonical) return { kind: "not_found" };
-	if (own) cacheTag(cacheTags.site(own.siteId));
+	// Its own tag too: what its owner states, and who they say works there.
+	if (own) cacheTag(cacheTags.site(own.siteId), cacheTags.practitioner(own.id));
 	if (held) cacheTag(cacheTags.site(held.siteId));
 	if (canonical !== slug) return { kind: "moved", slug: canonical };
 
@@ -207,7 +233,9 @@ export async function getEstablishment(slug: string, finess: string): Promise<Es
 			: [];
 	const sitePhone = own && !ownPhones && own.siteId === site.siteId ? null : site.phone;
 	const registryPhone = sitePhone ?? ownSite?.phone ?? null;
-	const phone = registryPhone ?? (ownPhones ? own?.ameliPhone : null) ?? null;
+	const stated = own ? await structureStatements(own.id) : null;
+	const statedPhone = ownPhones ? (stated?.phone ?? null) : null;
+	const phone = statedPhone ?? registryPhone ?? (ownPhones ? own?.ameliPhone : null) ?? null;
 	const { placeId: _placeId, slug: _slug, ...rest } = site;
 	return {
 		kind: "found",
@@ -218,7 +246,7 @@ export async function getEstablishment(slug: string, finess: string): Promise<Es
 			addressLine: label(rest.addressLine),
 			addressComplement: label(rest.addressComplement),
 			phone,
-			phoneSource: registryPhone ? "registry" : phone ? "ameli" : null,
+			phoneSource: statedPhone ? "structure" : registryPhone ? "registry" : phone ? "ameli" : null,
 			commune: places.find((place) => place.kind !== "department") ?? null,
 			department: places.find((place) => place.kind === "department") ?? null,
 			establishment: own
@@ -231,9 +259,84 @@ export async function getEstablishment(slug: string, finess: string): Promise<Es
 						specialties: own.specialties,
 					}
 				: null,
+			structure: stated?.statements ?? null,
 			practitioners,
 		},
 	};
+}
+
+/**
+ * What the structure that manages an establishment's page states, with its professionals: those
+ * who accepted, while their own page is claimed and open to visitors. Tagged with each of them, so
+ * that one who leaves the directory leaves this page at once. Null while nobody manages the page.
+ */
+async function structureStatements(
+	id: number,
+): Promise<{ phone: string | null; statements: StructureStatements } | null> {
+	if (!structuresEnabled()) return null;
+	const sql = getSql();
+	const [row] = await sql<
+		(Omit<StructureStatements, "professionals"> & { phone: string | null })[]
+	>`
+		SELECT pr.bio, pr.languages, pr.accessibility, pr.website, pr.phone,
+			to_char(greatest(pr.updated_at, (
+				SELECT max(h.updated_at) FROM directory.practitioner_opening_hours h
+				WHERE h.practitioner_id = p.id
+			)) AT TIME ZONE 'Europe/Paris', 'YYYY-MM-DD') AS "statedOn"
+		FROM directory.practitioners p
+		JOIN directory.practitioner_profiles pr ON pr.practitioner_id = p.id
+		WHERE p.id = ${id} AND p.claim_status = 'claimed' AND p.owner_org_id IS NOT NULL
+			AND pr.published_at IS NOT NULL
+	`;
+	if (!row) return null;
+	const linked = await sql<(StructureProfessional & { shown: boolean })[]>`
+		SELECT p.id, p.slug, p.title_code AS "titleCode", p.civility_code AS "civilityCode",
+			p.first_name AS "firstName", p.last_name AS "lastName", p.listing_slug AS "listingSlug",
+			${bookingEnabled()} AND EXISTS (
+				SELECT 1 FROM care.calendars c WHERE c.practitioner_id = p.id AND c.status = 'open'
+			) AS bookable,
+			p.status = 'active' AND p.claim_status = 'claimed' AND p.withheld_at IS NULL AND EXISTS (
+				SELECT 1 FROM directory.practitioner_pages pg WHERE pg.practitioner_id = p.id
+			) AS shown
+		FROM directory.structure_professionals l
+		JOIN directory.practitioners p ON p.id = l.practitioner_id
+		WHERE l.structure_id = ${id} AND l.status = 'accepted'
+		ORDER BY directory.text_norm(p.last_name), directory.text_norm(p.first_name), p.id
+	`;
+	if (linked.length > 0) cacheTag(...linked.map((item) => cacheTags.practitioner(item.id)));
+	const { phone, ...facts } = row;
+	return {
+		phone,
+		statements: {
+			...facts,
+			professionals: linked
+				.filter((item) => item.shown)
+				.map(({ shown: _shown, ...professional }) => professional),
+		},
+	};
+}
+
+/** A structure as a practitioner's page names it. */
+export type StructureLink = { id: number; slug: string; name: string };
+
+/** The structures a practitioner agreed to be shown by, while they manage their page. */
+export async function getStructuresOf(practitionerId: number): Promise<StructureLink[]> {
+	"use cache";
+	cacheLife("max");
+	cacheTag(cacheTags.coarse.practitioner, cacheTags.practitioner(practitionerId));
+	if (!structuresEnabled()) return [];
+	const rows = await getSql()<(StructureLink & { shown: boolean })[]>`
+		SELECT p.id, p.slug, p.last_name AS name,
+			p.status = 'active' AND p.claim_status = 'claimed' AND p.withheld_at IS NULL AS shown
+		FROM directory.structure_professionals l
+		JOIN directory.practitioners p ON p.id = l.structure_id
+		WHERE l.practitioner_id = ${practitionerId} AND l.status = 'accepted'
+		ORDER BY p.last_name, p.id
+	`;
+	if (rows.length > 0) cacheTag(...rows.map((row) => cacheTags.practitioner(row.id)));
+	return rows.flatMap(({ shown, ...row }) =>
+		shown ? [{ ...row, name: label(row.name) ?? row.name }] : [],
+	);
 }
 
 /** Establishment slugs prerendered at build time: the largest hospitals, else establishments. */

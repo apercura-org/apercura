@@ -9,6 +9,7 @@ import {
 	REPORT_RETENTION,
 	retentionMonths,
 } from "./retention-config";
+import { purgeStructureLinks } from "./structures/lifecycle";
 
 /*
  * Retention of what the platform keeps about requests and accesses, run by `jobs:tick` (like the
@@ -26,6 +27,9 @@ const BATCH = 500;
  * kept. A confirmed objection already deleted its request with the page (`gdpr/minimise.ts`):
  * only the suppression (country, RPPS, reason, who and when) stays, as long as the directory is
  * published.
+ *
+ * Also the invitations a structure's professionals never answered, or refused
+ * (`STRUCTURE_LINK_DAYS`).
  */
 export async function purgeClosedRequests(
 	db: Database,
@@ -65,6 +69,7 @@ export async function purgeClosedRequests(
 		reports: reports.count ?? 0,
 		removalRequests: removals.count ?? 0,
 		contactRequests: contacts.count ?? 0,
+		structureInvitations: await purgeStructureLinks(db, nowMs),
 	};
 }
 

@@ -6,11 +6,21 @@ import { RETURN_PARAM } from "~/lib/return-param";
 
 /**
  * Query parameters that carry the state of a page across a language switch:
- * where to go back after signing in or up, the RPPS of a claim, a search and
+ * where to go back after signing in or up, the RPPS or the FINESS number of a claim, a search and
  * its page, the open booking panel, the town of a frame to copy. Anything else (tokens, error flags) is
  * dropped.
  */
-const KEPT_PARAMS = [RETURN_PARAM, "rpps", "quoi", "ou", "pres", "page", "rdv", "lieu"] as const;
+const KEPT_PARAMS = [
+	RETURN_PARAM,
+	"rpps",
+	"finess",
+	"quoi",
+	"ou",
+	"pres",
+	"page",
+	"rdv",
+	"lieu",
+] as const;
 
 type PageState = { query: Record<string, string> | null; hash: string | null };
 

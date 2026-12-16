@@ -166,7 +166,9 @@ export function ClaimWorkspace({
 					id="claim-phone"
 					title={t("methods.phone_callback.title")}
 					status={<CheckBadge status={checks.phone_callback} />}
-					lead={t("methods.phone_callback.lead", { phone: data.registryPhones.join(", ") })}
+					lead={t(data.isStructure ? "structure.phoneLead" : "methods.phone_callback.lead", {
+						phone: data.registryPhones.join(", "),
+					})}
 				>
 					{checks.phone_callback === "passed" ? (
 						<p className="text-body text-ink">{t("methods.phone_callback.done")}</p>
@@ -195,14 +197,20 @@ export function ClaimWorkspace({
 										: t("methods.phone_callback.action")}
 								</Button>
 							</div>
-							<p className="text-meta text-ink-muted">{t("methods.phone_callback.hint")}</p>
+							<p className="text-meta text-ink-muted">
+								{t(data.isStructure ? "structure.phoneHint" : "methods.phone_callback.hint")}
+							</p>
 						</div>
 					)}
 				</ClaimSection>
 			) : null}
 
 			{claim.status === "open" ? (
-				<ClaimSection id="claim-review" title={t("review.title")} lead={t("review.lead")}>
+				<ClaimSection
+					id="claim-review"
+					title={t("review.title")}
+					lead={t(data.isStructure ? "structure.reviewLead" : "review.lead")}
+				>
 					<div className="flex flex-wrap items-center gap-4">
 						<Button
 							intent={data.canSubmit ? "stamp" : "ink"}

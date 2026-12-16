@@ -13,6 +13,7 @@ import {
 	hasOpeningHours,
 	SCHEDULE_LIMITS,
 } from "@apercura/core/schedule";
+import { FR_FINESS_SCHEME } from "@apercura/core/taxonomy";
 import { instantToLocalDate } from "@apercura/core/time";
 import type { Database } from "@apercura/db";
 import {
@@ -52,6 +53,8 @@ type PlaceRow = {
 	country: string;
 	listingSlug: string | null;
 	regionCode: string | null;
+	/** The page is an establishment's, managed by its structure (FEATURE_STRUCTURES). */
+	isStructure: boolean;
 };
 
 /** The places the owner can speak for, primary first, those hidden from the page included. */
@@ -60,7 +63,8 @@ async function placesOf(db: Pick<Database, "$client">, practitionerId: number) {
 		SELECT s.id AS "siteId", coalesce(s.name, s.finess_name) AS name,
 			coalesce(s.geo_address_line, s.address_line) AS "addressLine", s.postcode,
 			pl.name AS "placeName", a.practice_kind AS "practiceKind", a.hidden,
-			p.country, p.listing_slug AS "listingSlug", pl.department_code AS "regionCode"
+			p.country, p.listing_slug AS "listingSlug", pl.department_code AS "regionCode",
+			p.id_scheme = ${FR_FINESS_SCHEME} AS "isStructure"
 		FROM directory.activities a
 		JOIN directory.practitioners p ON p.id = a.practitioner_id
 		JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL
@@ -163,41 +167,46 @@ export async function scheduleEditorData(
 		hasAgenda: page?.agenda ?? false,
 		/** Today at the first place: the earliest last day of a new absence. */
 		today: todayIn(zoneOf(places, null), nowMs),
-		/** The owner says whether they take new patients, and as a family doctor (France's GPs). */
-		statesNewPatients: places.some((place) =>
-			ownerStatesNewPatients(place.country, place.listingSlug),
+		/**
+		 * The owner says whether they take new patients, and as a family doctor (France's GPs):
+		 * a practitioner's statement, never a structure's.
+		 */
+		statesNewPatients: places.some(
+			(place) => !place.isStructure && ownerStatesNewPatients(place.country, place.listingSlug),
 		),
 		statesFamilyDoctor: places.some((place) =>
 			statesFamilyDoctor(place.country, place.listingSlug),
 		),
-		places: places.map(({ country: _, listingSlug: __, regionCode: ___, ...place }) => {
-			const stated = hours.find((item) => item.siteId === place.siteId);
-			const statement = statements.find((item) => item.siteId === place.siteId);
-			const agenda = agendas.find((item) => item.siteId === place.siteId);
-			const until = statement ? newPatientsShownUntil(statement.confirmedAt.getTime()) : null;
-			const zone = zoneOf(places, place.siteId);
-			return {
-				...place,
-				week: checkOpeningWeek(stated?.week).week,
-				byAppointmentOnly: stated?.byAppointmentOnly ?? false,
-				note: stated?.note ?? null,
-				newPatients:
-					statement && until !== null
-						? {
-								status: statement.status as NewPatientsStatus,
-								asFamilyDoctor: statement.asFamilyDoctor,
-								statedOn: todayIn(zone, statement.confirmedAt.getTime()),
-								shownUntil: todayIn(zone, until),
-								/** No longer shown: not confirmed in time. */
-								lapsed: until <= nowMs,
-							}
-						: null,
-				/** Online booking does the opposite of what is stated. */
-				agendaDisagrees: Boolean(
-					statement && agenda && agenda.acceptsNewPatients !== (statement.status === "open"),
-				),
-			};
-		}),
+		places: places.map(
+			({ country: _, listingSlug: __, regionCode: ___, isStructure: ____, ...place }) => {
+				const stated = hours.find((item) => item.siteId === place.siteId);
+				const statement = statements.find((item) => item.siteId === place.siteId);
+				const agenda = agendas.find((item) => item.siteId === place.siteId);
+				const until = statement ? newPatientsShownUntil(statement.confirmedAt.getTime()) : null;
+				const zone = zoneOf(places, place.siteId);
+				return {
+					...place,
+					week: checkOpeningWeek(stated?.week).week,
+					byAppointmentOnly: stated?.byAppointmentOnly ?? false,
+					note: stated?.note ?? null,
+					newPatients:
+						statement && until !== null
+							? {
+									status: statement.status as NewPatientsStatus,
+									asFamilyDoctor: statement.asFamilyDoctor,
+									statedOn: todayIn(zone, statement.confirmedAt.getTime()),
+									shownUntil: todayIn(zone, until),
+									/** No longer shown: not confirmed in time. */
+									lapsed: until <= nowMs,
+								}
+							: null,
+					/** Online booking does the opposite of what is stated. */
+					agendaDisagrees: Boolean(
+						statement && agenda && agenda.acceptsNewPatients !== (statement.status === "open"),
+					),
+				};
+			},
+		),
 		absences: [...absences]
 			.map((absence) => ({
 				...absence,

@@ -55,6 +55,9 @@ export function DataSection() {
 				{(plan.data ?? []).length > 0 ? (
 					<p className="text-body text-ink">{t("closeEffect")}</p>
 				) : null}
+				{plan.data?.some((practice) => practice.isStructure) ? (
+					<p className="text-body text-ink">{t("structureEffect")}</p>
+				) : null}
 				{(plan.data ?? []).map((practice) =>
 					practice.others > 0 ? (
 						<RadioGroup
@@ -76,6 +79,7 @@ export function DataSection() {
 								}))
 							}
 							isRequired
+							className="wrap-anywhere"
 						>
 							<Radio value="close">{t("close")}</Radio>
 							{practice.members.map((person) => (

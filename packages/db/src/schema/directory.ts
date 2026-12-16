@@ -354,6 +354,11 @@ export const practitionerProfiles = directory.table("practitioner_profiles", {
 	/** `{ stepFree?, lift?, parking?, notes? }`. */
 	accessibility: jsonb(),
 	website: text(),
+	/**
+	 * The number a structure states for its page (E.164), shown instead of its register's. Null on a
+	 * practitioner's page, whose numbers are their places'. Never a number to call back for a claim.
+	 */
+	phone: text(),
 	showPhone: boolean().notNull().default(true),
 	expertises: text().array().notNull().default(sql`'{}'::text[]`),
 	/** Owner fields hidden on the public page (`photo`, `headline`, `bio`, `languages`…). */

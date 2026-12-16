@@ -115,7 +115,7 @@ export const claimChecks = directory.table(
 	],
 );
 
-/** A proof uploaded with a claim (CPS card, Ordre attestation), encrypted in object storage. */
+/** A proof uploaded with a claim (CPS card, Ordre attestation, mandate), encrypted in object storage. */
 export const claimDocuments = directory.table(
 	"claim_documents",
 	{
@@ -123,7 +123,10 @@ export const claimDocuments = directory.table(
 		claimId: text()
 			.notNull()
 			.references(() => claims.id, { onDelete: "cascade" }),
-		/** `cps_card` or `ordre_attestation`. */
+		/**
+		 * `cps_card` or `ordre_attestation` for a practitioner's page; `structure_mandate` for a
+		 * structure's: what shows that the claimant acts for it.
+		 */
 		kind: text().notNull(),
 		/** Random object key (`claims/{random}`); the object is a platform-key ciphertext. */
 		storageKey: text().notNull(),
@@ -139,7 +142,10 @@ export const claimDocuments = directory.table(
 		index("claim_documents_purge_idx")
 			.on(table.purgeAfter)
 			.where(sql`${table.purgedAt} is null and ${table.purgeAfter} is not null`),
-		check("claim_documents_kind_check", sql`${table.kind} in ('cps_card', 'ordre_attestation')`),
+		check(
+			"claim_documents_kind_check",
+			sql`${table.kind} in ('cps_card', 'ordre_attestation', 'structure_mandate')`,
+		),
 	],
 );
 

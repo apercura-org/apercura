@@ -20,6 +20,7 @@ export const PRO_ROUTES = {
 	agendaSettings: "/pro/agenda/reglages",
 	accessLog: "/pro/agenda/journal",
 	team: "/pro/equipe",
+	structures: "/pro/structures",
 	notifications: "/pro/notifications",
 	notificationsUnsubscribe: "/pro/notifications/desabonnement",
 	locum: "/pro/remplacements",

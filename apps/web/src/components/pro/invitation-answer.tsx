@@ -11,7 +11,14 @@ import { useTRPC } from "~/trpc/client";
 const KNOWN = new Set(["EMAIL_NOT_VERIFIED", "NO_SECOND_FACTOR", "ALREADY_MEMBER", "EXPIRED"]);
 
 /** Join or decline: joining needs this session's second factor (checked again on the server). */
-export function InvitationAnswer({ invitationId }: { invitationId: string }) {
+export function InvitationAnswer({
+	invitationId,
+	isStructure,
+}: {
+	invitationId: string;
+	/** An establishment's team: it has no agenda to open. */
+	isStructure: boolean;
+}) {
 	const t = useTranslations("Invitation");
 	const trpc = useTRPC();
 	const router = useRouter();
@@ -34,7 +41,7 @@ export function InvitationAnswer({ invitationId }: { invitationId: string }) {
 							{ invitationId },
 							{
 								onSuccess: () => {
-									router.replace(PRO_ROUTES.today);
+									router.replace(isStructure ? PRO_ROUTES.structures : PRO_ROUTES.today);
 									router.refresh();
 								},
 								onError: (error) =>

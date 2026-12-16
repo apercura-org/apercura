@@ -49,13 +49,14 @@ const invitationId = z.object({ invitationId: z.uuid() });
 /**
  * The practice's team (plan §10), owners only: invitations, roles, removals. The invited
  * person's side (`invitation`, `accept`, `decline`) needs a session that proved a second factor.
+ * A structure's team is managed the same way.
  */
 export const teamRouter = createTRPCRouter({
-	list: memberProcedure({ member: ["update"] }).query(({ ctx }) =>
+	list: memberProcedure({ member: ["update"] }, { of: "any" }).query(({ ctx }) =>
 		listTeam(ctx.db(), ctx.organizationId, (ctx.now ?? Date.now)()),
 	),
 
-	invite: memberProcedure({ invitation: ["create"] })
+	invite: memberProcedure({ invitation: ["create"] }, { of: "any" })
 		.input(
 			z.object({
 				email: z.email().max(254),
@@ -93,6 +94,7 @@ export const teamRouter = createTRPCRouter({
 						practiceName: created.practiceName,
 						inviterName: created.inviterName,
 						roleLabel: t(input.role),
+						isStructure: ctx.isStructure,
 					}).catch((error: unknown) => {
 						console.error(`Invitation email failed: ${mailErrorSummary(error)}`);
 					});
@@ -109,13 +111,13 @@ export const teamRouter = createTRPCRouter({
 			}),
 		),
 
-	cancelInvitation: memberProcedure({ invitation: ["cancel"] })
+	cancelInvitation: memberProcedure({ invitation: ["cancel"] }, { of: "any" })
 		.input(invitationId)
 		.mutation(({ ctx, input }) =>
 			team(() => cancelInvitation(ctx.db(), ctx.organizationId, input.invitationId)),
 		),
 
-	updateRole: memberProcedure({ member: ["update"] })
+	updateRole: memberProcedure({ member: ["update"] }, { of: "any" })
 		.input(z.object({ memberId: z.string().min(1).max(64), role }))
 		.mutation(({ ctx, input }) =>
 			team(() =>
@@ -128,7 +130,7 @@ export const teamRouter = createTRPCRouter({
 			),
 		),
 
-	remove: memberProcedure({ member: ["delete"] })
+	remove: memberProcedure({ member: ["delete"] }, { of: "any" })
 		.input(z.object({ memberId: z.string().min(1).max(64) }))
 		.mutation(({ ctx, input }) =>
 			team(() =>

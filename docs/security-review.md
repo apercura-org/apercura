@@ -88,6 +88,12 @@ HDS perimeter and outgoing email (minimal content).
   and answers nothing else, so a page there cannot reach the API on its own origin; the app's
   cookies name no domain and never go to them. Hostile `Host` values are unit-tested
   (`src/proxy.test.ts`).
+- **Pages managed by their structure** (`FEATURE_STRUCTURES`). A structure's organization holds the
+  same roles as a practice's, so the separation is in one place: `memberProcedure` refuses a
+  structure unless a procedure says it serves one, and the upload and feed routes refuse it too. Its
+  claim always ends with an administrator, after a call to a number of the register; a link with a
+  practitioner is a line on two pages and is read by no access check. Any takeover of a claimed page,
+  a practitioner's included, now cancels the open invitations of the former team.
 - **Infrastructure.** The image is multi-stage, runs as `node`, holds no
   secret (built with `SKIP_ENV_VALIDATION`, `.env*` excluded from the
   context); the self-hosted stack publishes the app only, on 127.0.0.1; the

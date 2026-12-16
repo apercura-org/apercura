@@ -118,8 +118,13 @@ test, reflow at 390 px and a Lighthouse CI score of 100. What is left is manual:
    (`AiProvider`). It never invents a title, a diploma or a specialty, and never receives patient
    data. Medic Remplacement had a bio and headline generator that worked this way, one locale
    at a time.
-4. **Pages managed by their structure**: health centres, multi-professional practices (MSP) and
-   clinics edit their own establishment page and the agendas they host.
+4. **Pages managed by their structure**: the first slice is built, off by default
+   (`FEATURE_STRUCTURES`): a French health centre or multi-professional practice (MSP) claims its
+   establishment page, edits it with its team and presents the practitioners who agree to it
+   ([docs](./docs/public-site.md#pages-managed-by-their-structure)). Next: the agendas a structure
+   hosts for its practitioners. Then: another proof for the structures without a phone number in the
+   register (the Assurance Maladie's list that completes FINESS+ covers the health centres, not the
+   MSPs), clinics, and other countries.
 5. **Locum marketplace**: its first two slices are built, off by default (`FEATURE_LOCUM`). What it does
    and what remains are in its own section below.
 6. **Two-way calendar sync**: its first slice is built, off by default (`FEATURE_CALENDAR_SYNC`):

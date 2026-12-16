@@ -16,17 +16,30 @@
  * (`claimPolicyOf`): Austria publishes no registry email and has no
  * e-identity open to Apercura, so a claim there is a document reviewed by an
  * administrator, and nothing else.
+ *
+ * A structure of France (a health centre, a maison de santé) is claimed by a person in charge of it,
+ * who proves that they act for it: a document and a callback to the register's phone, both
+ * reviewed by an administrator (`claimPolicyOfPage`).
  */
+import { FR_FINESS_SCHEME } from "./taxonomy/fr-establishments";
 import type { PracticeKind } from "./taxonomy/types";
 
 export type VerificationMethodId = "psc" | "registry_email" | "document" | "phone_callback";
 
 export type CheckStatus = "pending" | "passed" | "failed";
 
+/** The page a claim is about, as far as its rules go: its market, and who the page is about. */
+export interface ClaimedPage {
+	/** Market of the page (ISO 3166-1 alpha-2). */
+	country: string;
+	/** Scheme of its number: an establishment of France (`FR-FINESS`) is claimed for a structure. */
+	idScheme: string;
+}
+
 /** What a method needs to know about the claimed record. */
 export interface ClaimSubject {
-	/** Market of the practitioner (ISO 3166-1 alpha-2); France when absent. */
-	country?: string;
+	/** Market and scheme of the page; a French practitioner's when absent. */
+	page?: ClaimedPage;
 	/** National identifier of the practitioner (an RPPS in France). */
 	rpps: string;
 	activities: readonly {
@@ -155,6 +168,15 @@ const DOCUMENT_REVIEW_POLICY: ClaimPolicy = {
 	reviewRequires: ["document"],
 };
 
+/**
+ * A structure of France: somebody in charge of it, never one person's professional identity (Pro
+ * Santé Connect) nor whoever reads its shared mailbox. Both proofs, and always an administrator.
+ */
+const STRUCTURE_POLICY: ClaimPolicy = {
+	methods: ["document", "phone_callback"],
+	reviewRequires: ["document", "phone_callback"],
+};
+
 export const CLAIM_POLICIES: Readonly<Record<string, ClaimPolicy>> = {
 	FR: FRANCE_POLICY,
 	AT: DOCUMENT_REVIEW_POLICY,
@@ -184,6 +206,11 @@ export function claimPolicyOf(country: string | null | undefined): ClaimPolicy {
 	return CLAIM_POLICIES[country] ?? DOCUMENT_REVIEW_POLICY;
 }
 
+/** The claim policy of one page: its market's, or a structure's. */
+export function claimPolicyOfPage(page: ClaimedPage | null | undefined): ClaimPolicy {
+	return page?.idScheme === FR_FINESS_SCHEME ? STRUCTURE_POLICY : claimPolicyOf(page?.country);
+}
+
 /**
  * Whether a market's claims accept a method, from its claim policy: Pro Santé Connect is
  * offered, for claims and for signing in, only where this is true.
@@ -200,7 +227,7 @@ export function availableMethods(
 	subject: ClaimSubject,
 	options: MethodOptions,
 ): VerificationMethod[] {
-	return claimPolicyOf(subject.country)
+	return claimPolicyOfPage(subject.page)
 		.methods.map((id) => VERIFICATION_METHODS[id])
 		.filter((method) => method.isAvailable(subject, options));
 }
@@ -247,9 +274,9 @@ export type ClaimAssessment =
 export function assessClaim(
 	checks: CheckSummary,
 	contest: boolean,
-	country?: string | null,
+	page?: ClaimedPage,
 ): ClaimAssessment {
-	const policy = claimPolicyOf(country);
+	const policy = claimPolicyOfPage(page);
 	const offers = (id: VerificationMethodId) => policy.methods.includes(id);
 	const strong =
 		offers("psc") && passed(checks, "psc")
@@ -280,9 +307,9 @@ export function canSubmitForReview(checks: CheckSummary, contest: boolean): bool
 export function canApprove(
 	checks: CheckSummary,
 	contest: { incumbentViaPsc: boolean } | null,
-	country?: string | null,
+	page?: ClaimedPage,
 ): boolean {
-	const assessment = assessClaim(checks, contest !== null, country);
+	const assessment = assessClaim(checks, contest !== null, page);
 	if (assessment.kind === "incomplete") return false;
 	if (contest?.incumbentViaPsc && !passed(checks, "psc")) return false;
 	return true;

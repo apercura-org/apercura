@@ -37,6 +37,7 @@ async function Invitation({ locale, id }: { locale: Locale; id: string }) {
 	});
 	const t = await getTranslations({ locale, namespace: "Invitation" });
 	const tRoles = await getTranslations({ locale, namespace: "auth.roles" });
+	const tTeam = await getTranslations({ locale, namespace: "Team" });
 	const tCommon = await getTranslations({ locale, namespace: "Agenda.common" });
 	const format = await getFormatter({ locale });
 	const invitation = await caller.team.invitation({ invitationId: id });
@@ -54,7 +55,7 @@ async function Invitation({ locale, id }: { locale: Locale; id: string }) {
 						{t("open.lead", {
 							inviter: invitation.inviterName,
 							practice: invitation.practiceName,
-							role: tRoles(invitation.role),
+							role: invitation.isStructure ? tTeam("structure.manager") : tRoles(invitation.role),
 						})}
 					</p>
 					{invitation.practitioner ? (
@@ -70,7 +71,7 @@ async function Invitation({ locale, id }: { locale: Locale; id: string }) {
 							}),
 						})}
 					</p>
-					<InvitationAnswer invitationId={id} />
+					<InvitationAnswer invitationId={id} isStructure={invitation.isStructure} />
 				</div>
 			);
 			break;
@@ -80,8 +81,11 @@ async function Invitation({ locale, id }: { locale: Locale; id: string }) {
 					title={t("accepted.title")}
 					description={t("accepted.body", { practice: invitation.practiceName })}
 					action={
-						<Link href={PRO_ROUTES.today} className={buttonClass("stamp")}>
-							{t("accepted.action")}
+						<Link
+							href={invitation.isStructure ? PRO_ROUTES.structures : PRO_ROUTES.today}
+							className={buttonClass("stamp")}
+						>
+							{t(invitation.isStructure ? "accepted.structureAction" : "accepted.action")}
 						</Link>
 					}
 				/>
@@ -114,7 +118,7 @@ async function Invitation({ locale, id }: { locale: Locale; id: string }) {
 			locale={locale}
 			messages={PRO_MESSAGES.invitation}
 			current={PRO_ROUTES.home}
-			title={t("title")}
+			title={t("isStructure" in invitation && invitation.isStructure ? "structureTitle" : "title")}
 		>
 			{body}
 		</ProShell>

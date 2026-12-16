@@ -14,11 +14,13 @@ export async function sendInvitationEmail(options: {
 	practiceName: string;
 	inviterName: string;
 	roleLabel: string;
+	/** To an establishment's team (FEATURE_STRUCTURES): its page, and no patient. */
+	isStructure: boolean;
 }) {
 	await sendNotice({
 		to: options.to,
 		locale: options.locale,
-		kind: "teamInvitation",
+		kind: options.isStructure ? "structureTeamInvitation" : "teamInvitation",
 		values: {
 			practice: options.practiceName,
 			inviter: options.inviterName,

@@ -1,4 +1,5 @@
 import "server-only";
+import { FR_FINESS_SCHEME } from "@apercura/core/taxonomy";
 import type { Database } from "@apercura/db";
 import {
 	account,
@@ -11,10 +12,6 @@ import {
 	notifications,
 	organization,
 	passkey,
-	practiceSites,
-	practitionerAbsences,
-	practitionerNewPatients,
-	practitionerOpeningHours,
 	practitionerProfiles,
 	practitioners,
 	pushSubscriptions,
@@ -27,16 +24,19 @@ import { closeOrganization, finalizeClosures } from "../booking/closure";
 import { revokeOrganizationFeeds } from "../booking/feeds";
 import { eraseLocumProfile, exportLocum } from "../locum/lifecycle";
 import { eraseAuthor } from "../locum/message-lifecycle";
+import { releasePage } from "../profile/release";
 import type { StorageDriver } from "../storage";
+import { handOverStructure } from "../structures/service";
 
 /**
  * A JSON copy of everything the platform holds about the account (GDPR art.
  * 15 and 20): profile, sign-in methods (never their secrets), sessions,
  * memberships and organizations, claims with their checks and document
  * metadata, the page content, opening hours, statements about new patients, absences and web site of
- * the practitioners it owns, the calendars linked to its agendas and their busy times (never their
- * address or password), its replacements on both sides (as a locum and as a practice), and its
- * notifications, their channels and devices (never a device's address or keys).
+ * the practitioners and structures it owns, the links between them, the calendars linked to its
+ * agendas and their busy times (never their address or password), its replacements on both sides (as
+ * a locum and as a practice), and its notifications, their channels and devices (never a device's
+ * address or keys).
  */
 export async function exportAccount(db: Database, userId: string, headers?: Headers) {
 	const [person] = await db
@@ -147,6 +147,16 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 							'updatedAt', x.updated_at) ORDER BY x.starts_on, x.id), '[]'::jsonb)
 						FROM directory.practitioner_absences x
 						WHERE x.practitioner_id = ${practitioners.id})`,
+					structureLinks: sql<unknown[]>`(
+						SELECT coalesce(jsonb_agg(jsonb_build_object(
+							'structure', st.last_name, 'finess', st.national_id,
+							'professional', concat_ws(' ', pro.first_name, pro.last_name),
+							'rpps', pro.national_id, 'status', l.status, 'invitedAt', l.invited_at,
+							'answeredAt', l.answered_at) ORDER BY l.invited_at, l.id), '[]'::jsonb)
+						FROM directory.structure_professionals l
+						JOIN directory.practitioners st ON st.id = l.structure_id
+						JOIN directory.practitioners pro ON pro.id = l.practitioner_id
+						WHERE ${practitioners.id} IN (l.structure_id, l.practitioner_id))`,
 					site: sql<unknown>`(
 						SELECT to_jsonb(s) - 'practitioner_id' - 'organization_id' - 'user_id'
 						FROM directory.practice_sites s
@@ -266,9 +276,17 @@ export type PracticeOutcome =
  */
 export async function deletionPlan(db: Database, userId: string) {
 	const owned = await db.$client<
-		{ organizationId: string; name: string; practitionerId: number | null; others: number }[]
+		{
+			organizationId: string;
+			name: string;
+			practitionerId: number | null;
+			/** A structure handed over keeps its page as it is; a practitioner's page is theirs alone. */
+			isStructure: boolean;
+			others: number;
+		}[]
 	>`
 		SELECT o.id AS "organizationId", o.name, p.id AS "practitionerId",
+			coalesce(p.id_scheme = ${FR_FINESS_SCHEME}, false) AS "isStructure",
 			(SELECT count(*)::integer FROM directory.member x
 				WHERE x.organization_id = o.id AND x.user_id <> ${userId}) AS others
 		FROM directory.member m
@@ -309,6 +327,8 @@ export async function deletionPlan(db: Database, userId: string) {
  *   unclaimed, the owner's content, photo, opening hours, statements about new
  *   patients, absences and web site deleted (the page itself stays, built from open
  *   data, unless the owner removed it);
+ * - a structure handed to a member keeps its page, its statements and its professionals, with the
+ *   member as its verified owner;
  * - its replacements as a locum: confirmed ones that are not over are cancelled, the profile and
  *   its applications erased; past ones keep the copied names until their own retention. A practice
  *   handed to a member keeps its missions, a closed one loses them;
@@ -355,6 +375,16 @@ export async function deleteAccount(
 			// The practice first: closing it takes the practitioners' booking locks before any
 			// other row of theirs is touched.
 			const outcome = input.practices[practice.organizationId] ?? { kind: "close" };
+			if (outcome.kind === "transfer" && practice.isStructure && practice.practitionerId) {
+				const promoted = await handOverStructure(tx, {
+					structureId: practice.practitionerId,
+					organizationId: practice.organizationId,
+					fromUserId: input.userId,
+					toUserId: outcome.memberUserId,
+				});
+				if (!promoted) throw new AccountError("NO_SUCH_MEMBER");
+				continue;
+			}
 			if (outcome.kind === "transfer") {
 				const promoted = await tx
 					.update(member)
@@ -387,24 +417,8 @@ export async function deleteAccount(
 			}
 			if (practice.practitionerId) {
 				practitionerIds.push(practice.practitionerId);
-				const [profile] = await tx
-					.select({ photoKey: practitionerProfiles.photoKey })
-					.from(practitionerProfiles)
-					.where(eq(practitionerProfiles.practitionerId, practice.practitionerId));
-				if (profile?.photoKey) objects.push(profile.photoKey);
-				for (const content of [
-					practitionerProfiles,
-					practitionerOpeningHours,
-					practitionerNewPatients,
-					practitionerAbsences,
-					practiceSites,
-				]) {
-					await tx.delete(content).where(eq(content.practitionerId, practice.practitionerId));
-				}
-				await tx
-					.update(practitioners)
-					.set({ claimStatus: "unclaimed", ownerOrgId: null })
-					.where(eq(practitioners.id, practice.practitionerId));
+				const photoKey = await releasePage(tx, practice.practitionerId);
+				if (photoKey) objects.push(photoKey);
 			}
 		}
 		const documents = await tx.execute<{ storage_key: string }>(sql`

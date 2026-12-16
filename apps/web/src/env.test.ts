@@ -203,6 +203,13 @@ describe("environment validation messages", () => {
 		).toEqual(["UMAMI_WEBSITE_ID"]);
 	});
 
+	it("lets structures manage their page only when asked", () => {
+		expect(serverSchema.parse(VALID).FEATURE_STRUCTURES).toBe(false);
+		expect(serverSchema.parse({ ...VALID, FEATURE_STRUCTURES: "true" }).FEATURE_STRUCTURES).toBe(
+			true,
+		);
+	});
+
 	it("serves practice sites only when asked, never on the app's own host", () => {
 		expect(serverSchema.parse(VALID).FEATURE_PRACTICE_SITES).toBe(false);
 		const domain = (PRACTICE_SITE_DOMAIN: string, APP_URL = "https://apercura.example.org") =>

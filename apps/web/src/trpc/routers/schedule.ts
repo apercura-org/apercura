@@ -14,8 +14,11 @@ import {
 } from "~/server/schedule/service";
 import { createTRPCRouter, memberProcedure } from "../init";
 
-const readPage = memberProcedure({ page: ["read"] });
-const editPage = memberProcedure({ page: ["update"] });
+/** Opening hours and closures are those of a practitioner's page or of a structure's. */
+const readPage = memberProcedure({ page: ["read"] }, { of: "any" });
+const editPage = memberProcedure({ page: ["update"] }, { of: "any" });
+/** Taking new patients is a practitioner's statement alone. */
+const editPractice = memberProcedure({ page: ["update"] });
 
 const CODE_FOR: Record<ScheduleError["code"], TRPCError["code"]> = {
 	NOT_FOUND: "NOT_FOUND",
@@ -66,7 +69,7 @@ export const scheduleRouter = createTRPCRouter({
 		}),
 	),
 
-	saveNewPatients: editPage.input(newPatientsSchema).mutation(({ ctx, input }) =>
+	saveNewPatients: editPractice.input(newPatientsSchema).mutation(({ ctx, input }) =>
 		scheduleCall(async () => {
 			const { id } = await practitionerOfOrganization(ctx.db(), ctx.organizationId);
 			await saveNewPatients(ctx.db(), {

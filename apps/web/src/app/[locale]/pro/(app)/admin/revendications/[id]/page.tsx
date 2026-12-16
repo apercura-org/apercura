@@ -1,4 +1,5 @@
 import { formatPersonName } from "@apercura/core";
+import { FR_FINESS_SCHEME } from "@apercura/core/taxonomy";
 import { Badge, FieldList, FieldRow, Notice } from "@apercura/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -66,7 +67,11 @@ async function Detail({ locale, id }: { locale: Locale; id: string }) {
 			</p>
 			{claim.contest ? (
 				<Notice tone="error" title={t("claim.contestTitle")}>
-					{detail.incumbent?.viaPsc ? t("claim.contestPsc") : t("claim.contestBody")}
+					{practitioner.idScheme === FR_FINESS_SCHEME
+						? t("claim.contestStructure")
+						: detail.incumbent?.viaPsc
+							? t("claim.contestPsc")
+							: t("claim.contestBody")}
 				</Notice>
 			) : null}
 
@@ -88,7 +93,13 @@ async function Detail({ locale, id }: { locale: Locale; id: string }) {
 						}
 						value={
 							<Link
-								href={{ pathname: "/praticien/[slug]", params: { slug: practitioner.slug } }}
+								href={{
+									pathname:
+										practitioner.idScheme === FR_FINESS_SCHEME
+											? "/etablissement/[slug]"
+											: "/praticien/[slug]",
+									params: { slug: practitioner.slug },
+								}}
 								// The page lives in its market's language (`/at/arzt/…` for Austria).
 								locale={
 									marketOf(locale) === practitioner.country

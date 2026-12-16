@@ -1070,6 +1070,8 @@ export type EstablishmentInput = AddressInput & {
 	finess: string;
 	coordinates: { lat: number; lon: number } | null;
 	phone: string | null;
+	/** The hours and closures the structure that manages the page states, if any. */
+	openingHours?: readonly OpeningHoursInput[];
 };
 
 const ESTABLISHMENT_TYPES = { hospital: "Hospital", health_center: "MedicalClinic" } as const;
@@ -1088,6 +1090,7 @@ export function establishmentNode(input: EstablishmentInput): Thing {
 		address: postalAddress(input),
 		geo: input.coordinates ? geoCoordinates(input.coordinates) : undefined,
 		telephone: e164(input.phone),
+		openingHoursSpecification: openingHoursOf(input.openingHours),
 		mainEntityOfPage: ref(ids.webPage(input.url)),
 	} as Hospital | MedicalClinic | MedicalOrganization | Pharmacy | DiagnosticLab);
 }

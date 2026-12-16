@@ -8,6 +8,7 @@ import { siteOrigin } from "~/lib/site-url";
 import { emailLocale } from "../mail/auth-emails";
 import { sendNotice } from "../mail/notices";
 import { type Revalidate, refreshPractitioners } from "../refresh";
+import { ownersOfPage } from "../structures/links";
 import type { ApprovalResult } from "./service";
 
 export async function userContact(db: Database, userId: string) {
@@ -35,7 +36,8 @@ async function quietly(task: Promise<unknown>) {
 
 /**
  * After a claim is verified: rebuild the page (the verified stamp shows at
- * once), tell the new owner, and tell the account that lost a contest.
+ * once), tell the new owner, and tell the account that lost a contest. A structure's owner goes
+ * straight to its page: it has no onboarding.
  */
 export async function afterApproval(db: Database, result: ApprovalResult, revalidate?: Revalidate) {
 	await refreshPractitioners(db.$client, [result.practitionerId], revalidate);
@@ -45,9 +47,14 @@ export async function afterApproval(db: Database, result: ApprovalResult, revali
 			sendNotice({
 				to: claimant.email,
 				locale: claimant.locale,
-				kind: "claimVerified",
+				kind: result.isStructure ? "structureVerified" : "claimVerified",
 				values: { name: claimant.name },
-				actionUrl: proUrl("/pro/bienvenue", claimant.locale),
+				actionUrl: proUrl(
+					result.isStructure
+						? { pathname: "/pro/structures/[id]", params: { id: result.organizationId } }
+						: "/pro/bienvenue",
+					claimant.locale,
+				),
 			}),
 		);
 	}
@@ -58,11 +65,32 @@ export async function afterApproval(db: Database, result: ApprovalResult, revali
 				sendNotice({
 					to: loser.email,
 					locale: loser.locale,
-					kind: "claimSuperseded",
+					kind: result.isStructure ? "structureSuperseded" : "claimSuperseded",
 					values: { name: loser.name },
 				}),
 			);
 		}
+	}
+}
+
+/**
+ * Tells the owners of a practitioner's page that a structure asks to show them. An email of its
+ * own: they may have never opened the practitioner space since they claimed their page.
+ */
+export async function notifyStructureInvitation(
+	db: Database,
+	invited: { practitionerId: number; structureName: string },
+) {
+	for (const owner of await ownersOfPage(db, invited.practitionerId)) {
+		await quietly(
+			sendNotice({
+				to: owner.email,
+				locale: owner.locale,
+				kind: "structureInvitation",
+				values: { name: owner.name, structure: invited.structureName },
+				actionUrl: proUrl("/pro/structures", owner.locale),
+			}),
+		);
 	}
 }
 

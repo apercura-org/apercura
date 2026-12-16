@@ -16,6 +16,7 @@ import {
 	frEstablishmentProfessionOfListing,
 	isFrEstablishmentListingSlug,
 	isFrEstablishmentProfession,
+	isFrStructureProfession,
 } from "./fr-establishments";
 
 describe("France's establishments (#323)", () => {
@@ -30,6 +31,16 @@ describe("France's establishments (#323)", () => {
 		expect(frEstablishmentProfessionOf("355")).toBe("FR_HOSPITAL");
 		const categories = Object.values(FR_ESTABLISHMENT_KINDS).flatMap((kind) => kind.categories);
 		expect(new Set(categories).size).toBe(categories.length);
+	});
+
+	it("lets only health centres and multi-professional practices be managed by their structure", () => {
+		expect(Object.keys(FR_ESTABLISHMENT_KINDS).filter(isFrStructureProfession)).toEqual([
+			"FR_HEALTH_CENTRE",
+			"FR_MULTIPROFESSIONAL_PRACTICE",
+		]);
+		for (const other of ["FR_PHARMACY", "FR_HOSPITAL", "FR_SEXUAL_HEALTH", "10", null]) {
+			expect(isFrStructureProfession(other)).toBe(false);
+		}
 	});
 
 	it("leaves out legal entities, head offices, home services and social care", () => {
