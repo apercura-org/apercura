@@ -29,6 +29,7 @@ import {
 	useStatementApi,
 	useStatementKey,
 } from "./statement-shared";
+import { WorkedDays } from "./worked-days";
 
 type Names = Record<LocumParty, string>;
 
@@ -57,8 +58,8 @@ export function StatementSection({
 		queryFn: () => api.ofEngagement({ engagementId }),
 	});
 	const { data } = query;
-	// Nothing to settle here, and nothing was: the days of a cancelled replacement are free again.
-	if (data?.status === "cancelled" && data.statements.length === 0) return null;
+	// Nothing to settle here, and nothing was: cancelled before it began, or nobody is left to agree.
+	if (data?.status === "cancelled" && data.statements.length === 0 && !data.workedDays) return null;
 	return (
 		<section aria-labelledby="locum-statements" className="flex flex-col gap-6">
 			<div className="flex flex-col gap-2">
@@ -115,7 +116,7 @@ function Statements({
 	const router = useRouter();
 	const [choosing, setChoosing] = useState(false);
 	const { collectedBy, side } = data;
-	const open = data.status !== "cancelled";
+	const open = data.settleable;
 	const writer = collectedBy === side;
 	/** "November 2026", or the whole replacement. */
 	const periodName = (month: string | null) =>
@@ -135,6 +136,16 @@ function Statements({
 
 	return (
 		<div className="flex flex-col gap-6">
+			{data.workedDays ? (
+				<WorkedDays
+					engagementId={engagementId}
+					organizationId={organizationId}
+					data={data.workedDays}
+					otherName={names[otherParty(side)]}
+					labels={labels}
+					canEngage={canEngage}
+				/>
+			) : null}
 			{open && canEngage && (choosing || !collectedBy) ? (
 				<CollectorForm
 					data={data}
@@ -166,9 +177,9 @@ function Statements({
 						</Button>
 					) : null}
 				</div>
-			) : (
+			) : open ? (
 				<p className="text-body text-ink">{t("collector.unknown")}</p>
-			)}
+			) : null}
 
 			{data.statements.length > 0 ? (
 				<DataTable stacked caption={t("caption")} captionHidden>

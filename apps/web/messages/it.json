@@ -6335,6 +6335,73 @@
 			"saving": "Salvataggio",
 			"saved": "I suoi giorni sono salvati."
 		},
+		"corrections": {
+			"workedDays": {
+				"heading": "Giorni lavorati prima dell’annullamento",
+				"intro": "Questa sostituzione è stata annullata dopo l’inizio. I giorni già lavorati possono ancora essere regolati: una parte li indica, l’altra li conferma, e il rendiconto riguarda solo quelli.",
+				"agreed": "Le due parti sono d’accordo su questi giorni.",
+				"mine": "Il suo elenco attende la risposta di {name}.",
+				"theirs": "{name} indica questi giorni. Li confermi, o invii il suo elenco.",
+				"none": "Non è stato lavorato nessun giorno.",
+				"day": "{day}: {part}",
+				"question": "Che cosa è stato lavorato ogni giorno?",
+				"hint": "I giorni previsti fino all’annullamento. Se è stata lavorata solo una parte della giornata, scelga quella parte.",
+				"settled": "Già regolato da un rendiconto accettato.",
+				"notWorked": "Non lavorato",
+				"send": "Inviare l’elenco",
+				"sent": "L’elenco è inviato. L’altra parte può confermarlo.",
+				"confirm": "Confermare questi giorni",
+				"confirmed": "Le due parti sono d’accordo sui giorni lavorati.",
+				"propose": "Inviare un altro elenco",
+				"change": "Modificare l’elenco",
+				"assistantNote": "Indica e conferma i giorni il titolare o un professionista dello studio.",
+				"closed": "L’altra parte ha chiuso il suo account: questo elenco non cambia più."
+			},
+			"creditNote": {
+				"needed": "La correzione cambia quanto le è dovuto. La nota {number}, emessa il {date}, resta com’è: una nota di credito la annulla per intero. Potrà poi emettere una nuova nota se le è ancora dovuto qualcosa.",
+				"accountant": "Apercura non può dire quale forma valga per la sua contabilità: verifichi con il suo commercialista che una nota di credito sia adatta a questa correzione.",
+				"issue": "Annullare la nota {number} con una nota di credito",
+				"assistantNote": "Emette la nota di credito il titolare o un professionista dello studio.",
+				"dialog": {
+					"title": "Emettere questa nota di credito?",
+					"body": "Annulla per intero la nota {number} e prende il numero successivo della sua serie. Una volta emessa, non cambia più.",
+					"confirm": "Emettere la nota di credito",
+					"cancel": "Non ora"
+				},
+				"covering": "La nota {number}, emessa il {date}, resta valida: la correzione non cambia la somma dovuta.",
+				"superseded": "Un rendiconto corretto ha sostituito questo. Se la somma è cambiata, la parte che ha emesso questa nota la annulla con una nota di credito, dalla pagina della correzione.",
+				"cancelled": "Annullata dalla nota di credito {number}, emessa il {date}.",
+				"download": "Scaricare la nota di credito (PDF, in francese)",
+				"others": "Altri documenti di questo periodo",
+				"noteItem": "Nota degli onorari {number}, emessa il {date} (PDF)",
+				"creditItem": "Nota di credito {number}, emessa il {date}, che annulla la nota {about} (PDF)"
+			},
+			"year": {
+				"heading": "Note e note di credito emesse nel {year}",
+				"intro": "Le note degli onorari meno le note di credito, secondo il giorno di emissione. Una nota di credito conta nell’anno in cui è emessa, anche se la nota che annulla è dell’anno precedente.",
+				"mine": "Ha fatturato, al netto",
+				"theirs": "Le è stato fatturato, al netto",
+				"note": "Nota degli onorari {number}",
+				"credit": "Nota di credito {number}",
+				"cancels": "Annulla {number}",
+				"replaces": "Annulla e sostituisce {number}",
+				"columns": {
+					"document": "Documento",
+					"issuedOn": "Emesso il",
+					"issuer": "Emesso da",
+					"amount": "Importo"
+				},
+				"export": "Scaricare le note e le note di credito (CSV, in francese)"
+			},
+			"errors": {
+				"WORKED_DAYS_REQUIRED": "Le due parti devono prima accordarsi sui giorni lavorati prima dell’annullamento.",
+				"DAY_SETTLED": "Un rendiconto accettato regola già uno di questi giorni: deve restare nell’elenco così com’è.",
+				"UNKNOWN_DAY": "Uno di questi giorni non era previsto, o viene dopo l’annullamento.",
+				"CREDIT_NOTE_FIRST": "Annulli prima la nota precedente con una nota di credito.",
+				"NOTHING_TO_CREDIT": "Non c’è nessuna nota da annullare: lo è già, o il suo importo è ancora giusto.",
+				"BILLING_REQUIRED": "Mancano i suoi dati di fatturazione. Li compili, poi riprovi."
+			}
+		},
 		"statements": {
 			"noPatientData": "Solo importi: mai il nome di un paziente, una prestazione o altri dati di pazienti, nemmeno nella nota.",
 			"due": "{from} deve {amount} a {to}.",
@@ -7425,6 +7492,22 @@
 			"locum_fee_note_issued": {
 				"title": "Una nota degli onorari è emessa",
 				"body": "La nota degli onorari per la sostituzione iniziata il {date} può essere scaricata."
+			},
+			"locum_statement_corrected": {
+				"title": "Un rendiconto corretto da verificare",
+				"body": "Il rendiconto degli onorari della sostituzione iniziata il {date} è stato corretto e attende la sua risposta."
+			},
+			"locum_credit_note_issued": {
+				"title": "Una nota degli onorari è annullata",
+				"body": "Una nota di credito annulla una nota degli onorari della sostituzione iniziata il {date}. Può essere scaricata."
+			},
+			"locum_worked_days_proposed": {
+				"title": "Giorni lavorati da confermare",
+				"body": "La sostituzione iniziata il {date} è stata annullata dopo l’inizio. L’altra parte indica i giorni lavorati e attende la sua risposta."
+			},
+			"locum_worked_days_agreed": {
+				"title": "I giorni lavorati sono confermati",
+				"body": "L’altra parte conferma i giorni lavorati della sostituzione iniziata il {date}. Ora possono essere regolati."
 			},
 			"locum_message": {
 				"title": "Nuovo messaggio",

@@ -132,17 +132,27 @@ export interface StatementPeriod {
 	to: LocalDate;
 }
 
+/** The span of the days of `month`, or of all of them; null when there is none. */
+export function statementPeriod(
+	days: readonly LocumDay[],
+	month: string | null,
+): StatementPeriod | null {
+	const own = month ? days.filter((day) => day.date.startsWith(month)) : days;
+	if (own.length === 0) return null;
+	const { startsOn, endsOn } = daysSpan(own);
+	return { month, from: startsOn, to: endsOn };
+}
+
 /**
  * The periods an engagement can be settled by: all of it, then each month it has days in when it
- * has several. A period starts and ends on days of the engagement.
+ * has several. A period starts and ends on days of the engagement. None without a day: nothing
+ * was worked before it was cancelled.
  */
 export function statementPeriods(days: readonly LocumDay[]): StatementPeriod[] {
-	const period = (month: string | null): StatementPeriod => {
-		const span = daysSpan(month ? days.filter((day) => day.date.startsWith(month)) : days);
-		return { month, from: span.startsOn, to: span.endsOn };
-	};
 	const months = [...new Set(sortDays(days).map((day) => day.date.slice(0, 7)))];
-	return [period(null), ...(months.length > 1 ? months.map(period) : [])];
+	return [null, ...(months.length > 1 ? months : [])].flatMap(
+		(month) => statementPeriod(days, month) ?? [],
+	);
 }
 
 export const STATEMENT_STATUSES = ["draft", "sent", "contested", "accepted", "superseded"] as const;

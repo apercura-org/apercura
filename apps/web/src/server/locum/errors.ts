@@ -70,12 +70,20 @@ export type LocumErrorCode =
 	| "TERMS_REQUIRED"
 	/** Nothing more is settled nor signed on a cancelled replacement. */
 	| "ENGAGEMENT_CANCELLED"
+	/** Cancelled after it began: both sides first agree on the days that were worked. */
+	| "WORKED_DAYS_REQUIRED"
+	/** An accepted statement settles this day: a list of worked days cannot leave it out. */
+	| "DAY_SETTLED"
 	/** The other side's account or practice is gone: nobody could answer. */
 	| "OTHER_SIDE_LEFT"
 	/** No billing details yet to issue a fee note from. */
 	| "BILLING_REQUIRED"
 	/** A fee note needs an accepted statement under which the issuer is owed something. */
 	| "NOTHING_DUE"
+	/** The issuer's former note is for another amount: a credit note cancels it first. */
+	| "CREDIT_NOTE_FIRST"
+	/** No note of the issuer to cancel: none, cancelled already, or still what is due. */
+	| "NOTHING_TO_CREDIT"
 	/** A side closed the conversation, or has left. */
 	| "CONVERSATION_CLOSED"
 	/** A party has not given its address and its council yet. */
@@ -146,9 +154,13 @@ const TRPC_CODES: Record<LocumErrorCode, TRPCError["code"]> = {
 	NO_DAYS: "BAD_REQUEST",
 	TERMS_REQUIRED: "BAD_REQUEST",
 	ENGAGEMENT_CANCELLED: "CONFLICT",
+	WORKED_DAYS_REQUIRED: "PRECONDITION_FAILED",
+	DAY_SETTLED: "CONFLICT",
 	OTHER_SIDE_LEFT: "CONFLICT",
 	BILLING_REQUIRED: "PRECONDITION_FAILED",
 	NOTHING_DUE: "CONFLICT",
+	CREDIT_NOTE_FIRST: "CONFLICT",
+	NOTHING_TO_CREDIT: "CONFLICT",
 	CONVERSATION_CLOSED: "CONFLICT",
 	CONTRACT_INCOMPLETE: "PRECONDITION_FAILED",
 	CONTRACT_OUTDATED: "CONFLICT",

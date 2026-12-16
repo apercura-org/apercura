@@ -1,9 +1,10 @@
 import "server-only";
 import { FULL_SHARE_BPS } from "@apercura/core/retrocession";
 import { feeNoteNumber, type VatGround } from "~/lib/locum-statement-schema";
-import { type PdfFact, renderPdf } from "~/server/pdf/document";
-import type { FeeNote } from "./statement-billing";
+import { type PdfFact, type PdfWriter, renderPdf } from "~/server/pdf/document";
+import type { CreditNote, FeeNote } from "./statement-billing";
 import {
+	DOCUMENT,
 	euros,
 	frenchDate,
 	frenchDay,
@@ -166,12 +167,11 @@ export async function statementPdf(statement: Statement) {
 	);
 }
 
-/** The fee note, from the copy made the day it was issued. */
-export async function feeNotePdf({ statement, note, replaces }: FeeNote) {
+/** How the sum due to the issuer of a note was worked out, and what it is for. */
+function dueOf(statement: Statement) {
 	const { settlement, terms, engagement } = statement;
 	const due = settlement?.due;
 	if (!due) return null;
-	const number = feeNoteNumber(note.number);
 	const share =
 		due.to === "locum" ? terms.locumShareBps : FULL_SHARE_BPS - (terms.locumShareBps ?? 0);
 	const travelShare =
@@ -210,8 +210,44 @@ export async function feeNotePdf({ statement, note, replaces }: FeeNote) {
 				] as [string, string][])
 			: []),
 	];
-	const address = (line: string, postcode: string, town: string) => `${line}, ${postcode} ${town}`;
+	return {
+		rows,
+		cents: due.cents,
+		what:
+			due.to === "locum"
+				? `Honoraires du remplacement de ${engagement.replacedName} par ${engagement.locumName}.`
+				: `Part des honoraires conservée par le praticien remplacé, pour le remplacement de ${engagement.replacedName} par ${engagement.locumName}.`,
+	};
+}
 
+const address = (line: string, postcode: string, town: string) => `${line}, ${postcode} ${town}`;
+
+/** Who a document is from and to, as copied the day it was issued. */
+function printParties(pdf: PdfWriter, note: FeeNote["note"]) {
+	pdf.heading("Émetteur", 2);
+	pdf.facts([
+		{ label: "Nom", value: note.issuerSoleTrader ? `${note.issuerName}, EI` : note.issuerName },
+		{
+			label: "Adresse",
+			value: address(note.issuerAddressLine, note.issuerPostcode, note.issuerTown),
+		},
+		{ label: "SIREN", value: note.issuerSiren.replace(/(\d{3})(?=\d)/g, "$1 ") },
+	]);
+	pdf.heading("Destinataire", 2);
+	pdf.facts([
+		{ label: "Nom", value: note.clientName },
+		{
+			label: "Adresse",
+			value: address(note.clientAddressLine, note.clientPostcode, note.clientTown),
+		},
+	]);
+}
+
+/** The fee note, from the copy made the day it was issued. */
+export async function feeNotePdf({ statement, note, replaces }: FeeNote) {
+	const due = dueOf(statement);
+	if (!due) return null;
+	const number = feeNoteNumber(note.number);
 	return renderPdf(
 		{
 			title: `Note d’honoraires ${number}`,
@@ -240,34 +276,64 @@ export async function feeNotePdf({ statement, note, replaces }: FeeNote) {
 					{ strong: true },
 				);
 			}
-			pdf.heading("Émetteur", 2);
-			pdf.facts([
-				{ label: "Nom", value: note.issuerSoleTrader ? `${note.issuerName}, EI` : note.issuerName },
-				{
-					label: "Adresse",
-					value: address(note.issuerAddressLine, note.issuerPostcode, note.issuerTown),
-				},
-				{ label: "SIREN", value: note.issuerSiren.replace(/(\d{3})(?=\d)/g, "$1 ") },
-			]);
-			pdf.heading("Destinataire", 2);
-			pdf.facts([
-				{ label: "Nom", value: note.clientName },
-				{
-					label: "Adresse",
-					value: address(note.clientAddressLine, note.clientPostcode, note.clientTown),
-				},
-			]);
+			printParties(pdf, note);
 			pdf.heading("Détail", 2);
-			pdf.paragraph(
-				due.to === "locum"
-					? `Honoraires du remplacement de ${engagement.replacedName} par ${engagement.locumName}.`
-					: `Part des honoraires conservée par le praticien remplacé, pour le remplacement de ${engagement.replacedName} par ${engagement.locumName}.`,
-			);
+			pdf.paragraph(due.what);
 			pdf.table({
 				summary: "Détail de la somme due",
 				columns: [{ header: "Désignation", width: 3 }, AMOUNT],
-				rows,
+				rows: due.rows,
 				total: ["Somme due", euros(due.cents)],
+			});
+			pdf.paragraph(VAT[note.vat as VatGround]);
+			pdf.paragraph(NO_PATIENT_DATA, { muted: true });
+		},
+	);
+}
+
+/**
+ * The credit note that cancels a fee note, whole: it names that note by its number and its date,
+ * and repeats what it was for (BOI-TVA-DECLA-30-20-20-20, § 220).
+ */
+export async function creditNotePdf({ statement, note, credits, correctedAt }: CreditNote) {
+	const due = dueOf(statement);
+	if (!due) return null;
+	const number = feeNoteNumber(note.number);
+	const credited = `la note d’honoraires ${feeNoteNumber(credits.number)} du ${frenchDate(credits.issuedOn)}`;
+	const title = `${DOCUMENT.credit} ${number}`;
+	return renderPdf(
+		{
+			title,
+			lang: LANG,
+			date: new Date(`${note.issuedOn}T00:00:00Z`),
+			author: note.issuerName,
+			reference: title,
+			pageLabel,
+		},
+		(pdf) => {
+			pdf.heading(title);
+			pdf.facts([
+				{ label: "Numéro", value: number },
+				{ label: "Date d’émission", value: frenchDate(note.issuedOn) },
+				{
+					label: "Période du remplacement",
+					value: frenchPeriod(statement.startsOn, statement.endsOn),
+				},
+			]);
+			pdf.paragraph(`Cet avoir annule en totalité ${credited}.`, { strong: true });
+			if (correctedAt) {
+				pdf.paragraph(
+					`Motif : relevé corrigé, accepté par les deux parties le ${instantDay(correctedAt, statement.engagement.timeZone)}.`,
+				);
+			}
+			printParties(pdf, note);
+			pdf.heading("Détail", 2);
+			pdf.paragraph(due.what);
+			pdf.table({
+				summary: "Somme annulée",
+				columns: [{ header: "Désignation", width: 3 }, AMOUNT],
+				rows: [[`Annulation de ${credited}`, euros(-due.cents)]],
+				total: ["Montant de l’avoir", euros(-due.cents)],
 			});
 			pdf.paragraph(VAT[note.vat as VatGround]);
 			pdf.paragraph(NO_PATIENT_DATA, { muted: true });

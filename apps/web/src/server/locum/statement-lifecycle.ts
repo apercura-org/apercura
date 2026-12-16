@@ -32,6 +32,11 @@ export async function endStatements(
 		tx,
 		[...erased].map((row) => row.id),
 	);
+	// A list of worked days nobody can confirm any more; an agreed one stays with the statements.
+	await tx.execute(sql`
+		delete from locum.worked_day_lists l using locum.engagements e
+		where e.id = l.engagement_id and l.agreed_at is null and ${scope.engagements}
+	`);
 	await tx.execute(
 		sql`delete from locum.billing_details where organization_id in ${scope.billedOrganizations}`,
 	);
@@ -57,7 +62,7 @@ export async function exportStatements(
 			s.contest_reason as "contestReason", s.due_cents as "dueCents", s.due_from as "dueFrom",
 			s.sent_at as "sentAt", s.accepted_at as "acceptedAt", s.created_at as "createdAt",
 			(select json_agg(json_build_object('date', d.date, 'feesCents', d.fees_cents,
-				'travelCents', d.travel_cents) order by d.date)
+				'travelCents', d.travel_cents, 'part', d.part) order by d.date)
 				from locum.statement_days d where d.statement_id = s.id) as days,
 			(select json_build_object('number', n.number, 'issuedOn', n.issued_on,
 				'issuerName', n.issuer_name, 'issuerSoleTrader', n.issuer_sole_trader,
@@ -66,7 +71,17 @@ export async function exportStatements(
 				'clientName', n.client_name, 'clientAddressLine', n.client_address_line,
 				'clientPostcode', n.client_postcode, 'clientTown', n.client_town, 'vat', n.vat,
 				'dueOn', n.due_on)
-				from locum.fee_notes n where n.statement_id = s.id) as "feeNote"
+				from locum.fee_notes n where n.statement_id = s.id and n.credits_id is null)
+				as "feeNote",
+			(select json_build_object('number', c.number, 'issuedOn', c.issued_on,
+				'cancelsNumber', n.number, 'issuerName', c.issuer_name,
+				'issuerSoleTrader', c.issuer_sole_trader,
+				'issuerAddressLine', c.issuer_address_line, 'issuerPostcode', c.issuer_postcode,
+				'issuerTown', c.issuer_town, 'issuerSiren', c.issuer_siren,
+				'clientName', c.client_name, 'clientAddressLine', c.client_address_line,
+				'clientPostcode', c.client_postcode, 'clientTown', c.client_town, 'vat', c.vat)
+				from locum.fee_notes c join locum.fee_notes n on n.id = c.credits_id
+				where c.statement_id = s.id) as "creditNote"
 		from locum.statements s
 		join (
 			select e.id, 'locum' as side from locum.engagements e

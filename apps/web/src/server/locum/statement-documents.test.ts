@@ -1,13 +1,14 @@
 import { type StatementDay, type StatementTerms, settleStatement } from "@apercura/core/locum";
 import { describe, expect, it } from "vitest";
 import { pdfText } from "~/test/pdf-text";
-import type { FeeNote } from "./statement-billing";
-import { statementsCsv } from "./statement-csv";
-import { feeNotePdf, statementPdf } from "./statement-documents";
+import type { IssuedDocument } from "./issued-documents";
+import type { CreditNote, FeeNote } from "./statement-billing";
+import { billingCsv, statementsCsv } from "./statement-csv";
+import { creditNotePdf, feeNotePdf, statementPdf } from "./statement-documents";
 import type { AcceptedStatement } from "./statement-year";
 import type { Statement } from "./statements";
 
-/** What the two documents print, word for word: they must read the same when downloaded again. */
+/** What the documents print, word for word: they must read the same when downloaded again. */
 
 const days: StatementDay[] = [
 	{ date: "2026-11-02", part: "full", feesCents: 123_450, travelCents: 1_250 },
@@ -43,6 +44,7 @@ function statementOf(
 		worked,
 		days: worked.map((day) => ({ date: day.date, part: day.part, amounts: day })),
 		settlement: settleStatement(worked, terms),
+		settleable: true,
 		engagement: {
 			id: "66666666-2222-4333-8444-555555555555",
 			status: "completed",
@@ -56,7 +58,16 @@ function statementOf(
 		},
 		corrects: null,
 		correctedBy: null,
-		feeNote: { mine: true, issued: null },
+		feeNote: {
+			mine: true,
+			issued: null,
+			credits: false,
+			credit: null,
+			step: "note",
+			toCredit: null,
+			covering: null,
+			others: [],
+		},
 		...over,
 	};
 }
@@ -77,6 +88,7 @@ const noteOf = (statement: Statement, over: Partial<FeeNote["note"]> = {}): FeeN
 		billingDetailsId: null,
 		number: 12,
 		replacesId: null,
+		creditsId: null,
 		issuedOn: "2026-11-06",
 		issuerName: "Zoé Exemple",
 		issuerSoleTrader: true,
@@ -242,6 +254,92 @@ describe("feeNotePdf", () => {
 		);
 		expect(text.join(" ")).not.toContain("À régler");
 		expect(text.join(" ")).not.toContain(", EI");
+	});
+});
+
+describe("creditNotePdf", () => {
+	const credit = (over: Partial<CreditNote> = {}): CreditNote => ({
+		statement: statementOf(PRACTICE_COLLECTS, { status: "superseded" }),
+		note: {
+			...noteOf(statementOf(PRACTICE_COLLECTS)).note,
+			number: 13,
+			creditsId: "88888888-2222-4333-8444-555555555555",
+			issuedOn: "2026-12-01",
+			dueOn: null,
+		},
+		credits: { number: 12, issuedOn: "2026-11-06" },
+		// The first of December in Paris.
+		correctedAt: new Date("2026-11-30T23:30:00Z"),
+		...over,
+	});
+
+	it("names the note it cancels, and takes back its whole amount", async () => {
+		const lines = await printed(creditNotePdf(credit()));
+		expect(lines.slice(0, 7)).toEqual([
+			"Avoir RET-0013",
+			"Numéro",
+			"RET-0013",
+			"Date d’émission",
+			"1 décembre 2026",
+			"Période du remplacement",
+			"Du 2 novembre 2026 au 3 novembre 2026",
+		]);
+		const text = lines.join(" ");
+		expect(text).toContain(
+			"Cet avoir annule en totalité la note d’honoraires RET-0012 du 6 novembre 2026.",
+		);
+		expect(text).toContain(
+			"Motif : relevé corrigé, accepté par les deux parties le 1 décembre 2026.",
+		);
+		expect(text).toContain("Nom Zoé Exemple, EI");
+		expect(text).toContain("732 829 320");
+		expect(text).toContain("Nom Camille Modèle");
+		expect(text).toMatch(/Montant de l’avoir [-−]1 107,51 €/);
+		expect(text).toContain("Exonéré de TVA : article 261, 4, 1° du code général des impôts.");
+		expect(text).not.toContain("À régler");
+	});
+
+	it("says nothing of a reason it does not know", async () => {
+		const text = (await printed(creditNotePdf(credit({ correctedAt: null })))).join(" ");
+		expect(text).not.toContain("Motif");
+	});
+});
+
+describe("billingCsv", () => {
+	const row = (over: Partial<IssuedDocument>): IssuedDocument => ({
+		id: "99999999-2222-4333-8444-555555555555",
+		number: 12,
+		issuedOn: "2026-11-06",
+		billingDetailsId: null,
+		issuerName: "Zoé Exemple",
+		clientName: "=1+1",
+		statementId: "11111111-2222-4333-8444-555555555555",
+		engagementId: "66666666-2222-4333-8444-555555555555",
+		month: null,
+		startsOn: "2026-11-02",
+		endsOn: "2026-11-03",
+		aboutNumber: null,
+		cancelled: true,
+		kind: "note",
+		side: "locum",
+		cents: 110_751,
+		netCents: 110_751,
+		...over,
+	});
+
+	it("takes the credit notes back, so that the last column adds up", () => {
+		const [header, ...lines] = billingCsv([
+			row({}),
+			row({ number: 13, kind: "credit", aboutNumber: 12, netCents: -110_751 }),
+			row({ number: 14, cents: 90_000, netCents: 90_000, cancelled: false }),
+		]).split("\r\n");
+		expect(header?.split(";")).toHaveLength(10);
+		expect(lines).toEqual([
+			"RET-0012;Note d’honoraires;06/11/2026;Zoé Exemple;'=1+1;02/11/2026;03/11/2026;;1107,51;1107,51",
+			"RET-0013;Avoir;06/11/2026;Zoé Exemple;'=1+1;02/11/2026;03/11/2026;RET-0012;-1107,51;-1107,51",
+			"RET-0014;Note d’honoraires;06/11/2026;Zoé Exemple;'=1+1;02/11/2026;03/11/2026;;900,00;900,00",
+			"",
+		]);
 	});
 });
 

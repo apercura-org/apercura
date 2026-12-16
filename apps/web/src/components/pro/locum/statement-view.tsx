@@ -90,7 +90,6 @@ export function StatementView({
 			router.push({ pathname: "/pro/remplacements/releves/[id]", params: { id: created.id } });
 		}
 	};
-	const open = engagement.status !== "cancelled";
 
 	return (
 		<div className="flex flex-col gap-12">
@@ -190,7 +189,7 @@ export function StatementView({
 							{t(status === "contested" ? "rework" : "takeBack")}
 						</Button>
 					) : null}
-					{writer && status === "accepted" && open && !statement.correctedBy ? (
+					{writer && status === "accepted" && statement.settleable && !statement.correctedBy ? (
 						<Button intent="ink" isPending={action.isPending} onPress={() => void correct()}>
 							{t("correct")}
 						</Button>

@@ -28,6 +28,7 @@ import {
 } from "~/lib/locum-statement-schema";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { AddressFields, BillingForm } from "./billing-form";
+import { CreditNoteStep, OtherDocuments, ReplacedNote } from "./credit-note";
 import { useLocumText } from "./locum-shared";
 import {
 	type BillingDetails,
@@ -54,11 +55,13 @@ export function FeeNoteSection({
 	canEngage: boolean;
 }) {
 	const t = useTranslations("Locum.statements.feeNote");
+	const tCredit = useTranslations("Locum.corrections.creditNote");
 	const text = useLocumText(labels);
 	const [writing, setWriting] = useState(false);
 	const { feeNote, status, settlement } = statement;
-	const { issued, mine } = feeNote;
-	if (!issued && (status !== "accepted" || !settlement?.due)) return null;
+	const { issued, mine, toCredit, covering, others } = feeNote;
+	const due = status === "accepted" && settlement?.due;
+	if (!issued && !due && !toCredit && (others.length === 0 || status === "draft")) return null;
 	return (
 		<section aria-labelledby="fee-note" className="flex flex-col gap-4">
 			<h2 id="fee-note" className="type-title text-ink">
@@ -72,7 +75,11 @@ export function FeeNoteSection({
 							date: text.shortDay(issued.issuedOn),
 						})}
 					</p>
-					{status === "superseded" ? <Notice role="none">{t("superseded")}</Notice> : null}
+					{status !== "superseded" ? null : feeNote.credits || feeNote.credit ? (
+						<ReplacedNote statement={statement} organizationId={organizationId} labels={labels} />
+					) : (
+						<Notice role="none">{t("superseded")}</Notice>
+					)}
 					<div>
 						<a
 							href={documentHref(`fee-notes/${statement.id}`, organizationId)}
@@ -84,7 +91,21 @@ export function FeeNoteSection({
 					</div>
 					<p className="max-w-[65ch] text-meta text-ink-muted">{t("keep")}</p>
 				</>
-			) : !mine ? (
+			) : toCredit ? (
+				<CreditNoteStep
+					toCredit={toCredit}
+					organizationId={organizationId}
+					labels={labels}
+					canEngage={canEngage}
+				/>
+			) : covering ? (
+				<p className="max-w-[65ch] text-body text-ink">
+					{tCredit("covering", {
+						number: feeNoteNumber(covering.number),
+						date: text.shortDay(covering.issuedOn),
+					})}
+				</p>
+			) : !due ? null : !mine ? (
 				<p className="max-w-[65ch] text-body text-ink">
 					{t("theirs", { name: names[otherParty(statement.side)] })}
 				</p>
@@ -102,6 +123,7 @@ export function FeeNoteSection({
 					</div>
 				</>
 			)}
+			<OtherDocuments documents={others} organizationId={organizationId} labels={labels} />
 		</section>
 	);
 }

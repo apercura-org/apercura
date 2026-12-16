@@ -1,38 +1,62 @@
 import "server-only";
 import {
+	type BillingStep,
+	billingStep,
 	type EngagementStatus,
 	engagementStatusOn,
 	isLocumProfession,
-	type LocumDay,
 	type LocumParty,
 	otherParty,
+	owedTo,
 	type Settlement,
-	type StatementDay,
 	type StatementEvent,
 	type StatementStatus,
 	type StatementTerms,
 	settleStatement,
 	statementAfter,
+	statementPeriod,
 	statementPeriods,
 	USUAL_COLLECTOR,
 } from "@apercura/core/locum";
 import { FULL_SHARE_BPS } from "@apercura/core/retrocession";
 import type { Database } from "@apercura/db";
 import {
-	locumEngagementDays,
 	locumEngagements,
 	locumFeeNotes,
 	locumStatementDays,
 	locumStatements,
 } from "@apercura/db/schema";
-import { and, asc, desc, eq, gte, inArray, lte, ne, or, type SQL, sql } from "drizzle-orm";
+import {
+	and,
+	asc,
+	type Column,
+	desc,
+	eq,
+	gte,
+	inArray,
+	isNull,
+	lte,
+	ne,
+	or,
+	type SQL,
+	sql,
+} from "drizzle-orm";
 import type { StatementData } from "~/lib/locum-statement-schema";
 import { isExclusionViolation } from "~/server/booking/errors";
 import type { Executor, Transaction } from "~/server/db-executor";
 import { markPathRead } from "~/server/notifications/inbox";
 import { todayIn } from "./clock";
+import { correctionsEnabled } from "./config";
 import { contentOf, latestConcluded } from "./contracts";
+import {
+	engagementDays,
+	settledDays,
+	settlementRefusal,
+	statementDays,
+	workedDaysView,
+} from "./engagement-days";
 import { LocumError } from "./errors";
+import { issuedDocuments, samePeriod, standingNotes } from "./issued-documents";
 import { dropStatementNotices, statementPath, tellOfStatement } from "./notices";
 import { ownProfileId } from "./profile";
 
@@ -40,7 +64,8 @@ import { ownProfileId } from "./profile";
  * Statements of an engagement: the side that collected the fees writes one total per worked day,
  * the other accepts or contests. Every change locks the engagement first, then the statement, and
  * names the revision it was decided on. An accepted statement is final (the database refuses to
- * touch it): a correction is another statement, which replaces it once accepted in turn.
+ * touch it): a correction is another statement, which replaces it once accepted in turn. Which days
+ * a statement may cover is engagement-days.ts's to say, a cancelled replacement's included.
  */
 
 /** Which side of an engagement the caller is, as the procedure established it. */
@@ -52,7 +77,7 @@ type EngagementRow = typeof locumEngagements.$inferSelect;
 export type StatementRow = typeof locumStatements.$inferSelect;
 
 /** Statements somebody still has to finish or answer. */
-const OPEN = ["draft", "sent", "contested"];
+export const OPEN_STATEMENTS = ["draft", "sent", "contested"];
 
 /** Condition on `locum.engagements`: the caller's own, on their side. */
 export async function ofParty(db: Executor, party: StatementParty): Promise<SQL> {
@@ -66,7 +91,7 @@ export function visibleTo(side: LocumParty) {
 	return or(eq(locumStatements.collectedBy, side), ne(locumStatements.status, "draft"));
 }
 
-async function lockEngagement(
+export async function lockEngagement(
 	tx: Transaction,
 	party: StatementParty,
 	engagementId: string,
@@ -95,48 +120,6 @@ export async function lockStatement(tx: Transaction, party: StatementParty, stat
 		.for("update");
 	if (!statement) throw new LocumError("NOT_FOUND");
 	return { engagement, statement };
-}
-
-/** The agreed days, or those of one period, in order. */
-async function engagementDays(
-	db: Executor,
-	engagementId: string,
-	period?: { startsOn: string; endsOn: string },
-): Promise<LocumDay[]> {
-	const rows = await db
-		.select({ date: locumEngagementDays.date, part: locumEngagementDays.part })
-		.from(locumEngagementDays)
-		.where(
-			and(
-				eq(locumEngagementDays.engagementId, engagementId),
-				period ? gte(locumEngagementDays.date, period.startsOn) : undefined,
-				period ? lte(locumEngagementDays.date, period.endsOn) : undefined,
-			),
-		)
-		.orderBy(asc(locumEngagementDays.date));
-	return rows as LocumDay[];
-}
-
-/** The worked days of a statement, with the part of the day the engagement gives them. */
-async function statementDays(db: Executor, statementId: string): Promise<StatementDay[]> {
-	const rows = await db
-		.select({
-			date: locumStatementDays.date,
-			part: locumEngagementDays.part,
-			feesCents: locumStatementDays.feesCents,
-			travelCents: locumStatementDays.travelCents,
-		})
-		.from(locumStatementDays)
-		.innerJoin(
-			locumEngagementDays,
-			and(
-				eq(locumEngagementDays.engagementId, locumStatementDays.engagementId),
-				eq(locumEngagementDays.date, locumStatementDays.date),
-			),
-		)
-		.where(eq(locumStatementDays.statementId, statementId))
-		.orderBy(asc(locumStatementDays.date));
-	return rows as StatementDay[];
 }
 
 const termsOf = (row: StatementRow): StatementTerms => ({
@@ -177,11 +160,15 @@ async function agreedTerms(db: Executor, engagement: EngagementRow) {
 	};
 }
 
-/** New statements are for a confirmed or completed engagement somebody can still answer for. */
-function requireAnswerable(engagement: EngagementRow) {
-	if (engagement.status === "cancelled") throw new LocumError("ENGAGEMENT_CANCELLED");
-	if (!engagement.organizationId || !engagement.profileId) throw new LocumError("OTHER_SIDE_LEFT");
+/** New statements are for an engagement with days to settle, and somebody who can still answer. */
+async function requireSettleable(db: Executor, engagement: EngagementRow) {
+	const refusal = await settlementRefusal(db, engagement);
+	if (refusal) throw new LocumError(refusal);
 }
+
+/** The fee note of a statement, not the credit note that may cancel it: one at most. */
+export const noteOf = (statementId: Column | string) =>
+	and(eq(locumFeeNotes.statementId, statementId), isNull(locumFeeNotes.creditsId));
 
 /** Who collects the fees, the periods and the statements of an engagement, for either side. */
 export async function engagementStatements(
@@ -198,7 +185,7 @@ export async function engagementStatements(
 	const rows = await db
 		.select({ statement: locumStatements, noteNumber: locumFeeNotes.number })
 		.from(locumStatements)
-		.leftJoin(locumFeeNotes, eq(locumFeeNotes.statementId, locumStatements.id))
+		.leftJoin(locumFeeNotes, noteOf(locumStatements.id))
 		.where(eq(locumStatements.engagementId, engagement.id))
 		.orderBy(asc(locumStatements.startsOn), desc(locumStatements.createdAt));
 	const live = rows.filter(({ statement }) => statement.status !== "superseded");
@@ -209,12 +196,17 @@ export async function engagementStatements(
 			{ status: engagement.status as EngagementStatus, endsOn: engagement.endsOn },
 			today,
 		),
+		/** Whether something new can be settled here: not so once cancelled, unless days were worked. */
+		settleable:
+			engagement.status !== "cancelled" || (await settlementRefusal(db, engagement)) === null,
+		/** The days worked before it was cancelled; null when there is nothing to say of them. */
+		workedDays: await workedDaysView(db, engagement, side),
 		collectedBy: engagement.feesCollectedBy as LocumParty | null,
 		usualCollector: isLocumProfession(code) ? USUAL_COLLECTOR[code] : null,
 		/** Changing who collects waits for the statement being written or answered. */
-		collectorLocked: live.some(({ statement }) => OPEN.includes(statement.status)),
+		collectorLocked: live.some(({ statement }) => OPEN_STATEMENTS.includes(statement.status)),
 		/** The periods no statement covers yet, and whether each has begun. */
-		periods: statementPeriods(await engagementDays(db, engagement.id))
+		periods: statementPeriods(await settledDays(db, engagement))
 			.filter(({ from, to }) =>
 				live.every(({ statement }) => statement.endsOn < from || statement.startsOn > to),
 			)
@@ -241,13 +233,16 @@ export async function setCollector(
 ) {
 	await db.transaction(async (tx) => {
 		const engagement = await lockEngagement(tx, input.party, input.engagementId);
-		if (engagement.status === "cancelled") throw new LocumError("ENGAGEMENT_CANCELLED");
+		if (engagement.status === "cancelled") await requireSettleable(tx, engagement);
 		if (engagement.feesCollectedBy === input.collectedBy) return;
 		const [open] = await tx
 			.select({ id: locumStatements.id })
 			.from(locumStatements)
 			.where(
-				and(eq(locumStatements.engagementId, engagement.id), inArray(locumStatements.status, OPEN)),
+				and(
+					eq(locumStatements.engagementId, engagement.id),
+					inArray(locumStatements.status, OPEN_STATEMENTS),
+				),
 			)
 			.limit(1);
 		if (open) throw new LocumError("COLLECTOR_LOCKED");
@@ -276,10 +271,10 @@ export async function createStatement(
 	return refuseOverlap(() =>
 		db.transaction(async (tx) => {
 			const engagement = await lockEngagement(tx, input.party, input.engagementId);
-			requireAnswerable(engagement);
+			await requireSettleable(tx, engagement);
 			if (!engagement.feesCollectedBy) throw new LocumError("COLLECTOR_REQUIRED");
 			if (engagement.feesCollectedBy !== input.party.side) throw new LocumError("NOT_COLLECTOR");
-			const period = statementPeriods(await engagementDays(tx, engagement.id)).find(
+			const period = statementPeriods(await settledDays(tx, engagement)).find(
 				({ month }) => month === input.month,
 			);
 			if (!period) throw new LocumError("NOT_FOUND");
@@ -325,17 +320,19 @@ export async function correctStatement(
 	return refuseOverlap(() =>
 		db.transaction(async (tx) => {
 			const { engagement, statement } = await lockStatement(tx, input.party, input.statementId);
-			requireAnswerable(engagement);
+			await requireSettleable(tx, engagement);
 			if (statement.collectedBy !== input.party.side) throw new LocumError("NOT_COLLECTOR");
 			if (statement.status !== "accepted") throw new LocumError("TRANSITION_REFUSED");
+			// The list of the days worked before a cancellation may have changed since.
+			const period = statementPeriod(await settledDays(tx, engagement), statement.month);
 			const [copy] = await tx
 				.insert(locumStatements)
 				.values({
 					engagementId: statement.engagementId,
 					correctsId: statement.id,
 					month: statement.month,
-					startsOn: statement.startsOn,
-					endsOn: statement.endsOn,
+					startsOn: period?.from ?? statement.startsOn,
+					endsOn: period?.to ?? statement.endsOn,
 					collectedBy: statement.collectedBy,
 					locumShareBps: statement.locumShareBps,
 					travelShareBps: statement.travelShareBps,
@@ -346,8 +343,8 @@ export async function correctStatement(
 			if (!copy) throw new Error("Correction not inserted");
 			await tx.execute(sql`
 				insert into locum.statement_days
-					(statement_id, engagement_id, date, fees_cents, travel_cents)
-				select ${copy.id}::uuid, d.engagement_id, d.date, d.fees_cents, d.travel_cents
+					(statement_id, engagement_id, date, fees_cents, travel_cents, part)
+				select ${copy.id}::uuid, d.engagement_id, d.date, d.fees_cents, d.travel_cents, d.part
 				from locum.statement_days d where d.statement_id = ${statement.id}::uuid
 			`);
 			return copy;
@@ -395,8 +392,9 @@ export async function saveStatement(
 	return db.transaction(async (tx) => {
 		const { engagement, statement } = await lockFor(tx, input, "edit");
 		const { days, ...terms } = input.data;
-		const known = new Set(
-			(await engagementDays(tx, engagement.id, statement)).map((day) => day.date),
+		await requireSettleable(tx, engagement);
+		const known = new Map(
+			(await settledDays(tx, engagement, statement)).map((day) => [day.date, day.part]),
 		);
 		if (days.some((day) => !known.has(day.date))) throw new LocumError("UNKNOWN_DAY");
 		const today = todayIn(engagement.timeZone, input.nowMs);
@@ -408,6 +406,7 @@ export async function saveStatement(
 				days.map((day) => ({
 					statementId: statement.id,
 					engagementId: statement.engagementId,
+					part: known.get(day.date),
 					...day,
 				})),
 			);
@@ -432,7 +431,7 @@ export async function discardStatement(db: Database, input: StatementAt) {
 export async function sendStatement(db: Database, input: StatementAt & { nowMs: number }) {
 	return db.transaction(async (tx) => {
 		const { engagement, statement, status } = await lockFor(tx, input, "send");
-		requireAnswerable(engagement);
+		await requireSettleable(tx, engagement);
 		if (statement.endsOn > todayIn(engagement.timeZone, input.nowMs)) {
 			throw new LocumError("PERIOD_NOT_OVER");
 		}
@@ -448,7 +447,10 @@ export async function sendStatement(db: Database, input: StatementAt & { nowMs: 
 			dueFrom: due?.from ?? null,
 		});
 		await tellOfStatement(tx, engagement, input.party.side, {
-			kind: "locum_statement_sent",
+			kind:
+				statement.correctsId && correctionsEnabled()
+					? "locum_statement_corrected"
+					: "locum_statement_sent",
 			statementId: statement.id,
 			...sent,
 		});
@@ -536,7 +538,7 @@ export async function statement(
 		.select({ statement: locumStatements, engagement: locumEngagements, note: locumFeeNotes })
 		.from(locumStatements)
 		.innerJoin(locumEngagements, eq(locumEngagements.id, locumStatements.engagementId))
-		.leftJoin(locumFeeNotes, eq(locumFeeNotes.statementId, locumStatements.id))
+		.leftJoin(locumFeeNotes, noteOf(locumStatements.id))
 		.where(
 			and(
 				eq(locumStatements.id, input.statementId),
@@ -565,6 +567,11 @@ export async function statement(
 	const settlement: Settlement | null = settles(worked, terms)
 		? settleStatement(worked, terms)
 		: null;
+	// A draft is written on the days that may be settled; a sent one is read beside those planned.
+	const days =
+		own.status === "draft"
+			? await settledDays(db, engagement, own)
+			: await engagementDays(db, engagement.id, own);
 	return {
 		id: own.id,
 		side,
@@ -585,11 +592,15 @@ export async function statement(
 		acceptedAt: own.acceptedAt,
 		worked,
 		/** Every agreed day of the period; `amounts` is null when it was not worked. */
-		days: (await engagementDays(db, engagement.id, own)).map((day) => ({
-			...day,
+		days: days.map((day) => ({
+			date: day.date,
+			part: amounts.get(day.date)?.part ?? day.part,
 			amounts: amounts.get(day.date) ?? null,
 		})),
 		settlement,
+		/** Whether a new statement may still correct this one. */
+		settleable:
+			engagement.status !== "cancelled" || (await settlementRefusal(db, engagement)) === null,
 		engagement: {
 			id: engagement.id,
 			status: engagementStatusOn(
@@ -606,11 +617,70 @@ export async function statement(
 		},
 		corrects: corrected ?? null,
 		correctedBy: correction?.id ?? null,
-		/** The fee note, for both sides. `mine`: the caller's side is the one owed, and issues it. */
-		feeNote: {
-			mine: own.dueFrom !== null && otherParty(own.dueFrom as LocumParty) === side,
-			issued: note ? { id: note.id, number: note.number, issuedOn: note.issuedOn } : null,
-		},
+		feeNote: await feeNoteState(db, { statement: own, side, note }),
 	};
 }
 export type Statement = Awaited<ReturnType<typeof statement>>;
+
+/**
+ * The fee notes of a statement's period, for both sides, and what the caller's side has to issue
+ * next. `mine`: that side is the one owed, and issues the note.
+ */
+async function feeNoteState(
+	db: Executor,
+	input: {
+		statement: StatementRow;
+		side: LocumParty;
+		note: typeof locumFeeNotes.$inferSelect | null;
+	},
+) {
+	const { statement: own, side, note } = input;
+	const creditor = own.dueFrom === null ? null : otherParty(own.dueFrom as LocumParty);
+	const issued = note ? { id: note.id, number: note.number, issuedOn: note.issuedOn } : null;
+	const documents = await issuedDocuments(db, samePeriod(own));
+	const credit = documents.find((item) => item.kind === "credit" && item.statementId === own.id);
+	const standing = standingNotes(documents, side);
+	const step: BillingStep =
+		own.status !== "accepted"
+			? "none"
+			: correctionsEnabled()
+				? billingStep(
+						owedTo(side, own),
+						standing.map(({ cents }) => cents),
+					)
+				: creditor === side && !issued
+					? "note"
+					: "none";
+	// A former note for the same amount, which a correction left as it was.
+	const covering =
+		own.status === "accepted" && correctionsEnabled() && creditor
+			? standingNotes(documents, creditor).find(
+					(item) => item.statementId !== own.id && item.cents === own.dueCents,
+				)
+			: undefined;
+	const reference = (item: (typeof documents)[number] | undefined) =>
+		item ? { statementId: item.statementId, number: item.number, issuedOn: item.issuedOn } : null;
+	return {
+		mine: creditor === side,
+		issued,
+		/** Whether credit notes are offered here. */
+		credits: correctionsEnabled(),
+		/** The credit note that cancels the note of this very statement. */
+		credit: reference(credit),
+		step,
+		/** The note to cancel first, when `step` is `credit`. */
+		toCredit: step === "credit" ? reference(standing[0]) : null,
+		covering: reference(covering),
+		/** What was issued on the other statements of this period, in the order of the series. */
+		others: documents
+			.filter((item) => item.statementId !== own.id)
+			.map(({ id, kind, statementId, number, issuedOn, aboutNumber }) => ({
+				id,
+				kind,
+				statementId,
+				number,
+				issuedOn,
+				aboutNumber,
+			})),
+	};
+}

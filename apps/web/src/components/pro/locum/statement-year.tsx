@@ -43,7 +43,7 @@ export function StatementYear({
 	const t = useTranslations("Locum.statements.year");
 	const text = useLocumText(labels);
 	const { money } = useAmounts();
-	const { year, years, waiting, statements, totals, paid, received } = data;
+	const { year, years, waiting, statements, totals, paid, received, billing } = data;
 	const cote = side === "locum" ? "remplacant" : "cabinet";
 	const link = (id: string, children: ReactNode) => (
 		<Link href={{ pathname: "/pro/remplacements/releves/[id]", params: { id } }} className="link">
@@ -184,6 +184,15 @@ export function StatementYear({
 				)}
 			</section>
 
+			{billing.documents.length > 0 ? (
+				<IssuedInYear
+					billing={billing}
+					year={year}
+					organizationId={organizationId}
+					labels={labels}
+				/>
+			) : null}
+
 			{paid.length > 0 ? (
 				<Totals
 					title={t("paid.heading", { year: String(year) })}
@@ -259,6 +268,92 @@ function Totals({
 				</DataTableBody>
 			</DataTable>
 			{children}
+		</section>
+	);
+}
+
+/** The fee notes and credit notes issued in the year, and what is left of them once netted. */
+function IssuedInYear({
+	billing,
+	year,
+	organizationId,
+	labels,
+}: {
+	billing: StatementYearData["billing"];
+	year: number;
+	organizationId: string | null;
+	labels: LocumLabels;
+}) {
+	const t = useTranslations("Locum.corrections.year");
+	const text = useLocumText(labels);
+	const { money } = useAmounts();
+	const { documents, mineCents, theirsCents } = billing;
+	return (
+		<section aria-labelledby="documents-year" className="flex flex-col gap-4">
+			<div className="flex flex-col gap-2">
+				<h2 id="documents-year" className="type-title text-ink">
+					{t("heading", { year: String(year) })}
+				</h2>
+				<p className="max-w-[65ch] text-body text-ink">{t("intro")}</p>
+			</div>
+			<FactList missing={(missing) => missing}>
+				{documents.some((item) => item.mine) ? (
+					<Fact label={t("mine")} value={<span className="tabular">{money(mineCents)}</span>} />
+				) : null}
+				{documents.some((item) => !item.mine) ? (
+					<Fact label={t("theirs")} value={<span className="tabular">{money(theirsCents)}</span>} />
+				) : null}
+			</FactList>
+			<DataTable stacked aria-labelledby="documents-year">
+				<DataTableHeader>
+					<DataTableHeaderCell>{t("columns.document")}</DataTableHeaderCell>
+					<DataTableHeaderCell>{t("columns.issuedOn")}</DataTableHeaderCell>
+					<DataTableHeaderCell>{t("columns.issuer")}</DataTableHeaderCell>
+					<DataTableHeaderCell align="end">{t("columns.amount")}</DataTableHeaderCell>
+				</DataTableHeader>
+				<DataTableBody>
+					{documents.map((item) => (
+						<DataTableRow key={item.id}>
+							<DataTableCell>
+								<span className="flex flex-col">
+									<Link
+										href={{
+											pathname: "/pro/remplacements/releves/[id]",
+											params: { id: item.statementId },
+										}}
+										className="link"
+									>
+										{t(item.kind, { number: feeNoteNumber(item.number) })}
+									</Link>
+									{item.aboutNumber ? (
+										<span className="text-meta text-ink-muted">
+											{t(item.kind === "credit" ? "cancels" : "replaces", {
+												number: feeNoteNumber(item.aboutNumber),
+											})}
+										</span>
+									) : null}
+								</span>
+							</DataTableCell>
+							<DataTableCell label={t("columns.issuedOn")}>
+								{text.shortDay(item.issuedOn)}
+							</DataTableCell>
+							<DataTableCell label={t("columns.issuer")}>{item.issuerName}</DataTableCell>
+							<DataTableCell label={t("columns.amount")} align="end" className="max-md:text-start">
+								<span className="tabular">{money(item.cents)}</span>
+							</DataTableCell>
+						</DataTableRow>
+					))}
+				</DataTableBody>
+			</DataTable>
+			<div>
+				<a
+					href={documentHref("billing-export", organizationId, { year: String(year) })}
+					className={buttonClass("ink")}
+					download
+				>
+					{t("export")}
+				</a>
+			</div>
 		</section>
 	);
 }

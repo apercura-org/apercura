@@ -6335,6 +6335,73 @@
 			"saving": "Enregistrement",
 			"saved": "Vos jours sont enregistrés."
 		},
+		"corrections": {
+			"workedDays": {
+				"heading": "Jours travaillés avant l’annulation",
+				"intro": "Ce remplacement a été annulé après avoir commencé. Les jours déjà travaillés peuvent encore être réglés : une partie les indique, l’autre les confirme, et le relevé ne porte que sur eux.",
+				"agreed": "Les deux parties sont d’accord sur ces jours.",
+				"mine": "Votre liste attend la réponse de {name}.",
+				"theirs": "{name} indique ces jours. Confirmez-les, ou envoyez votre propre liste.",
+				"none": "Aucun jour n’a été travaillé.",
+				"day": "{day} : {part}",
+				"question": "Qu’est-ce qui a été travaillé chaque jour ?",
+				"hint": "Les jours prévus jusqu’à l’annulation. Si une partie seulement de la journée a été travaillée, choisissez-la.",
+				"settled": "Déjà réglé par un relevé accepté.",
+				"notWorked": "Non travaillé",
+				"send": "Envoyer la liste",
+				"sent": "La liste est envoyée. L’autre partie peut la confirmer.",
+				"confirm": "Confirmer ces jours",
+				"confirmed": "Les deux parties sont d’accord sur les jours travaillés.",
+				"propose": "Envoyer une autre liste",
+				"change": "Modifier la liste",
+				"assistantNote": "Le titulaire ou un praticien du cabinet indique et confirme les jours.",
+				"closed": "L’autre partie a fermé son compte : cette liste ne change plus."
+			},
+			"creditNote": {
+				"needed": "La correction change ce qui vous est dû. La note {number}, établie le {date}, reste telle quelle : un avoir l’annule en totalité. Vous pourrez ensuite établir une nouvelle note si une somme vous est encore due.",
+				"accountant": "Apercura ne peut pas dire quelle forme convient à votre comptabilité : vérifiez avec votre comptable qu’un avoir est adapté à cette correction.",
+				"issue": "Annuler la note {number} par un avoir",
+				"assistantNote": "Le titulaire ou un praticien du cabinet établit l’avoir.",
+				"dialog": {
+					"title": "Établir cet avoir ?",
+					"body": "Il annule la note {number} en totalité et prend le numéro suivant de votre série. Une fois établi, il ne change plus.",
+					"confirm": "Établir l’avoir",
+					"cancel": "Pas maintenant"
+				},
+				"covering": "La note {number}, établie le {date}, reste valable : la correction ne change pas la somme due.",
+				"superseded": "Un relevé corrigé a remplacé celui-ci. Si la somme a changé, la partie qui a établi cette note l’annule par un avoir, depuis la page de la correction.",
+				"cancelled": "Annulée par l’avoir {number}, établi le {date}.",
+				"download": "Télécharger l’avoir (PDF)",
+				"others": "Autres documents de cette période",
+				"noteItem": "Note d’honoraires {number}, établie le {date} (PDF)",
+				"creditItem": "Avoir {number}, établi le {date}, qui annule la note {about} (PDF)"
+			},
+			"year": {
+				"heading": "Notes et avoirs établis en {year}",
+				"intro": "Les notes d’honoraires moins les avoirs, au jour où ils ont été établis. Un avoir compte dans l’année où il est établi, même si la note qu’il annule date de l’année précédente.",
+				"mine": "Vous avez facturé, net",
+				"theirs": "On vous a facturé, net",
+				"note": "Note d’honoraires {number}",
+				"credit": "Avoir {number}",
+				"cancels": "Annule {number}",
+				"replaces": "Annule et remplace {number}",
+				"columns": {
+					"document": "Document",
+					"issuedOn": "Établi le",
+					"issuer": "Établi par",
+					"amount": "Montant"
+				},
+				"export": "Télécharger les notes et les avoirs (CSV)"
+			},
+			"errors": {
+				"WORKED_DAYS_REQUIRED": "Les deux parties doivent d’abord s’accorder sur les jours travaillés avant l’annulation.",
+				"DAY_SETTLED": "Un relevé accepté règle déjà l’un de ces jours : il doit rester tel quel dans la liste.",
+				"UNKNOWN_DAY": "L’un de ces jours n’était pas prévu, ou vient après l’annulation.",
+				"CREDIT_NOTE_FIRST": "Annulez d’abord l’ancienne note par un avoir.",
+				"NOTHING_TO_CREDIT": "Il n’y a pas de note à annuler : elle l’est déjà, ou son montant est toujours juste.",
+				"BILLING_REQUIRED": "Vos coordonnées de facturation manquent. Remplissez-les, puis réessayez."
+			}
+		},
 		"statements": {
 			"noPatientData": "Des montants, rien d’autre : jamais de nom de patient, d’acte ni d’autre donnée de patient, y compris dans la note.",
 			"due": "{from} doit {amount} à {to}.",
@@ -7425,6 +7492,22 @@
 			"locum_fee_note_issued": {
 				"title": "Une note d’honoraires est établie",
 				"body": "La note d’honoraires du remplacement commencé le {date} peut être téléchargée."
+			},
+			"locum_statement_corrected": {
+				"title": "Un relevé corrigé à vérifier",
+				"body": "Le relevé de rétrocession du remplacement commencé le {date} a été corrigé et attend votre réponse."
+			},
+			"locum_credit_note_issued": {
+				"title": "Une note d’honoraires est annulée",
+				"body": "Un avoir annule une note d’honoraires du remplacement commencé le {date}. Il peut être téléchargé."
+			},
+			"locum_worked_days_proposed": {
+				"title": "Des jours travaillés à confirmer",
+				"body": "Le remplacement commencé le {date} a été annulé en cours de route. L’autre partie indique les jours travaillés et attend votre réponse."
+			},
+			"locum_worked_days_agreed": {
+				"title": "Les jours travaillés sont confirmés",
+				"body": "L’autre partie confirme les jours travaillés du remplacement commencé le {date}. Ils peuvent maintenant être réglés."
 			},
 			"locum_message": {
 				"title": "Nouveau message",

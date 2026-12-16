@@ -48,6 +48,11 @@ export function useStatementApi(organizationId: string | null) {
 				contest: (input: Inputs["contest"]) => mine.contest.mutate(input),
 				saveBilling: (input: Inputs["saveBilling"]) => mine.saveBilling.mutate(input),
 				issueFeeNote: (input: Inputs["issueFeeNote"]) => mine.issueFeeNote.mutate(input),
+				issueCreditNote: (input: Inputs["issueCreditNote"]) => mine.issueCreditNote.mutate(input),
+				proposeWorkedDays: (input: Inputs["proposeWorkedDays"]) =>
+					mine.proposeWorkedDays.mutate(input),
+				confirmWorkedDays: (input: Inputs["confirmWorkedDays"]) =>
+					mine.confirmWorkedDays.mutate(input),
 			};
 		}
 		const org = { organizationId };
@@ -73,6 +78,12 @@ export function useStatementApi(organizationId: string | null) {
 				practice.saveBilling.mutate({ ...org, ...input }),
 			issueFeeNote: (input: Inputs["issueFeeNote"]) =>
 				practice.issueFeeNote.mutate({ ...org, ...input }),
+			issueCreditNote: (input: Inputs["issueCreditNote"]) =>
+				practice.issueCreditNote.mutate({ ...org, ...input }),
+			proposeWorkedDays: (input: Inputs["proposeWorkedDays"]) =>
+				practice.proposeWorkedDays.mutate({ ...org, ...input }),
+			confirmWorkedDays: (input: Inputs["confirmWorkedDays"]) =>
+				practice.confirmWorkedDays.mutate({ ...org, ...input }),
 		};
 	}, [locum, organizationId]);
 }
@@ -94,7 +105,10 @@ export function useStatementRead(
 ) {
 	const api = useStatementApi(organizationId);
 	// Nobody is told of a draft.
-	const shown = status === "draft" ? null : `${id}:${revision}:${feeNote.issued?.id ?? ""}`;
+	const shown =
+		status === "draft"
+			? null
+			: `${id}:${revision}:${feeNote.issued?.id ?? ""}:${feeNote.others.at(-1)?.id ?? ""}`;
 	useSettledAlerts(shown, () => api.read({ statementId: id, revision }));
 }
 
@@ -118,6 +132,16 @@ const KNOWN_ERRORS = [
 	"NOTHING_DUE",
 ] as const;
 
+/** Those of a cancelled replacement's days and of the credit notes. */
+const CORRECTION_ERRORS = [
+	"WORKED_DAYS_REQUIRED",
+	"DAY_SETTLED",
+	"UNKNOWN_DAY",
+	"CREDIT_NOTE_FIRST",
+	"NOTHING_TO_CREDIT",
+	"BILLING_REQUIRED",
+] as const;
+
 /**
  * One action at a time: its outcome for `<ActionStatus>`, then a refresh of what the replacement
  * pages show, refused or not (a refusal often means that something changed meanwhile). An action
@@ -125,6 +149,7 @@ const KNOWN_ERRORS = [
  */
 export function useStatementAction() {
 	const t = useTranslations("Locum.statements.errors");
+	const tCorrections = useTranslations("Locum.corrections.errors");
 	const tCommon = useTranslations("Agenda.common");
 	const trpc = useTRPC();
 	const queryClient = useQueryClient();
@@ -145,8 +170,13 @@ export function useStatementAction() {
 			if (done) setResult({ tone: "success", text: done });
 			return value;
 		} catch (error) {
-			const code = KNOWN_ERRORS.find((known) => known === errorCode(error));
-			setResult({ tone: "error", text: code ? t(code) : tCommon("failed") });
+			const refused = errorCode(error);
+			const code = KNOWN_ERRORS.find((known) => known === refused);
+			const correction = CORRECTION_ERRORS.find((known) => known === refused);
+			setResult({
+				tone: "error",
+				text: code ? t(code) : correction ? tCorrections(correction) : tCommon("failed"),
+			});
 			void refresh();
 			return null;
 		}
@@ -192,7 +222,12 @@ export function StatementBadge({ status }: { status: StatementStatus }) {
 
 /** The address of a document, on the side the person is on. */
 export function documentHref(
-	path: `statements/${string}` | `fee-notes/${string}` | "statements-export",
+	path:
+		| `statements/${string}`
+		| `fee-notes/${string}`
+		| `credit-notes/${string}`
+		| "statements-export"
+		| "billing-export",
 	organizationId: string | null,
 	query: Record<string, string> = {},
 ) {

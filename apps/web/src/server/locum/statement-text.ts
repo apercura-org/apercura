@@ -65,6 +65,9 @@ export const STATUS: Record<Exclude<StatementStatus, "draft">, string> = {
 	superseded: "Remplacé par un relevé corrigé",
 };
 
+/** What a document of the series is. */
+export const DOCUMENT = { note: "Note d’honoraires", credit: "Avoir" } as const;
+
 /** Why no VAT is charged, as the issuer stated it. */
 export const VAT: Record<VatGround, string> = {
 	care: "Exonéré de TVA : article 261, 4, 1° du code général des impôts.",

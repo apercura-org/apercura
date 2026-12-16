@@ -728,6 +728,11 @@ export const locumStatementDays = locum.table(
 		feesCents: integer().notNull(),
 		/** Travel allowances of the day, apart from the fees. */
 		travelCents: integer().notNull().default(0),
+		/**
+		 * `full`, `morning` or `afternoon`, as the statement counted the day: what was planned, or what
+		 * was worked of it before a cancellation. Null on older rows: as the engagement planned it.
+		 */
+		part: text(),
 	},
 	(table) => [
 		primaryKey({ name: "statement_days_pk", columns: [table.statementId, table.date] }),
@@ -744,12 +749,15 @@ export const locumStatementDays = locum.table(
 		index("statement_days_engagement_day_idx").on(table.engagementId, table.date),
 		check("statement_days_fees_check", sql`${table.feesCents} between 0 and 5000000`),
 		check("statement_days_travel_check", sql`${table.travelCents} between 0 and 5000000`),
+		check("statement_days_part_check", sql`${table.part} in ('full', 'morning', 'afternoon')`),
 	],
 );
 
 /**
  * The note the side that is owed money issues on an accepted statement, as printed that day: a
- * copy of both parties' details. Kept with the engagement when either of them leaves.
+ * copy of both parties' details. Kept with the engagement when either of them leaves. A credit
+ * note is a row of its own here (`creditsId`), so that both share one series of numbers: it
+ * cancels the whole of the note it names, once a correction says something else is due.
  */
 export const locumFeeNotes = locum.table(
 	"fee_notes",
@@ -762,8 +770,13 @@ export const locumFeeNotes = locum.table(
 		billingDetailsId: uuid().references(() => locumBillingDetails.id, { onDelete: "set null" }),
 		/** 1, 2, 3… without a gap for each issuer. */
 		number: integer().notNull(),
-		/** The note of the corrected statement, which this one cancels and replaces. */
+		/**
+		 * The note of the corrected statement, which this one cancels and replaces: without
+		 * FEATURE_LOCUM_CORRECTIONS, there is no credit note between the two.
+		 */
 		replacesId: uuid().references((): AnyPgColumn => locumFeeNotes.id, { onDelete: "set null" }),
+		/** Set on a credit note: the note it cancels, of the same statement and for its amount. */
+		creditsId: uuid(),
 		issuedOn: date().notNull(),
 		issuerName: text().notNull(),
 		issuerSoleTrader: boolean().notNull(),
@@ -782,11 +795,24 @@ export const locumFeeNotes = locum.table(
 		createdAt: createdAt(),
 	},
 	(table) => [
-		uniqueIndex("fee_notes_statement_uq").on(table.statementId),
+		unique("fee_notes_statement_id_uq").on(table.id, table.statementId),
+		uniqueIndex("fee_notes_statement_uq")
+			.on(table.statementId)
+			.where(sql`${table.creditsId} is null`),
+		uniqueIndex("fee_notes_credits_uq").on(table.creditsId),
+		foreignKey({
+			name: "fee_notes_credits_fk",
+			columns: [table.creditsId, table.statementId],
+			foreignColumns: [table.id, table.statementId],
+		}).onDelete("cascade"),
 		uniqueIndex("fee_notes_number_uq").on(table.billingDetailsId, table.number),
 		index("fee_notes_replaces_idx").on(table.replacesId),
 		check("fee_notes_number_check", sql`${table.number} > 0`),
 		check("fee_notes_vat_check", sql`${table.vat} in ('care', 'occasional')`),
+		check(
+			"fee_notes_credit_check",
+			sql`${table.creditsId} is null or (${table.creditsId} <> ${table.id} and ${table.replacesId} is null and ${table.dueOn} is null)`,
+		),
 	],
 );
 

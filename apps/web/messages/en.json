@@ -6335,6 +6335,73 @@
 			"saving": "Saving",
 			"saved": "Your days are saved."
 		},
+		"corrections": {
+			"workedDays": {
+				"heading": "Days worked before the cancellation",
+				"intro": "This replacement was cancelled after it began. The days already worked can still be settled: one side lists them, the other confirms, and the statement covers those only.",
+				"agreed": "Both sides agree on these days.",
+				"mine": "Your list waits for an answer from {name}.",
+				"theirs": "{name} lists these days. Confirm them, or send your own list.",
+				"none": "No day was worked.",
+				"day": "{day}: {part}",
+				"question": "What was worked of each day?",
+				"hint": "The days planned until the cancellation. If only part of a day was worked, choose that part.",
+				"settled": "Already settled by an accepted statement.",
+				"notWorked": "Not worked",
+				"send": "Send the list",
+				"sent": "The list is sent. The other side can confirm it.",
+				"confirm": "Confirm these days",
+				"confirmed": "Both sides agree on the days worked.",
+				"propose": "Send another list",
+				"change": "Change the list",
+				"assistantNote": "The owner or a practitioner of the practice lists and confirms the days.",
+				"closed": "The other side has closed its account: this list no longer changes."
+			},
+			"creditNote": {
+				"needed": "The correction changes what you are owed. Note {number}, issued on {date}, stays as it is: a credit note cancels it in full. You can then issue a new note if something is still owed to you.",
+				"accountant": "Apercura cannot say which form applies to your accounts: check with your accountant that a credit note is the right one for this correction.",
+				"issue": "Cancel note {number} with a credit note",
+				"assistantNote": "The owner or a practitioner of the practice issues the credit note.",
+				"dialog": {
+					"title": "Issue this credit note?",
+					"body": "It cancels the whole of note {number} and takes the next number of your series. It no longer changes once issued.",
+					"confirm": "Issue the credit note",
+					"cancel": "Not now"
+				},
+				"covering": "Note {number}, issued on {date}, still stands: the correction does not change the amount owed.",
+				"superseded": "A corrected statement has replaced this one. If the amount changed, the side that issued this note cancels it with a credit note, from the page of the correction.",
+				"cancelled": "Cancelled by credit note {number}, issued on {date}.",
+				"download": "Download the credit note (PDF, in French)",
+				"others": "Other documents for this period",
+				"noteItem": "Fee note {number}, issued on {date} (PDF)",
+				"creditItem": "Credit note {number}, issued on {date}, which cancels note {about} (PDF)"
+			},
+			"year": {
+				"heading": "Notes and credit notes issued in {year}",
+				"intro": "Fee notes less credit notes, by the day they were issued. A credit note counts in the year it was issued, even when the note it cancels is from the year before.",
+				"mine": "You billed, net",
+				"theirs": "You were billed, net",
+				"note": "Fee note {number}",
+				"credit": "Credit note {number}",
+				"cancels": "Cancels {number}",
+				"replaces": "Cancels and replaces {number}",
+				"columns": {
+					"document": "Document",
+					"issuedOn": "Issued on",
+					"issuer": "Issued by",
+					"amount": "Amount"
+				},
+				"export": "Download the notes and credit notes (CSV, in French)"
+			},
+			"errors": {
+				"WORKED_DAYS_REQUIRED": "Both sides must first agree on the days worked before the cancellation.",
+				"DAY_SETTLED": "An accepted statement already settles one of these days: it must stay in the list as it is.",
+				"UNKNOWN_DAY": "One of these days was not planned, or comes after the cancellation.",
+				"CREDIT_NOTE_FIRST": "First cancel the former note with a credit note.",
+				"NOTHING_TO_CREDIT": "There is no note to cancel: it is cancelled already, or its amount is still right.",
+				"BILLING_REQUIRED": "Your billing details are missing. Fill them in, then try again."
+			}
+		},
 		"statements": {
 			"noPatientData": "Amounts only: never a patient’s name, an act or any other patient data, the note included.",
 			"due": "{from} owes {to} {amount}.",
@@ -7425,6 +7492,22 @@
 			"locum_fee_note_issued": {
 				"title": "A fee note is issued",
 				"body": "The fee note for the replacement that started on {date} is ready to download."
+			},
+			"locum_statement_corrected": {
+				"title": "A corrected statement to check",
+				"body": "The fee statement for the replacement that started on {date} has been corrected and awaits your answer."
+			},
+			"locum_credit_note_issued": {
+				"title": "A fee note is cancelled",
+				"body": "A credit note cancels a fee note for the replacement that started on {date}. It can be downloaded."
+			},
+			"locum_worked_days_proposed": {
+				"title": "Worked days to confirm",
+				"body": "The replacement that started on {date} was cancelled after it began. The other side lists the days worked and awaits your answer."
+			},
+			"locum_worked_days_agreed": {
+				"title": "The worked days are confirmed",
+				"body": "The other side confirms the days worked of the replacement that started on {date}. They can now be settled."
 			},
 			"locum_message": {
 				"title": "New message",

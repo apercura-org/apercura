@@ -865,6 +865,10 @@ deletes nothing: the scheduler goes on deleting what reaches the end of its rete
 generator at `/fr/remplacement/contrat`. The contracts' PDFs go to MinIO, encrypted with
 `ENCRYPTION_KEYS`: back up both. The text is a template to check, approved by no council of the Ordre.
 
+`FEATURE_LOCUM_CORRECTIONS=true` lets both sides settle the days worked before a cancellation, and
+cancel an issued fee note with a credit note ([locum-corrections.md](./locum-corrections.md)).
+Turning it off again deletes nothing: what was agreed and issued stays readable.
+
 ## Collaborations, associations and practices to take over
 
 Set `FEATURE_OPENINGS=true` and recreate the app and the scheduler (`apercura-compose up -d`) to let

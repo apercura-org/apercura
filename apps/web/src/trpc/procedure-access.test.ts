@@ -288,6 +288,9 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"locum.statements.mine.saveBilling": MFA,
 	"locum.statements.mine.feeNoteForm": MFA,
 	"locum.statements.mine.issueFeeNote": MFA,
+	"locum.statements.mine.issueCreditNote": MFA,
+	"locum.statements.mine.proposeWorkedDays": MFA,
+	"locum.statements.mine.confirmWorkedDays": MFA,
 	// An assistant prepares a statement; only an owner or a practitioner commits the practice.
 	"locum.statements.practice.ofEngagement": LOCUM_READ,
 	"locum.statements.practice.get": LOCUM_READ,
@@ -306,6 +309,9 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"locum.statements.practice.saveBilling": LOCUM_ENGAGE,
 	"locum.statements.practice.feeNoteForm": LOCUM_ENGAGE,
 	"locum.statements.practice.issueFeeNote": LOCUM_ENGAGE,
+	"locum.statements.practice.issueCreditNote": LOCUM_ENGAGE,
+	"locum.statements.practice.proposeWorkedDays": LOCUM_ENGAGE,
+	"locum.statements.practice.confirmWorkedDays": LOCUM_ENGAGE,
 	// Contracts: the locum's side, then a member of the practice's.
 	"locum.contracts.mine.ofEngagement": MFA,
 	"locum.contracts.mine.read": MFA,

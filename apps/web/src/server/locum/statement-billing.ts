@@ -1,5 +1,5 @@
 import "server-only";
-import { type LocumParty, otherParty } from "@apercura/core/locum";
+import { billingStep, type LocumParty, otherParty, owedTo } from "@apercura/core/locum";
 import type { Database } from "@apercura/db";
 import {
 	locumBillingDetails,
@@ -7,7 +7,7 @@ import {
 	locumFeeNotes,
 	locumStatements,
 } from "@apercura/db/schema";
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, type SQL, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import {
 	type BilledParty,
@@ -15,16 +15,31 @@ import {
 	type FeeNoteData,
 	VAT_GROUNDS,
 } from "~/lib/locum-statement-schema";
-import type { Executor } from "~/server/db-executor";
+import type { Executor, Transaction } from "~/server/db-executor";
 import { todayIn } from "./clock";
+import { correctionsEnabled } from "./config";
 import { LocumError } from "./errors";
+import {
+	type IssuedDocument,
+	issuedDocuments,
+	samePeriod,
+	standingNotes,
+} from "./issued-documents";
 import { tellOfStatement } from "./notices";
-import { lockStatement, type StatementParty, type StatementRow, statement } from "./statements";
+import {
+	lockStatement,
+	noteOf,
+	type StatementParty,
+	type StatementRow,
+	statement,
+} from "./statements";
 
 /*
  * The fee note: issued by the side that is owed money, on an accepted statement, from the billing
  * details it typed once. Numbers follow each other without a gap: the counter is a column of the
- * issuer's row, incremented in the transaction that writes the note, under that row's lock.
+ * issuer's row, incremented in the transaction that writes the note, under that row's lock. A
+ * credit note takes its number from the same counter. Neither is ever changed or deleted: once a
+ * correction says something else, a credit note cancels the former note, and a new one may follow.
  */
 
 /** Whose billing details a side uses: a practice, or the profile of a student, who has none. */
@@ -105,8 +120,10 @@ export async function feeNoteForm(
 	input: { party: StatementParty; statementId: string; nowMs: number },
 ) {
 	const { party } = input;
-	const { engagement, feeNote, status } = await statement(db, input);
-	if (status !== "accepted" || !feeNote.mine || feeNote.issued) throw new LocumError("NOTHING_DUE");
+	const { engagement, feeNote } = await statement(db, input);
+	if (feeNote.step !== "note") {
+		throw new LocumError(feeNote.step === "credit" ? "CREDIT_NOTE_FIRST" : "NOTHING_DUE");
+	}
 	const [parties] = await db
 		.select({
 			organizationId: locumEngagements.organizationId,
@@ -150,7 +167,8 @@ async function locumIssuer(db: Executor, profileId: string | null): Promise<Issu
 
 /**
  * Issues the fee note of an accepted statement, once: asked again, the note already there is the
- * answer. After a correction, it names the issuer's note on the same days that it cancels.
+ * answer. The issuer's former note on the same period is first cancelled by a credit note; without
+ * FEATURE_LOCUM_CORRECTIONS, the new note names the one it cancels and replaces.
  */
 export async function issueFeeNote(
 	db: Database,
@@ -163,44 +181,25 @@ export async function issueFeeNote(
 		const [issued] = await tx
 			.select({ number: locumFeeNotes.number })
 			.from(locumFeeNotes)
-			.where(eq(locumFeeNotes.statementId, settled.id));
+			.where(noteOf(settled.id));
 		if (issued) return issued;
+		const standing = standingNotes(await issuedDocuments(tx, samePeriod(settled)), party.side);
+		if (correctionsEnabled() && standing.length > 0) {
+			const step = nextStep(settled, party.side, standing);
+			throw new LocumError(step === "credit" ? "CREDIT_NOTE_FIRST" : "NOTHING_DUE");
+		}
 		if (data.vat !== VAT_GROUNDS[party.side]) throw new LocumError("TRANSITION_REFUSED");
 		const from = await issuerOf(tx, party);
 		if (!from) throw new LocumError("NOT_ELIGIBLE");
-		const [issuer] = await tx
-			.update(locumBillingDetails)
-			.set({ lastNumber: sql`${locumBillingDetails.lastNumber} + 1` })
-			.where(issuedBy(from))
-			.returning();
-		if (!issuer) throw new LocumError("BILLING_REQUIRED");
-		const [replaced] = await tx
-			.select({ id: locumFeeNotes.id })
-			.from(locumFeeNotes)
-			.innerJoin(locumStatements, eq(locumStatements.id, locumFeeNotes.statementId))
-			.where(
-				and(
-					eq(locumStatements.engagementId, engagement.id),
-					eq(locumStatements.status, "superseded"),
-					eq(locumStatements.startsOn, settled.startsOn),
-					eq(locumStatements.endsOn, settled.endsOn),
-					eq(locumFeeNotes.billingDetailsId, issuer.id),
-				),
-			)
-			.orderBy(desc(locumFeeNotes.number))
-			.limit(1);
+		const issuer = await nextNumber(tx, issuedBy(from));
+		const replaced = standing.findLast((item) => item.billingDetailsId === issuer.id);
 		await tx.insert(locumFeeNotes).values({
 			statementId: settled.id,
 			billingDetailsId: issuer.id,
 			number: issuer.lastNumber,
 			replacesId: replaced?.id ?? null,
 			issuedOn: todayIn(engagement.timeZone, input.nowMs),
-			issuerName: issuer.name,
-			issuerSoleTrader: issuer.soleTrader,
-			issuerAddressLine: issuer.addressLine,
-			issuerPostcode: issuer.postcode,
-			issuerTown: issuer.town,
-			issuerSiren: issuer.siren,
+			...issuerColumns(issuer),
 			clientName: data.client.name,
 			clientAddressLine: data.client.addressLine,
 			clientPostcode: data.client.postcode,
@@ -212,6 +211,97 @@ export async function issueFeeNote(
 			kind: "locum_fee_note_issued",
 			statementId: settled.id,
 			revision: settled.revision,
+		});
+		return { number: issuer.lastNumber };
+	});
+}
+
+/**
+ * Takes the next number of an issuer's series, under the lock of its row until the transaction
+ * ends: a document that is not written in the end gives its number back.
+ */
+async function nextNumber(tx: Transaction, series: SQL) {
+	const [issuer] = await tx
+		.update(locumBillingDetails)
+		.set({ lastNumber: sql`${locumBillingDetails.lastNumber} + 1` })
+		.where(series)
+		.returning();
+	if (!issuer) throw new LocumError("BILLING_REQUIRED");
+	return issuer;
+}
+
+const issuerColumns = (issuer: typeof locumBillingDetails.$inferSelect) => ({
+	issuerName: issuer.name,
+	issuerSoleTrader: issuer.soleTrader,
+	issuerAddressLine: issuer.addressLine,
+	issuerPostcode: issuer.postcode,
+	issuerTown: issuer.town,
+	issuerSiren: issuer.siren,
+});
+
+const nextStep = (
+	settled: Pick<StatementRow, "dueCents" | "dueFrom">,
+	side: LocumParty,
+	standing: readonly IssuedDocument[],
+) =>
+	billingStep(
+		owedTo(side, settled),
+		standing.map(({ cents }) => cents),
+	);
+
+/**
+ * Cancels the whole of an issued fee note, once a correction both sides accepted says something
+ * else is due: a credit note that names it, the next number of the same series. `statementId` is
+ * the statement of that note. Asked again, the credit note already there is the answer.
+ */
+export async function issueCreditNote(
+	db: Database,
+	input: { party: StatementParty; statementId: string; nowMs: number },
+): Promise<{ number: number }> {
+	const { party } = input;
+	if (!correctionsEnabled()) throw new LocumError("NOT_FOUND");
+	return db.transaction(async (tx) => {
+		const { engagement, statement: billed } = await lockStatement(tx, party, input.statementId);
+		const documents = await issuedDocuments(tx, samePeriod(billed));
+		const credited = documents.find(
+			(item) => item.kind === "credit" && item.statementId === billed.id,
+		);
+		if (credited && credited.side === party.side) return { number: credited.number };
+		const standing = standingNotes(documents, party.side);
+		const target = standing.find((item) => item.statementId === billed.id);
+		const [current] = await tx
+			.select()
+			.from(locumStatements)
+			.where(and(samePeriod(billed), eq(locumStatements.status, "accepted")));
+		if (!target || !current || nextStep(current, party.side, standing) !== "credit") {
+			throw new LocumError("NOTHING_TO_CREDIT");
+		}
+		// The note's own series, even if the person has started another since: a student who now has
+		// a page. Those details may be gone, with the practice they belonged to.
+		const from = target.billingDetailsId
+			? eq(locumBillingDetails.id, target.billingDetailsId)
+			: await issuerOf(tx, party).then((own) => own && issuedBy(own));
+		if (!from) throw new LocumError("NOT_ELIGIBLE");
+		const issuer = await nextNumber(tx, from);
+		const [note] = await tx.select().from(locumFeeNotes).where(eq(locumFeeNotes.id, target.id));
+		if (!note) throw new Error("Fee note not found");
+		await tx.insert(locumFeeNotes).values({
+			statementId: billed.id,
+			creditsId: note.id,
+			billingDetailsId: issuer.id,
+			number: issuer.lastNumber,
+			issuedOn: todayIn(engagement.timeZone, input.nowMs),
+			...issuerColumns(issuer),
+			clientName: note.clientName,
+			clientAddressLine: note.clientAddressLine,
+			clientPostcode: note.clientPostcode,
+			clientTown: note.clientTown,
+			vat: note.vat,
+		});
+		await tellOfStatement(tx, engagement, party.side, {
+			kind: "locum_credit_note_issued",
+			statementId: current.id,
+			revision: current.revision,
 		});
 		return { number: issuer.lastNumber };
 	});
@@ -231,8 +321,38 @@ export async function feeNote(
 		})
 		.from(locumFeeNotes)
 		.leftJoin(previous, eq(previous.id, locumFeeNotes.replacesId))
-		.where(eq(locumFeeNotes.statementId, settled.id));
+		.where(noteOf(settled.id));
 	if (!row) throw new LocumError("NOT_FOUND");
 	return { statement: settled, ...row };
 }
 export type FeeNote = Awaited<ReturnType<typeof feeNote>>;
+
+/** The credit note that cancels the fee note of a statement: either side may read it. */
+export async function creditNote(
+	db: Database,
+	input: { party: StatementParty; statementId: string; nowMs: number },
+) {
+	const settled = await statement(db, input);
+	const credited = alias(locumFeeNotes, "credited");
+	const [row] = await db
+		.select({
+			note: locumFeeNotes,
+			credits: { number: credited.number, issuedOn: credited.issuedOn },
+		})
+		.from(locumFeeNotes)
+		.innerJoin(credited, eq(credited.id, locumFeeNotes.creditsId))
+		.where(and(eq(locumFeeNotes.statementId, settled.id), isNotNull(locumFeeNotes.creditsId)));
+	// What made it necessary: the correction both sides accepted in place of this statement.
+	const [correction] = await db
+		.select({ acceptedAt: locumStatements.acceptedAt })
+		.from(locumStatements)
+		.where(
+			and(
+				eq(locumStatements.correctsId, settled.id),
+				inArray(locumStatements.status, ["accepted", "superseded"]),
+			),
+		);
+	if (!row) throw new LocumError("NOT_FOUND");
+	return { statement: settled, correctedAt: correction?.acceptedAt ?? null, ...row };
+}
+export type CreditNote = Awaited<ReturnType<typeof creditNote>>;
