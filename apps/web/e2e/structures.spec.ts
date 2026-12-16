@@ -415,8 +415,6 @@ test("the centre runs the agenda of a practitioner who agrees, until they leave"
 test("the owner invites a manager, hands the page over, and the new owner gives it up", async () => {
 	test.setTimeout(180_000);
 	const { page } = owner;
-	// The same two people went through many pages in the minute before: theirs is a fresh count.
-	await sql`DELETE FROM directory.rate_limits WHERE key LIKE 'user:%'`;
 	await openStructure(page);
 	await tabs(page).getByRole("link", { name: "Équipe" }).click();
 	await page.getByLabel("Adresse e-mail").fill(doctor.email);
