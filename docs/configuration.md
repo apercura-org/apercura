@@ -113,7 +113,8 @@ their unsubscribe links; for the waiting list, `FEATURE_BOOKING` and `FEATURE_WA
 - `page-views`: daily view counters older than `PAGE_VIEW_RETENTION_MONTHS`;
 - `locum`: replacements between practitioners ([locum.md](./locum.md)): missions whose first day has
   passed expire, engagements whose last day has passed are completed, and everything older than
-  `LOCUM_RETENTION_MONTHS` is deleted. It runs with `FEATURE_LOCUM` off too;
+  `LOCUM_RETENTION_MONTHS` is deleted. That runs with `FEATURE_LOCUM` off too. With it on, the job then
+  matches missions and locums and writes the alerts, which `notifications` sends;
 - `admin-alerts`: the administrators' batched alert of new claims and contact requests (one
   email per queue and `ADMIN_ALERT_INTERVAL_MINUTES` at most, to `ADMIN_NOTIFY_EMAIL`);
 - `audit-log`: rows of both access logs older than `AUDIT_LOG_RETENTION_MONTHS`, over

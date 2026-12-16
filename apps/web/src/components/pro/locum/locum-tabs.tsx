@@ -3,42 +3,58 @@
 import { Tab, TabList, TabPanel, Tabs } from "@apercura/ui";
 import { useTranslations } from "next-intl";
 import type { LocumLabels } from "~/lib/locum-labels";
+import { FavouritePractices } from "./favourites";
+import { ForYou } from "./for-you";
 import { MissionSearch } from "./mission-search";
 import { MyApplications } from "./my-applications";
 import { MyEngagements } from "./my-engagements";
+import { MyProposals } from "./my-proposals";
 import type { Town } from "./town-field";
 
-/** The locum's side: the missions to answer, their applications, their replacements. */
+/** The locum's side: the missions to answer, what they were asked, what became of it. */
 export function LocumTabs({
 	labels,
 	base,
 	radiusKm,
 	active,
+	findable,
 }: {
 	labels: LocumLabels;
 	base: Town | null;
 	radiusKm: number;
 	/** A switched-off profile is offered nothing, but keeps its applications and replacements. */
 	active: boolean;
+	findable: boolean;
 }) {
 	const t = useTranslations("Locum.hub");
 	return (
 		<Tabs>
 			<TabList aria-label={t("tabsLabel")}>
+				{active ? <Tab id="for-you">{t("tabs.forYou")}</Tab> : null}
 				{active ? <Tab id="missions">{t("tabs.missions")}</Tab> : null}
+				<Tab id="proposals">{t("tabs.proposals")}</Tab>
 				<Tab id="applications">{t("tabs.applications")}</Tab>
 				<Tab id="engagements">{t("tabs.engagements")}</Tab>
 			</TabList>
+			{active ? (
+				<TabPanel id="for-you" className="pt-6">
+					<ForYou labels={labels} hasTown={base !== null} />
+				</TabPanel>
+			) : null}
 			{active ? (
 				<TabPanel id="missions" className="pt-6">
 					<MissionSearch labels={labels} base={base} radiusKm={radiusKm} />
 				</TabPanel>
 			) : null}
+			<TabPanel id="proposals" className="pt-6">
+				<MyProposals labels={labels} findable={findable} />
+			</TabPanel>
 			<TabPanel id="applications" className="pt-6">
 				<MyApplications labels={labels} />
 			</TabPanel>
-			<TabPanel id="engagements" className="pt-6">
+			<TabPanel id="engagements" className="flex flex-col gap-10 pt-6">
 				<MyEngagements labels={labels} />
+				<FavouritePractices labels={labels} />
 			</TabPanel>
 		</Tabs>
 	);

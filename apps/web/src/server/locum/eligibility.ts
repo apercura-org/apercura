@@ -34,6 +34,19 @@ function ownedPage(p: SQL): SQL {
 	)`;
 }
 
+/**
+ * Condition on a `directory.practitioners` alias: the page lets this account take replacements.
+ * The account holds the page's verified claim and owns the organization it belongs to.
+ */
+export function mayReplace(p: SQL, userId: SQL): SQL {
+	return sql`(${ownedPage(p)} and exists (
+		select 1 from directory.claims c
+		join directory.member mb on mb.organization_id = ${p}.owner_org_id and mb.user_id = c.user_id
+			and 'owner' = any (regexp_split_to_array(mb.role, '\\s*,\\s*'))
+		where c.practitioner_id = ${p}.id and c.status = 'verified' and c.user_id = ${userId}
+	))`;
+}
+
 /** Condition on aliases `m` (missions) and `p` (its practitioner): the practice may offer it. */
 export const practiceMayOffer = sql`(${ownedPage(sql.raw("p"))} and p.owner_org_id = m.organization_id)`;
 
@@ -75,11 +88,7 @@ export async function locumStanding(
 			array(select x.organization_id from directory.member x where x.user_id = ${userId})
 				as organization_ids
 		from directory.practitioners p
-		join directory.claims c
-			on c.practitioner_id = p.id and c.status = 'verified' and c.user_id = ${userId}
-		join directory.member m on m.organization_id = p.owner_org_id and m.user_id = c.user_id
-			and 'owner' = any (regexp_split_to_array(m.role, '\\s*,\\s*'))
-		where ${ownedPage(sql.raw("p"))}
+		where ${mayReplace(sql.raw("p"), sql`${userId}`)}
 			${practitionerId === undefined ? sql`` : sql`and p.id = ${practitionerId}`}
 		order by p.id
 		limit 1

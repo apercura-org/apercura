@@ -839,7 +839,8 @@ Set `FEATURE_LOCUM=true` and recreate the app and the scheduler (`apercura-compo
 French doctors, dentists, midwives, nurses and physiotherapists with a verified page offer and take
 replacements ([locum.md](./locum.md)). It is off by default and independent of online booking: it
 holds no health data, only the practitioners' own. `LOCUM_RETENTION_MONTHS` (24 by default) sets how
-long a replacement is kept after its last day. Turning the feature off again hides it at once and
+long a replacement is kept after its last day. The scheduler also matches missions with locums every
+five minutes: without it, "For you" stays empty. Alerts need `FEATURE_NOTIFICATIONS` as well. Turning the feature off again hides it at once and
 deletes nothing: the scheduler goes on deleting what reaches the end of its retention.
 
 ## Practice sites

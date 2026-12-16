@@ -1,8 +1,9 @@
 import { createTranslator } from "next-intl";
+import type { z } from "zod";
 import { messagesFor } from "~/i18n/catalogs";
 import { type Locale, marketLocaleFor, toLocale } from "~/i18n/locales";
 import { slotParts, slotTime } from "~/lib/slot-format";
-import { isNotificationKind, NOTIFICATION_KINDS } from "./kinds";
+import { isNotificationKind, NOTIFICATION_KINDS, type NotificationKind } from "./kinds";
 
 export interface NotificationText {
 	title: string;
@@ -34,11 +35,23 @@ export function notificationText(locale: Locale, kind: string, params: unknown):
 	if (!isNotificationKind(kind)) return unknown;
 	const parsed = NOTIFICATION_KINDS[kind].params.safeParse(params);
 	if (!parsed.success) return unknown;
-	const values =
-		"startsAt" in parsed.data
-			? appointmentValues(locale, parsed.data.startsAt, parsed.data.timeZone)
-			: parsed.data;
-	return { title: t(`kinds.${kind}.title`), body: t(`kinds.${kind}.body`, values as never) };
+	return {
+		title: t(`kinds.${kind}.title`),
+		body: t(`kinds.${kind}.body`, printed(locale, parsed.data) as never),
+	};
+}
+
+/** The parameters as the sentences read them: dates and times written out, the rest as is. */
+function printed(
+	locale: Locale,
+	params: z.infer<(typeof NOTIFICATION_KINDS)[NotificationKind]["params"]>,
+) {
+	if ("startsAt" in params) return appointmentValues(locale, params.startsAt, params.timeZone);
+	// A civil date: read and written in UTC, it stays the day it is.
+	if ("startsOn" in params) {
+		return { date: slotParts(Date.parse(params.startsOn), "UTC", locale).shortDate };
+	}
+	return params;
 }
 
 function appointmentValues(locale: Locale, startsAt: number, timeZone: string) {

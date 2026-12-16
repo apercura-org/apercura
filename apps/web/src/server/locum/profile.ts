@@ -125,6 +125,7 @@ export async function locumProfile(db: Database, userId: string) {
 					phone: row.phone,
 					presentation: row.presentation,
 					active: row.active,
+					findable: row.findable,
 				}
 			: null,
 		defaultRadiusKm: LOCUM_FIELDS.radiusDefault,
@@ -145,7 +146,12 @@ export async function saveLocumProfile(db: Database, userId: string, data: Locum
 			.values({ userId, practitionerId: standing.practitionerId, ...data })
 			.onConflictDoUpdate({
 				target: locumProfiles.userId,
-				set: { ...data, updatedAt: new Date() },
+				// The revision makes the job match the profile again: the distance may have changed.
+				set: {
+					...data,
+					revision: sql`${locumProfiles.revision} + 1`,
+					updatedAt: new Date(),
+				},
 			});
 	});
 }

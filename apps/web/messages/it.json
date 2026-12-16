@@ -5256,7 +5256,7 @@
 			"owner": "Tutto: la pagina, il team, le impostazioni di prenotazione, il registro degli accessi.",
 			"practitioner": "L’agenda e la pagina pubblica. Non il team, le impostazioni di prenotazione né il registro degli accessi.",
 			"assistant": "Solo l’agenda: il giorno, la settimana, le richieste, gli appuntamenti e i blocchi. Non la pagina, il team, le impostazioni di prenotazione né il registro degli accessi.",
-			"locum": "Sostituzioni: l’assistente può preparare e pubblicare gli incarichi, leggere le candidature e rifiutarle. Accettare una candidatura o annullare una sostituzione spetta al titolare e ai professionisti."
+			"locum": "Sostituzioni: l’assistente può preparare e pubblicare gli incarichi, leggere le candidature e rifiutarle. Accettare una candidatura, proporre un incarico a un sostituto o annullare una sostituzione spetta al titolare e ai professionisti."
 		},
 		"invite": {
 			"heading": "Invitare qualcuno",
@@ -5332,27 +5332,30 @@
 			},
 			"practice": {
 				"heading": "I nostri incarichi",
-				"intro": "Che cosa propone il suo studio, e le risposte ricevute. Apercura non invia ancora e-mail sulle sostituzioni: torni qui per seguirle.",
+				"intro": "Che cosa propone il suo studio, e le risposte ricevute.",
 				"offer": "Proporre una sostituzione"
 			},
 			"locum": {
 				"heading": "Lei, come sostituto",
-				"intro": "Gli incarichi della sua professione, alla distanza e nelle date che sceglie. Apercura non invia ancora e-mail sulle sostituzioni: torni qui per seguire le sue candidature.",
+				"intro": "Gli incarichi della sua professione, alla distanza e nelle date che sceglie, e l’esito delle sue risposte.",
 				"inactive": "Il suo profilo di sostituto non è attivo. Con il profilo vede gli incarichi proposti e può candidarsi.",
 				"editProfile": "Modificare il suo profilo di sostituto",
-				"activate": "Attivare il suo profilo di sostituto"
+				"activate": "Attivare il suo profilo di sostituto",
+				"availability": "Indicare la sua disponibilità"
 			},
 			"tabsLabel": "Sostituzioni",
 			"tabs": {
 				"missions": "Tutti gli incarichi",
 				"applications": "Le mie candidature",
-				"engagements": "Le mie sostituzioni"
+				"engagements": "Le mie sostituzioni",
+				"forYou": "Per Lei",
+				"proposals": "Richieste dirette"
 			}
 		},
 		"profilePage": {
 			"metaTitle": "Profilo di sostituto",
 			"title": "Il suo profilo di sostituto",
-			"lead": "Non è pubblicato. Uno studio vede la sua città di base, i suoi software e la sua presentazione solo se si candida a uno dei suoi incarichi: con la sua candidatura, e anche dopo, se è chiusa o ritirata. Nessun altro li vede.",
+			"lead": "Non è pubblicato. Uno studio vede la sua città di base, i suoi software e la sua presentazione se si candida a uno dei suoi incarichi: con la sua candidatura, e anche dopo, se è chiusa o ritirata. Se permette agli studi di trovarla, quelli con un incarico entro la sua distanza vedono la sua città di base e i suoi software. Nessun altro li vede.",
 			"fromPage": "Il suo nome e la sua professione vengono dalla sua pagina Apercura.",
 			"back": "Tornare alle sostituzioni"
 		},
@@ -5398,7 +5401,11 @@
 			"DECLINED": "Lo studio ha rifiutato la sua candidatura a questo incarico.",
 			"APPLICATION_CLOSED": "Questa candidatura ha già avuto risposta o è stata ritirata.",
 			"TERMS_CHANGED": "I giorni, il compenso o il luogo sono cambiati dopo questa candidatura. La persona deve confermare prima che possa accettarla.",
-			"TOO_MANY_REQUESTS": "Ha raggiunto il limite di oggi. Riprovi domani."
+			"TOO_MANY_REQUESTS": "Ha raggiunto il limite di oggi. Riprovi domani.",
+			"INVALID_DAYS": "Questi giorni non si possono indicare: scelga un periodo nei prossimi 12 mesi.",
+			"PROPOSAL_CLOSED": "Questa richiesta è terminata: ha avuto risposta, o il termine è passato.",
+			"PROPOSAL_LIMIT": "Il suo studio può inviare 20 richieste dirette al giorno, e così si supererebbero. Scelga meno persone, o riprovi domani.",
+			"FAVOURITES_FULL": "La sua lista è piena. Tolga qualcuno, poi riprovi."
 		},
 		"common": {
 			"generatedTitle": "{occupation}, {town}",
@@ -5439,7 +5446,20 @@
 				"engagement_cancelled": "La sostituzione è stata annullata."
 			},
 			"loadFailed": "Non è stato possibile caricare. Verifichi la connessione e riprovi.",
-			"more": "Mostrare altro"
+			"more": "Mostrare altro",
+			"proposalStatus": {
+				"pending": "In attesa di risposta",
+				"accepted": "Accettata",
+				"declined": "Rifiutata",
+				"closed": "Terminata"
+			},
+			"proposalReason": {
+				"expired": "Il termine per rispondere è passato.",
+				"filled": "Un’altra persona svolge questo incarico.",
+				"mission_cancelled": "Lo studio ha ritirato l’incarico.",
+				"engagement_cancelled": "La sostituzione è stata annullata."
+			},
+			"answerBefore": "Da rispondere entro il {date}"
 		},
 		"profile": {
 			"town": "La sua città di base",
@@ -5461,7 +5481,9 @@
 			"save": "Salvare",
 			"activate": "Attivare il mio profilo",
 			"saving": "Salvataggio",
-			"saved": "Il suo profilo di sostituto è salvato."
+			"saved": "Il suo profilo di sostituto è salvato.",
+			"findable": "Gli studi possono trovarmi",
+			"findableHint": "Disattivato finché non lo spunta. Uno studio con un incarico entro la sua distanza vede allora il suo nome, la sua pagina, la sua città di base, i suoi software e quanti dei suoi giorni Le vanno bene, e può rivolgersi a Lei direttamente. Mai il telefono né l’e-mail."
 		},
 		"form": {
 			"who": {
@@ -5592,7 +5614,7 @@
 		},
 		"engagements": {
 			"caption": "Le mie sostituzioni",
-			"none": "Non ha ancora sostituzioni. Compaiono qui quando uno studio accetta la sua candidatura.",
+			"none": "Non ha ancora sostituzioni. Compaiono qui quando uno studio accetta la sua candidatura, o quando Lei accetta una richiesta diretta.",
 			"upcoming": "In corso e future",
 			"past": "Passate e annullate",
 			"columns": {
@@ -5637,7 +5659,7 @@
 			"cancelling": "Ritiro",
 			"cancelDialog": {
 				"title": "Ritirare questo incarico?",
-				"body": "Nessuno può più candidarsi, e le candidature in attesa sono chiuse. Non si può tornare indietro, ma può duplicare l’incarico.",
+				"body": "Nessuno può più candidarsi, e le candidature e le richieste dirette in attesa sono chiuse. Non si può tornare indietro, ma può duplicare l’incarico.",
 				"confirm": "Ritirare l’incarico"
 			},
 			"cancelled": "L’incarico è ritirato."
@@ -5660,7 +5682,7 @@
 			"declined": "La candidatura di {name} è rifiutata.",
 			"acceptDialog": {
 				"title": "Confermare la sostituzione da parte di {name}?",
-				"body": "Vedrete i recapiti l’uno dell’altro. Le altre candidature sono chiuse. Apercura non invia e-mail: contattatevi direttamente.",
+				"body": "Vedrete i recapiti l’uno dell’altro. Le altre candidature sono chiuse. Contattatevi per definire il resto.",
 				"confirm": "Confermare la sostituzione"
 			},
 			"declineDialog": {
@@ -5701,7 +5723,7 @@
 			"shared": "Lo studio vede il suo nome, la sua pagina, la sua città di base, i suoi software, la sua presentazione e il suo messaggio. Vede la sua e-mail e il suo telefono solo se La accetta.",
 			"submit": "Inviare la mia candidatura",
 			"sending": "Invio",
-			"sent": "La sua candidatura è inviata. La risposta comparirà qui: Apercura non invia e-mail al riguardo."
+			"sent": "La sua candidatura è inviata. La risposta comparirà qui."
 		},
 		"engagement": {
 			"stateLabel": "Stato della sostituzione",
@@ -5732,12 +5754,142 @@
 			"cancelledNow": "La sostituzione è annullata.",
 			"cancelDialog": {
 				"title": "Annullare questa sostituzione?",
-				"body": "L’altra parte vede il suo motivo. I giorni tornano liberi e i recapiti non sono più visibili. Apercura non invia e-mail: avvisi direttamente l’altra parte.",
+				"body": "L’altra parte vede il suo motivo. I giorni tornano liberi e i recapiti non sono più visibili. Avvisi anche direttamente l’altra parte.",
 				"reason": "Motivo",
 				"reasonHint": "Una frase, letta dall’altra parte. Mai dati di pazienti.",
 				"reasonInvalid": "Indichi un motivo, in testo semplice.",
 				"confirm": "Annullare la sostituzione"
 			}
+		},
+		"forYou": {
+			"intro": "Gli incarichi entro la sua distanza, in giorni che non ha già impegnato: prima i più prossimi nel tempo, poi i più vicini. Nessuno può pagare per comparire prima.",
+			"none": "Nessun incarico aperto è adatto al suo profilo in questo momento. Ogni nuovo incarico viene confrontato con il profilo, e compare qui se è adatto.",
+			"noTown": "Indichi una città di base nel suo profilo di sostituto: senza, non si può misurare alcuna distanza.",
+			"caption": "Incarichi per Lei",
+			"why": "Perché è adatto",
+			"reason": "A {km} km, {fit} su {days, plural, one {# giorno va bene} many {# giorni vanno bene} other {# giorni vanno bene}}",
+			"reasonDistance": "A {km} km",
+			"unmarked": "Non ha indicato alcun giorno: gli incarichi sono scelti solo in base alla distanza.",
+			"asked": "Richiesta diretta"
+		},
+		"proposals": {
+			"caption": "Richieste dirette",
+			"none": "Nessuno studio si è ancora rivolto a Lei direttamente.",
+			"hidden": "Per ora gli studi non possono trovarla. Può cambiarlo nel suo profilo di sostituto."
+		},
+		"answer": {
+			"heading": "Una richiesta diretta",
+			"body": "Lo studio Le propone questo incarico. Ha già dato il suo accordo: se accetta, la sostituzione è confermata subito.",
+			"others": "Anche altre persone possono aver ricevuto la stessa richiesta: la prima che accetta svolge l’incarico.",
+			"until": "Può rispondere fino al {date}.",
+			"accept": "Accettare la sostituzione",
+			"decline": "Rifiutare",
+			"acceptDialog": {
+				"title": "Accettare questa sostituzione?",
+				"body": "È confermata subito, nei giorni e al compenso indicati in questa pagina. Vedrete i recapiti l’uno dell’altro.",
+				"confirm": "Accettare e confermare"
+			},
+			"declineDialog": {
+				"title": "Rifiutare questa richiesta?",
+				"body": "Lo studio vede che ha rifiutato, e non può proporle di nuovo questo incarico.",
+				"confirm": "Rifiutare la richiesta"
+			},
+			"declined": "La sua risposta è inviata.",
+			"unavailable": "È già impegnato in queste date: {dates}. Non è stato confermato nulla.",
+			"state": {
+				"accepted": "Ha accettato questa richiesta.",
+				"declined": "Ha rifiutato questa richiesta."
+			}
+		},
+		"find": {
+			"heading": "Rivolgersi direttamente a un sostituto",
+			"lead": "Professionisti della stessa professione che accettano di essere trovati e che si spostano fino al suo studio. Prima quelli a cui va bene il maggior numero di giorni, poi i più vicini: nessuno può pagare per comparire prima. I loro recapiti compaiono una volta confermata la sostituzione.",
+			"none": "Per ora nessuno che accetta di essere trovato è adatto a questo incarico. I professionisti possono comunque candidarsi.",
+			"choose": "Scegliere {name}",
+			"fit": "Disponibile {fit} su {days, plural, one {# giorno} many {# giorni} other {# giorni}}",
+			"fitUnknown": "Disponibilità non indicata",
+			"software": "Software conosciuti: {names}",
+			"refusal": {
+				"applied": "Si è candidato: risponda alla candidatura.",
+				"asked": "Richiesta già inviata",
+				"declined": "Ha rifiutato questo incarico"
+			},
+			"chosen": "{count, plural, =0 {Nessuno scelto} one {# persona scelta} many {# persone scelte} other {# persone scelte}}",
+			"propose": "Proporre l’incarico",
+			"nobody": "Scelga almeno una persona.",
+			"tooMany": "Scelga al massimo {count} persone.",
+			"assistantNote": "A proporre un incarico è il titolare o un professionista dello studio.",
+			"dialog": {
+				"title": "{count, plural, one {Proporre questo incarico a # persona?} many {Proporre questo incarico a # persone?} other {Proporre questo incarico a # persone?}}",
+				"body": "Inviando la richiesta dà il suo accordo: la prima persona che accetta svolge subito l’incarico, nei giorni e al compenso pubblicati. Le altre vengono informate che è assegnato.",
+				"delay": "Termine per rispondere",
+				"delayHint": "La richiesta termina al più tardi all’inizio del primo giorno.",
+				"hours": "{hours} ore",
+				"week": "7 giorni",
+				"confirm": "Inviare la richiesta"
+			},
+			"sent": "{count, plural, =0 {Nessuna richiesta inviata.} one {# richiesta inviata.} many {# richieste inviate.} other {# richieste inviate.}}",
+			"skipped": "{count, plural, one {# persona non è più adatta a questo incarico, o ha già ricevuto una richiesta.} many {# persone non sono più adatte a questo incarico, o hanno già ricevuto una richiesta.} other {# persone non sono più adatte a questo incarico, o hanno già ricevuto una richiesta.}}",
+			"sentHeading": "Richieste inviate"
+		},
+		"favourites": {
+			"keep": "Tenere nella mia lista",
+			"keepLabel": "Tenere nella mia lista: {name}",
+			"remove": "Togliere dalla mia lista",
+			"removeLabel": "Togliere dalla mia lista: {name}",
+			"kept": "{name} è nella sua lista.",
+			"removed": "{name} non è più nella sua lista.",
+			"locums": {
+				"heading": "I sostituti che teniamo a mente",
+				"lead": "Questa lista è riservata al suo studio: le persone che vi compaiono non ne sono informate.",
+				"none": "Ancora nessuno. Aggiunga qualcuno da un incarico, una candidatura o una sostituzione."
+			},
+			"practices": {
+				"heading": "Gli studi che tengo a mente",
+				"lead": "Questa lista è riservata a Lei: gli studi non ne sono informati.",
+				"none": "Ancora nessuno. Aggiunga uno studio da un suo incarico o da una sostituzione."
+			},
+			"last": "Ultima sostituzione insieme: {period}"
+		},
+		"availabilityPage": {
+			"metaTitle": "La sua disponibilità",
+			"title": "La sua disponibilità",
+			"lead": "Indichi i giorni in cui può fare sostituzioni. Un giorno lasciato vuoto è sconosciuto, mai un rifiuto. Uno studio non vede mai questo calendario: solo quanti giorni del proprio incarico Le vanno bene, se permette agli studi di trovarla.",
+			"noProfile": "Attivi prima il suo profilo di sostituto, poi indichi i suoi giorni."
+		},
+		"availability": {
+			"monthHeading": "Giorno per giorno",
+			"brush": "I giorni che tocca diventano",
+			"clear": "Non indicato",
+			"hint": "Tocchi un giorno, o si sposti con le frecce e confermi con la barra spaziatrice. Lo tocchi di nuovo per togliere il segno. Pag su e Pag giù cambiano mese.",
+			"previous": "Mese precedente",
+			"next": "Mese successivo",
+			"state": {
+				"full": "disponibile tutto il giorno",
+				"morning": "disponibile la mattina",
+				"afternoon": "disponibile il pomeriggio",
+				"unknown": "non indicato"
+			},
+			"taken": {
+				"full": "occupato da una sostituzione",
+				"morning": "mattina occupata da una sostituzione",
+				"afternoon": "pomeriggio occupato da una sostituzione"
+			},
+			"legend": {
+				"label": "Legenda",
+				"available": "Disponibile",
+				"taken": "Occupato da una sostituzione",
+				"halves": "Metà sinistra: mattina. Metà destra: pomeriggio."
+			},
+			"set": "{day}: {state}.",
+			"periodHeading": "Più giorni insieme",
+			"periodPart": "Questi giorni sono",
+			"fill": "Indicare questi giorni",
+			"noWeekday": "Scelga almeno un giorno della settimana.",
+			"filled": "{count, plural, =0 {Nessun giorno salvato.} one {# giorno salvato.} many {# giorni salvati.} other {# giorni salvati.}}",
+			"skipped": "{count, plural, one {# giorno era già occupato da una sostituzione: resta com’è.} many {# giorni erano già occupati da una sostituzione: restano come sono.} other {# giorni erano già occupati da una sostituzione: restano come sono.}}",
+			"saving": "Salvataggio",
+			"saved": "I suoi giorni sono salvati."
 		}
 	},
 	"LocumRules": {
@@ -5846,6 +5998,50 @@
 			"booking_request": {
 				"title": "Nuova richiesta a cui rispondere",
 				"body": "Una richiesta di appuntamento attende la sua risposta: {date}, ore {time}."
+			},
+			"locum_missions": {
+				"title": "Nuove sostituzioni per Lei",
+				"body": "{count, plural, one {# nuova sostituzione è adatta al suo profilo.} many {# nuove sostituzioni sono adatte al suo profilo.} other {# nuove sostituzioni sono adatte al suo profilo.}}"
+			},
+			"locum_mission_urgent": {
+				"title": "Una sostituzione inizia presto",
+				"body": "Una sostituzione adatta al suo profilo inizia il {date}."
+			},
+			"locum_application_received": {
+				"title": "Nuova candidatura",
+				"body": "Qualcuno si è candidato alla sua sostituzione del {date}."
+			},
+			"locum_application_accepted": {
+				"title": "La sua candidatura è accettata",
+				"body": "La sostituzione che inizia il {date} è confermata."
+			},
+			"locum_application_declined": {
+				"title": "La sua candidatura è rifiutata",
+				"body": "Lo studio l’ha rifiutata per la sostituzione che inizia il {date}."
+			},
+			"locum_mission_filled": {
+				"title": "Una sostituzione è assegnata",
+				"body": "Un’altra persona svolgerà la sostituzione che inizia il {date}."
+			},
+			"locum_mission_withdrawn": {
+				"title": "Una sostituzione è ritirata",
+				"body": "Lo studio non propone più la sostituzione che doveva iniziare il {date}."
+			},
+			"locum_engagement_cancelled": {
+				"title": "Una sostituzione è annullata",
+				"body": "La sostituzione che doveva iniziare il {date} non avrà luogo come concordato."
+			},
+			"locum_proposal_received": {
+				"title": "Uno studio si rivolge a Lei",
+				"body": "Uno studio Le propone una sostituzione che inizia il {date}."
+			},
+			"locum_proposal_accepted": {
+				"title": "La sua richiesta è accettata",
+				"body": "La sostituzione che inizia il {date} è confermata."
+			},
+			"locum_proposal_declined": {
+				"title": "La sua richiesta è rifiutata",
+				"body": "Un sostituto ha rifiutato la sostituzione che inizia il {date}."
 			},
 			"unknown": {
 				"title": "Nuova notifica",

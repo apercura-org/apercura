@@ -2,7 +2,7 @@ import type { Database } from "@apercura/db";
 import { notificationPreferences, notifications } from "@apercura/db/schema";
 import { and, eq, isNull, sql } from "drizzle-orm";
 import type { Locale } from "~/i18n/locales";
-import { type Channels, DEFAULT_CHANNELS, type NotificationTopic, USED_TOPICS } from "./kinds";
+import { type Channels, DEFAULT_CHANNELS, type NotificationTopic, offeredTopics } from "./kinds";
 import { notificationText } from "./text";
 
 const PAGE_SIZE = 30;
@@ -82,7 +82,7 @@ export async function listPreferences(
 		.select()
 		.from(notificationPreferences)
 		.where(eq(notificationPreferences.userId, userId));
-	return USED_TOPICS.map((topic) => {
+	return offeredTopics().map((topic) => {
 		const { email, push } = rows.find((row) => row.topic === topic) ?? DEFAULT_CHANNELS[topic];
 		return { topic, email, push };
 	});

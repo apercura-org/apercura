@@ -3,7 +3,8 @@
  * only one trusted). Every text is plain text, limited in length and refused with markup.
  */
 import { toE164Fr } from "@apercura/core";
-import { DAY_PARTS, MAX_MISSION_DAYS } from "@apercura/core/locum";
+import { DAY_PARTS, MAX_MISSION_DAYS, PROPOSAL_DELAYS_HOURS } from "@apercura/core/locum";
+import type { IsoWeekday } from "@apercura/core/time";
 import { z } from "zod";
 import { plainText } from "./profile-schema";
 
@@ -24,6 +25,11 @@ export const LOCUM_FIELDS = {
 	message: 1000,
 	cancelReason: 300,
 } as const;
+
+/** How far ahead days can be marked as available: a year, the last day included. */
+export const AVAILABILITY_DAYS_AHEAD = 365;
+/** Locums one proposal may be sent to at once. */
+export const PROPOSAL_RECIPIENTS = 20;
 
 const optionalText = (max: number, multiline = false) =>
 	plainText(max, multiline)
@@ -53,6 +59,8 @@ export const locumProfileSchema = z.object({
 		}),
 	presentation: optionalText(LOCUM_FIELDS.presentation, true),
 	active: z.boolean(),
+	/** Practices may find the person from one of their missions. */
+	findable: z.boolean(),
 });
 export type LocumProfileData = z.output<typeof locumProfileSchema>;
 
@@ -83,6 +91,25 @@ export const missionSchema = z
 		path: ["retrocessionPercent"],
 	});
 export type MissionData = z.output<typeof missionSchema>;
+
+/** A part of a day, or null to take the mark away. */
+const availabilityPart = z.enum(DAY_PARTS).nullable();
+export const availabilityDaySchema = z.object({ date: z.iso.date(), part: availabilityPart });
+export const availabilityPeriodSchema = z.object({
+	from: z.iso.date(),
+	to: z.iso.date(),
+	weekdays: z
+		.array(z.number().int().min(1).max(7))
+		.min(1)
+		.max(7)
+		.transform((days) => [...new Set(days)] as IsoWeekday[]),
+	part: availabilityPart,
+});
+
+export const proposalSchema = z.object({
+	profileIds: z.array(z.uuid()).min(1).max(PROPOSAL_RECIPIENTS),
+	delayHours: z.literal([...PROPOSAL_DELAYS_HOURS]),
+});
 
 export const applicationMessageSchema = optionalText(LOCUM_FIELDS.message, true);
 export const cancelReasonSchema = plainText(LOCUM_FIELDS.cancelReason).refine(

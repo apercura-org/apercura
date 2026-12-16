@@ -37,16 +37,19 @@ export function periodLength(from: LocalDate, to: LocalDate): number {
  * The days of a period that fall on the chosen weekdays, all with the same part. Stops one day
  * over the limit: enough to say the period is too long.
  */
-export function daysOfPeriod(period: {
-	from: LocalDate;
-	to: LocalDate;
-	weekdays: readonly IsoWeekday[];
-	part: DayPart;
-}): LocumDay[] {
+export function daysOfPeriod(
+	period: {
+		from: LocalDate;
+		to: LocalDate;
+		weekdays: readonly IsoWeekday[];
+		part: DayPart;
+	},
+	limit = MAX_MISSION_DAYS,
+): LocumDay[] {
 	const days: LocumDay[] = [];
-	const length = Math.min(periodLength(period.from, period.to), (MAX_MISSION_DAYS + 1) * 7);
+	const length = Math.min(periodLength(period.from, period.to), (limit + 1) * 7);
 	const from = parseLocalDate(period.from);
-	for (let offset = 0; offset < length && days.length <= MAX_MISSION_DAYS; offset++) {
+	for (let offset = 0; offset < length && days.length <= limit; offset++) {
 		const date = from.add({ days: offset });
 		if (period.weekdays.includes(isoWeekday(date))) {
 			days.push({ date: date.toString(), part: period.part });

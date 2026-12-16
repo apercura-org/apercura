@@ -34,6 +34,7 @@ export const APP_SEGMENTS = [
 	"contacts",
 	"documents",
 	"desabonnement",
+	"disponibilites",
 	"donnees",
 	"engagements",
 	"equipe",

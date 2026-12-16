@@ -1,11 +1,15 @@
+import { periodLength } from "@apercura/core/locum";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import {
 	applicationMessageSchema,
+	availabilityDaySchema,
+	availabilityPeriodSchema,
 	cancelReasonSchema,
 	LOCUM_FIELDS,
 	locumProfileSchema,
 	missionSchema,
+	proposalSchema,
 } from "~/lib/locum-schema";
 import type { Permissions } from "~/server/auth/access";
 import {
@@ -16,14 +20,27 @@ import {
 	myApplications,
 	withdrawApplication,
 } from "~/server/locum/applications";
+import {
+	availabilityBetween,
+	fillAvailability,
+	setAvailability,
+} from "~/server/locum/availability";
+import { missionLocums } from "~/server/locum/candidates";
 import { LOCUM_LIMITS, locumEnabled } from "~/server/locum/config";
 import {
 	acceptApplication,
+	acceptProposal,
 	cancelEngagement,
 	engagement,
 	myEngagements,
 } from "~/server/locum/engagements";
 import { locumTrpc } from "~/server/locum/errors";
+import {
+	favouriteLocums,
+	favouritePractices,
+	setFavouriteLocum,
+	setFavouritePractice,
+} from "~/server/locum/favourites";
 import {
 	cancelMission,
 	createMission,
@@ -34,7 +51,13 @@ import {
 	updateMission,
 } from "~/server/locum/missions";
 import { locumProfile, saveLocumProfile, searchTowns } from "~/server/locum/profile";
-import { missionForLocum, searchMissions } from "~/server/locum/search";
+import {
+	declineProposal,
+	missionProposals,
+	myProposals,
+	sendProposals,
+} from "~/server/locum/proposals";
+import { missionForLocum, missionsForYou, searchMissions } from "~/server/locum/search";
 import { type Context, createTRPCRouter, memberProcedure, mfaProcedure } from "../init";
 
 /** After the access checks, so a switched-off feature answers the same to everyone allowed. */
@@ -66,6 +89,17 @@ const missionId = z.object({ missionId: z.uuid() });
 const missionAt = missionId.extend({ revision });
 const applicationId = z.object({ applicationId: z.uuid() });
 const engagementId = z.object({ engagementId: z.uuid() });
+const proposalId = z.object({ proposalId: z.uuid() });
+/** A page of a list sorted by the moment a row was written. */
+const momentCursor = z
+	.object({
+		at: z
+			.string()
+			.max(40)
+			.regex(/^[\d :.+-]+$/),
+		id: z.uuid(),
+	})
+	.nullish();
 const dateCursor = z.object({ date: z.iso.date(), id: z.uuid() }).nullish();
 
 /**
@@ -89,8 +123,60 @@ export const locumRouter = createTRPCRouter({
 			.query(({ ctx, input }) => searchTowns(ctx.db(), input.q)),
 	}),
 
+	/** The days a locum can work. Only theirs, and only they read them. */
+	availability: createTRPCRouter({
+		between: personProcedure
+			.input(
+				z
+					.object({ from: z.iso.date(), to: z.iso.date() })
+					// A month view with the days around it, never a whole history at once.
+					.refine(({ from, to }) => from <= to && periodLength(from, to) <= 62),
+			)
+			.query(({ ctx, input }) =>
+				locumTrpc(() =>
+					availabilityBetween(ctx.db(), { userId: ctx.user.id, ...input, nowMs: nowOf(ctx) }),
+				),
+			),
+
+		set: personProcedure
+			.input(availabilityDaySchema)
+			.mutation(({ ctx, input }) =>
+				locumTrpc(() =>
+					setAvailability(ctx.db(), { userId: ctx.user.id, ...input, nowMs: nowOf(ctx) }),
+				),
+			),
+
+		/** The same part on the chosen weekdays of a period. */
+		fill: personProcedure
+			.input(availabilityPeriodSchema)
+			.mutation(({ ctx, input }) =>
+				locumTrpc(() =>
+					fillAvailability(ctx.db(), { userId: ctx.user.id, ...input, nowMs: nowOf(ctx) }),
+				),
+			),
+	}),
+
 	/** The missions as a locum finds them. */
 	search: createTRPCRouter({
+		/** What the job matched with the caller. */
+		forYou: personProcedure
+			.input(
+				z.object({
+					cursor: z
+						.object({ date: z.iso.date(), meters: z.number().int().min(0), id: z.uuid() })
+						.nullish(),
+				}),
+			)
+			.query(({ ctx, input }) =>
+				locumTrpc(() =>
+					missionsForYou(ctx.db(), {
+						userId: ctx.user.id,
+						cursor: input.cursor ?? null,
+						nowMs: nowOf(ctx),
+					}),
+				),
+			),
+
 		list: personProcedure
 			.input(
 				z.object({
@@ -233,16 +319,43 @@ export const locumRouter = createTRPCRouter({
 			),
 	}),
 
-	applications: createTRPCRouter({
-		mine: personProcedure
+	/** Missions a practice proposed to someone it chose. */
+	proposals: createTRPCRouter({
+		mine: personProcedure.input(z.object({ cursor: momentCursor })).query(({ ctx, input }) =>
+			locumTrpc(() =>
+				myProposals(ctx.db(), {
+					userId: ctx.user.id,
+					cursor: input.cursor ?? null,
+					nowMs: nowOf(ctx),
+				}),
+			),
+		),
+
+		/** Commits both sides: the practice agreed by asking. */
+		accept: personProcedure
+			.input(proposalId.extend({ revision }))
+			.mutation(({ ctx, input }) =>
+				locumTrpc(() =>
+					acceptProposal(ctx.db(), { userId: ctx.user.id, ...input, nowMs: nowOf(ctx) }),
+				),
+			),
+
+		decline: personProcedure
+			.input(proposalId)
+			.mutation(({ ctx, input }) =>
+				locumTrpc(() =>
+					declineProposal(ctx.db(), { userId: ctx.user.id, ...input, nowMs: nowOf(ctx) }),
+				),
+			),
+
+		/** The locums the practice may propose one of its open missions to. */
+		locums: practiceProcedure("read")
 			.input(
-				z.object({
+				missionId.extend({
 					cursor: z
 						.object({
-							at: z
-								.string()
-								.max(40)
-								.regex(/^[\d :.+-]+$/),
+							days: z.number().int().min(0),
+							meters: z.number().int().min(0),
 							id: z.uuid(),
 						})
 						.nullish(),
@@ -250,13 +363,87 @@ export const locumRouter = createTRPCRouter({
 			)
 			.query(({ ctx, input }) =>
 				locumTrpc(() =>
-					myApplications(ctx.db(), {
-						userId: ctx.user.id,
+					missionLocums(ctx.db(), {
+						organizationId: ctx.organizationId,
+						missionId: input.missionId,
 						cursor: input.cursor ?? null,
 						nowMs: nowOf(ctx),
 					}),
 				),
 			),
+
+		/** The daily limit is counted on the proposals themselves: one call may send several. */
+		send: practiceProcedure("engage")
+			.input(missionAt.extend(proposalSchema.shape))
+			.mutation(({ ctx, input }) =>
+				locumTrpc(() =>
+					sendProposals(ctx.db(), {
+						organizationId: ctx.organizationId,
+						missionId: input.missionId,
+						revision: input.revision,
+						profileIds: input.profileIds,
+						delayHours: input.delayHours,
+						nowMs: nowOf(ctx),
+					}),
+				),
+			),
+
+		sent: practiceProcedure("read")
+			.input(missionId)
+			.query(({ ctx, input }) =>
+				missionProposals(ctx.db(), {
+					organizationId: ctx.organizationId,
+					missionId: input.missionId,
+					nowMs: nowOf(ctx),
+				}),
+			),
+	}),
+
+	/** Who each side keeps in mind. Never shown to the other. */
+	favourites: createTRPCRouter({
+		locums: practiceProcedure("read").query(({ ctx }) =>
+			favouriteLocums(ctx.db(), ctx.organizationId),
+		),
+
+		setLocum: practiceProcedure("write")
+			.input(z.object({ profileId: z.uuid(), keep: z.boolean() }))
+			.mutation(({ ctx, input }) =>
+				locumTrpc(() =>
+					setFavouriteLocum(ctx.db(), {
+						organizationId: ctx.organizationId,
+						profileId: input.profileId,
+						keep: input.keep,
+					}),
+				),
+			),
+
+		practices: personProcedure.query(({ ctx }) =>
+			locumTrpc(() => favouritePractices(ctx.db(), ctx.user.id)),
+		),
+
+		setPractice: personProcedure
+			.input(z.object({ practiceId: z.string().min(1).max(64), keep: z.boolean() }))
+			.mutation(({ ctx, input }) =>
+				locumTrpc(() =>
+					setFavouritePractice(ctx.db(), {
+						userId: ctx.user.id,
+						organizationId: input.practiceId,
+						keep: input.keep,
+					}),
+				),
+			),
+	}),
+
+	applications: createTRPCRouter({
+		mine: personProcedure.input(z.object({ cursor: momentCursor })).query(({ ctx, input }) =>
+			locumTrpc(() =>
+				myApplications(ctx.db(), {
+					userId: ctx.user.id,
+					cursor: input.cursor ?? null,
+					nowMs: nowOf(ctx),
+				}),
+			),
+		),
 
 		send: personProcedure
 			.input(missionAt.extend({ message: applicationMessageSchema }))

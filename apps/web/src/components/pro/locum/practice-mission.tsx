@@ -10,6 +10,7 @@ import type { LocumLabels } from "~/lib/locum-labels";
 import { useTRPC } from "~/trpc/client";
 import type { AppRouter } from "~/trpc/routers/_app";
 import { ActionStatus } from "../agenda/agenda-shared";
+import { FindLocums, SentProposals } from "./find-locums";
 import { MissionBadge, type Result, useLocumError } from "./locum-shared";
 import { MissionApplications } from "./mission-applications";
 import { MissionFacts } from "./mission-facts";
@@ -216,6 +217,17 @@ export function PracticeMission({
 					canEngage={canEngage}
 				/>
 			)}
+			{mission.status === "draft" ? null : (
+				<SentProposals organizationId={organizationId} missionId={mission.id} labels={labels} />
+			)}
+			{form && mission.status === "open" ? (
+				<FindLocums
+					organizationId={organizationId}
+					mission={mission}
+					labels={labels}
+					canEngage={canEngage}
+				/>
+			) : null}
 
 			<MissionFacts terms={mission} labels={labels} replacedName={replacedName} />
 			{children}

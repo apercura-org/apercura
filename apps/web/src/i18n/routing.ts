@@ -682,6 +682,7 @@ export const routing = defineRouting({
 		"/pro/equipe": "/pro/equipe",
 		"/pro/remplacements": "/pro/remplacements",
 		"/pro/remplacements/profil": "/pro/remplacements/profil",
+		"/pro/remplacements/disponibilites": "/pro/remplacements/disponibilites",
 		"/pro/remplacements/missions/nouvelle": "/pro/remplacements/missions/nouvelle",
 		"/pro/remplacements/missions/[id]": "/pro/remplacements/missions/[id]",
 		"/pro/remplacements/engagements/[id]": "/pro/remplacements/engagements/[id]",

@@ -34,6 +34,8 @@ export function LocumProfileForm({ initial }: { initial: Profile | null }) {
 	const [phone, setPhone] = useState(initial?.phone ?? "");
 	const [presentation, setPresentation] = useState(initial?.presentation ?? "");
 	const [active, setActive] = useState(initial?.active ?? true);
+	// Off until the person ticks it: being found is their choice, never a default.
+	const [findable, setFindable] = useState(initial?.findable ?? false);
 	const [submitted, setSubmitted] = useState(false);
 	const [result, setResult] = useState<Result>(null);
 
@@ -47,6 +49,7 @@ export function LocumProfileForm({ initial }: { initial: Profile | null }) {
 		phone: phone.trim() || null,
 		presentation,
 		active,
+		findable,
 	});
 	const invalid = new Set(parsed.success ? [] : parsed.error.issues.map((issue) => issue.path[0]));
 	if (!town.town && town.text !== "") invalid.add("basePlaceId");
@@ -131,6 +134,12 @@ export function LocumProfileForm({ initial }: { initial: Profile | null }) {
 						{t("active")}
 					</Checkbox>
 					<p className="max-w-[65ch] text-meta text-ink-muted">{t("activeHint")}</p>
+				</div>
+				<div className="flex flex-col gap-1">
+					<Checkbox isSelected={findable} onChange={setFindable}>
+						{t("findable")}
+					</Checkbox>
+					<p className="max-w-[65ch] text-meta text-ink-muted">{t("findableHint")}</p>
 				</div>
 				<div>
 					<Button

@@ -11,6 +11,7 @@ import { cancelReasonSchema, LOCUM_FIELDS } from "~/lib/locum-schema";
 import { useTRPC } from "~/trpc/client";
 import type { AppRouter } from "~/trpc/routers/_app";
 import { ActionStatus } from "../agenda/agenda-shared";
+import { FavouriteButton } from "./favourite-button";
 import { EngagementBadge, type Result, useLocumError } from "./locum-shared";
 import { MissionFacts } from "./mission-facts";
 import { useFocusInvalid } from "./use-focus-invalid";
@@ -96,16 +97,30 @@ export function EngagementView({
 						</Link>
 					</p>
 				) : null}
-				{engagement.status === "confirmed" && canEngage ? (
-					<CancelEngagement
-						engagementId={engagement.id}
-						organizationId={organizationId}
-						onDone={(outcome) => {
-							setResult(outcome);
-							void queryClient.invalidateQueries({ queryKey: trpc.locum.pathKey() });
-						}}
-					/>
-				) : null}
+				<div className="flex flex-wrap gap-3">
+					{engagement.status === "confirmed" && canEngage ? (
+						<CancelEngagement
+							engagementId={engagement.id}
+							organizationId={organizationId}
+							onDone={(outcome) => {
+								setResult(outcome);
+								void queryClient.invalidateQueries({ queryKey: trpc.locum.pathKey() });
+							}}
+						/>
+					) : null}
+					{engagement.other ? (
+						<FavouriteButton
+							target={
+								organizationId
+									? { organizationId, profileId: engagement.other.id }
+									: { practiceId: engagement.other.id }
+							}
+							name={other}
+							kept={engagement.other.favourite}
+							onDone={setResult}
+						/>
+					) : null}
+				</div>
 				<ActionStatus result={result} />
 			</section>
 

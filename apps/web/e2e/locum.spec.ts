@@ -1,17 +1,18 @@
 import { type ChildProcess, spawn } from "node:child_process";
-import { randomUUID } from "node:crypto";
-import { mkdirSync } from "node:fs";
-import { join } from "node:path";
-import { type BrowserContext, expect, type Page, test } from "@playwright/test";
-import { ownClientAddress } from "./booking-helpers";
+import { expect, test } from "@playwright/test";
 import { expectFieldError } from "./field-error";
 import {
-	createProAccount,
-	expectNoAxeViolations,
-	type ProAccount,
-	resetPractitioner,
-	testDb,
-} from "./pro";
+	claimPage,
+	expectAccessible,
+	fillDate,
+	main,
+	missionDays,
+	openAccount,
+	type Person,
+	pageOf,
+} from "./locum-helpers";
+import { NOTIFICATIONS_PORT } from "./notifications-env";
+import { expectNoAxeViolations, resetPractitioner } from "./pro";
 
 /*
  * Replacements between two fictitious general practitioners of the synthetic fixtures. Gaelle's
@@ -24,101 +25,12 @@ const PRACTICE = { rpps: "19999991060", name: "Gaelle Essaiag" };
 const LOCUM = { rpps: "19999991078", name: "Hugo Essaiah" };
 const HUB = "/fr/pro/remplacements";
 
-type Person = { context: BrowserContext; page: Page; account: ProAccount };
 let practice: Person | undefined;
 let locum: Person | undefined;
 let missionPath = "";
 let engagementPath = "";
 
 test.describe.configure({ mode: "serial" });
-
-function pageOf(person: Person | undefined) {
-	if (!person) throw new Error("The accounts are set up by the first test");
-	return person.page;
-}
-
-/** The page on screen: the router keeps the ones just left, hidden, with their text. */
-const main = (page: Page) => page.getByRole("main");
-
-/** The practitioner's page claimed and verified by the account, as with Pro Santé Connect. */
-async function claimPage(person: { rpps: string; name: string }, email: string) {
-	const sql = testDb();
-	try {
-		const organizationId = randomUUID();
-		await sql.begin(async (tx) => {
-			const [practitioner] = await tx<{ id: number }[]>`
-				SELECT id FROM directory.practitioners WHERE national_id = ${person.rpps}
-			`;
-			const [account] = await tx<{ id: string }[]>`
-				SELECT id FROM directory."user" WHERE email = ${email}
-			`;
-			if (!practitioner || !account) throw new Error("Seed: practitioner or account missing");
-			await tx`
-				INSERT INTO directory.organization (id, name, slug)
-				VALUES (${organizationId}, ${person.name}, ${`locum-${organizationId}`})
-			`;
-			await tx`
-				INSERT INTO directory.member (id, organization_id, user_id, role)
-				VALUES (${randomUUID()}, ${organizationId}, ${account.id}, 'owner')
-			`;
-			await tx`
-				INSERT INTO directory.claims (id, practitioner_id, user_id, status, verified_at, decided_at)
-				VALUES (${randomUUID()}, ${practitioner.id}, ${account.id}, 'verified', now(), now())
-			`;
-			await tx`
-				UPDATE directory.practitioners
-				SET claim_status = 'claimed', owner_org_id = ${organizationId}
-				WHERE id = ${practitioner.id}
-			`;
-		});
-	} finally {
-		await sql.end();
-	}
-}
-
-/** Design review captures (E2E_SCREENSHOTS_DIR), at 390 and 1440 px. Not an assertion. */
-async function shoot(page: Page, name: string) {
-	const dir = process.env.E2E_SCREENSHOTS_DIR;
-	if (!dir) return;
-	mkdirSync(dir, { recursive: true });
-	for (const [label, width, colorScheme] of [
-		["mobile", 390, "light"],
-		["desktop", 1440, "light"],
-		["desktop-dark", 1440, "dark"],
-	] as const) {
-		await page.emulateMedia({ colorScheme });
-		await page.setViewportSize({ width, height: 900 });
-		await page.waitForTimeout(400);
-		await page.screenshot({ path: join(dir, `locum-${name}-${label}.png`), fullPage: true });
-	}
-	await page.emulateMedia({ colorScheme: null });
-	await page.setViewportSize({ width: 1280, height: 720 });
-}
-
-/** axe in both themes at desktop and phone width, and nothing that scrolls the page sideways. */
-async function expectAccessible(page: Page, name: string) {
-	await expectNoAxeViolations(page);
-	await page.setViewportSize({ width: 390, height: 844 });
-	await expectNoAxeViolations(page);
-	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-	await page.setViewportSize({ width: 1280, height: 720 });
-	await shoot(page, name);
-}
-
-/** The Monday at least three weeks away, and the day after it (`YYYY-MM-DD`). */
-function missionDays(): [string, string] {
-	const monday = new Date();
-	monday.setUTCDate(monday.getUTCDate() + 21 + ((8 - monday.getUTCDay()) % 7));
-	const tuesday = new Date(monday);
-	tuesday.setUTCDate(monday.getUTCDate() + 1);
-	return [monday.toISOString().slice(0, 10), tuesday.toISOString().slice(0, 10)];
-}
-
-async function fillDate(page: Page, label: string, day: string) {
-	const field = main(page).getByLabel(label, { exact: true });
-	await field.fill(day);
-	await field.press("Tab");
-}
 
 test.afterAll(async () => {
 	await practice?.context.close();
@@ -132,14 +44,8 @@ test.afterAll(async () => {
 test("a practice offers a replacement", async ({ browser, request, baseURL }) => {
 	test.setTimeout(180_000);
 	await resetPractitioner(PRACTICE.rpps);
-	const context = await browser.newContext();
-	const page = await context.newPage();
-	await ownClientAddress(page);
-	const account = await createProAccount(page, request, {
-		name: PRACTICE.name,
-		baseURL: baseURL as string,
-	});
-	practice = { context, page, account };
+	practice = await openAccount(browser, request, { name: PRACTICE.name, baseURL });
+	const { page, account } = practice;
 	await claimPage(PRACTICE, account.email);
 
 	// The two roles are offered side by side; without a profile, the practice's comes first.
@@ -213,14 +119,8 @@ test("a locum activates their profile, finds the mission and applies", async ({
 }) => {
 	test.setTimeout(180_000);
 	await resetPractitioner(LOCUM.rpps);
-	const context = await browser.newContext();
-	const page = await context.newPage();
-	await ownClientAddress(page);
-	const account = await createProAccount(page, request, {
-		name: LOCUM.name,
-		baseURL: baseURL as string,
-	});
-	locum = { context, page, account };
+	locum = await openAccount(browser, request, { name: LOCUM.name, baseURL });
+	const { page, account } = locum;
 	await claimPage(LOCUM, account.email);
 
 	// Without a profile, a mission's address says what is missing and leads there.
@@ -247,11 +147,18 @@ test("a locum activates their profile, finds the mission and applies", async ({
 	await page.getByRole("button", { name: "Activer mon profil" }).click();
 	await expect(main(page).getByText("Votre profil de remplaçant est enregistré.")).toBeVisible();
 
-	// With one, the hub opens on the locum's side, on every open mission.
+	// With one, the hub opens on the locum's side, on the missions that suit them.
 	await page.getByRole("link", { name: "Retour aux remplacements" }).click();
-	for (const name of ["Toutes les missions", "Mes candidatures", "Mes remplacements"]) {
+	for (const name of [
+		"Pour vous",
+		"Toutes les missions",
+		"Demandes directes",
+		"Mes candidatures",
+		"Mes remplacements",
+	]) {
 		await expect(page.getByRole("tab", { name, exact: true })).toBeVisible();
 	}
+	await page.getByRole("tab", { name: "Toutes les missions" }).click();
 	const mission = page.getByRole("link", { name: /^Médecin généraliste, Paris/ });
 	await expect(mission).toBeVisible();
 	await expect(main(page).getByText("75 % des honoraires au remplaçant")).toBeVisible();
@@ -359,6 +266,7 @@ test("the locum cancels with a reason, and the practice reopens the mission", as
 	await expectAccessible(page, "hub-practice");
 	// Offered again to the others, and to the person who cancelled.
 	await theirs.goto(HUB);
+	await theirs.getByRole("tab", { name: "Toutes les missions" }).click();
 	await expect(theirs.getByRole("link", { name: /^Médecin généraliste, Paris/ })).toBeVisible();
 
 	await page.goto(missionPath);
@@ -366,14 +274,15 @@ test("the locum cancels with a reason, and the practice reopens the mission", as
 	await page.getByRole("alertdialog").getByRole("button", { name: "Retirer la mission" }).click();
 	await expect(main(page).getByText("La mission est retirée.")).toBeVisible();
 	await theirs.goto(HUB);
+	await theirs.getByRole("tab", { name: "Toutes les missions" }).click();
 	await expect(
 		main(theirs).getByText("Aucune mission ouverte ne correspond à cette recherche."),
 	).toBeVisible();
 });
 
 test.describe("with the feature off", () => {
-	// After the three servers of playwright.config.ts.
-	const port = Number(process.env.E2E_PORT ?? 3100) + 3;
+	// After the notifications server, which holds the port the run's own servers end on.
+	const port = NOTIFICATIONS_PORT + 1;
 	const origin = `http://localhost:${port}`;
 	let server: ChildProcess | undefined;
 
@@ -405,6 +314,7 @@ test.describe("with the feature off", () => {
 		for (const path of [
 			HUB,
 			`${HUB}/profil`,
+			`${HUB}/disponibilites`,
 			`${HUB}/missions/nouvelle`,
 			missionPath,
 			engagementPath,

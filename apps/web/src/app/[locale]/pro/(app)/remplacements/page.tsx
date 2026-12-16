@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { PageSection } from "~/components/page-frame";
+import { FavouriteLocums } from "~/components/pro/locum/favourites";
 import { LocumTabs } from "~/components/pro/locum/locum-tabs";
 import { PracticeMissions } from "~/components/pro/locum/practice-missions";
 import { PRO_MESSAGES } from "~/components/pro/pro-messages";
@@ -117,6 +118,9 @@ async function Hub({
 								labels={labels}
 								headingId="locum-practice"
 							/>
+							<div className="pt-6">
+								<FavouriteLocums organizationId={practice.organizationId} labels={labels} />
+							</div>
 						</PageSection>
 					) : null}
 					{side === "locum" ? (
@@ -125,13 +129,18 @@ async function Hub({
 							title={t("locum.heading")}
 							intro={profile?.active ? t("locum.intro") : t("locum.inactive")}
 						>
-							<div>
+							<div className="flex flex-wrap gap-3">
 								<Link
 									href={PRO_ROUTES.locumProfile}
 									className={buttonClass(profile?.active ? "ink" : "stamp")}
 								>
 									{profile ? t("locum.editProfile") : t("locum.activate")}
 								</Link>
+								{profile?.active ? (
+									<Link href={PRO_ROUTES.locumAvailability} className={buttonClass("ink")}>
+										{t("locum.availability")}
+									</Link>
+								) : null}
 							</div>
 							{profile ? (
 								<LocumTabs
@@ -141,6 +150,7 @@ async function Hub({
 									base={profile.town}
 									radiusKm={profile.travelRadiusKm}
 									active={profile.active}
+									findable={profile.findable}
 								/>
 							) : null}
 						</PageSection>

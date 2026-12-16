@@ -7,7 +7,8 @@
 export const LOCUM_PROFESSIONS = ["10", "40", "50", "60", "70"] as const;
 export type LocumProfession = (typeof LOCUM_PROFESSIONS)[number];
 
-const DOCTOR = "10";
+/** Doctors replace within their own specialty only; the other professions have none. */
+export const SPECIALTY_PROFESSION = "10";
 
 export function isLocumProfession(code: string): code is LocumProfession {
 	return (LOCUM_PROFESSIONS as readonly string[]).includes(code);
@@ -22,7 +23,10 @@ export function applicationRefusal(
 ): ApplicationRefusal | null {
 	if (person.organizationIds.includes(mission.organizationId)) return "own_practice";
 	if (person.professionCode !== mission.professionCode) return "profession";
-	if (person.professionCode === DOCTOR && person.listingSlug !== mission.listingSlug) {
+	if (
+		person.professionCode === SPECIALTY_PROFESSION &&
+		person.listingSlug !== mission.listingSlug
+	) {
 		return "specialty";
 	}
 	return null;

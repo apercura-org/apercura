@@ -272,11 +272,17 @@ describe.skipIf(!url)("database roles (database)", () => {
 		const locum = tables.filter((t) => t.schema === "locum").map((t) => t.table);
 		expect(locum.sort()).toEqual([
 			"applications",
+			"availability",
 			"engagement_days",
 			"engagements",
+			"favourite_locums",
+			"favourite_practices",
+			"mission_alerts",
 			"mission_days",
+			"mission_matches",
 			"missions",
 			"profiles",
+			"proposals",
 		]);
 		for (const role of ["apercura_etl", "apercura_readonly", "apercura_jobs", "public"]) {
 			const [schema] = await db.$client<{ ok: boolean }[]>`

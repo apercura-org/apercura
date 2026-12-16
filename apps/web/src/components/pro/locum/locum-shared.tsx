@@ -1,6 +1,11 @@
 "use client";
 
-import type { DayPart, EngagementStatus, MissionStatus } from "@apercura/core/locum";
+import type {
+	DayPart,
+	EngagementStatus,
+	MissionStatus,
+	ProposalStatus,
+} from "@apercura/core/locum";
 import { Badge, Button, Notice, SkeletonText } from "@apercura/ui";
 import { type DateTimeFormatOptions, useFormatter, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
@@ -19,6 +24,7 @@ const KNOWN_ERRORS = [
 	"UNKNOWN_SITE",
 	"SITE_NOT_LOCATED",
 	"PAST_DAYS",
+	"INVALID_DAYS",
 	"STALE_REVISION",
 	"MISSION_NOT_OPEN",
 	"MISSION_EXPIRED",
@@ -30,6 +36,9 @@ const KNOWN_ERRORS = [
 	"DECLINED",
 	"APPLICATION_CLOSED",
 	"TERMS_CHANGED",
+	"PROPOSAL_CLOSED",
+	"PROPOSAL_LIMIT",
+	"FAVOURITES_FULL",
 	"TOO_MANY_REQUESTS",
 ] as const;
 
@@ -80,6 +89,15 @@ export function useLocumText(labels: LocumLabels) {
 				? shortDay(startsOn)
 				: t("period", { from: shortDay(startsOn), to: shortDay(endsOn) }),
 		part: (part: DayPart) => t(`part.${part}`),
+		/** The last moment to answer, at the practice's clock. */
+		moment: (at: Date, timeZone: string) =>
+			format.dateTime(at, {
+				timeZone,
+				day: "numeric",
+				month: "long",
+				hour: "2-digit",
+				minute: "2-digit",
+			}),
 		rates: ({ retrocessionPercent, dailyMinimumCents }: Rated): string[] => [
 			...(retrocessionPercent === null
 				? []
@@ -122,6 +140,27 @@ export function Rates({ lines }: { lines: readonly string[] }) {
 export function MissionBadge({ status, waiting }: { status: MissionStatus; waiting?: boolean }) {
 	const t = useTranslations("Locum.common");
 	return <Badge>{waiting ? t("missionStatus.toReopen") : t(`missionStatus.${status}`)}</Badge>;
+}
+
+/** A request and, once it is over, why. */
+export function ProposalState({
+	status,
+	reason,
+}: {
+	status: ProposalStatus;
+	reason: string | null;
+}) {
+	const t = useTranslations("Locum.common");
+	return (
+		<span className="flex flex-col items-start gap-1">
+			<Badge>{t(`proposalStatus.${status}`)}</Badge>
+			{status === "closed" ? (
+				<span className="text-meta text-ink-muted">
+					{t(`proposalReason.${(reason ?? "expired") as "expired"}`)}
+				</span>
+			) : null}
+		</span>
+	);
 }
 
 export function EngagementBadge({ status }: { status: EngagementStatus }) {

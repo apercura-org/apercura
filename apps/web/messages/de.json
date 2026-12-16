@@ -5258,7 +5258,7 @@
 			"owner": "Alles: die Seite, das Team, die Buchungseinstellungen, das Zugriffsprotokoll.",
 			"practitioner": "Den Terminkalender und die öffentliche Seite. Nicht das Team, die Buchungseinstellungen oder das Zugriffsprotokoll.",
 			"assistant": "Nur den Terminkalender: Tag, Woche, Anfragen, Termine und Sperrzeiten. Nicht die Seite, das Team, die Buchungseinstellungen oder das Zugriffsprotokoll.",
-			"locum": "Vertretungen: Die Assistenz kann Einsätze vorbereiten und veröffentlichen, Bewerbungen lesen und ablehnen. Eine Bewerbung annehmen oder eine Vertretung absagen können nur der Inhaber und die Gesundheitsfachkräfte."
+			"locum": "Vertretungen: Die Assistenz kann Einsätze vorbereiten und veröffentlichen, Bewerbungen lesen und ablehnen. Eine Bewerbung annehmen, einer Vertretung einen Einsatz anbieten oder eine Vertretung absagen können nur der Inhaber und die Gesundheitsfachkräfte."
 		},
 		"invite": {
 			"heading": "Jemanden einladen",
@@ -5334,27 +5334,30 @@
 			},
 			"practice": {
 				"heading": "Unsere Einsätze",
-				"intro": "Was Ihre Praxis anbietet, und welche Antworten sie erhalten hat. Apercura verschickt zu Vertretungen noch keine E-Mails: Schauen Sie hier wieder vorbei.",
+				"intro": "Was Ihre Praxis anbietet, und welche Antworten sie erhalten hat.",
 				"offer": "Vertretung anbieten"
 			},
 			"locum": {
 				"heading": "Sie als Vertretung",
-				"intro": "Einsätze Ihres Berufs, in der Entfernung und zu den Terminen Ihrer Wahl. Apercura verschickt zu Vertretungen noch keine E-Mails: Schauen Sie hier wieder vorbei, um Ihre Bewerbungen zu verfolgen.",
+				"intro": "Einsätze Ihres Berufs, in der Entfernung und zu den Terminen Ihrer Wahl, und was aus Ihren Antworten geworden ist.",
 				"inactive": "Ihr Vertretungsprofil ist nicht aktiv. Damit sehen Sie die angebotenen Einsätze und können sich bewerben.",
 				"editProfile": "Vertretungsprofil bearbeiten",
-				"activate": "Vertretungsprofil aktivieren"
+				"activate": "Vertretungsprofil aktivieren",
+				"availability": "Verfügbare Tage angeben"
 			},
 			"tabsLabel": "Vertretungen",
 			"tabs": {
 				"missions": "Alle Einsätze",
 				"applications": "Meine Bewerbungen",
-				"engagements": "Meine Vertretungen"
+				"engagements": "Meine Vertretungen",
+				"forYou": "Für Sie",
+				"proposals": "Direkte Anfragen"
 			}
 		},
 		"profilePage": {
 			"metaTitle": "Vertretungsprofil",
 			"title": "Ihr Vertretungsprofil",
-			"lead": "Es wird nicht veröffentlicht. Eine Praxis sieht Ihren Ausgangsort, Ihre Software und Ihre Vorstellung nur, wenn Sie sich auf einen ihrer Einsätze bewerben: mit Ihrer Bewerbung und auch danach, selbst wenn sie abgeschlossen oder zurückgezogen ist. Sonst sieht sie niemand.",
+			"lead": "Es wird nicht veröffentlicht. Eine Praxis sieht Ihren Ausgangsort, Ihre Software und Ihre Vorstellung, wenn Sie sich auf einen ihrer Einsätze bewerben: mit Ihrer Bewerbung und auch danach, selbst wenn sie abgeschlossen oder zurückgezogen ist. Wenn Sie sich von Praxen finden lassen, sehen jene mit einem Einsatz in Ihrer Entfernung Ihren Ausgangsort und Ihre Software. Sonst sieht sie niemand.",
 			"fromPage": "Ihr Name und Ihr Beruf stammen von Ihrer Apercura-Seite.",
 			"back": "Zurück zu den Vertretungen"
 		},
@@ -5400,7 +5403,11 @@
 			"DECLINED": "Die Praxis hat Ihre Bewerbung für diesen Einsatz abgelehnt.",
 			"APPLICATION_CLOSED": "Diese Bewerbung wurde bereits beantwortet oder zurückgezogen.",
 			"TERMS_CHANGED": "Tage, Vergütung oder Ort haben sich nach dieser Bewerbung geändert. Die Person muss bestätigen, bevor Sie annehmen können.",
-			"TOO_MANY_REQUESTS": "Sie haben das heutige Limit erreicht. Versuchen Sie es morgen wieder."
+			"TOO_MANY_REQUESTS": "Sie haben das heutige Limit erreicht. Versuchen Sie es morgen wieder.",
+			"INVALID_DAYS": "Diese Tage können nicht angegeben werden: Wählen Sie einen Zeitraum in den nächsten 12 Monaten.",
+			"PROPOSAL_CLOSED": "Diese Anfrage ist beendet: Sie wurde beantwortet, oder die Frist ist vorbei.",
+			"PROPOSAL_LIMIT": "Ihre Praxis kann 20 direkte Anfragen am Tag senden, und diese würden darüber liegen. Wählen Sie weniger Personen, oder versuchen Sie es morgen wieder.",
+			"FAVOURITES_FULL": "Ihre Liste ist voll. Entfernen Sie jemanden, und versuchen Sie es erneut."
 		},
 		"common": {
 			"generatedTitle": "{occupation}, {town}",
@@ -5441,7 +5448,20 @@
 				"engagement_cancelled": "Die Vertretung wurde abgesagt."
 			},
 			"loadFailed": "Das konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
-			"more": "Mehr anzeigen"
+			"more": "Mehr anzeigen",
+			"proposalStatus": {
+				"pending": "Wartet auf Antwort",
+				"accepted": "Angenommen",
+				"declined": "Abgelehnt",
+				"closed": "Beendet"
+			},
+			"proposalReason": {
+				"expired": "Die Antwortfrist ist vorbei.",
+				"filled": "Jemand anderes übernimmt diesen Einsatz.",
+				"mission_cancelled": "Die Praxis hat den Einsatz zurückgezogen.",
+				"engagement_cancelled": "Die Vertretung wurde abgesagt."
+			},
+			"answerBefore": "Zu beantworten bis {date}"
 		},
 		"profile": {
 			"town": "Ihr Ausgangsort",
@@ -5463,7 +5483,9 @@
 			"save": "Speichern",
 			"activate": "Mein Profil aktivieren",
 			"saving": "Wird gespeichert",
-			"saved": "Ihr Vertretungsprofil ist gespeichert."
+			"saved": "Ihr Vertretungsprofil ist gespeichert.",
+			"findable": "Praxen dürfen mich finden",
+			"findableHint": "Aus, bis Sie es ankreuzen. Eine Praxis mit einem offenen Einsatz in Ihrer Entfernung sieht dann Ihren Namen, Ihre Seite, Ihren Ausgangsort, Ihre Software und wie viele ihrer Tage Ihnen passen, und kann Sie direkt anfragen. Niemals Ihr Telefon oder Ihre E-Mail."
 		},
 		"form": {
 			"who": {
@@ -5594,7 +5616,7 @@
 		},
 		"engagements": {
 			"caption": "Meine Vertretungen",
-			"none": "Sie haben noch keine Vertretung. Sie erscheint hier, sobald eine Praxis Ihre Bewerbung annimmt.",
+			"none": "Sie haben noch keine Vertretung. Sie erscheint hier, sobald eine Praxis Ihre Bewerbung annimmt oder Sie eine direkte Anfrage annehmen.",
 			"upcoming": "Laufend und bevorstehend",
 			"past": "Vergangen und abgesagt",
 			"columns": {
@@ -5639,7 +5661,7 @@
 			"cancelling": "Wird zurückgezogen",
 			"cancelDialog": {
 				"title": "Diesen Einsatz zurückziehen?",
-				"body": "Niemand kann sich mehr bewerben, und die offenen Bewerbungen werden geschlossen. Das lässt sich nicht rückgängig machen, aber Sie können den Einsatz duplizieren.",
+				"body": "Niemand kann sich mehr bewerben, und die offenen Bewerbungen und direkten Anfragen werden geschlossen. Das lässt sich nicht rückgängig machen, aber Sie können den Einsatz duplizieren.",
 				"confirm": "Einsatz zurückziehen"
 			},
 			"cancelled": "Der Einsatz ist zurückgezogen."
@@ -5662,7 +5684,7 @@
 			"declined": "Die Bewerbung von {name} ist abgelehnt.",
 			"acceptDialog": {
 				"title": "Vertretung durch {name} bestätigen?",
-				"body": "Sie sehen danach gegenseitig Ihre Kontaktdaten. Die anderen Bewerbungen werden geschlossen. Apercura verschickt keine E-Mail: Nehmen Sie direkt Kontakt auf.",
+				"body": "Sie sehen danach gegenseitig Ihre Kontaktdaten. Die anderen Bewerbungen werden geschlossen. Nehmen Sie Kontakt auf, um den Rest zu regeln.",
 				"confirm": "Vertretung bestätigen"
 			},
 			"declineDialog": {
@@ -5703,7 +5725,7 @@
 			"shared": "Die Praxis sieht Ihren Namen, Ihre Seite, Ihren Ausgangsort, Ihre Software, Ihre Vorstellung und Ihre Nachricht. Ihre E-Mail-Adresse und Ihre Telefonnummer sieht sie nur, wenn sie Sie annimmt.",
 			"submit": "Meine Bewerbung senden",
 			"sending": "Wird gesendet",
-			"sent": "Ihre Bewerbung ist gesendet. Die Antwort erscheint hier: Apercura verschickt dazu keine E-Mail."
+			"sent": "Ihre Bewerbung ist gesendet. Die Antwort erscheint hier."
 		},
 		"engagement": {
 			"stateLabel": "Stand der Vertretung",
@@ -5734,12 +5756,142 @@
 			"cancelledNow": "Die Vertretung ist abgesagt.",
 			"cancelDialog": {
 				"title": "Diese Vertretung absagen?",
-				"body": "Die andere Seite sieht Ihren Grund. Die Tage sind wieder frei, und die Kontaktdaten werden nicht mehr angezeigt. Apercura verschickt keine E-Mail: Geben Sie der anderen Seite direkt Bescheid.",
+				"body": "Die andere Seite sieht Ihren Grund. Die Tage sind wieder frei, und die Kontaktdaten werden nicht mehr angezeigt. Geben Sie der anderen Seite auch direkt Bescheid.",
 				"reason": "Grund",
 				"reasonHint": "Ein Satz, den die andere Seite liest. Niemals Patientendaten.",
 				"reasonInvalid": "Geben Sie einen Grund an, als einfachen Text.",
 				"confirm": "Vertretung absagen"
 			}
+		},
+		"forYou": {
+			"intro": "Einsätze in Ihrer Entfernung, an Tagen, die Sie noch nicht vergeben haben: die frühesten zuerst, dann die nächstgelegenen. Niemand kann für einen vorderen Platz bezahlen.",
+			"none": "Derzeit passt kein offener Einsatz zu Ihrem Profil. Jeder neue wird damit verglichen und erscheint hier, wenn er passt.",
+			"noTown": "Geben Sie in Ihrem Vertretungsprofil einen Ausgangsort an: Ohne ihn lässt sich keine Entfernung messen.",
+			"caption": "Einsätze für Sie",
+			"why": "Warum er passt",
+			"reason": "{km} km entfernt, {fit} von {days, plural, one {# Tag passt} other {# Tagen passen}}",
+			"reasonDistance": "{km} km entfernt",
+			"unmarked": "Sie haben keinen Tag angegeben: Die Einsätze werden nur nach der Entfernung ausgewählt.",
+			"asked": "Direkt angefragt"
+		},
+		"proposals": {
+			"caption": "Direkte Anfragen",
+			"none": "Noch hat keine Praxis Sie direkt angefragt.",
+			"hidden": "Praxen können Sie derzeit nicht finden. Sie können das in Ihrem Vertretungsprofil ändern."
+		},
+		"answer": {
+			"heading": "Eine direkte Anfrage",
+			"body": "Die Praxis bietet Ihnen diesen Einsatz an. Sie hat bereits zugestimmt: Wenn Sie annehmen, ist die Vertretung sofort bestätigt.",
+			"others": "Andere können dieselbe Anfrage erhalten haben: Wer zuerst annimmt, übernimmt den Einsatz.",
+			"until": "Sie können bis {date} antworten.",
+			"accept": "Vertretung annehmen",
+			"decline": "Ablehnen",
+			"acceptDialog": {
+				"title": "Diese Vertretung annehmen?",
+				"body": "Sie ist sofort bestätigt, zu den Tagen und der Vergütung auf dieser Seite. Sie sehen danach gegenseitig Ihre Kontaktdaten.",
+				"confirm": "Annehmen und bestätigen"
+			},
+			"declineDialog": {
+				"title": "Diese Anfrage ablehnen?",
+				"body": "Die Praxis sieht, dass Sie abgelehnt haben, und kann Sie für diesen Einsatz nicht erneut anfragen.",
+				"confirm": "Anfrage ablehnen"
+			},
+			"declined": "Ihre Antwort ist gesendet.",
+			"unavailable": "Sie sind an diesen Tagen bereits gebunden: {dates}. Es wurde nichts bestätigt.",
+			"state": {
+				"accepted": "Sie haben diese Anfrage angenommen.",
+				"declined": "Sie haben diese Anfrage abgelehnt."
+			}
+		},
+		"find": {
+			"heading": "Eine Vertretung direkt anfragen",
+			"lead": "Fachkräfte desselben Berufs, die gefunden werden möchten und bis zu Ihrer Praxis fahren. Zuerst jene, bei denen die meisten Tage passen, dann die nächstgelegenen: Niemand kann für einen vorderen Platz bezahlen. Ihre Kontaktdaten erscheinen, sobald die Vertretung bestätigt ist.",
+			"none": "Derzeit passt niemand, der gefunden werden möchte, zu diesem Einsatz. Fachkräfte können sich weiterhin bewerben.",
+			"choose": "{name} auswählen",
+			"fit": "Verfügbar an {fit} von {days, plural, one {# Tag} other {# Tagen}}",
+			"fitUnknown": "Verfügbarkeit nicht angegeben",
+			"software": "Bekannte Software: {names}",
+			"refusal": {
+				"applied": "Hat sich beworben: Beantworten Sie die Bewerbung.",
+				"asked": "Bereits angefragt",
+				"declined": "Hat diesen Einsatz abgelehnt"
+			},
+			"chosen": "{count, plural, =0 {Niemand gewählt} one {# Person gewählt} other {# Personen gewählt}}",
+			"propose": "Einsatz anbieten",
+			"nobody": "Wählen Sie mindestens eine Person.",
+			"tooMany": "Wählen Sie höchstens {count} Personen.",
+			"assistantNote": "Einen Einsatz bietet der Inhaber oder eine Gesundheitsfachkraft der Praxis an.",
+			"dialog": {
+				"title": "{count, plural, one {Diesen Einsatz # Person anbieten?} other {Diesen Einsatz # Personen anbieten?}}",
+				"body": "Mit der Anfrage stimmen Sie zu: Wer zuerst annimmt, übernimmt den Einsatz sofort, zu den veröffentlichten Tagen und der veröffentlichten Vergütung. Die anderen erfahren, dass er vergeben ist.",
+				"delay": "Antwortfrist",
+				"delayHint": "Die Anfrage endet spätestens mit Beginn des ersten Tages.",
+				"hours": "{hours} Stunden",
+				"week": "7 Tage",
+				"confirm": "Anfrage senden"
+			},
+			"sent": "{count, plural, =0 {Keine Anfrage gesendet.} one {# Anfrage gesendet.} other {# Anfragen gesendet.}}",
+			"skipped": "{count, plural, one {# Person passt nicht mehr zu diesem Einsatz oder wurde schon angefragt.} other {# Personen passen nicht mehr zu diesem Einsatz oder wurden schon angefragt.}}",
+			"sentHeading": "Gesendete Anfragen"
+		},
+		"favourites": {
+			"keep": "In meine Liste aufnehmen",
+			"keepLabel": "In meine Liste aufnehmen: {name}",
+			"remove": "Aus meiner Liste entfernen",
+			"removeLabel": "Aus meiner Liste entfernen: {name}",
+			"kept": "{name} ist in Ihrer Liste.",
+			"removed": "{name} ist nicht mehr in Ihrer Liste.",
+			"locums": {
+				"heading": "Vertretungen, die wir uns merken",
+				"lead": "Diese Liste sieht nur Ihre Praxis: Die Personen darauf erfahren nichts davon.",
+				"none": "Noch niemand. Nehmen Sie jemanden aus einem Einsatz, einer Bewerbung oder einer Vertretung auf."
+			},
+			"practices": {
+				"heading": "Praxen, die ich mir merke",
+				"lead": "Diese Liste sehen nur Sie: Die Praxen erfahren nichts davon.",
+				"none": "Noch keine. Nehmen Sie eine Praxis aus einem ihrer Einsätze oder einer Vertretung auf."
+			},
+			"last": "Letzte gemeinsame Vertretung: {period}"
+		},
+		"availabilityPage": {
+			"metaTitle": "Ihre Verfügbarkeit",
+			"title": "Ihre Verfügbarkeit",
+			"lead": "Geben Sie die Tage an, an denen Sie vertreten können. Ein leerer Tag ist unbekannt, nie eine Absage. Eine Praxis sieht diesen Kalender nie: nur, wie viele Tage ihres eigenen Einsatzes Ihnen passen, wenn Sie sich finden lassen.",
+			"noProfile": "Aktivieren Sie zuerst Ihr Vertretungsprofil, und geben Sie dann Ihre Tage an."
+		},
+		"availability": {
+			"monthHeading": "Tag für Tag",
+			"brush": "Gedrückte Tage angeben als",
+			"clear": "Nicht angegeben",
+			"hint": "Drücken Sie auf einen Tag, oder bewegen Sie sich mit den Pfeiltasten und markieren Sie mit der Leertaste. Ein zweiter Druck nimmt die Markierung zurück. Bild auf und Bild ab wechseln den Monat.",
+			"previous": "Vorheriger Monat",
+			"next": "Nächster Monat",
+			"state": {
+				"full": "ganztägig verfügbar",
+				"morning": "vormittags verfügbar",
+				"afternoon": "nachmittags verfügbar",
+				"unknown": "nicht angegeben"
+			},
+			"taken": {
+				"full": "durch eine Vertretung belegt",
+				"morning": "Vormittag durch eine Vertretung belegt",
+				"afternoon": "Nachmittag durch eine Vertretung belegt"
+			},
+			"legend": {
+				"label": "Legende",
+				"available": "Verfügbar",
+				"taken": "Durch eine Vertretung belegt",
+				"halves": "Linke Hälfte: Vormittag. Rechte Hälfte: Nachmittag."
+			},
+			"set": "{day}: {state}.",
+			"periodHeading": "Mehrere Tage auf einmal",
+			"periodPart": "Diese Tage sind",
+			"fill": "Diese Tage angeben",
+			"noWeekday": "Wählen Sie mindestens einen Wochentag.",
+			"filled": "{count, plural, =0 {Kein Tag gespeichert.} one {# Tag gespeichert.} other {# Tage gespeichert.}}",
+			"skipped": "{count, plural, one {# Tag war schon durch eine Vertretung belegt: Er bleibt, wie er ist.} other {# Tage waren schon durch eine Vertretung belegt: Sie bleiben, wie sie sind.}}",
+			"saving": "Wird gespeichert",
+			"saved": "Ihre Tage sind gespeichert."
 		}
 	},
 	"LocumRules": {
@@ -5848,6 +6000,50 @@
 			"booking_request": {
 				"title": "Neue Anfrage",
 				"body": "Eine Terminanfrage für den {date} um {time} wartet auf Ihre Antwort."
+			},
+			"locum_missions": {
+				"title": "Neue Vertretungen für Sie",
+				"body": "{count, plural, one {# neue Vertretung passt zu Ihrem Profil.} other {# neue Vertretungen passen zu Ihrem Profil.}}"
+			},
+			"locum_mission_urgent": {
+				"title": "Eine Vertretung beginnt bald",
+				"body": "Eine Vertretung, die zu Ihrem Profil passt, beginnt am {date}."
+			},
+			"locum_application_received": {
+				"title": "Neue Bewerbung",
+				"body": "Jemand hat sich auf Ihre Vertretung ab dem {date} beworben."
+			},
+			"locum_application_accepted": {
+				"title": "Ihre Bewerbung ist angenommen",
+				"body": "Die Vertretung, die am {date} beginnt, ist bestätigt."
+			},
+			"locum_application_declined": {
+				"title": "Ihre Bewerbung ist abgelehnt",
+				"body": "Die Praxis hat sie für die Vertretung ab dem {date} abgelehnt."
+			},
+			"locum_mission_filled": {
+				"title": "Eine Vertretung ist vergeben",
+				"body": "Jemand anderes übernimmt die Vertretung ab dem {date}."
+			},
+			"locum_mission_withdrawn": {
+				"title": "Eine Vertretung ist zurückgezogen",
+				"body": "Die Praxis bietet die Vertretung, die am {date} beginnen sollte, nicht mehr an."
+			},
+			"locum_engagement_cancelled": {
+				"title": "Eine Vertretung ist abgesagt",
+				"body": "Die Vertretung, die am {date} beginnen sollte, findet nicht wie vereinbart statt."
+			},
+			"locum_proposal_received": {
+				"title": "Eine Praxis fragt Sie direkt an",
+				"body": "Eine Praxis bietet Ihnen eine Vertretung ab dem {date} an."
+			},
+			"locum_proposal_accepted": {
+				"title": "Ihre Anfrage ist angenommen",
+				"body": "Die Vertretung, die am {date} beginnt, ist bestätigt."
+			},
+			"locum_proposal_declined": {
+				"title": "Ihre Anfrage ist abgelehnt",
+				"body": "Eine Vertretung hat den Einsatz ab dem {date} abgelehnt."
 			},
 			"unknown": {
 				"title": "Neue Benachrichtigung",

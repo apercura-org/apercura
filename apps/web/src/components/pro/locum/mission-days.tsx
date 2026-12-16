@@ -11,7 +11,6 @@ import {
 import type { IsoWeekday } from "@apercura/core/time";
 import {
 	Button,
-	Checkbox,
 	DatePicker,
 	FieldError,
 	ListBoxItem,
@@ -21,14 +20,10 @@ import {
 	Select,
 } from "@apercura/ui";
 import { type CalendarDate, today } from "@internationalized/date";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useId, useMemo, useState } from "react";
-import { noonOf, parseIsoDate } from "~/lib/agenda-time";
 import type { useLocumText } from "./locum-shared";
-
-const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const satisfies readonly IsoWeekday[];
-/** A Monday, to name the weekdays in the page's language. */
-const MONDAY = "2024-01-01";
+import { WeekdaysField } from "./weekdays-field";
 
 /**
  * The days of a mission: a period, its weekdays and the half-days fill the list at once, then
@@ -46,7 +41,6 @@ export function MissionDaysField({
 	error: string | null;
 }) {
 	const t = useTranslations("Locum.form.days");
-	const format = useFormatter();
 	const errorId = useId();
 	const first = useMemo(() => today("Europe/Paris"), []);
 	const [from, setFrom] = useState<CalendarDate | null>(null);
@@ -76,16 +70,6 @@ export function MissionDaysField({
 		onChange(sortDays([...added.values()]));
 	};
 
-	const weekdayName = (weekday: IsoWeekday) => {
-		const monday = parseIsoDate(MONDAY);
-		return monday
-			? format.dateTime(noonOf(monday.add({ days: weekday - 1 })), {
-					timeZone: "UTC",
-					weekday: "long",
-				})
-			: "";
-	};
-
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-col gap-4">
@@ -93,24 +77,7 @@ export function MissionDaysField({
 					<DatePicker label={t("from")} value={from} onChange={setFrom} minValue={first} />
 					<DatePicker label={t("to")} value={to} onChange={setTo} minValue={from ?? first} />
 				</div>
-				<fieldset className="flex flex-col gap-2">
-					<legend className="text-meta font-semibold text-ink">{t("weekdays")}</legend>
-					<div className="flex flex-wrap gap-x-5 gap-y-1">
-						{WEEKDAYS.map((weekday) => (
-							<Checkbox
-								key={weekday}
-								isSelected={weekdays.includes(weekday)}
-								onChange={(selected) =>
-									setWeekdays((chosen) =>
-										selected ? [...chosen, weekday] : chosen.filter((item) => item !== weekday),
-									)
-								}
-							>
-								{weekdayName(weekday)}
-							</Checkbox>
-						))}
-					</div>
-				</fieldset>
+				<WeekdaysField value={weekdays} onChange={setWeekdays} />
 				<RadioGroup
 					label={t("part")}
 					value={part}

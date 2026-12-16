@@ -12,8 +12,10 @@ import { PRO_ROUTES } from "~/lib/pro-routes";
 import { useTRPC } from "~/trpc/client";
 import type { AppRouter } from "~/trpc/routers/_app";
 import { ActionStatus } from "../agenda/agenda-shared";
+import { FavouriteButton } from "./favourite-button";
 import { type Result, useLocumError } from "./locum-shared";
 import { MissionFacts } from "./mission-facts";
+import { ProposalAnswer } from "./proposal-answer";
 import { useFocusInvalid } from "./use-focus-invalid";
 
 type Mission = inferRouterOutputs<AppRouter>["locum"]["search"]["get"];
@@ -36,6 +38,10 @@ export function LocumMission({
 		...trpc.locum.search.get.queryOptions({ missionId: initial.id }),
 		initialData: initial,
 	});
+	const [kept, setKept] = useState<Result>(null);
+	const { proposal, practice, replaced } = mission;
+	// Asked directly, there is nothing to apply for: the answer above settles the mission.
+	const asked = proposal?.status === "pending" || proposal?.status === "accepted";
 	return (
 		<div className="flex flex-col gap-12">
 			{mission.urgent ? (
@@ -49,13 +55,27 @@ export function LocumMission({
 				replacedName={mission.replaced?.name ?? null}
 				distanceKm={mission.distanceKm}
 			/>
+			{replaced && (mission.open || practice.favourite) ? (
+				<div className="flex flex-col items-start gap-2">
+					<FavouriteButton
+						target={{ practiceId: practice.organizationId }}
+						name={replaced.name}
+						kept={practice.favourite}
+						onDone={setKept}
+					/>
+					{kept ? <ActionStatus result={kept} /> : null}
+				</div>
+			) : null}
 			{children}
-			<section aria-labelledby="locum-apply" className="flex max-w-3xl flex-col gap-4">
-				<h2 id="locum-apply" className="type-title text-ink">
-					{t("heading")}
-				</h2>
-				<MyApplication mission={mission} />
-			</section>
+			{proposal ? <ProposalAnswer mission={mission} proposal={proposal} labels={labels} /> : null}
+			{asked && !mission.application ? null : (
+				<section aria-labelledby="locum-apply" className="flex max-w-3xl flex-col gap-4">
+					<h2 id="locum-apply" className="type-title text-ink">
+						{t("heading")}
+					</h2>
+					<MyApplication mission={mission} />
+				</section>
+			)}
 		</div>
 	);
 }
