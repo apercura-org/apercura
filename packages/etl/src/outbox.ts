@@ -15,6 +15,7 @@ import {
 	REVALIDATE_MAX_TAGS,
 	REVALIDATE_SIGNATURE_HEADER,
 	REVALIDATE_TIMESTAMP_HEADER,
+	revalidationBody,
 	SITEMAP_CACHE_TAG,
 	signRevalidation,
 } from "@apercura/core/revalidation";
@@ -47,7 +48,7 @@ export async function sendTags(
 	tags: string[],
 	attempts = 3,
 ): Promise<void> {
-	const body = JSON.stringify({ tags });
+	const body = revalidationBody(tags);
 	let lastError: unknown;
 	for (let attempt = 1; attempt <= attempts; attempt++) {
 		try {

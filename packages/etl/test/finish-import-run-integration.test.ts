@@ -61,7 +61,10 @@ describe.skipIf(!url)("import date invalidation under the import role", () => {
 		const previous = await readDates();
 		const observed: Awaited<ReturnType<typeof readDates>>[] = [];
 		const mock = vi.fn(async (_url: URL, request: RequestInit) => {
-			expect(JSON.parse(String(request.body))).toEqual({ tags: [REGISTRY_CACHE_TAG] });
+			expect(JSON.parse(String(request.body))).toEqual({
+				tags: [REGISTRY_CACHE_TAG],
+				nonce: expect.any(String),
+			});
 			observed.push(await readDates());
 			return new Response(null, { status: 200 });
 		});

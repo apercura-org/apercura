@@ -2,6 +2,7 @@ import {
 	REVALIDATE_MAX_TAGS,
 	REVALIDATE_SIGNATURE_HEADER,
 	REVALIDATE_TIMESTAMP_HEADER,
+	revalidationBody,
 	signRevalidation,
 } from "@apercura/core/revalidation";
 
@@ -22,7 +23,7 @@ export async function sendRevalidation(
 	let sent = 0;
 	for (let index = 0; index < tags.length; index += REVALIDATE_MAX_TAGS) {
 		const chunk = tags.slice(index, index + REVALIDATE_MAX_TAGS);
-		const body = JSON.stringify({ tags: chunk });
+		const body = revalidationBody(chunk);
 		const timestamp = Math.floor(Date.now() / 1000);
 		try {
 			const response = await fetch(new URL("/api/revalidate", env.APP_URL), {
