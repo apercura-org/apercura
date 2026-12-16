@@ -11,6 +11,7 @@ import { gdprRouter } from "./gdpr";
 import { healthRouter } from "./health";
 import { locumRouter } from "./locum";
 import { locumHandoverRouter } from "./locum-handover";
+import { messagingRouter } from "./messaging";
 import { notificationsRouter } from "./notifications";
 import { openingsRouter } from "./openings";
 import { practiceSiteRouter } from "./practice-site";
@@ -44,6 +45,7 @@ export const appRouter = createTRPCRouter({
 	locum: locumRouter,
 	locumHandover: locumHandoverRouter,
 	openings: openingsRouter,
+	messaging: messagingRouter,
 	admin: adminRouter,
 });
 

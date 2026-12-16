@@ -72,6 +72,8 @@ const PROD_ENV = {
 	FEATURE_LOCUM_CONTRACTS: "true",
 	// Collaborations and successions (openings.spec.ts, the same way).
 	FEATURE_OPENINGS: "true",
+	// Messages between professionals (messaging.spec.ts, the same way).
+	FEATURE_MESSAGING: "true",
 	...PSC,
 	...E2E_BOOKING_ENV,
 };

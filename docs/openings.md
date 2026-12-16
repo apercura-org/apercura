@@ -80,7 +80,8 @@ practice has 10 openings on show at most. Once published, an opening keeps its k
 A practitioner whose own page is verified and online answers an opening once, with a message. No locum
 profile is needed. The practice reads their name, their page and the message, then accepts the contact
 or declines. Accepting commits nobody and leaves the opening as it is, so several contacts may be
-accepted. Each side reads the other's account e-mail until 30 days after the opening ends.
+accepted. Each side reads the other's account e-mail until 30 days after the opening ends. With
+`FEATURE_MESSAGING` on, "Write a message" also opens their [conversation](./messaging.md#a-conversation).
 
 The author may take an answer back at any time: its text is erased, the practice no longer sees it, and
 they cannot answer that opening again.

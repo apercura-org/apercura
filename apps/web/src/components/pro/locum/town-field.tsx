@@ -15,6 +15,13 @@ export interface Town {
 const townLabel = (town: Town) =>
 	town.departmentCode ? `${town.name} (${town.departmentCode})` : town.name;
 
+type Api = ReturnType<typeof useTRPC>;
+const SOURCES = {
+	locum: (trpc: Api) => trpc.locum.profile.towns,
+	openings: (trpc: Api) => trpc.openings.towns,
+	messaging: (trpc: Api) => trpc.messaging.towns,
+};
+
 /**
  * A French town, chosen from the directory's places by name or postcode. Emptying the field
  * clears the choice; a text that names no chosen town is invalid (`town` is null, `text` is not
@@ -35,8 +42,8 @@ export function TownField({
 	isInvalid?: boolean;
 	initial: Town | null;
 	onChange: (choice: { town: Town | null; text: string }) => void;
-	/** The module asked for the towns: either may be switched off without the other. */
-	source?: "locum" | "openings";
+	/** The module asked for the towns: each may be switched off without the others. */
+	source?: keyof typeof SOURCES;
 }) {
 	const trpc = useTRPC();
 	const [input, setInput] = useState(initial ? townLabel(initial) : "");
@@ -50,9 +57,7 @@ export function TownField({
 		return () => window.clearTimeout(timer);
 	}, [input, chosen]);
 	const suggestions = useQuery({
-		...(source === "openings" ? trpc.openings.towns : trpc.locum.profile.towns).queryOptions({
-			q: query,
-		}),
+		...SOURCES[source](trpc).queryOptions({ q: query }),
 		enabled: query.length >= 2,
 		staleTime: 60_000,
 	});

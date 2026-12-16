@@ -3715,7 +3715,8 @@
 				"adminSection": "Administration",
 				"structures": "Establishments",
 				"adminLicences": "Student licences",
-				"adminFigures": "Figures"
+				"adminFigures": "Figures",
+				"messages": "Messages"
 			},
 			"practicesHeading": "Your practices",
 			"columns": {
@@ -7325,6 +7326,10 @@
 			"locum": {
 				"name": "Locum work",
 				"description": "Locum offers, collaborations and successions, the answers to them, messages and fee statements."
+			},
+			"messages": {
+				"name": "Messages",
+				"description": "Messages from colleagues and requests to write to you."
 			}
 		},
 		"kinds": {
@@ -7455,6 +7460,18 @@
 			"opening_expiring": {
 				"title": "Does your opening still stand?",
 				"body": "In a week, one of your practice’s openings stops being shown. Confirm it to keep it."
+			},
+			"message_received": {
+				"title": "New message",
+				"body": "New message from {sender}."
+			},
+			"message_request": {
+				"title": "A colleague writes to you",
+				"body": "{sender} writes to you for the first time. Accept or decline the request."
+			},
+			"message_request_accepted": {
+				"title": "Request accepted",
+				"body": "{sender} accepted your request. You can both write."
 			},
 			"unknown": {
 				"title": "New notification",
@@ -19230,6 +19247,121 @@
 			"body": "Openings are answered and published from a verified page of one of these five professions. It is free, and the practice’s e-mail address is given only once it accepts the contact.",
 			"claim": "Find and claim your page",
 			"open": "Your page is already verified: open the openings"
+		}
+	},
+	"Messaging": {
+		"inboxPage": {
+			"metaTitle": "Messages",
+			"title": "Messages",
+			"lead": "Your conversations with other health professionals.",
+			"write": "Write to a colleague",
+			"notEligible": {
+				"title": "It takes a page of your own to write to colleagues",
+				"body": "Claim your page. Once it is verified and online, you can write to your colleagues, and they can write to you.",
+				"action": "Back to your space"
+			}
+		},
+		"inbox": {
+			"heading": "Conversations",
+			"none": "No conversation yet. Look for a colleague by name to write to them.",
+			"noneOfReplacements": "No conversation yet. You can write to the other side from an application, a request or a replacement.",
+			"replacement": "Replacement",
+			"state": {
+				"request": "To accept or decline",
+				"declined": "Declined",
+				"waiting": "Waiting for an answer",
+				"blocked": "Blocked",
+				"closed": "Closed"
+			}
+		},
+		"setting": {
+			"heading": "Receiving messages",
+			"label": "Colleagues may write to me",
+			"hint": "Switched off, colleagues no longer find you here and cannot send you a first message. Your open conversations go on.",
+			"on": "Colleagues may write to you.",
+			"off": "Colleagues can no longer send you a first message."
+		},
+		"findPage": {
+			"title": "Write to a colleague",
+			"lead": "Look for a practitioner whose page is verified and who accepts messages.",
+			"back": "All your messages",
+			"firstTitle": "Write to {name}",
+			"unavailable": {
+				"title": "You cannot write to this person here",
+				"body": "Only practitioners whose page is verified and who accept messages can be written to.",
+				"action": "Look for a colleague"
+			}
+		},
+		"find": {
+			"name": "Name",
+			"nameHint": "Last name, first name, or both.",
+			"nameInvalid": "Type at least two letters of the name.",
+			"profession": "Profession",
+			"allProfessions": "All professions",
+			"town": "Town (optional)",
+			"townInvalid": "Choose a town from the list, or empty the field.",
+			"submit": "Search",
+			"searching": "Searching…",
+			"results": "Colleagues",
+			"none": "Nobody by that name can be written to here. Check the spelling or widen the search.",
+			"count": "{count, plural, one {# colleague found.} other {# colleagues found.}}",
+			"most": "The first {count, number} colleagues. Add to the name, a profession or a town to find others.",
+			"write": "Write",
+			"writeTo": "Write to {name}"
+		},
+		"first": {
+			"explains": "{name} receives your message with your name, as on your public page, and accepts or declines it. You can write again once it is accepted.",
+			"limit": "You can send 10 first messages a day and 60 messages an hour. Wait a little, then try again."
+		},
+		"conversationPage": {
+			"metaTitle": "Messages",
+			"title": "Messages with {name}",
+			"titleGone": "Messages",
+			"back": "All your messages",
+			"page": "Public page"
+		},
+		"conversation": {
+			"secureMessaging": "Health data between professionals goes through a secure health messaging service: MSSanté in France.",
+			"state": {
+				"request": "{name} writes to you for the first time. Answering accepts the request. If you decline, {name} is not told.",
+				"declined": "You declined this request. {name} is not told and cannot write again. You can still accept it.",
+				"waiting": "{name} has not answered yet. You can write again once your request is accepted.",
+				"blocked": "You blocked {name}. Nobody can write here.",
+				"closed": "This conversation is closed. Nobody can write here any more.",
+				"left": "This person no longer takes part: their account or their page is gone. Nobody can write here any more."
+			},
+			"actions": {
+				"accept": "Accept",
+				"decline": "Decline",
+				"unblock": "Unblock",
+				"block": "Block this person"
+			},
+			"done": {
+				"accept": "The request is accepted. You can both write.",
+				"decline": "The request is declined.",
+				"unblock": "{name} is no longer blocked.",
+				"block": "{name} is blocked."
+			},
+			"blockDialog": {
+				"title": "Block {name}?",
+				"body": "Nobody can write here any more, and you no longer find each other in the search. The other side reads that the conversation is closed, not by whom. You can undo it here.",
+				"confirm": "Block",
+				"keep": "Do not block"
+			}
+		},
+		"opening": {
+			"write": "Write a message",
+			"writeTo": "Write a message to {name}",
+			"showsName": "Your opening leaves your name out: writing shows it to this person."
+		},
+		"errors": {
+			"NOT_ELIGIBLE": "It takes a verified page, online, to write to colleagues.",
+			"NOT_FOUND": "This conversation is no longer available to you.",
+			"UNAVAILABLE": "You cannot write to this person here.",
+			"ALREADY_ASKED": "Your request has no answer yet. You can write again once it is accepted.",
+			"ALREADY_OPEN": "This conversation is already open.",
+			"CONVERSATION_CLOSED": "This conversation is closed: nobody can write here any more.",
+			"TOO_MANY_REQUESTS": "Too many attempts. Wait a little, then try again."
 		}
 	}
 }

@@ -28,6 +28,7 @@ export function PracticeOpening({
 	labels,
 	canEngage,
 	notPublished,
+	messaging,
 	children,
 }: {
 	organizationId: string;
@@ -39,6 +40,8 @@ export function PracticeOpening({
 	canEngage: boolean;
 	/** The draft was just saved by a publication that was refused. */
 	notPublished: boolean;
+	/** Messages between professionals are on: an accepted contact may be written to here. */
+	messaging: boolean;
 	/** What the texts ask of the contract, rendered on the server. */
 	children: ReactNode;
 }) {
@@ -189,6 +192,8 @@ export function PracticeOpening({
 					openingId={opening.id}
 					labels={labels}
 					canEngage={canEngage}
+					messaging={messaging}
+					showName={opening.showName}
 				/>
 			)}
 

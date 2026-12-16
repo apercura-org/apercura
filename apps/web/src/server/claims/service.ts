@@ -48,6 +48,7 @@ import {
 } from "../crypto/platform";
 import { endHandover } from "../locum/handover/ending";
 import { eraseLocumProfile } from "../locum/lifecycle";
+import { dropMessageAlerts } from "../messaging/lifecycle";
 import { notify } from "../notifications/notify";
 import { eraseOpeningAnswers } from "../openings/lifecycle";
 import { withdrawOpenings } from "../openings/openings";
@@ -750,6 +751,7 @@ async function approveInTx(
 				nowMs: now.getTime(),
 			}));
 			await eraseOpeningAnswers(tx, incumbent.userId);
+			await dropMessageAlerts(tx, incumbent.userId);
 			// They agreed to the structures that show this page: its rightful owner answers anew.
 			await deleteStructureLinks(tx, practitioner.id);
 		}

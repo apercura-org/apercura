@@ -1,8 +1,8 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import type { Database } from "@apercura/db";
-import { locumConversations, locumMessages } from "@apercura/db/schema";
-import { and, eq, isNull, sql } from "drizzle-orm";
+import { locumConversations, locumMessages, member } from "@apercura/db/schema";
+import { and, eq, isNull, type SQL, sql } from "drizzle-orm";
 import { roleCan } from "~/server/auth/access";
 import type { Executor, Transaction } from "~/server/db-executor";
 import { storeReport } from "~/server/gdpr/service";
@@ -382,9 +382,59 @@ export async function conversation(
 }
 
 /**
- * The conversations of one side in which something was written, latest first, with what the caller
- * has not read. Never a piece of a message: opening the conversation is what shows its text.
+ * The conversations of one side in which something was written, with what the caller has not read.
+ * Never a piece of a message: opening the conversation is what shows its text.
  */
+const listed = (side: Side, mine: SQL, userId: string) => sql`
+	select c.id, ${state} as state, ${side === "practice" ? locumName : practiceName} as other,
+		${timeZone} as time_zone, c.last_message_at,
+		(
+			select count(*)::int from locum.messages x
+			where x.conversation_id = c.id and x.side <> ${side} and x.deleted_at is null
+				and x.number > coalesce((
+					select r.read_up_to from locum.conversation_reads r
+					where r.conversation_id = c.id and r.user_id = ${userId}
+				), 0)
+		) as unread
+	from locum.conversations c
+	where ${mine} and c.last_number > 0`;
+
+/** Columns of `listed`, its last date as PostgreSQL prints it once selected. */
+interface ListedConversation extends Record<string, unknown> {
+	id: string;
+	state: ConversationState;
+	other: string | null;
+	time_zone: string;
+	unread: number;
+	last_message_at: string;
+}
+
+/**
+ * Every conversation the account reads, as a locum and for the practices where its role writes: the
+ * part of the one inbox (`server/messaging/inbox.ts`) that comes from here, as a query.
+ */
+export async function locumInbox(db: Executor, userId: string): Promise<SQL> {
+	const members = await db
+		.select({ organizationId: member.organizationId, role: member.role })
+		.from(member)
+		.where(eq(member.userId, userId));
+	const practices = members
+		.filter(({ role }) => roleCan(role, { locum: ["write"] }))
+		.map(({ organizationId }) => sql`${organizationId}`);
+	return sql`${listed(
+		"locum",
+		// Nobody is asked for a profile here: most people have none.
+		sql`c.profile_id in (select f.id from locum.profiles f where f.user_id = ${userId})`,
+		userId,
+	)}
+		union all ${listed(
+			"practice",
+			sql`c.organization_id = any (array[${sql.join(practices, sql`, `)}]::text[])`,
+			userId,
+		)}`;
+}
+
+/** The conversations of one side, latest first. */
 export async function conversations(
 	db: Database,
 	input: {
@@ -394,32 +444,18 @@ export async function conversations(
 		cursor: { at: string; id: string } | null;
 	},
 ) {
-	const side: Side = input.organizationId ? "practice" : "locum";
-	const mine = input.organizationId
-		? sql`c.organization_id = ${input.organizationId}`
-		: sql`c.profile_id = ${await ownProfileId(db, input.userId)}::uuid`;
-	const rows = await db.execute<{
-		id: string;
-		state: ConversationState;
-		other: string | null;
-		time_zone: string;
-		unread: number;
-		last_message_at: string;
-	}>(sql`
-		select c.id, ${state} as state, ${side === "practice" ? locumName : practiceName} as other,
-			${timeZone} as time_zone, c.last_message_at::text,
-			(
-				select count(*)::int from locum.messages x
-				where x.conversation_id = c.id and x.side <> ${side} and x.deleted_at is null
-					and x.number > coalesce((
-						select r.read_up_to from locum.conversation_reads r
-						where r.conversation_id = c.id and r.user_id = ${input.userId}
-					), 0)
-			) as unread
-		from locum.conversations c
-		where ${mine} and c.last_number > 0
-			${input.cursor ? sql`and (c.last_message_at, c.id) < (${input.cursor.at}::timestamptz, ${input.cursor.id}::uuid)` : sql``}
-		order by c.last_message_at desc, c.id desc
+	const list = input.organizationId
+		? listed("practice", sql`c.organization_id = ${input.organizationId}`, input.userId)
+		: listed(
+				"locum",
+				sql`c.profile_id = ${await ownProfileId(db, input.userId)}::uuid`,
+				input.userId,
+			);
+	const rows = await db.execute<ListedConversation>(sql`
+		select v.id, v.state, v.other, v.time_zone, v.unread, v.last_message_at::text
+		from (${list}) v
+		${input.cursor ? sql`where (v.last_message_at, v.id) < (${input.cursor.at}::timestamptz, ${input.cursor.id}::uuid)` : sql``}
+		order by v.last_message_at desc, v.id desc
 		limit ${LOCUM_LIMITS.pageSize + 1}
 	`);
 	const page = [...rows].slice(0, LOCUM_LIMITS.pageSize);

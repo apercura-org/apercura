@@ -196,7 +196,7 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
   hashes in `rate_limits`), on top of Better Auth's per-IP limits; a session
   ends 7 days after its creation, however active.
 - **Key rotation** (`server/keys/rotation.ts`, `jobs:tick rotate-keys`):
-  re-wraps every data key, re-encrypts reports, removal requests and claim
+  re-wraps every data key, re-encrypts reports, removal requests, messages and claim
   documents with the active master key; idempotent. The procedure is in
   [self-hosting](self-hosting.md#key-rotation).
 - **Revalidation**: a verified signature is burnt in `rate_limits` for
@@ -407,6 +407,25 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
   - _A contested page_: its openings are withdrawn when it goes back to its rightful owner, and the
     answers given under that name are erased.
   - _Abuse_: 10 publications a day and 10 openings on show per practice, 30 answers a day per person.
+- **Messages between professionals (`FEATURE_MESSAGING`, off by default,
+  [messaging.md](messaging.md))**:
+  - _Scoping_: a second factor and a claimed page, read on every call and again under lock before a
+    write. A conversation answers its two people only: an unknown id, somebody else's, an
+    administrator's request and a former owner's get the same `NOT_FOUND`.
+  - _What the other side does not learn_: a refusal, a block before any answer and the absence of an
+    answer read the same; a blocked person reads that the conversation is closed, not by whom. A page
+    unknown, unclaimed or opted out gets one answer. Someone who opens a page by its address and then
+    finds no composer may still guess that its owner opted out: the claim itself is public.
+  - _Search_: the claims only, with what the public page prints, never an e-mail address; 20 results,
+    100 searches an hour.
+  - _Messages_: ciphertexts under the platform key, bound to their row, re-encrypted by `rotate-keys`,
+    never in a notification, a log or an error. Printed as text; only an address of this instance
+    becomes a link. Administrators receive what a person writes when reporting, never the messages.
+  - _Concurrency_: both accounts, then the conversation, then its messages are locked in that order; a
+    unique index holds one conversation per pair.
+  - _A contested page_: its former owner stops taking part at once, and the alerts that gave their name
+    are deleted.
+  - _Abuse_: 10 first messages a day, 60 messages an hour, 5 reports a day per person.
 - **The practitioner's own calendar (`FEATURE_CALENDAR_SYNC`, off by default)**:
   - _Requests to addresses people type (SSRF)_: every request goes through
     `booking/calendar-sync/safe-request.ts`: https with a valid certificate, the name resolved once,

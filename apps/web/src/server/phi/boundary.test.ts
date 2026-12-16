@@ -113,6 +113,7 @@ describe("patient data decryption boundary", () => {
 					"apps/web/src/server/gdpr/service.ts",
 					"apps/web/src/server/contact-requests/service.ts",
 					"apps/web/src/server/locum/message-text.ts",
+					"apps/web/src/server/messaging/message-text.ts",
 					"apps/web/src/server/locum/contract-store.ts",
 					"apps/web/src/server/openings/answer-text.ts",
 				].includes(file)

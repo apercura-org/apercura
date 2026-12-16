@@ -16,6 +16,7 @@ import { type LocumLabels, locumLabels } from "~/lib/locum-labels";
 import { openingText } from "~/lib/opening-text";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { requireProAccess } from "~/server/auth/guard";
+import { messagingEnabled } from "~/server/messaging/config";
 import { openingsEnabled } from "~/server/openings/config";
 import { getProContext } from "~/server/pro-context";
 import { caller } from "~/trpc/server";
@@ -78,6 +79,7 @@ async function Opening({
 					labels={labels}
 					canEngage={role !== "assistant"}
 					notPublished={(await searchParams).brouillon === "1"}
+					messaging={messagingEnabled()}
 				>
 					<OpeningRules
 						locale={locale}
@@ -97,7 +99,7 @@ async function Opening({
 			title={await openingTitle(locale, labels, found, found.town)}
 			lead={t("readerLead")}
 		>
-			<ReaderOpening initial={found} labels={labels}>
+			<ReaderOpening initial={found} labels={labels} messaging={messagingEnabled()}>
 				<OpeningRules locale={locale} professionCode={found.professionCode} kind={found.kind} />
 			</ReaderOpening>
 		</ProShell>

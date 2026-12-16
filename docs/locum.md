@@ -231,6 +231,9 @@ nothing in common with.
 Messages are numbered under a lock on their conversation, so two sent at once, or one sent while the
 other side closes, are always in one order.
 
+With `FEATURE_MESSAGING` on, these conversations are also listed in the
+[inbox](./messaging.md#the-inbox) of the messages between professionals. Their rules stay the ones above.
+
 ## Handing over
 
 From a confirmed engagement, `/pro/remplacements/engagements/[id]/passation` gathers what the

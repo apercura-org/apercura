@@ -28,6 +28,7 @@ import {
 import { BOOKING_COUNTRIES, waitlistEnabled } from "./server/booking/config";
 import { type DutyRouteAnswer, dutyRouteAnswer } from "./server/duty-route";
 import { contractsEnabled, locumEnabled } from "./server/locum/config";
+import { messagingEnabled } from "./server/messaging/config";
 import { hiddenNotificationsPage } from "./server/notifications/config";
 import { openingsEnabled } from "./server/openings/config";
 import {
@@ -351,14 +352,18 @@ const PUBLIC_OPENINGS_PAGES = new Set(
 /** The copies of the pages that link to the modules' tools: a route (`pageWithModules`), no address. */
 const MODULES_COPIES = new RegExp(`^/[^/]+/${MODULES_SEGMENT}(?:/|$)`);
 
+/** The messages between professionals: the same path in every locale. */
+const MESSAGING_PAGES = /^\/[^/]+\/pro\/messagerie(?:\/|$)/;
+
 /** The pages of the establishments their structure manages: the same path in every locale. */
 const STRUCTURE_PAGES = /^\/[^/]+\/pro\/structures(?:\/|$)/;
 
 /**
  * Replacements (FEATURE_LOCUM), their contracts (FEATURE_LOCUM_CONTRACTS), openings
- * (FEATURE_OPENINGS) or establishments' pages (FEATURE_STRUCTURES, France) switched off: their
- * addresses are those of pages that do not exist, a real 404 decided here, before the practitioner
- * space starts streaming its own frame. So are, always, the routes `pageWithModules` serves.
+ * (FEATURE_OPENINGS), messages (FEATURE_MESSAGING) or establishments' pages (FEATURE_STRUCTURES,
+ * France) switched off: their addresses are those of pages that do not exist, a real 404 decided
+ * here, before the practitioner space starts streaming its own frame. So are, always, the routes
+ * `pageWithModules` serves.
  */
 function switchedOffPage(request: NextRequest): NextResponse | null {
 	const { pathname } = request.nextUrl;
@@ -369,6 +374,7 @@ function switchedOffPage(request: NextRequest): NextResponse | null {
 		MODULES_COPIES.test(pathname) ||
 		(contract ? !contractsEnabled() : LOCUM_PAGES.test(pathname) && !locumEnabled()) ||
 		((OPENING_PAGES.test(pathname) || PUBLIC_OPENINGS_PAGES.has(pathname)) && !openingsEnabled()) ||
+		(MESSAGING_PAGES.test(pathname) && !messagingEnabled()) ||
 		(STRUCTURE_PAGES.test(pathname) && !structuresOffered(locale));
 	if (!off) return null;
 	const target = request.nextUrl.clone();

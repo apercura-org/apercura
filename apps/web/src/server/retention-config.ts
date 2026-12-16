@@ -85,6 +85,17 @@ export const OPENINGS_RETENTION: RetentionSetting = {
 };
 
 /**
+ * Messages between professionals, counted from the last one of their conversation: two years, like
+ * the replacements.
+ */
+export const MESSAGING_RETENTION: RetentionSetting = {
+	variable: "MESSAGING_RETENTION_MONTHS",
+	fallback: 24,
+	min: 6,
+	max: 120,
+};
+
+/**
  * Not a retention but read the same way, in minutes: at most one administrators' alert per queue
  * in this interval (`server/admin-alerts.ts`).
  */

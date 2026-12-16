@@ -38,7 +38,7 @@ export const notifications = directory.table(
 		 * practice no longer sees its notifications.
 		 */
 		organizationId: text().references(() => organization.id, { onDelete: "cascade" }),
-		/** `bookings`, `account` or `locum`: what a reader sets the channels of. */
+		/** `bookings`, `account`, `locum` or `messages`: what a reader sets the channels of. */
 		topic: text().notNull(),
 		/** Key of the kinds registry of the app, e.g. `claim_approved`. */
 		kind: text().notNull(),
@@ -59,7 +59,10 @@ export const notifications = directory.table(
 		index("notifications_unread_idx").on(table.userId).where(sql`${table.readAt} is null`),
 		index("notifications_organization_idx").on(table.organizationId),
 		index("notifications_created_idx").on(table.createdAt),
-		check("notifications_topic_check", sql`${table.topic} in ('bookings', 'account', 'locum')`),
+		check(
+			"notifications_topic_check",
+			sql`${table.topic} in ('bookings', 'account', 'locum', 'messages')`,
+		),
 		check(
 			"notifications_path_check",
 			sql`${table.path} ~ '^/pro(/[A-Za-z0-9_-]+)+([?][A-Za-z0-9_=&-]+)?$'`,
@@ -168,7 +171,7 @@ export const notificationPreferences = directory.table(
 		primaryKey({ columns: [table.userId, table.topic] }),
 		check(
 			"notification_preferences_topic_check",
-			sql`${table.topic} in ('bookings', 'account', 'locum')`,
+			sql`${table.topic} in ('bookings', 'account', 'locum', 'messages')`,
 		),
 	],
 );

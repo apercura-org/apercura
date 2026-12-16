@@ -25,6 +25,7 @@ import { revokeOrganizationFeeds } from "../booking/feeds";
 import { takeLicenceDocuments } from "../locum/licence-lifecycle";
 import { eraseLocumProfile, exportLocum } from "../locum/lifecycle";
 import { eraseAuthor } from "../locum/message-lifecycle";
+import { exportMessaging, leaveMessaging } from "../messaging/lifecycle";
 import { exportOpenings } from "../openings/lifecycle";
 import { releasePage } from "../profile/release";
 import type { StorageDriver } from "../storage";
@@ -37,8 +38,8 @@ import { handOverStructure } from "../structures/service";
  * metadata, the page content, opening hours, statements about new patients, absences and web site of
  * the practitioners and structures it owns, the links between them, the calendars linked to its
  * agendas and their busy times (never their address or password), its replacements on both sides (as
- * a locum and as a practice), and its notifications, their channels and devices (never a device's
- * address or keys).
+ * a locum and as a practice), its messages to colleagues, and its notifications, their channels and
+ * devices (never a device's address or keys).
  */
 export async function exportAccount(db: Database, userId: string, headers?: Headers) {
 	const [person] = await db
@@ -234,6 +235,7 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 		userId,
 		ownedOrganizationIds: ownedOrgs.map((item) => item.organizationId),
 	});
+	const messaging = await exportMessaging(db, userId);
 	await recordAudit(db, {
 		actor: userId,
 		action: "account.export",
@@ -260,6 +262,7 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 		ownCalendars,
 		locum,
 		openings,
+		messaging,
 	};
 }
 
@@ -451,6 +454,7 @@ export async function deleteAccount(
 			nowMs,
 		}));
 		await eraseAuthor(tx, input.userId);
+		await leaveMessaging(tx, input.userId);
 		objects.push(...(await takeLicenceDocuments(tx, input.userId)));
 		// Sessions, sign-in methods, memberships, claims, licences, checks and documents cascade.
 		await tx.delete(user).where(eq(user.id, input.userId));

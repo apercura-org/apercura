@@ -3,11 +3,11 @@
 import { Badge } from "@apercura/ui";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import type { inferRouterOutputs } from "@trpc/server";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { type ComponentProps, useId } from "react";
-import { Link } from "~/i18n/navigation";
 import { useTRPC } from "~/trpc/client";
 import type { AppRouter } from "~/trpc/routers/_app";
+import { ConversationRows } from "../messages/conversation-parts";
 import { PagedList } from "./locum-shared";
 
 type Page = inferRouterOutputs<AppRouter>["locum"]["messages"]["mine"];
@@ -61,45 +61,22 @@ function Conversations({
 	none: string;
 }) {
 	const t = useTranslations("Locum.messages");
-	const format = useFormatter();
 	return (
 		<PagedList query={query} label={t("heading")}>
 			{items.length === 0 ? (
 				<p className="max-w-[65ch] text-body text-ink">{none}</p>
 			) : (
-				<ul className="flex flex-col divide-y divide-rule-soft border-y border-rule-soft">
-					{items.map((item) => (
-						<li
-							key={item.id}
-							className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2"
-						>
-							<div className="flex min-w-0 flex-wrap items-center gap-x-3">
-								<Link
-									href={{
-										pathname: "/pro/remplacements/messages/[id]",
-										params: { id: item.id },
-									}}
-									className="link inline-flex min-h-11 items-center"
-								>
-									{item.other ?? t("gone")}
-								</Link>
-								{item.unread > 0 ? <Badge>{t("unread", { count: item.unread })}</Badge> : null}
-								{item.state === "closed" ? <Badge>{t("closedBadge")}</Badge> : null}
-							</div>
-							<span className="text-meta text-ink-muted">
-								{t("last", {
-									date: format.dateTime(item.lastAt, {
-										timeZone: item.timeZone,
-										day: "numeric",
-										month: "long",
-										hour: "2-digit",
-										minute: "2-digit",
-									}),
-								})}
-							</span>
-						</li>
-					))}
-				</ul>
+				<ConversationRows
+					rows={items.map((item) => ({
+						id: item.id,
+						href: { pathname: "/pro/remplacements/messages/[id]", params: { id: item.id } },
+						name: item.other,
+						unread: item.unread,
+						badges: item.state === "closed" ? <Badge>{t("closedBadge")}</Badge> : null,
+						lastAt: item.lastAt,
+						timeZone: item.timeZone,
+					}))}
+				/>
 			)}
 		</PagedList>
 	);

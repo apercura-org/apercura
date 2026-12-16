@@ -12,6 +12,7 @@ import { useTRPC } from "~/trpc/client";
 import type { AppRouter } from "~/trpc/routers/_app";
 import { ActionStatus } from "../agenda/agenda-shared";
 import type { Result } from "../locum/locum-shared";
+import { WriteFromAnswer } from "../messages/write-from-answer";
 import { AnswerBadge, useOpeningError, useOpeningText } from "./openings-shared";
 
 type Answer = inferRouterOutputs<AppRouter>["openings"]["ofPractice"]["answers"][number];
@@ -22,15 +23,21 @@ export function OpeningAnswers({
 	openingId,
 	labels,
 	canEngage,
+	messaging,
+	showName,
 }: {
 	organizationId: string;
 	openingId: string;
 	labels: LocumLabels;
 	canEngage: boolean;
+	messaging: boolean;
+	/** The opening names its practitioner; writing would otherwise be what does. */
+	showName: boolean;
 }) {
 	const t = useTranslations("Openings.received");
 	const tCommon = useTranslations("Locum.common");
 	const tAgenda = useTranslations("Agenda.common");
+	const tMessaging = useTranslations("Messaging.opening");
 	const locale = toLocale(useLocale());
 	const text = useOpeningText(labels);
 	const errorText = useOpeningError();
@@ -101,6 +108,14 @@ export function OpeningAnswers({
 										{item.email}
 									</a>
 								</p>
+							) : null}
+							{messaging && item.email ? (
+								<WriteFromAnswer
+									openingId={openingId}
+									answerId={item.id}
+									name={item.name}
+									note={showName ? undefined : tMessaging("showsName")}
+								/>
 							) : null}
 							{item.status === "pending" ? (
 								<div className="flex flex-wrap gap-3">

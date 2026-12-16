@@ -866,6 +866,10 @@ physiotherapists), behind `FEATURE_LOCUM`, off by default. How it works: [docs/l
   assistants, associations, practices to take over and rooms to share, between the same five
   professions ([how](docs/openings.md)). A practice may leave its name out of a succession. Not
   planned: the price of a list of patients, any valuation, and drawing up the contract.
+- **Messages between professionals**, behind a flag of their own (`FEATURE_MESSAGING`), off by default:
+  a professional with a verified page writes to a colleague, who accepts or declines; one inbox, also
+  for the conversations about replacements ([how](docs/messaging.md)). Not planned: messages with
+  patients, attachments and groups.
 - **Remaining**: countries other than France.
 
 ### Scope
