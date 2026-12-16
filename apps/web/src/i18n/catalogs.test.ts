@@ -213,6 +213,7 @@ const ONE_MARKET: Readonly<Record<string, MarketCountry>> = {
 	"ScheduleEditor.agenda.": "FR",
 	// Booking is open in France only.
 	"Agenda.settings.sync.": "FR",
+	"Agenda.settings.syncAccount.": "FR",
 	"Notifications.": "FR",
 	"Locum.": "FR",
 	"LocumHandover.": "FR",

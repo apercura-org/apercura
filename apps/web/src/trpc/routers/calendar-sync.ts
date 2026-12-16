@@ -1,4 +1,7 @@
 import { z } from "zod";
+import { LOCALES } from "~/i18n/locales";
+import { ACCOUNT_PROVIDERS } from "~/server/booking/calendar-sync/accounts/config";
+import { startAccountLink } from "~/server/booking/calendar-sync/accounts/connect";
 import { asSyncTrpc } from "~/server/booking/calendar-sync/errors";
 import {
 	chooseCalendars,
@@ -56,6 +59,32 @@ export const calendarSyncRouter = createTRPCRouter({
 		.mutation(({ ctx, input: { server, username, password, ...input } }) =>
 			asSyncTrpc(() =>
 				linkCaldav(bookingRuntime(ctx), target(ctx, input), { server, username, password }),
+			),
+		),
+
+	/**
+	 * The page of Google or Microsoft where the person gives an access to their calendar; they come
+	 * back through `/api/pro/calendar-account/[provider]`. Also to connect again.
+	 */
+	startAccount: owner
+		.input(
+			calendar.extend({
+				provider: z.enum(ACCOUNT_PROVIDERS),
+				withWriting: z.boolean(),
+				locale: z.enum(LOCALES),
+			}),
+		)
+		.mutation(({ ctx, input }) =>
+			asSyncTrpc(() =>
+				startAccountLink(
+					bookingRuntime(ctx),
+					{ ...target(ctx, input), sessionId: ctx.session.id },
+					{
+						provider: input.provider,
+						withWriting: input.withWriting,
+						locale: input.locale,
+					},
+				),
 			),
 		),
 

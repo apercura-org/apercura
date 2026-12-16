@@ -23,8 +23,11 @@ import { care } from "./schemas";
 
 const instant = () => timestamp({ withTimezone: true });
 
-/** How an external calendar is read: a private iCalendar address, or a CalDAV account. */
-export const CALENDAR_LINK_PROVIDERS = ["ics", "caldav"] as const;
+/**
+ * How an external calendar is read: a private iCalendar address, a CalDAV account, or an access
+ * the practitioner gave on their Google or Microsoft account.
+ */
+export const CALENDAR_LINK_PROVIDERS = ["ics", "caldav", "google", "microsoft"] as const;
 
 /** The external calendar of one bookable calendar (one at most), and the state of its reading. */
 export const calendarLinks = care.table(
@@ -39,11 +42,11 @@ export const calendarLinks = care.table(
 		practitionerId: integer().notNull(),
 		provider: text().notNull(),
 		/**
-		 * Address, user name, password and chosen calendars (JSON), encrypted with the practice's data
-		 * key, AAD `calendar_links.secret_enc.<id>`.
+		 * Address, user name and password, or the tokens of the account, and the chosen calendars
+		 * (JSON), encrypted with the practice's data key, AAD `calendar_links.secret_enc.<id>`.
 		 */
 		secretEnc: text().notNull(),
-		/** CalDAV: confirmed appointments are written to the external calendar. */
+		/** Not for an iCalendar address: confirmed appointments are written to the external calendar. */
 		writeEnabled: boolean().notNull().default(false),
 		/** The written event carries the reason ("motif"). Never the patient, whatever this says. */
 		writeReason: boolean().notNull().default(false),
@@ -51,6 +54,17 @@ export const calendarLinks = care.table(
 		changeTag: text(),
 		/** The busy times are known up to this instant. */
 		windowUntil: instant(),
+		/**
+		 * Google and Microsoft: where the incremental reading stopped, and the times it knows (hashed
+		 * event identifiers, never a title), encrypted like the address, AAD
+		 * `calendar_links.sync_state_enc.<id>`.
+		 */
+		syncStateEnc: text(),
+		/**
+		 * Google: keyed fingerprint of the account. Giving one access back ends every one the account
+		 * gave, so it waits until no link carries the same fingerprint.
+		 */
+		accountHash: text(),
 		/** Events of the last read that could not be understood, so do not block anything. */
 		unreadEvents: integer().notNull().default(0),
 		nextSyncAt: instant().notNull().defaultNow(),
@@ -70,10 +84,16 @@ export const calendarLinks = care.table(
 		uniqueIndex("calendar_links_calendar_uq").on(table.calendarId),
 		index("calendar_links_due_idx").on(table.nextSyncAt),
 		index("calendar_links_organization_idx").on(table.organizationId),
-		check("calendar_links_provider_check", sql`${table.provider} in ('ics', 'caldav')`),
+		index("calendar_links_account_idx")
+			.on(table.accountHash)
+			.where(sql`${table.accountHash} is not null`),
+		check(
+			"calendar_links_provider_check",
+			sql`${table.provider} in ('ics', 'caldav', 'google', 'microsoft')`,
+		),
 		check(
 			"calendar_links_write_check",
-			sql`not ${table.writeEnabled} or ${table.provider} = 'caldav'`,
+			sql`not ${table.writeEnabled} or ${table.provider} <> 'ics'`,
 		),
 	],
 );
@@ -126,5 +146,63 @@ export const calendarWrites = care.table(
 			.where(sql`${table.status} = 'pending'`),
 		index("calendar_writes_link_idx").on(table.linkId),
 		check("calendar_writes_status_check", sql`${table.status} in ('pending', 'sent', 'dead')`),
+	],
+);
+
+/**
+ * Authorizations under way at Google or Microsoft: one row from the button to the return, used
+ * once, gone after ten minutes. Bound to the session that asked and to the calendar it is for.
+ */
+export const calendarOauthRequests = care.table(
+	"calendar_oauth_requests",
+	{
+		/** SHA-256 of the `state` parameter. The PKCE verifier is derived from the state, not kept. */
+		stateHash: text().primaryKey(),
+		provider: text().notNull(),
+		sessionId: text().notNull(),
+		userId: text().notNull(),
+		organizationId: text().notNull(),
+		calendarId: uuid()
+			.notNull()
+			.references(() => calendars.id, { onDelete: "cascade" }),
+		/** The person also asked for their appointments to be written to a calendar of their own. */
+		withWriting: boolean().notNull(),
+		/** Language of the page to come back to. */
+		locale: text().notNull(),
+		expiresAt: instant().notNull(),
+	},
+	(table) => [
+		index("calendar_oauth_requests_calendar_idx").on(table.calendarId),
+		index("calendar_oauth_requests_expiry_idx").on(table.expiresAt),
+		check(
+			"calendar_oauth_requests_provider_check",
+			sql`${table.provider} in ('google', 'microsoft')`,
+		),
+	],
+);
+
+/**
+ * Accesses to give back to the provider, written in the transaction that removes the link: the
+ * request itself cannot be part of it. Google only: Microsoft has no way to end one access.
+ */
+export const calendarRevocations = care.table(
+	"calendar_revocations",
+	{
+		id: uuid().primaryKey().defaultRandom(),
+		provider: text().notNull(),
+		/** As in `calendar_links`; null when the account is not known. */
+		accountHash: text(),
+		/**
+		 * The refresh token, encrypted with the platform key, AAD
+		 * `platform:calendar_revocations.token_enc.<id>`: the practice's own key may be deleted first.
+		 */
+		tokenEnc: text().notNull(),
+		attempts: integer().notNull().default(0),
+		nextAttemptAt: instant().notNull().defaultNow(),
+		createdAt: instant().notNull().defaultNow(),
+	},
+	(table) => [
+		index("calendar_revocations_due_idx").on(table.nextAttemptAt),
+		check("calendar_revocations_provider_check", sql`${table.provider} = 'google'`),
 	],
 );

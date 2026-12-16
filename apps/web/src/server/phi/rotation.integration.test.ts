@@ -8,7 +8,7 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { decryptField, fieldAad, tokenKeyVersion } from "@apercura/core/crypto";
 import { createDb, type Database } from "@apercura/db";
-import { organization, organizationKeys, reports } from "@apercura/db/schema";
+import { calendarRevocations, organization, organizationKeys, reports } from "@apercura/db/schema";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { isolatedDatabase } from "~/test/isolated-database";
@@ -93,6 +93,18 @@ describe.skipIf(!url)("master key rotation (database)", async () => {
 				reportId,
 			),
 		});
+		// The access to a removed calendar, not given back yet.
+		const revocationId = randomUUID();
+		await db.insert(calendarRevocations).values({
+			id: revocationId,
+			provider: "google",
+			tokenEnc: platform.sealText(
+				"synthetic-token",
+				"calendar_revocations",
+				"token_enc",
+				revocationId,
+			),
+		});
 		const storageKey = `claims/${documentId}`;
 		await storage.put(
 			storageKey,
@@ -140,6 +152,18 @@ describe.skipIf(!url)("master key rotation (database)", async () => {
 		expect(
 			JSON.parse(platform.openText(report?.contentEnc ?? "", "reports", "content_enc", reportId)),
 		).toEqual({ message: "Adresse fictive erronée" });
+		const [revocation] = await db
+			.select({ tokenEnc: calendarRevocations.tokenEnc })
+			.from(calendarRevocations)
+			.where(eq(calendarRevocations.id, revocationId));
+		expect(
+			platform.openText(
+				revocation?.tokenEnc ?? "",
+				"calendar_revocations",
+				"token_enc",
+				revocationId,
+			),
+		).toBe("synthetic-token");
 		expect(
 			platform.openBytes(resealed as Uint8Array, "claim_documents", "object", documentId),
 		).toEqual(Buffer.from([1, 2, 3]));

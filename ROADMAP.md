@@ -129,9 +129,10 @@ test, reflow at 390 px and a Lighthouse CI score of 100. What is left is manual:
    and what remains are in its own section below.
 6. **Two-way calendar sync**: its first slice is built, off by default (`FEATURE_CALENDAR_SYNC`):
    busy times read from a private iCalendar address or a CalDAV account, and appointments written
-   to a CalDAV calendar ([self-hosting](./docs/self-hosting.md#the-practitioners-own-calendar)).
-   What remains is a sign-in with Google and Microsoft calendars (OAuth, with their review of the
-   application), behind the same `ExternalCalendar` interface.
+   to a CalDAV calendar ([self-hosting](./docs/self-hosting.md#the-practitioners-own-calendar)), or
+   the same with a Google or a Microsoft account ([docs](./docs/calendar-accounts.md)).
+   What remains is Google's and Microsoft's review of the application, which nobody but whoever runs
+   an instance can ask for.
 7. **Waiting list** and "earlier slot available" alerts for patients: built, off by default
    (`FEATURE_WAITLIST`), without an account and by e-mail
    ([how it works](docs/self-hosting.md#waiting-list)). Before it is turned on: the legal basis and

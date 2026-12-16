@@ -64,6 +64,8 @@ export const GLOBAL_MAINTENANCE = [
 	"alertAdminsQuietly",
 	// ~/server/booking/calendar-sync: reads and writes every linked calendar.
 	"purgePastBusy",
+	"purgeAccountRequests",
+	"processRevocations",
 	// ~/server/notifications/job.ts: sends every account's emails and push messages.
 	"runNotifications",
 	"purgeNotifications",

@@ -3,7 +3,7 @@
 import { Button, Notice, SkeletonText } from "@apercura/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { type ComponentProps, useState } from "react";
 import { Link } from "~/i18n/navigation";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { useTRPC } from "~/trpc/client";
@@ -17,6 +17,12 @@ import { RulesEditor } from "./settings/rules-editor";
 import { type Calendar, type Overview, SettingsSection } from "./settings/settings-shared";
 import { TypesEditor } from "./settings/types-editor";
 
+/** What the section about the practitioner's own calendar needs to know of this server. */
+type CalendarSyncOptions = Pick<
+	ComponentProps<typeof CalendarSyncSettings>,
+	"providers" | "accountReturn"
+>;
+
 /**
  * The booking settings (owners): places with their time zone, appointment types from the
  * specialty's presets, weekly hours, closures and extra openings, the booking rules, the
@@ -27,8 +33,8 @@ export function AgendaSettings({
 	calendarSync,
 }: {
 	organizationId: string;
-	/** Whether the practitioner's own calendar can be linked (FEATURE_CALENDAR_SYNC). */
-	calendarSync: boolean;
+	/** Set when the practitioner's own calendar can be linked (FEATURE_CALENDAR_SYNC). */
+	calendarSync: CalendarSyncOptions | null;
 }) {
 	const t = useTranslations("Agenda.settings");
 	const tCommon = useTranslations("Agenda.common");
@@ -36,7 +42,9 @@ export function AgendaSettings({
 	const trpc = useTRPC();
 	const queryClient = useQueryClient();
 	const overview = useQuery(trpc.calendar.overview.queryOptions({ organizationId, locale }));
-	const [selected, setSelected] = useState<string | null>(null);
+	const [selected, setSelected] = useState<string | null>(
+		calendarSync?.accountReturn?.calendarId ?? null,
+	);
 
 	const refresh = () =>
 		Promise.all([
@@ -145,7 +153,7 @@ function CalendarSettings({
 	requirements: Overview["requirements"];
 	waitlistOffered: boolean;
 	patientMessagesOffered: boolean;
-	calendarSync: boolean;
+	calendarSync: CalendarSyncOptions | null;
 	onChanged: () => Promise<unknown>;
 }) {
 	const t = useTranslations("Agenda.settings");
@@ -181,7 +189,7 @@ function CalendarSettings({
 			</SettingsSection>
 			{calendarSync ? (
 				<SettingsSection id="settings-sync" title={t("sync.heading")} lead={t("sync.lead")}>
-					<CalendarSyncSettings {...editor} />
+					<CalendarSyncSettings {...editor} {...calendarSync} />
 				</SettingsSection>
 			) : null}
 			<p>

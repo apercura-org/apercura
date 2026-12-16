@@ -5523,7 +5523,60 @@
 					"SYNC_AUTH_FAILED": "The server refused access. Check the address, the user name and the app password.",
 					"SYNC_NOT_A_CALENDAR": "No calendar was found at this address.",
 					"SYNC_TOO_LARGE": "This calendar is too large to be read.",
+					"SYNC_RECONNECT": "The access to your account has ended. Connect it again to go on.",
 					"RATE_LIMITED": "Too many attempts in a row. Try again in a few minutes."
+				}
+			},
+			"syncAccount": {
+				"kinds": {
+					"google": "A Google account",
+					"microsoft": "A Microsoft account: Outlook.com or Microsoft 365"
+				},
+				"reads": {
+					"google": "Google will ask you to allow two things: see when you are busy, and see the names of your calendars so that you can choose which ones count. The titles of your events are never sent here. This does not change how you sign in.",
+					"microsoft": "Microsoft will ask you to allow reading your events. It sends their title with their times: only the times are kept, the rest is dropped at once. This does not change how you sign in."
+				},
+				"withWriting": "Also write my appointments to a separate calendar",
+				"writes": {
+					"google": "A calendar made for this is added to your account. The permission covers that calendar only: your own events can neither be read in full nor changed.",
+					"microsoft": "A calendar made for this is added to your account, and nothing is ever written elsewhere. Microsoft has no narrower permission: the one it shows covers all your calendars."
+				},
+				"continue": {
+					"google": "Continue with Google",
+					"microsoft": "Continue with Microsoft"
+				},
+				"allowWriting": {
+					"google": "Allow writing with Google",
+					"microsoft": "Allow writing with Microsoft"
+				},
+				"notAllowed": "Your appointments can also be written to your account, if you allow it.",
+				"connectAgain": "Connect again",
+				"separateCalendar": "Appointments (Apercura)",
+				"toWriteHint": "Each confirmed appointment appears as “Appointment” in a calendar of its own, and follows its changes and cancellation. Never the patient’s name.",
+				"linked": {
+					"google": "{count, plural, =0 {Your Google account is linked. No calendar is read yet.} one {Linked to your Google account, # calendar read.} other {Linked to your Google account, # calendars read.}}",
+					"microsoft": "{count, plural, =0 {Your Microsoft account is linked. No calendar is read yet.} one {Linked to your Microsoft account, # calendar read.} other {Linked to your Microsoft account, # calendars read.}}"
+				},
+				"removed": {
+					"google": "Account removed: its busy times are deleted and the access is being given back to Google.",
+					"microsoft": "Account removed: its access and its busy times are deleted here. To take the permission back as well, remove Apercura from the apps of your Microsoft account."
+				},
+				"removeHint": {
+					"google": "Removing it deletes its busy times at once and gives the access back to Google. The separate calendar stays in your account: delete it there if you no longer want it.",
+					"microsoft": "Removing it deletes its access and its busy times here at once. The permission also stays listed in your Microsoft account, under the apps with access, until you remove it there. The separate calendar stays too."
+				},
+				"outcomes": {
+					"linked": "Account linked. Your main calendar is read: choose others if you need to.",
+					"read_only": "Account linked. Writing was not allowed: only your busy times are read.",
+					"denied": "You did not allow the access: nothing was linked.",
+					"incomplete": "One of the permissions asked for was left out: nothing was linked. Start again and leave them all ticked.",
+					"expired": "This request took too long, or was started in another browser. Start again from here.",
+					"failed": "The account could not be linked. Try again in a few minutes."
+				},
+				"errors": {
+					"SYNC_UNREACHABLE": "The service does not answer properly. Try again later.",
+					"SYNC_AUTH_FAILED": "The service refused access to this calendar. Remove the account, then link it again.",
+					"SYNC_NOT_A_CALENDAR": "One of the calendars chosen is no longer in this account. Choose the calendars again."
 				}
 			},
 			"logLink": "See who accessed patient details",
@@ -7516,6 +7569,10 @@
 			"calendar_sync_failed": {
 				"title": "Your calendar no longer answers",
 				"body": "It has not been read for a day. The busy times already known still block bookings."
+			},
+			"calendar_sync_reconnect": {
+				"title": "Connect your calendar again",
+				"body": "The access to your Google or Microsoft account has ended. The busy times already known still block bookings."
 			},
 			"locum_contract_proposed": {
 				"title": "Contract to read and sign",

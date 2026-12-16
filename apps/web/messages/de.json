@@ -5525,7 +5525,60 @@
 					"SYNC_AUTH_FAILED": "Der Server hat den Zugriff verweigert. Prüfen Sie die Adresse, den Benutzernamen und das App-Passwort.",
 					"SYNC_NOT_A_CALENDAR": "Unter dieser Adresse wurde kein Kalender gefunden.",
 					"SYNC_TOO_LARGE": "Dieser Kalender ist zu groß, um gelesen zu werden.",
+					"SYNC_RECONNECT": "Der Zugriff auf Ihr Konto ist beendet. Verbinden Sie es erneut, um fortzufahren.",
 					"RATE_LIMITED": "Zu viele Versuche hintereinander. Versuchen Sie es in einigen Minuten erneut."
+				}
+			},
+			"syncAccount": {
+				"kinds": {
+					"google": "Ein Google-Konto",
+					"microsoft": "Ein Microsoft-Konto: Outlook.com oder Microsoft 365"
+				},
+				"reads": {
+					"google": "Google bittet Sie um zwei Berechtigungen: sehen, wann Sie belegt sind, und die Namen Ihrer Kalender sehen, damit Sie auswählen können, welche zählen. Die Titel Ihrer Termine werden nie hierher gesendet. An Ihrer Anmeldung bei Apercura ändert sich nichts.",
+					"microsoft": "Microsoft bittet Sie um die Berechtigung, Ihre Termine zu lesen. Der Titel wird zusammen mit den Zeiten gesendet: Nur die Zeiten werden behalten, der Rest wird sofort verworfen. An Ihrer Anmeldung bei Apercura ändert sich nichts."
+				},
+				"withWriting": "Meine Termine auch in einen separaten Kalender eintragen",
+				"writes": {
+					"google": "Ein eigens dafür angelegter Kalender wird Ihrem Konto hinzugefügt. Die Berechtigung gilt nur für diesen: Ihre eigenen Termine können weder vollständig gelesen noch geändert werden.",
+					"microsoft": "Ein eigens dafür angelegter Kalender wird Ihrem Konto hinzugefügt, und nirgendwo sonst wird etwas eingetragen. Microsoft bietet keine engere Berechtigung: Die angezeigte gilt für alle Ihre Kalender."
+				},
+				"continue": {
+					"google": "Weiter mit Google",
+					"microsoft": "Weiter mit Microsoft"
+				},
+				"allowWriting": {
+					"google": "Eintragen mit Google erlauben",
+					"microsoft": "Eintragen mit Microsoft erlauben"
+				},
+				"notAllowed": "Ihre Termine können auch in Ihr Konto eingetragen werden, wenn Sie es erlauben.",
+				"connectAgain": "Erneut verbinden",
+				"separateCalendar": "Termine (Apercura)",
+				"toWriteHint": "Jeder bestätigte Termin erscheint als „Termin“ in einem eigenen Kalender und folgt seinen Änderungen und seiner Absage. Nie der Name der Patientin oder des Patienten.",
+				"linked": {
+					"google": "{count, plural, =0 {Ihr Google-Konto ist verknüpft. Es wird noch kein Kalender gelesen.} one {Mit Ihrem Google-Konto verknüpft, # Kalender wird gelesen.} other {Mit Ihrem Google-Konto verknüpft, # Kalender werden gelesen.}}",
+					"microsoft": "{count, plural, =0 {Ihr Microsoft-Konto ist verknüpft. Es wird noch kein Kalender gelesen.} one {Mit Ihrem Microsoft-Konto verknüpft, # Kalender wird gelesen.} other {Mit Ihrem Microsoft-Konto verknüpft, # Kalender werden gelesen.}}"
+				},
+				"removed": {
+					"google": "Konto entfernt: Seine belegten Zeiten sind gelöscht, und der Zugriff wird an Google zurückgegeben.",
+					"microsoft": "Konto entfernt: Sein Zugriff und seine belegten Zeiten sind hier gelöscht. Um auch die Berechtigung zurückzunehmen, entfernen Sie Apercura aus den Apps Ihres Microsoft-Kontos."
+				},
+				"removeHint": {
+					"google": "Beim Entfernen werden die belegten Zeiten sofort gelöscht und der Zugriff an Google zurückgegeben. Der separate Kalender bleibt in Ihrem Konto: Löschen Sie ihn dort, wenn Sie ihn nicht mehr möchten.",
+					"microsoft": "Beim Entfernen werden Zugriff und belegte Zeiten hier sofort gelöscht. Die Berechtigung bleibt in Ihrem Microsoft-Konto unter den Apps mit Zugriff aufgeführt, bis Sie sie dort entfernen. Auch der separate Kalender bleibt bestehen."
+				},
+				"outcomes": {
+					"linked": "Konto verknüpft. Ihr Hauptkalender wird gelesen: Wählen Sie bei Bedarf weitere aus.",
+					"read_only": "Konto verknüpft. Das Eintragen wurde nicht erlaubt: Es werden nur Ihre belegten Zeiten gelesen.",
+					"denied": "Sie haben den Zugriff nicht erlaubt: Es wurde nichts verknüpft.",
+					"incomplete": "Eine der angefragten Berechtigungen wurde nicht erteilt: Es wurde nichts verknüpft. Beginnen Sie erneut und lassen Sie alle angekreuzt.",
+					"expired": "Diese Anfrage hat zu lange gedauert oder wurde in einem anderen Browser begonnen. Beginnen Sie hier erneut.",
+					"failed": "Das Konto konnte nicht verknüpft werden. Versuchen Sie es in einigen Minuten erneut."
+				},
+				"errors": {
+					"SYNC_UNREACHABLE": "Der Dienst antwortet nicht richtig. Versuchen Sie es später erneut.",
+					"SYNC_AUTH_FAILED": "Der Dienst hat den Zugriff auf diesen Kalender verweigert. Entfernen Sie das Konto und verknüpfen Sie es erneut.",
+					"SYNC_NOT_A_CALENDAR": "Einer der ausgewählten Kalender ist nicht mehr in diesem Konto. Wählen Sie die Kalender erneut aus."
 				}
 			},
 			"logLink": "Sehen, wer auf Patientendaten zugegriffen hat",
@@ -7518,6 +7571,10 @@
 			"calendar_sync_failed": {
 				"title": "Ihr Kalender antwortet nicht mehr",
 				"body": "Er konnte seit einem Tag nicht gelesen werden. Die bereits bekannten belegten Zeiten sperren Buchungen weiterhin."
+			},
+			"calendar_sync_reconnect": {
+				"title": "Verbinden Sie Ihren Kalender erneut",
+				"body": "Der Zugriff auf Ihr Google- oder Microsoft-Konto ist beendet. Die bereits bekannten belegten Zeiten sperren weiterhin Buchungen."
 			},
 			"locum_contract_proposed": {
 				"title": "Vertrag zum Lesen und Unterschreiben",

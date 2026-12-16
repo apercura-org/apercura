@@ -93,9 +93,8 @@ describe("the sentences of a notification", () => {
 		const unknown = notificationText(locale, "from_the_future", {});
 		for (const kind of Object.keys(NOTIFICATION_KINDS)) {
 			if (
-				["calendar_sync_failed", "licence_approved", "licence_refused", "licence_revoked"].includes(
-					kind,
-				) ||
+				["licence_approved", "licence_refused", "licence_revoked"].includes(kind) ||
+				kind.startsWith("calendar_sync_") ||
 				kind.startsWith("opening_")
 			) {
 				// About the account itself, or an opening: it carries nothing.

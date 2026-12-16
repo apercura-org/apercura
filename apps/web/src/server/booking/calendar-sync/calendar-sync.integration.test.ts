@@ -537,6 +537,7 @@ describe.skipIf(!url)("external calendars (database)", { timeout: 60_000 }, () =
 		expect(await slots()).toContain(at(1, 9));
 		expect(await calendarSyncJob(db, clock.now + HOUR)).toEqual({
 			purged: 0,
+			revocations: { revoked: 0, dropped: 0 },
 			reads: null,
 			writes: null,
 		});

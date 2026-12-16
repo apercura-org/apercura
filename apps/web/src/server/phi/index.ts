@@ -641,6 +641,41 @@ export async function openCalendarSecret(
 	return decryptField(sealed, keys, fieldAad("calendar_links", "secret_enc", linkId));
 }
 
+/** Encrypts what an incremental reading remembers (AAD `calendar_links.sync_state_enc.<id>`). */
+export async function sealCalendarState(
+	db: Executor,
+	organizationId: string,
+	linkId: string,
+	state: string,
+): Promise<string> {
+	const dek = await activeDataKey(db, organizationId);
+	return encryptField(state, dek, fieldAad("calendar_links", "sync_state_enc", linkId));
+}
+
+export async function openCalendarState(
+	db: Executor,
+	organizationId: string,
+	linkId: string,
+	sealed: string,
+): Promise<string> {
+	const keys = await dataKeys(db, organizationId);
+	return decryptField(sealed, keys, fieldAad("calendar_links", "sync_state_enc", linkId));
+}
+
+/**
+ * PKCE verifier of an authorization (RFC 7636: 43 to 128 characters), derived from its one-time
+ * state. Nothing to store: neither the database nor the browser, which carries the state, can
+ * tell it.
+ */
+export function calendarVerifier(state: string): string {
+	return manageTokenMac(`calendar-oauth:v1:${state}`);
+}
+
+/** Fingerprint of an external account: tells two links of the same one, not whose it is. */
+export function calendarAccountHash(provider: string, accountId: string): string {
+	return manageTokenMac(`calendar-account:v1:${provider}:${accountId}`);
+}
+
 /** A request id for audit rows when the caller has none. */
 export function newRequestId(): string {
 	return randomUUID();

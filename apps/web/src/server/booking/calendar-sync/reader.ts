@@ -4,36 +4,39 @@ import { appointments, calendarBusy, calendarLinks, calendars } from "@apercura/
 import { and, eq, gt, lte, max, sql } from "drizzle-orm";
 import type { Transaction } from "~/server/db-executor";
 import { notify } from "~/server/notifications/notify";
-import { openCalendarSecret } from "~/server/phi";
-import { appOrigin } from "../format";
+import { openCalendarState, sealCalendarState } from "~/server/phi";
 import { practitionerTransaction } from "../locks";
 import { at } from "../sql-time";
+import { accountCalendar } from "./accounts/calendar";
+import { isAccount, linkTokens } from "./accounts/link-tokens";
 import type { ReadWindow } from "./busy-times";
 import { SYNC_LIMITS } from "./config";
 import { CalendarSyncError, type SyncErrorCode } from "./errors";
-import { type CalendarSecret, externalCalendar, type ReadResult, readDeadline } from "./provider";
+import { eventUid } from "./event";
+import { type CalendarLink, openSecret } from "./link-secret";
+import { type ExternalCalendar, externalCalendar, type ReadResult, readDeadline } from "./provider";
 
 const DAY_MS = 86_400_000;
 
-export type CalendarLink = typeof calendarLinks.$inferSelect;
-
-/** UID of an appointment's event, the same as in the private feed and in the emails. */
-export function eventUid(appointmentId: string): string {
-	return `${appointmentId}@${new URL(appOrigin()).host}`;
-}
-
-export async function openSecret(db: Database, link: CalendarLink): Promise<CalendarSecret> {
-	const text = await openCalendarSecret(db, link.organizationId, link.id, link.secretEnc);
-	return JSON.parse(text) as CalendarSecret;
+/** The external calendar of a link, with what it takes to reach it. */
+export async function linkedCalendar(
+	db: Database,
+	link: CalendarLink,
+	nowMs: number,
+): Promise<ExternalCalendar> {
+	const secret = await openSecret(db, link);
+	return isAccount(secret)
+		? accountCalendar(secret, linkTokens(db, link, secret, nowMs))
+		: externalCalendar(secret);
 }
 
 /** Reads a calendar over the practitioner's booking horizon. */
 export async function readExternal(
 	db: Database,
 	calendar: { id: string; practitionerId: number },
-	secret: CalendarSecret,
+	external: ExternalCalendar,
 	nowMs: number,
-	known: { changeTag: string | null; windowUntil: Date | null } | null,
+	known: { changeTag: string | null; windowUntil: Date | null; state: string | null } | null,
 ): Promise<{ result: ReadResult; window: ReadWindow }> {
 	const [[zone], [longest]] = await Promise.all([
 		db
@@ -52,10 +55,12 @@ export async function readExternal(
 		untilMs: horizonMs + SYNC_LIMITS.marginDays * DAY_MS,
 		timeZone: zone?.timeZone ?? "UTC",
 	};
-	const result = await externalCalendar(secret).read({
+	const result = await external.read({
 		window,
 		// An unchanged calendar still has to be read again when its known part gets too short.
 		knownTag: (known?.windowUntil?.getTime() ?? 0) >= horizonMs ? (known?.changeTag ?? null) : null,
+		horizonMs,
+		knownState: known?.state ?? null,
 		ownEvents: () => ownEvents(db, calendar.practitionerId, nowMs),
 		deadlineMs: readDeadline(),
 	});
@@ -85,8 +90,8 @@ export function readState(result: ReadResult, window: ReadWindow, nowMs: number)
 		...(result
 			? {
 					changeTag: result.tag,
-					windowUntil: new Date(window.untilMs),
-					unreadEvents: result.busy.unread,
+					windowUntil: new Date(result.untilMs ?? window.untilMs),
+					...(result.busy ? { unreadEvents: result.busy.unread } : {}),
 				}
 			: {}),
 		nextSyncAt: new Date(nowMs + SYNC_LIMITS.intervalMs),
@@ -106,7 +111,7 @@ export async function storeBusy(
 	link: { id: string; practitionerId: number },
 	result: ReadResult,
 ) {
-	if (!result) return;
+	if (!result?.busy) return;
 	await tx.delete(calendarBusy).where(eq(calendarBusy.linkId, link.id));
 	const rows = result.busy.ranges.map((range) => ({
 		linkId: link.id,
@@ -126,7 +131,10 @@ async function claim(db: Database, nowMs: number, linkId?: string): Promise<Cale
 	const [claimed] = await db.execute<{ id: string }>(sql`
 		with due as (
 			select id from care.calendar_links
-			where next_sync_at <= ${at(nowMs)} and (lease_until is null or lease_until < ${at(nowMs)})
+			where next_sync_at <= ${at(nowMs)}
+				-- Nothing to ask until the person gives the access again.
+				and last_error is distinct from 'SYNC_RECONNECT'
+				and (lease_until is null or lease_until < ${at(nowMs)})
 				${only}
 			order by next_sync_at
 			limit 1
@@ -145,6 +153,16 @@ async function claim(db: Database, nowMs: number, linkId?: string): Promise<Cale
 	return link ?? null;
 }
 
+/** One that cannot be read any more only costs a full reading. */
+async function knownState(db: Database, link: CalendarLink): Promise<string | null> {
+	if (!link.syncStateEnc) return null;
+	try {
+		return await openCalendarState(db, link.organizationId, link.id, link.syncStateEnc);
+	} catch {
+		return null;
+	}
+}
+
 async function syncLink(db: Database, link: CalendarLink, nowMs: number): Promise<boolean> {
 	// Unlinked, or set up again, while its calendar was being read: the result is dropped.
 	const mine = and(
@@ -155,21 +173,25 @@ async function syncLink(db: Database, link: CalendarLink, nowMs: number): Promis
 		const { result, window } = await readExternal(
 			db,
 			{ id: link.calendarId, practitionerId: link.practitionerId },
-			await openSecret(db, link),
+			await linkedCalendar(db, link, nowMs),
 			nowMs,
-			link,
+			{ ...link, state: await knownState(db, link) },
 		);
+		const syncStateEnc =
+			result?.state === undefined
+				? undefined
+				: await sealCalendarState(db, link.organizationId, link.id, result.state);
 		await practitionerTransaction(db, link.practitionerId, async (tx) => {
 			const [kept] = await tx
 				.update(calendarLinks)
-				.set(readState(result, window, nowMs))
+				.set({ ...readState(result, window, nowMs), ...(syncStateEnc ? { syncStateEnc } : {}) })
 				.where(mine)
 				.returning({ id: calendarLinks.id });
 			if (kept) await storeBusy(tx, link, result);
 		});
 		return true;
 	} catch (error) {
-		await recordFailure(db, link, mine, syncErrorCode(error), nowMs);
+		await recordFailure(db, link, mine, syncErrorCode(error), retryAfterMs(error), nowMs);
 		return false;
 	}
 }
@@ -182,6 +204,10 @@ export function syncErrorCode(error: unknown): SyncErrorCode {
 	return "SYNC_UNREACHABLE";
 }
 
+/** How long the server asked to be left alone. */
+export const retryAfterMs = (error: unknown): number =>
+	error instanceof CalendarSyncError ? error.retryAfterMs : 0;
+
 /**
  * The busy times already known keep blocking until they end. After a day of failures the
  * practitioner is told, once until the calendar answers again.
@@ -191,12 +217,16 @@ async function recordFailure(
 	link: CalendarLink,
 	mine: ReturnType<typeof and>,
 	code: SyncErrorCode,
+	askedDelayMs: number,
 	nowMs: number,
 ) {
 	const { backoffMs, notifyAfterMs } = SYNC_LIMITS;
 	const since = link.failingSince ?? new Date(nowMs);
 	const tell = link.failureNotifiedAt === null && nowMs - since.getTime() >= notifyAfterMs;
-	const delayMs = backoffMs[Math.min(link.failures, backoffMs.length - 1)] ?? notifyAfterMs;
+	const delayMs = Math.max(
+		backoffMs[Math.min(link.failures, backoffMs.length - 1)] ?? notifyAfterMs,
+		askedDelayMs,
+	);
 	await db.transaction(async (tx) => {
 		const [kept] = await tx
 			.update(calendarLinks)

@@ -15,48 +15,63 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { inferRouterOutputs } from "@trpc/server";
 import { useFormatter, useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
+import type { AccountProvider } from "~/server/booking/calendar-sync/accounts/config";
 import { useTRPC } from "~/trpc/client";
 import type { AppRouter } from "~/trpc/routers/_app";
 import { ActionStatus, errorCode } from "../agenda-shared";
+import {
+	AccountForm,
+	type AccountReturn,
+	ConnectAgain,
+	isAccountProvider,
+} from "./calendar-account-settings";
 import type { CalendarEditorProps } from "./settings-shared";
+import { useSyncError } from "./use-sync-error";
 
 type Sync = inferRouterOutputs<AppRouter>["calendarSync"];
 type LinkStatus = NonNullable<Sync["status"]>;
 type RemoteCalendar = Sync["remoteCalendars"][number];
 type Result = { tone: "success" | "error"; text: string } | null;
 
-const ERRORS = [
-	"SYNC_ADDRESS_REFUSED",
-	"SYNC_UNREACHABLE",
-	"SYNC_AUTH_FAILED",
-	"SYNC_NOT_A_CALENDAR",
-	"SYNC_TOO_LARGE",
-	"RATE_LIMITED",
-] as const;
-
-/** What went wrong with the external calendar, in words. */
-function useSyncError() {
-	const t = useTranslations("Agenda.settings.sync.errors");
-	const tCommon = useTranslations("Agenda.common");
-	return (error: unknown) => {
-		const raw = errorCode(error);
-		// The limit every change shares answers with another code than this feature's own.
-		if (raw === "TOO_MANY_REQUESTS") return t("RATE_LIMITED");
-		const code = ERRORS.find((known) => known === raw);
-		return code ? t(code) : tCommon("failed");
-	};
-}
-
 /**
  * The practitioner's own calendar behind a place's one: link it, see how its last reading went,
  * choose what is read and written, remove it. Its address and password only ever go to the server.
  */
-export function CalendarSyncSettings({ organizationId, calendar, onChanged }: CalendarEditorProps) {
+export function CalendarSyncSettings({
+	organizationId,
+	calendar,
+	onChanged,
+	providers,
+	accountReturn,
+}: CalendarEditorProps & {
+	/** Accounts this server can connect to, next to the two kinds that need nothing. */
+	providers: readonly AccountProvider[];
+	/** Set when the page is opened by the return from one of them. */
+	accountReturn: AccountReturn | null;
+}) {
 	const t = useTranslations("Agenda.settings.sync");
+	const tAccount = useTranslations("Agenda.settings.syncAccount");
 	const tCommon = useTranslations("Agenda.common");
 	const trpc = useTRPC();
 	const queryClient = useQueryClient();
-	const [result, setResult] = useState<Result>(null);
+	const outcome =
+		accountReturn && [null, calendar.id].includes(accountReturn.calendarId)
+			? accountReturn.outcome
+			: null;
+	const [result, setResult] = useState<Result>(
+		outcome && {
+			tone: outcome === "linked" || outcome === "read_only" ? "success" : "error",
+			text: tAccount(`outcomes.${outcome}`),
+		},
+	);
+	// Said once: not again when the page is reloaded or shared.
+	useEffect(() => {
+		const url = new URL(window.location.href);
+		if (!url.searchParams.has("account")) return;
+		url.searchParams.delete("account");
+		url.searchParams.delete("calendar");
+		window.history.replaceState(null, "", url);
+	}, []);
 	const target = { organizationId, calendarId: calendar.id };
 	const status = useQuery(trpc.calendarSync.status.queryOptions(target));
 	const changed = async (next: Result) => {
@@ -83,6 +98,7 @@ export function CalendarSyncSettings({ organizationId, calendar, onChanged }: Ca
 			) : (
 				<LinkForm
 					target={target}
+					providers={providers}
 					onLinked={() => changed({ tone: "success", text: t("linked") })}
 				/>
 			)}
@@ -91,13 +107,22 @@ export function CalendarSyncSettings({ organizationId, calendar, onChanged }: Ca
 	);
 }
 
-interface Target {
+export interface CalendarTarget {
 	organizationId: string;
 	calendarId: string;
 }
 
-function LinkForm({ target, onLinked }: { target: Target; onLinked: () => Promise<void> }) {
+function LinkForm({
+	target,
+	providers,
+	onLinked,
+}: {
+	target: CalendarTarget;
+	providers: readonly AccountProvider[];
+	onLinked: () => Promise<void>;
+}) {
 	const t = useTranslations("Agenda.settings.sync");
+	const tAccount = useTranslations("Agenda.settings.syncAccount");
 	const trpc = useTRPC();
 	const messageOf = useSyncError();
 	const [kind, setKind] = useState("ics");
@@ -156,8 +181,9 @@ function LinkForm({ target, onLinked }: { target: Target; onLinked: () => Promis
 	const addressProblem = problemOf("address", address);
 	const passwordProblem = problemOf("password", password);
 
+	// The choice stays in place whatever follows it, so that the keyboard does not lose it.
 	return (
-		<Form onSubmit={onSubmit} className="flex flex-col gap-5" validationBehavior="aria">
+		<div className="flex flex-col gap-5">
 			<RadioGroup
 				label={t("kind")}
 				value={kind}
@@ -167,70 +193,89 @@ function LinkForm({ target, onLinked }: { target: Target; onLinked: () => Promis
 					reset();
 				}}
 			>
-				<Radio value="ics">{t("kindIcs")}</Radio>
-				<Radio value="caldav">{t("kindCaldav")}</Radio>
+				{[
+					...providers.map((provider) => (
+						<Radio key={provider} value={provider}>
+							{tAccount(`kinds.${provider}`)}
+						</Radio>
+					)),
+					<Radio key="ics" value="ics">
+						{t("kindIcs")}
+					</Radio>,
+					<Radio key="caldav" value="caldav">
+						{t("kindCaldav")}
+					</Radio>,
+				]}
 			</RadioGroup>
-			<TextField
-				ref={addressField}
-				label={kind === "ics" ? t("address") : t("server")}
-				description={kind === "ics" ? t("addressHint") : t("serverHint")}
-				value={address}
-				onChange={setAddress}
-				inputMode="url"
-				autoComplete="off"
-				maxLength={2000}
-				isRequired
-				isInvalid={addressProblem !== undefined}
-				errorMessage={addressProblem}
-			/>
-			{kind === "caldav" ? (
-				<div className="grid gap-4 sm:grid-cols-2">
+			{isAccountProvider(kind) ? (
+				<AccountForm key={kind} target={target} provider={kind} />
+			) : (
+				<Form onSubmit={onSubmit} className="flex flex-col gap-5" validationBehavior="aria">
 					<TextField
-						label={t("username")}
-						value={username}
-						onChange={setUsername}
+						ref={addressField}
+						label={kind === "ics" ? t("address") : t("server")}
+						description={kind === "ics" ? t("addressHint") : t("serverHint")}
+						value={address}
+						onChange={setAddress}
+						inputMode="url"
 						autoComplete="off"
-						maxLength={320}
+						maxLength={2000}
 						isRequired
-						isInvalid={missing(username)}
-						errorMessage={t("required")}
+						isInvalid={addressProblem !== undefined}
+						errorMessage={addressProblem}
 					/>
-					<TextField
-						ref={passwordField}
-						label={t("password")}
-						description={t("passwordHint")}
-						type="password"
-						value={password}
-						onChange={setPassword}
-						autoComplete="new-password"
-						maxLength={500}
-						isRequired
-						isInvalid={passwordProblem !== undefined}
-						errorMessage={passwordProblem}
-					/>
-				</div>
-			) : null}
-			{elsewhere ? (
-				<Notice tone="info">
-					<p className="pb-2 [overflow-wrap:anywhere]">{t("elsewhere", { address: elsewhere })}</p>
-					<Button
-						intent="ink"
-						isPending={caldav.isPending}
-						onPress={() => {
-							setAddress(elsewhere);
-							linkAccount(elsewhere);
-						}}
-					>
-						{t("useElsewhere")}
-					</Button>
-				</Notice>
-			) : null}
-			<div>
-				<Button type="submit" intent="ink" isPending={ics.isPending || caldav.isPending}>
-					{t("link")}
-				</Button>
-			</div>
-		</Form>
+					{kind === "caldav" ? (
+						<div className="grid gap-4 sm:grid-cols-2">
+							<TextField
+								label={t("username")}
+								value={username}
+								onChange={setUsername}
+								autoComplete="off"
+								maxLength={320}
+								isRequired
+								isInvalid={missing(username)}
+								errorMessage={t("required")}
+							/>
+							<TextField
+								ref={passwordField}
+								label={t("password")}
+								description={t("passwordHint")}
+								type="password"
+								value={password}
+								onChange={setPassword}
+								autoComplete="new-password"
+								maxLength={500}
+								isRequired
+								isInvalid={passwordProblem !== undefined}
+								errorMessage={passwordProblem}
+							/>
+						</div>
+					) : null}
+					{elsewhere ? (
+						<Notice tone="info">
+							<p className="pb-2 [overflow-wrap:anywhere]">
+								{t("elsewhere", { address: elsewhere })}
+							</p>
+							<Button
+								intent="ink"
+								isPending={caldav.isPending}
+								onPress={() => {
+									setAddress(elsewhere);
+									linkAccount(elsewhere);
+								}}
+							>
+								{t("useElsewhere")}
+							</Button>
+						</Notice>
+					) : null}
+					<div>
+						<Button type="submit" intent="ink" isPending={ics.isPending || caldav.isPending}>
+							{t("link")}
+						</Button>
+					</div>
+				</Form>
+			)}
+		</div>
 	);
 }
 
@@ -240,17 +285,20 @@ function LinkedCalendar({
 	link,
 	onResult,
 }: {
-	target: Target;
+	target: CalendarTarget;
 	link: LinkStatus;
 	onResult: (result: Result) => Promise<void>;
 }) {
 	const t = useTranslations("Agenda.settings.sync");
+	const tAccount = useTranslations("Agenda.settings.syncAccount");
 	const trpc = useTRPC();
 	const format = useFormatter();
-	const messageOf = useSyncError();
+	const account = isAccountProvider(link.provider) ? link.provider : null;
+	const messageOf = useSyncError({ account: account !== null });
+	const over = link.failure?.code === "SYNC_RECONNECT";
 	const refresh = useMutation(trpc.calendarSync.refresh.mutationOptions());
 	const remove = useMutation(trpc.calendarSync.unlink.mutationOptions());
-	const [choosing, setChoosing] = useState(link.calendarsRead === 0);
+	const [choosing, setChoosing] = useState(link.calendarsRead === 0 && !over);
 	const dateTime = (date: Date) => format.dateTime(date, { dateStyle: "long", timeStyle: "short" });
 	const onError = (error: unknown) => void onResult({ tone: "error", text: messageOf(error) });
 
@@ -258,18 +306,28 @@ function LinkedCalendar({
 		<div className="flex flex-col gap-5">
 			<div className="flex flex-col gap-1 text-body text-ink">
 				<p>
-					{link.provider === "ics"
-						? t("linkedIcs")
-						: t("linkedCaldav", { count: link.calendarsRead })}
+					{account
+						? tAccount(`linked.${account}`, { count: link.calendarsRead })
+						: link.provider === "ics"
+							? t("linkedIcs")
+							: t("linkedCaldav", { count: link.calendarsRead })}
 				</p>
 				{link.lastSyncedAt ? (
 					<p>{t("lastRead", { date: dateTime(link.lastSyncedAt), count: link.busyTimes })}</p>
 				) : null}
 			</div>
 			{link.failure ? (
-				<Notice tone="error" title={t(`errors.${link.failure.code}`)}>
+				<Notice tone="error" title={messageOf({ message: link.failure.code })}>
 					{t("failing", { date: dateTime(link.failure.since) })}
 				</Notice>
+			) : null}
+			{account && over ? (
+				<ConnectAgain
+					target={target}
+					provider={account}
+					withWriting={link.canWrite}
+					label={tAccount("connectAgain")}
+				/>
 			) : null}
 			{link.unreadEvents > 0 ? (
 				<Notice tone="info">{t("unread", { count: link.unreadEvents })}</Notice>
@@ -288,24 +346,26 @@ function LinkedCalendar({
 				/>
 			) : null}
 			<div className="flex flex-wrap gap-3">
-				<Button
-					intent="ink"
-					isPending={refresh.isPending}
-					onPress={() =>
-						refresh.mutate(target, {
-							onSuccess: ({ failed }) =>
-								void onResult(
-									failed
-										? { tone: "error", text: t("notRefreshed") }
-										: { tone: "success", text: t("refreshed") },
-								),
-							onError,
-						})
-					}
-				>
-					{t("refresh")}
-				</Button>
-				{link.provider === "caldav" && !choosing ? (
+				{over ? null : (
+					<Button
+						intent="ink"
+						isPending={refresh.isPending}
+						onPress={() =>
+							refresh.mutate(target, {
+								onSuccess: ({ failed }) =>
+									void onResult(
+										failed
+											? { tone: "error", text: t("notRefreshed") }
+											: { tone: "success", text: t("refreshed") },
+									),
+								onError,
+							})
+						}
+					>
+						{t("refresh")}
+					</Button>
+				)}
+				{link.provider !== "ics" && !choosing && !over ? (
 					<Button intent="ink" onPress={() => setChoosing(true)}>
 						{t("choose")}
 					</Button>
@@ -315,7 +375,11 @@ function LinkedCalendar({
 					isPending={remove.isPending}
 					onPress={() =>
 						remove.mutate(target, {
-							onSuccess: () => void onResult({ tone: "success", text: t("removed") }),
+							onSuccess: () =>
+								void onResult({
+									tone: "success",
+									text: account ? tAccount(`removed.${account}`) : t("removed"),
+								}),
 							onError,
 						})
 					}
@@ -323,13 +387,15 @@ function LinkedCalendar({
 					{t("remove")}
 				</Button>
 			</div>
-			<p className="max-w-[65ch] text-meta text-ink-muted">{t("removeHint")}</p>
+			<p className="max-w-[65ch] text-meta text-ink-muted">
+				{account ? tAccount(`removeHint.${account}`) : t("removeHint")}
+			</p>
 		</div>
 	);
 }
 
 interface ChoiceProps {
-	target: Target;
+	target: CalendarTarget;
 	link: LinkStatus;
 	onSaved: () => void;
 }
@@ -339,7 +405,7 @@ function CalendarChoice(props: ChoiceProps) {
 	const t = useTranslations("Agenda.settings.sync");
 	const tCommon = useTranslations("Agenda.common");
 	const trpc = useTRPC();
-	const messageOf = useSyncError();
+	const messageOf = useSyncError({ account: isAccountProvider(props.link.provider) });
 	const calendars = useQuery(
 		trpc.calendarSync.remoteCalendars.queryOptions(props.target, {
 			retry: false,
@@ -370,8 +436,10 @@ function ChoiceForm({
 	calendars,
 }: ChoiceProps & { calendars: readonly RemoteCalendar[] }) {
 	const t = useTranslations("Agenda.settings.sync");
+	const tAccount = useTranslations("Agenda.settings.syncAccount");
 	const trpc = useTRPC();
-	const messageOf = useSyncError();
+	const account = isAccountProvider(link.provider) ? link.provider : null;
+	const messageOf = useSyncError({ account: account !== null });
 	const legend = useId();
 	const [read, setRead] = useState(
 		() => new Set(calendars.filter((item) => item.read).map((item) => item.id)),
@@ -381,6 +449,9 @@ function ChoiceForm({
 	);
 	const [withReason, setWithReason] = useState(link.writes.withReason);
 	const choose = useMutation(trpc.calendarSync.choose.mutationOptions());
+
+	const readable = calendars.filter((item) => item.readable);
+	const writable = calendars.filter((item) => item.writable);
 
 	const onSubmit = (event: FormEvent) => {
 		event.preventDefault();
@@ -401,7 +472,7 @@ function ChoiceForm({
 				<legend id={legend} className="pb-1 font-semibold text-body text-ink">
 					{t("toRead")}
 				</legend>
-				{calendars.map((item) => (
+				{readable.map((item) => (
 					<Checkbox
 						key={item.id}
 						isSelected={read.has(item.id)}
@@ -418,25 +489,37 @@ function ChoiceForm({
 					</Checkbox>
 				))}
 			</fieldset>
-			<RadioGroup
-				label={t("toWrite")}
-				description={t("toWriteHint")}
-				value={writeTo}
-				onChange={setWriteTo}
-			>
-				{[
-					<Radio key={NOWHERE} value={NOWHERE}>
-						{t("writeNowhere")}
-					</Radio>,
-					...calendars
-						.filter((item) => item.writable)
-						.map((item) => (
+			{account && !link.canWrite ? (
+				<div className="flex flex-col gap-3">
+					<p className="max-w-[65ch] text-body text-ink">
+						{tAccount("notAllowed")} {tAccount(`writes.${account}`)}
+					</p>
+					<ConnectAgain
+						target={target}
+						provider={account}
+						withWriting
+						label={tAccount(`allowWriting.${account}`)}
+					/>
+				</div>
+			) : (
+				<RadioGroup
+					label={t("toWrite")}
+					description={account ? tAccount("toWriteHint") : t("toWriteHint")}
+					value={writeTo}
+					onChange={setWriteTo}
+				>
+					{[
+						<Radio key={NOWHERE} value={NOWHERE}>
+							{t("writeNowhere")}
+						</Radio>,
+						...writable.map((item) => (
 							<Radio key={item.id} value={item.id}>
 								{item.name}
 							</Radio>
 						)),
-				]}
-			</RadioGroup>
+					]}
+				</RadioGroup>
+			)}
 			{writeTo === NOWHERE ? null : (
 				<div className="flex flex-col gap-1">
 					<Switch isSelected={withReason} onChange={setWithReason}>

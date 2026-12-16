@@ -1,7 +1,9 @@
+import type { AccountSecret } from "./accounts/calendar";
 import { type BusyTimes, busyTimes, type ReadWindow } from "./busy-times";
 import { caldavCalendar } from "./caldav";
 import { SYNC_LIMITS } from "./config";
 import { CalendarSyncError } from "./errors";
+import type { AppointmentEvent } from "./event";
 import { safeRequest } from "./safe-request";
 
 /** What a link keeps encrypted: everything needed to reach the external calendar. */
@@ -16,33 +18,47 @@ export type CalendarSecret =
 			read: string[];
 			/** Address of the calendar the appointments are written to. */
 			write: string | null;
-	  };
+	  }
+	| AccountSecret;
 
 export interface ReadRequest {
 	window: ReadWindow;
 	/** Tag of the last read, when it may still be trusted. */
 	knownTag: string | null;
+	/** Instant up to which the practice takes bookings: what is known must reach at least there. */
+	horizonMs: number;
+	/** What the last incremental reading asked to remember ({@link ReadResult.state}). */
+	knownState: string | null;
 	/** UIDs of the events that are the practice's own appointments, asked once the events are read. */
 	ownEvents: () => Promise<ReadonlySet<string>>;
 	deadlineMs: number;
 }
 
 /** `null`: nothing changed since `knownTag`. */
-export type ReadResult = { tag: string | null; busy: BusyTimes } | null;
+export type ReadResult = {
+	tag: string | null;
+	/** Null when the busy times already known still hold. */
+	busy: BusyTimes | null;
+	/** For the next reading, when this one is incremental. */
+	state?: string;
+	/** End of what is known, when it is not the end of the window. */
+	untilMs?: number;
+} | null;
 
 /**
- * One external calendar, whatever protocol is behind it. Calendars that need OAuth (Google,
- * Microsoft) would be two more implementations; everything else only knows this interface.
+ * One external calendar, whatever protocol is behind it: an iCalendar file, CalDAV, or a Google or
+ * Microsoft account (`accounts/calendar.ts`). Everything else only knows this interface.
  */
 export interface ExternalCalendar {
 	read: (request: ReadRequest) => Promise<ReadResult>;
 	/** Creates or replaces the event of an appointment; null when nothing may be written. */
-	put: ((appointmentId: string, ics: string) => Promise<void>) | null;
+	put: ((event: AppointmentEvent) => Promise<void>) | null;
 	/** Deletes it; one already gone is a success. */
 	remove: ((appointmentId: string) => Promise<void>) | null;
 }
 
-export function externalCalendar(secret: CalendarSecret): ExternalCalendar {
+/** A calendar reached with what the practitioner typed: no token to look after. */
+export function externalCalendar(secret: Exclude<CalendarSecret, AccountSecret>): ExternalCalendar {
 	return secret.provider === "ics" ? icsCalendar(secret.url) : caldavCalendar(secret);
 }
 

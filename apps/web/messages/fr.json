@@ -5523,7 +5523,60 @@
 					"SYNC_AUTH_FAILED": "Le serveur a refusé l’accès. Vérifiez l’adresse, le nom d’utilisateur et le mot de passe d’application.",
 					"SYNC_NOT_A_CALENDAR": "Aucun agenda n’a été trouvé à cette adresse.",
 					"SYNC_TOO_LARGE": "Cet agenda est trop volumineux pour être lu.",
+					"SYNC_RECONNECT": "L’accès à votre compte a pris fin. Reconnectez-le pour continuer.",
 					"RATE_LIMITED": "Trop d’essais à la suite. Réessayez dans quelques minutes."
+				}
+			},
+			"syncAccount": {
+				"kinds": {
+					"google": "Un compte Google",
+					"microsoft": "Un compte Microsoft : Outlook.com ou Microsoft 365"
+				},
+				"reads": {
+					"google": "Google vous demandera d’autoriser deux choses : voir vos moments occupés, et voir le nom de vos agendas pour que vous choisissiez ceux qui comptent. Les titres de vos événements ne sont jamais envoyés ici. Votre façon de vous connecter à Apercura ne change pas.",
+					"microsoft": "Microsoft vous demandera d’autoriser la lecture de vos événements. Il envoie leur titre avec leurs horaires : seuls les horaires sont gardés, le reste est aussitôt effacé. Votre façon de vous connecter à Apercura ne change pas."
+				},
+				"withWriting": "Écrire aussi mes rendez-vous dans un agenda séparé",
+				"writes": {
+					"google": "Un agenda créé pour cela est ajouté à votre compte. L’autorisation ne porte que sur lui : vos propres événements ne peuvent être ni lus en détail ni modifiés.",
+					"microsoft": "Un agenda créé pour cela est ajouté à votre compte, et rien n’est jamais écrit ailleurs. Microsoft n’a pas d’autorisation plus étroite : celle qu’il affiche porte sur tous vos agendas."
+				},
+				"continue": {
+					"google": "Continuer avec Google",
+					"microsoft": "Continuer avec Microsoft"
+				},
+				"allowWriting": {
+					"google": "Autoriser l’écriture avec Google",
+					"microsoft": "Autoriser l’écriture avec Microsoft"
+				},
+				"notAllowed": "Vos rendez-vous peuvent aussi être écrits dans votre compte, si vous l’autorisez.",
+				"connectAgain": "Reconnecter",
+				"separateCalendar": "Rendez-vous (Apercura)",
+				"toWriteHint": "Chaque rendez-vous confirmé apparaît sous le titre « Rendez-vous » dans un agenda à part, et suit ses changements et son annulation. Jamais le nom du patient.",
+				"linked": {
+					"google": "{count, plural, =0 {Votre compte Google est relié. Aucun agenda n’est encore lu.} one {Relié à votre compte Google, # agenda lu.} many {Relié à votre compte Google, # d’agendas lus.} other {Relié à votre compte Google, # agendas lus.}}",
+					"microsoft": "{count, plural, =0 {Votre compte Microsoft est relié. Aucun agenda n’est encore lu.} one {Relié à votre compte Microsoft, # agenda lu.} many {Relié à votre compte Microsoft, # d’agendas lus.} other {Relié à votre compte Microsoft, # agendas lus.}}"
+				},
+				"removed": {
+					"google": "Compte retiré : ses moments occupés sont supprimés et l’accès est en train d’être rendu à Google.",
+					"microsoft": "Compte retiré : son accès et ses moments occupés sont supprimés ici. Pour reprendre aussi l’autorisation, retirez Apercura des applications de votre compte Microsoft."
+				},
+				"removeHint": {
+					"google": "Le retirer supprime aussitôt ses moments occupés et rend l’accès à Google. L’agenda séparé reste dans votre compte : supprimez-le là-bas si vous n’en voulez plus.",
+					"microsoft": "Le retirer supprime aussitôt son accès et ses moments occupés ici. L’autorisation reste aussi affichée dans votre compte Microsoft, parmi les applications qui y ont accès, jusqu’à ce que vous l’y retiriez. L’agenda séparé reste également."
+				},
+				"outcomes": {
+					"linked": "Compte relié. Votre agenda principal est lu : choisissez-en d’autres si besoin.",
+					"read_only": "Compte relié. L’écriture n’a pas été autorisée : seuls vos moments occupés sont lus.",
+					"denied": "Vous n’avez pas autorisé l’accès : rien n’a été relié.",
+					"incomplete": "Une des autorisations demandées n’a pas été accordée : rien n’a été relié. Recommencez en les laissant toutes cochées.",
+					"expired": "Cette demande a pris trop de temps, ou a été commencée dans un autre navigateur. Recommencez depuis cette page.",
+					"failed": "Le compte n’a pas pu être relié. Réessayez dans quelques minutes."
+				},
+				"errors": {
+					"SYNC_UNREACHABLE": "Le service ne répond pas correctement. Réessayez plus tard.",
+					"SYNC_AUTH_FAILED": "Le service a refusé l’accès à cet agenda. Retirez le compte, puis reliez-le de nouveau.",
+					"SYNC_NOT_A_CALENDAR": "Un des agendas choisis n’est plus dans ce compte. Choisissez de nouveau les agendas."
 				}
 			},
 			"logLink": "Voir qui a consulté les données des patients",
@@ -7516,6 +7569,10 @@
 			"calendar_sync_failed": {
 				"title": "Votre agenda ne répond plus",
 				"body": "Il n’a pas pu être lu depuis un jour. Les moments occupés déjà connus bloquent toujours les réservations."
+			},
+			"calendar_sync_reconnect": {
+				"title": "Reconnectez votre agenda",
+				"body": "L’accès à votre compte Google ou Microsoft a pris fin. Les moments occupés déjà connus bloquent toujours les réservations."
 			},
 			"locum_contract_proposed": {
 				"title": "Contrat à lire et à signer",

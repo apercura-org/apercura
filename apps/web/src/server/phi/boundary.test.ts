@@ -99,7 +99,7 @@ describe("patient data decryption boundary", () => {
 		expect(offenders).toEqual([]);
 	});
 
-	it("opens platform-key data (claim documents, reports, contact requests, messages, locum contracts) from their services only", () => {
+	it("opens platform-key data (claim documents, reports, contact requests, messages, locum contracts, calendar accesses to revoke) from their services only", () => {
 		const offenders = files.filter((file) => {
 			if (isTest(file) || file.startsWith(PLATFORM)) return false;
 			const text = read(file);
@@ -116,6 +116,8 @@ describe("patient data decryption boundary", () => {
 					"apps/web/src/server/messaging/message-text.ts",
 					"apps/web/src/server/locum/contract-store.ts",
 					"apps/web/src/server/openings/answer-text.ts",
+					// The access to a removed calendar, opened once to be given back to Google.
+					"apps/web/src/server/booking/calendar-sync/accounts/revocations.ts",
 				].includes(file)
 			);
 		});

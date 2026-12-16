@@ -120,6 +120,8 @@ export const NOTIFICATION_KINDS = {
 	locum_message: define({ topic: "locum", params: z.strictObject({ sender: publicName }) }),
 	/** The practitioner's own calendar has not answered for a day. */
 	calendar_sync_failed: define({ topic: "bookings", params: z.strictObject({}) }),
+	/** The access to their Google or Microsoft account is over: they must give it again. */
+	calendar_sync_reconnect: define({ topic: "bookings", params: z.strictObject({}) }),
 	/** To the locum: a contract to read and sign; also a new version of it. */
 	locum_contract_proposed: define({ topic: "locum", params: z.strictObject(replacement) }),
 	/** To the practice: the locum completed their details, so there is a new version to sign. */
