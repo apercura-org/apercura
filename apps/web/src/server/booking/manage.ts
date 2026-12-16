@@ -13,6 +13,7 @@ import {
 	sites,
 } from "@apercura/db/schema";
 import { and, eq, isNull } from "drizzle-orm";
+import { replacedDaysOf, replacementsAt } from "~/server/locum/handover/public-name";
 import { hashOpaqueToken, readAppointmentPatients } from "~/server/phi";
 import { siteAddressLine } from "~/server/queries/site-address";
 import {
@@ -100,6 +101,7 @@ export async function getManaged(rt: BookingRuntime, token: string) {
 	const [place] = await rt.db
 		.select({
 			timeZone: calendars.timeZone,
+			siteId: calendars.siteId,
 			calendarStatus: calendars.status,
 			titleCode: practitioners.titleCode,
 			firstName: practitioners.firstName,
@@ -147,6 +149,7 @@ export async function getManaged(rt: BookingRuntime, token: string) {
 		nowMs,
 		cancellationCutoffMin: cutoffMin,
 	}).ok;
+	const replaced = await replacedDaysOf(rt.db.$client, row.practitionerId, nowMs);
 	return {
 		appointmentId: row.id,
 		status: effectiveStatus(lifecycleEntry(row), nowMs),
@@ -185,6 +188,8 @@ export async function getManaged(rt: BookingRuntime, token: string) {
 		patient: { firstName: patient?.firstName ?? null, lastName: patient?.lastName ?? null },
 		/** An address typed by the practice that the patient has not confirmed yet. */
 		needsConfirmation: row.source === "practice" && row.emailVerifiedAt === null,
+		/** The days someone else receives the patients: said before the appointment moves there. */
+		replacements: place ? replacementsAt(replaced, place.siteId) : [],
 		canCancel,
 		/** Online cancellation and moves close this many minutes before the start. */
 		cancellationCutoffMin: cutoffMin,

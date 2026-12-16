@@ -1,5 +1,6 @@
 import { appointmentTypes, calendars, sites } from "@apercura/db/schema";
 import { and, asc, eq, inArray } from "drizzle-orm";
+import { replacedDaysOf, replacementsAt } from "~/server/locum/handover/public-name";
 import { siteAddressLine } from "~/server/queries/site-address";
 import { findCalendar, findType, slotGrid } from "./availability";
 import { BOOKING_LIMITS, bookingEnabled, inBookingMarket, waitlistEnabled } from "./config";
@@ -79,6 +80,14 @@ export async function bookingOptions(
 			),
 		)
 		.orderBy(asc(appointmentTypes.position));
+	const practitionerIds = [...new Set(rows.map((row) => row.practitionerId))];
+	const replaced = new Map(
+		await Promise.all(
+			practitionerIds.map(
+				async (id) => [id, await replacedDaysOf(rt.db.$client, id, rt.nowMs())] as const,
+			),
+		),
+	);
 	// Home visits: the communes the practitioner visits, which the patient chooses from. A home
 	// visit without any commune cannot be booked, so it is not offered.
 	const communes = new Map(
@@ -95,6 +104,8 @@ export async function bookingOptions(
 			...row,
 			/** Patients may ask to be told when an earlier slot comes free. */
 			waitlist: switchedOn && waitlistEnabled(),
+			/** The days someone else receives the patients: said before they confirm. */
+			replacements: replacementsAt(replaced.get(row.practitionerId) ?? [], row.siteId),
 			types: types
 				.filter((type) => type.calendarId === row.id)
 				.map(({ calendarId: _calendar, serviceAreaCodes, ...type }) => ({

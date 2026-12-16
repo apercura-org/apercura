@@ -1,14 +1,15 @@
 import { Notice } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
+import { getPathname } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { emergencyNumbersText } from "~/lib/emergency-numbers";
-import { type NamedPlace, pageAbsence } from "~/lib/schedule-text";
+import { type NamedPlace, pageAbsence, replacementMessage } from "~/lib/schedule-text";
 import type { ShownAbsence } from "~/server/schedule/read";
 
 /**
  * The absences under way or to come within 30 days, before everything else on the page: their
- * dates, what the owner says of them, and whom to call in an emergency. Plain facts, with no
- * countdown.
+ * dates, who receives the patients meanwhile, what the owner says of them, and whom to call in an
+ * emergency. Plain facts, with no countdown.
  */
 export async function AbsenceNotice({
 	absences,
@@ -32,12 +33,35 @@ export async function AbsenceNotice({
 			<ul className="flex flex-col gap-2">
 				{absences.map((absence) => {
 					const { key, values, place } = pageAbsence(absence, { places, closes, locale });
+					const { replacement } = absence;
+					const replaced = replacement ? replacementMessage(replacement, absence, locale) : null;
+					const locumPage = replacement?.slug
+						? getPathname({
+								href: { pathname: "/praticien/[slug]", params: { slug: replacement.slug } },
+								locale,
+							})
+						: null;
 					return (
 						<li key={absence.id}>
 							<p className="font-semibold">
 								{t(key, values)}
 								{place ? ` (${place})` : null}
 							</p>
+							{replaced ? (
+								<p>
+									{t.rich(replaced.key, {
+										...replaced.values,
+										who: (chunks) =>
+											locumPage ? (
+												<a href={locumPage} className="link">
+													{chunks}
+												</a>
+											) : (
+												chunks
+											),
+									})}
+								</p>
+							) : null}
 							{absence.note ? <p>{absence.note}</p> : null}
 						</li>
 					);

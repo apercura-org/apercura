@@ -97,8 +97,16 @@ export function AddEntryDialog({
 			void refresh();
 			onOpenChange(false);
 		};
-		const failed = (error: unknown) =>
-			setProblem(errorCode(error) === "INVALID_INPUT" ? t("invalid") : tCommon("failed"));
+		const failed = (error: unknown) => {
+			const code = errorCode(error);
+			setProblem(
+				code === "INVALID_INPUT"
+					? t("invalid")
+					: code === "OUTSIDE_ACCESS"
+						? t("outsideAccess")
+						: tCommon("failed"),
+			);
+		};
 		if (kind === "block") {
 			if (endMin === null || endInvalid) {
 				setProblem(t("invalid"));

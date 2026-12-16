@@ -25,6 +25,8 @@ export type BookingErrorCode =
 	| "AREA_REQUIRED"
 	/** A service area code the directory does not hold. */
 	| "UNKNOWN_COMMUNE"
+	/** A locum's temporary access does not reach this day. */
+	| "OUTSIDE_ACCESS"
 	/** Communes around a site that has no position on the map. */
 	| "SITE_NOT_LOCATED";
 
@@ -48,6 +50,7 @@ const TRPC_CODES: Record<BookingErrorCode, TRPCError["code"]> = {
 	OUTSIDE_AREA: "BAD_REQUEST",
 	AREA_REQUIRED: "BAD_REQUEST",
 	UNKNOWN_COMMUNE: "BAD_REQUEST",
+	OUTSIDE_ACCESS: "FORBIDDEN",
 	SITE_NOT_LOCATED: "PRECONDITION_FAILED",
 };
 

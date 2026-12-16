@@ -359,6 +359,7 @@ export async function deleteAccount(
 	}
 	const objects: string[] = [];
 	const practitionerIds: number[] = [];
+	let namedOn: number[] = [];
 	const closed = new Set<string>();
 	await db.transaction(async (tx) => {
 		const [self] = await tx
@@ -435,7 +436,11 @@ export async function deleteAccount(
 			headers: input.headers,
 		});
 		// After the practices: their missions are locked before the person's own profile.
-		await eraseLocumProfile(tx, { userId: input.userId, cause: "account_closed", nowMs });
+		({ practitionerIds: namedOn } = await eraseLocumProfile(tx, {
+			userId: input.userId,
+			cause: "account_closed",
+			nowMs,
+		}));
 		await eraseAuthor(tx, input.userId);
 		// Sessions, sign-in methods, memberships, claims, checks and documents cascade.
 		await tx.delete(user).where(eq(user.id, input.userId));
@@ -447,5 +452,5 @@ export async function deleteAccount(
 		});
 	}
 	for (const key of objects) await storage.delete(key).catch(() => undefined);
-	return { practitionerIds };
+	return { practitionerIds, namedOn };
 }

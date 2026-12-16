@@ -44,6 +44,8 @@ export const GLOBAL_MAINTENANCE = [
 	"matchLocums",
 	"alertLocums",
 	"remindCouncils",
+	// ~/server/locum/handover/access.ts: ends every access that is over.
+	"expireAgendaAccess",
 	"purgeAuditLogs",
 	"purgeClaimDocuments",
 	"drainStorageDeletions",

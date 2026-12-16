@@ -1,5 +1,6 @@
 export * from "./availability";
 export * from "./days";
+export * from "./handover";
 export * from "./professions";
 export * from "./proposals";
 export * from "./rules";

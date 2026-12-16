@@ -280,6 +280,8 @@ export const locumEngagements = locum.table(
 		 * Null until one of them says so; a later change leaves the statements already written alone.
 		 */
 		feesCollectedBy: text(),
+		/** When the locum agreed to have their name printed on the replaced practitioner's page. */
+		nameConsentAt: timestamp({ withTimezone: true }),
 		createdAt: createdAt(),
 		updatedAt: updatedAt(),
 	},

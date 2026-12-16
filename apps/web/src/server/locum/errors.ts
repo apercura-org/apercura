@@ -71,7 +71,20 @@ export type LocumErrorCode =
 	/** The name typed is not the one printed. */
 	| "SIGNER_NAME"
 	/** The second factor was not checked recently enough. */
-	| "MFA_STALE";
+	| "MFA_STALE"
+	/** Handing over (./handover): the locum did not agree to their name being printed. */
+	| "CONSENT_REQUIRED"
+	/** Only half-days, or no day to come, to print as an absence. */
+	| "NO_WHOLE_DAY"
+	/** An absence covers some of the days of the replacement only. */
+	| "ABSENCE_OVERLAP"
+	/** An absence is already printed with another replacement. */
+	| "ABSENCE_TAKEN"
+	| "ABSENCE_LIMIT"
+	/** Online booking is switched off, or the practice has no agenda. */
+	| "AGENDA_OFF"
+	/** The locum is in the practice's team: their own access stands. */
+	| "ALREADY_MEMBER";
 
 const TRPC_CODES: Record<LocumErrorCode, TRPCError["code"]> = {
 	NOT_FOUND: "NOT_FOUND",
@@ -118,6 +131,13 @@ const TRPC_CODES: Record<LocumErrorCode, TRPCError["code"]> = {
 	NOT_THE_SIGNER: "FORBIDDEN",
 	SIGNER_NAME: "BAD_REQUEST",
 	MFA_STALE: "FORBIDDEN",
+	CONSENT_REQUIRED: "PRECONDITION_FAILED",
+	NO_WHOLE_DAY: "PRECONDITION_FAILED",
+	ABSENCE_OVERLAP: "CONFLICT",
+	ABSENCE_TAKEN: "CONFLICT",
+	ABSENCE_LIMIT: "CONFLICT",
+	AGENDA_OFF: "PRECONDITION_FAILED",
+	ALREADY_MEMBER: "CONFLICT",
 };
 
 export class LocumError extends Error {

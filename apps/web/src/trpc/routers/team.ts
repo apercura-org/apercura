@@ -4,6 +4,7 @@ import { z } from "zod";
 import { messagesFor } from "~/i18n/catalogs";
 import { LOCALES } from "~/i18n/locales";
 import { BOOKING_LIMITS } from "~/server/booking/config";
+import { temporaryAccesses } from "~/server/locum/handover/view";
 import { mailErrorSummary } from "~/server/mail/error-summary";
 import { sendInvitationEmail } from "~/server/team/notify";
 import {
@@ -52,9 +53,14 @@ const invitationId = z.object({ invitationId: z.uuid() });
  * A structure's team is managed the same way.
  */
 export const teamRouter = createTRPCRouter({
-	list: memberProcedure({ member: ["update"] }, { of: "any" }).query(({ ctx }) =>
-		listTeam(ctx.db(), ctx.organizationId, (ctx.now ?? Date.now)()),
-	),
+	list: memberProcedure({ member: ["update"] }, { of: "any" }).query(async ({ ctx }) => {
+		const nowMs = (ctx.now ?? Date.now)();
+		return {
+			...(await listTeam(ctx.db(), ctx.organizationId, nowMs)),
+			/** The locums who read the agenda during a replacement: never members. */
+			temporary: await temporaryAccesses(ctx.db(), ctx.organizationId, nowMs),
+		};
+	}),
 
 	invite: memberProcedure({ invitation: ["create"] }, { of: "any" })
 		.input(

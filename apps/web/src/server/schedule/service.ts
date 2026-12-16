@@ -331,7 +331,11 @@ export async function saveAbsence(
 		// The caller expires the pages at once: they show this phase from now on.
 		const values = { ...absence, displayedPhase: phase, updatedAt: new Date(nowMs) };
 		if (id !== null) {
-			await tx.update(practitionerAbsences).set(values).where(eq(practitionerAbsences.id, id));
+			await tx
+				.update(practitionerAbsences)
+				// Theirs from now on, even if a replacement entered it.
+				.set({ ...values, enteredForEngagement: false })
+				.where(eq(practitionerAbsences.id, id));
 			return { id };
 		}
 		if (others.length >= SCHEDULE_LIMITS.absences) throw new ScheduleError("TOO_MANY");

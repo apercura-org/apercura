@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type Permissions, roleCan } from "./access";
+import { membershipCan, type Permissions, roleCan, TEMPORARY_ROLE } from "./access";
 
 const cases: Array<[Permissions, { owner: boolean; practitioner: boolean; assistant: boolean }]> = [
 	[{ agenda: ["read"] }, { owner: true, practitioner: true, assistant: true }],
@@ -42,6 +42,29 @@ describe("organization roles", () => {
 	it("reads comma-separated roles as the union of their permissions", () => {
 		expect(roleCan("assistant,practitioner", { page: ["update"] })).toBe(true);
 		expect(roleCan("assistant, admin", { page: ["update"] })).toBe(false);
+	});
+
+	it("holds a temporary membership to the agenda, whatever its role grants", () => {
+		const scope = { practitionerId: 1, from: new Date(0), until: new Date(1) };
+		for (const role of [TEMPORARY_ROLE, "owner"]) {
+			const temporary = { role, scope };
+			expect(membershipCan(temporary, { agenda: ["read"] })).toBe(true);
+			expect(membershipCan(temporary, { agenda: ["write"] })).toBe(true);
+			for (const permissions of [
+				{ locum: ["read"] },
+				{ page: ["read"] },
+				{ member: ["update"] },
+				{ invitation: ["create"] },
+				{ audit: ["read"] },
+				{ security: ["read"] },
+				{ agenda: ["read"], locum: ["read"] },
+				{},
+			] as Permissions[]) {
+				expect(membershipCan(temporary, permissions), JSON.stringify(permissions)).toBe(false);
+			}
+		}
+		expect(membershipCan({ role: TEMPORARY_ROLE, scope }, { agenda: ["open"] })).toBe(false);
+		expect(membershipCan({ role: "assistant", scope: null }, { locum: ["read"] })).toBe(true);
 	});
 
 	it("never authorizes an empty request", () => {

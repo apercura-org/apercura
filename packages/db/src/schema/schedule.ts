@@ -19,9 +19,11 @@ import {
 	primaryKey,
 	text,
 	timestamp,
+	uuid,
 } from "drizzle-orm/pg-core";
 import { user } from "./auth";
 import { practitioners, sites } from "./directory";
+import { locumEngagements } from "./locum";
 import { directory } from "./schemas";
 
 const createdAt = () => timestamp({ withTimezone: true }).notNull().defaultNow();
@@ -128,6 +130,13 @@ export const practitionerAbsences = directory.table(
 		/** Account that entered it; null once that account is deleted. */
 		createdBy: text().references(() => user.id, { onDelete: "set null" }),
 		/**
+		 * The replacement printed with these dates: who replaces is read from the engagement on every
+		 * rendering (`locum.engagements`), never copied here. Null: nobody named.
+		 */
+		engagementId: uuid().references(() => locumEngagements.id, { onDelete: "set null" }),
+		/** Entered by publishing that replacement: taking it off the page deletes the absence too. */
+		enteredForEngagement: boolean().notNull().default(false),
+		/**
 		 * What the cached pages were last told (`absencePhase`): the `absences` job compares it with
 		 * today's phase, so a page changes once per change of phase, and again if the app was down.
 		 */
@@ -138,6 +147,9 @@ export const practitionerAbsences = directory.table(
 	(table) => [
 		index("practitioner_absences_practitioner_idx").on(table.practitionerId, table.endsOn),
 		index("practitioner_absences_site_idx").on(table.siteId),
+		index("practitioner_absences_engagement_idx")
+			.on(table.engagementId)
+			.where(sql`${table.engagementId} is not null`),
 		check(
 			"practitioner_absences_period_check",
 			sql`${table.endsOn} >= ${table.startsOn} and ${table.endsOn} - ${table.startsOn} < 366`,

@@ -8,6 +8,7 @@ import { siteOrigin } from "~/lib/site-url";
 import { emailLocale } from "../mail/auth-emails";
 import { sendNotice } from "../mail/notices";
 import { type Revalidate, refreshPractitioners } from "../refresh";
+import { expireSchedulePages } from "../schedule/service";
 import { ownersOfPage } from "../structures/links";
 import type { ApprovalResult } from "./service";
 
@@ -41,6 +42,7 @@ async function quietly(task: Promise<unknown>) {
  */
 export async function afterApproval(db: Database, result: ApprovalResult, revalidate?: Revalidate) {
 	await refreshPractitioners(db.$client, [result.practitionerId], revalidate);
+	for (const id of result.namedOn) expireSchedulePages(id, revalidate);
 	const claimant = await userContact(db, result.claimantUserId);
 	if (claimant) {
 		await quietly(

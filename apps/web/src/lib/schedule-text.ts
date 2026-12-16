@@ -75,6 +75,28 @@ export function absenceMessage(
 	};
 }
 
+/**
+ * Who replaces during an absence (`Schedule`): the dates are repeated only when they are not the
+ * absence's own.
+ */
+export function replacementMessage(
+	replacement: { name: string; startsOn: string; endsOn: string; everyDay: boolean },
+	absence: { startsOn: string; endsOn: string },
+	locale: string,
+) {
+	const { name, startsOn, endsOn, everyDay } = replacement;
+	const throughout = everyDay && startsOn === absence.startsOn && endsOn === absence.endsOn;
+	const key = throughout
+		? ("replaced" as const)
+		: startsOn === endsOn
+			? ("replacedDay" as const)
+			: everyDay
+				? ("replacedDates" as const)
+				: ("replacedSome" as const);
+	const { values } = absenceMessage(replacement, locale, false);
+	return { key, values: { name, ...values } };
+}
+
 /** A page's places as an absence names them. */
 export type NamedPlace = { siteId: number; name: string };
 

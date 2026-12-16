@@ -48,6 +48,7 @@ import {
 	sealBytes,
 	verifyOtp,
 } from "../crypto/platform";
+import { endHandover } from "../locum/handover/ending";
 import { eraseLocumProfile } from "../locum/lifecycle";
 import { notify } from "../notifications/notify";
 import { practitionerWhere } from "../practitioner-ref";
@@ -679,6 +680,8 @@ export type ApprovalResult = {
 	isStructure: boolean;
 	/** The account that lost a contest: now frozen, unless the page is a structure's. */
 	supersededUserId: string | null;
+	/** Pages that printed a replacement that went with the account that lost: to expire. */
+	namedOn: number[];
 	via: "psc" | "registry_email" | "review";
 };
 
@@ -740,6 +743,7 @@ async function approveInTx(
 	const viaPsc = summary.psc === "passed";
 
 	let supersededUserId: string | null = null;
+	let namedOn: number[] = [];
 	if (incumbent) {
 		supersededUserId = incumbent.userId;
 		await tx
@@ -755,11 +759,11 @@ async function approveInTx(
 			await freezeAccount(tx, incumbent.userId, now);
 			// They offered replacements under a page that was not theirs. The practice's own missions
 			// stay with the organization, like its bookings.
-			await eraseLocumProfile(tx, {
+			({ practitionerIds: namedOn } = await eraseLocumProfile(tx, {
 				userId: incumbent.userId,
 				cause: "page_transferred",
 				nowMs: now.getTime(),
-			});
+			}));
 			// They agreed to the structures that show this page: its rightful owner answers anew.
 			await deleteStructureLinks(tx, practitioner.id);
 		}
@@ -772,6 +776,9 @@ async function approveInTx(
 		await tx.delete(member).where(eq(member.organizationId, organizationId));
 		await tx.delete(invitation).where(eq(invitation.organizationId, organizationId));
 		await revokeOrganizationFeeds(tx, organizationId);
+		// Nor through a replacement they agreed on: the new owner hands over again if they want to.
+		const ended = await endHandover(tx, { organizationId }, "closed");
+		namedOn.push(...ended.practitionerIds);
 		// Their web site names them as its publisher: it is theirs, not the page's.
 		await tx.delete(practiceSites).where(eq(practiceSites.practitionerId, practitioner.id));
 	} else {
@@ -843,6 +850,7 @@ async function approveInTx(
 		claimantUserId: claim.userId,
 		isStructure,
 		supersededUserId,
+		namedOn,
 		via: decidedBy === null ? (viaPsc ? "psc" : "registry_email") : "review",
 	};
 }

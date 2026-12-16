@@ -39,7 +39,7 @@ export const ACTIVE = ["held", "pending", "confirmed"] as const;
 export async function findCalendar(
 	db: Executor,
 	calendarId: string,
-	scope: { organizationId?: string; openOnly?: boolean } = {},
+	scope: { organizationId?: string; practitionerId?: number; openOnly?: boolean } = {},
 ): Promise<CalendarRow> {
 	const [row] = await db
 		.select()
@@ -48,6 +48,7 @@ export async function findCalendar(
 			and(
 				eq(calendars.id, calendarId),
 				scope.organizationId ? eq(calendars.organizationId, scope.organizationId) : undefined,
+				scope.practitionerId ? eq(calendars.practitionerId, scope.practitionerId) : undefined,
 				scope.openOnly ? eq(calendars.status, "open") : undefined,
 				// Public booking: only in a market that has it (never Austria).
 				scope.openOnly ? inBookingMarket() : undefined,

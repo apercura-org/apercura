@@ -8,7 +8,7 @@
 import type { Database } from "@apercura/db";
 import { TRPCError } from "@trpc/server";
 import { describe, expect, it } from "vitest";
-import type { Permissions } from "~/server/auth/access";
+import { membershipCan, type Permissions, TEMPORARY_ROLE } from "~/server/auth/access";
 import { type Context, createCallerFactory, type ProcedureMeta, type SessionContext } from "./init";
 import { appRouter } from "./routers/_app";
 
@@ -280,6 +280,16 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"locum.contracts.practice.sentToCouncil": LOCUM_ENGAGE,
 	"locum.contracts.practice.keep": LOCUM_ENGAGE,
 
+	"locumHandover.get": MFA,
+	"locumHandover.setNameConsent": MFA,
+	"locumHandover.getForPractice": LOCUM_READ,
+	"locumHandover.appointments": member({ locum: ["read"], agenda: ["read"] }),
+	"locumHandover.publish": member({ locum: ["engage"], page: ["update"] }),
+	"locumHandover.unpublish": member({ locum: ["engage"], page: ["update"] }),
+	"locumHandover.grantAccess": LOCUM_ENGAGE,
+	"locumHandover.revokeAccess": LOCUM_ENGAGE,
+	"locumHandover.saveSheet": LOCUM_WRITE,
+
 	"admin.claims.queue": ADMIN,
 	"admin.claims.detail": ADMIN,
 	"admin.claims.verifyPhone": ADMIN,
@@ -371,6 +381,27 @@ describe("procedure access", () => {
 			Object.entries(procedures).map(([path, procedure]) => [path, procedure._def.meta]),
 		);
 		expect(actual).toEqual(EXPECTED);
+	});
+
+	it("opens the agenda's own procedures, and no other, to a locum's temporary access", () => {
+		// They hold the request to the access's practitioner and dates (`StaffContext.scope`): a
+		// procedure that joins this list must too.
+		const membership = {
+			role: TEMPORARY_ROLE,
+			scope: { practitionerId: 1, from: new Date(0), until: new Date(1) },
+		};
+		const reached = Object.entries(EXPECTED).flatMap(([path, meta]) =>
+			meta.access === "member" && membershipCan(membership, meta.permissions ?? {}) ? [path] : [],
+		);
+		expect(reached).toEqual([
+			"agenda.list",
+			"agenda.calendars",
+			"agenda.create",
+			"agenda.block",
+			"agenda.cancel",
+			"agenda.decide",
+			"agenda.noShow",
+		]);
 	});
 
 	const restricted = Object.entries(EXPECTED).filter(([, meta]) => meta.access !== "public");

@@ -28,17 +28,17 @@ A person can be on both sides, but cannot apply to a practice they belong to. Ap
 same profession and, for doctors, the same specialty: other specialties are listed with the reason
 one cannot apply. The matches, the search for locums and direct proposals follow the same rule.
 
-| Organization permission | What it allows                                                                                                                                    | Roles                          |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| `locum: read`           | missions, their applications, the locums that suit them, engagements, favourites                                                                  | owner, practitioner, assistant |
-| `locum: write`          | write, publish and withdraw missions, decline, keep favourites, prepare contracts and statements, message locums                                  | owner, practitioner, assistant |
-| `locum: engage`         | accept an application, propose a mission to locums, cancel an engagement, send and answer statements, issue fee notes, propose or sign a contract | owner, practitioner            |
+| Organization permission | What it allows                                                                                                                    | Roles                          |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `locum: read`           | missions, their applications, the locums that suit them, engagements, favourites                                                  | owner, practitioner, assistant |
+| `locum: write`          | write, publish and withdraw missions, decline, keep favourites, prepare contracts and statements, message locums, write the notes | owner, practitioner, assistant |
+| `locum: engage`         | publish the locum's name, open and close their access to the agenda                                                               | owner, practitioner            |
 
 ## Tables
 
-Schema `locum` (`packages/db/src/schema/locum.ts`, migrations `0062_locum`, `0065_locum_matching`,
-`0066_locum_statements`, `0067_locum_messages` and `0070_locum_contracts`). Only `apercura_app` has
-access to it.
+Schema `locum` (`packages/db/src/schema/locum.ts` and `locum-handover.ts`, migrations `0062_locum`,
+`0065_locum_matching`, `0066_locum_statements`, `0067_locum_messages`, `0070_locum_contracts` and
+`0071_locum_handover`). Only `apercura_app` has access to it.
 
 | Table                                     | Content                                                                                     |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -59,6 +59,8 @@ access to it.
 | `mission_alerts`                          | who was already told about a mission, and on which terms                                    |
 | `proposals`                               | a mission proposed directly to a locum, with the last moment to answer                      |
 | `favourite_locums`, `favourite_practices` | the private list of each side                                                               |
+| `agenda_access`                           | a locum's temporary access to the replaced practitioner's agenda: its window, who opened it |
+| `handover_sheets`                         | the practice's practical notes for an engagement                                            |
 | `conversations`                           | one per practice and locum, with who closed it and when                                     |
 | `messages`                                | their messages, numbered, each text encrypted                                               |
 | `conversation_reads`                      | how far each person has read                                                                |
@@ -171,6 +173,55 @@ nothing in common with.
 
 Messages are numbered under a lock on their conversation, so two sent at once, or one sent while the
 other side closes, are always in one order.
+
+## Handing over
+
+From a confirmed engagement, `/pro/remplacements/engagements/[id]/passation` gathers what the
+practice hands to the locum (`apps/web/src/server/locum/handover`). Each part is separate, and can be
+taken back.
+
+**The name on the public page.** The locum agrees first, with a switch on their side that is off by
+default. The practice then publishes in one press: each run of consecutive whole days takes the
+absence that already covers it, else enters one. The absences of `/pro/horaires` stay the only
+source of the dates; `practitioner_absences.engagement_id` says which replacement goes with them.
+
+- The name, and the link when the locum's own page is online, are read from the engagement on every
+  rendering, never copied. The page names only the replaced days within the absence.
+- Half-days are not printed: an absence covers whole days, and the practitioner works the other half.
+- An absence that covers only part of the days is refused, for the owner to correct.
+- Online booking stays open on the absences entered here. Before confirming, the patient reads that
+  the locum will receive them; so does one who moves an appointment to such a day.
+- Taking it off the page deletes the absences it entered and gives back the owner's own. When the
+  locum withdraws their consent, or either side cancels, the absence stays and the name goes; the
+  cache tags of the page are expired in the same request.
+- The name is printed on the practitioner's own page and in the booking panel only: not in lists, the
+  practice's web site, the widget or the MCP server.
+
+**Temporary access to the agenda.** A member with `engage` opens the replaced practitioner's agenda
+to the locum, from the first day to the last, with 0 to 7 days more on each side. It needs
+`FEATURE_BOOKING` and an agenda.
+
+- The access is a row of `locum.agenda_access`, **not a member of the organization**: the team, the
+  notifications, the calendar feeds, the transfer of a practice and the other modules read
+  `directory.member` and never meet it. Only the guard does (`findMembership`).
+- The guard compares the window with the server's clock on every request, and checks that the
+  engagement is not cancelled, that the profile is still this person's and that their account is not
+  frozen. The job only deletes what is over.
+- It grants the agenda part of the `assistant` role, the narrowest that runs a day: read the entries,
+  add, block, accept, decline, cancel, mark as missed. Each is limited to the calendars of that
+  practitioner and to the entries that start within the window; the rest is answered as unknown.
+- The agenda's rules apply unchanged: second factor, rate limits, encryption, and the practice's
+  access log, which also holds the grant, its window and its end.
+- The owner sees the open and planned accesses on the team page.
+
+**Appointments already taken** on the replaced days are listed by date, time and reason, without the
+patients. Nothing is sent: the practice opens the day in its agenda and decides.
+
+**Practical notes**: software, way in, opening and closing, alarm, waste, laundry, on-call duty, and
+contacts as a role and a phone number. The locum reads them while the engagement is confirmed, until
+its last day; they are deleted when it is cancelled, and with it. A text that obviously holds a code
+or a password is refused with the reason (`holdsSecret`). The check catches a careless note, not
+someone who means to get around it. Every field says that nothing about a patient belongs there.
 
 ## Notifications
 
@@ -331,6 +382,8 @@ official texts, not legal advice. Add a rule only with its verified source.
   person's engagements that are not over are cancelled, and their profile erased with their
   applications, marked days, matches, proposals and favourites, and their place in the practices'
   lists.
+- What was handed over goes with either: the access to the agenda is closed, the name is off the page
+  and the notes are deleted, at once.
 - **Practice closed**: its missions are withdrawn, the applications and proposals closed, its
   engagements that are not over cancelled, and the favourites on both sides deleted. A transferred
   practice keeps its missions; they are not offered again until its page has an owner with a
@@ -353,9 +406,10 @@ official texts, not legal advice. Add a rule only with its verified source.
   engagement past that date. All of it stays, for both sides: days, contracts, statements and fee
   notes. It ends when neither side asks any more, or when the one that asked leaves.
 - The **account export** holds both sides: profile, marked days, matches, applications, proposals,
-  favourites, engagements, contracts, statements, fee notes and billing details, and the missions of
-  the practices the person owns. The people who applied to those, were asked or are in a practice's
-  list are only counted. So are the messages received: it holds the text of those the person wrote.
+  favourites, engagements with the consent and the access to the agenda, contracts, statements, fee
+  notes and billing details, and the missions and notes of the practices the person owns. The people
+  who applied to those, were asked or are in a practice's list are only counted. So are the messages
+  received: it holds the text of those the person wrote.
 
 ## Not there yet
 

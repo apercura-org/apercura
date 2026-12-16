@@ -838,12 +838,13 @@ variables are read when the containers start; add them to
 Set `FEATURE_LOCUM=true` and recreate the app and the scheduler (`apercura-compose up -d`) to let
 French doctors, dentists, midwives, nurses and physiotherapists with a verified page offer and take
 replacements ([locum.md](./locum.md)). It is off by default and independent of online booking: it
-holds no health data, only the practitioners' own. `LOCUM_RETENTION_MONTHS` (24 by default) sets how
-long a replacement is kept after its last day, and a conversation after its last message. Messages are
-encrypted with `ENCRYPTION_KEYS`: without it, they cannot be sent. The scheduler also matches
-missions with locums every five minutes: without it, "For you" stays empty. Alerts need
-`FEATURE_NOTIFICATIONS` as well. Turning the feature off again hides it at once and deletes nothing:
-the scheduler goes on deleting what reaches the end of its retention.
+holds no health data, only the practitioners' own. With online booking on as well, a practice can
+open its agenda to the locum for the time of the replacement. `LOCUM_RETENTION_MONTHS` (24 by
+default) sets how long a replacement is kept after its last day, and a conversation after its last
+message. Messages are encrypted with `ENCRYPTION_KEYS`: without it, they cannot be sent. The
+scheduler also matches missions with locums every five minutes: without it, "For you" stays empty.
+Alerts need `FEATURE_NOTIFICATIONS` as well. Turning the feature off again hides it at once and
+deletes nothing: the scheduler goes on deleting what reaches the end of its retention.
 
 `FEATURE_LOCUM_CONTRACTS=true` adds written contracts and their electronic signature, and a public
 generator at `/fr/remplacement/contrat`. The contracts' PDFs go to MinIO, encrypted with

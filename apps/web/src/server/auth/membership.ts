@@ -2,12 +2,30 @@ import { FR_FINESS_SCHEME } from "@apercura/core/taxonomy";
 import type { Database } from "@apercura/db";
 import { member, passkey, user } from "@apercura/db/schema";
 import { and, eq, sql } from "drizzle-orm";
+import { activeAgendaAccess } from "../locum/handover/active-access";
+import { type AgendaScope, TEMPORARY_ROLE } from "./access";
+
+export interface Membership {
+	id: string;
+	organizationId: string;
+	role: string;
+	/** The organization is a structure: the owner of an establishment's page. */
+	isStructure: boolean;
+	/** Set on a temporary membership (a locum during a replacement): all it may reach. */
+	scope: AgendaScope | null;
+}
 
 /**
- * The caller's membership in one organization, read from the database (never from the session), and
- * whether that organization is a structure: the owner of an establishment's page.
+ * The caller's membership in one organization at `nowMs`, read from the database (never from the
+ * session): a member of the team, else a locum whose temporary access is open at this instant. The
+ * window is compared here, on every request, whether or not the job deleted what is over.
  */
-export async function findMembership(db: Database, userId: string, organizationId: string) {
+export async function findMembership(
+	db: Database,
+	userId: string,
+	organizationId: string,
+	nowMs: number,
+): Promise<Membership | null> {
 	const [row] = await db
 		.select({
 			id: member.id,
@@ -20,7 +38,18 @@ export async function findMembership(db: Database, userId: string, organizationI
 		.from(member)
 		.where(and(eq(member.userId, userId), eq(member.organizationId, organizationId)))
 		.limit(1);
-	return row ?? null;
+	if (row) return { ...row, scope: null };
+	const [access] = await activeAgendaAccess(db, { userId, organizationId, nowMs });
+	return access
+		? {
+				id: access.engagementIds[0],
+				organizationId,
+				role: TEMPORARY_ROLE,
+				// Replacements are a practitioner's.
+				isStructure: false,
+				scope: { practitionerId: access.practitionerId, from: access.from, until: access.until },
+			}
+		: null;
 }
 
 /** Platform administrator flag, read from the database on every call. */

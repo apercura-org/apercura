@@ -15,7 +15,21 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "next-intl";
 import { useTRPC } from "~/trpc/client";
 
-const KNOWN_PURPOSES = new Set(["agenda_list", "notify", "manage", "ics_feed", "decrypt_volume"]);
+const KNOWN_PURPOSES = new Set([
+	"agenda_list",
+	"notify",
+	"manage",
+	"ics_feed",
+	"decrypt_volume",
+	"locum_access",
+	"locum_access_revoked",
+	"locum_access_cancelled",
+	"locum_access_closed",
+	"locum_access_expired",
+]);
+const KNOWN_ACTIONS = new Set(["decrypt", "alert", "grant_access", "end_access"]);
+/** What was opened or closed is a window, not a number of records. */
+const ACCESS_ACTIONS = new Set(["grant_access", "end_access"]);
 
 /** The practice's access log, newest first, page by page (owners only). */
 export function AccessLog({ organizationId }: { organizationId: string }) {
@@ -47,6 +61,14 @@ export function AccessLog({ organizationId }: { organizationId: string }) {
 	const events = pages.flatMap((page) => page.events);
 	const alert = pages[0]?.latestAlert;
 	const when = (date: Date) => format.dateTime(date, { dateStyle: "medium", timeStyle: "short" });
+	/** The window of a temporary access, from the `from:` and `until:` fields of its event. */
+	const accessWindow = (fields: readonly string[]) => {
+		const at = (name: string) => {
+			const value = fields.find((field) => field.startsWith(`${name}:`))?.slice(name.length + 1);
+			return value ? when(new Date(value)) : "";
+		};
+		return t("accessWindow", { from: at("from"), until: at("until") });
+	};
 	const who = (event: (typeof events)[number]) => {
 		if (event.userId) return event.userName ?? t("actor.unknown");
 		if (event.actor === "patient") return t("actor.patient");
@@ -63,7 +85,11 @@ export function AccessLog({ organizationId }: { organizationId: string }) {
 			{events.length === 0 ? (
 				<p className="text-body text-ink">{t("empty")}</p>
 			) : (
-				<div className="overflow-x-auto">
+				<div
+					className="overflow-x-auto"
+					// biome-ignore lint/a11y/noNoninteractiveTabindex: on a phone the table scrolls sideways, which the keyboard must reach.
+					tabIndex={0}
+				>
 					{/* Names and reasons wrap anywhere, so the log fits beside the navigation. */}
 					<DataTable className="[overflow-wrap:anywhere]">
 						<DataTableHeader>
@@ -88,17 +114,24 @@ export function AccessLog({ organizationId }: { organizationId: string }) {
 										</span>
 									</DataTableCell>
 									<DataTableCell>
-										{event.action === "decrypt" || event.action === "alert"
-											? t(`action.${event.action}`)
+										{KNOWN_ACTIONS.has(event.action)
+											? t(`action.${event.action as "decrypt"}`)
 											: t("action.unknown", { action: event.action })}
 									</DataTableCell>
 									<DataTableCell>
 										{KNOWN_PURPOSES.has(event.purpose)
 											? t(`purpose.${event.purpose as "agenda_list"}`)
 											: t("purpose.unknown", { purpose: event.purpose })}
+										{ACCESS_ACTIONS.has(event.action) ? (
+											<span className="block text-meta text-ink-muted tabular">
+												{accessWindow(event.fields)}
+											</span>
+										) : null}
 									</DataTableCell>
-									<DataTableCell align="end" className="tabular">
-										{event.action === "alert" ? "" : t("records", { count: event.records })}
+									<DataTableCell align="end" className="whitespace-nowrap tabular">
+										{event.action === "alert" || ACCESS_ACTIONS.has(event.action)
+											? ""
+											: t("records", { count: event.records })}
 									</DataTableCell>
 								</DataTableRow>
 							))}
