@@ -27,6 +27,7 @@ export const GLOBAL_MAINTENANCE = [
 	"messagingJob",
 	"proApiJob",
 	"waitlistJob",
+	"newPatientAlertsJob",
 	"calendarSyncJob",
 	"adminAlertsJob",
 	"rateLimitsJob",
@@ -58,6 +59,9 @@ export const GLOBAL_MAINTENANCE = [
 	"tellReachedCaps",
 	"runWaitlist",
 	"sweepWaitlist",
+	// ~/server/new-patient-alerts: reads every statement and every alert.
+	"runNewPatientAlerts",
+	"sweepNewPatientAlerts",
 	"purgeConversations",
 	// ~/server/locum/matching.ts: matches every due mission and profile, and tells everyone due.
 	"matchLocums",

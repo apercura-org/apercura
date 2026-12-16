@@ -41,6 +41,7 @@ export function NewPatientsEditor({
 	const tAgenda = useTranslations("ScheduleEditor.agenda");
 	const tEditor = useTranslations("Editor");
 	const tStatement = useTranslations("Schedule.newPatients");
+	const tAlerts = useTranslations("NewPatientAlerts.pro");
 	const locale = useLocale();
 	const router = useRouter();
 	const trpc = useTRPC();
@@ -94,6 +95,11 @@ export function NewPatientsEditor({
 					{placeName(place)}
 				</h3>
 				{place.name && address ? <p className="text-meta text-ink-muted">{address}</p> : null}
+				{place.asking === null ? null : (
+					<p className="max-w-[60ch] text-meta text-ink-muted">
+						{tAlerts("asking", { count: place.asking })}
+					</p>
+				)}
 			</div>
 			{stated && dates ? (
 				<div className="flex flex-col items-start gap-3">

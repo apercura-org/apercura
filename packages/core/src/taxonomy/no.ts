@@ -168,6 +168,7 @@ export const NO_RESERVED_SEGMENTS = [
 	"sok",
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"om",

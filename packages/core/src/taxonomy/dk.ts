@@ -75,6 +75,7 @@ export const DK_RESERVED_SEGMENTS = [
 	"soeg",
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"om",

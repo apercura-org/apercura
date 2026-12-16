@@ -163,6 +163,8 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	OpeningsPage: ["FR"],
 	// Reminders by text message, with the booking they are about.
 	Sms: ["FR"],
+	// The alerts about new patients, offered on France's pages only (`newPatientAlertsOffered`).
+	NewPatientAlerts: ["FR"],
 	"auth.app.nav.openings": ["FR"],
 	// Messages between professionals: open to the pages claimed in France.
 	Messaging: ["FR"],

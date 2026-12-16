@@ -910,6 +910,14 @@ pages completed: follow [billing.md](./billing.md#setting-it-up-in-stripe). Stri
 `/api/billing/webhook` from the internet. Turning the feature off does not end the subscriptions:
 cancel them in Stripe first, and keep the key set.
 
+## Alerts about new patients
+
+Set `FEATURE_NEW_PATIENT_ALERTS=true` and recreate the app and the scheduler (`apercura-compose up -d`)
+to let a patient in France ask to be told when a practitioner nearby starts to take new patients
+([new-patient-alerts.md](./new-patient-alerts.md)). It is off by default, works without online booking,
+and needs `ENCRYPTION_KEYS`, `BLIND_INDEX_KEY`, `ALTCHA_HMAC_KEY` and a mail server. Turning it off
+stops the messages at once, and the scheduler goes on erasing the addresses in time.
+
 ## Pages managed by their structure
 
 Set `FEATURE_STRUCTURES=true` and recreate the app: the person in charge of a French health centre

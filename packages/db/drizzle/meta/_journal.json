@@ -568,6 +568,13 @@
       "when": 1798062150000,
       "tag": "0080_billing",
       "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1798062210000,
+      "tag": "0081_new_patient_alerts",
+      "breakpoints": true
     }
   ]
 }

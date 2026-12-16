@@ -81,6 +81,7 @@ export const NL_RESERVED_SEGMENTS = [
 	"zoeken",
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"over",

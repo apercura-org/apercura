@@ -228,6 +228,7 @@ const ONE_MARKET: Readonly<Record<string, MarketCountry>> = {
 	"Messaging.": "FR",
 	"ProApi.": "FR",
 	"Billing.": "FR",
+	"NewPatientAlerts.": "FR",
 };
 
 /** Gendered labels may take a `gender` argument the English source does not need. */

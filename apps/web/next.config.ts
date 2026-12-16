@@ -91,8 +91,8 @@ const nextConfig: NextConfig = {
 			{ key: "X-Robots-Tag", value: "noindex, nofollow" },
 		];
 		// The appointment page reads its token from the URL fragment, the page that leaves a waiting
-		// list from the query: no referrer may leave them, they are never indexed and never stored by
-		// a shared cache.
+		// list and the one that manages an alert from the query: no referrer may leave them, they are
+		// never indexed and never stored by a shared cache.
 		const manage = [
 			{ key: "Referrer-Policy", value: "no-referrer" },
 			{ key: "X-Robots-Tag", value: "noindex, nofollow" },
@@ -139,6 +139,7 @@ const nextConfig: NextConfig = {
 			// Last, so they win over the rules above.
 			{ source: `/${anyPrefix}/rdv`, headers: manage },
 			{ source: `/${anyPrefix}/rdv/:path+`, headers: manage },
+			{ source: `/${anyPrefix}/alerte-nouveaux-patients/gerer`, headers: manage },
 		];
 	},
 };

@@ -68,6 +68,7 @@ export const CY_RESERVED_SEGMENTS = [
 	"anazitisi",
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"schetika",

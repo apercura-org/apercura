@@ -239,6 +239,7 @@ export const CZ_RESERVED_SEGMENTS = [
 	"hledat",
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"o-projektu",

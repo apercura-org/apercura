@@ -154,6 +154,7 @@ export const IT_RESERVED_SEGMENTS = [
 	"cerca",
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"chi-siamo",

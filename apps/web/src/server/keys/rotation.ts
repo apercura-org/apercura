@@ -9,6 +9,7 @@ import {
 	locumOpeningAnswers,
 	locumStudentLicences,
 	messagingMessages,
+	newPatientAlertRecipients,
 	practitionerContactRequests,
 	removalRequests,
 	reports,
@@ -18,6 +19,7 @@ import { resealBytes, resealText } from "../crypto/platform";
 import { resealDocument } from "../locum/contract-store";
 import { resealMessage as resealLocumMessage } from "../locum/message-text";
 import { resealMessage } from "../messaging/message-text";
+import { resealAlertEmail } from "../new-patient-alerts/address";
 import { resealAnswer } from "../openings/answer-text";
 import { rewrapDataKeys } from "../phi";
 import type { StorageDriver } from "../storage";
@@ -26,8 +28,8 @@ export interface RotationResult {
 	/** Organization data keys re-wrapped by the active master key, and those left. */
 	dataKeys: { rewrapped: number; remaining: number };
 	/**
-	 * Platform-key texts (reports, removal, contact and API requests, messages of practitioners)
-	 * re-encrypted with the active key.
+	 * Platform-key texts (reports, removal, contact and API requests, messages of practitioners,
+	 * addresses of the alerts about new patients) re-encrypted with the active key.
 	 */
 	texts: number;
 	/** Claim documents, student licences and contracts re-encrypted in the storage (null: none configured). */
@@ -41,8 +43,8 @@ export interface RotationResult {
  * 1. organization data keys are re-wrapped (patient data itself is encrypted
  *    with them and does not change);
  * 2. the platform-key texts of reports, removal requests, contact requests, requests for the API
- *    and messages of practitioners, and the calendar accesses waiting to be given back, are
- *    re-encrypted;
+ *    and messages of practitioners, the addresses of the alerts about new patients and the calendar
+ *    accesses waiting to be given back are re-encrypted;
  * 3. claim documents, student licences and replacement contracts held in object storage are
  *    re-encrypted.
  *
@@ -139,6 +141,29 @@ export async function rotateKeys(
 			.set({ tokenEnc: token })
 			.where(eq(calendarRevocations.id, row.id));
 		texts += 1;
+	}
+
+	// Page by page, as the messages below: the addresses that asked to be told who takes new patients.
+	let after = "00000000-0000-0000-0000-000000000000";
+	for (;;) {
+		const rows = await db
+			.select({ id: newPatientAlertRecipients.id, emailEnc: newPatientAlertRecipients.emailEnc })
+			.from(newPatientAlertRecipients)
+			.where(gt(newPatientAlertRecipients.id, after))
+			.orderBy(asc(newPatientAlertRecipients.id))
+			.limit(500);
+		for (const row of rows) {
+			const email = resealAlertEmail(row.emailEnc, row.id);
+			if (!email) continue;
+			await db
+				.update(newPatientAlertRecipients)
+				.set({ emailEnc: email })
+				.where(eq(newPatientAlertRecipients.id, row.id));
+			texts += 1;
+		}
+		const last = rows.at(-1);
+		if (!last) break;
+		after = last.id;
 	}
 
 	let documents: number | null = null;

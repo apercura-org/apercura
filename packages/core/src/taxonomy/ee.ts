@@ -201,6 +201,7 @@ export const EE_RESERVED_SEGMENTS = [
 	"otsing",
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"projektist",

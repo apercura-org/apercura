@@ -366,6 +366,7 @@ export const SK_RESERVED_SEGMENTS = [
 	"podmienky-pouzivania",
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"open-source",

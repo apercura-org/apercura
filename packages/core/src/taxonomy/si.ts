@@ -93,6 +93,7 @@ export const SI_RESERVED_SEGMENTS = [
 	"iskanje",
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"o-projektu",

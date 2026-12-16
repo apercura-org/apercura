@@ -10,6 +10,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { HomeSearch } from "~/components/home-search";
 import { CountLinks } from "~/components/listing";
+import { NewPatientAlertLink } from "~/components/new-patient-alert-link";
+import { NewPatientAlertSearchLink } from "~/components/new-patient-alert-search-link";
 import {
 	NewPatientsFilterLine,
 	NewPatientsNote,
@@ -393,6 +395,7 @@ async function OutcomeView({
 						<EmptyState
 							title={t("newPatients.emptyTitle")}
 							description={t("newPatients.emptyBody")}
+							action={<NewPatientAlertSearchLink locale={locale} query={query} />}
 						/>
 					</div>
 				);
@@ -536,6 +539,7 @@ async function NoneHere({
 				description={gap ? tGap(gap.id) : undefined}
 				action={around ? undefined : action}
 			/>
+			<NewPatientAlertLink locale={locale} listingSlug={listingSlug} place={outcome.place} />
 			{around && listingSlug && listing && department ? (
 				<section aria-labelledby="around-heading" className={rhythm.group}>
 					<h2 id="around-heading" className={sectionTitle}>

@@ -508,6 +508,7 @@ export const PL_RESERVED_SEGMENTS = [
 	"szukaj",
 	"pro",
 	"rdv",
+	"alerte-nouveaux-patients",
 	"api",
 	"opposition-demarchage",
 	"o-projekcie",

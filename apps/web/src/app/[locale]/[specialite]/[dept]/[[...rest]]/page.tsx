@@ -15,6 +15,7 @@ import {
 	PlaceChoice,
 	PractitionerResults,
 } from "~/components/listing";
+import { NewPatientAlertLink } from "~/components/new-patient-alert-link";
 import { NewPatientsSearchLink } from "~/components/new-patients";
 import { PageFrame, PageSection } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
@@ -404,6 +405,7 @@ export default async function LandingPage({ params }: Props) {
 							listed={publishesNewPatients(country)}
 						/>
 					) : null}
+					<NewPatientAlertLink locale={locale} listingSlug={listingSlug} place={place} />
 					<PractitionerResults
 						locale={locale}
 						listingSlug={listingSlug}

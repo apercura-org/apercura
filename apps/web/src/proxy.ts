@@ -35,6 +35,7 @@ import {
 import { type DutyRouteAnswer, dutyRouteAnswer } from "./server/duty-route";
 import { contractsEnabled, locumEnabled } from "./server/locum/config";
 import { messagingEnabled } from "./server/messaging/config";
+import { newPatientAlertsOffered } from "./server/new-patient-alerts/config";
 import { hiddenNotificationsPage } from "./server/notifications/config";
 import { openingsEnabled } from "./server/openings/config";
 import {
@@ -381,6 +382,9 @@ const STRUCTURE_PAGES = /^\/[^/]+\/pro\/structures(?:\/|$)/;
 /** The page of the paid services: the same path in every locale. */
 const BILLING_PAGE = /^\/[^/]+\/pro\/facturation(?:\/|$)/;
 
+/** The alerts about new patients: the same path in every locale. */
+const NEW_PATIENT_ALERT_PAGES = /^\/[^/]+\/alerte-nouveaux-patients(?:\/|$)/;
+
 /**
  * A page of a module that is switched off (or not offered in the locale's market), or the guide
  * that explains one (`isSwitchedOffGuide`): its address is that of a page that does not exist, a
@@ -394,6 +398,7 @@ function switchedOffPage(request: NextRequest): NextResponse | null {
 	const contract = LOCUM_CONTRACT_PAGE.test(pathname) || CONTRACT_GENERATOR_PAGES.has(pathname);
 	const off =
 		MODULES_COPIES.test(pathname) ||
+		(NEW_PATIENT_ALERT_PAGES.test(pathname) && !newPatientAlertsOffered(locale)) ||
 		(contract ? !contractsEnabled() : LOCUM_PAGES.test(pathname) && !locumEnabled()) ||
 		((OPENING_PAGES.test(pathname) || PUBLIC_OPENINGS_PAGES.has(pathname)) && !openingsEnabled()) ||
 		(MESSAGING_PAGES.test(pathname) && !messagingEnabled()) ||

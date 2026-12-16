@@ -1,5 +1,6 @@
 import { Fact, FactList, MapView, PhoneIcon, Place } from "@apercura/ui";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { NewPatientAlertLink } from "~/components/new-patient-alert-link";
 import { NewPatientsStatement } from "~/components/new-patients";
 import { TextLink } from "~/components/text-link";
 import { clientEnv } from "~/env";
@@ -27,6 +28,7 @@ export async function PlaceCard({
 	premises,
 	hours,
 	newPatients,
+	listingSlug,
 }: {
 	site: SiteView;
 	locale: Locale;
@@ -43,6 +45,8 @@ export async function PlaceCard({
 	hours?: PlaceHours | null;
 	/** Whether the owner takes new patients here, while their statement is recent. */
 	newPatients?: PlaceNewPatients;
+	/** The listing the practitioner is in: who else nearby may take new patients. */
+	listingSlug?: string | null;
 }) {
 	const t = await getTranslations({ locale, namespace: "PractitionerPage" });
 	const tP = await getTranslations({ locale, namespace: "Practitioner" });
@@ -89,7 +93,21 @@ export async function PlaceCard({
 				{newPatients ? (
 					<Fact
 						label={tSchedule("newPatients.label")}
-						value={<NewPatientsStatement locale={locale} statement={newPatients} />}
+						value={
+							<>
+								<NewPatientsStatement locale={locale} statement={newPatients} />
+								{newPatients.status !== "open" && site.site.placeId ? (
+									<span className="block">
+										<NewPatientAlertLink
+											locale={locale}
+											listingSlug={listingSlug ?? null}
+											// A French address is in a town, never in a department alone.
+											place={{ id: site.site.placeId, kind: "commune", code: "" }}
+										/>
+									</span>
+								) : null}
+							</>
+						}
 					/>
 				) : null}
 				{/* A UK practice's or Czech facility's addresses are its own premises: no type to tell apart. */}

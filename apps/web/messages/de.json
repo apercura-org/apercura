@@ -19426,6 +19426,115 @@
 			"open": "Ihre Seite ist bereits geprüft: Angebote öffnen"
 		}
 	},
+	"NewPatientAlerts": {
+		"link": "Benachrichtigen, wenn in der Nähe jemand neue Patientinnen und Patienten aufnimmt",
+		"what": "{listing} · {place}, Umkreis {radius} km",
+		"page": {
+			"metaTitle": "Benachrichtigung über freie Plätze für neue Patientinnen und Patienten",
+			"title": "Benachrichtigt werden, wenn in der Nähe jemand neue Patientinnen und Patienten aufnimmt",
+			"asked": "{listing} · {place}",
+			"loading": "Wird geladen…",
+			"formHeading": "Ihre Anfrage",
+			"noScript": "Dieses Formular benötigt JavaScript. Aktivieren Sie es in Ihrem Browser und laden Sie die Seite neu.",
+			"startBody": "Suchen Sie zuerst eine Fachrichtung in einer Stadt: Der Link zu diesem Formular steht bei den Ergebnissen.",
+			"startLink": "Im Verzeichnis suchen",
+			"howHeading": "So funktioniert es",
+			"how": {
+				"statement": "Die Nachricht nennt Gesundheitsfachkräfte, deren eigene Seite neu angibt, dass sie neue Patientinnen und Patienten aufnehmen. Viele haben nichts angegeben.",
+				"order": "Die nächstgelegenen stehen zuerst, Luftlinie vom Stadtzentrum. Das ist weder eine Empfehlung noch eine Rangliste.",
+				"frequency": "Sie erhalten höchstens eine Nachricht pro Tag und keine, wenn es nichts Neues gibt.",
+				"end": "Die Benachrichtigung endet nach sechs Monaten. Zwei Wochen vorher können Sie sie per Nachricht verlängern."
+			}
+		},
+		"form": {
+			"email": "Ihre E-Mail-Adresse",
+			"emailHint": "Sie erhalten einen Link, um Ihre Anfrage zu bestätigen.",
+			"radius": "Entfernung",
+			"radiusHint": "Luftlinie vom Stadtzentrum.",
+			"radiusOption": "Bis {radius} km",
+			"privacy": "Apercura speichert Ihre E-Mail-Adresse verschlüsselt, zusammen mit der Fachrichtung, der Stadt und der Entfernung, sonst nichts. Sie dient nur dieser Benachrichtigung und wird gelöscht, sobald Sie sie beenden, nach 24 Stunden ohne Bestätigung und spätestens nach sechs Monaten. Keine Gesundheitsfachkraft sieht sie.",
+			"submit": "Benachrichtigung anfordern",
+			"pending": "Bitte warten",
+			"doneTitle": "Sehen Sie in Ihre E-Mails",
+			"doneBody": "Eine Nachricht an diese Adresse ist unterwegs. Ihre Benachrichtigung beginnt, wenn Sie innerhalb von 24 Stunden die Schaltfläche auf der verlinkten Seite gedrückt haben. Wenn nichts ankommt, sehen Sie im Spam-Ordner nach.",
+			"errors": {
+				"tooMany": "Zu viele Anfragen. Versuchen Sie es in einer Stunde erneut.",
+				"proof": "Die Prüfung gegen Roboter wurde nicht abgeschlossen. Versuchen Sie es gleich noch einmal.",
+				"notFound": "Für diese Suche gibt es keine Benachrichtigungen.",
+				"email": "Geben Sie eine vollständige E-Mail-Adresse ein, zum Beispiel name@example.org.",
+				"generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es gleich noch einmal."
+			}
+		},
+		"manage": {
+			"metaTitle": "Meine Benachrichtigungen",
+			"loading": "Wird geladen…",
+			"title": "Ihre Benachrichtigungen über neue Plätze",
+			"body": "Sie erhalten eine E-Mail, wenn eine Gesundheitsfachkraft in der Nähe angibt, neue Patientinnen und Patienten aufzunehmen.",
+			"noneTitle": "Sie haben keine Benachrichtigung",
+			"noneBody": "Ihre E-Mail-Adresse ist nicht mehr gespeichert, und Sie erhalten keine Nachricht. Über eine Suche können Sie erneut anfragen.",
+			"invalidTitle": "Dieser Link funktioniert nicht",
+			"invalidBody": "Er ist unvollständig. Öffnen Sie ihn erneut aus der E-Mail.",
+			"unconfirmed": "Noch nicht bestätigt: Es wird keine Nachricht gesendet, und die Anfrage wird nach 24 Stunden gelöscht.",
+			"active": "Aktiv bis {date}.",
+			"confirm": "Diese Benachrichtigung bestätigen",
+			"renew": "Sechs Monate fortsetzen",
+			"radius": "Entfernung ändern",
+			"stop": "Diese Benachrichtigung beenden",
+			"allHeading": "Alle Ihre Benachrichtigungen",
+			"stopAll": "Alles beenden und meine Adresse löschen",
+			"done": {
+				"confirm": "Ihre Benachrichtigung ist bestätigt.",
+				"radius": "Die Entfernung ist geändert.",
+				"renew": "Ihre Benachrichtigung läuft sechs Monate weiter.",
+				"stop": "Die Benachrichtigung ist beendet und gelöscht."
+			}
+		},
+		"email": {
+			"runningHead": "Neue Patientinnen und Patienten",
+			"manage": "Meine Benachrichtigungen ansehen, ändern oder beenden",
+			"confirm": {
+				"subject": "Bestätigen Sie Ihre Benachrichtigung",
+				"title": "Bestätigen Sie Ihre Benachrichtigung",
+				"body": "Sie möchten erfahren, wenn eine Gesundheitsfachkraft neue Patientinnen und Patienten aufnimmt. Ihre Anfrage: {what}.",
+				"action": "Benachrichtigung bestätigen",
+				"note": "Wenn die Anfrage nicht von Ihnen stammt, ignorieren Sie diese Nachricht: Ohne Bestätigung wird Ihre Adresse nach 24 Stunden gelöscht und Sie erhalten nichts weiter."
+			},
+			"already": {
+				"subject": "Ihre Benachrichtigung ist bereits aktiv",
+				"title": "Ihre Benachrichtigung ist bereits aktiv",
+				"body": "Diese Anfrage läuft bereits: {what}. Es hat sich nichts geändert.",
+				"action": "Meine Benachrichtigungen ansehen",
+				"note": "Wenn die Anfrage nicht von Ihnen stammt, ignorieren Sie diese Nachricht: Es hat sich nichts geändert."
+			},
+			"full": {
+				"subject": "Sie haben die mögliche Zahl an Benachrichtigungen erreicht",
+				"title": "Sie haben bereits fünf Benachrichtigungen",
+				"body": "Diese Anfrage konnte nicht hinzugefügt werden: {what}. Beenden Sie eine Ihrer Benachrichtigungen und fragen Sie dann erneut an.",
+				"action": "Meine Benachrichtigungen ansehen",
+				"note": "Wenn die Anfrage nicht von Ihnen stammt, ignorieren Sie diese Nachricht: Es hat sich nichts geändert."
+			},
+			"found": {
+				"subject": "{count, plural, one {Eine Gesundheitsfachkraft in Ihrer Nähe nimmt neue Patientinnen und Patienten auf} other {# Gesundheitsfachkräfte in Ihrer Nähe nehmen neue Patientinnen und Patienten auf}}",
+				"title": "{count, plural, one {Eine Gesundheitsfachkraft nimmt neue Patientinnen und Patienten auf} other {# Gesundheitsfachkräfte nehmen neue Patientinnen und Patienten auf}}",
+				"preview": "Die Angabe steht auf ihrer Seite.",
+				"order": "Die Angabe stammt von ihrer eigenen Seite. Die nächstgelegenen stehen zuerst, Luftlinie vom Stadtzentrum: Das ist weder eine Empfehlung noch eine Rangliste.",
+				"call": "Das kann sich inzwischen geändert haben: Fragen Sie in der Praxis nach, bevor Sie hingehen.",
+				"frequency": "Sie erhalten höchstens eine Nachricht pro Tag, und dieselbe Seite wird innerhalb von 60 Tagen nicht zweimal gemeldet.",
+				"more": "{count, plural, one {Die weitere Gesundheitsfachkraft ansehen: {what}} other {Die # weiteren ansehen: {what}}}"
+			},
+			"renewal": {
+				"subject": "Ihre Benachrichtigung endet bald",
+				"title": "Möchten Sie weitermachen?",
+				"body": "Eine Benachrichtigung läuft sechs Monate. Ohne Ihre Antwort endet sie am unten genannten Tag, und mit der letzten wird Ihre Adresse gelöscht.",
+				"ends": "{what}: bis {date}.",
+				"action": "Fortsetzen oder beenden",
+				"note": "Diese Nachricht wird nur einmal gesendet. Wenn Sie jemanden gefunden haben, müssen Sie nichts tun."
+			}
+		},
+		"pro": {
+			"asking": "{count, plural, one {Mindestens # Person in der Nähe möchte erfahren, wenn jemand aus Ihrer Fachrichtung neue Patientinnen und Patienten aufnimmt.} other {Mindestens # Personen in der Nähe möchten erfahren, wenn jemand aus Ihrer Fachrichtung neue Patientinnen und Patienten aufnimmt.}}"
+		}
+	},
 	"Billing": {
 		"nav": "Kostenpflichtige Dienste",
 		"metaTitle": "Kostenpflichtige Dienste",

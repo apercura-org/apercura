@@ -19424,6 +19424,115 @@
 			"open": "La sua pagina è già verificata: aprire gli annunci"
 		}
 	},
+	"NewPatientAlerts": {
+		"link": "Avvisarmi quando un professionista vicino accetta nuovi pazienti",
+		"what": "{listing} · {place}, raggio di {radius} km",
+		"page": {
+			"metaTitle": "Essere avvisati quando un professionista accetta nuovi pazienti",
+			"title": "Essere avvisati quando un professionista vicino accetta nuovi pazienti",
+			"asked": "{listing} · {place}",
+			"loading": "Caricamento…",
+			"formHeading": "La sua richiesta",
+			"noScript": "Questo modulo richiede JavaScript. Lo attivi nel browser e ricarichi la pagina.",
+			"startBody": "Cerchi prima un tipo di professionista in una città: il link a questo modulo si trova nei risultati.",
+			"startLink": "Cercare nell’elenco",
+			"howHeading": "Come funziona",
+			"how": {
+				"statement": "Il messaggio cita i professionisti la cui pagina inizia a indicare che accettano nuovi pazienti. Molti non hanno indicato nulla.",
+				"order": "Sono elencati dal più vicino al più lontano, in linea d’aria dal centro della città. Non è né una raccomandazione né una classifica.",
+				"frequency": "Riceve al massimo un messaggio al giorno, e nessuno quando non c’è nulla di nuovo.",
+				"end": "L’avviso termina dopo sei mesi. Due settimane prima, un messaggio le propone di continuare."
+			}
+		},
+		"form": {
+			"email": "Il suo indirizzo e-mail",
+			"emailHint": "Riceverà un link per confermare la richiesta.",
+			"radius": "Distanza",
+			"radiusHint": "In linea d’aria, dal centro della città.",
+			"radiusOption": "Entro {radius} km",
+			"privacy": "Apercura conserva il suo indirizzo e-mail, cifrato, con il tipo di professionista, la città e la distanza: nient’altro. Serve solo a questo avviso e viene cancellato appena lei lo interrompe, dopo 24 ore se non conferma e al più tardi dopo sei mesi. Nessun professionista lo vede.",
+			"submit": "Chiedere l’avviso",
+			"pending": "Attenda",
+			"doneTitle": "Controlli la sua posta",
+			"doneBody": "Un messaggio è in arrivo a questo indirizzo. L’avviso inizia quando ha premuto il pulsante della pagina a cui porta, entro 24 ore. Se non arriva nulla, guardi nella posta indesiderata.",
+			"errors": {
+				"tooMany": "Troppe richieste. Riprovi tra un’ora.",
+				"proof": "La verifica anti-robot non si è conclusa. Riprovi tra un momento.",
+				"notFound": "Gli avvisi non sono disponibili per questa ricerca.",
+				"email": "Inserisca un indirizzo e-mail completo, per esempio nome@example.org.",
+				"generic": "Si è verificato un problema. Riprovi tra un momento."
+			}
+		},
+		"manage": {
+			"metaTitle": "I miei avvisi sui nuovi pazienti",
+			"loading": "Caricamento…",
+			"title": "I suoi avvisi sui nuovi pazienti",
+			"body": "Riceve un’e-mail quando un professionista vicino indica che accetta nuovi pazienti.",
+			"noneTitle": "Non ha nessun avviso",
+			"noneBody": "Il suo indirizzo e-mail non è più conservato e non riceverà alcun messaggio. Può fare una nuova richiesta da una ricerca.",
+			"invalidTitle": "Questo link non funziona",
+			"invalidBody": "È incompleto. Lo apra di nuovo dall’e-mail.",
+			"unconfirmed": "Non ancora confermato: nessun messaggio viene inviato e la richiesta viene cancellata dopo 24 ore.",
+			"active": "Attivo fino al {date}.",
+			"confirm": "Confermare questo avviso",
+			"renew": "Continuare per sei mesi",
+			"radius": "Cambiare la distanza",
+			"stop": "Interrompere questo avviso",
+			"allHeading": "Tutti i suoi avvisi",
+			"stopAll": "Interrompere tutto e cancellare il mio indirizzo",
+			"done": {
+				"confirm": "Il suo avviso è confermato.",
+				"radius": "La distanza è stata cambiata.",
+				"renew": "Il suo avviso continua per sei mesi.",
+				"stop": "L’avviso è stato interrotto e cancellato."
+			}
+		},
+		"email": {
+			"runningHead": "Nuovi pazienti",
+			"manage": "Vedere, modificare o interrompere i miei avvisi",
+			"confirm": {
+				"subject": "Confermi il suo avviso sui nuovi pazienti",
+				"title": "Confermi il suo avviso",
+				"body": "Ha chiesto di essere avvisato quando un professionista accetta nuovi pazienti. La sua richiesta: {what}.",
+				"action": "Confermare il mio avviso",
+				"note": "Se la richiesta non viene da lei, ignori questo messaggio: senza conferma, il suo indirizzo viene cancellato dopo 24 ore e non riceverà altro."
+			},
+			"already": {
+				"subject": "Il suo avviso sui nuovi pazienti è già attivo",
+				"title": "Il suo avviso è già attivo",
+				"body": "Questa richiesta è già seguita: {what}. Non è cambiato nulla.",
+				"action": "Vedere i miei avvisi",
+				"note": "Se la richiesta non viene da lei, ignori questo messaggio: non è cambiato nulla."
+			},
+			"full": {
+				"subject": "Ha raggiunto il numero di avvisi possibile",
+				"title": "Ha già cinque avvisi",
+				"body": "Non è stato possibile aggiungere questa richiesta: {what}. Interrompa uno dei suoi avvisi, poi riprovi.",
+				"action": "Vedere i miei avvisi",
+				"note": "Se la richiesta non viene da lei, ignori questo messaggio: non è cambiato nulla."
+			},
+			"found": {
+				"subject": "{count, plural, one {Un professionista vicino a lei accetta nuovi pazienti} many {# di professionisti vicino a lei accettano nuovi pazienti} other {# professionisti vicino a lei accettano nuovi pazienti}}",
+				"title": "{count, plural, one {Un professionista accetta nuovi pazienti} many {# di professionisti accettano nuovi pazienti} other {# professionisti accettano nuovi pazienti}}",
+				"preview": "L’informazione si trova sulla loro pagina.",
+				"order": "Lo hanno indicato sulla propria pagina. Sono elencati dal più vicino al più lontano, in linea d’aria dal centro della città: non è né una raccomandazione né una classifica.",
+				"call": "Nel frattempo può essere cambiato: contatti lo studio prima di andarci.",
+				"frequency": "Riceve al massimo un messaggio al giorno, e una stessa pagina non viene annunciata due volte in 60 giorni.",
+				"more": "{count, plural, one {Vedere l’altro professionista: {what}} many {Vedere gli altri # di professionisti: {what}} other {Vedere gli altri #: {what}}}"
+			},
+			"renewal": {
+				"subject": "Il suo avviso sui nuovi pazienti termina presto",
+				"title": "Vuole continuare?",
+				"body": "Un avviso dura sei mesi. Senza una sua risposta, termina alla data indicata sotto e il suo indirizzo viene cancellato con l’ultimo avviso.",
+				"ends": "{what}: fino al {date}.",
+				"action": "Continuare o interrompere",
+				"note": "Questo messaggio viene inviato una sola volta. Se ha trovato un professionista, non deve fare nulla."
+			}
+		},
+		"pro": {
+			"asking": "{count, plural, one {Almeno # persona nelle vicinanze ha chiesto di essere avvisata quando un professionista come lei accetta nuovi pazienti.} many {Almeno # di persone nelle vicinanze hanno chiesto di essere avvisate quando un professionista come lei accetta nuovi pazienti.} other {Almeno # persone nelle vicinanze hanno chiesto di essere avvisate quando un professionista come lei accetta nuovi pazienti.}}"
+		}
+	},
 	"Billing": {
 		"nav": "Servizi a pagamento",
 		"metaTitle": "Servizi a pagamento",

@@ -556,6 +556,22 @@ export function waitlistWithdrawalMac(entryId: string): string {
 	return manageTokenMac(`waitlist-withdraw:v1:${entryId}`);
 }
 
+/**
+ * Signature of the link of the alerts about new patients (~/server/new-patient-alerts): the page
+ * where an address sees, changes and stops what it asked. As above, nothing is stored.
+ */
+export function newPatientAlertMac(recipientId: string): string {
+	return manageTokenMac(`new-patient-alert:v1:${recipientId}`);
+}
+
+/**
+ * Keyed hash of an address that asked for those alerts, with a key of their own: it matches no
+ * practice's index of its patients.
+ */
+export function newPatientAlertEmailIndex(email: string): string {
+	return blindIndex(email, organizationIndexKey("platform:new-patient-alerts"), "email");
+}
+
 export interface NewOtp {
 	code: string;
 	salt: string;
