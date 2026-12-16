@@ -146,6 +146,15 @@ describe("search query", () => {
 		expect(parseSearchQuery({ ou: "Ajaccio (2a)" }).departmentHint).toBe("2A");
 	});
 
+	it("reads the filter on new patients from its one value", () => {
+		expect(parseSearchQuery({ ou: "Lyon", nouveaux: "1" }).newPatients).toBe(true);
+		for (const nouveaux of [null, "", "0", "true"]) {
+			expect(parseSearchQuery({ ou: "Lyon", nouveaux }), String(nouveaux)).not.toHaveProperty(
+				"newPatients",
+			);
+		}
+	});
+
 	it("reads every market's department codes as a hint, never a name in brackets (#288)", () => {
 		for (const [ou, where, hint] of [
 			["Keswick (E06000063)", "Keswick", "E06000063"],

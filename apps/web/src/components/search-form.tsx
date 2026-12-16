@@ -50,6 +50,8 @@ export interface SearchFormProps {
 	defaultWhere?: string;
 	/** The place chosen among the places of that name (`lieu`), sent with "Où ?" (#288). */
 	defaultPlaceId?: number;
+	/** Sent again with the search: only those who take new patients (`nouveaux`). */
+	onlyNewPatients?: boolean;
 	/** Market the search runs in (the `pays` choice): the page's own by default. */
 	defaultMarket?: MarketCountry;
 	/** Prefix for input ids, when several searches share a page. */
@@ -105,6 +107,7 @@ export function SearchForm({
 	fixedWho,
 	typed,
 	defaultPlaceId,
+	onlyNewPatients = false,
 }: SearchFormProps) {
 	const locale = useLocale() as Locale;
 	const t = useTranslations("Search");
@@ -386,6 +389,7 @@ export function SearchForm({
 				/>
 			)}
 			{placeId ? <input type="hidden" name="lieu" value={placeId} /> : null}
+			{onlyNewPatients ? <input type="hidden" name="nouveaux" value="1" /> : null}
 			{/* Filled by the "near me" action. */}
 			<input type="hidden" data-near-me="" />
 		</BookletSearchFrame>

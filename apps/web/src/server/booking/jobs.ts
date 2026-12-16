@@ -11,6 +11,7 @@ import { runQueuedLandingRefresh } from "../gdpr/minimise";
 import { type NotificationsJobOptions, runNotifications } from "../notifications/job";
 import { purgeAuditLogs, purgeClosedRequests, purgePageViews } from "../retention";
 import { refreshAbsences } from "../schedule/job";
+import { refreshNewPatients } from "../schedule/new-patients-job";
 import { getStorage, type StorageDriver, storageConfigured } from "../storage";
 import { finalizeClosures } from "./closure";
 import { practitionerTransaction } from "./locks";
@@ -372,6 +373,20 @@ export function absencesJob(
 	return withAdvisoryLock(db, "jobs:absences", () => refreshAbsences(db, nowMs, revalidate));
 }
 
+/**
+ * Owners are told two weeks ahead that their statement about new patients needs a confirmation;
+ * the pages that print one not confirmed for 90 days are expired in the app (`sendRevalidation`).
+ */
+export function newPatientsJob(
+	db: Database,
+	nowMs: number,
+	revalidate: (tags: readonly string[]) => Promise<number> = sendRevalidation,
+) {
+	return withAdvisoryLock(db, "jobs:new-patients", () =>
+		refreshNewPatients(db, nowMs, { revalidate }),
+	);
+}
+
 /** Error reports, removal and contact requests past their retention are deleted. */
 export function requestsJob(db: Database, nowMs: number) {
 	return withAdvisoryLock(db, "jobs:requests", () => purgeClosedRequests(db, nowMs));
@@ -406,7 +421,8 @@ export function auditLogJob(db: Database) {
 
 /**
  * One `jobs:tick`: expirations, reminders, outbox, notifications, closed practices, absences,
- * next free slots, purges, queued listing counts, retention and expired rate-limit counters.
+ * statements about new patients, next free slots, purges, queued listing counts, retention and
+ * expired rate-limit counters.
  */
 export async function runTick(db: Database, options: TickOptions = {}) {
 	const now = options.nowMs ?? Date.now;
@@ -423,6 +439,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 	// After the outbox, so a closed practice's cancellation emails usually leave first.
 	const closures = await closuresJob(db, now());
 	const absences = await absencesJob(db, now());
+	const newPatients = await newPatientsJob(db, now());
 	const nextFree = await withAdvisoryLock(db, "jobs:next-free", () =>
 		refreshAllNextFree(db, now()),
 	);
@@ -447,6 +464,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 			appointments: closures.appointments,
 		},
 		absences,
+		newPatients,
 		nextFree,
 		purged,
 		claimDocuments,

@@ -56,18 +56,21 @@ default.
 
 Searches as the site's search page does.
 
-| Input      | Type    | Notes                                                                        |
-| ---------- | ------- | ---------------------------------------------------------------------------- |
-| `query`    | string  | A kind of care, a specialty or a name (`"general practitioner"`, `"Martin"`) |
-| `place`    | string  | Optional: a town, district or postcode                                       |
-| `place_id` | string  | Optional: a candidate's id from an earlier ambiguous answer                  |
-| `market`   | string  | Optional market; inferred from the place, else France                        |
-| `limit`    | 1 to 20 | Default 10                                                                   |
+| Input          | Type    | Notes                                                                        |
+| -------------- | ------- | ---------------------------------------------------------------------------- |
+| `query`        | string  | A kind of care, a specialty or a name (`"general practitioner"`, `"Martin"`) |
+| `place`        | string  | Optional: a town, district or postcode                                       |
+| `place_id`     | string  | Optional: a candidate's id from an earlier ambiguous answer                  |
+| `market`       | string  | Optional market; inferred from the place, else France                        |
+| `new_patients` | boolean | Optional: only those who state that they take new patients                   |
+| `limit`        | 1 to 20 | Default 10                                                                   |
 
 Returns the listing page the site would open (with its practitioner count), the matching
-practitioners (name, profession, town, address, page URL, online booking, next free time) and
-establishments, and the URL of the search page itself. Phones are not part of search results:
-`get_page` gives them as the page shows them.
+practitioners (name, profession, town, address, page URL, whether they take new patients with the
+day it was stated, online booking, next free time) and establishments, how many practitioners of
+the search have stated whether they take new patients (`newPatientsStated`), and the URL of the
+search page itself. Phones are not part of search results: `get_page` gives them as the page shows
+them.
 
 Example: `{"query": "dentist", "place": "Lyon"}`.
 
@@ -81,10 +84,11 @@ The public facts of one page: practitioner, facility or establishment.
 | `market` and `slug` | string | Instead of `url`: the market and the page's slug (as in search results) |
 
 Returns the name, profession and specialty, places of practice with addresses and public phones,
-the opening hours and absences an owner states, languages, website, accessibility, fees where the
-market shows them, whether the practitioner takes online bookings (with the next free time and the
-page's booking link), the sources and their dates, and when the page was last updated. For an
-establishment, its kind, address, phone and the practitioners listed on its page.
+the opening hours and absences an owner states, whether each place takes new patients (with the day
+it was stated), languages, website, accessibility, fees where the market shows them, whether the
+practitioner takes online bookings (with the next free time and the page's booking link), the
+sources and their dates, and when the page was last updated. For an establishment, its kind,
+address, phone and the practitioners listed on its page.
 
 Example: `{"url": "https://apercura.org/fr/praticien/anne-martin-10001234567"}`.
 

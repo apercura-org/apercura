@@ -1,6 +1,6 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { absenceSchema, openingHoursSchema } from "~/lib/schedule-schema";
+import { absenceSchema, newPatientsSchema, openingHoursSchema } from "~/lib/schedule-schema";
 import { refreshNextFree } from "~/server/booking/next-free";
 import { practitionerOfOrganization } from "~/server/profile/service";
 import {
@@ -8,6 +8,7 @@ import {
 	expireSchedulePages,
 	type ScheduleError,
 	saveAbsence,
+	saveNewPatients,
 	saveOpeningHours,
 	scheduleEditorData,
 } from "~/server/schedule/service";
@@ -18,6 +19,7 @@ const editPage = memberProcedure({ page: ["update"] });
 
 const CODE_FOR: Record<ScheduleError["code"], TRPCError["code"]> = {
 	NOT_FOUND: "NOT_FOUND",
+	NOT_APPLICABLE: "BAD_REQUEST",
 	OVERLAP: "CONFLICT",
 	PAST: "BAD_REQUEST",
 	TOO_MANY: "BAD_REQUEST",
@@ -39,8 +41,8 @@ async function scheduleCall<T>(run: () => Promise<T>): Promise<T> {
 }
 
 /**
- * Opening hours and absences. As in the page editor, the practitioner is the one whose page the
- * checked organization owns; a change expires the pages that print it, and an absence moves the
+ * Opening hours, whether new patients are taken, and absences. As in the page editor, the
+ * practitioner is the one whose page the checked organization owns; a change expires the pages that print it, and an absence moves the
  * next free time with it.
  */
 export const scheduleRouter = createTRPCRouter({
@@ -59,6 +61,19 @@ export const scheduleRouter = createTRPCRouter({
 		scheduleCall(async () => {
 			const { id } = await practitionerOfOrganization(ctx.db(), ctx.organizationId);
 			await saveOpeningHours(ctx.db(), id, input);
+			expireSchedulePages(id);
+			return { ok: true as const };
+		}),
+	),
+
+	saveNewPatients: editPage.input(newPatientsSchema).mutation(({ ctx, input }) =>
+		scheduleCall(async () => {
+			const { id } = await practitionerOfOrganization(ctx.db(), ctx.organizationId);
+			await saveNewPatients(ctx.db(), {
+				practitionerId: id,
+				nowMs: (ctx.now ?? Date.now)(),
+				statement: input,
+			});
 			expireSchedulePages(id);
 			return { ok: true as const };
 		}),

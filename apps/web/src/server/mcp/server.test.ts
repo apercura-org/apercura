@@ -15,7 +15,7 @@ import {
 	getPractitionerPage,
 	type PractitionerPage,
 } from "~/server/queries/practitioner";
-import { getPractitionerSchedule } from "~/server/queries/schedule";
+import { getPractitionerSchedule, readResultSchedules } from "~/server/queries/schedule";
 import type { PlaceSuggestion } from "~/server/queries/search";
 import type { PractitionerPayload, ProfilePayload, SitePayload } from "~/server/queries/types";
 import { searchOutcome } from "~/server/search-outcome";
@@ -43,7 +43,10 @@ vi.mock("~/server/queries/practitioner", () => ({
 	getPractitionerPage: vi.fn(),
 	getMergedPractitionerSlug: vi.fn(async () => null),
 }));
-vi.mock("~/server/queries/schedule", () => ({ getPractitionerSchedule: vi.fn(async () => null) }));
+vi.mock("~/server/queries/schedule", () => ({
+	getPractitionerSchedule: vi.fn(async () => null),
+	readResultSchedules: vi.fn(async () => ({})),
+}));
 vi.mock("~/server/queries/establishment", () => ({ getEstablishment: vi.fn() }));
 vi.mock("~/components/practitioner/sources", async (original) => ({
 	...(await original<typeof import("~/components/practitioner/sources")>()),
@@ -240,10 +243,13 @@ describe("get_page", () => {
 		expect(answer.languages).toEqual(["fr", "en"]);
 	});
 
-	it("gives the hours and absences its owner states, as the page prints them", async () => {
+	it("gives the hours, absences and new patients its owner states, as the page prints them", async () => {
 		vi.mocked(getPractitionerPage).mockResolvedValue(practitionerPage({}, { profile: profile() }));
 		const bare = data(await run(() => getPage({ url: URL_FR })));
-		expect(bare).toMatchObject({ places: [{ openingHours: null }], absences: [] });
+		expect(bare).toMatchObject({
+			places: [{ openingHours: null, newPatients: null }],
+			absences: [],
+		});
 
 		vi.mocked(getPractitionerSchedule).mockResolvedValueOnce({
 			practitionerId: 7,
@@ -255,6 +261,7 @@ describe("get_page", () => {
 					note: null,
 				},
 			],
+			newPatients: [{ siteId: 1, status: "open", asFamilyDoctor: false, statedOn: "2026-12-01" }],
 			absences: [
 				{
 					id: 3,
@@ -267,12 +274,18 @@ describe("get_page", () => {
 			],
 			awayUntil: null,
 			changesWithDay: true,
+			newPatientsUntil: Date.parse("2027-03-01T08:00:00Z"),
 		});
 		const answer = data(await run(() => getPage({ url: URL_FR })));
 		expect((answer.places as { openingHours: unknown }[])[0]?.openingHours).toMatchObject({
 			byAppointmentOnly: true,
 		});
 		expect(JSON.stringify(answer.places)).toContain("12:30");
+		expect((answer.places as { newPatients: unknown }[])[0]?.newPatients).toEqual({
+			status: "open",
+			asFamilyDoctor: false,
+			statedOn: "2026-12-01",
+		});
 		expect(answer.absences).toEqual([
 			{
 				place: null,
@@ -659,6 +672,7 @@ describe("search_care", () => {
 			hasNext: false,
 			establishments: [],
 			placeName: "Paris",
+			newPatients: { on: false, stated: 1 },
 			results: [
 				{
 					id: 7,
@@ -671,6 +685,7 @@ describe("search_care", () => {
 					placeName: "Paris",
 					practiceKind: "office",
 					inPlace: true,
+					siteId: 1,
 					siteName: "Cabinet Fictif Aa",
 					phone: "+33199020000",
 					phoneKind: "direct",
@@ -682,8 +697,18 @@ describe("search_care", () => {
 					distance: null,
 					nextFreeAt: new Date("2026-12-15T08:30:00Z"),
 					bookingTimeZone: "Europe/Paris",
+					acceptsNewPatients: null,
 				},
 			],
+		});
+		vi.mocked(readResultSchedules).mockResolvedValueOnce({
+			7: {
+				awayUntil: null,
+				newPatients: [
+					{ siteId: 2, status: "closed", asFamilyDoctor: null, statedOn: "2026-12-02" },
+					{ siteId: 1, status: "waiting_list", asFamilyDoctor: null, statedOn: "2026-12-01" },
+				],
+			},
 		});
 		const answer = data(
 			await runTool(context(), "test", () =>
@@ -700,9 +725,39 @@ describe("search_care", () => {
 			name: "Dr Anne Essaiaa",
 			url: `http://localhost:3000/fr/praticien/${SLUG}`,
 			onlineBooking: true,
+			// Of the place given, never of another.
+			newPatients: { status: "waiting_list", asFamilyDoctor: null, statedOn: "2026-12-01" },
 		});
+		expect(answer).toMatchObject({ onlyNewPatients: false, newPatientsStated: 1 });
 		expect(JSON.stringify(answer)).not.toContain("+33199020000");
 		expect(answer.attribution).toMatchObject({ dataPage: "http://localhost:3000/fr/donnees" });
+	});
+
+	it("keeps the filter on new patients in the market the search moves to, and in its URL", async () => {
+		vi.mocked(searchRedirect).mockResolvedValue({
+			href: { pathname: "/recherche", query: { quoi: "zobozdravnik", ou: "Bled", nouveaux: "1" } },
+			locale: "sl-SI",
+		});
+		vi.mocked(searchOutcome).mockResolvedValue({
+			kind: "results",
+			hasNext: false,
+			establishments: [],
+			placeName: "Bled",
+			newPatients: { on: true, stated: null },
+			results: [],
+		});
+		const answer = data(
+			await runTool(context(), "test", () =>
+				searchCare({ query: "dentist", place: "Bled", new_patients: true }),
+			),
+		);
+		expect(vi.mocked(searchRedirect).mock.lastCall?.[0]).toMatchObject({ newPatients: true });
+		expect(vi.mocked(searchOutcome).mock.lastCall?.[0]).toMatchObject({
+			where: "Bled",
+			newPatients: true,
+		});
+		expect(answer).toMatchObject({ onlyNewPatients: true, newPatientsStated: null });
+		expect(answer.searchUrl).toContain("nouveaux=1");
 	});
 });
 

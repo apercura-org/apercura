@@ -96,6 +96,7 @@ export function DeferredSearchForm({
 	hero,
 	fixedWho,
 	defaultPlaceId,
+	onlyNewPatients,
 	children,
 }: {
 	idPrefix: string;
@@ -109,6 +110,8 @@ export function DeferredSearchForm({
 	fixedWho?: string;
 	/** The place chosen among homonyms (`lieu`), printed by the results page. */
 	defaultPlaceId?: number;
+	/** The results keep only those who take new patients (`nouveaux`). */
+	onlyNewPatients?: boolean;
 	/** The plain form shown until the interactive one is loaded. */
 	children: ReactNode;
 }) {
@@ -176,6 +179,7 @@ export function DeferredSearchForm({
 			hero={hero}
 			fixedWho={fixedWho}
 			defaultPlaceId={defaultPlaceId}
+			onlyNewPatients={onlyNewPatients}
 		/>
 	);
 }

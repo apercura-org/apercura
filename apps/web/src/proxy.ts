@@ -241,6 +241,7 @@ async function searchShortcut(request: NextRequest): Promise<{
 							ou: params.get("ou"),
 							lieu: params.get("lieu"),
 							pres: params.get("pres"),
+							nouveaux: params.get("nouveaux"),
 						},
 						chosen ?? marketOf(locale),
 					),

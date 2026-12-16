@@ -260,7 +260,15 @@
 		"outsidePlace": "Mimo lokalitu {where}",
 		"bookingOpenSome": "Některá zařízení přijímají objednávky online: zobrazujeme jejich nejbližší volný termín. {phone, select, yes {Do ostatních zavolejte.} other {Na ostatní se obraťte přímo.}}",
 		"notCoveredTitle": "Apercura zatím nepokrývá {country}",
-		"notCoveredBody": "Apercura zatím uvádí zdravotníky v těchto zemích. Vyberte jednu a hledejte v ní:"
+		"notCoveredBody": "Apercura zatím uvádí zdravotníky v těchto zemích. Vyberte jednu a hledejte v ní:",
+		"newPatients": {
+			"filter": "Jen ti, kdo přijímají nové pacienty",
+			"all": "Zobrazit všechny výsledky",
+			"stated": "Zatím to uvedlo jen málo zařízení. V těchto výsledcích: {count}.",
+			"few": "Zatím to uvedlo jen málo zařízení.",
+			"emptyTitle": "Nikdo zde neuvedl, že přijímá nové pacienty",
+			"emptyBody": "Kdo nic neuvedl, možná nové pacienty přijímá: zeptejte se přímo."
+		}
 	},
 	"Practitioner": {
 		"rpps": "Číslo v NRPZS",
@@ -1117,6 +1125,17 @@
 				"Pokud jste tuto žádost neposlali, tento e-mail ignorujte: žádná stránka ani účet se nezměnily."
 			]
 		},
+		"newPatientsReminder": {
+			"subject": "Přijímáte nové pacienty? Potvrďte svůj údaj",
+			"title": "Přijímáte nové pacienty? Potvrďte svůj údaj",
+			"body": [
+				"Dobrý den, {name},",
+				"dne {stated} jste na své stránce uvedli, zda přijímáte nové pacienty. Bez potvrzení se údaj po {until} přestane zobrazovat.",
+				"Pokud se nic nezměnilo, otevřete svůj prostor a zvolte „Potvrdit dnes“. Jinak údaj změňte tamtéž."
+			],
+			"action": "Otevřít můj prostor",
+			"notes": ["Otevřením tohoto odkazu se nic nepotvrdí: uděláte to ve svém prostoru."]
+		},
 		"adminClaims": {
 			"subject": "{count, plural, one {# žádost o převzetí ke kontrole} few {# žádosti o převzetí ke kontrole} many {# žádosti o převzetí ke kontrole} other {# žádostí o převzetí ke kontrole}}",
 			"title": "{count, plural, one {Na rozhodnutí čeká jedna žádost o převzetí} few {Na rozhodnutí čekají # žádosti o převzetí} many {Na rozhodnutí čeká # žádosti o převzetí} other {Na rozhodnutí čeká # žádostí o převzetí}}",
@@ -1596,6 +1615,16 @@
 			"overlap": "Tyto hodiny se překrývají.",
 			"missing": "Zadejte čas otevření i zavření."
 		},
+		"newPatients": {
+			"heading": "Noví pacienti",
+			"lead": "Uveďte, zda na jednotlivých místech přijímáte nové pacienty. Vaše stránka a vyhledávání to zobrazují s datem po dobu {days} dní. Aby údaj zůstal zobrazen, potvrďte jej.",
+			"question": "Přijímáte nové pacienty?",
+			"unstated": "Neuvádím",
+			"save": "Uložit",
+			"confirm": "Potvrdit dnes",
+			"until": "Uvedeno {date}. Zobrazeno do {until}, pokud údaj znovu nepotvrdíte.",
+			"lapsed": "Uvedeno {date} a od té doby nepotvrzeno: už se nezobrazuje."
+		},
 		"absences": {
 			"heading": "Nepřítomnost a uzavření",
 			"lead": "Dovolená, školení, stavební práce. Vaše stránka je oznámí {days} dní předem a po skončení je přestane zobrazovat.",
@@ -1633,7 +1662,14 @@
 		"closedDay": "Zavřeno {from}",
 		"awayUntil": "Nepřítomnost do {date}",
 		"closedUntil": "Zavřeno do {date}",
-		"emergency": "Při ohrožení života volejte {numbers}."
+		"emergency": "Při ohrožení života volejte {numbers}.",
+		"newPatients": {
+			"label": "Noví pacienti",
+			"open": "Přijímá nové pacienty",
+			"waitingList": "Pořadník pro nové pacienty",
+			"closed": "Nepřijímá nové pacienty",
+			"statedOn": "Uvedeno {date}"
+		}
 	},
 	"Admin": {
 		"claims": {

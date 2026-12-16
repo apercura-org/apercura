@@ -260,7 +260,15 @@
 		"outsidePlace": "Paikan {where} ulkopuolella",
 		"bookingOpenSome": "Osa palvelupaikoista ottaa vastaan varauksia verkossa: näytämme niiden seuraavan vapaan ajan. {phone, select, yes {Muihin ota yhteyttä puhelimitse.} other {Muihin ota yhteyttä suoraan.}}",
 		"notCoveredTitle": "Apercura ei vielä kata {country}",
-		"notCoveredBody": "Toistaiseksi Apercurassa ovat näiden maiden palvelut. Valitse maa, josta haluat hakea:"
+		"notCoveredBody": "Toistaiseksi Apercurassa ovat näiden maiden palvelut. Valitse maa, josta haluat hakea:",
+		"newPatients": {
+			"filter": "Vain uusia potilaita ottavat",
+			"all": "Näytä kaikki tulokset",
+			"stated": "Vain harva on ilmoittanut asiasta toistaiseksi: näissä tuloksissa {count}.",
+			"few": "Vain harva on ilmoittanut asiasta toistaiseksi.",
+			"emptyTitle": "Kukaan täällä ei ole ilmoittanut ottavansa uusia potilaita",
+			"emptyBody": "Ne, jotka eivät ole ilmoittaneet mitään, voivat ottaa heitä: kysy suoraan."
+		}
 	},
 	"AreaGap": {
 		"aland": "Ahvenanmaa, joka järjestää itse terveydenhuoltonsa, ei ole vielä mukana: hakemistossa ei ole yhtään sen palvelupaikkaa."
@@ -1148,6 +1156,17 @@
 				"Jos et lähettänyt tätä pyyntöä, jätä viesti huomiotta: yhtään sivua tai käyttäjätiliä ei ole muutettu."
 			]
 		},
+		"newPatientsReminder": {
+			"subject": "Otatko uusia potilaita? Vahvista ilmoituksesi",
+			"title": "Otatko uusia potilaita? Vahvista ilmoituksesi",
+			"body": [
+				"Hei {name}!",
+				"Ilmoitit sivullasi {stated}, otatko uusia potilaita. Ilman vahvistusta tieto ei enää näy {until} jälkeen.",
+				"Jos mikään ei ole muuttunut, avaa oma tilasi ja valitse ”Vahvista tänään”. Muuten muuta tietoa samassa paikassa."
+			],
+			"action": "Avaa oma tilani",
+			"notes": ["Linkin avaaminen ei vahvista mitään: teet sen omassa tilassasi."]
+		},
 		"adminClaims": {
 			"subject": "{count, plural, one {# haltuunottopyyntö käsiteltävänä} other {# haltuunottopyyntöä käsiteltävänä}}",
 			"title": "{count, plural, one {Yksi haltuunottopyyntö odottaa päätöstä} other {# haltuunottopyyntöä odottaa päätöstä}}",
@@ -1631,6 +1650,16 @@
 			"overlap": "Nämä ajat menevät päällekkäin.",
 			"missing": "Anna sekä avaamis- että sulkemisaika."
 		},
+		"newPatients": {
+			"heading": "Uudet potilaat",
+			"lead": "Ilmoita kunkin paikan osalta, otatko uusia potilaita. Sivusi ja haku näyttävät tiedon päivämäärineen {days} päivän ajan. Vahvista se, jotta se pysyy näkyvissä.",
+			"question": "Otatko uusia potilaita?",
+			"unstated": "En ilmoita tätä",
+			"save": "Tallenna",
+			"confirm": "Vahvista tänään",
+			"until": "Ilmoitettu {date}. Näkyvissä {until} asti, ellet vahvista sitä uudelleen.",
+			"lapsed": "Ilmoitettu {date} eikä vahvistettu sen jälkeen: ei enää näkyvissä."
+		},
 		"absences": {
 			"heading": "Poissaolot ja sulkemiset",
 			"lead": "Loma, koulutus, remontti. Sivusi ilmoittaa ne {days} päivää ennen alkua ja lopettaa, kun ne päättyvät.",
@@ -1668,7 +1697,14 @@
 		"closedDay": "Suljettu {from}",
 		"awayUntil": "Poissa {date} asti",
 		"closedUntil": "Suljettu {date} asti",
-		"emergency": "Hengenvaarassa soita {numbers}."
+		"emergency": "Hengenvaarassa soita {numbers}.",
+		"newPatients": {
+			"label": "Uudet potilaat",
+			"open": "Ottaa uusia potilaita",
+			"waitingList": "Jonotuslista uusille potilaille",
+			"closed": "Ei ota uusia potilaita",
+			"statedOn": "Ilmoitettu {date}"
+		}
 	},
 	"Admin": {
 		"claims": {

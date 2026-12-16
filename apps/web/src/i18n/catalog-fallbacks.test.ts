@@ -143,6 +143,9 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"ScheduleEditor.agenda": ["FR"],
 	// Shown where there is online booking only (`notificationsOffered`).
 	Notifications: ["FR"],
+	// The family doctor a patient declares (médecin traitant) is France's.
+	"Schedule.newPatients.familyDoctor": ["FR"],
+	"Schedule.newPatients.notFamilyDoctor": ["FR"],
 	Invitation: ["FR"],
 	"Onboarding.steps.booking": ["FR"],
 	"Claim.psc": ["FR"],

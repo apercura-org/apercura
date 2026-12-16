@@ -156,6 +156,8 @@ export type SearchQuery = {
 	postcode?: string;
 	/** Browser coordinates for "near me". */
 	near?: { lat: number; lon: number };
+	/** Only those who take new patients (`nouveaux=1`); absent when not asked. */
+	newPatients?: true;
 };
 
 /** A trailing department code in brackets: one word of up to 12 letters and figures, one a figure. */
@@ -165,9 +167,9 @@ const DEPARTMENT_HINT = /\s*\(((?=[0-9a-z]*\d)[0-9a-z]{1,12})\)\s*$/i;
 const MAX_PLACE_ID = 2_147_483_647;
 
 /**
- * Normalizes the raw search parameters (`quoi`, `ou`, `lieu`, `pres`) of a search in a market
- * (`country`, France by default): "Where?" is a postcode only in that market's format. Never
- * throws.
+ * Normalizes the raw search parameters (`quoi`, `ou`, `lieu`, `pres`, `nouveaux`) of a search in
+ * a market (`country`, France by default): "Where?" is a postcode only in that market's format.
+ * Never throws.
  */
 export function parseSearchQuery(
 	params: {
@@ -175,6 +177,7 @@ export function parseSearchQuery(
 		ou?: string | null;
 		lieu?: string | null;
 		pres?: string | null;
+		nouveaux?: string | null;
 	},
 	country = "FR",
 ): SearchQuery {
@@ -206,5 +209,6 @@ export function parseSearchQuery(
 		const lon = Number(near[2]);
 		if (Math.abs(lat) <= 90 && Math.abs(lon) <= 180) query.near = { lat, lon };
 	}
+	if (params.nouveaux === "1") query.newPatients = true;
 	return query;
 }

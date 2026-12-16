@@ -46,7 +46,7 @@ describe.skipIf(!url)("opening hours and absences (database)", { timeout: 30_000
 	const { createProofChallenge, encodeProof } = await import("../booking/proof");
 	const { deleteAccount, exportAccount } = await import("../account/service");
 	const { memoryDriver } = await import("../storage");
-	const { getAwayDates, getPractitionerSchedule } = await import("../queries/schedule");
+	const { getPractitionerSchedule, getResultSchedules } = await import("../queries/schedule");
 	const { ABSENCE_RETENTION_DAYS, refreshAbsences } = await import("./job");
 	const { readSchedules } = await import("./read");
 
@@ -492,12 +492,14 @@ describe.skipIf(!url)("opening hours and absences (database)", { timeout: 30_000
 		);
 		expect((await read()).lives).toEqual(["hours"]);
 		cache.tags.length = 0;
-		expect(await getAwayDates([page.id])).toEqual({});
+		expect(await getResultSchedules([page.id])).toEqual({});
 		expect(cache.tags).toContain(`schedule:${page.id}`);
 		await owner.schedule.saveAbsence(
 			absence(page, { id, startsOn: day(-3), endsOn: day(3), siteId: null }),
 		);
-		expect(await getAwayDates([page.id])).toEqual({ [page.id]: day(3) });
+		expect(await getResultSchedules([page.id])).toEqual({
+			[page.id]: { awayUntil: day(3), newPatients: [] },
+		});
 	});
 
 	it("offers and accepts no appointment on the days of an absence that closes booking", async () => {

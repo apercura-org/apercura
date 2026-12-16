@@ -432,7 +432,15 @@
 		"outsidePlace": "Praktiziert außerhalb {whereOf}",
 		"bookingOpenSome": "Einige Gesundheitsfachkräfte nehmen Online-Buchungen an: Deren nächster freier Termin wird angezeigt. {phone, select, yes {Bei den anderen rufen Sie die Praxis an oder wenden Sie sich an die Einrichtung.} other {Bei den anderen wenden Sie sich an die Praxis oder die Einrichtung.}}",
 		"notCoveredTitle": "Apercura deckt {country} noch nicht ab",
-		"notCoveredBody": "Apercura führt vorerst die Gesundheitsfachkräfte dieser Länder. Wählen Sie eines, um dort zu suchen:"
+		"notCoveredBody": "Apercura führt vorerst die Gesundheitsfachkräfte dieser Länder. Wählen Sie eines, um dort zu suchen:",
+		"newPatients": {
+			"filter": "Nur wer neue Patientinnen und Patienten aufnimmt",
+			"all": "Alle Ergebnisse anzeigen",
+			"stated": "Bisher haben es nur wenige angegeben: {count} in diesen Ergebnissen.",
+			"few": "Bisher haben es nur wenige angegeben.",
+			"emptyTitle": "Hier hat niemand angegeben, neue Patientinnen und Patienten aufzunehmen",
+			"emptyBody": "Wer nichts angegeben hat, nimmt vielleicht welche auf: Fragen Sie direkt nach."
+		}
 	},
 	"AreaGap": {
 		"cyNorth": "This place lies in the areas where the Government of the Republic of Cyprus does not exercise effective control. The open lists this directory is built from do not cover them, so it lists no place of care there.",
@@ -3768,6 +3776,17 @@
 				"Wenn Sie diese Anfrage nicht gesendet haben, ignorieren Sie diese E-Mail: Keine Seite und kein Konto wurde geändert."
 			]
 		},
+		"newPatientsReminder": {
+			"subject": "Nehmen Sie neue Patientinnen und Patienten auf? Bestätigen Sie Ihre Angabe",
+			"title": "Nehmen Sie neue Patientinnen und Patienten auf? Bestätigen Sie Ihre Angabe",
+			"body": [
+				"Guten Tag {name},",
+				"Am {stated} haben Sie auf Ihrer Seite angegeben, ob Sie neue Patientinnen und Patienten aufnehmen. Ohne Bestätigung wird dies nach dem {until} nicht mehr angezeigt.",
+				"Wenn sich nichts geändert hat, öffnen Sie Ihren Bereich und wählen Sie „Heute bestätigen“. Andernfalls ändern Sie die Angabe dort."
+			],
+			"action": "Meinen Bereich öffnen",
+			"notes": ["Das Öffnen dieses Links bestätigt nichts: Das tun Sie in Ihrem Bereich."]
+		},
 		"adminClaims": {
 			"subject": "{count, plural, one {# Beanspruchung zu prüfen} other {# Beanspruchungen zu prüfen}}",
 			"title": "{count, plural, one {Eine Beanspruchung wartet auf eine Entscheidung} other {# Beanspruchungen warten auf eine Entscheidung}}",
@@ -4281,6 +4300,16 @@
 			"overlap": "Diese Zeiten überschneiden sich.",
 			"missing": "Geben Sie Beginn und Ende ein."
 		},
+		"newPatients": {
+			"heading": "Neue Patientinnen und Patienten",
+			"lead": "Geben Sie für jeden Ort an, ob Sie neue Patientinnen und Patienten aufnehmen. Ihre Seite und die Suche zeigen es mit dem Datum {days} Tage lang. Bestätigen Sie es, damit es sichtbar bleibt.",
+			"question": "Nehmen Sie neue Patientinnen und Patienten auf?",
+			"unstated": "Ich gebe es nicht an",
+			"save": "Speichern",
+			"confirm": "Heute bestätigen",
+			"until": "Angegeben am {date}. Sichtbar bis {until}, sofern Sie es nicht erneut bestätigen.",
+			"lapsed": "Angegeben am {date} und seitdem nicht bestätigt: nicht mehr sichtbar."
+		},
 		"absences": {
 			"heading": "Abwesenheiten und Schließungen",
 			"lead": "Urlaub, Fortbildung, Umbau. Ihre Seite kündigt sie {days} Tage vor Beginn an und entfernt sie nach dem Ende.",
@@ -4312,7 +4341,10 @@
 			"blocks": "An diesen Tagen keine Online-Termine anbieten",
 			"stillOpen": "Die Online-Buchung bleibt an diesen Tagen offen.",
 			"booked": "{count, plural, one {An diesen Tagen ist bereits # Termin gebucht. Er bleibt bestehen: Verschieben oder stornieren Sie ihn bei Bedarf im Kalender.} other {An diesen Tagen sind bereits # Termine gebucht. Sie bleiben bestehen: Verschieben oder stornieren Sie sie bei Bedarf im Kalender.}}",
-			"link": "Kalender öffnen"
+			"link": "Kalender öffnen",
+			"newPatientsRefused": "Ihre Online-Terminbuchung lehnt neue Patientinnen und Patienten an diesem Ort ab.",
+			"newPatientsAccepted": "Ihre Online-Terminbuchung nimmt an diesem Ort noch neue Patientinnen und Patienten an.",
+			"newPatientsLink": "Einstellungen des Kalenders öffnen"
 		}
 	},
 	"Schedule": {
@@ -4325,7 +4357,16 @@
 		"closedDay": "Geschlossen am {from}",
 		"awayUntil": "Abwesend bis {date}",
 		"closedUntil": "Geschlossen bis {date}",
-		"emergency": "Bei Lebensgefahr wählen Sie {numbers}."
+		"emergency": "Bei Lebensgefahr wählen Sie {numbers}.",
+		"newPatients": {
+			"label": "Neue Patientinnen und Patienten",
+			"open": "Nimmt neue Patientinnen und Patienten auf",
+			"waitingList": "Warteliste für neue Patientinnen und Patienten",
+			"closed": "Nimmt keine neuen Patientinnen und Patienten auf",
+			"statedOn": "Angegeben am {date}",
+			"familyDoctor": "Nimmt neue Patientinnen und Patienten auf, auch als Hausärztin oder Hausarzt",
+			"notFamilyDoctor": "Nimmt neue Patientinnen und Patienten auf, aber nicht als Hausärztin oder Hausarzt"
+		}
 	},
 	"Admin": {
 		"claims": {

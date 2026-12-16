@@ -1,12 +1,14 @@
 import "server-only";
 
 import { LISTING_PAGE_SIZE } from "@apercura/core";
+import { publishesNewPatients } from "@apercura/core/new-patients";
 import { isFrEstablishmentListingSlug } from "@apercura/core/taxonomy";
 import type { Sql } from "@apercura/db";
 import { cacheLife, cacheTag } from "next/cache";
 import { OWNER_SHOWS_PHONE } from "~/lib/owner-phone";
 import { NOT_DEPARTMENT_CITY, REGION_LISTING_MARKETS } from "~/lib/places";
 import { label } from "~/lib/practitioner-view";
+import { LISTED_AS_TAKING_NEW_PATIENTS } from "~/lib/slovenian-practice";
 import { cacheTags } from "../cache-tags";
 import { getSql, hasDatabaseUrl } from "../db";
 import { type PlaceAreaScope, placeArea } from "./place-area";
@@ -27,6 +29,8 @@ export type ListedPractitioner = PractitionerLink & {
 	optam: string | null;
 	carteVitale: boolean | null;
 	practiceKind: string;
+	/** The place listed: what its owner states of it is read by it. */
+	siteId: number;
 	siteName: string | null;
 	addressLine: string | null;
 	postcode: string | null;
@@ -127,7 +131,7 @@ export async function getLandingPage(scope: LandingScope): Promise<LandingPage |
 				members AS (
 					SELECT DISTINCT ON (p.id) p.id, p.slug, p.title_code, p.civility_code, p.first_name,
 						p.last_name, p.listing_slug, p.billing_sector, p.optam, p.carte_vitale,
-						a.practice_kind, s.name AS site_name,
+						a.practice_kind, s.id AS site_id, s.name AS site_name,
 						coalesce(s.geo_address_line, s.address_line) AS address_line, s.postcode,
 						-- Without a registry phone, the practitioner's Ameli phone at that address (#290).
 						coalesce(s.phone, a.ameli_phone) AS phone, s.slug AS establishment_slug,
@@ -146,16 +150,14 @@ export async function getLandingPage(scope: LandingScope): Promise<LandingPage |
 				SELECT id, slug, title_code AS "titleCode", civility_code AS "civilityCode",
 					first_name AS "firstName", last_name AS "lastName", listing_slug AS "listingSlug",
 					billing_sector AS "billingSector", optam, carte_vitale AS "carteVitale",
-					practice_kind AS "practiceKind", site_name AS "siteName", address_line AS "addressLine",
+					practice_kind AS "practiceKind", site_id AS "siteId", site_name AS "siteName", address_line AS "addressLine",
 					postcode, place_name AS "placeName",
 					-- Unless the page's owner hid it (OWNER_SHOWS_PHONE), read for the rows listed only.
 					CASE WHEN ${sql.unsafe(OWNER_SHOWS_PHONE("members.id"))} THEN phone END AS phone,
 					establishment_slug AS "establishmentSlug",
-					CASE WHEN ${country} = 'SI' THEN (
-						SELECT bool_or(x.mode_code = 'accepting') FROM directory.activities x
-						WHERE x.practitioner_id = members.id AND x.removed_at IS NULL AND NOT x.hidden
-							AND x.mode_code IN ('accepting', 'closed')
-					) END AS "acceptsNewPatients"
+					CASE WHEN ${publishesNewPatients(country)}
+						THEN ${sql.unsafe(LISTED_AS_TAKING_NEW_PATIENTS("members.id"))}
+					END AS "acceptsNewPatients"
 				FROM members
 				ORDER BY directory.text_norm(last_name), directory.text_norm(first_name), id
 				LIMIT ${LISTING_PAGE_SIZE} OFFSET ${offset}

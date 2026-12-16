@@ -432,7 +432,15 @@
 		"outsidePlace": "Practises outside {where}",
 		"bookingOpenSome": "Some practitioners take online bookings: their next free time is shown. For the others, {phone, select, yes {call the practice or contact the establishment.} other {contact the practice or the establishment.}}",
 		"notCoveredTitle": "Apercura does not cover {country} yet",
-		"notCoveredBody": "For now, Apercura lists the practitioners of these countries. Choose one to search there:"
+		"notCoveredBody": "For now, Apercura lists the practitioners of these countries. Choose one to search there:",
+		"newPatients": {
+			"filter": "Only those who take new patients",
+			"all": "Show all the results",
+			"stated": "Few practitioners have stated it yet: {count} among these results.",
+			"few": "Few practitioners have stated it yet.",
+			"emptyTitle": "Nobody here has stated that they take new patients",
+			"emptyBody": "Those who have stated nothing may take some: contact them to ask."
+		}
 	},
 	"AreaGap": {
 		"cyNorth": "This place lies in the areas where the Government of the Republic of Cyprus does not exercise effective control. The open lists this directory is built from do not cover them, so it lists no place of care there.",
@@ -3766,6 +3774,17 @@
 				"If you did not send this request, ignore this email: no page and no account was changed."
 			]
 		},
+		"newPatientsReminder": {
+			"subject": "Do you take new patients? Confirm your statement",
+			"title": "Do you take new patients? Confirm your statement",
+			"body": [
+				"Hello {name},",
+				"On {stated} you stated on your page whether you take new patients. Without a confirmation, this is no longer shown after {until}.",
+				"If nothing has changed, open your space and choose “Confirm today”. If it has, state it again there."
+			],
+			"action": "Open my space",
+			"notes": ["Opening this link confirms nothing: you do it in your space."]
+		},
 		"adminClaims": {
 			"subject": "{count, plural, one {# claim to review} other {# claims to review}}",
 			"title": "{count, plural, one {A claim is waiting for a decision} other {# claims are waiting for a decision}}",
@@ -4279,6 +4298,16 @@
 			"overlap": "These hours overlap.",
 			"missing": "Enter the opening and the closing time."
 		},
+		"newPatients": {
+			"heading": "New patients",
+			"lead": "Whether you take new patients at each place. Your page and the search show it with its date for {days} days. Confirm it to keep it shown.",
+			"question": "Do you take new patients?",
+			"unstated": "I do not state it",
+			"save": "Save",
+			"confirm": "Confirm today",
+			"until": "Stated on {date}. Shown until {until}, unless you confirm it again.",
+			"lapsed": "Stated on {date} and not confirmed since: no longer shown."
+		},
 		"absences": {
 			"heading": "Absences and closures",
 			"lead": "Leave, training, works. Your page announces them {days} days before they start and stops when they end.",
@@ -4310,7 +4339,10 @@
 			"blocks": "Offer no online booking on these days",
 			"stillOpen": "Online booking stays open on these days.",
 			"booked": "{count, plural, one {# appointment is already booked on these days. It is kept: move or cancel it in the agenda if needed.} other {# appointments are already booked on these days. They are kept: move or cancel them in the agenda if needed.}}",
-			"link": "Open the agenda"
+			"link": "Open the agenda",
+			"newPatientsRefused": "Your online booking refuses new patients at this place.",
+			"newPatientsAccepted": "Your online booking still accepts new patients at this place.",
+			"newPatientsLink": "Open the agenda settings"
 		}
 	},
 	"Schedule": {
@@ -4323,7 +4355,16 @@
 		"closedDay": "Closed on {from}",
 		"awayUntil": "Away until {date}",
 		"closedUntil": "Closed until {date}",
-		"emergency": "In a life-threatening emergency, call {numbers}."
+		"emergency": "In a life-threatening emergency, call {numbers}.",
+		"newPatients": {
+			"label": "New patients",
+			"open": "Takes new patients",
+			"waitingList": "Waiting list for new patients",
+			"closed": "Takes no new patients",
+			"statedOn": "Stated on {date}",
+			"familyDoctor": "Takes new patients, including as their family doctor",
+			"notFamilyDoctor": "Takes new patients, but not as their family doctor"
+		}
 	},
 	"Admin": {
 		"claims": {

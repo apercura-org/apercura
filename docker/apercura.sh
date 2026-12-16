@@ -10,8 +10,8 @@ Usage: apercura <command> [arguments]
   migrate                Wait for the database, apply pending migrations and the roles'
                          passwords (DATABASE_URL_MIGRATE, or built from POSTGRES_PASSWORD)
   jobs:tick [job]        Run the scheduled jobs once (expire, reminders, outbox,
-                         notifications, absences, next-free, purge, claim-documents),
-                         rotate-keys after a key rotation, or
+                         notifications, absences, new-patients, next-free, purge,
+                         claim-documents), rotate-keys after a key rotation, or
                          warm [--restart] for the next slice of the cache warm-up
   etl:fr [flags]         Import the French open data (e.g. --department 75, --dry-run)
   etl:at [flags]         Import the Austrian open data (Vienna, Styria, Salzburg lists)

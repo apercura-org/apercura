@@ -1,5 +1,11 @@
 import "server-only";
 import {
+	type NewPatientsStatus,
+	newPatientsShownUntil,
+	ownerStatesNewPatients,
+	statesFamilyDoctor,
+} from "@apercura/core/new-patients";
+import {
 	type AbsencePhase,
 	absencePhase,
 	absencesConflict,
@@ -9,9 +15,14 @@ import {
 } from "@apercura/core/schedule";
 import { instantToLocalDate } from "@apercura/core/time";
 import type { Database } from "@apercura/db";
-import { practitionerAbsences, practitionerOpeningHours } from "@apercura/db/schema";
+import {
+	practitionerAbsences,
+	practitionerNewPatients,
+	practitionerOpeningHours,
+} from "@apercura/db/schema";
 import { and, eq } from "drizzle-orm";
-import type { AbsenceData, OpeningHoursData } from "~/lib/schedule-schema";
+import type { AbsenceData, NewPatientsData, OpeningHoursData } from "~/lib/schedule-schema";
+import { bookingEnabled } from "../booking/config";
 import { practitionerTransaction } from "../booking/locks";
 import { cacheTags } from "../cache-tags";
 import { expireTag, type Revalidate } from "../refresh";
@@ -19,12 +30,12 @@ import { type PlaceHours, SCHEDULE_PRACTICE_KINDS } from "./read";
 import { scheduleTimeZone } from "./time-zone";
 
 /*
- * Opening hours and absences, entered by the owner of a claimed page (`/pro/horaires`). The
- * practitioner always comes from the organization the membership middleware checked.
+ * Opening hours, whether new patients are taken, and absences, entered by the owner of a claimed
+ * page (`/pro/horaires`). The practitioner always comes from the organization the membership middleware checked.
  */
 
 export class ScheduleError extends Error {
-	constructor(readonly code: "NOT_FOUND" | "OVERLAP" | "PAST" | "TOO_MANY") {
+	constructor(readonly code: "NOT_FOUND" | "NOT_APPLICABLE" | "OVERLAP" | "PAST" | "TOO_MANY") {
 		super(code);
 		this.name = "ScheduleError";
 	}
@@ -39,6 +50,7 @@ type PlaceRow = {
 	practiceKind: string;
 	hidden: boolean;
 	country: string;
+	listingSlug: string | null;
 	regionCode: string | null;
 };
 
@@ -48,7 +60,7 @@ async function placesOf(db: Pick<Database, "$client">, practitionerId: number) {
 		SELECT s.id AS "siteId", coalesce(s.name, s.finess_name) AS name,
 			coalesce(s.geo_address_line, s.address_line) AS "addressLine", s.postcode,
 			pl.name AS "placeName", a.practice_kind AS "practiceKind", a.hidden,
-			p.country, pl.department_code AS "regionCode"
+			p.country, p.listing_slug AS "listingSlug", pl.department_code AS "regionCode"
 		FROM directory.activities a
 		JOIN directory.practitioners p ON p.id = a.practitioner_id
 		JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL
@@ -76,12 +88,31 @@ export async function scheduleEditorData(
 ) {
 	const { organizationId, practitionerId, nowMs } = input;
 	const now = new Date(nowMs).toISOString();
-	const [places, hours, absences, [page]] = await Promise.all([
+	const [places, hours, statements, agendas, absences, [page]] = await Promise.all([
 		placesOf(db, practitionerId),
 		db.$client<PlaceHours[]>`
 			SELECT site_id AS "siteId", hours AS week, by_appointment_only AS "byAppointmentOnly", note
 			FROM directory.practitioner_opening_hours WHERE practitioner_id = ${practitionerId}
 		`,
+		db
+			.select({
+				siteId: practitionerNewPatients.siteId,
+				status: practitionerNewPatients.status,
+				asFamilyDoctor: practitionerNewPatients.asFamilyDoctor,
+				confirmedAt: practitionerNewPatients.confirmedAt,
+			})
+			.from(practitionerNewPatients)
+			.where(eq(practitionerNewPatients.practitionerId, practitionerId)),
+		// Whether a place's open agendas let a new patient book, where online booking runs.
+		bookingEnabled()
+			? db.$client<{ siteId: number; acceptsNewPatients: boolean }[]>`
+				SELECT site_id AS "siteId", bool_or(accepts_new_patients) AS "acceptsNewPatients"
+				FROM care.calendars
+				WHERE practitioner_id = ${practitionerId} AND organization_id = ${organizationId}
+					AND status = 'open'
+				GROUP BY site_id
+			`
+			: [],
 		// Appointments already taken on the days of an absence, each read in its agenda's time zone:
 		// how many, never whose.
 		db.$client<
@@ -132,13 +163,39 @@ export async function scheduleEditorData(
 		hasAgenda: page?.agenda ?? false,
 		/** Today at the first place: the earliest last day of a new absence. */
 		today: todayIn(zoneOf(places, null), nowMs),
-		places: places.map(({ country: _country, regionCode: _regionCode, ...place }) => {
+		/** The owner says whether they take new patients, and as a family doctor (France's GPs). */
+		statesNewPatients: places.some((place) =>
+			ownerStatesNewPatients(place.country, place.listingSlug),
+		),
+		statesFamilyDoctor: places.some((place) =>
+			statesFamilyDoctor(place.country, place.listingSlug),
+		),
+		places: places.map(({ country: _, listingSlug: __, regionCode: ___, ...place }) => {
 			const stated = hours.find((item) => item.siteId === place.siteId);
+			const statement = statements.find((item) => item.siteId === place.siteId);
+			const agenda = agendas.find((item) => item.siteId === place.siteId);
+			const until = statement ? newPatientsShownUntil(statement.confirmedAt.getTime()) : null;
+			const zone = zoneOf(places, place.siteId);
 			return {
 				...place,
 				week: checkOpeningWeek(stated?.week).week,
 				byAppointmentOnly: stated?.byAppointmentOnly ?? false,
 				note: stated?.note ?? null,
+				newPatients:
+					statement && until !== null
+						? {
+								status: statement.status as NewPatientsStatus,
+								asFamilyDoctor: statement.asFamilyDoctor,
+								statedOn: todayIn(zone, statement.confirmedAt.getTime()),
+								shownUntil: todayIn(zone, until),
+								/** No longer shown: not confirmed in time. */
+								lapsed: until <= nowMs,
+							}
+						: null,
+				/** Online booking does the opposite of what is stated. */
+				agendaDisagrees: Boolean(
+					statement && agenda && agenda.acceptsNewPatients !== (statement.status === "open"),
+				),
 			};
 		}),
 		absences: [...absences]
@@ -182,6 +239,53 @@ export async function saveOpeningHours(
 		.values({ practitionerId, siteId: input.siteId, ...values })
 		.onConflictDoUpdate({
 			target: [practitionerOpeningHours.practitionerId, practitionerOpeningHours.siteId],
+			set: values,
+		});
+}
+
+/**
+ * States whether new patients are taken at one place, as of now; null states nothing any more.
+ * Confirming is stating the same again: its date, the reminder and the 90 days start over.
+ */
+export async function saveNewPatients(
+	db: Database,
+	input: { practitionerId: number; nowMs: number; statement: NewPatientsData },
+) {
+	const { practitionerId, nowMs } = input;
+	const { siteId, status, asFamilyDoctor } = input.statement;
+	const place = (await placesOf(db, practitionerId)).find((item) => item.siteId === siteId);
+	if (!place) throw new ScheduleError("NOT_FOUND");
+	if (status === null) {
+		await db
+			.delete(practitionerNewPatients)
+			.where(
+				and(
+					eq(practitionerNewPatients.practitionerId, practitionerId),
+					eq(practitionerNewPatients.siteId, siteId),
+				),
+			);
+		return;
+	}
+	if (
+		!ownerStatesNewPatients(place.country, place.listingSlug) ||
+		(asFamilyDoctor !== null && !statesFamilyDoctor(place.country, place.listingSlug))
+	) {
+		throw new ScheduleError("NOT_APPLICABLE");
+	}
+	const now = new Date(nowMs);
+	const values = {
+		status,
+		asFamilyDoctor,
+		confirmedAt: now,
+		remindedAt: null,
+		lapsedAt: null,
+		updatedAt: now,
+	};
+	await db
+		.insert(practitionerNewPatients)
+		.values({ practitionerId, siteId, ...values })
+		.onConflictDoUpdate({
+			target: [practitionerNewPatients.practitionerId, practitionerNewPatients.siteId],
 			set: values,
 		});
 }
@@ -243,7 +347,7 @@ export async function deleteAbsence(db: Database, practitionerId: number, id: nu
 
 /**
  * The pages that print a practitioner's schedule: their own, and the lists that hold them, which
- * take the `schedule` tag only once they know of an absence. The page's read model is not
+ * take the `schedule` tag only once they know of an absence or a statement about new patients. The page's read model is not
  * rebuilt: none of this is in it.
  */
 export function expireSchedulePages(practitionerId: number, revalidate: Revalidate = expireTag) {

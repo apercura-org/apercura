@@ -1,5 +1,6 @@
 import { Fact, FactList, MapView, PhoneIcon, Place } from "@apercura/ui";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { NewPatientsStatement } from "~/components/new-patients";
 import { TextLink } from "~/components/text-link";
 import { clientEnv } from "~/env";
 import { marketOf } from "~/i18n/locales";
@@ -10,7 +11,7 @@ import { listsPractices } from "~/lib/markets";
 import type { SiteView } from "~/lib/practitioner-view";
 import { standaloneLink } from "~/lib/rhythm";
 import type { SlovenianActivity } from "~/lib/slovenian-practice";
-import type { PlaceHours } from "~/server/schedule/read";
+import type { PlaceHours, PlaceNewPatients } from "~/server/schedule/read";
 import { OpeningHours } from "./opening-hours";
 
 /**
@@ -25,6 +26,7 @@ export async function PlaceCard({
 	slovenian,
 	premises,
 	hours,
+	newPatients,
 }: {
 	site: SiteView;
 	locale: Locale;
@@ -39,10 +41,13 @@ export async function PlaceCard({
 	 * page that says nothing of them.
 	 */
 	hours?: PlaceHours | null;
+	/** Whether the owner takes new patients here, while their statement is recent. */
+	newPatients?: PlaceNewPatients;
 }) {
 	const t = await getTranslations({ locale, namespace: "PractitionerPage" });
 	const tP = await getTranslations({ locale, namespace: "Practitioner" });
 	const tSite = await getTranslations({ locale, namespace: "Site" });
+	const tSchedule = await getTranslations({ locale, namespace: "Schedule" });
 	const mapStrings = showMap ? await getMapStrings(locale) : undefined;
 	const name = site.name ?? labels.kind ?? t("unnamedPlace");
 	return (
@@ -81,6 +86,12 @@ export async function PlaceCard({
 		>
 			<FactList missing={(fields) => tP("notProvidedList", { fields })}>
 				{slovenian ? <SlovenianActivities activities={slovenian} locale={locale} /> : null}
+				{newPatients ? (
+					<Fact
+						label={tSchedule("newPatients.label")}
+						value={<NewPatientsStatement locale={locale} statement={newPatients} />}
+					/>
+				) : null}
 				{/* A UK practice's or Czech facility's addresses are its own premises: no type to tell apart. */}
 				{listsPractices(marketOf(locale)) || slovenian || premises ? null : (
 					<Fact

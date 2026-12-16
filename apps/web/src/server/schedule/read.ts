@@ -1,4 +1,9 @@
 import {
+	type NewPatientsStatus,
+	newPatientsShownSince,
+	newPatientsShownUntil,
+} from "@apercura/core/new-patients";
+import {
 	type AbsencePhase,
 	absencePhase,
 	awayUntil,
@@ -11,8 +16,8 @@ import { scheduleTimeZone } from "./time-zone";
 
 /*
  * What an owner stated about their presence, as the public pages print it on a civil day. One
- * reader for the practitioner page, the result cards, the MCP server and the `absences` job, so
- * none of them can disagree about the day an absence starts.
+ * reader for the practitioner page, the result cards, the MCP server and the jobs, so none of
+ * them can disagree about the day an absence starts or a statement goes.
  */
 
 /** The places an owner can speak for: those of the page editor (`editorData`). */
@@ -28,6 +33,16 @@ export type PlaceHours = {
 	note: string | null;
 };
 
+/** Whether a place takes new patients, while the statement is shown. */
+export type PlaceNewPatients = {
+	siteId: number;
+	status: NewPatientsStatus;
+	/** As their family doctor too (France's general practitioners); null when not said. */
+	asFamilyDoctor: boolean | null;
+	/** The civil day it was last confirmed, in the place's time zone. */
+	statedOn: string;
+};
+
 export type ShownAbsence = {
 	id: number;
 	/** Null: every place. */
@@ -41,6 +56,8 @@ export type ShownAbsence = {
 export type PractitionerSchedule = {
 	practitionerId: number;
 	hours: PlaceHours[];
+	/** The places whose owner said, less than 90 days ago, whether they take new patients. */
+	newPatients: PlaceNewPatients[];
 	/** Running, or starting within 30 days; soonest first. */
 	absences: ShownAbsence[];
 	/** Last day of the absence that covers every place today, else null. */
@@ -50,6 +67,8 @@ export type PractitionerSchedule = {
 	 * the day, so whoever caches this takes the `schedule` tag the job sends.
 	 */
 	changesWithDay: boolean;
+	/** The instant the first of `newPatients` goes unless it is confirmed again, else null. */
+	newPatientsUntil: number | null;
 };
 
 type ScheduleRow = {
@@ -57,6 +76,7 @@ type ScheduleRow = {
 	country: string;
 	places: { siteId: number; regionCode: string | null }[];
 	hours: PlaceHours[];
+	newPatients: (Omit<PlaceNewPatients, "statedOn"> & { confirmedMs: number })[];
 	absences: {
 		id: number;
 		siteId: number | null;
@@ -67,8 +87,28 @@ type ScheduleRow = {
 };
 
 /**
+ * The places an owner's statements are shown for, as joined rows to select from: the
+ * practitioner `p` (claimed, owned, its profile `pr` published), the activity `a` its owner does
+ * not hide and its site `s`. A site may come more than once, once per activity there.
+ */
+export const shownPlaces = (sql: Sql) => sql`
+	directory.practitioners p
+	JOIN directory.practitioner_profiles pr ON pr.practitioner_id = p.id
+		AND pr.published_at IS NOT NULL AND p.claim_status = 'claimed' AND p.owner_org_id IS NOT NULL
+		AND p.status = 'active' AND p.withheld_at IS NULL
+	JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
+		AND NOT a.hidden AND a.practice_kind = ANY (${[...SCHEDULE_PRACTICE_KINDS]}::text[])
+	JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL
+`;
+
+/** The condition that a statement `n` (`practitioner_new_patients`) is still shown at `nowMs`. */
+export const stillShown = (sql: Sql, nowMs: number) =>
+	sql`n.confirmed_at > ${new Date(newPatientsShownSince(nowMs)).toISOString()}::timestamptz`;
+
+/**
  * The schedules the public pages may show among `ids`: claimed, owned and published pages with
- * hours or an absence, at the places their owner shows. Nothing for any other id.
+ * hours, an absence or a statement about new patients, at the places their owner shows. Nothing
+ * for any other id.
  */
 export async function readSchedules(
 	sql: Sql,
@@ -82,15 +122,9 @@ export async function readSchedules(
 		WITH shown AS (
 			SELECT DISTINCT ON (a.practitioner_id, a.site_id) a.practitioner_id, a.site_id,
 				a.is_primary, a.id AS activity_id, pl.department_code
-			FROM directory.practitioners p
-			JOIN directory.practitioner_profiles pr ON pr.practitioner_id = p.id
-				AND pr.published_at IS NOT NULL
-			JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
-				AND NOT a.hidden AND a.practice_kind = ANY (${[...SCHEDULE_PRACTICE_KINDS]}::text[])
-			JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL
+			FROM ${shownPlaces(sql)}
 			LEFT JOIN directory.places pl ON pl.id = s.place_id
-			WHERE p.id = ANY (${[...ids]}::integer[]) AND p.claim_status = 'claimed'
-				AND p.owner_org_id IS NOT NULL AND p.status = 'active' AND p.withheld_at IS NULL
+			WHERE p.id = ANY (${[...ids]}::integer[])
 			ORDER BY a.practitioner_id, a.site_id, a.is_primary DESC, a.id
 		), stated AS (
 			SELECT p.id, p.country,
@@ -102,6 +136,13 @@ export async function readSchedules(
 					FROM directory.practitioner_opening_hours h
 					JOIN shown sh ON sh.practitioner_id = h.practitioner_id AND sh.site_id = h.site_id
 					WHERE h.practitioner_id = p.id), '[]'::jsonb) AS hours,
+				coalesce((SELECT jsonb_agg(jsonb_build_object('siteId', n.site_id, 'status', n.status,
+						'asFamilyDoctor', n.as_family_doctor, 'confirmedMs',
+						floor(extract(epoch FROM n.confirmed_at) * 1000)) ORDER BY n.site_id)
+					FROM directory.practitioner_new_patients n
+					JOIN shown sh ON sh.practitioner_id = n.practitioner_id AND sh.site_id = n.site_id
+					WHERE n.practitioner_id = p.id AND ${stillShown(sql, nowMs)}), '[]'::jsonb)
+					AS "newPatients",
 				coalesce((SELECT jsonb_agg(jsonb_build_object('id', x.id, 'siteId', x.site_id,
 						'startsOn', x.starts_on, 'endsOn', x.ends_on, 'note', x.note)
 						ORDER BY x.starts_on, x.id)
@@ -115,7 +156,7 @@ export async function readSchedules(
 			WHERE p.id IN (SELECT practitioner_id FROM shown)
 		)
 		SELECT * FROM stated
-		WHERE hours <> '[]'::jsonb OR absences <> '[]'::jsonb
+		WHERE hours <> '[]'::jsonb OR "newPatients" <> '[]'::jsonb OR absences <> '[]'::jsonb
 		ORDER BY id
 	`;
 	return rows.map((row) => scheduleOf(row, nowMs));
@@ -131,8 +172,14 @@ function scheduleOf(row: ScheduleRow, nowMs: number): PractitionerSchedule {
 		...absence,
 		phase: absencePhase(absence, instantToLocalDate(nowMs, zoneOf(absence.siteId)).toString()),
 	}));
+	const confirmed = row.newPatients.map((statement) => statement.confirmedMs);
 	return {
 		practitionerId: row.id,
+		newPatients: row.newPatients.map(({ confirmedMs, ...statement }) => ({
+			...statement,
+			statedOn: instantToLocalDate(confirmedMs, zoneOf(statement.siteId)).toString(),
+		})),
+		newPatientsUntil: confirmed.length > 0 ? newPatientsShownUntil(Math.min(...confirmed)) : null,
 		hours: row.hours.map((hours) => ({ ...hours, week: checkOpeningWeek(hours.week).week })),
 		absences: absences.filter(
 			(absence): absence is ShownAbsence =>

@@ -10,6 +10,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { HomeSearch } from "~/components/home-search";
 import { CountLinks } from "~/components/listing";
+import {
+	NewPatientsFilterLine,
+	NewPatientsNote,
+	newPatientsSearch,
+} from "~/components/new-patients";
 import { PageFrame } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
 import { coverageAreaName, RegionalGapNotice } from "~/components/regional-gap-notice";
@@ -39,7 +44,7 @@ import { NAMED_AREAS } from "~/lib/regional-gap";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
 import type { NearGap } from "~/server/near-gap";
 import type { PostcodePoint } from "~/server/queries/postcodes";
-import { readAwayDates } from "~/server/queries/schedule";
+import { readResultSchedules } from "~/server/queries/schedule";
 import {
 	type EstablishmentResult,
 	type PlaceSuggestion,
@@ -189,7 +194,13 @@ export default async function SearchPage({ params, searchParams }: Props) {
 	const chosen = marketOfSegment(first(raw.pays));
 	// "Où ?" is a postcode only in the format of the market searched.
 	const query = parseSearchQuery(
-		{ quoi: first(raw.quoi), ou: first(raw.ou), lieu: first(raw.lieu), pres: first(raw.pres) },
+		{
+			quoi: first(raw.quoi),
+			ou: first(raw.ou),
+			lieu: first(raw.lieu),
+			pres: first(raw.pres),
+			nouveaux: first(raw.nouveaux),
+		},
 		chosen ?? marketOf(locale),
 	);
 	const page = pageOf(first(raw.page));
@@ -215,6 +226,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
 								defaultWho={query.who}
 								defaultWhere={typedWhere(query)}
 								defaultPlaceId={query.placeId}
+								onlyNewPatients={query.newPatients}
 								compact
 							/>
 						</div>
@@ -240,6 +252,17 @@ function querySummary(
 	return null;
 }
 
+/** The parameters of a search, without its page nor its filter on new patients. */
+function searchParamsOf(query: SearchQuery): Record<string, string> {
+	const where = typedWhere(query);
+	return {
+		...(query.who ? { quoi: query.who } : {}),
+		...(where ? { ou: where } : {}),
+		...(where && query.placeId ? { lieu: String(query.placeId) } : {}),
+		...(query.near ? { pres: `${query.near.lat},${query.near.lon}` } : {}),
+	};
+}
+
 /**
  * The same search in one of the places offered: its name in "Où ?" (with its department's code
  * in France, as its suggestions write it: "Saint-Denis (93)") and the place itself (`lieu`, its
@@ -251,14 +274,14 @@ function placeHref(query: SearchQuery, candidate: PlaceSuggestion, country: Mark
 		country === "FR" && candidate.departmentCode
 			? `${candidate.name} (${candidate.departmentCode})`
 			: candidate.name;
-	return {
-		pathname: "/recherche" as const,
-		query: {
-			...(query.who ? { quoi: query.who } : {}),
-			ou: where,
-			lieu: String(candidate.id),
-		},
+	const search = {
+		...(query.who ? { quoi: query.who } : {}),
+		ou: where,
+		lieu: String(candidate.id),
 	};
+	return query.newPatients
+		? newPatientsSearch(search)
+		: { pathname: "/recherche" as const, query: search };
 }
 
 async function PlaceList({
@@ -358,6 +381,22 @@ async function OutcomeView({
 				</div>
 			);
 		case "results":
+			if (outcome.results.length === 0 && outcome.newPatients?.on && page === 1) {
+				// Nobody who says so is not nobody: how many said anything, then everyone.
+				return (
+					<div className="flex flex-col gap-6">
+						<NewPatientsFilterLine
+							locale={locale}
+							filter={outcome.newPatients}
+							query={searchParamsOf(query)}
+						/>
+						<EmptyState
+							title={t("newPatients.emptyTitle")}
+							description={t("newPatients.emptyBody")}
+						/>
+					</div>
+				);
+			}
 			if (outcome.results.length === 0 && outcome.establishments.length === 0) {
 				return (
 					<EmptyState
@@ -602,16 +641,16 @@ async function Results({
 	const t = euphonic(await getTranslations({ locale, namespace: "SearchPage" }), locale);
 	const labels = await getTaxonomyLabels(locale);
 	const mapStrings = await getMapStrings(locale);
-	const away = await readAwayDates(outcome.results.map((result) => result.id));
+	const tPage = await getTranslations({ locale, namespace: "PractitionerPage" });
+	const schedules = await readResultSchedules(outcome.results.map((result) => result.id));
+	const { newPatients } = outcome;
 	const kilometres = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
 	const from = (page - 1) * SEARCH_PAGE_SIZE + 1;
 	const to = from + outcome.results.length - 1;
 	const where = typedWhere(query);
 	const pageQuery = (target: number) => ({
-		...(query.who ? { quoi: query.who } : {}),
-		...(where ? { ou: where } : {}),
-		...(where && query.placeId ? { lieu: String(query.placeId) } : {}),
-		...(query.near ? { pres: `${query.near.lat},${query.near.lon}` } : {}),
+		...searchParamsOf(query),
+		...(newPatients?.on ? { nouveaux: "1" } : {}),
 		...(target > 1 ? { page: String(target) } : {}),
 	});
 	const pins = outcome.results.flatMap((result) =>
@@ -662,6 +701,16 @@ async function Results({
 						? t("bookingOpenSome", { phone: rowsPhoneArg(outcome.results) })
 						: t("bookingNotOpen", { phone: rowsPhoneArg(outcome.results) })}
 				</p>
+				{/* Nothing to choose while nobody has stated it, nor with one result: its line says it. */}
+				{newPatients &&
+				(newPatients.on ||
+					(newPatients.stated !== 0 && (page > 1 || outcome.results.length > 1))) ? (
+					<NewPatientsFilterLine
+						locale={locale}
+						filter={newPatients}
+						query={searchParamsOf(query)}
+					/>
+				) : null}
 			</div>
 			<ResultsMap
 				pins={pins}
@@ -686,7 +735,9 @@ async function Results({
 					]
 						.filter(Boolean)
 						.join(", ");
-					const awayUntil = away[result.id];
+					const schedule = schedules[result.id];
+					const awayUntil = schedule?.awayUntil;
+					const statement = schedule?.newPatients.find((item) => item.siteId === result.siteId);
 					return (
 						<ResultItem
 							key={result.id}
@@ -706,6 +757,16 @@ async function Results({
 											isHrFacilityListingSlug(result.listingSlug)
 										}
 									/>
+								) : null,
+								statement ? (
+									<NewPatientsNote key="new-patients" locale={locale} statement={statement} />
+								) : result.acceptsNewPatients !== null ? (
+									// Slovenia: as the insurer's list says.
+									tPage(
+										result.acceptsNewPatients
+											? "slovenia.listingAccepts"
+											: "slovenia.listingClosed",
+									)
 								) : null,
 								where && !query.near && !postcode && !result.inPlace
 									? t("outsidePlace", asWhere(placeText(where, locale)))
