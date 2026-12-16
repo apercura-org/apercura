@@ -26,6 +26,7 @@ export const GLOBAL_MAINTENANCE = [
 	"openingsJob",
 	"messagingJob",
 	"proApiJob",
+	"openDataJob",
 	"waitlistJob",
 	"newPatientAlertsJob",
 	"calendarSyncJob",
@@ -59,6 +60,8 @@ export const GLOBAL_MAINTENANCE = [
 	"purgeBilling",
 	"refreshStale",
 	"tellReachedCaps",
+	// ~/server/open-data/job.ts: reads every establishment, deletes the old editions.
+	"runOpenData",
 	"runWaitlist",
 	"sweepWaitlist",
 	// ~/server/new-patient-alerts: reads every statement and every alert.

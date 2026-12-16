@@ -202,6 +202,7 @@ export const HR_RESERVED_SEGMENTS = [
 	"on-duty-pharmacies",
 	"locum",
 	"na-vasu-stranicu",
+	"open-data",
 ] as const;
 
 /** True when `slug` can be served as a Croatian listing page. */

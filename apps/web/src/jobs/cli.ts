@@ -5,14 +5,15 @@
  *                                closed practices, absences, new patients and their alerts,
  *                                external calendars,
  *                                next free slots, purges, queued listing counts, retention,
- *                                replacements, openings, messages, paid services, admin alerts
- *                                and expired rate-limit counters
+ *                                replacements, openings, messages, paid services, admin alerts,
+ *                                expired rate-limit counters and the monthly open data files
  *   bun run jobs:tick outbox     one sub-job only (expire | waitlist | reminders | outbox |
  *                                notifications | closures | absences | new-patients |
  *                                new-patient-alerts | calendar-sync | next-free | purge |
  *                                claim-documents | claim-letters | landing-counts | requests |
  *                                page-views | locum | openings | messaging | pro-api | billing |
- *                                admin-alerts | rate-limits | audit-log)
+ *                                admin-alerts | rate-limits | audit-log |
+ *                                open-data)
  *   bun run jobs:tick sms        reminders by text message (FEATURE_SMS), part of every tick
  *   bun run jobs:tick rotate-keys after a master key rotation, never scheduled: moves every
  *                                key and platform ciphertext to ENCRYPTION_ACTIVE_KEY
@@ -54,6 +55,7 @@ const SUB_JOBS = [
 	"admin-alerts",
 	"rate-limits",
 	"audit-log",
+	"open-data",
 	"rotate-keys",
 	"warm",
 ] as const;
@@ -114,6 +116,7 @@ async function main() {
 			"admin-alerts": () => jobs.adminAlertsJob(db, now()),
 			"rate-limits": () => jobs.rateLimitsJob(db, now()),
 			"audit-log": () => jobs.auditLogJob(auditDb),
+			"open-data": () => jobs.openDataJob(db, now()),
 			warm: async () => {
 				const { runWarm } = await import("../server/warm/run");
 				const { readBuildId, sqlWarmStore } = await import("../server/warm/store");

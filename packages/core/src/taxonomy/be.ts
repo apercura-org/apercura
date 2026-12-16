@@ -152,6 +152,8 @@ export const BE_RESERVED_SEGMENTS = [
 	"remplacement",
 	"op-uw-website",
 	"sur-votre-site",
+	"open-data",
+	"donnees-ouvertes",
 ] as const;
 
 /** True when `slug` can be served as a Belgian listing page. */

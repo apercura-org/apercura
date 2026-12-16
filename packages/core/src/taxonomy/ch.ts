@@ -269,6 +269,9 @@ export const CH_RESERVED_SEGMENTS = [
 	"auf-ihrer-website",
 	"sur-votre-site",
 	"sul-suo-sito",
+	"offene-daten",
+	"donnees-ouvertes",
+	"dati-aperti",
 ] as const;
 
 /** True when `slug` can be served as a Swiss listing page. */

@@ -71,6 +71,7 @@ const ETL_FORBIDDEN = [
 	"directory.contact_optouts",
 	"directory.admin_alerts",
 	"directory.page_view_days",
+	"directory.open_data_editions",
 	"directory.practitioner_opening_hours",
 	"directory.practitioner_absences",
 	"directory.practitioner_new_patients",

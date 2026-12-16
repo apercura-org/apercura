@@ -19485,6 +19485,86 @@
 			"open": "Ihre Seite ist bereits geprüft: Angebote öffnen"
 		}
 	},
+	"OpenDataPage": {
+		"metaTitle": "Offene Daten: Gesundheitseinrichtungen · Apercura",
+		"metaDescription": "Frankreichs Gesundheitseinrichtungen zum Herunterladen: Namen, Arten, Adressen und Koordinaten, jeden Monat als CSV und GeoJSON, Licence Ouverte 2.0.",
+		"title": "Offene Daten",
+		"datasetTitle": "Gesundheitseinrichtungen in Frankreich",
+		"lead": "Die Einrichtungen des Verzeichnisses zum freien Herunterladen und Weiterverwenden: jeden Monat eine neue Ausgabe aus öffentlichen Registern.",
+		"latest": {
+			"heading": "Ausgabe {month}",
+			"intro": "{count, plural, one {# Einrichtung} other {# Einrichtungen}}, nach der FINESS-Datei vom {source}. Veröffentlicht am {published}.",
+			"replaces": "Diese Ausgabe ersetzt alle früheren. Löschen Sie die Ausgaben, die Sie besitzen, und verbreiten Sie sie nicht weiter."
+		},
+		"none": {
+			"heading": "Zurzeit keine Ausgabe",
+			"body": "Die nächste Ausgabe erscheint hier, sobald sie fertig ist."
+		},
+		"files": {
+			"caption": "Dateien der Ausgabe {month}",
+			"file": "Datei",
+			"size": "Größe",
+			"checksum": "SHA-256-Prüfsumme",
+			"kilobytes": "{size} kB",
+			"megabytes": "{size} MB",
+			"names": {
+				"csv": "Einrichtungen, CSV",
+				"geojson": "Einrichtungen, GeoJSON",
+				"datapackage": "Beschreibung der Dateien, JSON (Data Package)"
+			}
+		},
+		"content": {
+			"heading": "Was die Dateien enthalten",
+			"holds": "Eine Zeile für jede Einrichtung mit einer Seite im Verzeichnis: Apotheken, Pflegeheime, Labore, Gesundheitszentren, Krankenhäuser, Kliniken und die anderen Orte, die Patienten aufsuchen oder anrufen. Jede ist ihrer heutigen Gemeinde, ihrem Département und ihrer Region zugeordnet, mit den Koordinaten des Registers oder ersatzweise dem Mittelpunkt der Gemeinde.",
+			"leavesOut": "Die Dateien nennen keine Gesundheitsfachkräfte. Sie enthalten weder Telefonnummern noch E-Mail-Adressen, nichts, was eine Einrichtung ihrer Seite hinzugefügt hat, und keine Einrichtung, deren Seite entfernt wurde.",
+			"formulas": "Die CSV-Datei ist in UTF-8 kodiert, mit Kommas getrennt und beginnt mit den Feldnamen. Einem Text, der mit einem Zeichen beginnt, das eine Tabellenkalkulation als Formel lesen würde, steht ein Apostroph voran. Codes sind Texte: Behalten Sie beim Öffnen ihre führenden Nullen bei."
+		},
+		"licence": {
+			"heading": "Lizenz und Quellenangaben",
+			"body": "Die Dateien stehen unter der Licence Ouverte 2.0 (Etalab): Sie dürfen sie weiterverwenden, auch kommerziell, wenn Sie die folgenden Quellen und das Datum der Daten nennen.",
+			"read": "Licence Ouverte 2.0 lesen"
+		},
+		"objection": {
+			"heading": "Einer Veröffentlichung widersprechen",
+			"body": "Eine Einrichtung trägt manchmal den Namen einer Person, zum Beispiel eine Apotheke. Diese Person kann der Veröffentlichung nach Artikel 21 DSGVO ohne Angabe von Gründen widersprechen. Die Seite wird ausgeblendet, sobald der Antrag eingeht, und die Dateien werden zugleich zurückgezogen und dann ohne die Einrichtung neu erstellt.",
+			"reuse": "Wenn Sie diese Dateien weiterverwenden, ersetzen Sie Ihre Kopie mindestens einmal im Monat: Eine Ausgabe wird neu erstellt, wenn jemand widerspricht, und so erreicht Sie ein Widerspruch.",
+			"link": "Der Veröffentlichung einer Seite widersprechen"
+		},
+		"fields": {
+			"heading": "Felder",
+			"intro": "Die GeoJSON-Datei enthält dieselben Felder; ihre Koordinaten sind die Geometrie jedes Objekts.",
+			"name": "Feld",
+			"type": "Typ",
+			"description": "Beschreibung",
+			"types": {
+				"string": "Text",
+				"number": "Zahl",
+				"date": "Datum",
+				"uri": "Webadresse"
+			},
+			"items": {
+				"finess": "FINESS-Nummer der Einrichtung, 9 Zeichen. Sie kennzeichnet die Zeile.",
+				"name": "Name, wie ihn das Register schreibt.",
+				"kind": "Art der Einrichtung im Verzeichnis (pharmacie, ehpad, laboratoire…), nach ihrer Kategorie.",
+				"category_code": "Kategorie der Einrichtung im Register (Nomenklatur TRE_R66).",
+				"address": "Hausnummer und Straße.",
+				"postcode": "Postleitzahl, 5 Ziffern.",
+				"town": "Ort der Postanschrift, wie ihn das Register schreibt.",
+				"commune_code": "INSEE-Code der heutigen Gemeinde oder, in Paris, Lyon und Marseille, des Arrondissements.",
+				"commune_name": "Name dieser Gemeinde oder dieses Arrondissements.",
+				"department_code": "INSEE-Code des Départements.",
+				"department_name": "Name des Départements.",
+				"region_code": "INSEE-Code der Region.",
+				"region_name": "Name der Region.",
+				"latitude": "Breitengrad in Dezimalgrad (WGS 84).",
+				"longitude": "Längengrad in Dezimalgrad (WGS 84).",
+				"location_precision": "„establishment“ für den Punkt des Registers, „commune“ für den Mittelpunkt der Gemeinde.",
+				"care_offered": "Bei einem Gesundheitszentrum die Leistungen laut Verzeichnis der Krankenversicherung, durch einen senkrechten Strich getrennt.",
+				"page_url": "Adresse der Seite der Einrichtung.",
+				"source_date": "Datum der FINESS-Datei, aus der die Zeile stammt."
+			}
+		}
+	},
 	"ClaimLetter": {
 		"claimant": {
 			"metaTitle": "Code per Post erhalten · Apercura",

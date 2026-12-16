@@ -589,6 +589,13 @@
       "when": 1798062330000,
       "tag": "0083_claim_by_post",
       "breakpoints": true
+    },
+    {
+      "idx": 84,
+      "version": "7",
+      "when": 1798062390000,
+      "tag": "0084_open_data",
+      "breakpoints": true
     }
   ]
 }

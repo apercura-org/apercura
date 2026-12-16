@@ -20,6 +20,7 @@
 		"./locum/contract": "./src/locum/contract/index.ts",
 		"./new-patient-alerts": "./src/new-patient-alerts.ts",
 		"./new-patients": "./src/new-patients.ts",
+		"./open-data": "./src/open-data/index.ts",
 		"./openings": "./src/openings/index.ts",
 		"./practice-site": "./src/practice-site.ts",
 		"./profile": "./src/profile.ts",

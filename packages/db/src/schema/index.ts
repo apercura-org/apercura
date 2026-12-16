@@ -12,6 +12,7 @@ export * from "./locum-worked-days";
 export * from "./messaging";
 export * from "./new-patient-alerts";
 export * from "./notifications";
+export * from "./open-data";
 export * from "./patient-messages";
 export * from "./practice-sites";
 export * from "./pro-api";

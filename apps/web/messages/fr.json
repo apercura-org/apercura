@@ -19483,6 +19483,86 @@
 			"open": "Votre page est déjà vérifiée : ouvrir les annonces"
 		}
 	},
+	"OpenDataPage": {
+		"metaTitle": "Données ouvertes : établissements de santé · Apercura",
+		"metaDescription": "Téléchargez les établissements de santé de France : noms, types, adresses et coordonnées, chaque mois, en CSV et GeoJSON sous Licence Ouverte 2.0.",
+		"title": "Données ouvertes",
+		"datasetTitle": "Établissements de santé de France",
+		"lead": "Les établissements de l’annuaire, à télécharger et à réutiliser librement : une nouvelle édition chaque mois, établie à partir des registres publics.",
+		"latest": {
+			"heading": "Édition de {month}",
+			"intro": "{count, plural, one {# établissement} many {# d’établissements} other {# établissements}}, d’après le fichier FINESS du {source}. Publiée le {published}.",
+			"replaces": "Cette édition remplace toutes les précédentes. Supprimez celles que vous détenez et cessez de les diffuser."
+		},
+		"none": {
+			"heading": "Pas d’édition pour le moment",
+			"body": "La prochaine édition paraîtra ici dès qu’elle sera prête."
+		},
+		"files": {
+			"caption": "Fichiers de l’édition de {month}",
+			"file": "Fichier",
+			"size": "Taille",
+			"checksum": "Empreinte SHA-256",
+			"kilobytes": "{size} ko",
+			"megabytes": "{size} Mo",
+			"names": {
+				"csv": "Établissements, CSV",
+				"geojson": "Établissements, GeoJSON",
+				"datapackage": "Description des fichiers, JSON (Data Package)"
+			}
+		},
+		"content": {
+			"heading": "Ce que contiennent les fichiers",
+			"holds": "Une ligne par établissement qui a une page dans l’annuaire : pharmacies, EHPAD, laboratoires, centres de santé, hôpitaux, cliniques et autres lieux qu’un patient fréquente ou appelle. Chacun est rattaché à sa commune actuelle, à son département et à sa région, avec les coordonnées que donne le registre ou, à défaut, le centre de la commune.",
+			"leavesOut": "Les fichiers ne citent aucun professionnel. Ils ne contiennent ni numéro de téléphone ni adresse e-mail, rien de ce qu’un établissement a ajouté à sa page, et aucun établissement dont la page a été retirée.",
+			"formulas": "Le fichier CSV est en UTF-8, séparé par des virgules, avec les noms des champs en première ligne. Un texte qui commence par un caractère qu’un tableur lirait comme une formule est précédé d’une apostrophe. Les codes sont des textes : gardez leurs zéros initiaux à l’ouverture du fichier."
+		},
+		"licence": {
+			"heading": "Licence et mentions",
+			"body": "Les fichiers sont sous Licence Ouverte 2.0 (Etalab) : vous pouvez les réutiliser, y compris à des fins commerciales, à condition de citer les sources ci-dessous et la date des données.",
+			"read": "Lire la Licence Ouverte 2.0"
+		},
+		"objection": {
+			"heading": "S’opposer à une publication",
+			"body": "Un établissement porte parfois le nom d’une personne, une pharmacie par exemple. Cette personne peut s’opposer à sa publication, en vertu de l’article 21 du RGPD et sans se justifier. La page est masquée dès réception de la demande, et les fichiers sont retirés au même moment, puis établis de nouveau sans l’établissement.",
+			"reuse": "Si vous réutilisez ces fichiers, remplacez votre copie au moins une fois par mois : une édition est établie de nouveau quand quelqu’un s’oppose, et c’est ainsi qu’une opposition vous parvient.",
+			"link": "S’opposer à la publication d’une page"
+		},
+		"fields": {
+			"heading": "Champs",
+			"intro": "Le fichier GeoJSON contient les mêmes champs ; ses coordonnées sont la géométrie de chaque objet.",
+			"name": "Champ",
+			"type": "Type",
+			"description": "Description",
+			"types": {
+				"string": "Texte",
+				"number": "Nombre",
+				"date": "Date",
+				"uri": "Adresse web"
+			},
+			"items": {
+				"finess": "Numéro FINESS de l’établissement, 9 caractères. Il identifie la ligne.",
+				"name": "Nom, tel que le registre l’écrit.",
+				"kind": "Type d’établissement dans l’annuaire (pharmacie, ehpad, laboratoire…), d’après sa catégorie.",
+				"category_code": "Catégorie de l’établissement dans le registre (nomenclature TRE_R66).",
+				"address": "Numéro et voie.",
+				"postcode": "Code postal, 5 chiffres.",
+				"town": "Ville de l’adresse postale, telle que le registre l’écrit.",
+				"commune_code": "Code INSEE de la commune actuelle ou, à Paris, Lyon et Marseille, de l’arrondissement municipal.",
+				"commune_name": "Nom de cette commune ou de cet arrondissement.",
+				"department_code": "Code INSEE du département.",
+				"department_name": "Nom du département.",
+				"region_code": "Code INSEE de la région.",
+				"region_name": "Nom de la région.",
+				"latitude": "Latitude en degrés décimaux (WGS 84).",
+				"longitude": "Longitude en degrés décimaux (WGS 84).",
+				"location_precision": "« establishment » pour le point que donne le registre, « commune » pour le centre de la commune.",
+				"care_offered": "Pour un centre de santé, les soins qu’il propose d’après l’annuaire de l’Assurance Maladie, séparés par une barre verticale.",
+				"page_url": "Adresse de la page de l’établissement.",
+				"source_date": "Date du fichier FINESS dont provient la ligne."
+			}
+		}
+	},
 	"ClaimLetter": {
 		"claimant": {
 			"metaTitle": "Code reçu par courrier · Apercura",

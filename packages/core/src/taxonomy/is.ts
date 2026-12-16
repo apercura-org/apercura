@@ -95,6 +95,7 @@ export const IS_RESERVED_SEGMENTS = [
 	"on-duty-pharmacies",
 	"locum",
 	"a-vefinn-thinn",
+	"open-data",
 ] as const;
 
 /** True when `slug` can be served as an Icelandic listing page. */

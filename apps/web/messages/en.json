@@ -19481,6 +19481,86 @@
 			"open": "Your page is already verified: open the openings"
 		}
 	},
+	"OpenDataPage": {
+		"metaTitle": "Open data: health establishments · Apercura",
+		"metaDescription": "Download France’s health establishments: names, kinds, addresses and coordinates, every month, as CSV and GeoJSON under the Licence Ouverte 2.0.",
+		"title": "Open data",
+		"datasetTitle": "Health establishments of France",
+		"lead": "The establishments of the directory, free to download and reuse: a new edition every month, made from public registers.",
+		"latest": {
+			"heading": "Edition of {month}",
+			"intro": "{count, plural, one {# establishment} other {# establishments}}, from the FINESS file of {source}. Published on {published}.",
+			"replaces": "This edition replaces all the previous ones. Delete those you hold, and do not go on publishing them."
+		},
+		"none": {
+			"heading": "No edition for now",
+			"body": "The next edition appears here as soon as it is ready."
+		},
+		"files": {
+			"caption": "Files of the edition of {month}",
+			"file": "File",
+			"size": "Size",
+			"checksum": "SHA-256 checksum",
+			"kilobytes": "{size} KB",
+			"megabytes": "{size} MB",
+			"names": {
+				"csv": "Establishments, CSV",
+				"geojson": "Establishments, GeoJSON",
+				"datapackage": "Description of the files, JSON (Data Package)"
+			}
+		},
+		"content": {
+			"heading": "What the files hold",
+			"holds": "One row for each establishment that has a page in the directory: pharmacies, nursing homes, laboratories, health centres, hospitals, clinics and the other places a patient visits or contacts. Each is placed in its current commune, with its department and region, and with the coordinates the register gives or, failing that, the centre of the commune.",
+			"leavesOut": "The files list no practitioner. They hold no telephone number and no e-mail address, nothing that an establishment added to its page, and no establishment whose page has been withdrawn.",
+			"formulas": "The CSV file is in UTF-8, with commas and a first line of field names. A text that starts with a character a spreadsheet would read as a formula is preceded by an apostrophe. Codes are texts: keep their leading zeros when you open the file."
+		},
+		"licence": {
+			"heading": "Licence and credits",
+			"body": "The files are under the Licence Ouverte 2.0 (Etalab): you may reuse them, commercially too, provided that you name the sources below and the date of the data.",
+			"read": "Read the Licence Ouverte 2.0"
+		},
+		"objection": {
+			"heading": "Objecting to a publication",
+			"body": "An establishment sometimes bears a person’s name, a pharmacy for instance. That person may object to its publication, under article 21 of the GDPR and without giving a reason. Its page is hidden as soon as the request arrives, and the files are withdrawn at the same time, then written again without the establishment.",
+			"reuse": "If you reuse these files, replace your copy at least once a month: an edition is written again when someone objects, and that is how an objection reaches you.",
+			"link": "Object to the publication of a page"
+		},
+		"fields": {
+			"heading": "Fields",
+			"intro": "The GeoJSON file holds the same fields; its coordinates are the geometry of each object.",
+			"name": "Field",
+			"type": "Type",
+			"description": "Description",
+			"types": {
+				"string": "Text",
+				"number": "Number",
+				"date": "Date",
+				"uri": "Web address"
+			},
+			"items": {
+				"finess": "FINESS number of the establishment, 9 characters. It identifies the row.",
+				"name": "Name, as the register writes it.",
+				"kind": "Kind of establishment in the directory (pharmacie, ehpad, laboratoire…), from its category.",
+				"category_code": "Category of the establishment in the register (nomenclature TRE_R66).",
+				"address": "Number and street.",
+				"postcode": "Postcode, 5 digits.",
+				"town": "Town of the postal address, as the register writes it.",
+				"commune_code": "INSEE code of the current commune or, in Paris, Lyon and Marseille, of the municipal arrondissement.",
+				"commune_name": "Name of that commune or arrondissement.",
+				"department_code": "INSEE code of the department.",
+				"department_name": "Name of the department.",
+				"region_code": "INSEE code of the region.",
+				"region_name": "Name of the region.",
+				"latitude": "Latitude in decimal degrees (WGS 84).",
+				"longitude": "Longitude in decimal degrees (WGS 84).",
+				"location_precision": "“establishment” for the point the register gives, “commune” for the centre of the commune.",
+				"care_offered": "For a health centre, the care it offers according to the health insurance directory, separated by a vertical bar.",
+				"page_url": "Address of the establishment’s page.",
+				"source_date": "Date of the FINESS file the row comes from."
+			}
+		}
+	},
 	"ClaimLetter": {
 		"claimant": {
 			"metaTitle": "Code received by post · Apercura",

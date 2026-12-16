@@ -115,6 +115,7 @@ export const GB_RESERVED_SEGMENTS = [
 	"on-duty-pharmacies",
 	"locum",
 	"on-your-website",
+	"open-data",
 ] as const;
 
 /** True when `slug` can be served as a UK listing page. */

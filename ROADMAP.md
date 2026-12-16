@@ -148,7 +148,9 @@ test, reflow at 390 px and a Lighthouse CI score of 100. What is left is manual:
 9. **Claim by post** (a code mailed to the registry address), and optional **end-to-end
    encryption** of free-text notes, sealed to the practice's public key.
 10. **Give the enriched directory back** as open data (Licence Ouverte), geocoded and
-    deduplicated.
+    deduplicated: built for France's establishments, off by default (`FEATURE_OPEN_DATA`), a new
+    edition every month ([how it works](docs/open-data.md)). Not planned until the legal documents
+    cover it: a file of practitioners. Later: other markets, source by source.
 11. **More countries**, one `CountryAdapter` each, in the order of the
     [International launch](#international-launch) section below
     ([ADR 0002](./docs/adr/0002-multi-country.md)). Medic Remplacement already covered Belgium

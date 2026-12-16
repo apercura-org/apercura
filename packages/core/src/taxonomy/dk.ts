@@ -92,6 +92,7 @@ export const DK_RESERVED_SEGMENTS = [
 	"on-duty-pharmacies",
 	"locum",
 	"paa-jeres-hjemmeside",
+	"open-data",
 ] as const;
 
 /** True when `slug` can be served as a Danish listing page. */
