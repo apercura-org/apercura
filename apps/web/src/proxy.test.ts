@@ -179,15 +179,28 @@ describe("the 404s decided here", () => {
 describe("the pages that speak of a module", () => {
 	beforeEach(() => {
 		for (const feature of [
+			"BILLING",
 			"BOOKING",
 			"CALENDAR_SYNC",
+			"CLAIM_BY_POST",
+			"HOME_ROUNDS",
 			"LOCUM",
 			"LOCUM_CONTRACTS",
+			"LOCUM_CORRECTIONS",
 			"MESSAGING",
+			"NEW_PATIENT_ALERTS",
 			"NOTIFICATIONS",
 			"OPENINGS",
+			"OPEN_DATA",
+			"PATIENT_MESSAGES",
 			"PRACTICE_SITES",
+			"PRO_API",
+			"PRO_API_PAGE",
+			"SMS",
 			"STRUCTURES",
+			"TELECONSULTATION",
+			"TERRITORIES",
+			"VOICE_ASSISTANT",
 			"WAITLIST",
 		]) {
 			vi.stubEnv(`FEATURE_${feature}`, "");
@@ -271,6 +284,95 @@ describe("the pages that speak of a module", () => {
 		);
 		// Another market's notice is its own.
 		expect(rewritten(await at("/be-fr/confidentialite"))).toBe("/fr-BE/confidentialite");
+	});
+
+	it("name a module only with all it needs", async () => {
+		const modules = async () =>
+			rewritten(await at("/fr/confidentialite"))
+				?.split("/")[3]
+				?.split("-") ?? [];
+		const set = (values: Record<string, string>) => {
+			for (const [name, value] of Object.entries(values)) vi.stubEnv(name, value);
+		};
+
+		// Part of online booking: nothing without it.
+		set({
+			FEATURE_PATIENT_MESSAGES: "true",
+			FEATURE_HOME_ROUNDS: "true",
+			FEATURE_VOICE_ASSISTANT: "true",
+			FEATURE_SMS: "true",
+			FEATURE_TELECONSULTATION: "true",
+			SMS_PROVIDER: "",
+			LIVEKIT_URL: "",
+			LIVEKIT_API_KEY: "key",
+			LIVEKIT_API_SECRET: "secret",
+		});
+		expect(await modules()).toEqual([]);
+		set({ FEATURE_BOOKING: "true" });
+		expect(await modules()).toEqual(["patientmessages", "voice", "rounds"]);
+		// No text message without a provider, no call without a media server.
+		set({
+			SMS_PROVIDER: "gateway",
+			SMS_GATEWAY_URL: "https://sms.example.org",
+			SMS_GATEWAY_SECRET: "secret",
+			LIVEKIT_URL: "wss://media.example.org",
+		});
+		expect(await modules()).toEqual(["patientmessages", "sms", "voice", "video", "rounds"]);
+
+		set({
+			FEATURE_PATIENT_MESSAGES: "",
+			FEATURE_HOME_ROUNDS: "",
+			FEATURE_VOICE_ASSISTANT: "",
+			FEATURE_SMS: "",
+			FEATURE_TELECONSULTATION: "",
+			FEATURE_STRUCTURES: "true",
+		});
+		expect(await modules()).toEqual(["structures", "agendas"]);
+		set({ FEATURE_BOOKING: "" });
+		expect(await modules()).toEqual(["structures"]);
+		set({ FEATURE_STRUCTURES: "", FEATURE_LOCUM_CORRECTIONS: "true" });
+		expect(await modules()).toEqual([]);
+		set({ FEATURE_LOCUM: "true" });
+		expect(await modules()).toEqual(["locum", "corrections"]);
+	});
+
+	it("name a company's calendar accounts only with both its credentials", async () => {
+		const copy = async () => rewritten(await at("/fr/confidentialite"));
+		for (const company of ["GOOGLE", "MICROSOFT"]) {
+			vi.stubEnv(`CALENDAR_${company}_CLIENT_ID`, "");
+			vi.stubEnv(`CALENDAR_${company}_CLIENT_SECRET`, "");
+		}
+		vi.stubEnv("FEATURE_CALENDAR_SYNC", "true");
+		vi.stubEnv("CALENDAR_GOOGLE_CLIENT_ID", "id");
+		vi.stubEnv("CALENDAR_MICROSOFT_CLIENT_ID", "id");
+		expect(await copy()).toBe("/fr/with-modules/calendar/confidentialite");
+		vi.stubEnv("CALENDAR_MICROSOFT_CLIENT_SECRET", "secret");
+		expect(await copy()).toBe("/fr/with-modules/calendar-microsoft/confidentialite");
+		vi.stubEnv("CALENDAR_GOOGLE_CLIENT_SECRET", "secret");
+		expect(await copy()).toBe("/fr/with-modules/calendar-google-microsoft/confidentialite");
+		vi.stubEnv("FEATURE_CALENDAR_SYNC", "");
+		expect(await copy()).toBeNull();
+	});
+
+	it("name the modules of the directory, in the notice and the terms only", async () => {
+		for (const feature of ["BILLING", "TERRITORIES", "OPEN_DATA", "PRO_API", "PRO_API_PAGE"]) {
+			vi.stubEnv(`FEATURE_${feature}`, "true");
+		}
+		const directory = "billing-territories-opendata-api-apipage";
+		for (const page of ["confidentialite", "conditions"]) {
+			expect(rewritten(await at(`/fr/${page}`))).toBe(`/fr/with-modules/${directory}/${page}`);
+		}
+		expect(passed(await at(PRO))).toBe(true);
+		expect(passed(await at("/fr/guides"))).toBe(true);
+
+		// Nothing can be kept without the keys that encrypt it.
+		const keys = ["ENCRYPTION_KEYS", "ENCRYPTION_ACTIVE_KEY", "BLIND_INDEX_KEY"];
+		for (const key of keys) vi.stubEnv(key, "");
+		vi.stubEnv("FEATURE_NEW_PATIENT_ALERTS", "true");
+		vi.stubEnv("FEATURE_CLAIM_BY_POST", "true");
+		expect(rewritten(await at("/fr/confidentialite"))).toContain(`/${directory}/`);
+		for (const key of keys) vi.stubEnv(key, "set");
+		expect(rewritten(await at("/fr/confidentialite"))).toContain(`/alerts-letters-${directory}/`);
 	});
 
 	it("list and serve the guide to a module only while it is on", async () => {

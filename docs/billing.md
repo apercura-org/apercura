@@ -189,7 +189,8 @@ that is not on the same machine.
 
 The publisher of the instance must:
 
-- name Stripe in the privacy policy and the list of processors, and confirm what the
+- confirm what the privacy notice and the terms say of Stripe and of the paid options while this is on
+  (`LegalModules.privacy.billing`, `terms.account.paid`), and what the
   [records of processing](legal/records-of-processing.md) (C-4k) leave open: the legal bases, the
   transfers outside the EEA and how long Stripe keeps what it holds;
 - publish terms of sale (prices, renewal, cancellation, invoicing) and link them in Stripe's

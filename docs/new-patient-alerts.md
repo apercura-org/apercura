@@ -80,10 +80,9 @@ Set `FEATURE_NEW_PATIENT_ALERTS=true` for the app and the scheduler, and recreat
 encryption keys (`ENCRYPTION_KEYS`, `ENCRYPTION_ACTIVE_KEY`, `BLIND_INDEX_KEY`), `ALTCHA_HMAC_KEY` and a
 mail server; without the encryption keys it stays off. It does not need `FEATURE_BOOKING`.
 
-Before turning it on, add this processing to the privacy page (`PrivacyPage` in the catalogs), which
-does not describe it yet: only the form does. The record is
-[C-4m](./legal/records-of-processing.md#c-4m-alerts-about-new-patients), whose legal basis is to be
-confirmed.
+The privacy page describes this processing while the feature is on (`LegalModules.privacy.alerts` in
+the catalogs). The record is [C-4m](./legal/records-of-processing.md#c-4m-alerts-about-new-patients),
+whose legal basis is to be confirmed before turning it on.
 
 The links are on cached pages: one rendered before the change shows the link once it is rendered again.
 

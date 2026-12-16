@@ -204,22 +204,29 @@ say what a module does have a copy per set of modules switched on
 (`app/[locale]/with-modules/[modules]`), as static as they are, and the proxy serves the copy for the
 flags it reads at each request (`src/server/public-modules.ts`):
 
-| Page                                              | Modules it speaks of                                                                                                                                        |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/fr/pro`, the calculator, the contract generator | the contracts and the openings (the links above)                                                                                                            |
-| `/fr/confidentialite`, `/fr/conditions`           | every one: replacements, contracts, openings, messages, structures, practice sites, waiting list, linked calendar, notifications, notifications on a device |
-| `/fr/guides`                                      | those that have a guide (`src/lib/guides/modules.ts`): the replacements                                                                                     |
+| Page                                              | Modules it speaks of                                                        |
+| ------------------------------------------------- | --------------------------------------------------------------------------- |
+| `/fr/pro`, the calculator, the contract generator | the contracts and the openings (the links above)                            |
+| `/fr/confidentialite`, `/fr/conditions`           | every one (`PUBLIC_MODULES`), from the replacements to the professional API |
+| `/fr/guides`                                      | those that have a guide (`src/lib/guides/modules.ts`): the replacements     |
 
 The address stays the page's own; the copy's answers 404. The build prerenders the copies with every
 module on, the others are rendered on their first request, then cached: only the sets really in use
 are ever rendered. After a flag changes, a shared cache may serve the former page for as long as it
 keeps any [public page](#caching).
 
+So the number of modules does not multiply the pages. The build renders one copy of each page per
+language, whatever the modules; a deployment has one set of flags, hence at most one more copy of each
+page per language; and since a copy's own address answers 404, nobody can ask for the other sets. The
+one limit is the segment, every module's name joined by hyphens, which names a folder of the page
+cache: a name holds no hyphen, and all of them stay under 255 bytes together (tested).
+
 The privacy notice and the terms print a module's text only where it is on, rather than every text
-with "if this service is on": a notice names the processing that takes place. The texts are the
-namespace `LegalModules`, their order and conditions `src/lib/legal/markets/fr-modules.ts`. A new
-module with personal data gets an entry in `PUBLIC_MODULES`, its flag in `src/server/public-modules.ts`,
-a section there and its line in the
+with "if this service is on": a notice names the processing that takes place. Two modules replace a
+sentence that they make untrue: paid services, for which everything is no longer free, and the
+agendas run by a structure. The texts are the namespace `LegalModules`, their order and conditions
+`src/lib/legal/markets/fr-modules.ts`. A new module with personal data gets an entry in
+`PUBLIC_MODULES`, its flag in `src/server/public-modules.ts`, a section there and its line in the
 [records](legal/records-of-processing.md#legal-basis-of-each-purpose-for-the-lawyer). The guide to a
 module answers 404, and leaves the index and the sitemap, while the module is off.
 

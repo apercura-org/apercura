@@ -9,7 +9,8 @@ patient data: neither tables, nor keys, nor pages, nor alerts.
 > (the database, its backups, the server that runs the app) is hosted under a certification for
 > health data: HDS in France (article L.1111-8 of the Code de la santé publique). Encryption in the
 > application does not replace it. See [Health data and HDS](./self-hosting.md#health-data-and-hds).
-> Also complete the privacy notice, the processor agreement and the impact assessment first.
+> Also confirm what the privacy notice says of them (`LegalModules.privacy.patientMessages`), and
+> complete the processor agreement and the impact assessment first.
 
 ## What it is, and is not
 

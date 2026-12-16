@@ -161,7 +161,8 @@ for the e-mails (`notify:sms_reminder`). The owner's data export has the practic
 
 The provider is a processor of personal data: it receives the number, and that the person has an
 appointment with the practice at a given time. Before turning the feature on, sign an agreement with
-it (GDPR, article 28), and add it to the privacy notice and to the
+it (GDPR, article 28), and confirm what the privacy notice says of it while the feature is on
+(`LegalModules.privacy.sms`, without its name) and the
 [records of processing](legal/records-of-processing.md) (P-1d, to confirm).
 
 ## Billing

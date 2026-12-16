@@ -4,6 +4,7 @@ import type { MarketLegal, SourceRow } from "~/lib/legal/pages";
 import { LINKS } from "~/lib/links";
 import { getRegistryStatus, type RegistryFile } from "~/server/queries/registry";
 import {
+	lettersPart,
 	ownerStatements,
 	privacyModules,
 	recipientParts,
@@ -121,7 +122,7 @@ export const franceLegal: MarketLegal = {
 				},
 				{ id: "professionnels", prose: "practitioners" },
 				ownerStatements,
-				{ id: "comptes", prose: "accounts" },
+				{ id: "comptes", prose: "accounts", blocks: [lettersPart] },
 				{ id: "patients", prose: "patients", blocks: [waitlistPart] },
 				...privacyModules,
 				{ id: "signalements", prose: "reports" },

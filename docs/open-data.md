@@ -41,10 +41,10 @@ reaches those who reuse the file. Then the sources `annuaire-sante` and `ameli` 
 An establishment may bear a person's name (a pharmacy often does). The privacy notice already says so,
 and gives that person the same right to object: see [An objection](#an-objection).
 
-**Before it is turned on** (to confirm by the publisher, with the other legal texts): the privacy
-notice should say that the names of establishments, which may be a person's, are also in files for
-reuse, and the balancing test of the [records of processing](./legal/records-of-processing.md) (C-1b)
-must be written.
+While the files are on, the notice also says that these names are in files for reuse
+(`LegalModules.privacy.openData`). **Before they are turned on**, the publisher must confirm that text
+with the other legal ones, and write the balancing test of the
+[records of processing](./legal/records-of-processing.md) (C-1b).
 
 ## The allow-list of sources
 

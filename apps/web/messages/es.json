@@ -21045,6 +21045,67 @@
 					"Lista de espera, cuando una consulta la ofrece: una persona sin cuenta indica su correo electrónico, el motivo, la última fecha útil y los días que le convienen, para recibir un aviso cuando queda libre una hora antes. La dirección se cifra como la de una cita; la consulta solo ve cuántas personas esperan. Todo se borra en un plazo de 24 horas cuando la persona reserva, sale de la lista, ha recibido cinco mensajes o ha pasado su fecha; solo queda un número."
 				]
 			},
+			"patientMessages": {
+				"heading": "Mensajes entre una consulta y un paciente",
+				"body": [
+					"Datos: el texto de los mensajes sobre una cita, que puede referirse a la salud, quién los escribe, su fecha y hasta dónde ha leído cada parte. El paciente escribe desde el enlace de su cita, sin cuenta. Nada se clasifica, se interpreta ni se responde de forma automática.",
+					"Quién los ve: el paciente y las personas que ven la cita en la agenda de la consulta, incluido un sustituto para los días a los que tiene acceso. Los mensajes se cifran con la clave de la consulta y cada lectura queda registrada. El correo que avisa de un mensaje no contiene su texto.",
+					"Finalidad: permitir que una consulta y su paciente se escriban sobre una cita. El profesional es el responsable del tratamiento; base jurídica: la atención que pide el paciente (artículos 6.1.b y 9.2.h).",
+					"Plazos: los mensajes se borran con los datos del paciente de esa cita, 90 días después de su fecha por defecto (de 30 a 365 días, según el ajuste del profesional), o cuando la consulta cierra."
+				]
+			},
+			"sms": {
+				"heading": "Recordatorios por SMS",
+				"body": [
+					"Datos: el número de móvil, la fecha y la hora de la cita, el nombre de la consulta y el enlace de la cita; el consentimiento del paciente, su fecha y la de su retirada; de cada mensaje, su tamaño, su envío y su entrega. El mensaje no indica el motivo, ni la especialidad, ni el nombre del paciente. La consulta solo ve cuántos mensajes han salido.",
+					"Finalidad: recordar una cita al paciente con un solo mensaje, cuando la consulta lo ofrece. El profesional es el responsable del tratamiento. Base jurídica: el consentimiento del paciente (artículos 6.1.a y 9.2.a), que da marcando una casilla que nunca está marcada de antemano.",
+					"Para negarse, basta con no marcar la casilla. Para cambiar de opinión, utilice el enlace de la cita, mientras el mensaje no haya salido. Los correos sobre la cita no cambian.",
+					"Plazos: el consentimiento se borra con los datos del paciente de esa cita. El registro de un mensaje, sin el número ni el texto, se borra una vez pasada la cita y 62 días después de preparar el mensaje. Ambos se borran cuando la consulta cierra."
+				]
+			},
+			"voice": {
+				"heading": "Asistente telefónico",
+				"body": [
+					"Una consulta puede hacer que un asistente automático atienda sus llamadas. El asistente lo dice en sus primeras palabras, y avisa entonces si lo que se dice se transcribe y se guarda.",
+					"Datos: el número de la llamada, lo que se dice, que puede referirse a la salud, y la fecha, la duración y el resultado de la llamada; para una cita o un mensaje, el nombre, el número al que devolver la llamada, el mensaje y, para una visita a domicilio, la dirección. De la consulta: sus ajustes y lo que escriben sus miembros cuando prueban el asistente.",
+					"Quién los recibe: el equipo de la consulta, pero no un sustituto. Un modelo de lenguaje, es decir, una inteligencia artificial, redacta una parte de las respuestas: su proveedor recibe lo que se dice en la llamada y la información pública de la consulta. El número de la llamada no se le envía.",
+					"Finalidad: atender las llamadas de la consulta, reservar y cancelar citas y transmitir mensajes. El profesional es el responsable del tratamiento, y a él se dirige quien llama para sus datos; base jurídica: la petición de quien llama y la atención (artículos 6.1.b y 9.2.h).",
+					"Plazos: el número y la conversación se borran al terminar la llamada, o alrededor de una hora después de su inicio si se cortó la línea. La transcripción solo se guarda si la consulta lo elige, de 1 a 30 días. Un mensaje se borra 30 días después de atenderse, y a los 90 días en todo caso; la fecha, la duración y el resultado de una llamada, a los 180 días. Una cita reservada por teléfono se borra como las demás. Todo se borra cuando la consulta cierra."
+				]
+			},
+			"video": {
+				"heading": "Consultas por vídeo",
+				"body": [
+					"Datos: el sonido, la imagen y la pantalla que comparte el profesional, que pasan por un servidor gestionado por el editor y no se graban; las direcciones IP que ve ese servidor; que la cita se celebra por vídeo, la hora de inicio y de fin de la llamada, y si cada parte acudió.",
+					"Quién puede entrar: el paciente, desde el enlace de su cita, y los profesionales de la consulta o un sustituto para los días a los que tiene acceso. Un asistente solo ve que el paciente espera. Es el profesional quien hace pasar al paciente. La llamada va cifrada entre cada navegador y el servidor, no de extremo a extremo.",
+					"Finalidad: celebrar por vídeo una cita reservada por el paciente. El profesional es el responsable del tratamiento; base jurídica: la atención que pide el paciente (artículos 6.1.b y 9.2.h). El paciente puede dejar su cámara apagada, salir en cualquier momento o pedir una cita presencial.",
+					"Plazos: no se guarda ni el sonido ni la imagen. Lo que solo servía para la llamada se borra cuando termina, o unas dos horas después del final previsto. El resto se borra con los datos del paciente de esa cita, y el registro de entradas al cabo de un año."
+				]
+			},
+			"rounds": {
+				"heading": "Rondas a domicilio",
+				"body": [
+					"Datos: de cada visita a domicilio, el municipio del paciente en forma codificada y si la hora de la visita puede cambiar. La ronda de un día se lee de las citas, con el nombre, la dirección y el teléfono de cada paciente; no se guarda.",
+					"Finalidad: dejar tiempo suficiente de trayecto entre dos visitas y preparar la ronda de un día. Nada se mueve hasta que la consulta lo confirma. El profesional es el responsable del tratamiento; bases jurídicas: la visita que pide el paciente (artículo 6.1.b) o la organización de la consulta (artículo 6.1.f), y la atención (artículo 9.2.h).",
+					"Quién la ve: los miembros de la consulta que tienen acceso a la agenda; cada lectura queda registrada. Los trayectos se calculan entre los centros de los municipios, y no se envía para ello la dirección de ningún paciente. Si el profesional abre una dirección en la aplicación de mapas de su dispositivo, esa aplicación recibe la calle y el municipio, no el nombre.",
+					"Plazos: estos datos se borran con los datos del paciente de esa cita. La consulta guarda y destruye ella misma las rondas que imprime."
+				]
+			},
+			"alerts": {
+				"heading": "Avisos sobre nuevos pacientes",
+				"body": [
+					"Datos: una dirección de correo electrónico, cifrada, el tipo de profesional y la localidad que se buscan, la distancia, el idioma, las fechas de la solicitud, de su confirmación y del último mensaje, y las páginas ya anunciadas. No se crea ninguna cuenta ni se pide ningún nombre.",
+					"Finalidad: avisar a una persona por correo electrónico cuando un profesional cercano a una localidad indica que acepta nuevos pacientes. El editor es el responsable del tratamiento. Base jurídica: el consentimiento de la persona (artículo 6.1.a y, como el tipo de profesional buscado puede decir algo de su salud, artículo 9.2.a). Lo da al confirmar su solicitud desde el correo recibido, y lo retira desde el enlace de cada mensaje.",
+					"Ningún profesional ve la dirección. Cuando al menos 5 personas lo han pedido cerca, los profesionales leen su número, redondeado a la baja.",
+					"Plazos: una dirección no confirmada se borra a las 24 horas. Un aviso se borra en cuanto la persona lo detiene, y como máximo 180 días después de su última confirmación; la dirección se borra con el último aviso. Las páginas anunciadas se borran a los 60 días."
+				]
+			},
+			"letters": {
+				"body": [
+					"Reclamación por carta: se envía un código por correo postal a la dirección que el registro indica para la página, para comprobar que la persona recibe el correo de la consulta. Datos: el nombre y la dirección del destinatario, el nombre de la persona que reclama la página, impreso en la carta, el código, cifrado, el número de códigos erróneos y las fechas. Un administrador imprime la carta y la echa al correo. Quien la abre lee el nombre de la persona que reclama la página.",
+					"El código sirve durante 30 días desde el envío de la carta, y se borra en cuanto se ha usado o ya no sirve. El resto se borra 12 meses después, porque el número de cartas al año es limitado, o con la reclamación o la cuenta si desaparecen antes."
+				]
+			},
 			"notifications": {
 				"heading": "Notificaciones de los profesionales",
 				"body": [
@@ -21064,7 +21125,17 @@
 					"Un profesional puede vincular a Apercura el calendario que ya utiliza. Datos: la dirección de ese calendario y, si hace falta, el servidor, el usuario y la contraseña, cifrados y que no vuelven a mostrarse; de los momentos ocupados, solo el inicio y el final, nunca el título, el lugar ni los participantes.",
 					"Finalidad: no ofrecer en línea una hora ya ocupada y, si el profesional lo pide, escribir sus citas confirmadas en su calendario. Lo que se escribe es la hora y la palabra «Cita», con el motivo solo si el profesional lo elige, nunca el nombre del paciente. Base jurídica para el profesional: la ejecución de las condiciones de uso (artículo 6.1.b). Para las citas de los pacientes, el profesional es el responsable del tratamiento.",
 					"Plazos: un momento ocupado se borra una vez pasado. Cuando el profesional retira el vínculo, se borran la dirección, las credenciales y todos los momentos ocupados."
-				]
+				],
+				"google": {
+					"body": [
+						"Cuenta de Google: en lugar de dar una dirección, el profesional puede autorizar el acceso a sus calendarios en la página de Google. Solo pedimos las horas de los eventos y si las ocupan, y los nombres de los calendarios, que se muestran mientras el profesional elige y no se guardan. Escribimos en un calendario que creamos nosotros, y en ningún otro. Cuando se retira el vínculo, el acceso se devuelve a Google; si Google no responde, lo olvidamos al cabo de unas cinco horas."
+					]
+				},
+				"microsoft": {
+					"body": [
+						"Cuenta de Microsoft: en lugar de dar una dirección, el profesional puede autorizar el acceso a sus calendarios en la página de Microsoft. Microsoft nos envía los eventos con su título, su lugar y sus participantes: solo conservamos las horas. Para escribir las citas, el acceso que ofrece Microsoft abarca todos los calendarios de la cuenta, pero solo escribimos en el que creamos nosotros. Cuando se retira el vínculo, borramos el acceso; la autorización en sí se retira en la cuenta de Microsoft, como explican los ajustes."
+					]
+				}
 			},
 			"locum": {
 				"heading": "Sustituciones entre profesionales",
@@ -21089,6 +21160,11 @@
 					"heading": "Liquidaciones y notas de honorarios",
 					"body": [
 						"Datos: los totales de honorarios y dietas por día, nunca por paciente, la parte de cada uno, una nota contable o el motivo de un desacuerdo y, para una nota de honorarios, el nombre, la dirección y el número SIREN. Solo las dos partes tienen acceso. Una liquidación aceptada ya no puede modificarse."
+					]
+				},
+				"corrections": {
+					"body": [
+						"Cuando una sustitución se cancela después de empezar, se añade a estos datos la lista de los días trabajados que da cada parte. Cuando cambia un importe ya facturado, se añaden notas de abono, con los mismos datos que una nota de honorarios. Todo se borra con la sustitución."
 					]
 				},
 				"handover": {
@@ -21139,11 +21215,17 @@
 			},
 			"structures": {
 				"heading": "Páginas gestionadas por un centro",
-				"body": [
-					"Datos: el documento que nombra a la persona responsable del centro o su mandato, el resultado de la verificación, los miembros del equipo y, para cada profesional invitado, su respuesta y la fecha.",
-					"Finalidad: permitir a un centro de salud o a una maison de santé mantener su página y presentar en ella a sus profesionales. Bases jurídicas: la ejecución de las condiciones de uso (artículo 6.1.b) y, para el profesional presentado, su consentimiento (artículo 6.1.a), que retira en cualquier momento desde su espacio. El público solo ve a los profesionales que han aceptado; el centro no tiene acceso a su página, a su agenda ni a sus cifras.",
-					"Plazos: el documento se borra 30 días después de la decisión; una invitación sin respuesta, rechazada o abandonada, a los 90 días."
-				]
+				"data": "Datos: el documento que nombra a la persona responsable del centro o su mandato, el resultado de la verificación, los miembros del equipo y, para cada profesional invitado, su respuesta y la fecha.",
+				"purpose": "Finalidad: permitir a un centro de salud o a una maison de santé mantener su página y presentar en ella a sus profesionales. Bases jurídicas: la ejecución de las condiciones de uso (artículo 6.1.b) y, para el profesional presentado, su consentimiento (artículo 6.1.a), que retira en cualquier momento desde su espacio. El público solo ve a los profesionales que han aceptado; el centro no tiene acceso a su página, a su agenda ni a sus cifras.",
+				"purposeWithAgendas": "Finalidad: permitir a un centro de salud o a una maison de santé mantener su página y presentar en ella a sus profesionales. Bases jurídicas: la ejecución de las condiciones de uso (artículo 6.1.b) y, para el profesional presentado, su consentimiento (artículo 6.1.a), que retira en cualquier momento desde su espacio. El público solo ve a los profesionales que han aceptado; el centro no tiene acceso a su página, a la agenda de su consulta ni a sus cifras.",
+				"retention": "Plazos: el documento se borra 30 días después de la decisión; una invitación sin respuesta, rechazada o abandonada, a los 90 días.",
+				"agendas": {
+					"body": [
+						"Agenda gestionada por el centro: si el profesional está de acuerdo, el equipo del centro gestiona la agenda que tiene allí. Lee las citas que se reservan en ella y responde a los pacientes. Para esos pacientes, el centro es el responsable del tratamiento en lugar del profesional, que también lee esa agenda. Cada lectura queda registrada.",
+						"Datos: quién lo pidió, la respuesta, las fechas, la próxima hora libre, que es pública, y si las citas ya reservadas cambian de manos. Las que cambian se transmiten con todo lo que las acompaña, cifradas de nuevo con la clave de quien las recibe. Bases jurídicas: la ejecución de las condiciones de uso (artículo 6.1.b) y el consentimiento del profesional (artículo 6.1.a).",
+						"Plazos: una solicitud sin respuesta o rechazada se borra a los 90 días; un acuerdo, una vez que una de las partes le ha puesto fin y ha venido el último paciente esperado. Cada parte puede ponerle fin en cualquier momento."
+					]
+				}
 			},
 			"sites": {
 				"heading": "Sitios web de las consultas",
@@ -21151,6 +21233,55 @@
 					"Datos: la dirección del sitio, su aspecto, sus secciones y su texto de bienvenida, así como el nombre, la dirección y, si se indica, el número SIRET que el titular da para el aviso legal de su sitio.",
 					"Finalidad: publicar un sitio web a partir de la página del profesional. Base jurídica: la ejecución de las condiciones de uso (artículo 6.1.b). El sitio es público mientras está en línea; no instala ninguna cookie ni llama a ningún servicio de terceros.",
 					"Plazo: hasta la supresión de la cuenta, el cierre de la consulta o la retirada de la página. Un sitio retirado queda como borrador que solo ve su titular."
+				]
+			},
+			"billing": {
+				"heading": "Servicios de pago",
+				"body": [
+					"Datos que guardamos: los identificadores de la consulta y de su suscripción en Stripe, la tarifa, sus fechas, el límite de gasto y el uso de los servicios, en forma de un número y una hora. Nunca registramos ahí quién llamó ni a quién se escribió. En las páginas de Stripe, quien compra introduce su nombre, su correo electrónico, su dirección de facturación y su tarjeta; Stripe guarda también las facturas y los pagos. No guardamos la tarjeta, ni la dirección, ni las facturas.",
+					"Finalidad: facturar los servicios que se pagan por uso a las consultas que se suscriben, y respetar su límite de gasto. Bases jurídicas: la ejecución de las condiciones de uso (artículo 6.1.b) y, para las facturas y la contabilidad, las obligaciones legales del editor (artículo 6.1.c).",
+					"Plazos: los mensajes que nos envía Stripe se borran a los 30 días, y el uso a los 13 meses. Los identificadores, la tarifa y el límite se borran una vez que la consulta ha cerrado o cambiado de titular y Stripe ha confirmado el fin de la suscripción. Stripe guarda las facturas 10 años, como exigen las normas contables. El titular las encuentra en la página de Stripe, donde también puede corregir sus datos."
+				]
+			},
+			"territories": {
+				"heading": "Páginas de los territorios",
+				"body": [
+					"Un departamento, una mancomunidad o una agrupación local de profesionales de la salud (CPTS) puede presentar su territorio en una página. Datos: las cuentas de las personas que redactan esa página, su texto y el contacto que indica: un nombre o un cargo, un correo electrónico, un teléfono.",
+					"Quién los ve: el público, en el caso del texto y del contacto, una vez aprobados por un administrador. La página cuenta también los profesionales, los anuncios y las sustituciones del territorio, y quienes la redactan leen el número de páginas reclamadas. Son números, sin ningún nombre. En las sustituciones, las páginas reclamadas y los profesionales que aceptan nuevos pacientes, un número inferior a 5 no se da con exactitud.",
+					"Finalidad: publicar la página encargada por el organismo público. Base jurídica: el interés legítimo del editor (artículo 6.1.f). La persona indicada como contacto puede pedir que se corrijan o se retiren sus datos escribiendo a la dirección indicada en «Sus derechos».",
+					"Plazos: el acceso de una persona que redacta la página dura hasta que se le retira o se elimina su cuenta; el texto y el contacto se guardan tanto tiempo como la página."
+				]
+			},
+			"openData": {
+				"heading": "Archivos abiertos de los centros",
+				"body": [
+					"Cada mes, los centros del directorio se publican en archivos que cualquiera puede descargar y reutilizar con la Licence Ouverte 2.0. Datos: el número FINESS, el nombre, el tipo, la dirección y las coordenadas del centro, la atención que ofrece un centro de salud y la dirección de su página. Los archivos no contienen ningún profesional, teléfono ni correo electrónico, pero el nombre de un centro puede ser el de una persona.",
+					"Finalidad: poner datos públicos a disposición de quien quiera reutilizarlos. Base jurídica: el interés legítimo del editor (artículo 6.1.f).",
+					"Derecho de oposición: esa persona puede oponerse sin dar un motivo, como para la página (véase «Oponerse a una página del directorio»). Los archivos se retiran en cuanto la página se oculta, y después se elaboran de nuevo sin el centro. No podemos recuperar una copia ya descargada: cada edición pide que se borren las anteriores.",
+					"Plazo: solo se guarda la última edición."
+				]
+			},
+			"api": {
+				"heading": "Datos del directorio en los programas profesionales",
+				"given": {
+					"body": [
+						"Organismos a los que damos una clave leen el directorio en su propio programa. Datos: lo que los registros públicos publican sobre un profesional (nombre, número RPPS, profesión, especialidad, conventionnement, lugares de ejercicio y sus teléfonos) o sobre un centro. Lo que un profesional añade a su página, los pacientes, las citas y las cuentas nunca forman parte de ello.",
+						"Finalidad: permitir que un programa profesional encuentre a un profesional o un centro. Base jurídica: el interés legítimo del editor (artículo 6.1.f). Una página oculta o retirada a petición de la persona deja de transmitirse desde ese momento.",
+						"De cada clave guardamos el nombre del organismo y un número de peticiones por día, no lo que se ha consultado."
+					]
+				},
+				"requests": {
+					"body": [
+						"Solicitudes de acceso: el organismo, el cargo de la persona que escribe, lo que necesita, el volumen previsto, su correo electrónico profesional y su idioma, cifrados. Solo los administradores las leen, para responder. Base jurídica: las gestiones hechas a petición de la persona antes de un contrato (artículo 6.1.b). Una solicitud se borra 12 meses después de su envío."
+					]
+				}
+			},
+			"optout": {
+				"heading": "Oposición a la prospección comercial",
+				"body": [
+					"Cualquier persona puede oponerse a que la contactemos sobre nuestros servicios, con o sin cuenta. Datos: un correo electrónico o un teléfono, del que solo guardamos una huella codificada que no se puede volver a leer, o el número de registro de una página; el día, y si la oposición viene de la persona o la anotó un administrador.",
+					"Finalidad: retirar de cualquier lista a las personas que se oponen, antes de todo contacto. Base jurídica: la obligación legal de respetar este derecho (artículos 6.1.c y 21). Solo los administradores utilizan esta lista.",
+					"Plazo: sin límite, para que la oposición se siga respetando."
 				]
 			},
 			"figures": {
@@ -21183,6 +21314,45 @@
 					"body": [
 						"El proveedor del calendario que un profesional vincula recibe nuestras peticiones de lectura y, si el profesional lo pide, las horas de sus citas. Es el profesional quien elige a ese proveedor."
 					]
+				},
+				"agendas": {
+					"body": ["En una agenda gestionada por un centro se añade su equipo."]
+				},
+				"google": {
+					"body": ["Para una cuenta de Google vinculada, ese proveedor es Google."]
+				},
+				"microsoft": {
+					"body": ["Para una cuenta de Microsoft vinculada, ese proveedor es Microsoft."]
+				},
+				"letters": {
+					"body": [
+						"En una reclamación por carta se añade el servicio postal, que lee el nombre y la dirección del sobre."
+					]
+				},
+				"sms": {
+					"body": [
+						"En los recordatorios por SMS se añaden el proveedor que los envía y los operadores móviles que los transportan: reciben el número y el texto sin cifrar."
+					]
+				},
+				"voice": {
+					"body": [
+						"En el asistente telefónico se añade el proveedor del modelo de lenguaje que redacta una parte de las respuestas: recibe lo que se dice en la llamada."
+					]
+				},
+				"billing": {
+					"body": [
+						"En los servicios de pago se añaden Stripe, el proveedor de pagos, y los bancos con los que trabaja."
+					]
+				},
+				"openData": {
+					"body": [
+						"En los archivos abiertos se añade cualquier persona que los descargue, para todo uso que permita la licencia."
+					]
+				},
+				"api": {
+					"body": [
+						"En los datos del directorio en los programas profesionales se añaden los organismos que tienen una clave."
+					]
 				}
 			},
 			"transfers": {
@@ -21190,16 +21360,48 @@
 				"hostingHds": "Los datos se alojan en el Espacio Económico Europeo, y los datos de salud en Francia. Solo salen de él los intercambios descritos a continuación, a petición del profesional.",
 				"push": "Notificaciones en un dispositivo: Google, Mozilla, Apple y Microsoft son empresas estadounidenses, que pueden tratar fuera de la Unión Europea la dirección de envío del dispositivo y la hora y el tamaño del mensaje. El contenido está cifrado y no pueden leerlo. A quien no activa estas notificaciones no le afecta.",
 				"calendar": "Calendario personal vinculado: si el profesional ha elegido un proveedor establecido fuera de la Unión Europea, se le envían las horas que nos pide escribir en él, sin el nombre del paciente.",
+				"google": "Cuenta de Google vinculada: Google es una empresa estadounidense, que puede tratar fuera de la Unión Europea nuestras peticiones de lectura de los calendarios y las horas de las citas que escribimos en ellos, sin el nombre del paciente.",
+				"microsoft": "Cuenta de Microsoft vinculada: Microsoft es una empresa estadounidense, que puede tratar fuera de la Unión Europea nuestras peticiones de lectura de los calendarios y las horas de las citas que escribimos en ellos, sin el nombre del paciente.",
+				"voice": "Asistente telefónico: lo que se dice en la llamada, que puede referirse a la salud, se envía al proveedor del modelo de lenguaje, que puede tratarlo fuera de la Unión Europea. A las llamadas a una consulta que no ha activado el asistente no les afecta.",
+				"billing": "Servicios de pago: Stripe pertenece a un grupo estadounidense, que puede tratar fuera de la Unión Europea lo que quien compra introduce en sus páginas y las cantidades facturadas. A una consulta que no se suscribe no le afecta.",
 				"changes": "Cualquier cambio de encargado del tratamiento se anunciará aquí antes de que surta efecto."
 			}
 		},
 		"terms": {
 			"account": {
 				"heading": "Cuenta profesional: gratuidad y cierre",
+				"free": [
+					"Todo lo que Apercura ofrece a los profesionales es gratuito: ninguna suscripción, ninguna comisión, y nadie puede pagar por aparecer mejor situado."
+				],
+				"paid": [
+					"Todo lo que Apercura ofrece a los profesionales es gratuito, salvo dos opciones que se pagan por uso, cuando el sitio las ofrece: el asistente telefónico, por minuto, y los recordatorios por SMS, por segmento (un mensaje largo cuenta como varios). No hay ninguna comisión, y nadie puede pagar por aparecer mejor situado.",
+					"Los precios, y la parte fija de la suscripción si la hay, se muestran antes de suscribirse. El titular se suscribe y paga en la página de Stripe. No hay ninguna permanencia más allá del período de facturación en curso: la suscripción se renueva hasta que el titular le pone fin, en la página de Stripe. Si la consulta cierra o cambia de titular, termina de inmediato, con una última factura por lo que se ha utilizado; la parte fija ya pagada no se devuelve.",
+					"El titular puede fijar un límite de gasto para cada período de facturación, sin la parte fija. Cuando se alcanza, el servicio se detiene hasta el período siguiente o hasta que se fije un límite más alto, y el titular recibe un aviso por correo electrónico; lo que incluye la suscripción continúa. Sin un límite, nada acota el coste del uso."
+				],
 				"body": [
-					"Todo lo que Apercura ofrece a los profesionales es gratuito: ninguna suscripción, ninguna comisión, y nadie puede pagar por aparecer mejor situado.",
 					"El titular cierra su cuenta él mismo, desde su espacio. Su página vuelve entonces a la información del registro. Las citas futuras se cancelan y se avisa a los pacientes, salvo que la consulta se confíe a otro miembro del equipo. La exportación de sus datos debe descargarse antes.",
 					"El editor bloquea una cuenta cuando, tras una impugnación, un administrador establece que la página reclamada es la de otro profesional."
+				]
+			},
+			"voice": {
+				"heading": "Asistente telefónico",
+				"body": [
+					"La consulta decide si activa el asistente y qué puede hacer. Sigue siendo responsable de cómo se atienden sus llamadas, comprueba la información que el asistente toma de su página y lee los mensajes y las solicitudes que transmite.",
+					"El asistente es automático y puede equivocarse. No da ningún consejo médico y no es un servicio de urgencias: ante un signo de urgencia, dice que se llame al 15 o al 112, pero puede no reconocer todas las urgencias."
+				]
+			},
+			"sms": {
+				"heading": "Recordatorios por SMS",
+				"body": [
+					"La consulta decide si ofrece los recordatorios, y solo lo reciben los pacientes que lo piden. El número de mensajes al mes es limitado: a partir de ahí, no sale ninguno más hasta el mes siguiente.",
+					"Un mensaje puede llegar tarde o no llegar. La cita se mantiene de todos modos, y los correos sobre ella no cambian."
+				]
+			},
+			"video": {
+				"heading": "Consultas por vídeo",
+				"body": [
+					"Una consulta por vídeo se celebra bajo la responsabilidad del profesional. Es él quien valora si conviene a la situación del paciente y aplica las normas de su profesión sobre la atención a distancia, también para los honorarios y las recetas.",
+					"Apercura solo proporciona la llamada: no gestiona ni el pago ni la receta, y no graba nada. No sirve para las urgencias: llame al 15 o al 112."
 				]
 			},
 			"locum": {
