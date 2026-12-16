@@ -261,12 +261,13 @@
 			"un kit de partage : lien, QR code et affiche."
 		]
 	},
+	"PublicTools": {
+		"heading": "Pour les remplaçants et les cabinets",
+		"feeSplit": "Répartit les honoraires d’un remplacement entre le remplaçant et le titulaire du cabinet, formule à l’appui.",
+		"contract": "Un formulaire qui donne un contrat en PDF, à relire, imprimer et signer, sans compte.",
+		"openings": "Les annonces que des cabinets ont choisi de montrer à tous, par type et par département."
+	},
 	"Retrocession": {
-		"promo": {
-			"heading": "À la fin d’un remplacement",
-			"body": "Le calculateur répartit les honoraires entre le remplaçant et le titulaire du cabinet, formule à l’appui. Sans compte, et vos montants ne sont ni envoyés ni enregistrés.",
-			"link": "Calculer la rétrocession d’honoraires"
-		},
 		"page": {
 			"metaTitle": "Calcul de rétrocession d’honoraires · Apercura",
 			"metaDescription": "Calculez la part du remplaçant et celle du titulaire à la fin d’un remplacement libéral. Gratuit, sans compte : vos montants ne sont ni envoyés ni gardés.",

@@ -180,7 +180,7 @@ test("linked from France's practitioners page; other markets answer 404", async 
 	request,
 }) => {
 	await page.goto("/fr/pro");
-	await page.getByRole("link", { name: "Calculer la rétrocession d’honoraires" }).click();
+	await page.getByRole("link", { name: "Calcul de la rétrocession d’honoraires" }).click();
 	await expect(page).toHaveURL(new RegExp(`${PATH}$`));
 	expect(await (await request.get("/gb/pro")).text()).not.toContain("fee-split-calculator");
 	for (const path of [

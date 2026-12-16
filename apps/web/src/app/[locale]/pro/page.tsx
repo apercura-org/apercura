@@ -4,18 +4,22 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageFrame } from "~/components/page-frame";
 import { PageGraph } from "~/components/page-graph";
+import { PublicTools } from "~/components/public-tools";
 import { SiteFooter } from "~/components/site-footer";
 import { SiteHeader } from "~/components/site-header";
 import { SpecimenPage } from "~/components/specimen-page";
 import { marketOf } from "~/i18n/locales";
-import { getPathname, Link } from "~/i18n/navigation";
+import { getPathname } from "~/i18n/navigation";
 import { routing } from "~/i18n/routing";
-import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
+import { type ModulesParams, modulesOf } from "~/lib/public-modules";
+import { rhythm, sectionTitle } from "~/lib/rhythm";
 import { pageMetadata } from "~/lib/seo";
 
 const STEPS = ["find", "verify", "complete"] as const;
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/pro">): Promise<Metadata> {
+type Props = { params: ModulesParams };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const { locale: requested } = await params;
 	const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
 	const t = await getTranslations({ locale, namespace: "Metadata" });
@@ -28,14 +32,12 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/pro">): 
 	});
 }
 
-export default async function ProPage({ params }: PageProps<"/[locale]/pro">) {
-	const { locale: requested } = await params;
+export default async function ProPage({ params }: Props) {
+	const { locale: requested, modules } = await params;
 	const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
 	setRequestLocale(locale);
 
 	const t = await getTranslations({ locale, namespace: "ProPage" });
-
-	const tLocum = await getTranslations({ locale, namespace: "Retrocession.promo" });
 
 	const tMeta = await getTranslations({ locale, namespace: "Metadata" });
 
@@ -110,22 +112,9 @@ export default async function ProPage({ params }: PageProps<"/[locale]/pro">) {
 						<p className="text-body text-ink">{t("facts")}</p>
 					</section>
 
-					{/* The calculator follows French contracts: France's page only. */}
+					{/* They follow French contracts and professions: France's pages only. */}
 					{marketOf(locale) === "FR" ? (
-						<section aria-labelledby="locum-heading" className={`${rhythm.group} max-w-[65ch]`}>
-							<h2 id="locum-heading" className={sectionTitle}>
-								{tLocum("heading")}
-							</h2>
-							<p className="text-body text-ink">{tLocum("body")}</p>
-							<p>
-								<Link
-									href="/remplacement/calcul-retrocession"
-									className={`link ${standaloneLink} text-body`}
-								>
-									{tLocum("link")}
-								</Link>
-							</p>
-						</section>
+						<PublicTools locale={locale} modules={modulesOf(modules)} />
 					) : null}
 				</PageFrame>
 			</main>

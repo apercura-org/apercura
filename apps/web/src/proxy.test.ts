@@ -146,6 +146,59 @@ describe("the 404s decided here", () => {
 	});
 });
 
+describe("the pages that link to the tools of a module", () => {
+	beforeEach(() => {
+		for (const feature of ["LOCUM", "LOCUM_CONTRACTS", "OPENINGS"]) {
+			vi.stubEnv(`FEATURE_${feature}`, "");
+		}
+	});
+	afterEach(() => vi.unstubAllEnvs());
+
+	const PRO = "/fr/pro";
+	const CALCULATOR = "/fr/remplacement/calcul-retrocession";
+	const CONTRACT = "/fr/remplacement/contrat";
+	const at = (pathname: string) => ask("apercura.example.org", pathname);
+
+	it("are served at their own place while no module is on", async () => {
+		// The contracts are nothing without the replacements.
+		vi.stubEnv("FEATURE_LOCUM_CONTRACTS", "true");
+		for (const pathname of [PRO, CALCULATOR]) {
+			expect(passed(await at(pathname)), pathname).toBe(true);
+		}
+	});
+
+	it("are served from the copy for the modules on, read for each request", async () => {
+		const copies = async () => [rewritten(await at(PRO)), rewritten(await at(CALCULATOR))];
+		const copy = (modules: string) => [
+			`/fr/with-modules/${modules}/pro`,
+			`/fr/with-modules/${modules}/remplacement/calcul-retrocession`,
+		];
+		vi.stubEnv("FEATURE_OPENINGS", "true");
+		expect(await copies()).toEqual(copy("openings"));
+		expect(rewritten(await at(CONTRACT))).toBe("/fr/-");
+		vi.stubEnv("FEATURE_LOCUM", "true");
+		vi.stubEnv("FEATURE_LOCUM_CONTRACTS", "true");
+		expect(await copies()).toEqual(copy("contracts-openings"));
+		vi.stubEnv("FEATURE_OPENINGS", "");
+		expect(await copies()).toEqual(copy("contracts"));
+		expect(rewritten(await at(CONTRACT))).toBe("/fr/with-modules/contracts/remplacement/contrat");
+		expect(rewritten(await at("/fr-en/locum/fee-split-calculator"))).toBe(
+			"/en/with-modules/contracts/remplacement/calcul-retrocession",
+		);
+		// Cached as the page itself, and in France's pages only.
+		expect((await at(PRO)).headers.get("cache-control")).toBe(
+			"public, max-age=0, s-maxage=300, stale-while-revalidate=3600",
+		);
+		expect(rewritten(await at("/be-fr/pro"))).toBe("/fr-BE/pro");
+	});
+
+	it("have no other address", async () => {
+		vi.stubEnv("FEATURE_OPENINGS", "true");
+		expect(rewritten(await at("/fr/with-modules/openings/pro"))).toBe("/fr/-");
+		expect(rewritten(await at("/fr-en/with-modules/openings/pro"))).toBe("/en/-");
+	});
+});
+
 describe("the pages of establishments managed by their structure", () => {
 	afterEach(() => vi.unstubAllEnvs());
 

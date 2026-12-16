@@ -6,6 +6,7 @@ import { getFormatter, getTranslations, setRequestLocale } from "next-intl/serve
 import { PageFrame, PageSection } from "~/components/page-frame";
 import { PageGraph } from "~/components/page-graph";
 import { PublicPage } from "~/components/public-page";
+import { PublicTools } from "~/components/public-tools";
 import { TextLink } from "~/components/text-link";
 import { Trail, type TrailItem } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
@@ -21,6 +22,7 @@ import { pageMetadata } from "~/lib/seo";
 import { getDb } from "~/server/db";
 import { OPENING_LIMITS, openingsEnabled } from "~/server/openings/config";
 import { type PublicOpening, publicOpenings } from "~/server/openings/public";
+import { publicModules } from "~/server/public-modules";
 
 /** Read for each request: an opening taken back is gone at once, not at the next rebuild. */
 export const instant = false;
@@ -134,6 +136,7 @@ export default async function PublicOpeningsPage({ params }: Props) {
 						</li>
 					</ul>
 				</PageSection>
+				<PublicTools locale={locale} current={OPENINGS_PAGE_PATH} modules={publicModules()} />
 			</PageFrame>
 		</PublicPage>
 	);

@@ -21,6 +21,8 @@ test.describe("Cache-Control", () => {
 		// The practitioners' presentation page; never what is below it.
 		"/fr/pro",
 		"/fr-en/pro",
+		// Links to the tools of the modules switched on, as `/fr/pro` does.
+		"/fr/remplacement/calcul-retrocession",
 		`/fr-en/practitioner/${PRACTITIONER}`,
 	]) {
 		test(`${path} may be kept briefly by a shared cache`, async ({ request }) => {

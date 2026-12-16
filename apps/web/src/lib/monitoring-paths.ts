@@ -131,6 +131,7 @@ export const APP_SEGMENTS = [
 	"verification-email",
 	"widget",
 	"waitlist",
+	"with-modules",
 	"withdraw",
 	"_ui",
 ] as const;

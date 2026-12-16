@@ -14,6 +14,7 @@ import { isPagePath, marketPath, parseHosts } from "./lib/market-path";
 import { OPENINGS_PAGE_PATH } from "./lib/openings-page-path";
 import { hasOwnStaticForm, ownPathnames } from "./lib/own-pathname";
 import { DUTY_PAGES, publicPageCacheControl } from "./lib/public-cache";
+import { MODULES_SEGMENT } from "./lib/public-modules";
 import { requestHost } from "./lib/request-host";
 import {
 	API_CONTENT_SECURITY_POLICY,
@@ -35,6 +36,7 @@ import {
 	practiceSitesEnabled,
 } from "./server/practice-site/config";
 import { PRACTICE_SITE_ROBOTS, practiceSiteHostAnswer } from "./server/practice-site/paths";
+import { pageWithModules } from "./server/public-modules";
 import { SEARCH_CHECKED_HEADER, searchRedirect } from "./server/search-redirect";
 import { timed, withServerTiming } from "./server/server-timing";
 import { structuresOffered } from "./server/structures/config";
@@ -346,6 +348,9 @@ const PUBLIC_OPENINGS_PAGES = new Set(
 	routing.locales.map((locale) => getPathname({ locale, href: OPENINGS_PAGE_PATH })),
 );
 
+/** The copies of the pages that link to the modules' tools: a route (`pageWithModules`), no address. */
+const MODULES_COPIES = new RegExp(`^/[^/]+/${MODULES_SEGMENT}(?:/|$)`);
+
 /** The pages of the establishments their structure manages: the same path in every locale. */
 const STRUCTURE_PAGES = /^\/[^/]+\/pro\/structures(?:\/|$)/;
 
@@ -353,7 +358,7 @@ const STRUCTURE_PAGES = /^\/[^/]+\/pro\/structures(?:\/|$)/;
  * Replacements (FEATURE_LOCUM), their contracts (FEATURE_LOCUM_CONTRACTS), openings
  * (FEATURE_OPENINGS) or establishments' pages (FEATURE_STRUCTURES, France) switched off: their
  * addresses are those of pages that do not exist, a real 404 decided here, before the practitioner
- * space starts streaming its own frame.
+ * space starts streaming its own frame. So are, always, the routes `pageWithModules` serves.
  */
 function switchedOffPage(request: NextRequest): NextResponse | null {
 	const { pathname } = request.nextUrl;
@@ -361,6 +366,7 @@ function switchedOffPage(request: NextRequest): NextResponse | null {
 	if (!locale) return null;
 	const contract = LOCUM_CONTRACT_PAGE.test(pathname) || CONTRACT_GENERATOR_PAGES.has(pathname);
 	const off =
+		MODULES_COPIES.test(pathname) ||
 		(contract ? !contractsEnabled() : LOCUM_PAGES.test(pathname) && !locumEnabled()) ||
 		((OPENING_PAGES.test(pathname) || PUBLIC_OPENINGS_PAGES.has(pathname)) && !openingsEnabled()) ||
 		(STRUCTURE_PAGES.test(pathname) && !structuresOffered(locale));
@@ -447,6 +453,8 @@ const LOCALE_PREFIX = new RegExp(`^/(?:${LOCALE_SEGMENTS.join("|")})(?:/|$)`, "i
  *    `hiddenPracticeSitePage`).
  * 6c. Replacements between practitioners and the establishments' pages when they are switched
  *    off: a 404 (`switchedOffPage`).
+ * 6d. France's static pages that link to the tools of a module: served from their copy for the
+ *    modules switched on (`pageWithModules`).
  * 7. Locale routing (next-intl): every locale under its prefix (`/fr`, `/fr-en`, `/fr-de`…).
  *    Its redirects of a localized path in the wrong form (`/fr-en/annuaire` →
  *    `/fr-en/directory`) are permanent.
@@ -511,6 +519,12 @@ export default async function proxy(request: NextRequest) {
 		const target = request.nextUrl.clone();
 		target.pathname = notFoundPath(hidden);
 		return secured(NextResponse.rewrite(target), { csp: contentSecurityPolicy(cspOptions()) });
+	}
+	const copy = pageWithModules(pathname);
+	if (copy) {
+		const target = request.nextUrl.clone();
+		target.pathname = copy;
+		return cacheable(request, secured(NextResponse.rewrite(target), policy));
 	}
 	// A Croatian institution's page (`/hr/ustanova/…`) is served by the practitioner route, a
 	// listing or directory page in its language's slugs at its stored ones (`/ch-fr/pharmacies/…`
