@@ -1,10 +1,13 @@
 import { setRequestLocale } from "next-intl/server";
 import { LegalPage, legalPageMetadata } from "~/components/legal-page";
 import { localeOf } from "~/lib/institutional";
+import { type ModulesParams, modulesOf } from "~/lib/public-modules";
 
 export const ensureStatic = "navigation";
 
-export function generateMetadata({ params }: PageProps<"/[locale]/conditions">) {
+type Props = { params: ModulesParams };
+
+export function generateMetadata({ params }: Props) {
 	return legalPageMetadata(params, "terms");
 }
 
@@ -13,8 +16,9 @@ export function generateMetadata({ params }: PageProps<"/[locale]/conditions">) 
  * the publisher and dates come from `LEGAL_*`, and France's conventionnement notice (order of
  * 30 May 2018, art. 5) stays a visible placeholder until the reviewed wording replaces it.
  */
-export default async function TermsPage({ params }: PageProps<"/[locale]/conditions">) {
+export default async function TermsPage({ params }: Props) {
 	const locale = await localeOf(params);
 	setRequestLocale(locale);
-	return <LegalPage locale={locale} kind="terms" />;
+	const modules = modulesOf((await params).modules);
+	return <LegalPage locale={locale} kind="terms" modules={modules} />;
 }

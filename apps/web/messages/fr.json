@@ -1378,8 +1378,7 @@
 					"Données : prénom, nom, adresse e-mail, téléphone, première consultation ou non, motif choisi parmi ceux du professionnel, date et heure du rendez-vous. Le professionnel peut demander moins ; aucun compte patient n’est créé.",
 					"Finalités : réserver le rendez-vous, envoyer le code de confirmation, la confirmation et le rappel, et permettre d’annuler ou de déplacer le rendez-vous. Le professionnel, responsable de traitement, en fixe la base légale ; ces données sont des données de santé (article 9 du RGPD).",
 					"Protection : ces données sont chiffrées au niveau de l’application, avec une clé propre à chaque cabinet, et chaque lecture est enregistrée. Les e-mails ne contiennent ni spécialité ni motif.",
-					"Durées : une réservation non confirmée est effacée après 24 heures ; les données d’un rendez-vous sont effacées 90 jours après sa date par défaut (de 30 à 365 jours selon le réglage du professionnel).",
-					"Liste d’attente, quand un cabinet la propose : une personne sans compte donne son adresse e-mail, le motif, la dernière date utile et les jours qui lui conviennent, pour être prévenue quand un horaire se libère plus tôt. L’adresse est chiffrée comme celle d’un rendez-vous ; le cabinet voit seulement combien de personnes attendent. Tout est effacé dans les 24 heures dès que la personne prend rendez-vous, quitte la liste, a reçu cinq messages ou que sa date est passée ; il ne reste qu’un nombre."
+					"Durées : une réservation non confirmée est effacée après 24 heures ; les données d’un rendez-vous sont effacées 90 jours après sa date par défaut (de 30 à 365 jours selon le réglage du professionnel)."
 				]
 			},
 			"reports": {
@@ -19249,6 +19248,238 @@
 			"body": "On répond et on publie depuis une page vérifiée de l’une de ces cinq professions. C’est gratuit, et l’adresse e-mail du cabinet n’est donnée qu’une fois le contact accepté.",
 			"claim": "Trouver et revendiquer votre page",
 			"open": "Votre page est déjà vérifiée : ouvrir les annonces"
+		}
+	},
+	"LegalModules": {
+		"privacy": {
+			"owner": {
+				"heading": "Ce que le titulaire indique sur sa page",
+				"body": [
+					"Données : pour chaque lieu d’exercice, les horaires habituels, la mention « sur rendez-vous uniquement », une courte note, et si le professionnel accepte de nouveaux patients, avec la date de sa dernière confirmation ; les absences, avec leurs dates et une note facultative. Rien de cela n’est obligatoire, et aucun motif d’absence n’est demandé.",
+					"Destinataires : le public, sur la page du professionnel et, pour une partie de ces informations, dans les résultats de recherche et dans les données ouvertes à d’autres logiciels. Une absence n’est annoncée que dans les 30 jours qui la précèdent.",
+					"Finalité : dire aux patients quand et où le professionnel reçoit. Base légale : l’exécution des conditions d’utilisation (article 6.1.b).",
+					"Durées : le titulaire modifie ou retire ces informations à tout moment. Une absence est effacée 90 jours après son dernier jour. La réponse sur les nouveaux patients n’est plus affichée si elle n’a pas été confirmée depuis 90 jours ; le titulaire reçoit un rappel 14 jours avant. Tout est effacé avec le compte."
+				]
+			},
+			"waitlist": {
+				"body": [
+					"Liste d’attente, quand un cabinet la propose : une personne sans compte donne son adresse e-mail, le motif, la dernière date utile et les jours qui lui conviennent, pour être prévenue quand un horaire se libère plus tôt. L’adresse est chiffrée comme celle d’un rendez-vous ; le cabinet voit seulement combien de personnes attendent. Tout est effacé dans les 24 heures dès que la personne prend rendez-vous, quitte la liste, a reçu cinq messages ou que sa date est passée ; il ne reste qu’un nombre."
+				]
+			},
+			"notifications": {
+				"heading": "Notifications des professionnels",
+				"body": [
+					"Données : l’événement et sa date (un rendez-vous, une revendication, une réponse…), le nom public d’un professionnel le cas échéant, si la notification a été lue, et les choix de réception. Une notification ne nomme jamais un patient et ne donne jamais un motif de rendez-vous.",
+					"Finalité : prévenir les professionnels et leur équipe de ce qui se passe sur leur page et dans leur agenda, sur le site et par e-mail. Base légale : l’exécution des conditions d’utilisation (article 6.1.b). Chacun choisit, sujet par sujet, ce qu’il reçoit par e-mail et s’en désabonne en un clic.",
+					"Durées : les notifications sont effacées au bout de 90 jours, la trace de leur envoi 30 jours après la fin de celui-ci."
+				]
+			},
+			"push": {
+				"body": [
+					"Notifications sur un appareil : elles ne partent que si la personne les active dans son navigateur, dont l’accord est la base légale (article 6.1.a) ; elle les arrête de la même façon ou depuis ses réglages. Nous enregistrons l’adresse d’envoi et les clés fournies par le navigateur, et le nom du navigateur et du système. Un appareil est effacé dès qu’il est retiré, ou quand aucun message ne l’atteint depuis 180 jours."
+				]
+			},
+			"calendar": {
+				"heading": "Agenda personnel relié",
+				"body": [
+					"Un professionnel peut relier à Apercura l’agenda qu’il utilise déjà. Données : l’adresse de cet agenda et, si besoin, le serveur, l’identifiant et le mot de passe, chiffrés et jamais réaffichés ; pour les moments occupés, le début et la fin seulement, jamais le titre, le lieu ni les participants.",
+					"Finalité : ne pas proposer en ligne un horaire déjà pris et, si le professionnel le demande, écrire ses rendez-vous confirmés dans son agenda. Ce qui y est écrit est l’horaire et le mot « Rendez-vous », avec le motif seulement si le professionnel le choisit, jamais le nom du patient. Base légale pour le professionnel : l’exécution des conditions d’utilisation (article 6.1.b). Pour les rendez-vous des patients, le professionnel est responsable de traitement.",
+					"Durées : un moment occupé est effacé une fois passé. Quand le professionnel retire le lien, l’adresse, les identifiants et tous les moments occupés sont effacés."
+				]
+			},
+			"locum": {
+				"heading": "Remplacements entre professionnels",
+				"body": [
+					"Finalité : permettre à des professionnels dont la page est vérifiée, et à des étudiants dont la licence a été contrôlée, de proposer et d’assurer des remplacements. Base légale : l’exécution des conditions d’utilisation (article 6.1.b). Aucune donnée sur un patient ne doit y figurer : chaque champ libre le rappelle.",
+					"Aucune décision n’est prise automatiquement : les missions et les remplaçants sont rapprochés d’après la profession, la distance et les dates, sans note ni classement de personnes."
+				],
+				"missions": {
+					"heading": "Profils, missions et candidatures",
+					"body": [
+						"Données du remplaçant : sa page ou sa licence, sa ville de départ, la distance acceptée, ses logiciels, sa présentation, un téléphone facultatif et ses jours disponibles. Données du cabinet : le lieu, les jours, la rétrocession et la description de la mission. S’y ajoutent les candidatures, les propositions directes, les favoris et les réponses.",
+						"Qui les voit : une mission ouverte, les professionnels de la même profession qui ont un profil de remplaçant ; une candidature, les membres du cabinet concerné. Un remplaçant n’apparaît dans les recherches des cabinets que s’il l’a demandé. Les deux parties voient leurs coordonnées une fois le remplacement confirmé et jusqu’à 30 jours après le dernier jour."
+					]
+				},
+				"messages": {
+					"heading": "Messages",
+					"body": [
+						"Les messages entre un cabinet et un remplaçant sont chiffrés au niveau de l’application. Seuls les lisent le remplaçant et les membres du cabinet qui gèrent ses remplacements. Les administrateurs du site n’y ont pas accès : si une conversation est signalée, ils reçoivent ce que la personne écrit dans son signalement. L’auteur d’un message peut l’effacer."
+					]
+				},
+				"statements": {
+					"heading": "Relevés et notes d’honoraires",
+					"body": [
+						"Données : les totaux d’honoraires et d’indemnités par jour, jamais par patient, la part de chacun, une note comptable ou la raison d’un désaccord et, pour une note d’honoraires, le nom, l’adresse et le numéro SIREN. Seules les deux parties y ont accès. Un relevé accepté ne peut plus être modifié."
+					]
+				},
+				"handover": {
+					"heading": "Nom sur la page et passage de relais",
+					"body": [
+						"Avec l’accord du remplaçant (article 6.1.a), son nom, et pour un étudiant la profession qu’il étudie, est affiché sur la page du professionnel remplacé et aux patients qui prennent rendez-vous. Il peut retirer cet accord à tout moment : son nom disparaît aussitôt.",
+						"Le cabinet peut laisser au remplaçant des consignes pratiques, sans code, mot de passe ni donnée de patient ; elles sont effacées si le remplacement est annulé. Il peut aussi lui ouvrir son agenda pour les jours du remplacement, avec 7 jours de marge au plus. Le remplaçant y lit alors les rendez-vous des patients sous la responsabilité du professionnel remplacé, et chaque lecture est enregistrée."
+					]
+				},
+				"students": {
+					"heading": "Licences des étudiants",
+					"body": [
+						"Données : nom, prénom, profession, spécialité, conseil de l’Ordre qui a délivré la licence, dernier jour de validité, numéro RPPS facultatif, et la licence elle-même. Un administrateur la lit et demande au conseil de la confirmer. Les cabinets voient le nom, la qualité d’étudiant, le conseil et le dernier jour, jamais le document.",
+						"Bases légales : l’exécution des conditions d’utilisation (article 6.1.b) et l’intérêt légitime de protéger les cabinets et les patients contre une usurpation (article 6.1.f). Le document, chiffré, est effacé 30 jours après la décision ; les informations d’une licence terminée, au bout de 24 mois."
+					]
+				},
+				"retention": {
+					"heading": "Durées",
+					"body": [
+						"Un remplacement, avec ses relevés et ses notes d’honoraires, est effacé 24 mois après son dernier jour, sauf si une partie demande à le garder plus longtemps. Les messages le sont 24 mois après le dernier de la conversation. Le profil, les candidatures et les favoris sont effacés au plus tard avec le compte ; un remplacement passé garde alors le nom des parties, pour l’autre, jusqu’à la fin de cette durée."
+					]
+				}
+			},
+			"contracts": {
+				"heading": "Contrats de remplacement",
+				"body": [
+					"Données : les noms, les numéros RPPS, les adresses et les conseils de l’Ordre des deux parties, le lieu, les jours et les conditions ; pour chaque signature, le compte, l’heure, le nom saisi et l’empreinte du document. Ni l’adresse IP ni le navigateur ne sont enregistrés avec la signature.",
+					"Finalité : établir et signer le contrat écrit d’un remplacement, et garder la preuve de ce qui a été signé. Base légale : l’exécution des conditions d’utilisation (article 6.1.b). Seules les deux parties y ont accès ; le document est chiffré. Nous ne l’envoyons à aucun conseil de l’Ordre.",
+					"Durée : celle du remplacement. Le générateur de contrat public, ouvert sans compte, n’enregistre rien de ce qui y est saisi."
+				]
+			},
+			"openings": {
+				"heading": "Collaborations, associations et successions",
+				"body": [
+					"Données : pour une annonce, son type, le lieu, la date de début, le nombre de jours par semaine, la description, les logiciels, le secrétariat, les visites à domicile et, si le cabinet l’indique, le montant ou la part demandés ; pour une réponse, la page de la personne, son message, la décision et les dates. Les messages sont chiffrés.",
+					"Qui les voit : les professionnels connectés dont la page est vérifiée et, si le cabinet le choisit, le public, sans son nom sauf s’il le demande. Pour une succession, les professionnels ne voient le nom et l’adresse que si le cabinet le choisit. Une réponse n’est lue que par le cabinet concerné. Les deux parties voient leurs adresses e-mail une fois le contact accepté.",
+					"Finalité : mettre en relation un cabinet et des professionnels pour une installation durable. Base légale : l’exécution des conditions d’utilisation (article 6.1.b). Durées : une annonce n’est plus affichée si elle n’a pas été confirmée depuis 90 jours ; elle est effacée avec ses réponses 12 mois après sa fin."
+				]
+			},
+			"messaging": {
+				"heading": "Messages entre professionnels",
+				"body": [
+					"Données : les deux personnes d’une conversation, celle qui l’a demandée, la réponse et un éventuel blocage ; les messages, leur date et ce que chacun a lu ; le choix d’être joignable ou non. Aucune donnée sur un patient ne doit y figurer : entre professionnels, elles passent par une messagerie sécurisée de santé, MSSanté.",
+					"Qui les voit : les messages sont chiffrés au niveau de l’application et seules les deux personnes les lisent, pas leur équipe. Ce que chacun a lu n’est montré à personne d’autre. Les administrateurs du site n’ont pas accès aux messages : si une conversation est signalée, ils reçoivent ce que la personne écrit dans son signalement. Un professionnel connecté qui cherche un confrère voit le nom, la spécialité et la ville de ceux qui sont joignables, comme sur leur page publique. Chacun l’est au départ, et peut l’arrêter à tout moment.",
+					"Finalité : permettre à des professionnels dont la page est vérifiée de s’écrire. Base légale : l’exécution des conditions d’utilisation (article 6.1.b).",
+					"Durées : une conversation est effacée 24 mois après son dernier message ; un blocage reste enregistré jusqu’à la suppression de l’un des deux comptes. L’auteur d’un message peut l’effacer. Supprimer son compte efface ses textes et son nom ; l’autre personne garde les siens."
+				]
+			},
+			"structures": {
+				"heading": "Pages gérées par un établissement",
+				"body": [
+					"Données : le document qui nomme la personne responsable de l’établissement ou son mandat, le résultat de la vérification, les membres de l’équipe et, pour chaque professionnel invité, sa réponse et sa date.",
+					"Finalité : permettre à un centre ou à une maison de santé de tenir sa page et d’y présenter ses professionnels. Bases légales : l’exécution des conditions d’utilisation (article 6.1.b) et, pour le professionnel présenté, son accord (article 6.1.a), qu’il retire à tout moment depuis son espace. Le public ne voit que les professionnels qui ont accepté ; l’établissement n’a accès ni à leur page, ni à leur agenda, ni à leurs chiffres.",
+					"Durées : le document est effacé 30 jours après la décision ; une invitation sans réponse, refusée ou quittée, au bout de 90 jours."
+				]
+			},
+			"sites": {
+				"heading": "Sites des cabinets",
+				"body": [
+					"Données : l’adresse du site, son apparence, ses rubriques et son texte d’accueil, ainsi que le nom, l’adresse et, s’il est indiqué, le numéro SIRET que le titulaire donne pour les mentions légales de son site.",
+					"Finalité : publier un site à partir de la page du professionnel. Base légale : l’exécution des conditions d’utilisation (article 6.1.b). Le site est public tant qu’il est en ligne ; il ne dépose aucun cookie et n’appelle aucun service tiers.",
+					"Durée : jusqu’à la suppression du compte, la fermeture du cabinet ou le retrait de la page. Un site dépublié reste un brouillon que seul son titulaire voit."
+				]
+			},
+			"figures": {
+				"heading": "Chiffres d’usage du service",
+				"body": [
+					"Les administrateurs du site lisent des totaux, en tout et par semaine sur les 12 dernières semaines : le nombre de comptes, de revendications, de rendez-vous et d’usages des autres services. Ce sont des nombres, sans nom, lieu ni donnée sur un patient. Ils sont calculés à la lecture, à partir des données décrites ici, et rien de plus n’est enregistré.",
+					"Finalité : suivre l’usage du service et le faire fonctionner. Base légale : l’intérêt légitime de l’éditeur (article 6.1.f)."
+				]
+			},
+			"recipients": {
+				"locum": {
+					"body": [
+						"Pour les remplacements s’ajoutent l’autre partie et, pour vérifier la licence d’un étudiant, le conseil de l’Ordre qui l’a délivrée."
+					]
+				},
+				"openings": {
+					"body": [
+						"Pour les annonces de collaboration, d’association et de succession s’ajoutent les professionnels qui les consultent et le cabinet auquel une réponse est envoyée."
+					]
+				},
+				"messaging": {
+					"body": ["Pour les messages entre professionnels s’ajoute la personne à qui l’on écrit."]
+				},
+				"push": {
+					"body": [
+						"Une notification sur un appareil passe par le service d’envoi du navigateur utilisé : Google (Chrome et la plupart des navigateurs sur Android), Mozilla (Firefox), Apple (Safari, et tous les navigateurs sur iPhone et iPad) ou Microsoft (Edge sur Windows). Le message est chiffré pour l’appareil : ce service en connaît l’adresse d’envoi, l’heure et la taille, pas le contenu."
+					]
+				},
+				"calendar": {
+					"body": [
+						"Le fournisseur de l’agenda qu’un professionnel relie reçoit nos demandes de lecture et, si le professionnel le demande, les horaires de ses rendez-vous. C’est le professionnel qui choisit ce fournisseur."
+					]
+				}
+			},
+			"transfers": {
+				"hosting": "Toutes les données, y compris les données de santé, sont hébergées dans l’Espace économique européen. Seuls en sortent les échanges décrits ci-dessous, à la demande du professionnel.",
+				"hostingHds": "Les données sont hébergées dans l’Espace économique européen, et les données de santé en France. Seuls en sortent les échanges décrits ci-dessous, à la demande du professionnel.",
+				"push": "Notifications sur un appareil : Google, Mozilla, Apple et Microsoft sont des entreprises américaines, qui peuvent traiter hors de l’Union européenne l’adresse d’envoi de l’appareil, l’heure et la taille du message. Le contenu est chiffré et elles ne peuvent pas le lire. Qui n’active pas ces notifications n’est pas concerné.",
+				"calendar": "Agenda personnel relié : si le professionnel a choisi un fournisseur établi hors de l’Union européenne, les horaires qu’il demande d’y écrire y sont envoyés, sans le nom du patient.",
+				"changes": "Tout changement de sous-traitant sera annoncé ici avant de prendre effet."
+			}
+		},
+		"terms": {
+			"account": {
+				"heading": "Compte professionnel : gratuité et fermeture",
+				"body": [
+					"Tout ce qu’Apercura propose aux professionnels est gratuit : aucun abonnement, aucune commission, et personne ne peut payer pour être mieux placé.",
+					"Le titulaire ferme son compte lui-même, depuis son espace. Sa page revient alors aux informations du registre. Les rendez-vous à venir sont annulés et les patients prévenus, sauf si le cabinet est confié à un autre membre de l’équipe. L’export de ses données est à télécharger avant.",
+					"L’éditeur bloque un compte quand, après une contestation, un administrateur établit que la page revendiquée est celle d’un autre professionnel."
+				]
+			},
+			"locum": {
+				"heading": "Remplacements",
+				"body": [
+					"Apercura met en relation des professionnels qui cherchent un remplaçant et d’autres qui peuvent les remplacer. L’éditeur n’est ni partie au remplacement, ni employeur, ni mandataire, ni agence de placement. Il ne fixe pas la rétrocession, ne reçoit aucune part des honoraires et ne garantit ni qu’une mission sera pourvue, ni qu’elle se déroulera comme prévu.",
+					"Y ont accès les professionnels dont la page est vérifiée et les étudiants dont la licence de remplacement a été contrôlée. Ce contrôle ne remplace pas les vérifications et les démarches que la loi et l’Ordre demandent à chacun."
+				],
+				"practice": {
+					"heading": "Le cabinet s’engage à",
+					"body": [
+						"Ne publier que des missions réelles, avec les jours, le lieu et la rétrocession exacts ; faire avant le remplacement les démarches que sa profession impose, y compris l’autorisation du conseil de l’Ordre quand le remplaçant est étudiant ; n’ouvrir son agenda au remplaçant que pour ce qui sert à soigner ses patients, dont il reste responsable des données."
+					]
+				},
+				"substitute": {
+					"heading": "Le remplaçant s’engage à",
+					"body": [
+						"Ne postuler que pour des jours où il peut venir et a le droit d’exercer ; donner des informations exactes sur lui-même et signaler tout ce qui l’empêche d’exercer ; n’utiliser les données des patients que pour le remplacement."
+					]
+				},
+				"conduct": {
+					"heading": "Les deux s’engagent à",
+					"body": [
+						"Tenir ce qui est convenu : quand une candidature ou une proposition est acceptée, le remplacement est confirmé entre eux seuls, sur les jours et aux conditions affichés. Chacun peut l’annuler en donnant une raison, et prévient l’autre directement ; les conséquences se règlent entre eux.",
+						"Établir le contrat écrit que leur profession exige. N’écrire aucune donnée sur un patient dans une mission, un message, une consigne, un motif ou un relevé, ni aucun code ou mot de passe dans les consignes."
+					]
+				},
+				"statements": {
+					"heading": "Relevés, conservation et fermeture du compte",
+					"body": [
+						"Les relevés et les notes d’honoraires sont établis à partir de ce que les parties saisissent : elles les vérifient et restent responsables de leurs déclarations fiscales et sociales. Aucun paiement ne passe par Apercura.",
+						"Un remplacement et ses documents sont effacés 24 mois après son dernier jour : chacun télécharge ce que ses obligations comptables lui imposent de garder plus longtemps.",
+						"Fermer son compte annule les remplacements confirmés qui ne sont pas terminés et retire les missions du cabinet, sauf s’il est confié à un autre membre de l’équipe."
+					]
+				}
+			},
+			"contracts": {
+				"heading": "Contrats de remplacement",
+				"body": [
+					"Les modèles de contrat sont proposés à titre d’aide. Ils n’ont été approuvés par aucun conseil de l’Ordre et ne sont pas un conseil juridique. Pour les chirurgiens-dentistes, le contrat doit être conforme au contrat type de l’Ordre. Les parties relisent le texte et l’adaptent avant de le signer.",
+					"La signature proposée est une signature électronique simple (règlement eIDAS, article 25), pas une signature qualifiée. Les parties peuvent préférer signer sur papier. L’éditeur n’est pas partie au contrat et ne l’envoie à aucun conseil : chacun fait cette démarche auprès du sien."
+				]
+			},
+			"openings": {
+				"heading": "Collaborations, associations et successions",
+				"body": [
+					"Pour ces annonces aussi, l’éditeur n’est ni partie, ni employeur, ni mandataire, ni intermédiaire rémunéré. Il ne négocie pas, n’évalue ni un cabinet ni une patientèle, et ne rédige aucun contrat.",
+					"Le cabinet publie des annonces réelles et à jour, et les retire une fois pourvues ; les montants affichés sont ses seules déclarations. Qui répond donne des informations exactes sur lui-même. Aucune donnée sur un patient ne doit figurer dans une annonce ou un message.",
+					"Accepter un contact n’engage personne : chaque partie voit l’adresse e-mail de l’autre, et la suite se décide entre elles. Une annonce qui n’est pas confirmée au bout de 90 jours n’est plus affichée. Fermer le cabinet retire ses annonces ; fermer son compte efface ses réponses."
+				]
+			},
+			"messaging": {
+				"heading": "Messages entre professionnels",
+				"body": [
+					"Un professionnel dont la page est vérifiée peut écrire à un confrère. Le premier message est une demande : son auteur ne peut pas en écrire un autre tant qu’elle n’est pas acceptée, et il n’est pas prévenu d’un refus. Chacun peut bloquer l’autre à tout moment, ou choisir de ne plus recevoir de demandes.",
+					"Ce service n’est pas une messagerie sécurisée de santé : il est interdit d’y écrire la moindre donnée sur un patient. Entre professionnels, les données de santé passent par MSSanté.",
+					"Chacun est responsable de ce qu’il écrit. L’éditeur ne lit pas les messages et ne les contrôle pas. Une conversation peut être signalée aux administrateurs."
+				]
+			}
 		}
 	},
 	"Messaging": {

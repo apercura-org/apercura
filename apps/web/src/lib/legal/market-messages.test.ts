@@ -14,6 +14,7 @@ import type {
 	TextRef,
 	TextsRef,
 } from "~/lib/legal/pages";
+import { PUBLIC_MODULES } from "~/lib/public-modules";
 
 /*
  * The institutional pages read most of their words by keys built while they render: a data
@@ -79,6 +80,7 @@ function recordingContext(locale: Locale, namespace: string, missing: Set<string
 		format,
 		facts: legalFacts({}),
 		env: { hdsHost: null, audience: true },
+		modules: PUBLIC_MODULES,
 		status: async () => importStatus as LegalImportStatus,
 		importDate: (value) => value,
 	};

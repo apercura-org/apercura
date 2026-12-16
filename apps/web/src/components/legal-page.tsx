@@ -51,6 +51,7 @@ import {
 	type TextRef,
 	type TextsRef,
 } from "~/lib/legal/pages";
+import type { PublicModule } from "~/lib/public-modules";
 import { rhythm, standaloneLink } from "~/lib/rhythm";
 
 /*
@@ -439,10 +440,13 @@ export async function legalPageMetadata(
 export async function LegalPage({
 	locale,
 	kind,
+	modules = [],
 	Form,
 }: {
 	locale: Locale;
 	kind: LegalPageKind;
+	/** Never read from the environment here: a static page would keep the build's. */
+	modules?: readonly PublicModule[];
 	/** The data page's forms (legal-forms.tsx), passed by the data route only. */
 	Form?: ComponentType<LegalFormProps>;
 }) {
@@ -471,6 +475,7 @@ export async function LegalPage({
 			hdsHost: serverEnv.PUBLIC_HDS_HOST?.trim() || null,
 			audience: audienceConfig() !== null,
 		},
+		modules,
 		status() {
 			status ??= market.status();
 			return status;

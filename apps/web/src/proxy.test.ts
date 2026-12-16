@@ -146,11 +146,23 @@ describe("the 404s decided here", () => {
 	});
 });
 
-describe("the pages that link to the tools of a module", () => {
+describe("the pages that speak of a module", () => {
 	beforeEach(() => {
-		for (const feature of ["LOCUM", "LOCUM_CONTRACTS", "OPENINGS"]) {
+		for (const feature of [
+			"BOOKING",
+			"CALENDAR_SYNC",
+			"LOCUM",
+			"LOCUM_CONTRACTS",
+			"MESSAGING",
+			"NOTIFICATIONS",
+			"OPENINGS",
+			"PRACTICE_SITES",
+			"STRUCTURES",
+			"WAITLIST",
+		]) {
 			vi.stubEnv(`FEATURE_${feature}`, "");
 		}
+		for (const key of ["PUBLIC_KEY", "PRIVATE_KEY", "SUBJECT"]) vi.stubEnv(`VAPID_${key}`, "");
 	});
 	afterEach(() => vi.unstubAllEnvs());
 
@@ -190,6 +202,56 @@ describe("the pages that link to the tools of a module", () => {
 			"public, max-age=0, s-maxage=300, stale-while-revalidate=3600",
 		);
 		expect(rewritten(await at("/be-fr/pro"))).toBe("/fr-BE/pro");
+	});
+
+	it("name every module on in the privacy notice and the terms, whatever it is", async () => {
+		const copy = (modules: string) => [
+			`/fr/with-modules/${modules}/confidentialite`,
+			`/fr/with-modules/${modules}/conditions`,
+		];
+		const copies = async () => [
+			rewritten(await at("/fr/confidentialite")),
+			rewritten(await at("/fr/conditions")),
+		];
+		expect(passed(await at("/fr/confidentialite"))).toBe(true);
+		expect(passed(await at("/fr/conditions"))).toBe(true);
+
+		vi.stubEnv("FEATURE_LOCUM", "true");
+		expect(await copies()).toEqual(copy("locum"));
+		expect(rewritten(await at("/fr-de/datenschutz"))).toBe(
+			"/de/with-modules/locum/confidentialite",
+		);
+		// The pages with tools say nothing of it: no copy of theirs for it.
+		expect(passed(await at(PRO))).toBe(true);
+
+		vi.stubEnv("FEATURE_NOTIFICATIONS", "true");
+		expect(await copies()).toEqual(copy("locum-notifications"));
+		// On a device only once the three keys are there.
+		vi.stubEnv("VAPID_PUBLIC_KEY", "public");
+		vi.stubEnv("VAPID_PRIVATE_KEY", "private");
+		expect(await copies()).toEqual(copy("locum-notifications"));
+		vi.stubEnv("VAPID_SUBJECT", "mailto:contact@apercura.example.org");
+		expect(await copies()).toEqual(copy("locum-notifications-push"));
+
+		// The waiting list is nothing without online booking.
+		vi.stubEnv("FEATURE_WAITLIST", "true");
+		expect(await copies()).toEqual(copy("locum-notifications-push"));
+		expect((await at("/fr/confidentialite")).headers.get("cache-control")).toBe(
+			(await at(PRO)).headers.get("cache-control"),
+		);
+		// Another market's notice is its own.
+		expect(rewritten(await at("/be-fr/confidentialite"))).toBe("/fr-BE/confidentialite");
+	});
+
+	it("list and serve the guide to a module only while it is on", async () => {
+		const guide = "/fr/guides/remplacement-entre-professionnels";
+		expect(passed(await at("/fr/guides"))).toBe(true);
+		expect(rewritten(await at(guide))).toBe("/fr/-");
+		expect(passed(await at("/fr/guides/revendiquer-sa-page-praticien"))).toBe(true);
+
+		vi.stubEnv("FEATURE_LOCUM", "true");
+		expect(rewritten(await at("/fr/guides"))).toBe("/fr/with-modules/locum/guides");
+		expect(passed(await at(guide))).toBe(true);
 	});
 
 	it("have no other address", async () => {

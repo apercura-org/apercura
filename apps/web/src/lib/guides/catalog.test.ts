@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { isListingSlug } from "@apercura/core/taxonomy";
 import type { Token } from "marked";
 import { describe, expect, it } from "vitest";
+import { PUBLIC_MODULES } from "~/lib/public-modules";
 import { STATIC_PATHS } from "~/lib/sitemap-xml";
 import {
 	GUIDE_FILES,
@@ -10,8 +11,11 @@ import {
 	guideBySlug,
 	guidePaths,
 	guidesForListing,
+	guidesIn,
+	listedGuides,
 	relatedGuides,
 } from "./catalog";
+import { GUIDE_MODULES } from "./modules";
 
 const CONTENT_DIR = join(process.cwd(), "content/guides");
 
@@ -108,12 +112,27 @@ describe("the guides catalog", () => {
 	}
 
 	it("lists the index and every guide for the sitemap, with their last change", () => {
-		const paths = guidePaths();
+		const paths = guidePaths(PUBLIC_MODULES);
 		expect(paths[0]?.path).toBe("/guides");
 		expect(paths.slice(1).map((entry) => entry.path)).toEqual(
 			GUIDES.map((guide) => `/guides/${guide.slug}`),
 		);
 		for (const entry of paths) expect(entry.lastmod).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+	});
+
+	it("leaves out the guide to a module that is off, or not known to be on", () => {
+		const slugs = Object.keys(GUIDE_MODULES);
+		expect(slugs.length).toBeGreaterThan(0);
+		for (const slug of slugs) {
+			const guide = guideBySlug(slug);
+			const module = GUIDE_MODULES[slug];
+			if (!guide || !module) throw new Error(`${slug} is no guide`);
+			expect(listedGuides()).not.toContain(guide);
+			expect(guidesIn(guide.category, ["openings"])).not.toContain(guide);
+			expect(guidesIn(guide.category, [module])).toContain(guide);
+			expect(guidePaths().map(({ path }) => path)).not.toContain(`/guides/${slug}`);
+			expect(guidePaths([module]).map(({ path }) => path)).toContain(`/guides/${slug}`);
+		}
 	});
 
 	it("finds the guides of a listing page and of a practitioner", () => {

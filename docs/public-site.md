@@ -172,14 +172,34 @@ names: [openings.md](openings.md#the-public-page).
 
 France's practitioners' page (`/fr/pro`) and these three pages end with the same list (`PublicTools`):
 the calculator, the generator and the openings, without the page itself nor a tool whose module is
-off. The flags are only known when the app runs, and a static page cannot read them: `/fr/pro`, the
-calculator and the generator have a copy per set of modules switched on
+off. The first three are [pages that speak of a module](#pages-that-speak-of-a-module); the openings
+page, rendered for each request, reads the flags itself.
+
+### Pages that speak of a module
+
+The flags are only known when the app runs, and a static page cannot read them. France's pages that
+say what a module does have a copy per set of modules switched on
 (`app/[locale]/with-modules/[modules]`), as static as they are, and the proxy serves the copy for the
-flags it reads at each request (`src/server/public-modules.ts`). The address stays the page's own;
-the copy's answers 404. The build prerenders the copies with every module on, the others are rendered
-on their first request, then cached. The openings page, rendered for each request, reads the flags
-itself. After a flag changes, a shared cache may serve the former list for as long as it keeps any
-[public page](#caching).
+flags it reads at each request (`src/server/public-modules.ts`):
+
+| Page                                              | Modules it speaks of                                                                                                                                        |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/fr/pro`, the calculator, the contract generator | the contracts and the openings (the links above)                                                                                                            |
+| `/fr/confidentialite`, `/fr/conditions`           | every one: replacements, contracts, openings, messages, structures, practice sites, waiting list, linked calendar, notifications, notifications on a device |
+| `/fr/guides`                                      | those that have a guide (`src/lib/guides/modules.ts`): the replacements                                                                                     |
+
+The address stays the page's own; the copy's answers 404. The build prerenders the copies with every
+module on, the others are rendered on their first request, then cached: only the sets really in use
+are ever rendered. After a flag changes, a shared cache may serve the former page for as long as it
+keeps any [public page](#caching).
+
+The privacy notice and the terms print a module's text only where it is on, rather than every text
+with "if this service is on": a notice names the processing that takes place. The texts are the
+namespace `LegalModules`, their order and conditions `src/lib/legal/markets/fr-modules.ts`. A new
+module with personal data gets an entry in `PUBLIC_MODULES`, its flag in `src/server/public-modules.ts`,
+a section there and its line in the
+[records](legal/records-of-processing.md#legal-basis-of-each-purpose-for-the-lawyer). The guide to a
+module answers 404, and leaves the index and the sitemap, while the module is off.
 
 ### The international home
 

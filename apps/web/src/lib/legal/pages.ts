@@ -1,6 +1,7 @@
 import type { getFormatter } from "next-intl/server";
 import type { Locale } from "~/i18n/routing";
 import type { InstitutionalNamespace } from "~/lib/institutional";
+import type { PublicModule } from "~/lib/public-modules";
 import type { LegalFact, LegalValue } from ".";
 
 /*
@@ -56,6 +57,8 @@ export interface LegalContext {
 	 * audience measurement is on (~/lib/audience).
 	 */
 	env: { hdsHost: string | null; audience: boolean };
+	/** The modules switched on where the app runs; known to the pages with a copy per set of them only. */
+	modules: readonly PublicModule[];
 	/** The market's import status (null before the first import), read once per page. */
 	status(): Promise<LegalImportStatus>;
 	/** An import date (`YYYY-MM-DD`) in the locale's long form, in UTC. */

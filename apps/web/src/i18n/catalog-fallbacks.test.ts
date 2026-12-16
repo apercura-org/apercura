@@ -103,6 +103,8 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	LegalPage: ["FR"],
 	PrivacyPage: ["FR"],
 	TermsPage: ["FR"],
+	// What the two pages above say of each module of the practitioner space.
+	LegalModules: ["FR"],
 	AccessibilityPage: ["FR"],
 	DataPage: ["FR"],
 	Guides: ["FR"],
