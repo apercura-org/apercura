@@ -1,0 +1,46 @@
+{
+  "locale": "de-AT",
+  "kind": "guide",
+  "slug": "hausarzt-urlaub-primaerversorgungseinheit",
+  "title": "Hausarzt auf Urlaub? Wann Sie eine Primärversorgungseinheit aufsuchen können",
+  "description": "Auch während des Urlaubs Ihrer Hausärztin oder Ihres Hausarztes können Sie eine PVE aufsuchen. Welche Regel gilt bei einem Wechsel?",
+  "publishedAt": "2026-12-16",
+  "updatedAt": "2026-12-16",
+  "sources": [
+    {
+      "title": "Fragen und Antworten zur Primärversorgung",
+      "publisher": "Öffentliches Gesundheitsportal Österreichs",
+      "url": "https://www.gesundheit.gv.at/gesundheitsleistungen/primaerversorgung/faq.html",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Wenn die Hausarztpraxis geschlossen ist",
+      "paragraphs": [
+        "Ist Ihre Hausärztin oder Ihr Hausarzt auf Urlaub, können Sie während der Öffnungszeiten eine Primärversorgungseinheit (PVE) aufsuchen. Prüfen Sie vor dem Weg dorthin, wann die Einrichtung geöffnet ist."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Wer Sie dort betreut",
+      "paragraphs": [
+        "In einer PVE arbeiten Fachkräfte aus der Allgemeinmedizin und der Pflege mit weiteren Gesundheits- und Sozialberufen zusammen. Das Team bietet hausärztliche Versorgung an."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Wenn Sie dauerhaft wechseln möchten",
+      "paragraphs": [
+        "Laut Gesundheitsportal können Sie Ihre Hausärztin oder Ihren Hausarzt einmal pro Quartal wechseln. Das gilt auch in einer PVE. Das erste Quartal umfasst die Monate Jänner bis März."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "locale": "sv-SE",
+  "kind": "guide",
+  "slug": "lista-sig-vardcentral-vardval-1177",
+  "title": "Så listar du dig på en ny vårdcentral via 1177",
+  "description": "Var hittar du ditt vårdval, när behöver du kontakta vårdcentralen och hur många gånger får du byta under ett år?",
+  "publishedAt": "2026-12-16",
+  "updatedAt": "2026-12-16",
+  "sources": [
+    {
+      "title": "Välja eller byta vårdcentral eller vårdmottagning",
+      "publisher": "1177",
+      "url": "https://www.1177.se/sa-fungerar-varden/att-valja-vardmottagning/valja-vardmottagning/",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Hitta ditt vårdval",
+      "paragraphs": [
+        "Logga in på 1177 och leta efter dina vårdval på startsidan. Ofta kan du lista dig på en ny vårdcentral genom att klicka på Välj/ändra vårdval."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Om du inte kan byta på nätet",
+      "paragraphs": [
+        "Hur du listar dig varierar mellan regionerna. Välj din region högst upp på 1177:s sida om att välja vårdmottagning för att läsa vad som gäller där. Ibland behöver du kontakta den vårdcentral du vill byta till."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Hur ofta får du byta?",
+      "paragraphs": [
+        "Du får normalt byta vårdcentral högst två gånger på ett år. Finns det särskilda skäl kan du få byta fler gånger."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
