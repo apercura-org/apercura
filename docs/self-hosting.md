@@ -806,6 +806,15 @@ Keep the pair: with another one, every device must be turned on again. The four
 variables are read when the containers start; add them to
 `docker/.env.selfhost` by hand.
 
+## Replacements between practitioners
+
+Set `FEATURE_LOCUM=true` and recreate the app and the scheduler (`apercura-compose up -d`) to let
+French doctors, dentists, midwives, nurses and physiotherapists with a verified page offer and take
+replacements ([locum.md](./locum.md)). It is off by default and independent of online booking: it
+holds no health data, only the practitioners' own. `LOCUM_RETENTION_MONTHS` (24 by default) sets how
+long a replacement is kept after its last day. Turning the feature off again hides it at once and
+deletes nothing: the scheduler goes on deleting what reaches the end of its retention.
+
 ## Backups and restore
 
 Three things to back up, together:
@@ -850,8 +859,8 @@ scripts/verify-backup.sh apercura-2026-11-22.dump
 It creates the four roles without login (they are not in the dump, and the grants need
 them), restores with `pg_restore --exit-on-error`, then checks the extensions, the schemas,
 the number of applied migrations (the migrations of the checkout; override with
-`VERIFY_EXPECTED_MIGRATIONS` for a dump of another version), the booking overlap constraint,
-the grants of `apercura_app`, `apercura_etl`, `apercura_readonly` and `apercura_jobs`, and that the directory
+`VERIFY_EXPECTED_MIGRATIONS` for a dump of another version), the overlap constraints of booking
+and of replacements, the grants of `apercura_app`, `apercura_etl`, `apercura_readonly` and `apercura_jobs`, and that the directory
 holds at least `VERIFY_MIN_PRACTITIONERS` practitioners (default 1), then prints row counts
 and the date of the last successful import. It exits 1 if anything fails. Patient fields stay
 encrypted: the keys are never needed.
@@ -984,7 +993,7 @@ Vercel included, for a demo or a fork:
   with Pro Santé Connect or the registry email).
 
 `jobs:tick` still refreshes the next free slots and purges claim documents;
-without booking and without claim documents it has nothing to do.
+without booking, replacements and claim documents it has nothing to do.
 
 ## Smoke test
 

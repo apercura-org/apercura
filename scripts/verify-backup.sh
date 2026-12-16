@@ -94,12 +94,14 @@ check() { # label, SQL returning a single boolean
 
 check "extensions postgis, pg_trgm, unaccent, btree_gist" \
 	"select count(*) = 4 from pg_extension where extname in ('postgis', 'pg_trgm', 'unaccent', 'btree_gist')"
-check "schemas directory and care" \
-	"select count(*) = 2 from pg_namespace where nspname in ('directory', 'care')"
+check "schemas directory, care and locum" \
+	"select count(*) = 3 from pg_namespace where nspname in ('directory', 'care', 'locum')"
 check "$expected_migrations migrations recorded" \
 	"select count(*) = $expected_migrations from drizzle.__drizzle_migrations"
 check "booking overlap constraint (care.appointments_no_overlap)" \
 	"select exists (select 1 from pg_constraint where conname = 'appointments_no_overlap' and contype = 'x')"
+check "locum overlap constraint (locum.engagement_days_no_overlap)" \
+	"select exists (select 1 from pg_constraint where conname = 'engagement_days_no_overlap' and contype = 'x')"
 check "app role writes appointments" \
 	"select has_table_privilege('apercura_app', 'care.appointments', 'INSERT')"
 check "app role cannot rewrite the audit log" \
@@ -108,6 +110,8 @@ check "only the jobs role may purge the audit logs" \
 	"select has_function_privilege('apercura_jobs', 'care.purge_audit_events(integer)', 'EXECUTE') and not has_function_privilege('apercura_app', 'care.purge_audit_events(integer)', 'EXECUTE')"
 check "import role cannot reach patient data" \
 	"select not has_schema_privilege('apercura_etl', 'care', 'USAGE')"
+check "only the app role reaches the replacements (schema locum)" \
+	"select has_table_privilege('apercura_app', 'locum.engagements', 'INSERT') and not (has_schema_privilege('apercura_etl', 'locum', 'USAGE') or has_schema_privilege('apercura_readonly', 'locum', 'USAGE') or has_schema_privilege('apercura_jobs', 'locum', 'USAGE'))"
 check "import role writes the directory" \
 	"select has_table_privilege('apercura_etl', 'directory.practitioners', 'INSERT')"
 check "read-only role reads the directory and writes nothing" \
@@ -128,6 +132,8 @@ sql -F ' ' -c "
 	union all select 'care.calendars', count(*) from care.calendars
 	union all select 'care.appointments', count(*) from care.appointments
 	union all select 'care.audit_events', count(*) from care.audit_events
+	union all select 'locum.missions', count(*) from locum.missions
+	union all select 'locum.engagements', count(*) from locum.engagements
 " | sed 's/^/  /'
 last_import=$(sql -c "select coalesce(max(finished_at)::text, 'none') from directory.etl_runs where status = 'succeeded'" 2>/dev/null || echo "unknown")
 echo "  latest succeeded import: $last_import"

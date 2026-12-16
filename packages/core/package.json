@@ -12,6 +12,7 @@
 		"./crypto": "./src/crypto/index.ts",
 		"./duty": "./src/duty/index.ts",
 		"./geo": "./src/geo/index.ts",
+		"./locum": "./src/locum/index.ts",
 		"./new-patients": "./src/new-patients.ts",
 		"./profile": "./src/profile.ts",
 		"./retrocession": "./src/retrocession.ts",

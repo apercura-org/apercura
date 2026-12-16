@@ -3620,6 +3620,7 @@
 				"today": "Aujourd’hui",
 				"agenda": "Agenda",
 				"team": "Équipe",
+				"locum": "Remplacements",
 				"menu": "Menu",
 				"stats": "Statistiques",
 				"share": "Partager",
@@ -5009,7 +5010,8 @@
 			"heading": "Qui peut faire quoi",
 			"owner": "Tout : la page, l’équipe, les réglages de prise de rendez-vous, le journal des accès.",
 			"practitioner": "L’agenda et la page publique. Ni l’équipe, ni les réglages de prise de rendez-vous, ni le journal des accès.",
-			"assistant": "L’agenda seulement : la journée, la semaine, les demandes, les rendez-vous et les plages bloquées. Ni la page, ni l’équipe, ni les réglages, ni le journal des accès."
+			"assistant": "L’agenda seulement : la journée, la semaine, les demandes, les rendez-vous et les plages bloquées. Ni la page, ni l’équipe, ni les réglages, ni le journal des accès.",
+			"locum": "Remplacements : la secrétaire ou le secrétaire peut préparer et publier des missions, lire les candidatures et les décliner. Accepter une candidature ou annuler un remplacement revient au titulaire et aux praticiens."
 		},
 		"invite": {
 			"heading": "Inviter une personne",
@@ -5059,6 +5061,461 @@
 			"cancelled": "Invitation retirée.",
 			"resend": "Renvoyer",
 			"resendLabel": "Renvoyer l’invitation à {email}"
+		}
+	},
+	"Locum": {
+		"hub": {
+			"metaTitle": "Remplacements",
+			"title": "Remplacements",
+			"lead": "Remplacez un confrère, ou trouvez quelqu’un pour vous remplacer. Gratuit, entre praticiens dont la page est vérifiée.",
+			"notEligible": {
+				"title": "Pas disponible pour votre page",
+				"body": "Les remplacements sont ouverts aux médecins, chirurgiens-dentistes, sages-femmes, infirmiers et masseurs-kinésithérapeutes de France dont la page est vérifiée et en ligne.",
+				"action": "Retour à votre espace"
+			},
+			"sidesLabel": "Vos deux rôles",
+			"shown": "Affiché",
+			"sides": {
+				"locum": {
+					"title": "Vous remplacez un confrère",
+					"body": "Les missions, vos candidatures, vos remplacements."
+				},
+				"practice": {
+					"title": "Votre cabinet cherche un remplaçant",
+					"body": "Vos missions et les candidatures reçues."
+				}
+			},
+			"practice": {
+				"heading": "Nos missions",
+				"intro": "Ce que votre cabinet propose, et les réponses reçues. Apercura n’envoie pas encore d’e-mail pour les remplacements : revenez ici pour les suivre.",
+				"offer": "Proposer un remplacement"
+			},
+			"locum": {
+				"heading": "Vous, comme remplaçant",
+				"intro": "Les missions de votre profession, à la distance et aux dates de votre choix. Apercura n’envoie pas encore d’e-mail pour les remplacements : revenez ici pour suivre vos candidatures.",
+				"inactive": "Votre profil de remplaçant n’est pas actif. Il vous permet de voir les missions proposées et d’y postuler.",
+				"editProfile": "Modifier votre profil de remplaçant",
+				"activate": "Activer votre profil de remplaçant"
+			},
+			"tabsLabel": "Remplacements",
+			"tabs": {
+				"missions": "Toutes les missions",
+				"applications": "Mes candidatures",
+				"engagements": "Mes remplacements"
+			}
+		},
+		"profilePage": {
+			"metaTitle": "Profil de remplaçant",
+			"title": "Votre profil de remplaçant",
+			"lead": "Il n’est pas publié. Un cabinet voit votre ville de base, vos logiciels et votre présentation seulement si vous postulez à l’une de ses missions : avec votre candidature, et encore après, même close ou retirée. Personne d’autre ne les voit.",
+			"fromPage": "Votre nom et votre profession viennent de votre page Apercura.",
+			"back": "Retour aux remplacements"
+		},
+		"newMission": {
+			"metaTitle": "Proposer un remplacement",
+			"title": "Proposer un remplacement",
+			"lead": "Dites où, quand et à quel tarif. Vous pouvez enregistrer un brouillon et le publier plus tard.",
+			"back": "Retour aux remplacements"
+		},
+		"missionPage": {
+			"metaTitle": "Mission de remplacement",
+			"practiceLead": "Une mission de votre cabinet.",
+			"locumLead": "Une mission proposée par un cabinet.",
+			"profileRequired": {
+				"title": "Votre profil de remplaçant n’est pas actif",
+				"body": "Activez-le pour voir les missions proposées et y postuler.",
+				"action": "Ouvrir mon profil de remplaçant"
+			}
+		},
+		"engagementPage": {
+			"metaTitle": "Remplacement",
+			"practiceTitle": "Remplacement par {name}",
+			"locumTitle": "Vous remplacez {name}",
+			"practiceLead": "Ce dont vous êtes convenus, et comment vous joindre.",
+			"locumLead": "Ce dont vous êtes convenus, et comment vous joindre."
+		},
+		"errors": {
+			"NOT_ELIGIBLE": "Votre page ne permet pas de remplacement en ce moment. Elle doit être vérifiée, en ligne et relever de l’une des cinq professions concernées.",
+			"PRACTICE_NOT_ELIGIBLE": "La page du cabinet ne permet pas de remplacement en ce moment. Elle doit être vérifiée et en ligne.",
+			"LOCUM_NOT_ELIGIBLE": "Cette personne ne peut plus prendre de remplacement : sa page ou son profil n’est plus actif.",
+			"PROFILE_REQUIRED": "Activez d’abord votre profil de remplaçant.",
+			"UNKNOWN_SITE": "Ce lieu ne fait plus partie des lieux visibles du praticien. Choisissez-en un autre.",
+			"SITE_NOT_LOCATED": "Ce lieu n’a pas d’adresse exploitable. Corrigez-la sur la page, ou choisissez un autre lieu.",
+			"PAST_DAYS": "Des jours sont déjà passés. Retirez-les, puis réessayez.",
+			"STALE_REVISION": "La mission a changé depuis que vous l’avez ouverte. Relisez-la, puis réessayez.",
+			"MISSION_NOT_OPEN": "Cette mission n’est plus ouverte aux candidatures.",
+			"MISSION_EXPIRED": "Le premier jour de cette mission est passé.",
+			"TRANSITION_REFUSED": "Ce n’est pas possible dans l’état actuel. La page l’affiche maintenant tel qu’il est.",
+			"OWN_PRACTICE": "Cette mission est proposée par votre propre cabinet.",
+			"WRONG_PROFESSION": "Cette mission concerne une autre profession.",
+			"WRONG_SPECIALTY": "Cette mission concerne une autre spécialité.",
+			"ALREADY_APPLIED": "Vous avez déjà postulé à cette mission.",
+			"DECLINED": "Le cabinet a décliné votre candidature à cette mission.",
+			"APPLICATION_CLOSED": "Cette candidature a déjà reçu une réponse ou a été retirée.",
+			"TERMS_CHANGED": "Les jours, le tarif ou le lieu ont changé après cette candidature. La personne doit confirmer avant que vous puissiez accepter.",
+			"TOO_MANY_REQUESTS": "Vous avez atteint la limite du jour. Réessayez demain."
+		},
+		"common": {
+			"generatedTitle": "{occupation}, {town}",
+			"period": "Du {from} au {to}",
+			"part": {
+				"full": "Journée entière",
+				"morning": "Matin",
+				"afternoon": "Après-midi"
+			},
+			"retrocession": "{percent} des honoraires au remplaçant",
+			"dailyMinimum": "Au moins {amount} par jour",
+			"days": "{count, plural, one {# jour} many {# jours} other {# jours}}",
+			"urgent": "Commence dans moins de 48 heures",
+			"missionStatus": {
+				"draft": "Brouillon",
+				"open": "Ouverte",
+				"filled": "Pourvue",
+				"cancelled": "Retirée",
+				"expired": "Expirée",
+				"toReopen": "À rouvrir"
+			},
+			"engagementStatus": {
+				"confirmed": "Confirmé",
+				"completed": "Terminé",
+				"cancelled": "Annulé"
+			},
+			"applicationStatus": {
+				"pending": "En attente de réponse",
+				"accepted": "Acceptée",
+				"rejected": "Non retenue",
+				"withdrawn": "Retirée"
+			},
+			"reason": {
+				"declined": "Déclinée par le cabinet.",
+				"filled": "Le cabinet a choisi quelqu’un d’autre.",
+				"mission_cancelled": "Le cabinet a retiré la mission.",
+				"mission_expired": "Le premier jour est passé sans réponse.",
+				"engagement_cancelled": "Le remplacement a été annulé."
+			},
+			"loadFailed": "Le chargement a échoué. Vérifiez votre connexion, puis réessayez.",
+			"more": "Afficher la suite"
+		},
+		"profile": {
+			"town": "Votre ville de base",
+			"townHint": "Les distances sont mesurées depuis cette ville, à vol d’oiseau. Tapez son nom ou son code postal.",
+			"townInvalid": "Choisissez une ville dans la liste.",
+			"radius": "Distance maximale (km)",
+			"radiusInvalid": "Entrez un nombre entier de {min} à {max}.",
+			"software": "Logiciels que vous connaissez",
+			"softwareHint": "Séparez les noms par des virgules, {count} au plus. Aucune donnée de patient.",
+			"softwareInvalid": "{count} noms au plus, {max} caractères chacun, en texte simple.",
+			"phone": "Téléphone",
+			"phoneHint": "Montré seulement au cabinet avec lequel un remplacement est confirmé.",
+			"phoneInvalid": "Entrez un numéro de téléphone français valide, ou laissez le champ vide.",
+			"presentation": "À propos de vous",
+			"presentationHint": "Votre expérience, ce que vous aimez faire, vos disponibilités. Jamais de donnée de patient.",
+			"textInvalid": "Texte simple seulement, dans la longueur autorisée.",
+			"active": "Prendre des remplacements",
+			"activeHint": "Décochez pour arrêter : aucune mission ne vous est plus proposée et vous ne pouvez plus être accepté. Les remplacements confirmés restent tels que convenus.",
+			"save": "Enregistrer",
+			"activate": "Activer mon profil",
+			"saving": "Enregistrement",
+			"saved": "Votre profil de remplaçant est enregistré."
+		},
+		"form": {
+			"who": {
+				"heading": "Qui est remplacé, et où",
+				"practitioner": "{name}, {occupation}",
+				"site": "Lieu",
+				"siteInvalid": "Choisissez le lieu du remplacement."
+			},
+			"days": {
+				"heading": "Jours",
+				"hint": "Choisissez une période et ses jours de la semaine, puis ajustez jour par jour. Pour un seul jour, laissez la dernière date vide.",
+				"required": "Ajoutez au moins un jour.",
+				"from": "Du",
+				"to": "Au",
+				"weekdays": "Jours de la semaine",
+				"part": "Moment de la journée",
+				"add": "Ajouter ces jours",
+				"periodInvalid": "Choisissez un premier jour, et un dernier jour qui ne le précède pas.",
+				"noneFound": "Aucun jour de cette période ne tombe sur les jours de la semaine choisis.",
+				"tooMany": "Une mission compte {count} jours au plus.",
+				"chosen": "{count, plural, =0 {Aucun jour choisi} one {# jour choisi} many {# jours choisis} other {# jours choisis}}",
+				"empty": "Les jours que vous ajoutez apparaissent ici.",
+				"removeDay": "Retirer {day}",
+				"remove": "Retirer"
+			},
+			"rate": {
+				"heading": "Tarif",
+				"hint": "Au moins l’un des deux. Si les deux sont donnés, le montant par jour est un minimum.",
+				"retrocession": "Part des honoraires versée au remplaçant (%)",
+				"retrocessionHint": "La rétrocession, de 0 à 100.",
+				"retrocessionInvalid": "Entrez un pourcentage de 0 à 100, avec deux décimales au plus.",
+				"required": "Entrez une rétrocession ou un minimum par jour.",
+				"daily": "Minimum par jour (€)",
+				"dailyHint": "Ce que le remplaçant reçoit au moins chaque jour.",
+				"dailyInvalid": "Entrez un montant en euros, {max} au plus."
+			},
+			"about": {
+				"heading": "Le cabinet",
+				"hint": "Facultatif. Ce qui aide à se décider.",
+				"title": "Titre",
+				"titleHint": "Sans titre, la mission porte le nom de la profession et de la ville. Aucune donnée de patient.",
+				"description": "Description",
+				"descriptionHint": "La journée type, le matériel, l’équipe. Jamais de donnée de patient.",
+				"software": "Logiciel utilisé",
+				"softwareHint": "Le nom du logiciel seulement. Aucune donnée de patient.",
+				"patientsPerDay": "Patients par jour, en moyenne",
+				"patientsPerDayInvalid": "Entrez un nombre entier de 1 à {max}.",
+				"homeVisits": "Visites à domicile",
+				"secretariat": "Secrétariat",
+				"housing": "Logement proposé",
+				"onCall": "Gardes",
+				"unknown": "Non précisé",
+				"yes": "Oui",
+				"no": "Non"
+			},
+			"textInvalid": "Texte simple seulement, dans la longueur autorisée.",
+			"publish": "Publier la mission",
+			"draft": "Enregistrer en brouillon",
+			"publishHint": "Une fois publiée, la mission est visible des praticiens de la même profession dont le profil de remplaçant est actif, avec le nom du praticien remplacé.",
+			"save": "Enregistrer les modifications",
+			"saving": "Enregistrement",
+			"close": "Fermer sans enregistrer"
+		},
+		"facts": {
+			"heading": "Le remplacement",
+			"missing": "Non précisé par le cabinet : {labels}.",
+			"replaced": "Praticien remplacé",
+			"place": "Lieu",
+			"distance": "À {km} km de votre ville de base, à vol d’oiseau",
+			"period": "Période",
+			"rate": "Tarif",
+			"software": "Logiciel",
+			"patientsPerDay": "Patients par jour",
+			"homeVisits": "Visites à domicile",
+			"secretariat": "Secrétariat",
+			"housing": "Logement",
+			"onCall": "Gardes",
+			"yes": "Oui",
+			"no": "Non",
+			"days": "{count, plural, one {# jour} many {# jours} other {# jours}}"
+		},
+		"search": {
+			"town": "Autour de",
+			"townInvalid": "Choisissez une ville dans la liste.",
+			"radius": "Dans un rayon de (km)",
+			"hint": "Laissez la distance vide pour voir toutes les missions. Les distances sont mesurées depuis la ville indiquée, à vol d’oiseau.",
+			"radiusInvalid": "Entrez un nombre entier de {min} à {max}.",
+			"sort": "Ordre",
+			"sortDistance": "Les plus proches d’abord",
+			"sortStart": "Les premières dates d’abord",
+			"from": "Pas avant le",
+			"to": "Pas après le",
+			"datesInvalid": "Le dernier jour ne peut pas précéder le premier.",
+			"minRetrocession": "Rétrocession, au moins (%)",
+			"minRetrocessionInvalid": "Entrez un nombre entier de 0 à 100.",
+			"minDaily": "Minimum par jour, au moins (€)",
+			"minDailyInvalid": "Entrez un nombre entier de 0 à {max}.",
+			"submit": "Rechercher",
+			"loading": "Missions",
+			"none": "Aucune mission ouverte ne correspond à cette recherche.",
+			"shown": "{count, plural, one {# mission} many {# missions} other {# missions}}",
+			"shownMore": "{count} missions affichées, la suite plus bas",
+			"caption": "Missions ouvertes",
+			"columns": {
+				"mission": "Mission",
+				"dates": "Dates",
+				"rate": "Tarif",
+				"distance": "Distance"
+			},
+			"refusal": {
+				"own_practice": "Votre cabinet",
+				"profession": "Autre profession",
+				"specialty": "Autre spécialité"
+			},
+			"noDistance": "Inconnue",
+			"km": "{km} km"
+		},
+		"applications": {
+			"caption": "Mes candidatures",
+			"none": "Vous n’avez postulé à aucune mission.",
+			"columns": {
+				"mission": "Mission",
+				"dates": "Dates",
+				"status": "État"
+			},
+			"termsChanged": "Les jours, le tarif ou le lieu ont changé : ouvrez la mission pour confirmer.",
+			"conflict": "Vous êtes désormais engagé ailleurs : {dates}."
+		},
+		"engagements": {
+			"caption": "Mes remplacements",
+			"none": "Vous n’avez pas encore de remplacement. Il apparaît ici quand un cabinet accepte votre candidature.",
+			"upcoming": "En cours et à venir",
+			"past": "Passés et annulés",
+			"columns": {
+				"replacement": "Remplacement",
+				"dates": "Dates",
+				"status": "État"
+			}
+		},
+		"practice": {
+			"heading": "Nos missions",
+			"none": "Votre cabinet n’a pas encore proposé de remplacement.",
+			"columns": {
+				"mission": "Mission",
+				"dates": "Dates",
+				"status": "État",
+				"applications": "Candidatures"
+			},
+			"pending": "{count, plural, =0 {Aucune en attente} one {# en attente} many {# en attente} other {# en attente}}"
+		},
+		"mission": {
+			"savedNotPublished": "Le brouillon est enregistré, mais il n’a pas pu être publié. Vérifiez-le, puis publiez-le à nouveau.",
+			"saved": "Les modifications sont enregistrées.",
+			"published": "La mission est publiée.",
+			"stateLabel": "État de la mission",
+			"state": {
+				"draft": "Seul votre cabinet la voit.",
+				"open": "Les praticiens de la même profession peuvent postuler.",
+				"filled": "Vous avez accepté quelqu’un.",
+				"cancelled": "Cette mission est close.",
+				"expired": "Le premier jour est passé avant qu’une candidature soit acceptée.",
+				"toReopen": "Le remplacement a été annulé. Rouvrez la mission pour chercher quelqu’un d’autre, ou retirez-la."
+			},
+			"pageNotEligible": "La page de votre cabinet ne permet pas de remplacement en ce moment : la mission n’est pas proposée et ne peut pas être modifiée.",
+			"cancelledWith": "Remplacement annulé, par {name}",
+			"filledBy": "Remplacement par {name}",
+			"publishing": "Publication",
+			"publish": "Publier la mission",
+			"reopen": "Rouvrir la mission",
+			"edit": "Modifier",
+			"duplicate": "Dupliquer",
+			"cancel": "Retirer la mission",
+			"cancelling": "Retrait",
+			"cancelDialog": {
+				"title": "Retirer cette mission ?",
+				"body": "Plus personne ne peut postuler, et les candidatures en attente sont closes. Le retrait est définitif, mais vous pouvez dupliquer la mission.",
+				"confirm": "Retirer la mission"
+			},
+			"cancelled": "La mission est retirée."
+		},
+		"received": {
+			"heading": "Candidatures",
+			"none": "Aucune candidature pour le moment.",
+			"distance": "à {km} km du cabinet",
+			"message": "Message",
+			"software": "Logiciels connus",
+			"softwareUsed": "{name} (aussi utilisé pour cette mission)",
+			"presentation": "À propos de la personne",
+			"termsPending": "La mission a changé après cette candidature. La personne doit confirmer avant que vous puissiez accepter.",
+			"accept": "Accepter",
+			"acceptLabel": "Accepter {name}",
+			"decline": "Décliner",
+			"declineLabel": "Décliner {name}",
+			"assistantNote": "Le titulaire ou un praticien du cabinet accepte une candidature.",
+			"unavailable": "{name} n’est plus disponible à ces dates : {dates}. Rien n’a été confirmé.",
+			"declined": "La candidature de {name} est déclinée.",
+			"acceptDialog": {
+				"title": "Confirmer le remplacement par {name} ?",
+				"body": "Vous verrez les coordonnées l’un de l’autre. Les autres candidatures sont closes. Apercura n’envoie pas d’e-mail : prenez contact directement.",
+				"confirm": "Confirmer le remplacement"
+			},
+			"declineDialog": {
+				"title": "Décliner la candidature de {name} ?",
+				"body": "La personne voit que le cabinet a décliné, et ne peut plus postuler à cette mission.",
+				"confirm": "Décliner la candidature"
+			}
+		},
+		"apply": {
+			"heading": "Votre candidature",
+			"state": {
+				"pending": "Le cabinet n’a pas encore répondu.",
+				"accepted": "Le cabinet vous a accepté.",
+				"rejected": "Votre candidature n’a pas été retenue.",
+				"withdrawn": "Vous avez retiré votre candidature."
+			},
+			"seeReplacements": "Voir mes remplacements",
+			"termsChanged": "Les jours, le tarif ou le lieu ont changé après votre candidature. Relisez la mission : le cabinet ne peut vous accepter qu’une fois que vous avez confirmé.",
+			"termsConfirmed": "Vous avez confirmé les nouvelles conditions.",
+			"confirmTerms": "Confirmer les nouvelles conditions",
+			"withdraw": "Retirer ma candidature",
+			"withdrawing": "Retrait",
+			"withdrawn": "Votre candidature est retirée.",
+			"withdrawDialog": {
+				"title": "Retirer votre candidature ?",
+				"body": "Vous pouvez postuler à nouveau tant que la mission est ouverte.",
+				"confirm": "Retirer ma candidature"
+			},
+			"closed": "Cette mission n’est plus ouverte aux candidatures.",
+			"refusal": {
+				"own_practice": "Cette mission est proposée par votre propre cabinet : vous ne pouvez pas y postuler.",
+				"profession": "Cette mission concerne une autre profession.",
+				"specialty": "Cette mission concerne une autre spécialité : vous ne pouvez pas y postuler."
+			},
+			"message": "Message au cabinet",
+			"messageHint": "Facultatif. Jamais de donnée de patient.",
+			"messageInvalid": "Texte simple seulement, dans la longueur autorisée.",
+			"shared": "Le cabinet voit votre nom, votre page, votre ville de base, vos logiciels, votre présentation et votre message. Il ne voit votre e-mail et votre téléphone que s’il vous accepte.",
+			"submit": "Envoyer ma candidature",
+			"sending": "Envoi",
+			"sent": "Votre candidature est envoyée. La réponse apparaîtra ici : Apercura n’envoie pas d’e-mail à ce sujet."
+		},
+		"engagement": {
+			"stateLabel": "État du remplacement",
+			"state": {
+				"confirmed": "Les deux parties sont d’accord.",
+				"completed": "Le dernier jour est passé.",
+				"cancelled": "Ce remplacement n’aura pas lieu."
+			},
+			"cancelledByLocum": "Annulé par le remplaçant le {date}.",
+			"cancelledByPractice": "Annulé par le cabinet le {date}.",
+			"cancelReason": "Motif indiqué : {reason}",
+			"cancelCause": {
+				"account_closed": "Le compte a été fermé.",
+				"practice_closed": "L’espace du cabinet a été fermé.",
+				"page_transferred": "La page a changé de titulaire."
+			},
+			"reopenMission": "Voir la mission, pour la rouvrir ou la retirer",
+			"seeMission": "Voir la mission",
+			"contacts": {
+				"heading": "Contacter {name}",
+				"missing": "Non communiqué : {labels}.",
+				"email": "E-mail",
+				"phone": "Téléphone",
+				"until": "Affiché jusqu’à 30 jours après le dernier jour.",
+				"gone": "Les coordonnées ne sont plus affichées : le remplacement est annulé, ou terminé depuis plus de 30 jours."
+			},
+			"cancel": "Annuler le remplacement",
+			"cancelledNow": "Le remplacement est annulé.",
+			"cancelDialog": {
+				"title": "Annuler ce remplacement ?",
+				"body": "L’autre partie voit votre motif. Les jours redeviennent libres et les coordonnées ne sont plus affichées. Apercura n’envoie pas d’e-mail : prévenez l’autre partie directement.",
+				"reason": "Motif",
+				"reasonHint": "Une phrase, lue par l’autre partie. Jamais de donnée de patient.",
+				"reasonInvalid": "Indiquez un motif, en texte simple.",
+				"confirm": "Annuler le remplacement"
+			}
+		}
+	},
+	"LocumRules": {
+		"heading": "Avant de commencer",
+		"disclaimer": "À titre d’information, à vérifier dans les textes officiels. Ce n’est pas un conseil juridique.",
+		"sources": {
+			"code": "Code de la santé publique, {articles}",
+			"nursesConvention": "Convention nationale des infirmiers libéraux, article 11"
+		},
+		"rules": {
+			"doctorCouncil": "Le médecin remplacé informe au préalable son conseil départemental de l’Ordre, sauf urgence, en indiquant le nom et la qualité du remplaçant ainsi que les dates et la durée. Il cesse toute activité médicale pendant le remplacement.",
+			"doctorContract": "Un contrat écrit est obligatoire. Il est transmis au conseil dans le mois qui suit sa signature.",
+			"dentistCouncil": "Le président du conseil départemental de l’Ordre est informé immédiatement. Le chirurgien-dentiste remplacé cesse tout exercice pendant le remplacement.",
+			"dentistContract": "Un contrat écrit est obligatoire, conforme au contrat type de l’Ordre.",
+			"dentistContractSent": "Le contrat est transmis au conseil dans le mois qui suit sa signature.",
+			"midwifeCouncil": "La sage-femme remplacée informe au préalable son conseil départemental de l’Ordre, sauf urgence. Elle cesse d’exercer pendant le remplacement.",
+			"midwifeContract": "Un contrat écrit est obligatoire. Il est transmis au conseil dans un délai d’un mois.",
+			"nurseAuthorisation": "Un infirmier remplace au plus deux infirmiers en même temps. Un infirmier sans cabinet a besoin d’une autorisation de remplacement de son conseil départemental de l’Ordre, valable un an.",
+			"nurseStops": "L’infirmier remplacé n’exerce pas pendant le remplacement.",
+			"nurseContract": "Un contrat écrit est obligatoire au-delà de 24 heures, ou pour des remplacements plus courts mais répétés. Les deux infirmiers le transmettent à leur conseil départemental de l’Ordre.",
+			"nurseFund": "Le remplaçant dépose son dossier auprès de sa caisse d’assurance maladie avant le début.",
+			"physioCouncil": "Le masseur-kinésithérapeute remplacé informe au préalable son conseil départemental de l’Ordre. Il cesse tout soin pendant le remplacement.",
+			"physioContract": "Le contrat écrit est transmis au conseil dans le mois qui suit sa signature. L’Ordre le demande avant le début."
 		}
 	},
 	"Notifications": {

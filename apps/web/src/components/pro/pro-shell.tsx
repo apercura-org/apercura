@@ -9,6 +9,7 @@ import type { Locale } from "~/i18n/routing";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { getServerSession } from "~/server/auth/session";
 import { getDb } from "~/server/db";
+import { locumPractice } from "~/server/locum/practice";
 import { notificationsOffered } from "~/server/notifications/config";
 import { unreadCount } from "~/server/notifications/inbox";
 import { getProContext } from "~/server/pro-context";
@@ -61,6 +62,9 @@ export async function ProShell({
 					{ href: PRO_ROUTES.today, label: t("app.nav.today") },
 					{ href: PRO_ROUTES.agenda, label: t("app.nav.agenda") },
 				]
+			: []),
+		...(context && locumPractice(context.practices)
+			? [{ href: PRO_ROUTES.locum, label: t("app.nav.locum") }]
 			: []),
 		...(context && context.pages.length > 0
 			? [

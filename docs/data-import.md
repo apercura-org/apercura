@@ -701,16 +701,18 @@ and new patients).
 
 Migration `0004_database_roles` creates three `NOLOGIN` roles idempotently:
 
-| Role                | Access                                              |
-| ------------------- | --------------------------------------------------- |
-| `apercura_app`      | read/write on `directory` and `care` (web app)      |
-| `apercura_etl`      | `directory` only, table by table; nothing on `care` |
-| `apercura_readonly` | read-only on both schemas (support, audits)         |
+| Role                | Access                                                         |
+| ------------------- | -------------------------------------------------------------- |
+| `apercura_app`      | read/write on `directory`, `care` and `locum` (web app)        |
+| `apercura_etl`      | `directory` only, table by table; nothing on `care` or `locum` |
+| `apercura_readonly` | read-only on `directory` and `care` (support, audits)          |
 
 Migration `0016_retention_and_closures` adds a fourth, `apercura_jobs`, with no
 table privilege at all: it may only call `care.purge_audit_events()` (the
 audit log retention of `jobs:tick`, `DATABASE_URL_JOBS`). The read-only role
 does not read the address and browser of practitioner sessions.
+Migration `0062_locum` adds the `locum` schema ([locum.md](./locum.md)), which holds practitioners'
+personal data: `apercura_app` alone may use it, the other three roles have no access to it.
 `apercura_app` holds nothing on `release_task_runs` (0044): the public import
 status reads it through `directory.release_task_status()` and
 `directory.import_run_status()` (migration 0057, `SECURITY DEFINER`), which

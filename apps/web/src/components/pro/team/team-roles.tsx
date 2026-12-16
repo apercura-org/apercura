@@ -7,7 +7,11 @@ export type Role = (typeof ROLES)[number];
 export type TeamResult = { tone: "success" | "error"; text: string } | null;
 
 /** What each role can do: the role over its description on a phone, beside it from 640 px. */
-export function TeamRoles() {
+export function TeamRoles({
+	replacements,
+}: {
+	/** The practice offers replacements. */ replacements: boolean;
+}) {
 	const t = useTranslations("Team");
 	const tRoles = useTranslations("auth.roles");
 	return (
@@ -23,6 +27,7 @@ export function TeamRoles() {
 					</div>
 				))}
 			</dl>
+			{replacements ? <p className="max-w-3xl text-body text-ink">{t("roles.locum")}</p> : null}
 		</section>
 	);
 }

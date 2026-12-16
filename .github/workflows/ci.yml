@@ -390,17 +390,26 @@ jobs:
                   WHERE extname IN ('postgis', 'pg_trgm', 'unaccent', 'btree_gist')) <> 4 THEN
                 RAISE EXCEPTION 'missing extensions';
               END IF;
-              IF (SELECT count(*) FROM pg_namespace WHERE nspname IN ('directory', 'care')) <> 2 THEN
+              IF (SELECT count(*) FROM pg_namespace WHERE nspname IN ('directory', 'care', 'locum')) <> 3 THEN
                 RAISE EXCEPTION 'missing schemas';
               END IF;
               IF NOT EXISTS (SELECT 1 FROM pg_constraint
                   WHERE conname = 'appointments_no_overlap' AND contype = 'x') THEN
                 RAISE EXCEPTION 'missing booking overlap constraint';
               END IF;
+              IF NOT EXISTS (SELECT 1 FROM pg_constraint
+                  WHERE conname = 'engagement_days_no_overlap' AND contype = 'x') THEN
+                RAISE EXCEPTION 'missing locum overlap constraint';
+              END IF;
               IF has_table_privilege('apercura_app', 'care.audit_events', 'UPDATE')
                   OR has_table_privilege('apercura_app', 'care.audit_events', 'DELETE')
                   OR has_schema_privilege('apercura_etl', 'care', 'USAGE') THEN
                 RAISE EXCEPTION 'care grants are too wide';
+              END IF;
+              IF has_schema_privilege('apercura_etl', 'locum', 'USAGE')
+                  OR has_schema_privilege('apercura_readonly', 'locum', 'USAGE')
+                  OR has_schema_privilege('apercura_jobs', 'locum', 'USAGE') THEN
+                RAISE EXCEPTION 'locum grants are too wide';
               END IF;
             END
             \$\$;"

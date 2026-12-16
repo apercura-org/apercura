@@ -2,6 +2,7 @@ export * from "./auth";
 export * from "./care";
 export * from "./claims";
 export * from "./directory";
+export * from "./locum";
 export * from "./notifications";
 export * from "./schedule";
 export * from "./schemas";

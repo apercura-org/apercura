@@ -5,12 +5,13 @@ import { PRO_ROUTES, type ProRoute } from "~/lib/pro-routes";
 import { type ReturnTo, withReturnTo } from "~/lib/return-to";
 import { getProAccess, type ProAccess } from "./session";
 
-const HOME_FOR: Record<ProAccess["state"], ProRoute> = {
+/** Literal paths, not `ProRoute`: the union of every page is too wide for the router's types. */
+const HOME_FOR = {
 	"signed-out": PRO_ROUTES.signIn,
 	enrol: PRO_ROUTES.security,
 	challenge: PRO_ROUTES.challenge,
 	ready: PRO_ROUTES.home,
-};
+} as const satisfies Record<ProAccess["state"], ProRoute>;
 
 /**
  * Lets the page render only in the given access states and sends everyone else

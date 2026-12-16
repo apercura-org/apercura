@@ -3620,6 +3620,7 @@
 				"today": "Hoy",
 				"agenda": "Agenda",
 				"team": "Equipo",
+				"locum": "Sustituciones",
 				"menu": "Menú",
 				"stats": "Estadísticas",
 				"share": "Compartir",
@@ -5009,7 +5010,8 @@
 			"heading": "Quién puede hacer qué",
 			"owner": "Todo: la página, el equipo, los ajustes de reserva, el registro de accesos.",
 			"practitioner": "La agenda y la página pública. No el equipo, los ajustes de reserva ni el registro de accesos.",
-			"assistant": "Solo la agenda: el día, la semana, las solicitudes, las citas y los bloqueos. No la página, el equipo, los ajustes de reserva ni el registro de accesos."
+			"assistant": "Solo la agenda: el día, la semana, las solicitudes, las citas y los bloqueos. No la página, el equipo, los ajustes de reserva ni el registro de accesos.",
+			"locum": "Sustituciones: el asistente puede preparar y publicar ofertas, leer las candidaturas y rechazarlas. Aceptar una candidatura o cancelar una sustitución corresponde al titular y a los profesionales sanitarios."
 		},
 		"invite": {
 			"heading": "Invitar a alguien",
@@ -5059,6 +5061,461 @@
 			"cancelled": "Invitación retirada.",
 			"resend": "Volver a enviar",
 			"resendLabel": "Volver a enviar la invitación a {email}"
+		}
+	},
+	"Locum": {
+		"hub": {
+			"metaTitle": "Sustituciones",
+			"title": "Sustituciones",
+			"lead": "Sustituya a un colega o encuentre a alguien que le sustituya. Gratis, entre profesionales con la página verificada.",
+			"notEligible": {
+				"title": "No disponible para su página",
+				"body": "Las sustituciones están abiertas a médicos, dentistas, matronas, enfermeros y fisioterapeutas de Francia cuya página esté verificada y en línea.",
+				"action": "Volver a su espacio"
+			},
+			"sidesLabel": "Sus dos papeles",
+			"shown": "En pantalla",
+			"sides": {
+				"locum": {
+					"title": "Usted sustituye a un colega",
+					"body": "Las ofertas, sus candidaturas, sus sustituciones."
+				},
+				"practice": {
+					"title": "Su consulta busca un sustituto",
+					"body": "Sus ofertas y las candidaturas recibidas."
+				}
+			},
+			"practice": {
+				"heading": "Nuestras ofertas",
+				"intro": "Lo que ofrece su consulta y las respuestas recibidas. Apercura todavía no envía correos sobre las sustituciones: vuelva aquí para seguirlas.",
+				"offer": "Ofrecer una sustitución"
+			},
+			"locum": {
+				"heading": "Usted, como sustituto",
+				"intro": "Ofertas de su profesión, a la distancia y en las fechas que elija. Apercura todavía no envía correos sobre las sustituciones: vuelva aquí para seguir sus candidaturas.",
+				"inactive": "Su perfil de sustituto no está activo. Con él puede ver las ofertas y presentar su candidatura.",
+				"editProfile": "Modificar su perfil de sustituto",
+				"activate": "Activar su perfil de sustituto"
+			},
+			"tabsLabel": "Sustituciones",
+			"tabs": {
+				"missions": "Todas las ofertas",
+				"applications": "Mis candidaturas",
+				"engagements": "Mis sustituciones"
+			}
+		},
+		"profilePage": {
+			"metaTitle": "Perfil de sustituto",
+			"title": "Su perfil de sustituto",
+			"lead": "No se publica. Una consulta ve su ciudad de base, sus programas y su presentación solo si usted presenta su candidatura a una de sus ofertas: con su candidatura, y también después, aunque esté cerrada o retirada. Nadie más los ve.",
+			"fromPage": "Su nombre y su profesión proceden de su página de Apercura.",
+			"back": "Volver a las sustituciones"
+		},
+		"newMission": {
+			"metaTitle": "Ofrecer una sustitución",
+			"title": "Ofrecer una sustitución",
+			"lead": "Indique dónde, cuándo y con qué remuneración. Puede guardar un borrador y publicarlo más tarde.",
+			"back": "Volver a las sustituciones"
+		},
+		"missionPage": {
+			"metaTitle": "Oferta de sustitución",
+			"practiceLead": "Una oferta de su consulta.",
+			"locumLead": "Una oferta de una consulta.",
+			"profileRequired": {
+				"title": "Su perfil de sustituto no está activo",
+				"body": "Actívelo para ver las ofertas y presentar su candidatura.",
+				"action": "Ir a mi perfil de sustituto"
+			}
+		},
+		"engagementPage": {
+			"metaTitle": "Sustitución",
+			"practiceTitle": "Sustitución a cargo de {name}",
+			"locumTitle": "Usted sustituye a {name}",
+			"practiceLead": "Lo que han acordado y cómo ponerse en contacto.",
+			"locumLead": "Lo que han acordado y cómo ponerse en contacto."
+		},
+		"errors": {
+			"NOT_ELIGIBLE": "Su página no permite sustituciones por ahora. Debe estar verificada, en línea y ser de una de las cinco profesiones afectadas.",
+			"PRACTICE_NOT_ELIGIBLE": "La página de la consulta no permite sustituciones por ahora. Debe estar verificada y en línea.",
+			"LOCUM_NOT_ELIGIBLE": "Esta persona ya no puede hacer sustituciones: su página o su perfil ya no está activo.",
+			"PROFILE_REQUIRED": "Active antes su perfil de sustituto.",
+			"UNKNOWN_SITE": "Este lugar ya no es uno de los lugares visibles del profesional. Elija otro.",
+			"SITE_NOT_LOCATED": "Este lugar no tiene una dirección utilizable. Corríjala en la página o elija otro lugar.",
+			"PAST_DAYS": "Algunos días ya han pasado. Quítelos e inténtelo de nuevo.",
+			"STALE_REVISION": "La oferta ha cambiado desde que la abrió. Vuelva a leerla e inténtelo de nuevo.",
+			"MISSION_NOT_OPEN": "Esta oferta ya no admite candidaturas.",
+			"MISSION_EXPIRED": "El primer día de esta oferta ya ha pasado.",
+			"TRANSITION_REFUSED": "No es posible en el estado actual. La página ya lo muestra tal como está.",
+			"OWN_PRACTICE": "Esta oferta es de su propia consulta.",
+			"WRONG_PROFESSION": "Esta oferta es para otra profesión.",
+			"WRONG_SPECIALTY": "Esta oferta es para otra especialidad.",
+			"ALREADY_APPLIED": "Ya ha presentado su candidatura a esta oferta.",
+			"DECLINED": "La consulta ha rechazado su candidatura a esta oferta.",
+			"APPLICATION_CLOSED": "Esta candidatura ya ha recibido respuesta o se ha retirado.",
+			"TERMS_CHANGED": "Los días, la remuneración o el lugar han cambiado después de esta candidatura. La persona debe confirmar antes de que usted pueda aceptar.",
+			"TOO_MANY_REQUESTS": "Ha alcanzado el límite de hoy. Inténtelo de nuevo mañana."
+		},
+		"common": {
+			"generatedTitle": "{occupation}, {town}",
+			"period": "Del {from} al {to}",
+			"part": {
+				"full": "Día completo",
+				"morning": "Mañana",
+				"afternoon": "Tarde"
+			},
+			"retrocession": "{percent} de los honorarios para el sustituto",
+			"dailyMinimum": "Al menos {amount} al día",
+			"days": "{count, plural, one {# día} many {# días} other {# días}}",
+			"urgent": "Empieza en menos de 48 horas",
+			"missionStatus": {
+				"draft": "Borrador",
+				"open": "Abierta",
+				"filled": "Cubierta",
+				"cancelled": "Retirada",
+				"expired": "Caducada",
+				"toReopen": "Por reabrir"
+			},
+			"engagementStatus": {
+				"confirmed": "Confirmada",
+				"completed": "Terminada",
+				"cancelled": "Cancelada"
+			},
+			"applicationStatus": {
+				"pending": "Pendiente de respuesta",
+				"accepted": "Aceptada",
+				"rejected": "No aceptada",
+				"withdrawn": "Retirada"
+			},
+			"reason": {
+				"declined": "Rechazada por la consulta.",
+				"filled": "La consulta ha elegido a otra persona.",
+				"mission_cancelled": "La consulta ha retirado la oferta.",
+				"mission_expired": "El primer día pasó sin respuesta.",
+				"engagement_cancelled": "La sustitución se ha cancelado."
+			},
+			"loadFailed": "No se ha podido cargar. Compruebe su conexión e inténtelo de nuevo.",
+			"more": "Mostrar más"
+		},
+		"profile": {
+			"town": "Su ciudad de base",
+			"townHint": "Las distancias se miden desde esta ciudad, en línea recta. Escriba su nombre o su código postal.",
+			"townInvalid": "Elija una ciudad de la lista.",
+			"radius": "Distancia máxima (km)",
+			"radiusInvalid": "Introduzca un número entero de {min} a {max}.",
+			"software": "Programas que conoce",
+			"softwareHint": "Separe los nombres con comas, {count} como máximo. Sin datos de pacientes.",
+			"softwareInvalid": "{count} nombres como máximo, de {max} caracteres cada uno, solo texto sin formato.",
+			"phone": "Teléfono",
+			"phoneHint": "Se muestra solo a la consulta con la que tiene una sustitución confirmada.",
+			"phoneInvalid": "Introduzca un número de teléfono francés válido o deje el campo vacío.",
+			"presentation": "Sobre usted",
+			"presentationHint": "Su experiencia, lo que le gusta hacer, su disponibilidad. Nunca datos de pacientes.",
+			"textInvalid": "Solo texto sin formato, con la longitud permitida.",
+			"active": "Hacer sustituciones",
+			"activeHint": "Desmarque la casilla para dejarlo: no se le ofrece ninguna sustitución más y ya no puede ser aceptado. Las sustituciones confirmadas siguen como se acordaron.",
+			"save": "Guardar",
+			"activate": "Activar mi perfil",
+			"saving": "Guardando",
+			"saved": "Su perfil de sustituto se ha guardado."
+		},
+		"form": {
+			"who": {
+				"heading": "A quién se sustituye y dónde",
+				"practitioner": "{name}, {occupation}",
+				"site": "Lugar",
+				"siteInvalid": "Elija el lugar de la sustitución."
+			},
+			"days": {
+				"heading": "Días",
+				"hint": "Elija un periodo y sus días de la semana, y ajuste después día por día. Para un solo día, deje vacía la última fecha.",
+				"required": "Añada al menos un día.",
+				"from": "Desde",
+				"to": "Hasta",
+				"weekdays": "Días de la semana",
+				"part": "Parte del día",
+				"add": "Añadir estos días",
+				"periodInvalid": "Elija un primer día y un último día que no sea anterior.",
+				"noneFound": "Ningún día de este periodo cae en los días de la semana elegidos.",
+				"tooMany": "Una oferta tiene {count} días como máximo.",
+				"chosen": "{count, plural, =0 {Ningún día elegido} one {# día elegido} many {# días elegidos} other {# días elegidos}}",
+				"empty": "Los días que añada aparecen aquí.",
+				"removeDay": "Quitar {day}",
+				"remove": "Quitar"
+			},
+			"rate": {
+				"heading": "Remuneración",
+				"hint": "Al menos uno de los dos. Si se indican ambos, el importe diario es un mínimo.",
+				"retrocession": "Parte de los honorarios para el sustituto (%)",
+				"retrocessionHint": "La «rétrocession», de 0 a 100.",
+				"retrocessionInvalid": "Introduzca un porcentaje de 0 a 100, con dos decimales como máximo.",
+				"required": "Indique una parte de los honorarios o un mínimo diario.",
+				"daily": "Mínimo por día (€)",
+				"dailyHint": "Lo que el sustituto recibe cada día como mínimo.",
+				"dailyInvalid": "Introduzca un importe en euros, {max} como máximo."
+			},
+			"about": {
+				"heading": "La consulta",
+				"hint": "Opcional. Lo que ayuda a decidirse.",
+				"title": "Título",
+				"titleHint": "Sin título, la oferta lleva el nombre de la profesión y de la ciudad. Sin datos de pacientes.",
+				"description": "Descripción",
+				"descriptionHint": "La jornada, el material, el equipo. Nunca datos de pacientes.",
+				"software": "Programa utilizado",
+				"softwareHint": "Solo el nombre del programa. Sin datos de pacientes.",
+				"patientsPerDay": "Pacientes al día, de media",
+				"patientsPerDayInvalid": "Introduzca un número entero de 1 a {max}.",
+				"homeVisits": "Visitas a domicilio",
+				"secretariat": "Secretaría",
+				"housing": "Alojamiento ofrecido",
+				"onCall": "Guardias",
+				"unknown": "Sin indicar",
+				"yes": "Sí",
+				"no": "No"
+			},
+			"textInvalid": "Solo texto sin formato, con la longitud permitida.",
+			"publish": "Publicar la oferta",
+			"draft": "Guardar como borrador",
+			"publishHint": "Una vez publicada, la ven los profesionales de la misma profesión con un perfil de sustituto activo, con el nombre del profesional sustituido.",
+			"save": "Guardar los cambios",
+			"saving": "Guardando",
+			"close": "Cerrar sin guardar"
+		},
+		"facts": {
+			"heading": "La sustitución",
+			"missing": "No indicado por la consulta: {labels}.",
+			"replaced": "Profesional sustituido",
+			"place": "Lugar",
+			"distance": "A {km} km de su ciudad de base, en línea recta",
+			"period": "Periodo",
+			"rate": "Remuneración",
+			"software": "Programa",
+			"patientsPerDay": "Pacientes al día",
+			"homeVisits": "Visitas a domicilio",
+			"secretariat": "Secretaría",
+			"housing": "Alojamiento",
+			"onCall": "Guardias",
+			"yes": "Sí",
+			"no": "No",
+			"days": "{count, plural, one {# día} many {# días} other {# días}}"
+		},
+		"search": {
+			"town": "Cerca de",
+			"townInvalid": "Elija una ciudad de la lista.",
+			"radius": "En un radio de (km)",
+			"hint": "Deje vacía la distancia para ver todas las ofertas. Las distancias se miden desde la ciudad indicada, en línea recta.",
+			"radiusInvalid": "Introduzca un número entero de {min} a {max}.",
+			"sort": "Orden",
+			"sortDistance": "Primero las más cercanas",
+			"sortStart": "Primero las primeras fechas",
+			"from": "No antes del",
+			"to": "No después del",
+			"datesInvalid": "El último día no puede ser anterior al primero.",
+			"minRetrocession": "Parte de los honorarios, al menos (%)",
+			"minRetrocessionInvalid": "Introduzca un número entero de 0 a 100.",
+			"minDaily": "Mínimo diario, al menos (€)",
+			"minDailyInvalid": "Introduzca un número entero de 0 a {max}.",
+			"submit": "Buscar",
+			"loading": "Ofertas",
+			"none": "Ninguna oferta abierta corresponde a esta búsqueda.",
+			"shown": "{count, plural, one {# oferta} many {# ofertas} other {# ofertas}}",
+			"shownMore": "{count} ofertas en pantalla, más abajo hay otras",
+			"caption": "Ofertas abiertas",
+			"columns": {
+				"mission": "Oferta",
+				"dates": "Fechas",
+				"rate": "Remuneración",
+				"distance": "Distancia"
+			},
+			"refusal": {
+				"own_practice": "Su consulta",
+				"profession": "Otra profesión",
+				"specialty": "Otra especialidad"
+			},
+			"noDistance": "No se conoce",
+			"km": "{km} km"
+		},
+		"applications": {
+			"caption": "Mis candidaturas",
+			"none": "No ha presentado su candidatura a ninguna oferta.",
+			"columns": {
+				"mission": "Oferta",
+				"dates": "Fechas",
+				"status": "Estado"
+			},
+			"termsChanged": "Los días, la remuneración o el lugar han cambiado: abra la oferta para confirmar.",
+			"conflict": "Ahora está comprometido en otro lugar: {dates}."
+		},
+		"engagements": {
+			"caption": "Mis sustituciones",
+			"none": "Todavía no tiene ninguna sustitución. Aparece aquí cuando una consulta acepta su candidatura.",
+			"upcoming": "En curso y próximas",
+			"past": "Pasadas y canceladas",
+			"columns": {
+				"replacement": "Sustitución",
+				"dates": "Fechas",
+				"status": "Estado"
+			}
+		},
+		"practice": {
+			"heading": "Nuestras ofertas",
+			"none": "Su consulta todavía no ha ofrecido ninguna sustitución.",
+			"columns": {
+				"mission": "Oferta",
+				"dates": "Fechas",
+				"status": "Estado",
+				"applications": "Candidaturas"
+			},
+			"pending": "{count, plural, =0 {Ninguna pendiente} one {# pendiente} many {# pendientes} other {# pendientes}}"
+		},
+		"mission": {
+			"savedNotPublished": "El borrador se ha guardado, pero no se ha podido publicar. Compruébelo y vuelva a publicarlo.",
+			"saved": "Los cambios se han guardado.",
+			"published": "La oferta está publicada.",
+			"stateLabel": "Estado de la oferta",
+			"state": {
+				"draft": "Solo la ve su consulta.",
+				"open": "Los profesionales de la misma profesión pueden presentar su candidatura.",
+				"filled": "Ha aceptado a alguien.",
+				"cancelled": "Esta oferta está cerrada.",
+				"expired": "El primer día pasó antes de que se aceptara a alguien.",
+				"toReopen": "La sustitución se ha cancelado. Reabra la oferta para buscar a otra persona, o retírela."
+			},
+			"pageNotEligible": "La página de su consulta no permite sustituciones por ahora: la oferta no se muestra y no puede modificarse.",
+			"cancelledWith": "Sustitución cancelada, a cargo de {name}",
+			"filledBy": "Sustitución a cargo de {name}",
+			"publishing": "Publicando",
+			"publish": "Publicar la oferta",
+			"reopen": "Reabrir la oferta",
+			"edit": "Modificar",
+			"duplicate": "Duplicar",
+			"cancel": "Retirar la oferta",
+			"cancelling": "Retirando",
+			"cancelDialog": {
+				"title": "¿Retirar esta oferta?",
+				"body": "Nadie más puede presentar su candidatura y las que están pendientes se cierran. No se puede deshacer, pero puede duplicar la oferta.",
+				"confirm": "Retirar la oferta"
+			},
+			"cancelled": "La oferta se ha retirado."
+		},
+		"received": {
+			"heading": "Candidaturas",
+			"none": "Todavía no hay candidaturas.",
+			"distance": "a {km} km de la consulta",
+			"message": "Mensaje",
+			"software": "Programas que conoce",
+			"softwareUsed": "{name} (también se usa en esta oferta)",
+			"presentation": "Sobre la persona",
+			"termsPending": "La oferta cambió después de esta candidatura. La persona debe confirmar antes de que usted pueda aceptar.",
+			"accept": "Aceptar",
+			"acceptLabel": "Aceptar a {name}",
+			"decline": "Rechazar",
+			"declineLabel": "Rechazar a {name}",
+			"assistantNote": "Quien acepta una candidatura es el titular o un profesional sanitario de la consulta.",
+			"unavailable": "{name} ya no está disponible en estas fechas: {dates}. No se ha confirmado nada.",
+			"declined": "La candidatura de {name} se ha rechazado.",
+			"acceptDialog": {
+				"title": "¿Confirmar la sustitución a cargo de {name}?",
+				"body": "Cada parte verá los datos de contacto de la otra. Las demás candidaturas se cierran. Apercura no envía ningún correo: pónganse en contacto directamente.",
+				"confirm": "Confirmar la sustitución"
+			},
+			"declineDialog": {
+				"title": "¿Rechazar la candidatura de {name}?",
+				"body": "La persona ve que la consulta la ha rechazado y no puede volver a presentarse a esta oferta.",
+				"confirm": "Rechazar la candidatura"
+			}
+		},
+		"apply": {
+			"heading": "Su candidatura",
+			"state": {
+				"pending": "La consulta todavía no ha respondido.",
+				"accepted": "La consulta le ha aceptado.",
+				"rejected": "Su candidatura no ha sido aceptada.",
+				"withdrawn": "Ha retirado su candidatura."
+			},
+			"seeReplacements": "Ver mis sustituciones",
+			"termsChanged": "Los días, la remuneración o el lugar han cambiado después de su candidatura. Vuelva a leer la oferta: la consulta solo puede aceptarle cuando usted confirme.",
+			"termsConfirmed": "Ha confirmado las nuevas condiciones.",
+			"confirmTerms": "Confirmar las nuevas condiciones",
+			"withdraw": "Retirar mi candidatura",
+			"withdrawing": "Retirando",
+			"withdrawn": "Su candidatura se ha retirado.",
+			"withdrawDialog": {
+				"title": "¿Retirar su candidatura?",
+				"body": "Puede volver a presentarla mientras la oferta esté abierta.",
+				"confirm": "Retirar mi candidatura"
+			},
+			"closed": "Esta oferta ya no admite candidaturas.",
+			"refusal": {
+				"own_practice": "Esta oferta es de su propia consulta: no puede presentar su candidatura.",
+				"profession": "Esta oferta es para otra profesión.",
+				"specialty": "Esta oferta es para otra especialidad: no puede presentar su candidatura."
+			},
+			"message": "Mensaje a la consulta",
+			"messageHint": "Opcional. Nunca datos de pacientes.",
+			"messageInvalid": "Solo texto sin formato, con la longitud permitida.",
+			"shared": "La consulta ve su nombre, su página, su ciudad de base, sus programas, su presentación y su mensaje. Solo ve su correo y su teléfono si le acepta.",
+			"submit": "Enviar mi candidatura",
+			"sending": "Enviando",
+			"sent": "Su candidatura se ha enviado. La respuesta aparecerá aquí: Apercura no envía ningún correo al respecto."
+		},
+		"engagement": {
+			"stateLabel": "Estado de la sustitución",
+			"state": {
+				"confirmed": "Ambas partes están de acuerdo.",
+				"completed": "El último día ha pasado.",
+				"cancelled": "Esta sustitución no tendrá lugar."
+			},
+			"cancelledByLocum": "Cancelada por el sustituto el {date}.",
+			"cancelledByPractice": "Cancelada por la consulta el {date}.",
+			"cancelReason": "Motivo indicado: {reason}",
+			"cancelCause": {
+				"account_closed": "La cuenta se ha cerrado.",
+				"practice_closed": "El espacio de la consulta se ha cerrado.",
+				"page_transferred": "La página ha cambiado de titular."
+			},
+			"reopenMission": "Ver la oferta, para reabrirla o retirarla",
+			"seeMission": "Ver la oferta",
+			"contacts": {
+				"heading": "Contactar con {name}",
+				"missing": "No indicado: {labels}.",
+				"email": "Correo electrónico",
+				"phone": "Teléfono",
+				"until": "Se muestra hasta 30 días después del último día.",
+				"gone": "Los datos de contacto ya no se muestran: la sustitución se ha cancelado o terminó hace más de 30 días."
+			},
+			"cancel": "Cancelar la sustitución",
+			"cancelledNow": "La sustitución se ha cancelado.",
+			"cancelDialog": {
+				"title": "¿Cancelar esta sustitución?",
+				"body": "La otra parte ve su motivo. Los días quedan libres y los datos de contacto dejan de mostrarse. Apercura no envía ningún correo: avise directamente a la otra parte.",
+				"reason": "Motivo",
+				"reasonHint": "Una frase, que leerá la otra parte. Nunca datos de pacientes.",
+				"reasonInvalid": "Indique un motivo, en texto sin formato.",
+				"confirm": "Cancelar la sustitución"
+			}
+		}
+	},
+	"LocumRules": {
+		"heading": "Antes de empezar",
+		"disclaimer": "A título informativo, por comprobar en los textos oficiales. No es asesoramiento jurídico.",
+		"sources": {
+			"code": "Code de la santé publique, {articles}",
+			"nursesConvention": "Convenio nacional de los enfermeros que ejercen por cuenta propia, artículo 11"
+		},
+		"rules": {
+			"doctorCouncil": "El médico sustituido informa antes a su consejo departamental del Colegio (Ordre), salvo urgencia, con el nombre y la condición del sustituto, las fechas y la duración. Cesa toda actividad médica durante la sustitución.",
+			"doctorContract": "Es obligatorio un contrato por escrito. Se envía al consejo en el mes siguiente a la firma.",
+			"dentistCouncil": "Se informa de inmediato al presidente del consejo departamental del Colegio (Ordre). El dentista sustituido cesa todo ejercicio durante la sustitución.",
+			"dentistContract": "Es obligatorio un contrato por escrito, conforme al contrato modelo del Colegio.",
+			"dentistContractSent": "El contrato se envía al consejo en el mes siguiente a la firma.",
+			"midwifeCouncil": "La matrona sustituida informa antes a su consejo departamental del Colegio (Ordre), salvo urgencia. Deja de ejercer durante la sustitución.",
+			"midwifeContract": "Es obligatorio un contrato por escrito. Se envía al consejo en el plazo de un mes.",
+			"nurseAuthorisation": "Un enfermero sustituye como máximo a dos enfermeros a la vez. Quien no tiene consulta propia necesita una autorización de sustitución de su consejo departamental del Colegio (Ordre), válida un año.",
+			"nurseStops": "El enfermero sustituido no ejerce durante la sustitución.",
+			"nurseContract": "Es obligatorio un contrato por escrito si la sustitución dura más de 24 horas, o si es más corta pero se repite. Los dos enfermeros lo envían a su consejo departamental.",
+			"nurseFund": "El sustituto presenta su expediente en su caja del seguro de enfermedad (caisse) antes de empezar.",
+			"physioCouncil": "El fisioterapeuta sustituido informa antes a su consejo departamental del Colegio (Ordre). Cesa toda atención durante la sustitución.",
+			"physioContract": "El contrato por escrito se envía al consejo en el mes siguiente a la firma. El Colegio pide recibirlo antes de empezar."
 		}
 	},
 	"Notifications": {

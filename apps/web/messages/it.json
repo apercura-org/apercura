@@ -3620,6 +3620,7 @@
 				"today": "Oggi",
 				"agenda": "Agenda",
 				"team": "Team",
+				"locum": "Sostituzioni",
 				"menu": "Menu",
 				"stats": "Statistiche",
 				"share": "Condividere",
@@ -5009,7 +5010,8 @@
 			"heading": "Chi può fare che cosa",
 			"owner": "Tutto: la pagina, il team, le impostazioni di prenotazione, il registro degli accessi.",
 			"practitioner": "L’agenda e la pagina pubblica. Non il team, le impostazioni di prenotazione né il registro degli accessi.",
-			"assistant": "Solo l’agenda: il giorno, la settimana, le richieste, gli appuntamenti e i blocchi. Non la pagina, il team, le impostazioni di prenotazione né il registro degli accessi."
+			"assistant": "Solo l’agenda: il giorno, la settimana, le richieste, gli appuntamenti e i blocchi. Non la pagina, il team, le impostazioni di prenotazione né il registro degli accessi.",
+			"locum": "Sostituzioni: l’assistente può preparare e pubblicare gli incarichi, leggere le candidature e rifiutarle. Accettare una candidatura o annullare una sostituzione spetta al titolare e ai professionisti."
 		},
 		"invite": {
 			"heading": "Invitare qualcuno",
@@ -5059,6 +5061,461 @@
 			"cancelled": "Invito ritirato.",
 			"resend": "Inviare di nuovo",
 			"resendLabel": "Inviare di nuovo l’invito a {email}"
+		}
+	},
+	"Locum": {
+		"hub": {
+			"metaTitle": "Sostituzioni",
+			"title": "Sostituzioni",
+			"lead": "Sostituisca un collega, o trovi qualcuno che La sostituisca. Gratuito, tra professionisti con la pagina verificata.",
+			"notEligible": {
+				"title": "Non disponibile per la sua pagina",
+				"body": "Le sostituzioni sono aperte a medici, dentisti, ostetriche, infermieri e fisioterapisti in Francia la cui pagina è verificata e in linea.",
+				"action": "Tornare al suo spazio"
+			},
+			"sidesLabel": "I suoi due ruoli",
+			"shown": "Visualizzato",
+			"sides": {
+				"locum": {
+					"title": "Lei sostituisce un collega",
+					"body": "Gli incarichi, le sue candidature, le sue sostituzioni."
+				},
+				"practice": {
+					"title": "Il suo studio cerca un sostituto",
+					"body": "I suoi incarichi e le candidature ricevute."
+				}
+			},
+			"practice": {
+				"heading": "I nostri incarichi",
+				"intro": "Che cosa propone il suo studio, e le risposte ricevute. Apercura non invia ancora e-mail sulle sostituzioni: torni qui per seguirle.",
+				"offer": "Proporre una sostituzione"
+			},
+			"locum": {
+				"heading": "Lei, come sostituto",
+				"intro": "Gli incarichi della sua professione, alla distanza e nelle date che sceglie. Apercura non invia ancora e-mail sulle sostituzioni: torni qui per seguire le sue candidature.",
+				"inactive": "Il suo profilo di sostituto non è attivo. Con il profilo vede gli incarichi proposti e può candidarsi.",
+				"editProfile": "Modificare il suo profilo di sostituto",
+				"activate": "Attivare il suo profilo di sostituto"
+			},
+			"tabsLabel": "Sostituzioni",
+			"tabs": {
+				"missions": "Tutti gli incarichi",
+				"applications": "Le mie candidature",
+				"engagements": "Le mie sostituzioni"
+			}
+		},
+		"profilePage": {
+			"metaTitle": "Profilo di sostituto",
+			"title": "Il suo profilo di sostituto",
+			"lead": "Non è pubblicato. Uno studio vede la sua città di base, i suoi software e la sua presentazione solo se si candida a uno dei suoi incarichi: con la sua candidatura, e anche dopo, se è chiusa o ritirata. Nessun altro li vede.",
+			"fromPage": "Il suo nome e la sua professione vengono dalla sua pagina Apercura.",
+			"back": "Tornare alle sostituzioni"
+		},
+		"newMission": {
+			"metaTitle": "Proporre una sostituzione",
+			"title": "Proporre una sostituzione",
+			"lead": "Indichi dove, quando e con quale compenso. Può salvare una bozza e pubblicarla più tardi.",
+			"back": "Tornare alle sostituzioni"
+		},
+		"missionPage": {
+			"metaTitle": "Incarico di sostituzione",
+			"practiceLead": "Un incarico del suo studio.",
+			"locumLead": "Un incarico proposto da uno studio.",
+			"profileRequired": {
+				"title": "Il suo profilo di sostituto non è attivo",
+				"body": "Lo attivi per vedere gli incarichi proposti e candidarsi.",
+				"action": "Aprire il mio profilo di sostituto"
+			}
+		},
+		"engagementPage": {
+			"metaTitle": "Sostituzione",
+			"practiceTitle": "Sostituzione da parte di {name}",
+			"locumTitle": "Lei sostituisce {name}",
+			"practiceLead": "Che cosa avete concordato, e come contattarvi.",
+			"locumLead": "Che cosa avete concordato, e come contattarvi."
+		},
+		"errors": {
+			"NOT_ELIGIBLE": "La sua pagina non consente sostituzioni in questo momento. Deve essere verificata, in linea e di una delle cinque professioni interessate.",
+			"PRACTICE_NOT_ELIGIBLE": "La pagina dello studio non consente sostituzioni in questo momento. Deve essere verificata e in linea.",
+			"LOCUM_NOT_ELIGIBLE": "Questa persona non può più fare sostituzioni: la sua pagina o il suo profilo non è più attivo.",
+			"PROFILE_REQUIRED": "Attivi prima il suo profilo di sostituto.",
+			"UNKNOWN_SITE": "Questo luogo non è più tra i luoghi visibili del professionista. Ne scelga un altro.",
+			"SITE_NOT_LOCATED": "Questo luogo non ha un indirizzo utilizzabile. Lo corregga sulla pagina, o scelga un altro luogo.",
+			"PAST_DAYS": "Alcuni giorni sono già passati. Li tolga, poi riprovi.",
+			"STALE_REVISION": "L’incarico è cambiato da quando l’ha aperto. Lo rilegga, poi riprovi.",
+			"MISSION_NOT_OPEN": "Questo incarico non è più aperto alle candidature.",
+			"MISSION_EXPIRED": "Il primo giorno di questo incarico è passato.",
+			"TRANSITION_REFUSED": "Non è possibile nello stato attuale. La pagina ora lo mostra com’è.",
+			"OWN_PRACTICE": "Questo incarico è proposto dal suo stesso studio.",
+			"WRONG_PROFESSION": "Questo incarico riguarda un’altra professione.",
+			"WRONG_SPECIALTY": "Questo incarico riguarda un’altra specialità.",
+			"ALREADY_APPLIED": "Si è già candidato a questo incarico.",
+			"DECLINED": "Lo studio ha rifiutato la sua candidatura a questo incarico.",
+			"APPLICATION_CLOSED": "Questa candidatura ha già avuto risposta o è stata ritirata.",
+			"TERMS_CHANGED": "I giorni, il compenso o il luogo sono cambiati dopo questa candidatura. La persona deve confermare prima che possa accettarla.",
+			"TOO_MANY_REQUESTS": "Ha raggiunto il limite di oggi. Riprovi domani."
+		},
+		"common": {
+			"generatedTitle": "{occupation}, {town}",
+			"period": "Dal {from} al {to}",
+			"part": {
+				"full": "Giornata intera",
+				"morning": "Mattina",
+				"afternoon": "Pomeriggio"
+			},
+			"retrocession": "{percent} degli onorari al sostituto",
+			"dailyMinimum": "Almeno {amount} al giorno",
+			"days": "{count, plural, one {# giorno} many {# giorni} other {# giorni}}",
+			"urgent": "Inizia entro 48 ore",
+			"missionStatus": {
+				"draft": "Bozza",
+				"open": "Aperto",
+				"filled": "Assegnato",
+				"cancelled": "Ritirato",
+				"expired": "Scaduto",
+				"toReopen": "Da riaprire"
+			},
+			"engagementStatus": {
+				"confirmed": "Confermata",
+				"completed": "Conclusa",
+				"cancelled": "Annullata"
+			},
+			"applicationStatus": {
+				"pending": "In attesa di risposta",
+				"accepted": "Accettata",
+				"rejected": "Non accettata",
+				"withdrawn": "Ritirata"
+			},
+			"reason": {
+				"declined": "Rifiutata dallo studio.",
+				"filled": "Lo studio ha scelto un’altra persona.",
+				"mission_cancelled": "Lo studio ha ritirato l’incarico.",
+				"mission_expired": "Il primo giorno è passato senza risposta.",
+				"engagement_cancelled": "La sostituzione è stata annullata."
+			},
+			"loadFailed": "Non è stato possibile caricare. Verifichi la connessione e riprovi.",
+			"more": "Mostrare altro"
+		},
+		"profile": {
+			"town": "La sua città di base",
+			"townHint": "Le distanze sono misurate da questa città, in linea d’aria. Ne scriva il nome o il codice postale.",
+			"townInvalid": "Scelga una città dall’elenco.",
+			"radius": "Distanza massima (km)",
+			"radiusInvalid": "Inserisca un numero intero da {min} a {max}.",
+			"software": "Software che conosce",
+			"softwareHint": "Separi i nomi con virgole, {count} al massimo. Nessun dato di pazienti.",
+			"softwareInvalid": "{count} nomi al massimo, di {max} caratteri ciascuno, solo testo semplice.",
+			"phone": "Telefono",
+			"phoneHint": "Mostrato solo allo studio con cui ha una sostituzione confermata.",
+			"phoneInvalid": "Inserisca un numero di telefono francese valido, o lasci il campo vuoto.",
+			"presentation": "Su di Lei",
+			"presentationHint": "La sua esperienza, che cosa Le piace fare, la sua disponibilità. Mai dati di pazienti.",
+			"textInvalid": "Solo testo semplice, nella lunghezza consentita.",
+			"active": "Fare sostituzioni",
+			"activeHint": "Tolga la spunta per smettere: non Le viene più proposto alcun incarico e non può più essere accettato. Le sostituzioni confermate restano come concordate.",
+			"save": "Salvare",
+			"activate": "Attivare il mio profilo",
+			"saving": "Salvataggio",
+			"saved": "Il suo profilo di sostituto è salvato."
+		},
+		"form": {
+			"who": {
+				"heading": "Chi è sostituito, e dove",
+				"practitioner": "{name}, {occupation}",
+				"site": "Luogo",
+				"siteInvalid": "Scelga il luogo della sostituzione."
+			},
+			"days": {
+				"heading": "Giorni",
+				"hint": "Scelga un periodo e i suoi giorni della settimana, poi modifichi giorno per giorno. Per un solo giorno, lasci vuota l’ultima data.",
+				"required": "Aggiunga almeno un giorno.",
+				"from": "Dal",
+				"to": "Al",
+				"weekdays": "Giorni della settimana",
+				"part": "Parte della giornata",
+				"add": "Aggiungere questi giorni",
+				"periodInvalid": "Scelga un primo giorno, e un ultimo giorno che non lo preceda.",
+				"noneFound": "Nessun giorno di questo periodo cade nei giorni della settimana scelti.",
+				"tooMany": "Un incarico ha {count} giorni al massimo.",
+				"chosen": "{count, plural, =0 {Nessun giorno scelto} one {# giorno scelto} many {# giorni scelti} other {# giorni scelti}}",
+				"empty": "I giorni che aggiunge compaiono qui.",
+				"removeDay": "Togliere {day}",
+				"remove": "Togliere"
+			},
+			"rate": {
+				"heading": "Compenso",
+				"hint": "Almeno uno dei due. Se sono indicati entrambi, l’importo al giorno è un minimo.",
+				"retrocession": "Quota degli onorari per il sostituto (%)",
+				"retrocessionHint": "La «rétrocession», da 0 a 100.",
+				"retrocessionInvalid": "Inserisca una percentuale da 0 a 100, con due decimali al massimo.",
+				"required": "Inserisca una quota degli onorari o un minimo al giorno.",
+				"daily": "Minimo al giorno (€)",
+				"dailyHint": "Che cosa riceve almeno il sostituto ogni giorno.",
+				"dailyInvalid": "Inserisca un importo in euro, {max} al massimo."
+			},
+			"about": {
+				"heading": "Lo studio",
+				"hint": "Facoltativo. Che cosa aiuta a decidere.",
+				"title": "Titolo",
+				"titleHint": "Senza titolo, l’incarico prende il nome della professione e della città. Nessun dato di pazienti.",
+				"description": "Descrizione",
+				"descriptionHint": "La giornata tipo, le attrezzature, il team. Mai dati di pazienti.",
+				"software": "Software usato",
+				"softwareHint": "Solo il nome del software. Nessun dato di pazienti.",
+				"patientsPerDay": "Pazienti al giorno, in media",
+				"patientsPerDayInvalid": "Inserisca un numero intero da 1 a {max}.",
+				"homeVisits": "Visite a domicilio",
+				"secretariat": "Segreteria",
+				"housing": "Alloggio offerto",
+				"onCall": "Guardie",
+				"unknown": "Non indicato",
+				"yes": "Sì",
+				"no": "No"
+			},
+			"textInvalid": "Solo testo semplice, nella lunghezza consentita.",
+			"publish": "Pubblicare l’incarico",
+			"draft": "Salvare come bozza",
+			"publishHint": "Una volta pubblicato, lo vedono i professionisti della stessa professione con un profilo di sostituto attivo, con il nome del professionista sostituito.",
+			"save": "Salvare le modifiche",
+			"saving": "Salvataggio",
+			"close": "Chiudere senza salvare"
+		},
+		"facts": {
+			"heading": "La sostituzione",
+			"missing": "Non indicato dallo studio: {labels}.",
+			"replaced": "Professionista sostituito",
+			"place": "Luogo",
+			"distance": "A {km} km dalla sua città di base, in linea d’aria",
+			"period": "Periodo",
+			"rate": "Compenso",
+			"software": "Software",
+			"patientsPerDay": "Pazienti al giorno",
+			"homeVisits": "Visite a domicilio",
+			"secretariat": "Segreteria",
+			"housing": "Alloggio",
+			"onCall": "Guardie",
+			"yes": "Sì",
+			"no": "No",
+			"days": "{count, plural, one {# giorno} many {# giorni} other {# giorni}}"
+		},
+		"search": {
+			"town": "Vicino a",
+			"townInvalid": "Scelga una città dall’elenco.",
+			"radius": "Entro (km)",
+			"hint": "Lasci vuota la distanza per vedere tutti gli incarichi. Le distanze sono misurate dalla città indicata, in linea d’aria.",
+			"radiusInvalid": "Inserisca un numero intero da {min} a {max}.",
+			"sort": "Ordine",
+			"sortDistance": "Prima i più vicini",
+			"sortStart": "Prima le date più vicine",
+			"from": "Non prima del",
+			"to": "Non dopo il",
+			"datesInvalid": "L’ultimo giorno non può precedere il primo.",
+			"minRetrocession": "Quota degli onorari, almeno (%)",
+			"minRetrocessionInvalid": "Inserisca un numero intero da 0 a 100.",
+			"minDaily": "Minimo al giorno, almeno (€)",
+			"minDailyInvalid": "Inserisca un numero intero da 0 a {max}.",
+			"submit": "Cercare",
+			"loading": "Incarichi",
+			"none": "Nessun incarico aperto corrisponde a questa ricerca.",
+			"shown": "{count, plural, one {# incarico} many {# incarichi} other {# incarichi}}",
+			"shownMore": "{count} incarichi visualizzati, altri più in basso",
+			"caption": "Incarichi aperti",
+			"columns": {
+				"mission": "Incarico",
+				"dates": "Date",
+				"rate": "Compenso",
+				"distance": "Distanza"
+			},
+			"refusal": {
+				"own_practice": "Il suo studio",
+				"profession": "Altra professione",
+				"specialty": "Altra specialità"
+			},
+			"noDistance": "Non nota",
+			"km": "{km} km"
+		},
+		"applications": {
+			"caption": "Le mie candidature",
+			"none": "Non si è candidato ad alcun incarico.",
+			"columns": {
+				"mission": "Incarico",
+				"dates": "Date",
+				"status": "Stato"
+			},
+			"termsChanged": "I giorni, il compenso o il luogo sono cambiati: apra l’incarico per confermare.",
+			"conflict": "Ora è impegnato altrove: {dates}."
+		},
+		"engagements": {
+			"caption": "Le mie sostituzioni",
+			"none": "Non ha ancora sostituzioni. Compaiono qui quando uno studio accetta la sua candidatura.",
+			"upcoming": "In corso e future",
+			"past": "Passate e annullate",
+			"columns": {
+				"replacement": "Sostituzione",
+				"dates": "Date",
+				"status": "Stato"
+			}
+		},
+		"practice": {
+			"heading": "I nostri incarichi",
+			"none": "Il suo studio non ha ancora proposto sostituzioni.",
+			"columns": {
+				"mission": "Incarico",
+				"dates": "Date",
+				"status": "Stato",
+				"applications": "Candidature"
+			},
+			"pending": "{count, plural, =0 {Nessuna in attesa} one {# in attesa} many {# in attesa} other {# in attesa}}"
+		},
+		"mission": {
+			"savedNotPublished": "La bozza è salvata, ma non è stato possibile pubblicarla. La controlli, poi la pubblichi di nuovo.",
+			"saved": "Le modifiche sono salvate.",
+			"published": "L’incarico è pubblicato.",
+			"stateLabel": "Stato dell’incarico",
+			"state": {
+				"draft": "Lo vede solo il suo studio.",
+				"open": "I professionisti della stessa professione possono candidarsi.",
+				"filled": "Ha accettato una persona.",
+				"cancelled": "Questo incarico è chiuso.",
+				"expired": "Il primo giorno è passato prima che qualcuno fosse accettato.",
+				"toReopen": "La sostituzione è stata annullata. Riapra l’incarico per cercare un’altra persona, o lo ritiri."
+			},
+			"pageNotEligible": "La pagina del suo studio non consente sostituzioni in questo momento: l’incarico non è proposto e non può essere modificato.",
+			"cancelledWith": "Sostituzione annullata, da parte di {name}",
+			"filledBy": "Sostituzione da parte di {name}",
+			"publishing": "Pubblicazione",
+			"publish": "Pubblicare l’incarico",
+			"reopen": "Riaprire l’incarico",
+			"edit": "Modificare",
+			"duplicate": "Duplicare",
+			"cancel": "Ritirare l’incarico",
+			"cancelling": "Ritiro",
+			"cancelDialog": {
+				"title": "Ritirare questo incarico?",
+				"body": "Nessuno può più candidarsi, e le candidature in attesa sono chiuse. Non si può tornare indietro, ma può duplicare l’incarico.",
+				"confirm": "Ritirare l’incarico"
+			},
+			"cancelled": "L’incarico è ritirato."
+		},
+		"received": {
+			"heading": "Candidature",
+			"none": "Ancora nessuna candidatura.",
+			"distance": "a {km} km dallo studio",
+			"message": "Messaggio",
+			"software": "Software conosciuti",
+			"softwareUsed": "{name} (usato anche per questo incarico)",
+			"presentation": "Sulla persona",
+			"termsPending": "L’incarico è cambiato dopo questa candidatura. La persona deve confermare prima che possa accettarla.",
+			"accept": "Accettare",
+			"acceptLabel": "Accettare {name}",
+			"decline": "Rifiutare",
+			"declineLabel": "Rifiutare {name}",
+			"assistantNote": "Ad accettare una candidatura è il titolare o un professionista dello studio.",
+			"unavailable": "{name} non è più disponibile in queste date: {dates}. Non è stato confermato nulla.",
+			"declined": "La candidatura di {name} è rifiutata.",
+			"acceptDialog": {
+				"title": "Confermare la sostituzione da parte di {name}?",
+				"body": "Vedrete i recapiti l’uno dell’altro. Le altre candidature sono chiuse. Apercura non invia e-mail: contattatevi direttamente.",
+				"confirm": "Confermare la sostituzione"
+			},
+			"declineDialog": {
+				"title": "Rifiutare la candidatura di {name}?",
+				"body": "La persona vede che lo studio ha rifiutato, e non può candidarsi di nuovo a questo incarico.",
+				"confirm": "Rifiutare la candidatura"
+			}
+		},
+		"apply": {
+			"heading": "La sua candidatura",
+			"state": {
+				"pending": "Lo studio non ha ancora risposto.",
+				"accepted": "Lo studio L’ha accettata.",
+				"rejected": "La sua candidatura non è stata accettata.",
+				"withdrawn": "Ha ritirato la sua candidatura."
+			},
+			"seeReplacements": "Vedere le mie sostituzioni",
+			"termsChanged": "I giorni, il compenso o il luogo sono cambiati dopo la sua candidatura. Rilegga l’incarico: lo studio può accettarla solo dopo la sua conferma.",
+			"termsConfirmed": "Ha confermato le nuove condizioni.",
+			"confirmTerms": "Confermare le nuove condizioni",
+			"withdraw": "Ritirare la mia candidatura",
+			"withdrawing": "Ritiro",
+			"withdrawn": "La sua candidatura è ritirata.",
+			"withdrawDialog": {
+				"title": "Ritirare la sua candidatura?",
+				"body": "Può candidarsi di nuovo finché l’incarico è aperto.",
+				"confirm": "Ritirare la mia candidatura"
+			},
+			"closed": "Questo incarico non è più aperto alle candidature.",
+			"refusal": {
+				"own_practice": "Questo incarico è proposto dal suo stesso studio: non può candidarsi.",
+				"profession": "Questo incarico riguarda un’altra professione.",
+				"specialty": "Questo incarico riguarda un’altra specialità: non può candidarsi."
+			},
+			"message": "Messaggio allo studio",
+			"messageHint": "Facoltativo. Mai dati di pazienti.",
+			"messageInvalid": "Solo testo semplice, nella lunghezza consentita.",
+			"shared": "Lo studio vede il suo nome, la sua pagina, la sua città di base, i suoi software, la sua presentazione e il suo messaggio. Vede la sua e-mail e il suo telefono solo se La accetta.",
+			"submit": "Inviare la mia candidatura",
+			"sending": "Invio",
+			"sent": "La sua candidatura è inviata. La risposta comparirà qui: Apercura non invia e-mail al riguardo."
+		},
+		"engagement": {
+			"stateLabel": "Stato della sostituzione",
+			"state": {
+				"confirmed": "Le due parti sono d’accordo.",
+				"completed": "L’ultimo giorno è passato.",
+				"cancelled": "Questa sostituzione non avrà luogo."
+			},
+			"cancelledByLocum": "Annullata dal sostituto il {date}.",
+			"cancelledByPractice": "Annullata dallo studio il {date}.",
+			"cancelReason": "Motivo indicato: {reason}",
+			"cancelCause": {
+				"account_closed": "L’account è stato chiuso.",
+				"practice_closed": "Lo spazio dello studio è stato chiuso.",
+				"page_transferred": "La pagina ha cambiato titolare."
+			},
+			"reopenMission": "Vedere l’incarico, per riaprirlo o ritirarlo",
+			"seeMission": "Vedere l’incarico",
+			"contacts": {
+				"heading": "Contattare {name}",
+				"missing": "Non indicato: {labels}.",
+				"email": "E-mail",
+				"phone": "Telefono",
+				"until": "Visibile fino a 30 giorni dopo l’ultimo giorno.",
+				"gone": "I recapiti non sono più visibili: la sostituzione è annullata, o conclusa da più di 30 giorni."
+			},
+			"cancel": "Annullare la sostituzione",
+			"cancelledNow": "La sostituzione è annullata.",
+			"cancelDialog": {
+				"title": "Annullare questa sostituzione?",
+				"body": "L’altra parte vede il suo motivo. I giorni tornano liberi e i recapiti non sono più visibili. Apercura non invia e-mail: avvisi direttamente l’altra parte.",
+				"reason": "Motivo",
+				"reasonHint": "Una frase, letta dall’altra parte. Mai dati di pazienti.",
+				"reasonInvalid": "Indichi un motivo, in testo semplice.",
+				"confirm": "Annullare la sostituzione"
+			}
+		}
+	},
+	"LocumRules": {
+		"heading": "Prima di iniziare",
+		"disclaimer": "A titolo informativo, da verificare sui testi ufficiali. Non è una consulenza legale.",
+		"sources": {
+			"code": "Code de la santé publique, {articles}",
+			"nursesConvention": "Convenzione nazionale degli infermieri liberi professionisti, articolo 11"
+		},
+		"rules": {
+			"doctorCouncil": "Il medico sostituito informa prima il suo consiglio dipartimentale dell’Ordine, salvo urgenza, indicando il nome e la qualifica del sostituto, le date e la durata. Cessa ogni attività medica durante la sostituzione.",
+			"doctorContract": "È obbligatorio un contratto scritto. È trasmesso al consiglio entro un mese dalla firma.",
+			"dentistCouncil": "Il presidente del consiglio dipartimentale dell’Ordine è informato subito. Il dentista sostituito cessa ogni esercizio durante la sostituzione.",
+			"dentistContract": "È obbligatorio un contratto scritto, conforme al contratto tipo dell’Ordine.",
+			"dentistContractSent": "Il contratto è trasmesso al consiglio entro un mese dalla firma.",
+			"midwifeCouncil": "L’ostetrica sostituita informa prima il suo consiglio dipartimentale dell’Ordine, salvo urgenza. Smette di esercitare durante la sostituzione.",
+			"midwifeContract": "È obbligatorio un contratto scritto. È trasmesso al consiglio entro un mese.",
+			"nurseAuthorisation": "Un infermiere sostituisce al massimo due infermieri allo stesso tempo. Chi non ha un proprio studio ha bisogno di un’autorizzazione alla sostituzione del suo consiglio dipartimentale dell’Ordine, valida un anno.",
+			"nurseStops": "L’infermiere sostituito non esercita durante la sostituzione.",
+			"nurseContract": "È obbligatorio un contratto scritto oltre le 24 ore, o per sostituzioni più brevi ma ripetute. I due infermieri lo trasmettono al loro consiglio dipartimentale.",
+			"nurseFund": "Il sostituto presenta la sua pratica alla sua cassa di assicurazione malattia (caisse) prima dell’inizio.",
+			"physioCouncil": "Il fisioterapista sostituito informa prima il suo consiglio dipartimentale dell’Ordine. Cessa ogni cura durante la sostituzione.",
+			"physioContract": "Il contratto scritto è trasmesso al consiglio entro un mese dalla firma. L’Ordine lo chiede prima dell’inizio."
 		}
 	},
 	"Notifications": {

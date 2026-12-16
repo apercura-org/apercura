@@ -3,6 +3,7 @@ import {
 	ADMIN_ALERT_INTERVAL,
 	AUDIT_LOG_RETENTION,
 	CONTACT_REQUEST_RETENTION,
+	LOCUM_RETENTION,
 	PAGE_VIEW_RETENTION,
 	REMOVAL_REQUEST_RETENTION,
 	REPORT_RETENTION,
@@ -17,6 +18,20 @@ describe("retention periods", () => {
 		expect(retentionMonths(CONTACT_REQUEST_RETENTION, {})).toBe(12);
 		expect(retentionMonths(PAGE_VIEW_RETENTION, {})).toBe(13);
 		expect(retentionMonths(ADMIN_ALERT_INTERVAL, {})).toBe(15);
+		expect(retentionMonths(LOCUM_RETENTION, {})).toBe(24);
+	});
+
+	it("keeps replacements between 6 and 120 months", () => {
+		for (const [value, expected] of [
+			["5", 24],
+			["6", 6],
+			["120", 120],
+			["121", 24],
+		] as const) {
+			expect(retentionMonths(LOCUM_RETENTION, { LOCUM_RETENTION_MONTHS: value }), value).toBe(
+				expected,
+			);
+		}
 	});
 
 	it("keeps page views 25 months at most, and alerts at most a day apart", () => {

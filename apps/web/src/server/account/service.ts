@@ -23,6 +23,7 @@ import { and, eq, inArray, ne, sql } from "drizzle-orm";
 import { recordAudit } from "../audit";
 import { closeOrganization, finalizeClosures } from "../booking/closure";
 import { revokeOrganizationFeeds } from "../booking/feeds";
+import { eraseLocumProfile, exportLocum } from "../locum/lifecycle";
 import type { StorageDriver } from "../storage";
 
 /**
@@ -30,8 +31,8 @@ import type { StorageDriver } from "../storage";
  * 15 and 20): profile, sign-in methods (never their secrets), sessions,
  * memberships and organizations, claims with their checks and document
  * metadata, the page content, opening hours, statements about new patients and absences of the
- * practitioners it owns, and its notifications, their channels and devices (never a device's
- * address or keys).
+ * practitioners it owns, its replacements on both sides (as a locum and as a practice), and its
+ * notifications, their channels and devices (never a device's address or keys).
  */
 export async function exportAccount(db: Database, userId: string, headers?: Headers) {
 	const [person] = await db
@@ -182,6 +183,10 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 		})
 		.from(pushSubscriptions)
 		.where(eq(pushSubscriptions.userId, userId));
+	const locum = await exportLocum(db, {
+		userId,
+		ownedOrganizationIds: ownedOrgs.map((item) => item.organizationId),
+	});
 	await recordAudit(db, {
 		actor: userId,
 		action: "account.export",
@@ -205,6 +210,7 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 		notifications: told,
 		notificationPreferences: channels,
 		notificationDevices: devices,
+		locum,
 	};
 }
 
@@ -271,6 +277,9 @@ export async function deletionPlan(db: Database, userId: string) {
  *   unclaimed, the owner's content, photo, opening hours, statements about new
  *   patients and absences deleted (the page itself stays, built from open data,
  *   unless the owner removed it);
+ * - its replacements as a locum: confirmed ones that are not over are cancelled, the profile and
+ *   its applications erased; past ones keep the copied names until their own retention. A practice
+ *   handed to a member keeps its missions, a closed one loses them;
  * - claims and their documents are deleted with the account;
  * - the last platform administrator cannot delete their account.
  * The platform audit log keeps the pseudonymous account id, and the access
@@ -376,6 +385,8 @@ export async function deleteAccount(
 			subjectId: input.userId,
 			headers: input.headers,
 		});
+		// After the practices: their missions are locked before the person's own profile.
+		await eraseLocumProfile(tx, { userId: input.userId, cause: "account_closed", nowMs });
 		// Sessions, sign-in methods, memberships, claims, checks and documents cascade.
 		await tx.delete(user).where(eq(user.id, input.userId));
 	});

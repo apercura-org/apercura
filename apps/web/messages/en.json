@@ -3620,6 +3620,7 @@
 				"today": "Today",
 				"agenda": "Agenda",
 				"team": "Team",
+				"locum": "Replacements",
 				"menu": "Menu",
 				"stats": "Statistics",
 				"share": "Share",
@@ -5009,7 +5010,8 @@
 			"heading": "Who can do what",
 			"owner": "Everything: the page, the team, the booking settings, the access log.",
 			"practitioner": "The agenda and the public page. Not the team, the booking settings or the access log.",
-			"assistant": "The agenda only: the day, the week, requests, appointments and blocks. Not the page, the team, the booking settings or the access log."
+			"assistant": "The agenda only: the day, the week, requests, appointments and blocks. Not the page, the team, the booking settings or the access log.",
+			"locum": "Replacements: the assistant can prepare and publish missions, read the applications and decline them. Accepting an application or cancelling a replacement is for the owner and the practitioners."
 		},
 		"invite": {
 			"heading": "Invite someone",
@@ -5059,6 +5061,461 @@
 			"cancelled": "Invitation withdrawn.",
 			"resend": "Send again",
 			"resendLabel": "Send the invitation to {email} again"
+		}
+	},
+	"Locum": {
+		"hub": {
+			"metaTitle": "Replacements",
+			"title": "Replacements",
+			"lead": "Replace a colleague, or find someone to replace you. Free, between practitioners with a verified page.",
+			"notEligible": {
+				"title": "Not available for your page",
+				"body": "Replacements are open to doctors, dentists, midwives, nurses and physiotherapists in France whose page is verified and online.",
+				"action": "Back to your space"
+			},
+			"sidesLabel": "Your two roles",
+			"shown": "Shown",
+			"sides": {
+				"locum": {
+					"title": "You replace a colleague",
+					"body": "The missions, your applications, your replacements."
+				},
+				"practice": {
+					"title": "Your practice is looking for someone",
+					"body": "Your missions and the applications they receive."
+				}
+			},
+			"practice": {
+				"heading": "Our missions",
+				"intro": "What your practice offers, and the answers it has received. Apercura sends no e-mail about replacements yet: come back here to follow them.",
+				"offer": "Offer a replacement"
+			},
+			"locum": {
+				"heading": "You, as a locum",
+				"intro": "Missions of your profession, at the distance and dates you choose. Apercura sends no e-mail about replacements yet: come back here to follow your applications.",
+				"inactive": "Your locum profile is not active. With it, you see the missions offered and can apply to them.",
+				"editProfile": "Edit your locum profile",
+				"activate": "Activate your locum profile"
+			},
+			"tabsLabel": "Replacements",
+			"tabs": {
+				"missions": "All missions",
+				"applications": "My applications",
+				"engagements": "My replacements"
+			}
+		},
+		"profilePage": {
+			"metaTitle": "Locum profile",
+			"title": "Your locum profile",
+			"lead": "It is not published. A practice sees your base town, your software and your presentation only if you apply to one of its missions: with your application, and afterwards too, even once it is closed or withdrawn. Nobody else sees them.",
+			"fromPage": "Your name and your occupation come from your Apercura page.",
+			"back": "Back to replacements"
+		},
+		"newMission": {
+			"metaTitle": "Offer a replacement",
+			"title": "Offer a replacement",
+			"lead": "Say where, when and at what rate. You can save a draft and publish it later.",
+			"back": "Back to replacements"
+		},
+		"missionPage": {
+			"metaTitle": "Replacement mission",
+			"practiceLead": "A mission of your practice.",
+			"locumLead": "A mission offered by a practice.",
+			"profileRequired": {
+				"title": "Your locum profile is not active",
+				"body": "Activate it to see the missions offered and to apply.",
+				"action": "Go to my locum profile"
+			}
+		},
+		"engagementPage": {
+			"metaTitle": "Replacement",
+			"practiceTitle": "Replacement by {name}",
+			"locumTitle": "You replace {name}",
+			"practiceLead": "What you agreed on, and how to reach each other.",
+			"locumLead": "What you agreed on, and how to reach each other."
+		},
+		"errors": {
+			"NOT_ELIGIBLE": "Your page does not allow replacements at the moment. It must be verified, online and of one of the five professions concerned.",
+			"PRACTICE_NOT_ELIGIBLE": "The practice’s page does not allow replacements at the moment. It must be verified and online.",
+			"LOCUM_NOT_ELIGIBLE": "This person can no longer take replacements: their page or their profile is not active any more.",
+			"PROFILE_REQUIRED": "Activate your locum profile first.",
+			"UNKNOWN_SITE": "This place is no longer one of the practitioner’s visible places. Choose another one.",
+			"SITE_NOT_LOCATED": "This place has no usable address. Correct it on the page, or choose another one.",
+			"PAST_DAYS": "Some days are already past. Take them out, then try again.",
+			"STALE_REVISION": "The mission has changed since you opened it. Read it again, then try again.",
+			"MISSION_NOT_OPEN": "This mission is not open to applications any more.",
+			"MISSION_EXPIRED": "The first day of this mission has passed.",
+			"TRANSITION_REFUSED": "This is not possible in the present state. The page now shows it as it is.",
+			"OWN_PRACTICE": "This mission is offered by your own practice.",
+			"WRONG_PROFESSION": "This mission is for another profession.",
+			"WRONG_SPECIALTY": "This mission is for another specialty.",
+			"ALREADY_APPLIED": "You have already applied to this mission.",
+			"DECLINED": "The practice has declined your application to this mission.",
+			"APPLICATION_CLOSED": "This application has already been answered or withdrawn.",
+			"TERMS_CHANGED": "The days, the rate or the place changed after this application. The person has to confirm before you can accept.",
+			"TOO_MANY_REQUESTS": "You have reached today’s limit. Try again tomorrow."
+		},
+		"common": {
+			"generatedTitle": "{occupation}, {town}",
+			"period": "{from} to {to}",
+			"part": {
+				"full": "Full day",
+				"morning": "Morning",
+				"afternoon": "Afternoon"
+			},
+			"retrocession": "{percent} of the fees to the locum",
+			"dailyMinimum": "At least {amount} a day",
+			"days": "{count, plural, one {# day} other {# days}}",
+			"urgent": "Starts within 48 hours",
+			"missionStatus": {
+				"draft": "Draft",
+				"open": "Open",
+				"filled": "Filled",
+				"cancelled": "Withdrawn",
+				"expired": "Expired",
+				"toReopen": "To reopen"
+			},
+			"engagementStatus": {
+				"confirmed": "Confirmed",
+				"completed": "Completed",
+				"cancelled": "Cancelled"
+			},
+			"applicationStatus": {
+				"pending": "Waiting for an answer",
+				"accepted": "Accepted",
+				"rejected": "Not accepted",
+				"withdrawn": "Withdrawn"
+			},
+			"reason": {
+				"declined": "Declined by the practice.",
+				"filled": "The practice chose someone else.",
+				"mission_cancelled": "The practice withdrew the mission.",
+				"mission_expired": "The first day passed without an answer.",
+				"engagement_cancelled": "The replacement was cancelled."
+			},
+			"loadFailed": "This could not be loaded. Check your connection and try again.",
+			"more": "Show more"
+		},
+		"profile": {
+			"town": "Your base town",
+			"townHint": "Distances are measured from this town, as the crow flies. Type its name or postcode.",
+			"townInvalid": "Choose a town from the list.",
+			"radius": "Maximum distance (km)",
+			"radiusInvalid": "Enter a whole number from {min} to {max}.",
+			"software": "Software you know",
+			"softwareHint": "Separate the names with commas, {count} at most. No patient data.",
+			"softwareInvalid": "{count} names at most, {max} characters each, plain text only.",
+			"phone": "Phone",
+			"phoneHint": "Shown only to the practice you have a confirmed replacement with.",
+			"phoneInvalid": "Enter a valid French phone number, or leave the field empty.",
+			"presentation": "About you",
+			"presentationHint": "Your experience, what you like to do, your availability. Never any patient data.",
+			"textInvalid": "Plain text only, within the length allowed.",
+			"active": "Take replacements",
+			"activeHint": "Untick to stop: you are offered no mission and can no longer be accepted. Confirmed replacements stay as agreed.",
+			"save": "Save",
+			"activate": "Activate my profile",
+			"saving": "Saving",
+			"saved": "Your locum profile is saved."
+		},
+		"form": {
+			"who": {
+				"heading": "Who is replaced, and where",
+				"practitioner": "{name}, {occupation}",
+				"site": "Place",
+				"siteInvalid": "Choose the place of the replacement."
+			},
+			"days": {
+				"heading": "Days",
+				"hint": "Choose a period and its weekdays, then adjust day by day. For a single day, leave the last date empty.",
+				"required": "Add at least one day.",
+				"from": "From",
+				"to": "To",
+				"weekdays": "Weekdays",
+				"part": "Part of the day",
+				"add": "Add these days",
+				"periodInvalid": "Choose a first day, and a last day that does not come before it.",
+				"noneFound": "No day of this period falls on the weekdays chosen.",
+				"tooMany": "A mission has {count} days at most.",
+				"chosen": "{count, plural, =0 {No day chosen} one {# day chosen} other {# days chosen}}",
+				"empty": "The days you add appear here.",
+				"removeDay": "Remove {day}",
+				"remove": "Remove"
+			},
+			"rate": {
+				"heading": "Rate",
+				"hint": "At least one of the two. If both are given, the daily amount is a minimum.",
+				"retrocession": "Share of the fees paid to the locum (%)",
+				"retrocessionHint": "The “rétrocession”, from 0 to 100.",
+				"retrocessionInvalid": "Enter a percentage from 0 to 100, with two decimals at most.",
+				"required": "Enter a share of the fees or a daily minimum.",
+				"daily": "Minimum per day (€)",
+				"dailyHint": "What the locum receives each day at least.",
+				"dailyInvalid": "Enter an amount in euros, {max} at most."
+			},
+			"about": {
+				"heading": "The practice",
+				"hint": "Optional. What helps someone decide.",
+				"title": "Title",
+				"titleHint": "Without one, the mission is named after the occupation and the town. No patient data.",
+				"description": "Description",
+				"descriptionHint": "The working day, the equipment, the team. Never any patient data.",
+				"software": "Software used",
+				"softwareHint": "The name of the software only. No patient data.",
+				"patientsPerDay": "Patients a day, on average",
+				"patientsPerDayInvalid": "Enter a whole number from 1 to {max}.",
+				"homeVisits": "Home visits",
+				"secretariat": "Secretary’s office",
+				"housing": "Housing offered",
+				"onCall": "On-call duty",
+				"unknown": "Not stated",
+				"yes": "Yes",
+				"no": "No"
+			},
+			"textInvalid": "Plain text only, within the length allowed.",
+			"publish": "Publish the mission",
+			"draft": "Save as a draft",
+			"publishHint": "Once published, practitioners of the same profession with an active locum profile can see it, with the name of the replaced practitioner.",
+			"save": "Save the changes",
+			"saving": "Saving",
+			"close": "Close without saving"
+		},
+		"facts": {
+			"heading": "The replacement",
+			"missing": "Not stated by the practice: {labels}.",
+			"replaced": "Replaced practitioner",
+			"place": "Place",
+			"distance": "{km} km from your base town, as the crow flies",
+			"period": "Period",
+			"rate": "Rate",
+			"software": "Software",
+			"patientsPerDay": "Patients a day",
+			"homeVisits": "Home visits",
+			"secretariat": "Secretary’s office",
+			"housing": "Housing",
+			"onCall": "On-call duty",
+			"yes": "Yes",
+			"no": "No",
+			"days": "{count, plural, one {# day} other {# days}}"
+		},
+		"search": {
+			"town": "Around",
+			"townInvalid": "Choose a town from the list.",
+			"radius": "Within (km)",
+			"hint": "Leave the distance empty to see every mission. Missions are measured from the town given, as the crow flies.",
+			"radiusInvalid": "Enter a whole number from {min} to {max}.",
+			"sort": "Order",
+			"sortDistance": "Nearest first",
+			"sortStart": "Earliest first",
+			"from": "Not before",
+			"to": "Not after",
+			"datesInvalid": "The last day cannot come before the first.",
+			"minRetrocession": "Share of the fees, at least (%)",
+			"minRetrocessionInvalid": "Enter a whole number from 0 to 100.",
+			"minDaily": "Daily minimum, at least (€)",
+			"minDailyInvalid": "Enter a whole number from 0 to {max}.",
+			"submit": "Search",
+			"loading": "Missions",
+			"none": "No open mission matches this search.",
+			"shown": "{count, plural, one {# mission} other {# missions}}",
+			"shownMore": "{count} missions shown, more below",
+			"caption": "Open missions",
+			"columns": {
+				"mission": "Mission",
+				"dates": "Dates",
+				"rate": "Rate",
+				"distance": "Distance"
+			},
+			"refusal": {
+				"own_practice": "Your practice",
+				"profession": "Another profession",
+				"specialty": "Another specialty"
+			},
+			"noDistance": "Not known",
+			"km": "{km} km"
+		},
+		"applications": {
+			"caption": "My applications",
+			"none": "You have not applied to any mission.",
+			"columns": {
+				"mission": "Mission",
+				"dates": "Dates",
+				"status": "Status"
+			},
+			"termsChanged": "The days, the rate or the place changed: open the mission to confirm.",
+			"conflict": "You are now engaged elsewhere on {dates}."
+		},
+		"engagements": {
+			"caption": "My replacements",
+			"none": "You have no replacement yet. One appears here when a practice accepts your application.",
+			"upcoming": "In progress and upcoming",
+			"past": "Past and cancelled",
+			"columns": {
+				"replacement": "Replacement",
+				"dates": "Dates",
+				"status": "Status"
+			}
+		},
+		"practice": {
+			"heading": "Our missions",
+			"none": "Your practice has not offered any replacement yet.",
+			"columns": {
+				"mission": "Mission",
+				"dates": "Dates",
+				"status": "Status",
+				"applications": "Applications"
+			},
+			"pending": "{count, plural, =0 {None waiting} one {# waiting} other {# waiting}}"
+		},
+		"mission": {
+			"savedNotPublished": "The draft is saved, but it could not be published. Check it, then publish it again.",
+			"saved": "The changes are saved.",
+			"published": "The mission is published.",
+			"stateLabel": "State of the mission",
+			"state": {
+				"draft": "Only your practice sees it.",
+				"open": "Practitioners of the same profession can apply.",
+				"filled": "You have accepted someone.",
+				"cancelled": "This mission is over.",
+				"expired": "The first day passed before anyone was accepted.",
+				"toReopen": "The replacement was cancelled. Reopen the mission to look for someone else, or withdraw it."
+			},
+			"pageNotEligible": "Your practice’s page does not allow replacements at the moment: the mission is not offered and cannot be changed.",
+			"cancelledWith": "Cancelled replacement by {name}",
+			"filledBy": "Replacement by {name}",
+			"publishing": "Publishing",
+			"publish": "Publish the mission",
+			"reopen": "Reopen the mission",
+			"edit": "Edit",
+			"duplicate": "Duplicate",
+			"cancel": "Withdraw the mission",
+			"cancelling": "Withdrawing",
+			"cancelDialog": {
+				"title": "Withdraw this mission?",
+				"body": "Nobody can apply any more, and the applications waiting for an answer are closed. This cannot be undone, but you can duplicate the mission.",
+				"confirm": "Withdraw the mission"
+			},
+			"cancelled": "The mission is withdrawn."
+		},
+		"received": {
+			"heading": "Applications",
+			"none": "No application yet.",
+			"distance": "{km} km from the practice",
+			"message": "Message",
+			"software": "Software known",
+			"softwareUsed": "{name} (also used for this mission)",
+			"presentation": "About the person",
+			"termsPending": "The mission changed after this application. The person has to confirm before you can accept.",
+			"accept": "Accept",
+			"acceptLabel": "Accept {name}",
+			"decline": "Decline",
+			"declineLabel": "Decline {name}",
+			"assistantNote": "The owner or a practitioner of the practice accepts an application.",
+			"unavailable": "{name} is no longer available on {dates}. Nothing has been confirmed.",
+			"declined": "{name}’s application is declined.",
+			"acceptDialog": {
+				"title": "Confirm the replacement by {name}?",
+				"body": "You will see each other’s contact details. The other applications are closed. Apercura sends no e-mail: get in touch with each other.",
+				"confirm": "Confirm the replacement"
+			},
+			"declineDialog": {
+				"title": "Decline {name}’s application?",
+				"body": "The person sees that the practice declined, and cannot apply to this mission again.",
+				"confirm": "Decline the application"
+			}
+		},
+		"apply": {
+			"heading": "Your application",
+			"state": {
+				"pending": "The practice has not answered yet.",
+				"accepted": "The practice has accepted you.",
+				"rejected": "Your application was not accepted.",
+				"withdrawn": "You withdrew your application."
+			},
+			"seeReplacements": "See my replacements",
+			"termsChanged": "The days, the rate or the place changed after you applied. Read the mission again: the practice can accept you only once you confirm.",
+			"termsConfirmed": "You have confirmed the new terms.",
+			"confirmTerms": "Confirm the new terms",
+			"withdraw": "Withdraw my application",
+			"withdrawing": "Withdrawing",
+			"withdrawn": "Your application is withdrawn.",
+			"withdrawDialog": {
+				"title": "Withdraw your application?",
+				"body": "You can apply again as long as the mission is open.",
+				"confirm": "Withdraw my application"
+			},
+			"closed": "This mission is not open to applications any more.",
+			"refusal": {
+				"own_practice": "This mission is offered by your own practice: you cannot apply to it.",
+				"profession": "This mission is for another profession.",
+				"specialty": "This mission is for another specialty: you cannot apply to it."
+			},
+			"message": "Message to the practice",
+			"messageHint": "Optional. Never any patient data.",
+			"messageInvalid": "Plain text only, within the length allowed.",
+			"shared": "The practice sees your name, your page, your base town, your software, your presentation and your message. It sees your e-mail and your phone only if it accepts you.",
+			"submit": "Send my application",
+			"sending": "Sending",
+			"sent": "Your application is sent. The answer will appear here: Apercura sends no e-mail about it."
+		},
+		"engagement": {
+			"stateLabel": "State of the replacement",
+			"state": {
+				"confirmed": "Both sides have agreed.",
+				"completed": "The last day has passed.",
+				"cancelled": "This replacement will not take place."
+			},
+			"cancelledByLocum": "Cancelled by the locum on {date}.",
+			"cancelledByPractice": "Cancelled by the practice on {date}.",
+			"cancelReason": "Reason given: {reason}",
+			"cancelCause": {
+				"account_closed": "The account was closed.",
+				"practice_closed": "The practice’s space was closed.",
+				"page_transferred": "The page changed hands."
+			},
+			"reopenMission": "See the mission, to reopen or withdraw it",
+			"seeMission": "See the mission",
+			"contacts": {
+				"heading": "Contact {name}",
+				"missing": "Not given: {labels}.",
+				"email": "E-mail",
+				"phone": "Phone",
+				"until": "Shown until 30 days after the last day.",
+				"gone": "The contact details are not shown any more: the replacement is cancelled, or ended more than 30 days ago."
+			},
+			"cancel": "Cancel the replacement",
+			"cancelledNow": "The replacement is cancelled.",
+			"cancelDialog": {
+				"title": "Cancel this replacement?",
+				"body": "The other side sees your reason. The days are free again and the contact details are no longer shown. Apercura sends no e-mail: warn the other side directly.",
+				"reason": "Reason",
+				"reasonHint": "One sentence, read by the other side. Never any patient data.",
+				"reasonInvalid": "Give a reason, in plain text.",
+				"confirm": "Cancel the replacement"
+			}
+		}
+	},
+	"LocumRules": {
+		"heading": "Before you start",
+		"disclaimer": "For information, to be checked against the official texts. This is not legal advice.",
+		"sources": {
+			"code": "Code de la santé publique, {articles}",
+			"nursesConvention": "National convention of self-employed nurses, article 11"
+		},
+		"rules": {
+			"doctorCouncil": "The replaced doctor informs their departmental council of the Ordre beforehand, except in an emergency, giving the replacement’s name and status and the dates and duration. They stop all medical activity during the replacement.",
+			"doctorContract": "A written contract is required. It is sent to the council within one month of signing.",
+			"dentistCouncil": "The president of the departmental council of the Ordre is informed at once. The replaced dentist stops all practice during the replacement.",
+			"dentistContract": "A written contract is required, in line with the Ordre’s model contract.",
+			"dentistContractSent": "The contract is sent to the council within one month of signing.",
+			"midwifeCouncil": "The replaced midwife informs their departmental council of the Ordre beforehand, except in an emergency. They stop practising during the replacement.",
+			"midwifeContract": "A written contract is required. It is sent to the council within one month.",
+			"nurseAuthorisation": "A nurse replaces at most two nurses at the same time. A nurse without their own practice needs a replacement authorisation from their departmental council, valid for one year.",
+			"nurseStops": "The replaced nurse does not practise during the replacement.",
+			"nurseContract": "A written contract is required beyond 24 hours, or for shorter replacements that are repeated. Both nurses send it to their departmental council.",
+			"nurseFund": "The replacement files with their health insurance fund (caisse) before the start.",
+			"physioCouncil": "The replaced physiotherapist informs their departmental council of the Ordre beforehand. They stop all care during the replacement.",
+			"physioContract": "The written contract is sent to the council within one month of signing. The Ordre asks for it before the start."
 		}
 	},
 	"Notifications": {

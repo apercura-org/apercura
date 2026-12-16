@@ -264,6 +264,12 @@ export async function resetPractitioner(rpps: string) {
 				if (site.site_id) await tx`DELETE FROM directory.sites WHERE id = ${site.site_id}`;
 			}
 			await tx`UPDATE directory.activities SET hidden = false WHERE practitioner_id = ${row.id}`;
+			// Agreed replacements outlive the practice and the profile: they go first.
+			await tx`
+				DELETE FROM locum.engagements WHERE organization_id = ${row.owner_org_id}
+					OR profile_id IN (SELECT id FROM locum.profiles WHERE practitioner_id = ${row.id})
+			`;
+			await tx`DELETE FROM locum.profiles WHERE practitioner_id = ${row.id}`;
 			if (row.owner_org_id) {
 				// The practice's agenda goes with it (calendars hold the organization in place).
 				for (const table of CARE_TABLES) {

@@ -120,7 +120,8 @@ test, reflow at 390 px and a Lighthouse CI score of 100. What is left is manual:
    at a time.
 4. **Pages managed by their structure**: health centres, multi-professional practices (MSP) and
    clinics edit their own establishment page and the agendas they host.
-5. **Locum marketplace**, described in its own section below.
+5. **Locum marketplace**: its first slice is built, off by default (`FEATURE_LOCUM`). What it does
+   and what remains are in its own section below.
 6. **Two-way calendar sync** with Google and Microsoft calendars. The private `.ics` feed exists
    today; this adds the other direction.
 7. **Waiting list** and "earlier slot available" alerts for patients.
@@ -816,6 +817,19 @@ This was the core of Medic Remplacement, the project Apercura replaces. Its code
 (it was a different stack and data model), but its scope and rules are recorded here so the
 module can be rebuilt without it.
 
+### Where it stands
+
+The first slice is built, for France and five professions (doctors, dentists, midwives, nurses and
+physiotherapists), behind `FEATURE_LOCUM`, off by default. How it works: [docs/locum.md](docs/locum.md).
+
+- **Done**: the locum profile, missions with precise days, the list of open missions with its
+  filters, applications, engagements with a copy of the agreed terms, cancellation by either side,
+  contact details once confirmed, the history of both sides, and the steps each profession's code of
+  conduct asks for, with their articles.
+- **Remaining**: the matching job with its alerts, notifications by e-mail and in the app, the
+  availability calendar, the search for locums, direct booking, messaging, favourites, licences of
+  students allowed to replace, contracts and fee statements. Countries other than France.
+
 ### Scope
 
 | Feature             | What it does                                                                                                                                                                                                                                                                                                          |
@@ -833,18 +847,19 @@ module can be rebuilt without it.
 ### How it fits Apercura
 
 - **Identity**: both sides are verified practitioners. A practice is an Apercura organization;
-  a locum is a claimed practitioner page with a `locum` activity. No separate "cabinet" or
-  "doctor" account type as in Medic Remplacement.
+  a locum is a practitioner with a claimed and verified page who activated a locum profile. The
+  registry's `locum` activity is **not** required: it flags very few of the people who replace. No
+  separate "cabinet" or "doctor" account type as in Medic Remplacement.
 - **Places**: missions use the `places` table and PostGIS (`ST_DWithin` on `geography`), not the
   in-memory distance filter Medic Remplacement used.
 - **Time**: mission and booking dates are civil dates in the site's time zone, not instants.
 - **Notifications**: matching runs as a job over the outbox, not inside the request that creates
   the mission, so posting a mission stays fast however many locums match.
 - **Data**: the marketplace holds no patient data, so it stays out of the `care` schema and its
-  encryption and audit trail.
-- **Countries**: missions carry a country, and the rules for replacements differ by country and
-  profession (in France, a locum contract and a declaration to the Ordre). The module shows those
-  rules; it does not handle the paperwork.
+  encryption and audit trail: it has a schema of its own, `locum`.
+- **Countries**: a mission is in its practitioner's country, France only for now; the rules for
+  replacements differ by country and profession (in France, a locum contract and a declaration to
+  the Ordre). The module shows those rules; it does not handle the paperwork.
 
 ### Not carried over
 

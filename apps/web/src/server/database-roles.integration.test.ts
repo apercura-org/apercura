@@ -9,6 +9,7 @@
  *   (migration 0054).
  * - apercura_readonly (support, audits) writes nothing and reads no secret.
  * - apercura_app cannot rewrite or erase the audit logs.
+ * - schema `locum` (migration 0062) is the app's alone.
  * - apercura_jobs (audit log retention) holds no table privilege: it may only
  *   call care.purge_audit_events(), which nobody else may call.
  * - practitioner sessions keep a truncated IP, unreadable by the read-only role.
@@ -22,7 +23,7 @@ import { truncateIp } from "./auth/client-ip";
 
 const url = process.env.DATABASE_URL_TEST;
 
-const SCHEMAS = ["directory", "care"] as const;
+const SCHEMAS = ["directory", "care", "locum"] as const;
 
 /** Column names that hold secrets (tokens, hashes of tokens, keys, codes, passwords). */
 const SECRET_COLUMN =
@@ -263,6 +264,38 @@ describe.skipIf(!url)("database roles (database)", () => {
 				table,
 			).rejects.toThrow(/is not a table the import analyzes/);
 		}
+	});
+
+	it("keeps the replacements between practitioners to the app's role", async () => {
+		const privileges = ["SELECT", "INSERT", "UPDATE", "DELETE"];
+		const locum = tables.filter((t) => t.schema === "locum").map((t) => t.table);
+		expect(locum.sort()).toEqual([
+			"applications",
+			"engagement_days",
+			"engagements",
+			"mission_days",
+			"missions",
+			"profiles",
+		]);
+		for (const role of ["apercura_etl", "apercura_readonly", "apercura_jobs", "public"]) {
+			const [schema] = await db.$client<{ ok: boolean }[]>`
+				SELECT has_schema_privilege(${role}, 'locum', 'USAGE') AS ok
+			`;
+			expect(schema?.ok, role).toBe(false);
+		}
+		const reachable: string[] = [];
+		for (const table of locum) {
+			for (const privilege of privileges) {
+				expect(await can("apercura_app", `locum.${table}`, privilege), table).toBe(true);
+				for (const role of ["apercura_etl", "apercura_readonly", "apercura_jobs"]) {
+					if (await can(role, `locum.${table}`, privilege)) {
+						reachable.push(`${role} ${table} ${privilege}`);
+					}
+				}
+			}
+			expect(await can("apercura_app", `locum.${table}`, "TRUNCATE"), table).toBe(false);
+		}
+		expect(reachable).toEqual([]);
 	});
 
 	it("gives the read-only role no write access at all", async () => {

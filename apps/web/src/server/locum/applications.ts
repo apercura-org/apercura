@@ -1,0 +1,322 @@
+import "server-only";
+import {
+	type ApplicationRefusal,
+	type ApplicationStatus,
+	applicationRefusal,
+	type LocumDay,
+	missionStatusOn,
+	namesSoftware,
+	overlappingDates,
+} from "@apercura/core/locum";
+import type { Database } from "@apercura/db";
+import { locumApplications, locumMissions, locumProfiles } from "@apercura/db/schema";
+import { and, eq, sql } from "drizzle-orm";
+import { isUniqueViolation } from "~/server/booking/errors";
+import type { Executor, Transaction } from "~/server/db-executor";
+import { todayIn } from "./clock";
+import { LOCUM_LIMITS } from "./config";
+import { LocumError, type LocumErrorCode } from "./errors";
+import { ownProfileId, requireLocum } from "./profile";
+import { isOffered, toKm } from "./search";
+
+/*
+ * Applications. Locks are always taken in the same order (the mission, the profile, the
+ * application), here and in `engagements.ts` and `lifecycle.ts`: two decisions never wait for
+ * each other.
+ */
+
+const REFUSALS: Record<ApplicationRefusal, LocumErrorCode> = {
+	own_practice: "OWN_PRACTICE",
+	profession: "WRONG_PROFESSION",
+	specialty: "WRONG_SPECIALTY",
+};
+
+/** Serialises what one locum commits to; the row itself is not changed. */
+export async function lockProfile(tx: Transaction, profileId: string) {
+	const [profile] = await tx
+		.select()
+		.from(locumProfiles)
+		.where(eq(locumProfiles.id, profileId))
+		.for("no key update");
+	return profile ?? null;
+}
+
+/** Answers an open mission, once. The terms the person read are named by their revision. */
+export async function applyToMission(
+	db: Database,
+	input: {
+		userId: string;
+		missionId: string;
+		/** Revision of the mission the person saw. */
+		revision: number;
+		message: string | null;
+		nowMs: number;
+	},
+) {
+	try {
+		return await db.transaction(async (tx) => {
+			// Shared: a practice closing or filling the mission waits, other applicants do not.
+			const [mission] = await tx
+				.select()
+				.from(locumMissions)
+				.where(eq(locumMissions.id, input.missionId))
+				.for("share");
+			if (!mission || mission.status === "draft") throw new LocumError("NOT_FOUND");
+			const locum = await requireLocum(tx, input.userId);
+			const refusal = applicationRefusal(locum.standing, mission);
+			if (refusal) throw new LocumError(REFUSALS[refusal]);
+			if (
+				missionStatusOn(
+					{ status: mission.status as "open", startsOn: mission.startsOn },
+					todayIn(mission.timeZone, input.nowMs),
+				) === "expired"
+			) {
+				throw new LocumError("MISSION_EXPIRED");
+			}
+			if (!(await isOffered(tx, mission.id, input.nowMs))) throw new LocumError("MISSION_NOT_OPEN");
+			if (input.revision < mission.termsRevision) throw new LocumError("STALE_REVISION");
+			const [declined] = await tx
+				.select({ id: locumApplications.id })
+				.from(locumApplications)
+				.where(
+					and(
+						eq(locumApplications.missionId, mission.id),
+						eq(locumApplications.profileId, locum.profile.id),
+						eq(locumApplications.reason, "declined"),
+					),
+				)
+				.limit(1);
+			if (declined) throw new LocumError("DECLINED");
+			const [created] = await tx
+				.insert(locumApplications)
+				.values({
+					missionId: mission.id,
+					profileId: locum.profile.id,
+					termsRevision: mission.termsRevision,
+					message: input.message,
+				})
+				.returning({ id: locumApplications.id });
+			if (!created) throw new Error("Application not inserted");
+			return created;
+		});
+	} catch (error) {
+		if (isUniqueViolation(error, "applications_one_live_uq")) {
+			throw new LocumError("ALREADY_APPLIED");
+		}
+		throw error;
+	}
+}
+
+/** Takes back an application the practice has not answered. */
+export async function withdrawApplication(
+	db: Database,
+	input: { userId: string; applicationId: string; nowMs: number },
+) {
+	const profileId = await ownProfileId(db, input.userId);
+	const updated = await db
+		.update(locumApplications)
+		.set({ status: "withdrawn", decidedAt: new Date(input.nowMs) })
+		.where(
+			and(
+				eq(locumApplications.id, input.applicationId),
+				eq(locumApplications.profileId, profileId),
+				eq(locumApplications.status, "pending"),
+			),
+		)
+		.returning({ id: locumApplications.id });
+	if (updated.length === 0) throw new LocumError("APPLICATION_CLOSED");
+}
+
+/** The locum agrees to the mission as it now stands, after the practice changed its terms. */
+export async function confirmTerms(
+	db: Database,
+	input: { userId: string; applicationId: string; revision: number },
+) {
+	const profileId = await ownProfileId(db, input.userId);
+	await db.transaction(async (tx) => {
+		const [found] = await tx
+			.select({ missionId: locumApplications.missionId })
+			.from(locumApplications)
+			.where(
+				and(
+					eq(locumApplications.id, input.applicationId),
+					eq(locumApplications.profileId, profileId),
+				),
+			);
+		if (!found) throw new LocumError("NOT_FOUND");
+		const [mission] = await tx
+			.select({ termsRevision: locumMissions.termsRevision })
+			.from(locumMissions)
+			.where(eq(locumMissions.id, found.missionId))
+			.for("share");
+		if (!mission) throw new LocumError("NOT_FOUND");
+		if (input.revision < mission.termsRevision) throw new LocumError("STALE_REVISION");
+		const updated = await tx
+			.update(locumApplications)
+			.set({ termsRevision: mission.termsRevision })
+			.where(
+				and(eq(locumApplications.id, input.applicationId), eq(locumApplications.status, "pending")),
+			)
+			.returning({ id: locumApplications.id });
+		if (updated.length === 0) throw new LocumError("APPLICATION_CLOSED");
+	});
+}
+
+/** The practice declines one application. */
+export async function declineApplication(
+	db: Database,
+	input: { organizationId: string; applicationId: string; nowMs: number },
+) {
+	const updated = await db.execute(sql`
+		update locum.applications a
+		set status = 'rejected', reason = 'declined', decided_at = now(), updated_at = now()
+		from locum.missions m
+		where a.id = ${input.applicationId}::uuid and a.status = 'pending'
+			and m.id = a.mission_id and m.organization_id = ${input.organizationId}
+		returning a.id
+	`);
+	if (updated.length === 0) throw new LocumError("APPLICATION_CLOSED");
+}
+
+/**
+ * The applications to one of the practice's missions, closed ones included: the person's name,
+ * page, town, distance and message, with the software and presentation of their profile, which no
+ * other query gives to a practice. Their e-mail and phone are not here: they follow a confirmed
+ * engagement.
+ */
+export async function missionApplications(
+	db: Database,
+	input: { organizationId: string; missionId: string },
+) {
+	const rows = await db.execute<{
+		id: string;
+		status: ApplicationStatus;
+		reason: string | null;
+		message: string | null;
+		name: string;
+		slug: string;
+		listing_slug: string | null;
+		civility_code: string | null;
+		town: string | null;
+		meters: number | null;
+		software: string[];
+		mission_software: string | null;
+		presentation: string | null;
+		terms_current: boolean;
+		created_at: string;
+	}>(sql`
+		select a.id, a.status, a.reason, a.message, lp.first_name || ' ' || lp.last_name as name,
+			lp.slug, lp.listing_slug, lp.civility_code, base.name as town,
+			round(st_distance(coalesce(s.location, pl.centroid), base.centroid))::int as meters,
+			f.software, m.software as mission_software, f.presentation,
+			a.terms_revision = m.terms_revision as terms_current,
+			to_char(a.created_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as created_at
+		from locum.applications a
+		join locum.missions m on m.id = a.mission_id
+		join locum.profiles f on f.id = a.profile_id
+		join directory.practitioners lp on lp.id = f.practitioner_id
+		left join directory.places base on base.id = f.base_place_id
+		left join directory.sites s on s.id = m.site_id
+		left join directory.places pl on pl.id = s.place_id
+		where a.mission_id = ${input.missionId}::uuid and m.organization_id = ${input.organizationId}
+		order by (a.status = 'accepted') desc, (a.status = 'pending') desc, a.created_at, a.id
+	`);
+	return [...rows].map((row) => ({
+		id: row.id,
+		status: row.status,
+		reason: row.reason,
+		message: row.message,
+		name: row.name,
+		slug: row.slug,
+		listingSlug: row.listing_slug,
+		civilityCode: row.civility_code,
+		town: row.town,
+		distanceKm: row.meters === null ? null : toKm(row.meters),
+		software: row.software.map((name) => ({
+			name,
+			usedByMission: namesSoftware(row.mission_software, name),
+		})),
+		presentation: row.presentation,
+		/** False: the terms changed since, the locum has not confirmed them yet. */
+		termsCurrent: row.terms_current,
+		createdAt: new Date(row.created_at),
+	}));
+}
+
+/** Days the profile already gave, from a date on. */
+async function engagedDays(db: Executor, profileId: string): Promise<LocumDay[]> {
+	const rows = await db.execute<{ date: string; part: LocumDay["part"] }>(sql`
+		select date::text, part from locum.engagement_days
+		where profile_id = ${profileId}::uuid and live
+	`);
+	return [...rows];
+}
+
+/** The caller's applications, latest first, saying which pending ones now clash with a replacement. */
+export async function myApplications(
+	db: Database,
+	input: { userId: string; cursor: { at: string; id: string } | null; nowMs: number },
+) {
+	const profileId = await ownProfileId(db, input.userId);
+	const rows = await db.execute<{
+		id: string;
+		status: ApplicationStatus;
+		reason: string | null;
+		created_at: string;
+		mission_id: string;
+		mission_status: "open";
+		title: string | null;
+		listing_slug: string;
+		town: string | null;
+		starts_on: string;
+		ends_on: string;
+		time_zone: string;
+		terms_current: boolean;
+		days: LocumDay[] | null;
+	}>(sql`
+		select a.id, a.status, a.reason, a.created_at::text, m.id as mission_id,
+			m.status as mission_status, m.title, m.listing_slug,
+			coalesce(pl.name, s.commune_label) as town, m.starts_on::text, m.ends_on::text, m.time_zone,
+			a.terms_revision = m.terms_revision as terms_current,
+			(select json_agg(json_build_object('date', d.date, 'part', d.part) order by d.date)
+				from locum.mission_days d where d.mission_id = m.id) as days
+		from locum.applications a
+		join locum.missions m on m.id = a.mission_id
+		left join directory.sites s on s.id = m.site_id
+		left join directory.places pl on pl.id = s.place_id
+		where a.profile_id = ${profileId}::uuid
+			${input.cursor ? sql`and (a.created_at, a.id) < (${input.cursor.at}::timestamptz, ${input.cursor.id}::uuid)` : sql``}
+		order by a.created_at desc, a.id desc
+		limit ${LOCUM_LIMITS.pageSize + 1}
+	`);
+	const given = await engagedDays(db, profileId);
+	const page = [...rows].slice(0, LOCUM_LIMITS.pageSize);
+	const items = page.map((row) => {
+		const expired =
+			row.status === "pending" &&
+			missionStatusOn(
+				{ status: row.mission_status, startsOn: row.starts_on },
+				todayIn(row.time_zone, input.nowMs),
+			) === "expired";
+		const status: ApplicationStatus = expired ? "rejected" : row.status;
+		return {
+			id: row.id,
+			missionId: row.mission_id,
+			status,
+			reason: expired ? "mission_expired" : row.reason,
+			title: row.title,
+			listingSlug: row.listing_slug,
+			town: row.town,
+			startsOn: row.starts_on,
+			endsOn: row.ends_on,
+			termsCurrent: row.terms_current,
+			/** Dates the person has given to another practice since they applied. */
+			conflicts: status === "pending" ? overlappingDates(row.days ?? [], given) : [],
+		};
+	});
+	const last = page.at(-1);
+	return {
+		items,
+		nextCursor: rows.length > page.length && last ? { at: last.created_at, id: last.id } : null,
+	};
+}
