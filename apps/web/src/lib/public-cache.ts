@@ -25,7 +25,8 @@
  * (`/cy/widget/commune/…`) says who is on duty too: in a market with a rota it gets the minute.
  *
  * The public page of the openings (`/fr/remplacement/cabinets-a-reprendre`) gets the minute too: a
- * practice that takes one back, or its name off one, does not find it there an hour later.
+ * practice that takes one back, or its name off one, does not find it there an hour later. So do a
+ * territory's page and its frame, which print the area's openings (docs/territories.md).
  *
  * Never on what is personal or per request: the practitioner space (everything below `/pro`)
  * and the appointment page (`/rdv`, both have a per-request nonce),
@@ -42,6 +43,7 @@ import { dutyMarketOf } from "@apercura/core/duty";
 import { LOCALE_PREFIXES, marketOf } from "~/i18n/locales";
 import { routing } from "~/i18n/routing";
 import { OPENINGS_PAGE_PATH } from "./openings-page-path";
+import { TERRITORY_PAGE_PATH } from "./territory-page-path";
 
 export const PUBLIC_PAGE_CACHE_CONTROL =
 	"public, max-age=0, s-maxage=300, stale-while-revalidate=3600";
@@ -91,7 +93,9 @@ export const PRIVATE_PAGES = privatePagePattern(
 );
 
 /** A page in every locale, and everything below it. */
-const everyLocale = (page: "/pharmacie-de-garde" | typeof OPENINGS_PAGE_PATH) =>
+const everyLocale = (
+	page: "/pharmacie-de-garde" | typeof OPENINGS_PAGE_PATH | typeof TERRITORY_PAGE_PATH,
+) =>
 	privatePagePattern(
 		routing.locales.map((locale) => `${LOCALE_PREFIXES[locale]}${routing.pathnames[page][locale]}`),
 	);
@@ -101,6 +105,12 @@ export const DUTY_PAGES = everyLocale("/pharmacie-de-garde");
 
 /** The public page of the openings. */
 const OPENINGS_PAGES = everyLocale(OPENINGS_PAGE_PATH);
+
+/** The territories' pages, and their frames: a page taken down is gone within the minute. */
+const TERRITORY_PAGES = everyLocale(TERRITORY_PAGE_PATH);
+const TERRITORY_FRAMES = privatePagePattern(
+	routing.locales.map((locale) => `${LOCALE_PREFIXES[locale]}/widget/territoire`),
+);
 
 /** The towns' frames of the markets with a rota: they print who is on duty at the request's time. */
 const DUTY_FRAMES = privatePagePattern(
@@ -121,5 +131,7 @@ export function publicPageCacheControl(
 	if (DUTY_PAGES.test(request.pathname) && !dutyGuide) return DUTY_PAGE_CACHE_CONTROL;
 	if (DUTY_FRAMES.test(request.pathname)) return DUTY_PAGE_CACHE_CONTROL;
 	if (OPENINGS_PAGES.test(request.pathname)) return DUTY_PAGE_CACHE_CONTROL;
+	if (TERRITORY_PAGES.test(request.pathname)) return DUTY_PAGE_CACHE_CONTROL;
+	if (TERRITORY_FRAMES.test(request.pathname)) return DUTY_PAGE_CACHE_CONTROL;
 	return PUBLIC_PAGE_CACHE_CONTROL;
 }

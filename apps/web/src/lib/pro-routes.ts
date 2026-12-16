@@ -43,6 +43,8 @@ export const PRO_ROUTES = {
 	adminFigures: "/pro/admin/chiffres",
 	adminApi: "/pro/admin/demandes-api",
 	adminOptouts: "/pro/admin/opposition-demarchage",
+	adminTerritories: "/pro/admin/territoires",
+	territory: "/pro/territoire",
 } as const;
 
 export type ProRoute = (typeof PRO_ROUTES)[keyof typeof PRO_ROUTES];

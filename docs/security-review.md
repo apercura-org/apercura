@@ -494,6 +494,18 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
   - _Objections_: keyed hashes (HMAC, a key of their own derived from `BLIND_INDEX_KEY`), so a copy of
     the database does not let numbers be tried. The form never says whether an address is already on
     the list or a page exists. A list being checked is neither stored nor logged.
+- **Pages of territories (`FEATURE_TERRITORIES`, off by default, [territories.md](territories.md))**:
+  - _Scoping_: a second factor, and the membership of the territory read on every call; its role opens
+    nothing of a practice. Only a platform administrator names the places, links an editor (an account
+    whose address is verified), publishes and suspends, and each of these is in the audit log.
+  - _What goes online_: the revision an administrator read, under a row lock; a text changed meanwhile
+    is refused. Plain text with a few formats, printed as text: no HTML, no link in it. The website is an
+    `http` or `https` address without credentials, and the logo is re-encoded.
+  - _What it says of people_: no name, town, profession or fee of a replacement; "fewer than 5" from one
+    to four replacements, claimed pages or practitioners who take new patients; the days asked for, from
+    five practices on only. Two areas that differ by one town can still be subtracted from each other
+    above five: an administrator chooses the places.
+  - _The frame_: any site may frame it. No script, no cookie, no form, nothing of an account.
 - **The practitioner's own calendar (`FEATURE_CALENDAR_SYNC`, off by default)**:
   - _Requests to addresses people type (SSRF)_: every request goes through
     `booking/calendar-sync/safe-request.ts`: https with a valid certificate, the name resolved once,

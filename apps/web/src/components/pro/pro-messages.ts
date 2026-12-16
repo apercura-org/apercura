@@ -76,4 +76,6 @@ export const PRO_MESSAGES = {
 	adminContacts: ["Admin.contacts"],
 	adminApi: ["ProApi.admin"],
 	adminOptouts: ["ProApi.admin", "ProApi.optoutFields"],
+	territory: ["Territories.manage", "Territories.errors", "Agenda.common", "Share", "Site.theme"],
+	adminTerritories: ["Territories.admin", "Territories.errors", "Agenda.common"],
 } as const satisfies Record<string, readonly string[]>;

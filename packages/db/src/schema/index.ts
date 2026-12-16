@@ -20,4 +20,5 @@ export * from "./sms";
 export * from "./staging";
 export * from "./stats";
 export * from "./structures";
+export * from "./territories";
 export * from "./types";

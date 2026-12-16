@@ -78,6 +78,7 @@ const PROD_ENV = {
 	// The API for professionals' software and its public forms (pro-api.spec.ts).
 	FEATURE_PRO_API: "true",
 	FEATURE_PRO_API_PAGE: "true",
+	FEATURE_TERRITORIES: "true",
 	...PSC,
 	...E2E_BOOKING_ENV,
 };

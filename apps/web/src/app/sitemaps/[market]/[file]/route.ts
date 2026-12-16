@@ -8,7 +8,8 @@ import { CONTACT_OPTOUT_PATH, PRO_API_PAGE_PATH } from "~/lib/pro-api-paths";
 import { sitemapAlternates } from "~/lib/seo";
 import { siteOrigin } from "~/lib/site-url";
 import { MARKET_STATIC_PATHS, marketPagePath, urlSetXml, xmlResponse } from "~/lib/sitemap-xml";
-import { hasDatabaseUrl } from "~/server/db";
+import { TERRITORY_PAGE_PATH } from "~/lib/territory-page-path";
+import { getDb, hasDatabaseUrl } from "~/server/db";
 import { contractsEnabled } from "~/server/locum/config";
 import { openingsEnabled } from "~/server/openings/config";
 import { proApiPageEnabled } from "~/server/pro-api/config";
@@ -20,8 +21,17 @@ import {
 	type SitemapKind,
 	type SitemapMarket,
 } from "~/server/queries/sitemap";
+import { territoriesEnabled } from "~/server/territories/config";
+import { publishedTerritorySlugs } from "~/server/territories/public";
 
 const FILE = /^([a-z]+)-(\d{1,6})\.xml$/;
+
+/** The territories' pages that are online, read for each request: one taken down leaves at once. */
+async function territoryPaths(): Promise<string[]> {
+	if (!territoriesEnabled() || !hasDatabaseUrl()) return [];
+	const slugs = await publishedTerritorySlugs(getDb());
+	return slugs.map((slug) => TERRITORY_PAGE_PATH.replace("[slug]", slug));
+}
 
 /**
  * One sitemap chunk of a market: `/sitemaps/{market}/{kind}-{chunk}.xml` (at most 20,000
@@ -52,6 +62,7 @@ export async function GET(
 			...(segment === FRANCE_SEGMENT && proApiPageEnabled()
 				? [PRO_API_PAGE_PATH, CONTACT_OPTOUT_PATH]
 				: []),
+			...(segment === FRANCE_SEGMENT ? await territoryPaths() : []),
 		];
 		const articles = new Map<string, string>();
 		for (const entry of [

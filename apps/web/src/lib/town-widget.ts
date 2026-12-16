@@ -83,7 +83,8 @@ export interface TownWidget {
 	newTab: string;
 }
 
-const TOWN_CSS = [
+/** The style of a frame made of sections and lists, a territory's too (~/lib/territory-widget). */
+export const TOWN_CSS = [
 	"main{gap:24px;min-height:0}",
 	"h2{font-size:17px;line-height:1.3;margin-bottom:4px}",
 	"h3{font-size:16px}",

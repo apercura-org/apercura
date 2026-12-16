@@ -368,3 +368,24 @@ describe("the page of the paid services", () => {
 		expect(await missing("/fr/pro/remplacements/facturation")).toBe(false);
 	});
 });
+
+describe("the pages of territories", () => {
+	afterEach(() => vi.unstubAllEnvs());
+	const at = async (pathname: string) => rewritten(await ask("apercura.example.org", pathname));
+
+	it("do not exist while the feature is off", async () => {
+		vi.stubEnv("FEATURE_TERRITORIES", "");
+		expect(await at("/fr/remplacement/territoires/pays-exemple")).toBe("/fr/-");
+		expect(await at("/fr-en/locum/territories/pays-exemple")).toBe("/en/-");
+		expect(await at("/fr/pro/territoire")).toBe("/fr/-");
+		expect(await at("/fr/pro/admin/territoires")).toBe("/fr/-");
+	});
+
+	it("exist in France only", async () => {
+		vi.stubEnv("FEATURE_TERRITORIES", "true");
+		expect(await at("/fr/pro/territoire")).not.toBe("/fr/-");
+		expect(await at("/fr/pro/admin/territoires")).not.toBe("/fr/-");
+		expect(await at("/be-fr/pro/territoire")).toBe("/fr-BE/-");
+		expect(await at("/be-fr/remplacement/territoires/pays-exemple")).toBe("/fr-BE/-");
+	});
+});

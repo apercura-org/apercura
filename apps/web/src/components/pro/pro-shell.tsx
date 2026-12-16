@@ -23,6 +23,8 @@ import { practiceSitesOffered } from "~/server/practice-site/config";
 import { proApiAdminEnabled } from "~/server/pro-api/config";
 import { getProContext } from "~/server/pro-context";
 import { structuresOffered } from "~/server/structures/config";
+import { territoriesOffered } from "~/server/territories/config";
+import { territoriesOf } from "~/server/territories/service";
 import { TRPCReactProvider } from "~/trpc/client";
 import { NotificationBell } from "./notification-bell";
 import { ProMenu } from "./pro-menu";
@@ -65,16 +67,21 @@ export async function ProShell({
 }: ProShellProps) {
 	const t = await getTranslations({ locale, namespace: "auth" });
 	const tBilling = await getTranslations({ locale, namespace: "Billing" });
+	// Read where the module is on only: the other markets' catalogues do not have these texts.
+	const territories = territoriesOffered(locale)
+		? await getTranslations({ locale, namespace: "Territories.nav" })
+		: null;
 	const session = showNav ? await getServerSession() : null;
 	const userId = session?.session.mfaVerifiedAt ? session.user.id : null;
-	const [context, unread, licence, colleague] = userId
+	const [context, unread, licence, colleague, writesTerritory] = userId
 		? await Promise.all([
 				getProContext(userId),
 				notificationsOffered(locale) ? unreadCount(getDb(), userId) : null,
 				locumEnabled() && hasLicence(getDb(), userId),
 				messagingEnabled() ? standing(getDb(), userId) : null,
+				territories !== null && territoriesOf(getDb(), userId).then((found) => found.length > 0),
 			])
-		: [null, null, false, null];
+		: [null, null, false, null, false];
 	const locum = licence || (context !== null && locumPractice(context.practices) !== undefined);
 	const items: ProNavItem[] = [
 		{ href: PRO_ROUTES.home, label: t("app.nav.home") },
@@ -115,6 +122,9 @@ export async function ProShell({
 		...(structuresOffered(locale) && context && hasStructures(context)
 			? [{ href: PRO_ROUTES.structures, label: t("app.nav.structures") }]
 			: []),
+		...(territories && writesTerritory
+			? [{ href: PRO_ROUTES.territory, label: territories("territory") }]
+			: []),
 		{ href: PRO_ROUTES.security, label: t("app.nav.security") },
 	];
 	const admin: ProNavItem[] = context?.isPlatformAdmin
@@ -131,6 +141,9 @@ export async function ProShell({
 							{ href: PRO_ROUTES.adminApi, label: t("app.nav.adminApi") },
 							{ href: PRO_ROUTES.adminOptouts, label: t("app.nav.adminOptouts") },
 						]
+					: []),
+				...(territories
+					? [{ href: PRO_ROUTES.adminTerritories, label: territories("admin") }]
 					: []),
 			]
 		: [];

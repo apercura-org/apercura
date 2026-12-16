@@ -918,6 +918,15 @@ to let a patient in France ask to be told when a practitioner nearby starts to t
 and needs `ENCRYPTION_KEYS`, `BLIND_INDEX_KEY`, `ALTCHA_HMAC_KEY` and a mail server. Turning it off
 stops the messages at once, and the scheduler goes on erasing the addresses in time.
 
+## Territory pages
+
+Set `FEATURE_TERRITORIES=true` and recreate the app to give a department, an intercommunal body or a
+CPTS the page of its area ([territories.md](./territories.md)). It is off by default. A platform
+administrator creates the page at `/pro/admin/territoires`, chooses its places, links the accounts
+that write it and approves each text before it is public. Logos need the object storage (`S3_*`). The
+page shows openings and replacements only while `FEATURE_OPENINGS` and `FEATURE_LOCUM` are on. Turning
+the feature off hides every page at once and deletes nothing.
+
 ## Pages managed by their structure
 
 Set `FEATURE_STRUCTURES=true` and recreate the app: the person in charge of a French health centre

@@ -29,7 +29,15 @@ export type AuditAction =
 	| "organization.close"
 	| "structure.transfer"
 	| "organization.purge"
-	| "practitioner.purge";
+	| "practitioner.purge"
+	| "territory.create"
+	| "territory.update"
+	| "territory.publish"
+	| "territory.suspend"
+	| "territory.editor_add"
+	| "territory.editor_remove"
+	| "territory.approve"
+	| "territory.refuse";
 
 /**
  * Appends to the platform audit log (append-only for the app role). The IP is
