@@ -44,6 +44,7 @@ const PAGES = [
 	{ name: "the locum fee split calculator", path: "/fr/remplacement/calcul-retrocession" },
 	{ name: "the page of a town's list for other sites", path: "/fr/sur-votre-site" },
 	{ name: "the replacement contract generator", path: "/fr/remplacement/contrat" },
+	{ name: "the practices to take over", path: "/fr/remplacement/cabinets-a-reprendre" },
 	{ name: "Austria's home", path: "/at" },
 	{ name: "an Austrian listing", path: "/at/allgemeinmedizin/wien" },
 	{ name: "an Austrian doctor", path: "/at/arzt/anna-beispiel-w900001" },

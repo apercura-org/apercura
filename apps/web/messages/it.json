@@ -3706,6 +3706,7 @@
 				"agenda": "Agenda",
 				"team": "Team",
 				"locum": "Sostituzioni",
+				"openings": "Collaborazioni e successioni",
 				"menu": "Menu",
 				"stats": "Statistiche",
 				"share": "Condividere",
@@ -7283,7 +7284,7 @@
 			},
 			"locum": {
 				"name": "Sostituzioni",
-				"description": "Le offerte di sostituzione, le relative risposte, i messaggi e i rendiconti degli onorari."
+				"description": "Le offerte di sostituzione, le collaborazioni e successioni, le relative risposte, i messaggi e i rendiconti degli onorari."
 			}
 		},
 		"kinds": {
@@ -7394,6 +7395,26 @@
 			"locum_contract_council": {
 				"title": "Contratto da inviare al suo consiglio",
 				"body": "Non ha indicato di aver inviato il contratto della sostituzione che inizia il {date}."
+			},
+			"opening_answer_received": {
+				"title": "Nuova risposta a un annuncio",
+				"body": "Un professionista ha risposto a un annuncio del suo studio."
+			},
+			"opening_answer_accepted": {
+				"title": "Contatto accettato",
+				"body": "Uno studio accetta il contatto dopo la sua risposta. L’indirizzo è sulla pagina dell’annuncio."
+			},
+			"opening_answer_declined": {
+				"title": "La sua risposta è rifiutata",
+				"body": "Uno studio ha rifiutato la sua risposta al suo annuncio."
+			},
+			"opening_closed": {
+				"title": "Un annuncio a cui ha risposto è chiuso",
+				"body": "Lo studio lo ha assegnato o ritirato prima di risponderle."
+			},
+			"opening_expiring": {
+				"title": "Il suo annuncio è ancora valido?",
+				"body": "Tra una settimana un annuncio del suo studio non sarà più visibile. Lo confermi per mantenerlo."
 			},
 			"unknown": {
 				"title": "Nuova notifica",
@@ -18829,6 +18850,348 @@
 			"closeBody": "La presentazione, gli orari, le chiusure, i contatti e i professionisti presentati vengono eliminati definitivamente. Per gestire di nuovo la pagina, dovrà rivendicarla un’altra volta.",
 			"closeConfirm": "Eliminare e smettere",
 			"cancel": "Annullare"
+		}
+	},
+	"Openings": {
+		"common": {
+			"kind": {
+				"collaboration": "Collaborazione",
+				"assistant": "Assistentato libero-professionale",
+				"association": "Associazione",
+				"succession": "Studio da rilevare",
+				"premises": "Locale da condividere o affittare"
+			},
+			"title": "{kind}: {occupation}, {town}",
+			"titleNoTown": "{kind}: {occupation}",
+			"asap": "Appena possibile",
+			"fromMonth": "Da {month}",
+			"fromDay": "Dal {date}",
+			"daysPerWeek": "{days, plural, one {# giorno a settimana} many {# giorni a settimana} other {# giorni a settimana}}",
+			"monthlyFee": "{amount} al mese",
+			"feePercent": "{percent} degli onorari, allo studio",
+			"status": {
+				"draft": "Bozza",
+				"published": "Pubblicato",
+				"expired": "Scaduto",
+				"filled": "Assegnato",
+				"withdrawn": "Ritirato"
+			},
+			"answerStatus": {
+				"pending": "In attesa di risposta",
+				"accepted": "Contatto accettato",
+				"declined": "Rifiutata",
+				"withdrawn": "Ritirata",
+				"closed": "Annuncio chiuso"
+			}
+		},
+		"errors": {
+			"NOT_ELIGIBLE": "La sua pagina non le consente di rispondere in questo momento. Deve essere verificata, in linea e di una delle cinque professioni interessate.",
+			"PRACTICE_NOT_ELIGIBLE": "La pagina dello studio non consente annunci in questo momento. Deve essere verificata e in linea.",
+			"LOCUM_NOT_ELIGIBLE": "La pagina di questa persona non è più verificata o in linea: il contatto non può essere accettato.",
+			"UNKNOWN_SITE": "Questo luogo non è più tra i luoghi visibili del professionista. Ne scelga un altro.",
+			"STALE_REVISION": "L’annuncio è cambiato da quando l’ha aperto. Lo rilegga, poi riprovi.",
+			"TRANSITION_REFUSED": "Non è possibile nello stato attuale. La pagina ora lo mostra com’è.",
+			"KIND_LOCKED": "Un annuncio pubblicato mantiene il suo tipo. Lo ritiri e ne pubblichi un altro.",
+			"PAST_START": "L’inizio è già passato. Ne scelga uno successivo.",
+			"TEXT_NAMES_YOU": "Il suo nome, o una parte, compare nella descrizione o nel software, mentre alcuni lettori dell’annuncio non vedono chi lo pubblica. Lo tolga, o cambi ciò che ciascuno vede.",
+			"TEXT_HAS_CONTACT": "La descrizione o il software contiene un indirizzo e-mail, un link o un numero di telefono, mentre alcuni lettori dell’annuncio non vedono chi lo pubblica. Lo tolga, o cambi ciò che ciascuno vede.",
+			"TOO_MANY_LIVE": "Il suo studio ha già 10 annunci pubblicati. Ne ritiri uno, poi riprovi.",
+			"OPENING_CLOSED": "Questo annuncio non accetta più risposte.",
+			"ALREADY_ANSWERED": "Ha già risposto a questo annuncio.",
+			"ANSWER_CLOSED": "Questa risposta è già stata valutata o ritirata.",
+			"TOO_MANY_REQUESTS": "Ha raggiunto il limite di oggi. Riprovi domani."
+		},
+		"hub": {
+			"metaTitle": "Collaborazioni e successioni",
+			"title": "Collaborazioni e successioni",
+			"lead": "Trovi un collaboratore, un associato, un successore o qualcuno con cui condividere i locali, o risponda a un altro studio. Gratuito, tra professionisti con la pagina verificata.",
+			"notEligible": {
+				"title": "Non disponibile per la sua pagina",
+				"body": "Gli annunci sono aperti a medici, dentisti, ostetriche, infermieri e fisioterapisti in Francia la cui pagina è verificata e in linea.",
+				"action": "Torna al suo spazio"
+			},
+			"publish": "Pubblicare un annuncio",
+			"tabsLabel": "Annunci",
+			"tabs": {
+				"search": "Annunci",
+				"answers": "Le sue risposte",
+				"practice": "Annunci del suo studio"
+			}
+		},
+		"search": {
+			"profession": "Professione",
+			"allProfessions": "Tutte e cinque le professioni",
+			"kind": "Tipo di annuncio",
+			"allKinds": "Tutti i tipi",
+			"by": "Inizio entro il",
+			"town": "Vicino a",
+			"townInvalid": "Scelga un comune dall’elenco.",
+			"townRequired": "Scelga il comune da cui misurare la distanza.",
+			"radius": "Nel raggio di (km)",
+			"radiusInvalid": "Inserisca un numero intero da {min} a {max}.",
+			"sort": "Ordine",
+			"sortDate": "Prima i più recenti",
+			"sortDistance": "Prima i più vicini",
+			"submit": "Cerca",
+			"caption": "Annunci pubblicati",
+			"none": "Nessun annuncio pubblicato corrisponde a questa ricerca.",
+			"shown": "{count, plural, one {# annuncio} many {# annunci} other {# annunci}}",
+			"shownMore": "{count} annunci mostrati, altri più sotto",
+			"orderDate": "In ordine di pubblicazione, prima i più recenti. Nessuno studio può pagare per un posto migliore.",
+			"orderDistance": "In ordine di distanza in linea d’aria dal comune scelto, prima i più vicini. Nessuno studio può pagare per un posto migliore. Se uno studio non indica il suo nome, la distanza è quella del suo comune.",
+			"columns": {
+				"opening": "Annuncio",
+				"available": "Inizio",
+				"published": "Pubblicato il",
+				"distance": "Distanza"
+			},
+			"refusal": {
+				"own_practice": "Il suo studio",
+				"profession": "Altra professione"
+			},
+			"noDistance": "Sconosciuta",
+			"km": "{km} km"
+		},
+		"answers": {
+			"caption": "Le sue risposte",
+			"none": "Non ha ancora risposto a nessun annuncio.",
+			"columns": {
+				"opening": "Annuncio",
+				"answered": "Risposto il",
+				"status": "Stato"
+			}
+		},
+		"practice": {
+			"caption": "Annunci del suo studio",
+			"none": "Il suo studio non ha ancora pubblicato nulla.",
+			"columns": {
+				"opening": "Annuncio",
+				"status": "Stato",
+				"answers": "Risposte"
+			},
+			"until": "Visibile fino al {date}",
+			"public": "Visibile anche senza account",
+			"pending": "{count, plural, =0 {Nessuna in attesa} one {# in attesa} many {# in attesa} other {# in attesa}}"
+		},
+		"newOpening": {
+			"metaTitle": "Pubblicare un annuncio",
+			"title": "Pubblicare un annuncio",
+			"lead": "Dica che cosa cerca il suo studio. Gratuito e senza commissioni.",
+			"back": "Torna agli annunci"
+		},
+		"form": {
+			"what": {
+				"heading": "Che cosa cerca",
+				"practitioner": "{name}, {occupation}",
+				"kind": "Tipo di annuncio",
+				"kindLocked": "Un annuncio pubblicato mantiene il suo tipo.",
+				"site": "Luogo",
+				"siteInvalid": "Scelga il luogo."
+			},
+			"when": {
+				"heading": "Quando",
+				"from": "Inizio",
+				"aMonth": "Da un mese",
+				"aDate": "Da una data",
+				"month": "Mese",
+				"monthRequired": "Scelga un mese.",
+				"date": "Data",
+				"dateRequired": "Scelga una data.",
+				"days": "Giorni a settimana",
+				"daysHint": "Facoltativo. Una mezza giornata conta 0,5.",
+				"daysInvalid": "Inserisca un numero da 0,5 a 7, per mezze giornate."
+			},
+			"cost": {
+				"heading": "Che cosa chiede il suo studio",
+				"hint": "Facoltativo, al massimo uno dei due. Viene mostrato come indicato dal suo studio: Apercura non lo verifica e non lo commenta.",
+				"monthly": "Importo al mese (€)",
+				"monthlyInvalid": "Inserisca un importo in euro, {max, number} al massimo.",
+				"percent": "Quota degli onorari per lo studio (%)",
+				"percentInvalid": "Inserisca una percentuale da 0 a 100, con due decimali al massimo.",
+				"onlyOne": "Indichi un importo o una quota, non entrambi."
+			},
+			"about": {
+				"heading": "Lo studio",
+				"hint": "Facoltativo. Ciò che aiuta un collega a decidere.",
+				"description": "Descrizione",
+				"descriptionHint": "Il gruppo, le attrezzature, il suo modo di lavorare. Mai dati di pazienti.",
+				"successionHint": "I locali, il gruppo, come potrebbe avvenire il passaggio. Nessun prezzo, e mai dati di pazienti.",
+				"software": "Software usato",
+				"softwareHint": "Solo il nome del software.",
+				"secretariat": "Segreteria",
+				"homeVisits": "Visite a domicilio",
+				"unknown": "Non indicato",
+				"yes": "Sì",
+				"no": "No"
+			},
+			"who": {
+				"heading": "Chi vede questo annuncio",
+				"members": "Medici, dentisti, ostetriche, infermieri e fisioterapisti con la pagina verificata, dopo l’accesso.",
+				"showName": "Mostrare il mio nome, la mia pagina e il mio indirizzo",
+				"showNameHint": "Altrimenti si mostrano solo la sua professione, il suo comune e i dati qui sopra. In un piccolo comune può bastare a riconoscerla.",
+				"public": "Visibile anche a chi non ha un account",
+				"publicHint": "L’annuncio compare allora su una pagina pubblica, mostrata dai motori di ricerca. I suoi pazienti possono leggerlo prima che lei ne abbia parlato con loro.",
+				"publicNoName": "Il suo nome, la sua pagina e il suo indirizzo non vi compaiono: li vedono solo i professionisti connessi."
+			},
+			"textInvalid": "Solo testo semplice, entro la lunghezza consentita.",
+			"publish": "Pubblicare l’annuncio",
+			"draft": "Salvare come bozza",
+			"publishHint": "Visibile per 90 giorni. Una settimana prima della fine le chiediamo se è ancora valido: un clic lo prolunga di altri 90 giorni.",
+			"save": "Salvare le modifiche",
+			"saving": "Salvataggio",
+			"close": "Chiudere senza salvare"
+		},
+		"opening": {
+			"metaTitle": "Annuncio",
+			"practiceLead": "Un annuncio del suo studio.",
+			"readerLead": "Pubblicato da un altro studio.",
+			"stateLabel": "Stato dell’annuncio",
+			"state": {
+				"draft": "Lo vede solo il suo studio.",
+				"published": "Visibile fino al {date}, salvo che lei confermi che è ancora valido.",
+				"expired": "Non è più visibile: nessuno lo conferma da 90 giorni. Lo confermi per mostrarlo di nuovo.",
+				"filled": "Ha trovato qualcuno. L’annuncio è chiuso.",
+				"withdrawn": "L’annuncio è chiuso."
+			},
+			"readers": {
+				"members": "Visibile solo ai professionisti connessi con la pagina verificata.",
+				"public": "Visibile anche a chi non ha un account, pazienti compresi.",
+				"page": "Vedere la pagina pubblica",
+				"anonymous": "Il suo nome, la sua pagina e il suo indirizzo non sono mostrati."
+			},
+			"pageNotEligible": "La pagina del suo studio non consente annunci in questo momento: questo non è visibile e non può essere modificato.",
+			"savedNotPublished": "La bozza è salvata, ma non è stato possibile pubblicarla. La controlli, poi la pubblichi di nuovo.",
+			"saved": "Le modifiche sono salvate.",
+			"publish": "Pubblicare l’annuncio",
+			"publishing": "Pubblicazione",
+			"published": "L’annuncio è pubblicato.",
+			"confirm": "È ancora valido",
+			"confirming": "Conferma",
+			"confirmed": "Confermato: l’annuncio è visibile per altri 90 giorni.",
+			"edit": "Modificare",
+			"fill": {
+				"action": "Segnare come assegnato",
+				"title": "Segnare questo annuncio come assegnato?",
+				"done": "L’annuncio è segnato come assegnato."
+			},
+			"withdraw": {
+				"action": "Ritirare l’annuncio",
+				"title": "Ritirare questo annuncio?",
+				"done": "L’annuncio è ritirato."
+			},
+			"endBody": "Non è più visibile e le risposte in attesa vengono chiuse: le persone interessate sono avvisate. Non si può annullare. I contatti che ha accettato restano su questa pagina per 30 giorni."
+		},
+		"facts": {
+			"heading": "L’annuncio",
+			"withheld": "Questo studio ha scelto di non indicare il suo nome. Può rispondergli: se accetta il contatto, ciascuno vede l’indirizzo e-mail dell’altro.",
+			"missing": "Non indicato: {labels}.",
+			"practitioner": "Professionista",
+			"occupation": "Professione",
+			"place": "Luogo",
+			"available": "Inizio",
+			"days": "Giorni",
+			"cost": "Richiesta",
+			"costNote": "Come indicato dallo studio. Apercura non lo verifica.",
+			"software": "Software",
+			"secretariat": "Segreteria",
+			"homeVisits": "Visite a domicilio",
+			"yes": "Sì",
+			"no": "No"
+		},
+		"received": {
+			"heading": "Risposte",
+			"none": "Ancora nessuna risposta.",
+			"email": "E-mail:",
+			"accept": "Accettare il contatto",
+			"acceptLabel": "Accettare il contatto con {name}",
+			"decline": "Rifiutare",
+			"declineLabel": "Rifiutare {name}",
+			"accepted": "Lei e {name} vedete ora l’indirizzo e-mail l’uno dell’altro.",
+			"declined": "La risposta di {name} è rifiutata.",
+			"assistantNote": "Il titolare o un professionista dello studio accetta un contatto.",
+			"acceptDialog": {
+				"title": "Accettare il contatto con {name}?",
+				"body": "Ciascuno vede l’indirizzo e-mail dell’altro. Non impegna nessuno, e l’annuncio resta aperto.",
+				"confirm": "Accettare il contatto"
+			},
+			"declineDialog": {
+				"title": "Rifiutare la risposta di {name}?",
+				"body": "La persona viene avvisata, senza motivazione. Non si può annullare.",
+				"confirm": "Rifiutare la risposta"
+			}
+		},
+		"answer": {
+			"heading": "La sua risposta",
+			"message": "Messaggio",
+			"messageHint": "Chi è, che cosa cerca, quando potrebbe iniziare. Mai dati di pazienti.",
+			"messageInvalid": "Scriva un messaggio, in testo semplice.",
+			"shared": "Lo studio riceve il suo nome, la sua pagina pubblica e questo messaggio. Vede il suo indirizzo e-mail solo se accetta il contatto. Può rispondere a un annuncio una sola volta.",
+			"submit": "Inviare la risposta",
+			"sending": "Invio",
+			"sent": "La sua risposta è inviata.",
+			"email": "Scrivere allo studio:",
+			"closed": "Questo annuncio non accetta più risposte.",
+			"refusal": {
+				"own_practice": "Questo annuncio è del suo stesso studio.",
+				"profession": "Questo annuncio è per professionisti della stessa professione."
+			},
+			"state": {
+				"pending": "Lo studio ha ricevuto il suo messaggio.",
+				"accepted": "Lo studio accetta il contatto.",
+				"declined": "Lo studio ha rifiutato la sua risposta.",
+				"withdrawn": "Ha ritirato la sua risposta, e il testo è cancellato.",
+				"closed": "L’annuncio è stato chiuso prima che lo studio le rispondesse."
+			},
+			"withdraw": "Ritirare la risposta",
+			"withdrawing": "Ritiro",
+			"withdrawn": "La sua risposta è ritirata, e il testo è cancellato.",
+			"withdrawDialog": {
+				"title": "Ritirare la sua risposta?",
+				"body": "Il testo viene cancellato, e lo studio non vede più né il suo nome né il suo indirizzo. Non potrà più rispondere a questo annuncio.",
+				"confirm": "Ritirare la risposta"
+			}
+		}
+	},
+	"OpeningRules": {
+		"heading": "Il contratto che segue",
+		"disclaimer": "A titolo informativo, da verificare nei testi ufficiali. Non è una consulenza legale, e Apercura qui non redige alcun contratto.",
+		"sources": {
+			"code": "Code de la santé publique, {articles}",
+			"collaborationLaw": "Legge n. 2005-882 del 2 agosto 2005, articolo 18"
+		},
+		"rules": {
+			"writtenAndSent": "Il contratto è scritto e viene comunicato al consiglio dipartimentale dell’Ordine (Ordre).",
+			"sent": "Il contratto viene comunicato al consiglio dipartimentale dell’Ordine (Ordre).",
+			"collaborationTerms": "A pena di nullità, il contratto di collaborazione è scritto e indica la durata, il compenso, le condizioni di esercizio, compresa la possibilità di seguire pazienti propri, le condizioni di recesso e la sospensione per un congedo parentale."
+		}
+	},
+	"OpeningsPage": {
+		"metaTitle": "Studi da rilevare e collaborazioni · Apercura",
+		"metaDescription": "Studi da rilevare, collaborazioni, associazioni e locali da condividere tra professionisti sanitari in Francia, pubblicati gratis dagli studi.",
+		"title": "Studi da rilevare e collaborazioni",
+		"lead": "Che cosa cercano medici, dentisti, ostetriche, infermieri e fisioterapisti in Francia, quando il loro studio ha scelto di dirlo a tutti.",
+		"order": "Per tipo e per dipartimento, i più recenti per primi. Nessuno paga per comparire qui.",
+		"orderLatest": "Gli ultimi {count, number} annunci, per tipo e per dipartimento, i più recenti per primi. Nessuno paga per comparire qui.",
+		"none": "Al momento qui non è mostrato alcun annuncio.",
+		"kinds": {
+			"collaboration": "Collaborazioni",
+			"assistant": "Assistentati libero-professionali",
+			"association": "Associazioni",
+			"succession": "Studi da rilevare",
+			"premises": "Locali da condividere o affittare"
+		},
+		"department": "{name} ({code})",
+		"noDepartment": "Luogo non precisato",
+		"item": "{occupation}, {town}",
+		"cost": "{cost}, come indicato dallo studio",
+		"software": "Software: {name}",
+		"secretariat": "{answer, select, true {Con segreteria} other {Senza segreteria}}",
+		"homeVisits": "{answer, select, true {Visite a domicilio} other {Nessuna visita a domicilio}}",
+		"answer": {
+			"heading": "Rispondere o pubblicare",
+			"body": "Si risponde e si pubblica da una pagina verificata di una di queste cinque professioni. È gratuito, e l’indirizzo e-mail dello studio è dato solo dopo che ha accettato il contatto.",
+			"claim": "Trovare e rivendicare la sua pagina",
+			"open": "La sua pagina è già verificata: aprire gli annunci"
 		}
 	}
 }

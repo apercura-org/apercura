@@ -221,6 +221,8 @@ const ONE_MARKET: Readonly<Record<string, MarketCountry>> = {
 	"emails.adminLicences.": "FR",
 	"Agenda.week.waitlist.": "FR",
 	"LocumContract.": "FR",
+	"Openings.": "FR",
+	"OpeningsPage.": "FR",
 };
 
 /** Gendered labels may take a `gender` argument the English source does not need. */

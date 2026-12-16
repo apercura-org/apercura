@@ -61,6 +61,15 @@ describe("public page Cache-Control", () => {
 		expect(page("/fr/pharmacie-de-garde-test")).toBe(PUBLIC_PAGE_CACHE_CONTROL);
 	});
 
+	it("keeps the openings everyone may read a minute, never stale", () => {
+		for (const path of [
+			"/fr/remplacement/cabinets-a-reprendre",
+			"/fr-en/locum/practices-to-take-over",
+		]) {
+			expect(page(path), path).toBe(DUTY_PAGE_CACHE_CONTROL);
+		}
+	});
+
 	it("keeps a guide page of on-duty pharmacies as a listing (no rota read there)", () => {
 		for (const path of ["/fr/pharmacie-de-garde/69-rhone/lyon", "/at/apotheken-notdienst"]) {
 			expect(publicPageCacheControl({ method: "GET", pathname: path }, undefined, true), path).toBe(

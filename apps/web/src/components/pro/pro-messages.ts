@@ -43,6 +43,7 @@ export const PRO_MESSAGES = {
 		"Agenda.common",
 		"auth.errors",
 	],
+	openings: ["Openings", "Locum.common", "Locum.errors", "Agenda.common"],
 	locumHandover: ["LocumHandover", "Locum", "Agenda.common"],
 	adminClaim: ["Admin.claim"],
 	adminLicence: ["Admin.licence"],

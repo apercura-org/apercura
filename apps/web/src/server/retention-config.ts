@@ -74,6 +74,17 @@ export const LOCUM_RETENTION: RetentionSetting = {
 };
 
 /**
+ * Openings of a practice (collaborations, associations, successions) and the answers they
+ * received, counted from their end: filled, withdrawn or expired. One year.
+ */
+export const OPENINGS_RETENTION: RetentionSetting = {
+	variable: "OPENINGS_RETENTION_MONTHS",
+	fallback: 12,
+	min: 1,
+	max: 60,
+};
+
+/**
  * Not a retention but read the same way, in minutes: at most one administrators' alert per queue
  * in this interval (`server/admin-alerts.ts`).
  */

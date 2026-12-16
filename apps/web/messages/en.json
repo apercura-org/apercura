@@ -3706,6 +3706,7 @@
 				"agenda": "Agenda",
 				"team": "Team",
 				"locum": "Replacements",
+				"openings": "Collaborations and successions",
 				"menu": "Menu",
 				"stats": "Statistics",
 				"share": "Share",
@@ -7283,7 +7284,7 @@
 			},
 			"locum": {
 				"name": "Locum work",
-				"description": "Locum offers, the answers to them, messages and fee statements."
+				"description": "Locum offers, collaborations and successions, the answers to them, messages and fee statements."
 			}
 		},
 		"kinds": {
@@ -7394,6 +7395,26 @@
 			"locum_contract_council": {
 				"title": "Contract to send to your council",
 				"body": "You have not said that you sent the contract for the replacement starting on {date}."
+			},
+			"opening_answer_received": {
+				"title": "New answer to an opening",
+				"body": "A practitioner answered one of your practice’s openings."
+			},
+			"opening_answer_accepted": {
+				"title": "Contact accepted",
+				"body": "A practice accepts the contact after your answer. Its address is on the opening’s page."
+			},
+			"opening_answer_declined": {
+				"title": "Your answer is declined",
+				"body": "A practice declined your answer to its opening."
+			},
+			"opening_closed": {
+				"title": "An opening you answered is closed",
+				"body": "The practice filled or withdrew it before answering you."
+			},
+			"opening_expiring": {
+				"title": "Does your opening still stand?",
+				"body": "In a week, one of your practice’s openings stops being shown. Confirm it to keep it."
 			},
 			"unknown": {
 				"title": "New notification",
@@ -18827,6 +18848,348 @@
 			"closeBody": "The presentation, the hours, the closures, the contact details and the professionals presented are deleted for good. To manage the page again, you would have to claim it again.",
 			"closeConfirm": "Delete and stop",
 			"cancel": "Cancel"
+		}
+	},
+	"Openings": {
+		"common": {
+			"kind": {
+				"collaboration": "Collaboration",
+				"assistant": "Assistantship",
+				"association": "Association",
+				"succession": "Practice to take over",
+				"premises": "Room to share or rent"
+			},
+			"title": "{kind}: {occupation}, {town}",
+			"titleNoTown": "{kind}: {occupation}",
+			"asap": "As soon as possible",
+			"fromMonth": "From {month}",
+			"fromDay": "From {date}",
+			"daysPerWeek": "{days, plural, one {# day a week} other {# days a week}}",
+			"monthlyFee": "{amount} a month",
+			"feePercent": "{percent} of the fees, paid to the practice",
+			"status": {
+				"draft": "Draft",
+				"published": "Published",
+				"expired": "Expired",
+				"filled": "Filled",
+				"withdrawn": "Withdrawn"
+			},
+			"answerStatus": {
+				"pending": "Awaiting an answer",
+				"accepted": "Contact accepted",
+				"declined": "Declined",
+				"withdrawn": "Withdrawn",
+				"closed": "Opening closed"
+			}
+		},
+		"errors": {
+			"NOT_ELIGIBLE": "Your page does not let you answer at the moment. It must be verified, online and of one of the five professions concerned.",
+			"PRACTICE_NOT_ELIGIBLE": "The practice’s page allows no opening at the moment. It must be verified and online.",
+			"LOCUM_NOT_ELIGIBLE": "This person’s page is no longer verified or online, so the contact cannot be accepted.",
+			"UNKNOWN_SITE": "This place is no longer one of the practitioner’s visible places. Choose another one.",
+			"STALE_REVISION": "The opening has changed since you opened it. Read it again, then try again.",
+			"TRANSITION_REFUSED": "This is not possible in the present state. The page now shows it as it is.",
+			"KIND_LOCKED": "A published opening keeps its kind. Withdraw it and publish another one.",
+			"PAST_START": "The start is already past. Choose a later one.",
+			"TEXT_NAMES_YOU": "Your name, or part of it, appears in the description or the software, while some readers of this opening do not see who published it. Take it out, or change who sees what.",
+			"TEXT_HAS_CONTACT": "The description or the software holds an e-mail address, a link or a phone number, while some readers of this opening do not see who published it. Take it out, or change who sees what.",
+			"TOO_MANY_LIVE": "Your practice already has 10 openings on show. Withdraw one, then try again.",
+			"OPENING_CLOSED": "This opening takes no more answers.",
+			"ALREADY_ANSWERED": "You have already answered this opening.",
+			"ANSWER_CLOSED": "This answer has already been settled or withdrawn.",
+			"TOO_MANY_REQUESTS": "You have reached today’s limit. Try again tomorrow."
+		},
+		"hub": {
+			"metaTitle": "Collaborations and successions",
+			"title": "Collaborations and successions",
+			"lead": "Find a collaborator, a partner, a successor or someone to share your premises with, or answer another practice. Free, between practitioners with a verified page.",
+			"notEligible": {
+				"title": "Not available for your page",
+				"body": "Openings are for doctors, dentists, midwives, nurses and physiotherapists in France whose page is verified and online.",
+				"action": "Back to your space"
+			},
+			"publish": "Publish an opening",
+			"tabsLabel": "Openings",
+			"tabs": {
+				"search": "Openings",
+				"answers": "Your answers",
+				"practice": "Your practice’s openings"
+			}
+		},
+		"search": {
+			"profession": "Profession",
+			"allProfessions": "All five professions",
+			"kind": "Kind",
+			"allKinds": "All kinds",
+			"by": "Starting by",
+			"town": "Around",
+			"townInvalid": "Choose a town from the list.",
+			"townRequired": "Choose the town to measure the distance from.",
+			"radius": "Within (km)",
+			"radiusInvalid": "Enter a whole number from {min} to {max}.",
+			"sort": "Order",
+			"sortDate": "Latest first",
+			"sortDistance": "Nearest first",
+			"submit": "Search",
+			"caption": "Published openings",
+			"none": "No published opening matches this search.",
+			"shown": "{count, plural, one {# opening} other {# openings}}",
+			"shownMore": "{count} openings shown, more below",
+			"orderDate": "In order of publication, the latest first. No practice can pay for a better place.",
+			"orderDistance": "In order of distance as the crow flies from the town you chose, the nearest first. No practice can pay for a better place. Where a practice does not give its name, the distance is the town’s.",
+			"columns": {
+				"opening": "Opening",
+				"available": "Start",
+				"published": "Published",
+				"distance": "Distance"
+			},
+			"refusal": {
+				"own_practice": "Your practice",
+				"profession": "Another profession"
+			},
+			"noDistance": "Unknown",
+			"km": "{km} km"
+		},
+		"answers": {
+			"caption": "Your answers",
+			"none": "You have not answered any opening yet.",
+			"columns": {
+				"opening": "Opening",
+				"answered": "Answered on",
+				"status": "Status"
+			}
+		},
+		"practice": {
+			"caption": "Your practice’s openings",
+			"none": "Your practice has published nothing yet.",
+			"columns": {
+				"opening": "Opening",
+				"status": "Status",
+				"answers": "Answers"
+			},
+			"until": "Shown until {date}",
+			"public": "Also visible without an account",
+			"pending": "{count, plural, =0 {None waiting} one {# to read} other {# to read}}"
+		},
+		"newOpening": {
+			"metaTitle": "Publish an opening",
+			"title": "Publish an opening",
+			"lead": "Say what your practice is looking for. Free, with no commission.",
+			"back": "Back to openings"
+		},
+		"form": {
+			"what": {
+				"heading": "What you are looking for",
+				"practitioner": "{name}, {occupation}",
+				"kind": "Kind of opening",
+				"kindLocked": "A published opening keeps its kind.",
+				"site": "Place",
+				"siteInvalid": "Choose the place."
+			},
+			"when": {
+				"heading": "When",
+				"from": "Start",
+				"aMonth": "From a month",
+				"aDate": "From a date",
+				"month": "Month",
+				"monthRequired": "Choose a month.",
+				"date": "Date",
+				"dateRequired": "Choose a date.",
+				"days": "Days a week",
+				"daysHint": "Optional. Half days count as 0.5.",
+				"daysInvalid": "Enter a number from 0.5 to 7, in halves."
+			},
+			"cost": {
+				"heading": "What your practice asks for",
+				"hint": "Optional, one of the two at most. It is printed as what your practice states: Apercura neither checks it nor comments on it.",
+				"monthly": "Amount a month (€)",
+				"monthlyInvalid": "Enter an amount in euros, {max, number} at most.",
+				"percent": "Share of the fees paid to the practice (%)",
+				"percentInvalid": "Enter a percentage from 0 to 100, with two decimals at most.",
+				"onlyOne": "Give an amount or a share, not both."
+			},
+			"about": {
+				"heading": "The practice",
+				"hint": "Optional. What helps a colleague decide.",
+				"description": "Description",
+				"descriptionHint": "The team, the equipment, how you work. Never any patient’s data.",
+				"successionHint": "The premises, the team, how the handover could go. No price, and never any patient’s data.",
+				"software": "Software used",
+				"softwareHint": "The name of the software only.",
+				"secretariat": "Reception staff",
+				"homeVisits": "Home visits",
+				"unknown": "Not stated",
+				"yes": "Yes",
+				"no": "No"
+			},
+			"who": {
+				"heading": "Who sees this opening",
+				"members": "Doctors, dentists, midwives, nurses and physiotherapists whose page is verified, once signed in.",
+				"showName": "Show my name, my page and my address",
+				"showNameHint": "Otherwise only your profession, your town and the facts above are printed. In a small town, that may be enough to recognise you.",
+				"public": "Also visible to people without an account",
+				"publicHint": "The opening then appears on a public page, which search engines show. Your patients may read it before you have told them.",
+				"publicNoName": "Your name, your page and your address are not printed there: only practitioners who are signed in see them."
+			},
+			"textInvalid": "Plain text only, within the length allowed.",
+			"publish": "Publish the opening",
+			"draft": "Save as a draft",
+			"publishHint": "Shown for 90 days. A week before the end, you are asked whether it still stands: one press keeps it for 90 more days.",
+			"save": "Save the changes",
+			"saving": "Saving",
+			"close": "Close without saving"
+		},
+		"opening": {
+			"metaTitle": "Opening",
+			"practiceLead": "One of your practice’s openings.",
+			"readerLead": "Published by another practice.",
+			"stateLabel": "State of the opening",
+			"state": {
+				"draft": "Only your practice sees it.",
+				"published": "Shown until {date}, unless you confirm that it still stands.",
+				"expired": "It is no longer shown: nobody has confirmed it for 90 days. Confirm it to show it again.",
+				"filled": "You have found someone. The opening is closed.",
+				"withdrawn": "The opening is closed."
+			},
+			"readers": {
+				"members": "Visible to signed-in practitioners with a verified page only.",
+				"public": "Also visible to people without an account, patients included.",
+				"page": "See the public page",
+				"anonymous": "Your name, your page and your address are not printed."
+			},
+			"pageNotEligible": "Your practice’s page allows no opening at the moment: this one is not shown and cannot be changed.",
+			"savedNotPublished": "The draft is saved, but it could not be published. Check it, then publish it again.",
+			"saved": "The changes are saved.",
+			"publish": "Publish the opening",
+			"publishing": "Publishing",
+			"published": "The opening is published.",
+			"confirm": "It still stands",
+			"confirming": "Confirming",
+			"confirmed": "Confirmed: the opening is shown for 90 more days.",
+			"edit": "Edit",
+			"fill": {
+				"action": "Mark as filled",
+				"title": "Mark this opening as filled?",
+				"done": "The opening is marked as filled."
+			},
+			"withdraw": {
+				"action": "Withdraw the opening",
+				"title": "Withdraw this opening?",
+				"done": "The opening is withdrawn."
+			},
+			"endBody": "It is no longer shown, and the answers still waiting are closed: the people concerned are told. This cannot be undone. The contacts you accepted stay on this page for 30 days."
+		},
+		"facts": {
+			"heading": "The opening",
+			"withheld": "This practice chose not to give its name. You can answer it: if it accepts the contact, you see each other’s e-mail address.",
+			"missing": "Not stated: {labels}.",
+			"practitioner": "Practitioner",
+			"occupation": "Profession",
+			"place": "Place",
+			"available": "Start",
+			"days": "Days",
+			"cost": "Asked for",
+			"costNote": "As the practice states it. Apercura does not check it.",
+			"software": "Software",
+			"secretariat": "Reception staff",
+			"homeVisits": "Home visits",
+			"yes": "Yes",
+			"no": "No"
+		},
+		"received": {
+			"heading": "Answers",
+			"none": "No answer yet.",
+			"email": "E-mail:",
+			"accept": "Accept the contact",
+			"acceptLabel": "Accept the contact with {name}",
+			"decline": "Decline",
+			"declineLabel": "Decline {name}",
+			"accepted": "You and {name} now see each other’s e-mail address.",
+			"declined": "The answer from {name} is declined.",
+			"assistantNote": "The owner or a practitioner of the practice accepts a contact.",
+			"acceptDialog": {
+				"title": "Accept the contact with {name}?",
+				"body": "You see each other’s e-mail address. It commits neither of you, and the opening stays open.",
+				"confirm": "Accept the contact"
+			},
+			"declineDialog": {
+				"title": "Decline the answer from {name}?",
+				"body": "The person is told, without a reason. This cannot be undone.",
+				"confirm": "Decline the answer"
+			}
+		},
+		"answer": {
+			"heading": "Your answer",
+			"message": "Message",
+			"messageHint": "Who you are, what you are looking for, when you could start. Never any patient’s data.",
+			"messageInvalid": "Write a message, in plain text.",
+			"shared": "The practice receives your name, your public page and this message. It sees your e-mail address only if it accepts the contact. You can answer an opening once.",
+			"submit": "Send the answer",
+			"sending": "Sending",
+			"sent": "Your answer is sent.",
+			"email": "Write to the practice:",
+			"closed": "This opening takes no more answers.",
+			"refusal": {
+				"own_practice": "This is an opening of your own practice.",
+				"profession": "This opening is for practitioners of the same profession."
+			},
+			"state": {
+				"pending": "The practice has your message.",
+				"accepted": "The practice accepts the contact.",
+				"declined": "The practice declined your answer.",
+				"withdrawn": "You took your answer back, and its text is erased.",
+				"closed": "The opening closed before the practice answered you."
+			},
+			"withdraw": "Take back your answer",
+			"withdrawing": "Taking back",
+			"withdrawn": "Your answer is taken back, and its text is erased.",
+			"withdrawDialog": {
+				"title": "Take back your answer?",
+				"body": "Its text is erased, and the practice no longer sees your name or your address. You cannot answer this opening again.",
+				"confirm": "Take it back"
+			}
+		}
+	},
+	"OpeningRules": {
+		"heading": "The contract that follows",
+		"disclaimer": "For information, to be checked in the official texts. This is not legal advice, and Apercura draws up no contract here.",
+		"sources": {
+			"code": "Code de la santé publique, {articles}",
+			"collaborationLaw": "Law no. 2005-882 of 2 August 2005, article 18"
+		},
+		"rules": {
+			"writtenAndSent": "The contract is in writing, and is sent to the departmental council of the Ordre.",
+			"sent": "The contract is sent to the departmental council of the Ordre.",
+			"collaborationTerms": "Otherwise void, a collaboration contract is in writing and states its duration, the pay, the conditions of practice, including how the collaborator may see patients of their own, how it ends, and how it is suspended for a parental leave."
+		}
+	},
+	"OpeningsPage": {
+		"metaTitle": "Practices to take over and collaborations · Apercura",
+		"metaDescription": "Practices to take over, collaborations, associations and rooms to share between health professionals in France, published free by the practices.",
+		"title": "Practices to take over and collaborations",
+		"lead": "What doctors, dentists, midwives, nurses and physiotherapists in France are looking for, when their practice chose to say so to everyone.",
+		"order": "By kind and by department, the latest published first. Nobody pays to appear here.",
+		"orderLatest": "The {count, number} latest openings, by kind and by department, the latest published first. Nobody pays to appear here.",
+		"none": "No opening is shown here at the moment.",
+		"kinds": {
+			"collaboration": "Collaborations",
+			"assistant": "Assistantships",
+			"association": "Associations",
+			"succession": "Practices to take over",
+			"premises": "Rooms to share or rent"
+		},
+		"department": "{name} ({code})",
+		"noDepartment": "Place not specified",
+		"item": "{occupation}, {town}",
+		"cost": "{cost}, as the practice states it",
+		"software": "Software: {name}",
+		"secretariat": "{answer, select, true {Reception staff} other {No reception staff}}",
+		"homeVisits": "{answer, select, true {Home visits} other {No home visits}}",
+		"answer": {
+			"heading": "Answer or publish",
+			"body": "Openings are answered and published from a verified page of one of these five professions. It is free, and the practice’s e-mail address is given only once it accepts the contact.",
+			"claim": "Find and claim your page",
+			"open": "Your page is already verified: open the openings"
 		}
 	}
 }

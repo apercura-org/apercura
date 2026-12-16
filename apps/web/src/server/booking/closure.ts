@@ -13,6 +13,7 @@ import { and, eq, gt, inArray, sql } from "drizzle-orm";
 import { recordAudit } from "~/server/audit";
 import type { Transaction } from "~/server/db-executor";
 import { closeLocumPractice } from "~/server/locum/lifecycle";
+import { withdrawOpenings } from "~/server/openings/openings";
 import { deleteOrganizationKeys, writeAudit } from "~/server/phi";
 import { revokeOrganizationFeeds } from "./feeds";
 import { practitionerLockKey } from "./locks";
@@ -150,6 +151,7 @@ export async function closeOrganization(
 
 	await closeWaitlist(tx, { organizationId }, nowMs);
 	await closeLocumPractice(tx, { organizationId, nowMs });
+	await withdrawOpenings(tx, organizationId, nowMs);
 	// The practice's web site goes down with it, not with its last email.
 	await tx.delete(practiceSites).where(eq(practiceSites.organizationId, organizationId));
 	await tx.delete(invitation).where(eq(invitation.organizationId, organizationId));

@@ -512,6 +512,13 @@
       "when": 1798061550000,
       "tag": "0072_locum_students",
       "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1798061650000,
+      "tag": "0073_openings",
+      "breakpoints": true
     }
   ]
 }

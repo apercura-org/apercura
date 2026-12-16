@@ -27,6 +27,7 @@ export function TownField({
 	isInvalid,
 	initial,
 	onChange,
+	source = "locum",
 }: {
 	label: string;
 	description?: string;
@@ -34,6 +35,8 @@ export function TownField({
 	isInvalid?: boolean;
 	initial: Town | null;
 	onChange: (choice: { town: Town | null; text: string }) => void;
+	/** The module asked for the towns: either may be switched off without the other. */
+	source?: "locum" | "openings";
 }) {
 	const trpc = useTRPC();
 	const [input, setInput] = useState(initial ? townLabel(initial) : "");
@@ -47,7 +50,9 @@ export function TownField({
 		return () => window.clearTimeout(timer);
 	}, [input, chosen]);
 	const suggestions = useQuery({
-		...trpc.locum.profile.towns.queryOptions({ q: query }),
+		...(source === "openings" ? trpc.openings.towns : trpc.locum.profile.towns).queryOptions({
+			q: query,
+		}),
 		enabled: query.length >= 2,
 		staleTime: 60_000,
 	});

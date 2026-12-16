@@ -25,6 +25,7 @@ import { revokeOrganizationFeeds } from "../booking/feeds";
 import { takeLicenceDocuments } from "../locum/licence-lifecycle";
 import { eraseLocumProfile, exportLocum } from "../locum/lifecycle";
 import { eraseAuthor } from "../locum/message-lifecycle";
+import { exportOpenings } from "../openings/lifecycle";
 import { releasePage } from "../profile/release";
 import type { StorageDriver } from "../storage";
 import { handOverStructure } from "../structures/service";
@@ -229,6 +230,10 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 		userId,
 		ownedOrganizationIds: ownedOrgs.map((item) => item.organizationId),
 	});
+	const openings = await exportOpenings(db, {
+		userId,
+		ownedOrganizationIds: ownedOrgs.map((item) => item.organizationId),
+	});
 	await recordAudit(db, {
 		actor: userId,
 		action: "account.export",
@@ -254,6 +259,7 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 		notificationDevices: devices,
 		ownCalendars,
 		locum,
+		openings,
 	};
 }
 
@@ -335,6 +341,8 @@ export async function deletionPlan(db: Database, userId: string) {
  *   handed to a member keeps its missions, a closed one loses them;
  * - the messages it wrote to the other side of a replacement lose their text and their author,
  *   whichever side it wrote for; the other side still reads its own;
+ * - its answers to openings of other practices are deleted with the account; a closed practice's
+ *   openings are withdrawn;
  * - claims, student licences and their documents are deleted with the account;
  * - the last platform administrator cannot delete their account.
  * The platform audit log keeps the pseudonymous account id, and the access

@@ -852,6 +852,17 @@ deletes nothing: the scheduler goes on deleting what reaches the end of its rete
 generator at `/fr/remplacement/contrat`. The contracts' PDFs go to MinIO, encrypted with
 `ENCRYPTION_KEYS`: back up both. The text is a template to check, approved by no council of the Ordre.
 
+## Collaborations, associations and practices to take over
+
+Set `FEATURE_OPENINGS=true` and recreate the app and the scheduler (`apercura-compose up -d`) to let
+the same five French professions publish what they look for in the long term and answer each other
+([openings.md](./openings.md)). It is off by default and works with or without `FEATURE_LOCUM`. The
+answers are encrypted with `ENCRYPTION_KEYS`: without it, they cannot be sent. The reminder a week
+before an opening expires needs the scheduler, and `FEATURE_NOTIFICATIONS` to reach the practice.
+`OPENINGS_RETENTION_MONTHS` (12 by default) sets how long an opening is kept after its end. Turning
+the feature off hides it at once and deletes nothing: the scheduler goes on deleting what reaches the
+end of its retention.
+
 ## Pages managed by their structure
 
 Set `FEATURE_STRUCTURES=true` and recreate the app: the person in charge of a French health centre

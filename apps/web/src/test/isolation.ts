@@ -23,6 +23,7 @@ export const GLOBAL_MAINTENANCE = [
 	"requestsJob",
 	"pageViewsJob",
 	"locumJob",
+	"openingsJob",
 	"waitlistJob",
 	"calendarSyncJob",
 	"adminAlertsJob",
@@ -43,6 +44,7 @@ export const GLOBAL_MAINTENANCE = [
 	"purgeLicences",
 	// ~/server/sealed-documents.ts: every document past its retention.
 	"purgeDocuments",
+	"runOpeningsJob",
 	"runWaitlist",
 	"sweepWaitlist",
 	"purgeConversations",

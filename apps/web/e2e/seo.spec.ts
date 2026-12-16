@@ -823,6 +823,11 @@ const PAGES: Expected[] = [
 		types: ["WebPage", "BreadcrumbList"],
 	},
 	{
+		path: "/fr/remplacement/cabinets-a-reprendre",
+		robots: "index, follow",
+		types: ["WebPage", "BreadcrumbList"],
+	},
+	{
 		path: "/fr/a-propos",
 		robots: "index, follow",
 		types: ["AboutPage", "BreadcrumbList"],

@@ -72,9 +72,10 @@ describe("the sentences of a notification", () => {
 			if (
 				["calendar_sync_failed", "licence_approved", "licence_refused", "licence_revoked"].includes(
 					kind,
-				)
+				) ||
+				kind.startsWith("opening_")
 			) {
-				// About the account itself: it carries nothing.
+				// About the account itself, or an opening: it carries nothing.
 				const text = notificationText(locale, kind, {});
 				expect(text.title).not.toMatch(/Notifications\.|\{/);
 				expect(text.body).not.toBe(unknown.body);

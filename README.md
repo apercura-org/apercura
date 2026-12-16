@@ -101,7 +101,8 @@ clevercloud/           Clever Cloud hooks and cron jobs (docs/deploy-clever-clou
 
 The database uses three Postgres schemas: `directory` for the public, open-data side, `care`
 for accounts, bookings and anything touching health data, and `locum` for the replacements
-between practitioners, without any patient data ([docs/locum.md](./docs/locum.md)).
+([docs/locum.md](./docs/locum.md)) and the openings ([docs/openings.md](./docs/openings.md))
+between practitioners, without any patient data.
 
 ## Contributing
 

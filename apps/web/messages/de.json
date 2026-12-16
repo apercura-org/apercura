@@ -3708,6 +3708,7 @@
 				"agenda": "Terminkalender",
 				"team": "Team",
 				"locum": "Vertretungen",
+				"openings": "Mitarbeit und Nachfolge",
 				"menu": "Menü",
 				"stats": "Statistiken",
 				"share": "Teilen",
@@ -7285,7 +7286,7 @@
 			},
 			"locum": {
 				"name": "Vertretungen",
-				"description": "Vertretungsangebote, die Antworten darauf, Nachrichten und Honorarabrechnungen."
+				"description": "Vertretungsangebote, Mitarbeit und Nachfolge, die Antworten darauf, Nachrichten und Honorarabrechnungen."
 			}
 		},
 		"kinds": {
@@ -7396,6 +7397,26 @@
 			"locum_contract_council": {
 				"title": "Vertrag an Ihren Rat senden",
 				"body": "Sie haben noch nicht angegeben, den Vertrag für die Vertretung ab dem {date} gesendet zu haben."
+			},
+			"opening_answer_received": {
+				"title": "Neue Antwort auf ein Angebot",
+				"body": "Eine Fachkraft hat auf ein Angebot Ihrer Praxis geantwortet."
+			},
+			"opening_answer_accepted": {
+				"title": "Kontakt angenommen",
+				"body": "Eine Praxis nimmt nach Ihrer Antwort den Kontakt an. Ihre Adresse steht auf der Seite des Angebots."
+			},
+			"opening_answer_declined": {
+				"title": "Ihre Antwort ist abgelehnt",
+				"body": "Eine Praxis hat Ihre Antwort auf ihr Angebot abgelehnt."
+			},
+			"opening_closed": {
+				"title": "Ein Angebot, auf das Sie geantwortet haben, ist geschlossen",
+				"body": "Die Praxis hat es vergeben oder zurückgezogen, bevor sie Ihnen antwortete."
+			},
+			"opening_expiring": {
+				"title": "Gilt Ihr Angebot noch?",
+				"body": "In einer Woche wird ein Angebot Ihrer Praxis nicht mehr angezeigt. Bestätigen Sie es, um es zu behalten."
 			},
 			"unknown": {
 				"title": "Neue Benachrichtigung",
@@ -18831,6 +18852,348 @@
 			"closeBody": "Vorstellung, Öffnungszeiten, Schließungen, Kontaktdaten und vorgestellte Fachkräfte werden endgültig gelöscht. Um die Seite wieder zu verwalten, müssten Sie sie erneut beanspruchen.",
 			"closeConfirm": "Löschen und beenden",
 			"cancel": "Abbrechen"
+		}
+	},
+	"Openings": {
+		"common": {
+			"kind": {
+				"collaboration": "Freie Mitarbeit",
+				"assistant": "Freie Assistenz",
+				"association": "Praxisgemeinschaft",
+				"succession": "Praxisübernahme",
+				"premises": "Raum zum Teilen oder Mieten"
+			},
+			"title": "{kind}: {occupation}, {town}",
+			"titleNoTown": "{kind}: {occupation}",
+			"asap": "So bald wie möglich",
+			"fromMonth": "Ab {month}",
+			"fromDay": "Ab dem {date}",
+			"daysPerWeek": "{days, plural, one {# Tag pro Woche} other {# Tage pro Woche}}",
+			"monthlyFee": "{amount} im Monat",
+			"feePercent": "{percent} der Honorare, an die Praxis",
+			"status": {
+				"draft": "Entwurf",
+				"published": "Veröffentlicht",
+				"expired": "Abgelaufen",
+				"filled": "Vergeben",
+				"withdrawn": "Zurückgezogen"
+			},
+			"answerStatus": {
+				"pending": "Wartet auf Antwort",
+				"accepted": "Kontakt angenommen",
+				"declined": "Abgelehnt",
+				"withdrawn": "Zurückgezogen",
+				"closed": "Angebot geschlossen"
+			}
+		},
+		"errors": {
+			"NOT_ELIGIBLE": "Mit Ihrer Seite können Sie derzeit nicht antworten. Sie muss geprüft und online sein und zu einem der fünf betroffenen Berufe gehören.",
+			"PRACTICE_NOT_ELIGIBLE": "Die Seite der Praxis erlaubt derzeit kein Angebot. Sie muss geprüft und online sein.",
+			"LOCUM_NOT_ELIGIBLE": "Die Seite dieser Person ist nicht mehr geprüft oder online. Der Kontakt kann nicht angenommen werden.",
+			"UNKNOWN_SITE": "Dieser Ort gehört nicht mehr zu den sichtbaren Orten der Fachkraft. Wählen Sie einen anderen.",
+			"STALE_REVISION": "Das Angebot hat sich geändert, seit Sie es geöffnet haben. Lesen Sie es noch einmal und versuchen Sie es erneut.",
+			"TRANSITION_REFUSED": "Das ist im jetzigen Stand nicht möglich. Die Seite zeigt ihn nun so, wie er ist.",
+			"KIND_LOCKED": "Ein veröffentlichtes Angebot behält seine Art. Ziehen Sie es zurück und veröffentlichen Sie ein neues.",
+			"PAST_START": "Der Beginn liegt schon in der Vergangenheit. Wählen Sie einen späteren.",
+			"TEXT_NAMES_YOU": "Ihr Name oder ein Teil davon steht in der Beschreibung oder bei der Software, obwohl manche Leser des Angebots nicht sehen, von wem es stammt. Entfernen Sie ihn, oder ändern Sie, wer was sieht.",
+			"TEXT_HAS_CONTACT": "Die Beschreibung oder die Software enthält eine E-Mail-Adresse, einen Link oder eine Telefonnummer, obwohl manche Leser des Angebots nicht sehen, von wem es stammt. Entfernen Sie sie, oder ändern Sie, wer was sieht.",
+			"TOO_MANY_LIVE": "Ihre Praxis hat bereits 10 veröffentlichte Angebote. Ziehen Sie eines zurück und versuchen Sie es erneut.",
+			"OPENING_CLOSED": "Auf dieses Angebot kann nicht mehr geantwortet werden.",
+			"ALREADY_ANSWERED": "Sie haben auf dieses Angebot bereits geantwortet.",
+			"ANSWER_CLOSED": "Diese Antwort wurde bereits entschieden oder zurückgezogen.",
+			"TOO_MANY_REQUESTS": "Sie haben das heutige Limit erreicht. Versuchen Sie es morgen wieder."
+		},
+		"hub": {
+			"metaTitle": "Mitarbeit und Nachfolge",
+			"title": "Mitarbeit und Nachfolge",
+			"lead": "Finden Sie jemanden für eine Mitarbeit, eine Praxisgemeinschaft, die Nachfolge oder gemeinsame Räume, oder antworten Sie einer anderen Praxis. Kostenlos, zwischen Fachkräften mit geprüfter Seite.",
+			"notEligible": {
+				"title": "Für Ihre Seite nicht verfügbar",
+				"body": "Die Angebote stehen Ärzten, Zahnärzten, Hebammen, Pflegefachkräften und Physiotherapeuten in Frankreich offen, deren Seite geprüft und online ist.",
+				"action": "Zurück zu Ihrem Bereich"
+			},
+			"publish": "Angebot veröffentlichen",
+			"tabsLabel": "Angebote",
+			"tabs": {
+				"search": "Angebote",
+				"answers": "Ihre Antworten",
+				"practice": "Angebote Ihrer Praxis"
+			}
+		},
+		"search": {
+			"profession": "Beruf",
+			"allProfessions": "Alle fünf Berufe",
+			"kind": "Art",
+			"allKinds": "Alle Arten",
+			"by": "Beginn spätestens am",
+			"town": "Umgebung von",
+			"townInvalid": "Wählen Sie einen Ort aus der Liste.",
+			"townRequired": "Wählen Sie den Ort, von dem aus die Entfernung gemessen wird.",
+			"radius": "Im Umkreis von (km)",
+			"radiusInvalid": "Geben Sie eine ganze Zahl von {min} bis {max} ein.",
+			"sort": "Reihenfolge",
+			"sortDate": "Neueste zuerst",
+			"sortDistance": "Nächste zuerst",
+			"submit": "Suchen",
+			"caption": "Veröffentlichte Angebote",
+			"none": "Kein veröffentlichtes Angebot entspricht dieser Suche.",
+			"shown": "{count, plural, one {# Angebot} other {# Angebote}}",
+			"shownMore": "{count} Angebote angezeigt, weitere unten",
+			"orderDate": "Nach Veröffentlichung geordnet, die neuesten zuerst. Keine Praxis kann für einen besseren Platz bezahlen.",
+			"orderDistance": "Nach Luftlinie vom gewählten Ort geordnet, die nächsten zuerst. Keine Praxis kann für einen besseren Platz bezahlen. Nennt eine Praxis ihren Namen nicht, gilt die Entfernung ihres Ortes.",
+			"columns": {
+				"opening": "Angebot",
+				"available": "Beginn",
+				"published": "Veröffentlicht am",
+				"distance": "Entfernung"
+			},
+			"refusal": {
+				"own_practice": "Ihre Praxis",
+				"profession": "Anderer Beruf"
+			},
+			"noDistance": "Unbekannt",
+			"km": "{km} km"
+		},
+		"answers": {
+			"caption": "Ihre Antworten",
+			"none": "Sie haben noch auf kein Angebot geantwortet.",
+			"columns": {
+				"opening": "Angebot",
+				"answered": "Geantwortet am",
+				"status": "Stand"
+			}
+		},
+		"practice": {
+			"caption": "Angebote Ihrer Praxis",
+			"none": "Ihre Praxis hat noch nichts veröffentlicht.",
+			"columns": {
+				"opening": "Angebot",
+				"status": "Stand",
+				"answers": "Antworten"
+			},
+			"until": "Angezeigt bis {date}",
+			"public": "Auch ohne Konto sichtbar",
+			"pending": "{count, plural, =0 {Keine wartet} one {# wartet} other {# warten}}"
+		},
+		"newOpening": {
+			"metaTitle": "Angebot veröffentlichen",
+			"title": "Angebot veröffentlichen",
+			"lead": "Sagen Sie, was Ihre Praxis sucht. Kostenlos und ohne Provision.",
+			"back": "Zurück zu den Angeboten"
+		},
+		"form": {
+			"what": {
+				"heading": "Was Sie suchen",
+				"practitioner": "{name}, {occupation}",
+				"kind": "Art des Angebots",
+				"kindLocked": "Ein veröffentlichtes Angebot behält seine Art.",
+				"site": "Ort",
+				"siteInvalid": "Wählen Sie den Ort."
+			},
+			"when": {
+				"heading": "Wann",
+				"from": "Beginn",
+				"aMonth": "Ab einem Monat",
+				"aDate": "Ab einem Datum",
+				"month": "Monat",
+				"monthRequired": "Wählen Sie einen Monat.",
+				"date": "Datum",
+				"dateRequired": "Wählen Sie ein Datum.",
+				"days": "Tage pro Woche",
+				"daysHint": "Freiwillig. Ein halber Tag zählt als 0,5.",
+				"daysInvalid": "Geben Sie eine Zahl von 0,5 bis 7 in halben Schritten ein."
+			},
+			"cost": {
+				"heading": "Was Ihre Praxis verlangt",
+				"hint": "Freiwillig, höchstens eines von beiden. Es wird als Angabe Ihrer Praxis gezeigt: Apercura prüft und kommentiert es nicht.",
+				"monthly": "Betrag im Monat (€)",
+				"monthlyInvalid": "Geben Sie einen Betrag in Euro ein, höchstens {max, number}.",
+				"percent": "Anteil der Honorare für die Praxis (%)",
+				"percentInvalid": "Geben Sie einen Prozentsatz von 0 bis 100 mit höchstens zwei Nachkommastellen ein.",
+				"onlyOne": "Geben Sie einen Betrag oder einen Anteil an, nicht beides."
+			},
+			"about": {
+				"heading": "Die Praxis",
+				"hint": "Freiwillig. Was bei der Entscheidung hilft.",
+				"description": "Beschreibung",
+				"descriptionHint": "Das Team, die Ausstattung, Ihre Arbeitsweise. Nie Daten von Patienten.",
+				"successionHint": "Die Räume, das Team, wie die Übergabe laufen könnte. Kein Preis, und nie Daten von Patienten.",
+				"software": "Verwendete Software",
+				"softwareHint": "Nur der Name der Software.",
+				"secretariat": "Sekretariat",
+				"homeVisits": "Hausbesuche",
+				"unknown": "Keine Angabe",
+				"yes": "Ja",
+				"no": "Nein"
+			},
+			"who": {
+				"heading": "Wer dieses Angebot sieht",
+				"members": "Angemeldete Ärzte, Zahnärzte, Hebammen, Pflegefachkräfte und Physiotherapeuten mit geprüfter Seite.",
+				"showName": "Meinen Namen, meine Seite und meine Adresse zeigen",
+				"showNameHint": "Sonst werden nur Ihr Beruf, Ihr Ort und die Angaben oben gezeigt. In einem kleinen Ort kann das genügen, um Sie zu erkennen.",
+				"public": "Auch für Personen ohne Konto sichtbar",
+				"publicHint": "Das Angebot erscheint dann auf einer öffentlichen Seite, die Suchmaschinen zeigen. Ihre Patienten können es lesen, bevor Sie es ihnen gesagt haben.",
+				"publicNoName": "Ihr Name, Ihre Seite und Ihre Adresse stehen dort nicht: Nur angemeldete Fachkräfte sehen sie."
+			},
+			"textInvalid": "Nur einfacher Text in der erlaubten Länge.",
+			"publish": "Angebot veröffentlichen",
+			"draft": "Als Entwurf speichern",
+			"publishHint": "90 Tage lang angezeigt. Eine Woche vor dem Ende fragen wir, ob es noch gilt: Ein Klick verlängert es um 90 Tage.",
+			"save": "Änderungen speichern",
+			"saving": "Wird gespeichert",
+			"close": "Ohne Speichern schließen"
+		},
+		"opening": {
+			"metaTitle": "Angebot",
+			"practiceLead": "Ein Angebot Ihrer Praxis.",
+			"readerLead": "Von einer anderen Praxis veröffentlicht.",
+			"stateLabel": "Stand des Angebots",
+			"state": {
+				"draft": "Nur Ihre Praxis sieht es.",
+				"published": "Angezeigt bis {date}, außer Sie bestätigen, dass es noch gilt.",
+				"expired": "Es wird nicht mehr angezeigt: Seit 90 Tagen hat es niemand bestätigt. Bestätigen Sie es, um es wieder anzuzeigen.",
+				"filled": "Sie haben jemanden gefunden. Das Angebot ist geschlossen.",
+				"withdrawn": "Das Angebot ist geschlossen."
+			},
+			"readers": {
+				"members": "Nur für angemeldete Fachkräfte mit geprüfter Seite sichtbar.",
+				"public": "Auch für Personen ohne Konto sichtbar, Patienten eingeschlossen.",
+				"page": "Öffentliche Seite ansehen",
+				"anonymous": "Ihr Name, Ihre Seite und Ihre Adresse werden nicht gezeigt."
+			},
+			"pageNotEligible": "Die Seite Ihrer Praxis erlaubt derzeit kein Angebot: Dieses wird nicht angezeigt und kann nicht geändert werden.",
+			"savedNotPublished": "Der Entwurf ist gespeichert, konnte aber nicht veröffentlicht werden. Prüfen Sie ihn und veröffentlichen Sie ihn erneut.",
+			"saved": "Die Änderungen sind gespeichert.",
+			"publish": "Angebot veröffentlichen",
+			"publishing": "Wird veröffentlicht",
+			"published": "Das Angebot ist veröffentlicht.",
+			"confirm": "Gilt noch",
+			"confirming": "Wird bestätigt",
+			"confirmed": "Bestätigt: Das Angebot wird weitere 90 Tage angezeigt.",
+			"edit": "Bearbeiten",
+			"fill": {
+				"action": "Als vergeben markieren",
+				"title": "Dieses Angebot als vergeben markieren?",
+				"done": "Das Angebot ist als vergeben markiert."
+			},
+			"withdraw": {
+				"action": "Angebot zurückziehen",
+				"title": "Dieses Angebot zurückziehen?",
+				"done": "Das Angebot ist zurückgezogen."
+			},
+			"endBody": "Es wird nicht mehr angezeigt, und wartende Antworten werden geschlossen: Die Betroffenen werden informiert. Das lässt sich nicht rückgängig machen. Angenommene Kontakte bleiben 30 Tage auf dieser Seite."
+		},
+		"facts": {
+			"heading": "Das Angebot",
+			"withheld": "Diese Praxis nennt ihren Namen nicht. Sie können ihr antworten: Nimmt sie den Kontakt an, sehen beide die E-Mail-Adresse der anderen Seite.",
+			"missing": "Keine Angabe: {labels}.",
+			"practitioner": "Fachkraft",
+			"occupation": "Beruf",
+			"place": "Ort",
+			"available": "Beginn",
+			"days": "Tage",
+			"cost": "Verlangt",
+			"costNote": "Angabe der Praxis. Apercura prüft sie nicht.",
+			"software": "Software",
+			"secretariat": "Sekretariat",
+			"homeVisits": "Hausbesuche",
+			"yes": "Ja",
+			"no": "Nein"
+		},
+		"received": {
+			"heading": "Antworten",
+			"none": "Noch keine Antwort.",
+			"email": "E-Mail:",
+			"accept": "Kontakt annehmen",
+			"acceptLabel": "Kontakt mit {name} annehmen",
+			"decline": "Ablehnen",
+			"declineLabel": "{name} ablehnen",
+			"accepted": "Sie und {name} sehen nun gegenseitig Ihre E-Mail-Adressen.",
+			"declined": "Die Antwort von {name} ist abgelehnt.",
+			"assistantNote": "Die Inhaberin, der Inhaber oder eine Fachkraft der Praxis nimmt einen Kontakt an.",
+			"acceptDialog": {
+				"title": "Kontakt mit {name} annehmen?",
+				"body": "Beide sehen die E-Mail-Adresse der anderen Seite. Das verpflichtet niemanden, und das Angebot bleibt offen.",
+				"confirm": "Kontakt annehmen"
+			},
+			"declineDialog": {
+				"title": "Antwort von {name} ablehnen?",
+				"body": "Die Person wird ohne Begründung informiert. Das lässt sich nicht rückgängig machen.",
+				"confirm": "Antwort ablehnen"
+			}
+		},
+		"answer": {
+			"heading": "Ihre Antwort",
+			"message": "Nachricht",
+			"messageHint": "Wer Sie sind, was Sie suchen, wann Sie beginnen könnten. Nie Daten von Patienten.",
+			"messageInvalid": "Schreiben Sie eine Nachricht in einfachem Text.",
+			"shared": "Die Praxis erhält Ihren Namen, Ihre öffentliche Seite und diese Nachricht. Ihre E-Mail-Adresse sieht sie nur, wenn sie den Kontakt annimmt. Sie können auf ein Angebot nur einmal antworten.",
+			"submit": "Antwort senden",
+			"sending": "Wird gesendet",
+			"sent": "Ihre Antwort ist gesendet.",
+			"email": "An die Praxis schreiben:",
+			"closed": "Auf dieses Angebot kann nicht mehr geantwortet werden.",
+			"refusal": {
+				"own_practice": "Das ist ein Angebot Ihrer eigenen Praxis.",
+				"profession": "Dieses Angebot richtet sich an Fachkräfte desselben Berufs."
+			},
+			"state": {
+				"pending": "Die Praxis hat Ihre Nachricht.",
+				"accepted": "Die Praxis nimmt den Kontakt an.",
+				"declined": "Die Praxis hat Ihre Antwort abgelehnt.",
+				"withdrawn": "Sie haben Ihre Antwort zurückgezogen, und ihr Text ist gelöscht.",
+				"closed": "Das Angebot wurde geschlossen, bevor die Praxis Ihnen antwortete."
+			},
+			"withdraw": "Antwort zurückziehen",
+			"withdrawing": "Wird zurückgezogen",
+			"withdrawn": "Ihre Antwort ist zurückgezogen, und ihr Text ist gelöscht.",
+			"withdrawDialog": {
+				"title": "Antwort zurückziehen?",
+				"body": "Ihr Text wird gelöscht, und die Praxis sieht weder Ihren Namen noch Ihre Adresse. Auf dieses Angebot können Sie nicht erneut antworten.",
+				"confirm": "Zurückziehen"
+			}
+		}
+	},
+	"OpeningRules": {
+		"heading": "Der anschließende Vertrag",
+		"disclaimer": "Zur Information, in den amtlichen Texten zu prüfen. Das ist keine Rechtsberatung, und Apercura erstellt hier keinen Vertrag.",
+		"sources": {
+			"code": "Code de la santé publique, {articles}",
+			"collaborationLaw": "Gesetz Nr. 2005-882 vom 2. August 2005, Artikel 18"
+		},
+		"rules": {
+			"writtenAndSent": "Der Vertrag wird schriftlich geschlossen und dem Departementsrat der Kammer (Ordre) übermittelt.",
+			"sent": "Der Vertrag wird dem Departementsrat der Kammer (Ordre) übermittelt.",
+			"collaborationTerms": "Der Vertrag über die freie Mitarbeit ist sonst nichtig: Er wird schriftlich geschlossen und regelt die Dauer, die Vergütung, die Bedingungen der Tätigkeit, darunter die Betreuung eigener Patienten, die Beendigung und das Ruhen während einer Elternzeit."
+		}
+	},
+	"OpeningsPage": {
+		"metaTitle": "Praxisübernahmen und freie Mitarbeit · Apercura",
+		"metaDescription": "Praxisübernahmen, freie Mitarbeit, Praxisgemeinschaften und gemeinsame Räume in Frankreich, von den Praxen selbst kostenlos veröffentlicht.",
+		"title": "Praxisübernahmen und freie Mitarbeit",
+		"lead": "Was Ärzte, Zahnärzte, Hebammen, Pflegefachkräfte und Physiotherapeuten in Frankreich suchen, wenn ihre Praxis es allen mitteilen wollte.",
+		"order": "Nach Art und Departement, die neuesten zuerst. Niemand bezahlt, um hier zu erscheinen.",
+		"orderLatest": "Die {count, number} neuesten Angebote, nach Art und Departement, die neuesten zuerst. Niemand bezahlt, um hier zu erscheinen.",
+		"none": "Derzeit wird hier kein Angebot angezeigt.",
+		"kinds": {
+			"collaboration": "Freie Mitarbeit",
+			"assistant": "Freie Assistenz",
+			"association": "Praxisgemeinschaften",
+			"succession": "Praxisübernahmen",
+			"premises": "Räume zum Teilen oder Mieten"
+		},
+		"department": "{name} ({code})",
+		"noDepartment": "Ort nicht angegeben",
+		"item": "{occupation}, {town}",
+		"cost": "{cost}, nach Angabe der Praxis",
+		"software": "Software: {name}",
+		"secretariat": "{answer, select, true {Mit Empfang} other {Ohne Empfang}}",
+		"homeVisits": "{answer, select, true {Hausbesuche} other {Keine Hausbesuche}}",
+		"answer": {
+			"heading": "Antworten oder veröffentlichen",
+			"body": "Geantwortet und veröffentlicht wird von einer geprüften Seite eines dieser fünf Berufe aus. Das ist kostenlos, und die E-Mail-Adresse der Praxis wird erst mitgeteilt, wenn sie den Kontakt annimmt.",
+			"claim": "Ihre Seite finden und übernehmen",
+			"open": "Ihre Seite ist bereits geprüft: Angebote öffnen"
 		}
 	}
 }

@@ -3,11 +3,13 @@ import { FRANCE_SEGMENT } from "~/i18n/locales";
 import { editorialPaths } from "~/lib/editorial/catalog";
 import { guidePaths } from "~/lib/guides/catalog";
 import { CONTRACT_GENERATOR_PATH } from "~/lib/locum-contract-path";
+import { OPENINGS_PAGE_PATH } from "~/lib/openings-page-path";
 import { sitemapAlternates } from "~/lib/seo";
 import { siteOrigin } from "~/lib/site-url";
 import { MARKET_STATIC_PATHS, marketPagePath, urlSetXml, xmlResponse } from "~/lib/sitemap-xml";
 import { hasDatabaseUrl } from "~/server/db";
 import { contractsEnabled } from "~/server/locum/config";
+import { openingsEnabled } from "~/server/openings/config";
 import {
 	getSitemapEntries,
 	SITEMAP_KINDS,
@@ -43,6 +45,7 @@ export async function GET(
 		const paths = [
 			...MARKET_STATIC_PATHS[segment],
 			...(segment === FRANCE_SEGMENT && contractsEnabled() ? [CONTRACT_GENERATOR_PATH] : []),
+			...(segment === FRANCE_SEGMENT && openingsEnabled() ? [OPENINGS_PAGE_PATH] : []),
 		];
 		const articles = new Map<string, string>();
 		for (const entry of [

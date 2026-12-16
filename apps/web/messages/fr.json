@@ -3706,6 +3706,7 @@
 				"agenda": "Agenda",
 				"team": "Équipe",
 				"locum": "Remplacements",
+				"openings": "Collaborations et successions",
 				"menu": "Menu",
 				"stats": "Statistiques",
 				"share": "Partager",
@@ -7283,7 +7284,7 @@
 			},
 			"locum": {
 				"name": "Remplacements",
-				"description": "Les offres de remplacement, leurs réponses, les messages et les relevés de rétrocession."
+				"description": "Les offres de remplacement, les collaborations et successions, leurs réponses, les messages et les relevés de rétrocession."
 			}
 		},
 		"kinds": {
@@ -7394,6 +7395,26 @@
 			"locum_contract_council": {
 				"title": "Contrat à envoyer à votre conseil de l’Ordre",
 				"body": "Vous n’avez pas indiqué avoir envoyé le contrat du remplacement qui commence le {date}."
+			},
+			"opening_answer_received": {
+				"title": "Nouvelle réponse à une annonce",
+				"body": "Un praticien répond à une annonce de votre cabinet."
+			},
+			"opening_answer_accepted": {
+				"title": "Contact accepté",
+				"body": "Un cabinet accepte le contact après votre réponse. Son adresse est sur la page de l’annonce."
+			},
+			"opening_answer_declined": {
+				"title": "Votre réponse est déclinée",
+				"body": "Un cabinet a décliné votre réponse à son annonce."
+			},
+			"opening_closed": {
+				"title": "Une annonce à laquelle vous avez répondu est close",
+				"body": "Le cabinet l’a pourvue ou retirée avant de vous répondre."
+			},
+			"opening_expiring": {
+				"title": "Votre annonce est-elle toujours d’actualité ?",
+				"body": "Dans une semaine, une annonce de votre cabinet ne sera plus affichée. Confirmez-la pour la garder."
 			},
 			"unknown": {
 				"title": "Nouvelle notification",
@@ -18829,6 +18850,348 @@
 			"closeBody": "La présentation, les horaires, les fermetures, les coordonnées et les professionnels présentés sont supprimés définitivement. Pour gérer de nouveau la page, il faudra la revendiquer à nouveau.",
 			"closeConfirm": "Supprimer et arrêter",
 			"cancel": "Annuler"
+		}
+	},
+	"Openings": {
+		"common": {
+			"kind": {
+				"collaboration": "Collaboration libérale",
+				"assistant": "Assistanat libéral",
+				"association": "Association",
+				"succession": "Cabinet à reprendre",
+				"premises": "Local à partager ou à louer"
+			},
+			"title": "{kind} : {occupation}, {town}",
+			"titleNoTown": "{kind} : {occupation}",
+			"asap": "Dès que possible",
+			"fromMonth": "À partir de {month}",
+			"fromDay": "À partir du {date}",
+			"daysPerWeek": "{days, plural, one {# jour par semaine} many {# jours par semaine} other {# jours par semaine}}",
+			"monthlyFee": "{amount} par mois",
+			"feePercent": "{percent} des honoraires, versés au cabinet",
+			"status": {
+				"draft": "Brouillon",
+				"published": "Publiée",
+				"expired": "Expirée",
+				"filled": "Pourvue",
+				"withdrawn": "Retirée"
+			},
+			"answerStatus": {
+				"pending": "En attente de réponse",
+				"accepted": "Contact accepté",
+				"declined": "Déclinée",
+				"withdrawn": "Retirée",
+				"closed": "Annonce close"
+			}
+		},
+		"errors": {
+			"NOT_ELIGIBLE": "Votre page ne vous permet pas de répondre en ce moment. Elle doit être vérifiée, en ligne et relever de l’une des cinq professions concernées.",
+			"PRACTICE_NOT_ELIGIBLE": "La page du cabinet ne permet pas d’annonce en ce moment. Elle doit être vérifiée et en ligne.",
+			"LOCUM_NOT_ELIGIBLE": "La page de cette personne n’est plus vérifiée ou en ligne : le contact ne peut pas être accepté.",
+			"UNKNOWN_SITE": "Ce lieu ne fait plus partie des lieux visibles du praticien. Choisissez-en un autre.",
+			"STALE_REVISION": "L’annonce a changé depuis que vous l’avez ouverte. Relisez-la, puis réessayez.",
+			"TRANSITION_REFUSED": "Ce n’est pas possible dans l’état actuel. La page l’affiche maintenant tel qu’il est.",
+			"KIND_LOCKED": "Une annonce publiée garde son type. Retirez-la, puis publiez-en une autre.",
+			"PAST_START": "La date de début est déjà passée. Choisissez-en une plus tard.",
+			"TEXT_NAMES_YOU": "Votre nom, ou une partie, figure dans la description ou le logiciel, alors que certains lecteurs de l’annonce ne voient pas qui la publie. Retirez-le, ou changez ce que chacun voit.",
+			"TEXT_HAS_CONTACT": "La description ou le logiciel contient une adresse e-mail, un lien ou un numéro de téléphone, alors que certains lecteurs de l’annonce ne voient pas qui la publie. Retirez-le, ou changez ce que chacun voit.",
+			"TOO_MANY_LIVE": "Votre cabinet a déjà 10 annonces publiées. Retirez-en une, puis réessayez.",
+			"OPENING_CLOSED": "Cette annonce ne reçoit plus de réponse.",
+			"ALREADY_ANSWERED": "Vous avez déjà répondu à cette annonce.",
+			"ANSWER_CLOSED": "Cette réponse a déjà été traitée ou retirée.",
+			"TOO_MANY_REQUESTS": "Vous avez atteint la limite du jour. Réessayez demain."
+		},
+		"hub": {
+			"metaTitle": "Collaborations et successions",
+			"title": "Collaborations et successions",
+			"lead": "Trouvez un collaborateur, un associé, un successeur ou quelqu’un avec qui partager vos locaux, ou répondez à un autre cabinet. Gratuit, entre praticiens dont la page est vérifiée.",
+			"notEligible": {
+				"title": "Pas disponible pour votre page",
+				"body": "Les annonces sont ouvertes aux médecins, chirurgiens-dentistes, sages-femmes, infirmiers et masseurs-kinésithérapeutes de France dont la page est vérifiée et en ligne.",
+				"action": "Retour à votre espace"
+			},
+			"publish": "Publier une annonce",
+			"tabsLabel": "Annonces",
+			"tabs": {
+				"search": "Annonces",
+				"answers": "Vos réponses",
+				"practice": "Annonces de votre cabinet"
+			}
+		},
+		"search": {
+			"profession": "Profession",
+			"allProfessions": "Les cinq professions",
+			"kind": "Type d’annonce",
+			"allKinds": "Tous les types",
+			"by": "Début au plus tard le",
+			"town": "Autour de",
+			"townInvalid": "Choisissez une ville dans la liste.",
+			"townRequired": "Choisissez la ville depuis laquelle mesurer la distance.",
+			"radius": "Dans un rayon de (km)",
+			"radiusInvalid": "Entrez un nombre entier de {min} à {max}.",
+			"sort": "Ordre",
+			"sortDate": "Les plus récentes d’abord",
+			"sortDistance": "Les plus proches d’abord",
+			"submit": "Rechercher",
+			"caption": "Annonces publiées",
+			"none": "Aucune annonce publiée ne correspond à cette recherche.",
+			"shown": "{count, plural, one {# annonce} many {# annonces} other {# annonces}}",
+			"shownMore": "{count} annonces affichées, la suite plus bas",
+			"orderDate": "Dans l’ordre de publication, les plus récentes d’abord. Aucun cabinet ne peut payer pour une meilleure place.",
+			"orderDistance": "Par distance à vol d’oiseau depuis la ville choisie, les plus proches d’abord. Aucun cabinet ne peut payer pour une meilleure place. Quand un cabinet n’indique pas son nom, la distance est celle de sa ville.",
+			"columns": {
+				"opening": "Annonce",
+				"available": "Début",
+				"published": "Publiée le",
+				"distance": "Distance"
+			},
+			"refusal": {
+				"own_practice": "Votre cabinet",
+				"profession": "Autre profession"
+			},
+			"noDistance": "Inconnue",
+			"km": "{km} km"
+		},
+		"answers": {
+			"caption": "Vos réponses",
+			"none": "Vous n’avez encore répondu à aucune annonce.",
+			"columns": {
+				"opening": "Annonce",
+				"answered": "Réponse du",
+				"status": "État"
+			}
+		},
+		"practice": {
+			"caption": "Annonces de votre cabinet",
+			"none": "Votre cabinet n’a encore rien publié.",
+			"columns": {
+				"opening": "Annonce",
+				"status": "État",
+				"answers": "Réponses"
+			},
+			"until": "Affichée jusqu’au {date}",
+			"public": "Visible aussi sans compte",
+			"pending": "{count, plural, =0 {Aucune en attente} one {# en attente} many {# en attente} other {# en attente}}"
+		},
+		"newOpening": {
+			"metaTitle": "Publier une annonce",
+			"title": "Publier une annonce",
+			"lead": "Dites ce que cherche votre cabinet. Gratuit, sans commission.",
+			"back": "Retour aux annonces"
+		},
+		"form": {
+			"what": {
+				"heading": "Ce que vous cherchez",
+				"practitioner": "{name}, {occupation}",
+				"kind": "Type d’annonce",
+				"kindLocked": "Une annonce publiée garde son type.",
+				"site": "Lieu",
+				"siteInvalid": "Choisissez le lieu."
+			},
+			"when": {
+				"heading": "Quand",
+				"from": "Début",
+				"aMonth": "À partir d’un mois",
+				"aDate": "À partir d’une date",
+				"month": "Mois",
+				"monthRequired": "Choisissez un mois.",
+				"date": "Date",
+				"dateRequired": "Choisissez une date.",
+				"days": "Jours par semaine",
+				"daysHint": "Facultatif. Une demi-journée compte pour 0,5.",
+				"daysInvalid": "Entrez un nombre de 0,5 à 7, par demi-journée."
+			},
+			"cost": {
+				"heading": "Ce que demande votre cabinet",
+				"hint": "Facultatif, l’un des deux au plus. C’est affiché comme indiqué par votre cabinet : Apercura ne le vérifie pas et ne le commente pas.",
+				"monthly": "Montant par mois (€)",
+				"monthlyInvalid": "Entrez un montant en euros, {max, number} au plus.",
+				"percent": "Part des honoraires versée au cabinet (%)",
+				"percentInvalid": "Entrez un pourcentage de 0 à 100, avec deux décimales au plus.",
+				"onlyOne": "Indiquez un montant ou une part, pas les deux."
+			},
+			"about": {
+				"heading": "Le cabinet",
+				"hint": "Facultatif. Ce qui aide un confrère à se décider.",
+				"description": "Description",
+				"descriptionHint": "L’équipe, le matériel, votre façon de travailler. Jamais de donnée de patient.",
+				"successionHint": "Les locaux, l’équipe, la façon dont la transmission pourrait se faire. Pas de prix, et jamais de donnée de patient.",
+				"software": "Logiciel utilisé",
+				"softwareHint": "Le nom du logiciel seulement.",
+				"secretariat": "Secrétariat",
+				"homeVisits": "Visites à domicile",
+				"unknown": "Non précisé",
+				"yes": "Oui",
+				"no": "Non"
+			},
+			"who": {
+				"heading": "Qui voit cette annonce",
+				"members": "Les médecins, chirurgiens-dentistes, sages-femmes, infirmiers et masseurs-kinésithérapeutes dont la page est vérifiée, une fois connectés.",
+				"showName": "Afficher mon nom, ma page et mon adresse",
+				"showNameHint": "Sinon, seuls votre profession, votre ville et les informations ci-dessus sont affichés. Dans une petite commune, cela peut suffire à vous reconnaître.",
+				"public": "Visible aussi par les personnes sans compte",
+				"publicHint": "L’annonce figure alors sur une page publique, que les moteurs de recherche affichent. Vos patients peuvent la lire avant que vous leur en ayez parlé.",
+				"publicNoName": "Votre nom, votre page et votre adresse n’y figurent pas : seuls les praticiens connectés les voient."
+			},
+			"textInvalid": "Texte simple seulement, dans la longueur autorisée.",
+			"publish": "Publier l’annonce",
+			"draft": "Enregistrer en brouillon",
+			"publishHint": "Affichée pendant 90 jours. Une semaine avant la fin, nous vous demandons si elle est toujours d’actualité : un appui la prolonge de 90 jours.",
+			"save": "Enregistrer les modifications",
+			"saving": "Enregistrement",
+			"close": "Fermer sans enregistrer"
+		},
+		"opening": {
+			"metaTitle": "Annonce",
+			"practiceLead": "Une annonce de votre cabinet.",
+			"readerLead": "Publiée par un autre cabinet.",
+			"stateLabel": "État de l’annonce",
+			"state": {
+				"draft": "Seul votre cabinet la voit.",
+				"published": "Affichée jusqu’au {date}, sauf si vous confirmez qu’elle est toujours d’actualité.",
+				"expired": "Elle n’est plus affichée : personne ne l’a confirmée depuis 90 jours. Confirmez-la pour l’afficher à nouveau.",
+				"filled": "Vous avez trouvé quelqu’un. L’annonce est close.",
+				"withdrawn": "L’annonce est close."
+			},
+			"readers": {
+				"members": "Visible des seuls praticiens connectés dont la page est vérifiée.",
+				"public": "Visible aussi par les personnes sans compte, patients compris.",
+				"page": "Voir la page publique",
+				"anonymous": "Votre nom, votre page et votre adresse ne sont pas affichés."
+			},
+			"pageNotEligible": "La page de votre cabinet ne permet pas d’annonce en ce moment : celle-ci n’est pas affichée et ne peut pas être modifiée.",
+			"savedNotPublished": "Le brouillon est enregistré, mais il n’a pas pu être publié. Vérifiez-le, puis publiez-le à nouveau.",
+			"saved": "Les modifications sont enregistrées.",
+			"publish": "Publier l’annonce",
+			"publishing": "Publication",
+			"published": "L’annonce est publiée.",
+			"confirm": "Toujours d’actualité",
+			"confirming": "Confirmation",
+			"confirmed": "C’est confirmé : l’annonce est affichée 90 jours de plus.",
+			"edit": "Modifier",
+			"fill": {
+				"action": "Marquer comme pourvue",
+				"title": "Marquer cette annonce comme pourvue ?",
+				"done": "L’annonce est marquée comme pourvue."
+			},
+			"withdraw": {
+				"action": "Retirer l’annonce",
+				"title": "Retirer cette annonce ?",
+				"done": "L’annonce est retirée."
+			},
+			"endBody": "Elle n’est plus affichée, et les réponses en attente sont closes : les personnes concernées sont prévenues. C’est définitif. Les contacts que vous avez acceptés restent sur cette page pendant 30 jours."
+		},
+		"facts": {
+			"heading": "L’annonce",
+			"withheld": "Ce cabinet a choisi de ne pas indiquer son nom. Vous pouvez lui répondre : s’il accepte le contact, chacun voit l’adresse e-mail de l’autre.",
+			"missing": "Non précisé : {labels}.",
+			"practitioner": "Praticien",
+			"occupation": "Profession",
+			"place": "Lieu",
+			"available": "Début",
+			"days": "Jours",
+			"cost": "Demandé",
+			"costNote": "Tel que le cabinet l’indique. Apercura ne le vérifie pas.",
+			"software": "Logiciel",
+			"secretariat": "Secrétariat",
+			"homeVisits": "Visites à domicile",
+			"yes": "Oui",
+			"no": "Non"
+		},
+		"received": {
+			"heading": "Réponses",
+			"none": "Aucune réponse pour le moment.",
+			"email": "E-mail :",
+			"accept": "Accepter le contact",
+			"acceptLabel": "Accepter le contact avec {name}",
+			"decline": "Décliner",
+			"declineLabel": "Décliner {name}",
+			"accepted": "{name} et vous voyez maintenant l’adresse e-mail l’un de l’autre.",
+			"declined": "La réponse de {name} est déclinée.",
+			"assistantNote": "Le titulaire ou un praticien du cabinet accepte un contact.",
+			"acceptDialog": {
+				"title": "Accepter le contact avec {name} ?",
+				"body": "Chacun voit l’adresse e-mail de l’autre. Cela n’engage personne, et l’annonce reste ouverte.",
+				"confirm": "Accepter le contact"
+			},
+			"declineDialog": {
+				"title": "Décliner la réponse de {name} ?",
+				"body": "La personne est prévenue, sans motif. C’est définitif.",
+				"confirm": "Décliner la réponse"
+			}
+		},
+		"answer": {
+			"heading": "Votre réponse",
+			"message": "Message",
+			"messageHint": "Qui vous êtes, ce que vous cherchez, quand vous pourriez commencer. Jamais de donnée de patient.",
+			"messageInvalid": "Écrivez un message, en texte simple.",
+			"shared": "Le cabinet reçoit votre nom, votre page publique et ce message. Il ne voit votre adresse e-mail que s’il accepte le contact. Vous pouvez répondre une seule fois à une annonce.",
+			"submit": "Envoyer la réponse",
+			"sending": "Envoi",
+			"sent": "Votre réponse est envoyée.",
+			"email": "Écrire au cabinet :",
+			"closed": "Cette annonce ne reçoit plus de réponse.",
+			"refusal": {
+				"own_practice": "Cette annonce est celle de votre propre cabinet.",
+				"profession": "Cette annonce s’adresse aux praticiens de la même profession."
+			},
+			"state": {
+				"pending": "Le cabinet a reçu votre message.",
+				"accepted": "Le cabinet accepte le contact.",
+				"declined": "Le cabinet a décliné votre réponse.",
+				"withdrawn": "Vous avez retiré votre réponse, et son texte est effacé.",
+				"closed": "L’annonce a été close avant que le cabinet vous réponde."
+			},
+			"withdraw": "Retirer votre réponse",
+			"withdrawing": "Retrait",
+			"withdrawn": "Votre réponse est retirée, et son texte est effacé.",
+			"withdrawDialog": {
+				"title": "Retirer votre réponse ?",
+				"body": "Son texte est effacé, et le cabinet ne voit plus ni votre nom ni votre adresse. Vous ne pourrez plus répondre à cette annonce.",
+				"confirm": "Retirer la réponse"
+			}
+		}
+	},
+	"OpeningRules": {
+		"heading": "Le contrat qui suit",
+		"disclaimer": "À titre d’information, à vérifier dans les textes officiels. Ce n’est pas un conseil juridique, et Apercura ne rédige aucun contrat ici.",
+		"sources": {
+			"code": "Code de la santé publique, {articles}",
+			"collaborationLaw": "Loi n° 2005-882 du 2 août 2005, article 18"
+		},
+		"rules": {
+			"writtenAndSent": "Le contrat est écrit, et communiqué au conseil départemental de l’Ordre.",
+			"sent": "Le contrat est communiqué au conseil départemental de l’Ordre.",
+			"collaborationTerms": "Sous peine de nullité, le contrat de collaboration est écrit et précise sa durée, la rémunération, les conditions d’exercice, dont celles qui permettent au collaborateur de recevoir sa propre patientèle, les conditions de rupture et les modalités de suspension pour un congé parental."
+		}
+	},
+	"OpeningsPage": {
+		"metaTitle": "Cabinets à reprendre et collaborations · Apercura",
+		"metaDescription": "Cabinets à reprendre, collaborations, associations et locaux à partager entre professionnels de santé en France, publiés gratuitement par les cabinets.",
+		"title": "Cabinets à reprendre et collaborations",
+		"lead": "Ce que cherchent des médecins, chirurgiens-dentistes, sages-femmes, infirmiers et masseurs-kinésithérapeutes en France, quand leur cabinet a choisi de le dire à tous.",
+		"order": "Par type et par département, les plus récentes d’abord. Personne ne paie pour figurer ici.",
+		"orderLatest": "Les {count, number} dernières annonces, par type et par département, les plus récentes d’abord. Personne ne paie pour figurer ici.",
+		"none": "Aucune annonce n’est affichée ici en ce moment.",
+		"kinds": {
+			"collaboration": "Collaborations libérales",
+			"assistant": "Assistanats libéraux",
+			"association": "Associations",
+			"succession": "Cabinets à reprendre",
+			"premises": "Locaux à partager ou à louer"
+		},
+		"department": "{name} ({code})",
+		"noDepartment": "Lieu non précisé",
+		"item": "{occupation}, {town}",
+		"cost": "{cost}, tel que le cabinet l’indique",
+		"software": "Logiciel : {name}",
+		"secretariat": "{answer, select, true {Avec secrétariat} other {Sans secrétariat}}",
+		"homeVisits": "{answer, select, true {Visites à domicile} other {Pas de visite à domicile}}",
+		"answer": {
+			"heading": "Répondre ou publier",
+			"body": "On répond et on publie depuis une page vérifiée de l’une de ces cinq professions. C’est gratuit, et l’adresse e-mail du cabinet n’est donnée qu’une fois le contact accepté.",
+			"claim": "Trouver et revendiquer votre page",
+			"open": "Votre page est déjà vérifiée : ouvrir les annonces"
 		}
 	}
 }

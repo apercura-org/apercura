@@ -160,23 +160,19 @@ export type LocumStanding = LocumIdentity &
 		| { via: "student_licence"; practitionerId: null; slug: null; licence: StudentLicence }
 	);
 
+/** The standing of who holds a page: all that work longer than a replacement asks for. */
+export type PageStanding = Extract<LocumStanding, { via: "claimed_page" }>;
+
 /**
- * The person's standing as a locum on a civil day, or null. Two ways, and the account is never
- * frozen:
- *
- * - they hold the verified claim of an active page that is not withheld, still owned by an
- *   organization where they are owner;
- * - or, without such a page, an administrator approved their student licence and `today` is not
- *   past its last day.
- *
- * With `practitionerId`, only that page counts: an existing profile keeps its page.
+ * The person's standing by their page, or null: the verified claim of an active page that is not
+ * withheld, still owned by an organization where they are owner. With `practitionerId`, only that
+ * page counts.
  */
-export async function locumStanding(
+export async function pageStanding(
 	db: Executor,
 	userId: string,
-	today: LocalDate,
 	practitionerId?: number | null,
-): Promise<LocumStanding | null> {
+): Promise<PageStanding | null> {
 	const [row] = await db.execute<{
 		id: number;
 		name: string;
@@ -196,20 +192,38 @@ export async function locumStanding(
 		order by p.id
 		limit 1
 	`);
-	if (row) {
-		return {
-			via: "claimed_page",
-			practitionerId: row.id,
-			name: row.name,
-			slug: row.slug,
-			professionCode: row.profession_code,
-			listingSlug: row.listing_slug,
-			civilityCode: row.civility_code,
-			organizationIds: row.organization_ids,
-			licence: null,
-		};
-	}
-	return practitionerId ? null : studentStanding(db, userId, today);
+	if (!row) return null;
+	return {
+		via: "claimed_page",
+		practitionerId: row.id,
+		name: row.name,
+		slug: row.slug,
+		professionCode: row.profession_code,
+		listingSlug: row.listing_slug,
+		civilityCode: row.civility_code,
+		organizationIds: row.organization_ids,
+		licence: null,
+	};
+}
+
+/**
+ * The person's standing as a locum on a civil day, or null. Two ways, and the account is never
+ * frozen:
+ *
+ * - their page (`pageStanding`);
+ * - or, without such a page, an administrator approved their student licence and `today` is not
+ *   past its last day.
+ *
+ * With `practitionerId`, only that page counts: an existing profile keeps its page.
+ */
+export async function locumStanding(
+	db: Executor,
+	userId: string,
+	today: LocalDate,
+	practitionerId?: number | null,
+): Promise<LocumStanding | null> {
+	const page = await pageStanding(db, userId, practitionerId);
+	return page ?? (practitionerId ? null : studentStanding(db, userId, today));
 }
 
 async function studentStanding(

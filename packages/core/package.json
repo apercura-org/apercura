@@ -16,6 +16,7 @@
 		"./locum": "./src/locum/index.ts",
 		"./locum/contract": "./src/locum/contract/index.ts",
 		"./new-patients": "./src/new-patients.ts",
+		"./openings": "./src/openings/index.ts",
 		"./practice-site": "./src/practice-site.ts",
 		"./profile": "./src/profile.ts",
 		"./retrocession": "./src/retrocession.ts",

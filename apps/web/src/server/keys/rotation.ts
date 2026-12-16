@@ -4,6 +4,7 @@ import {
 	claimDocuments,
 	locumContracts,
 	locumMessages,
+	locumOpeningAnswers,
 	locumStudentLicences,
 	practitionerContactRequests,
 	removalRequests,
@@ -13,6 +14,7 @@ import { and, asc, eq, gt, isNotNull, isNull } from "drizzle-orm";
 import { resealBytes, resealText } from "../crypto/platform";
 import { resealDocument } from "../locum/contract-store";
 import { resealMessage } from "../locum/message-text";
+import { resealAnswer } from "../openings/answer-text";
 import { rewrapDataKeys } from "../phi";
 import type { StorageDriver } from "../storage";
 
@@ -120,6 +122,20 @@ export async function rotateKeys(
 		const last = rows.at(-1);
 		if (!last) break;
 		after = last.id;
+	}
+
+	for (const row of await db
+		.select({ id: locumOpeningAnswers.id, messageEnc: locumOpeningAnswers.messageEnc })
+		.from(locumOpeningAnswers)
+		.where(isNotNull(locumOpeningAnswers.messageEnc))) {
+		const message = row.messageEnc && resealAnswer(row.messageEnc, row.id);
+		if (!message) continue;
+		// Not if its author took it back meanwhile: the text never comes back.
+		await db
+			.update(locumOpeningAnswers)
+			.set({ messageEnc: message })
+			.where(and(eq(locumOpeningAnswers.id, row.id), isNotNull(locumOpeningAnswers.messageEnc)));
+		texts += 1;
 	}
 
 	let documents: number | null = null;

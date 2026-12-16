@@ -384,6 +384,29 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
     rendering, with the page's cache tags expired when it is withdrawn or the engagement cancelled.
   - _Practical notes_: an obvious code or password is refused on the server; the check is a help
     against carelessness, not a guarantee. Read by the locum while the engagement is confirmed only.
+- **Collaborations, associations, successions (`FEATURE_OPENINGS`, off by default,
+  [openings.md](openings.md))**:
+  - _Scoping_: the same second factor, permission (`locum`) and eligibility as the replacements, read
+    on every call. A draft, an unknown id and somebody else's get the same `NOT_FOUND`; nobody reads
+    who else answered.
+  - _A practice that leaves its name out_: another practitioner is answered neither its name, page,
+    organization, place, address nor postcode, not even as an id. Distances are measured to the centre
+    of the town, so that several searches never narrow the place down. The text is refused when it
+    holds the first or family name, an e-mail address, a link or a phone number, and is checked again
+    on publication. The public page goes further: it names nobody but a succession that asked for it,
+    and checks the text of the other kinds in the same way. None of this is a guarantee: in a small town, the profession and the town may be enough,
+    and the form says so.
+  - _Contact details_: each side reads the other's account e-mail once the practice accepted the
+    contact, until 30 days after the opening ends, and not once the answer is taken back. Accepting
+    needs `locum: engage`, and both pages are checked again.
+  - _Answers_: ciphertexts under the platform key, bound to their row, re-encrypted by `rotate-keys`,
+    never in a notification, a log or an error. Taking one back erases it.
+  - _Notifications_: no name, no town, no kind, no text: what happened, and the page that says the rest.
+  - _Concurrency_: decisions lock the opening, then update the answer only while it is pending; a
+    unique index holds one answer per person; publications are counted under the organization's lock.
+  - _A contested page_: its openings are withdrawn when it goes back to its rightful owner, and the
+    answers given under that name are erased.
+  - _Abuse_: 10 publications a day and 10 openings on show per practice, 30 answers a day per person.
 - **The practitioner's own calendar (`FEATURE_CALENDAR_SYNC`, off by default)**:
   - _Requests to addresses people type (SSRF)_: every request goes through
     `booking/calendar-sync/safe-request.ts`: https with a valid certificate, the name resolved once,
