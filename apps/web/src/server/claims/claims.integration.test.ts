@@ -274,6 +274,47 @@ describe.skipIf(!url)("claims, ownership and objections (database)", async () =>
 		);
 	});
 
+	it("counts and audits every wrong callback code, and the fifth ends the check", async () => {
+		const target = await practitioner({ email: null });
+		const claim = await service.startClaim(db, users.bob, target.rpps);
+		const { code } = await service.issuePhoneCode(db, claim.id, users.bob);
+		const tryCode = (typed: string) =>
+			codeOf(
+				service.verifyPhoneCallback(db, {
+					claimId: claim.id,
+					adminId: users.admin,
+					code: typed,
+					phone: "+33199000999",
+				}),
+			);
+		const check = async () => {
+			const [row] = await db
+				.select({ attempts: claimChecks.attempts, status: claimChecks.status })
+				.from(claimChecks)
+				.where(and(eq(claimChecks.claimId, claim.id), eq(claimChecks.method, "phone_callback")));
+			return row;
+		};
+		const audited = async () => {
+			const [row] = await db.$client<{ n: number }[]>`
+				SELECT count(*)::integer AS n FROM directory.platform_audit_events
+				WHERE subject_id = ${claim.id} AND action = 'claim.phone_callback' AND actor = ${users.admin}
+			`;
+			return row?.n;
+		};
+		const wrong = code === "000000" ? "111111" : "000000";
+		for (let attempt = 1; attempt <= 5; attempt++) {
+			expect(await tryCode(wrong)).toBe("INVALID_CODE");
+			expect(await check()).toEqual({
+				attempts: attempt,
+				status: attempt < 5 ? "pending" : "failed",
+			});
+			expect(await audited()).toBe(attempt);
+		}
+		expect(await tryCode(code)).toBe("TOO_MANY_ATTEMPTS");
+		expect(await check()).toEqual({ attempts: 5, status: "failed" });
+		expect(await audited()).toBe(5);
+	});
+
 	it("verifies with an encrypted document and the registry phone callback, after review", async () => {
 		const target = await practitioner({ email: null });
 		const claim = await service.startClaim(db, users.carol, target.rpps);
