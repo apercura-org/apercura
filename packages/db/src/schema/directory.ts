@@ -289,6 +289,11 @@ export const practitioners = directory.table(
 		index("practitioners_merged_into_idx")
 			.on(table.mergedIntoId)
 			.where(sql`${table.mergedIntoId} IS NOT NULL`),
+		// The few pages withheld while an objection is checked: read at each download of the open
+		// data files.
+		index("practitioners_withheld_idx")
+			.on(table.country, table.idScheme, table.nationalId)
+			.where(sql`${table.withheldAt} IS NOT NULL`),
 		index("practitioners_listing_idx")
 			.on(table.listingSlug, table.primaryPlaceId)
 			.where(sql`${table.indexable}`),

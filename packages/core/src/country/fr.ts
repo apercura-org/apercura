@@ -48,7 +48,8 @@ export const france: CountryAdapter = {
 		{
 			id: "finess",
 			name: "FINESS+",
-			publisher: "Ministère de la Santé (DREES)",
+			// Producer named by the data set's page on data.gouv.fr, read on 2026-12-16.
+			publisher: "Agence du Numérique en Santé",
 			url: "https://www.data.gouv.fr/datasets/finess-structures-1/",
 			licence: LICENCE_OUVERTE,
 			provides: ["establishments"],

@@ -11,6 +11,7 @@ import { croatianPageMove, institutionRoute } from "./lib/institution-path";
 import { slugMove, storedSlugPath } from "./lib/localized-slugs";
 import { CONTRACT_GENERATOR_PATH } from "./lib/locum-contract-path";
 import { isPagePath, marketPath, parseHosts } from "./lib/market-path";
+import { OPEN_DATA_PAGE_PATH } from "./lib/open-data-page-path";
 import { OPENINGS_PAGE_PATH } from "./lib/openings-page-path";
 import { hasOwnStaticForm, ownPathnames } from "./lib/own-pathname";
 import { CONTACT_OPTOUT_PATH, PRO_API_PAGE_PATH } from "./lib/pro-api-paths";
@@ -38,6 +39,7 @@ import { contractsEnabled, locumEnabled } from "./server/locum/config";
 import { messagingEnabled } from "./server/messaging/config";
 import { newPatientAlertsOffered } from "./server/new-patient-alerts/config";
 import { hiddenNotificationsPage } from "./server/notifications/config";
+import { openDataEnabled } from "./server/open-data/config";
 import { openingsEnabled } from "./server/openings/config";
 import {
 	hiddenPracticeSitePage,
@@ -379,6 +381,11 @@ const PRO_API_PAGES = new Set(
 );
 const PRO_API_ADMIN_PAGES = /^\/[^/]+\/pro\/admin\/(?:demandes-api|opposition-demarchage)(?:\/|$)/;
 
+/** The page of the open data files. */
+const OPEN_DATA_PAGES = new Set(
+	routing.locales.map((locale) => getPathname({ locale, href: OPEN_DATA_PAGE_PATH })),
+);
+
 /** The copies of the pages that link to the modules' tools: a route (`pageWithModules`), no address. */
 const MODULES_COPIES = new RegExp(`^/[^/]+/${MODULES_SEGMENT}(?:/|$)`);
 
@@ -420,6 +427,7 @@ function switchedOffPage(request: NextRequest): NextResponse | null {
 		(contract ? !contractsEnabled() : LOCUM_PAGES.test(pathname) && !locumEnabled()) ||
 		((OPENING_PAGES.test(pathname) || PUBLIC_OPENINGS_PAGES.has(pathname)) && !openingsEnabled()) ||
 		(MESSAGING_PAGES.test(pathname) && !messagingEnabled()) ||
+		(OPEN_DATA_PAGES.has(pathname) && !openDataEnabled()) ||
 		(PATIENT_MESSAGE_PAGES.test(pathname) && !patientMessagesOffered(locale)) ||
 		(STRUCTURE_PAGES.test(pathname) && !structuresOffered(locale)) ||
 		(CLAIM_LETTER_PAGES.test(pathname) && !claimLettersEnabled()) ||

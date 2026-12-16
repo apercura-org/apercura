@@ -901,6 +901,14 @@ export const routing = defineRouting({
 			es: "/datos",
 			it: "/dati",
 		},
+		// The directory's files as open data (FEATURE_OPEN_DATA): France's files, France's page only.
+		"/donnees-ouvertes": {
+			fr: "/donnees-ouvertes",
+			en: "/open-data",
+			de: "/offene-daten",
+			es: "/datos-abiertos",
+			it: "/dati-aperti",
+		},
 		"/accessibilite": {
 			fr: "/accessibilite",
 			en: "/accessibility",

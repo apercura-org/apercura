@@ -171,6 +171,7 @@ export const IT_RESERVED_SEGMENTS = [
 	"farmacie-di-turno",
 	"sostituzione",
 	"sul-suo-sito",
+	"dati-aperti",
 ] as const;
 
 /** True when `slug` can be served as an Italian listing page. */

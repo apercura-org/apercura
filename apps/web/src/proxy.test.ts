@@ -337,6 +337,21 @@ describe("the pages of the API for professionals' software", () => {
 	});
 });
 
+describe("the page of the open data files", () => {
+	afterEach(() => vi.unstubAllEnvs());
+
+	it("exists with the feature on only", async () => {
+		const hidden = async (pathname: string) =>
+			rewritten(await ask("apercura.example.org", pathname))?.endsWith("/-") ?? false;
+		vi.stubEnv("FEATURE_OPEN_DATA", "");
+		expect(await hidden("/fr/donnees-ouvertes")).toBe(true);
+		expect(await hidden("/fr-en/open-data")).toBe(true);
+		vi.stubEnv("FEATURE_OPEN_DATA", "true");
+		expect(await hidden("/fr/donnees-ouvertes")).toBe(false);
+		expect(await hidden("/fr-en/open-data")).toBe(false);
+	});
+});
+
 describe("the pages of establishments managed by their structure", () => {
 	afterEach(() => vi.unstubAllEnvs());
 

@@ -47,6 +47,7 @@ const PAGES = [
 	{ name: "the practices to take over", path: "/fr/remplacement/cabinets-a-reprendre" },
 	{ name: "the API for professionals' software", path: "/fr/api" },
 	{ name: "the objection to commercial contact", path: "/fr/opposition-demarchage" },
+	{ name: "the open data files", path: "/fr/donnees-ouvertes" },
 	{ name: "Austria's home", path: "/at" },
 	{ name: "an Austrian listing", path: "/at/allgemeinmedizin/wien" },
 	{ name: "an Austrian doctor", path: "/at/arzt/anna-beispiel-w900001" },

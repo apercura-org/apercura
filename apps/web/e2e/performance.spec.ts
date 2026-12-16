@@ -39,6 +39,8 @@ const BUDGETS_KB: Record<string, number> = {
 	"/fr/remplacement/contrat": 41,
 	// The practices to take over: server-rendered for each request, no island of its own.
 	"/fr/remplacement/cabinets-a-reprendre": 30,
+	// The open data files: the same, server-rendered without an island.
+	"/fr/donnees-ouvertes": 30,
 	// The international home: one small island (the language suggestion).
 	"/": 26,
 	// Switzerland (synthetic fixtures): a facility, a canton's listing, the French home.

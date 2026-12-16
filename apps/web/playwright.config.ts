@@ -79,6 +79,8 @@ const PROD_ENV = {
 	FEATURE_PRO_API: "true",
 	FEATURE_PRO_API_PAGE: "true",
 	FEATURE_TERRITORIES: "true",
+	// The directory's files (open-data.spec.ts, the same way).
+	FEATURE_OPEN_DATA: "true",
 	...PSC,
 	...E2E_BOOKING_ENV,
 };

@@ -183,6 +183,12 @@ while `FEATURE_TERRITORIES` is on (the proxy answers 404 otherwise, and for a pa
 published). Rendered for each request, with no script of its own, and kept a minute by a shared
 cache. It changes no ranking. What it prints and who writes it: [territories.md](territories.md).
 
+### Open data files
+
+`/fr/donnees-ouvertes` offers France's establishments as files, in France's market only and while
+`FEATURE_OPEN_DATA` is on (the proxy answers 404 otherwise, and the sitemap leaves it out). Rendered on
+the server for each request, with no script of its own: [open-data.md](open-data.md).
+
 ### Links between these tools
 
 France's practitioners' page (`/fr/pro`) and these three pages end with the same list (`PublicTools`):

@@ -19483,6 +19483,86 @@
 			"open": "La sua pagina è già verificata: aprire gli annunci"
 		}
 	},
+	"OpenDataPage": {
+		"metaTitle": "Dati aperti: strutture sanitarie · Apercura",
+		"metaDescription": "Scarichi le strutture sanitarie della Francia: nomi, tipi, indirizzi e coordinate, ogni mese, in CSV e GeoJSON con la Licence Ouverte 2.0.",
+		"title": "Dati aperti",
+		"datasetTitle": "Strutture sanitarie della Francia",
+		"lead": "Le strutture dell’elenco, da scaricare e riutilizzare liberamente: una nuova edizione ogni mese, ricavata dai registri pubblici.",
+		"latest": {
+			"heading": "Edizione di {month}",
+			"intro": "{count, plural, one {# struttura} many {# di strutture} other {# strutture}}, secondo il file FINESS del {source}. Pubblicata il {published}.",
+			"replaces": "Questa edizione sostituisce tutte le precedenti. Elimini quelle in suo possesso e smetta di diffonderle."
+		},
+		"none": {
+			"heading": "Nessuna edizione per ora",
+			"body": "La prossima edizione comparirà qui non appena sarà pronta."
+		},
+		"files": {
+			"caption": "File dell’edizione di {month}",
+			"file": "File",
+			"size": "Dimensione",
+			"checksum": "Impronta SHA-256",
+			"kilobytes": "{size} kB",
+			"megabytes": "{size} MB",
+			"names": {
+				"csv": "Strutture, CSV",
+				"geojson": "Strutture, GeoJSON",
+				"datapackage": "Descrizione dei file, JSON (Data Package)"
+			}
+		},
+		"content": {
+			"heading": "Che cosa contengono i file",
+			"holds": "Una riga per ogni struttura che ha una pagina nell’elenco: farmacie, case di riposo, laboratori, centri sanitari, ospedali, cliniche e gli altri luoghi che un paziente frequenta o contatta. Ognuna è collocata nel suo comune attuale, con il dipartimento e la regione, e con le coordinate indicate dal registro o, in mancanza, il centro del comune.",
+			"leavesOut": "I file non citano alcun professionista. Non contengono numeri di telefono né indirizzi e-mail, nulla di ciò che una struttura ha aggiunto alla propria pagina, né strutture la cui pagina è stata ritirata.",
+			"formulas": "Il file CSV è in UTF-8, separato da virgole, con i nomi dei campi nella prima riga. Un testo che inizia con un carattere che un foglio di calcolo leggerebbe come una formula è preceduto da un apostrofo. I codici sono testi: conservi gli zeri iniziali quando apre il file."
+		},
+		"licence": {
+			"heading": "Licenza e menzioni",
+			"body": "I file sono pubblicati con la Licence Ouverte 2.0 (Etalab): può riutilizzarli, anche a fini commerciali, a condizione di citare le fonti qui sotto e la data dei dati.",
+			"read": "Leggere la Licence Ouverte 2.0"
+		},
+		"objection": {
+			"heading": "Opporsi a una pubblicazione",
+			"body": "Una struttura porta talvolta il nome di una persona, per esempio una farmacia. Questa persona può opporsi alla pubblicazione, ai sensi dell’articolo 21 del GDPR e senza doversi giustificare. La pagina è nascosta appena arriva la richiesta e i file sono ritirati nello stesso momento, poi prodotti di nuovo senza la struttura.",
+			"reuse": "Se riutilizza questi file, sostituisca la sua copia almeno una volta al mese: un’edizione è prodotta di nuovo quando qualcuno si oppone, ed è così che un’opposizione le arriva.",
+			"link": "Opporsi alla pubblicazione di una pagina"
+		},
+		"fields": {
+			"heading": "Campi",
+			"intro": "Il file GeoJSON contiene gli stessi campi; le sue coordinate sono la geometria di ogni oggetto.",
+			"name": "Campo",
+			"type": "Tipo",
+			"description": "Descrizione",
+			"types": {
+				"string": "Testo",
+				"number": "Numero",
+				"date": "Data",
+				"uri": "Indirizzo web"
+			},
+			"items": {
+				"finess": "Numero FINESS della struttura, 9 caratteri. Identifica la riga.",
+				"name": "Nome, come lo scrive il registro.",
+				"kind": "Tipo di struttura nell’elenco (pharmacie, ehpad, laboratoire…), secondo la categoria.",
+				"category_code": "Categoria della struttura nel registro (nomenclatura TRE_R66).",
+				"address": "Numero e via.",
+				"postcode": "Codice postale, 5 cifre.",
+				"town": "Località dell’indirizzo postale, come la scrive il registro.",
+				"commune_code": "Codice INSEE del comune attuale o, a Parigi, Lione e Marsiglia, della circoscrizione municipale.",
+				"commune_name": "Nome di tale comune o circoscrizione.",
+				"department_code": "Codice INSEE del dipartimento.",
+				"department_name": "Nome del dipartimento.",
+				"region_code": "Codice INSEE della regione.",
+				"region_name": "Nome della regione.",
+				"latitude": "Latitudine in gradi decimali (WGS 84).",
+				"longitude": "Longitudine in gradi decimali (WGS 84).",
+				"location_precision": "«establishment» per il punto indicato dal registro, «commune» per il centro del comune.",
+				"care_offered": "Per un centro sanitario, le cure che offre secondo l’elenco dell’assicurazione malattia, separate da una barra verticale.",
+				"page_url": "Indirizzo della pagina della struttura.",
+				"source_date": "Data del file FINESS da cui proviene la riga."
+			}
+		}
+	},
 	"ClaimLetter": {
 		"claimant": {
 			"metaTitle": "Codice ricevuto per posta · Apercura",

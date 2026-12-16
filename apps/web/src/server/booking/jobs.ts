@@ -15,6 +15,7 @@ import { runLocumJob } from "../locum/lifecycle";
 import { runMessagingJob } from "../messaging/lifecycle";
 import { runNewPatientAlerts } from "../new-patient-alerts/job";
 import { type NotificationsJobOptions, runNotifications } from "../notifications/job";
+import { runOpenData } from "../open-data/job";
 import { runOpeningsJob } from "../openings/lifecycle";
 import { purgeApiRequests } from "../pro-api/requests";
 import { purgeAuditLogs, purgeClosedRequests, purgePageViews } from "../retention";
@@ -539,6 +540,18 @@ export function rateLimitsJob(db: Database, nowMs: number) {
 	return withAdvisoryLock(db, "jobs:rate-limits", () => purgeExpiredRateLimits(db, nowMs));
 }
 
+/**
+ * The month's edition of the open data files (FEATURE_OPEN_DATA), once the directory has been
+ * imported, and the deletion of the old ones. Nothing without the feature or an object storage.
+ */
+export function openDataJob(
+	db: Database,
+	nowMs: number,
+	storage: StorageDriver | null = storageConfigured() ? getStorage() : null,
+) {
+	return withAdvisoryLock(db, "jobs:open-data", () => runOpenData(db, storage, nowMs));
+}
+
 /** Both access logs lose their rows past the retention, through `care.purge_audit_events()`. */
 export function auditLogJob(db: Database) {
 	return withAdvisoryLock(db, "jobs:audit-log", () => purgeAuditLogs(db));
@@ -548,7 +561,7 @@ export function auditLogJob(db: Database) {
  * One `jobs:tick`: expirations, waiting list, reminders, outbox, text messages, notifications,
  * closed practices, absences, statements about new patients and their alerts, external calendars,
  * next free slots, purges, queued listing counts, retention, replacements, openings, messages, paid
- * services and expired rate-limit counters.
+ * services, expired rate-limit counters and open data.
  */
 export async function runTick(db: Database, options: TickOptions = {}) {
 	const now = options.nowMs ?? Date.now;
@@ -590,6 +603,8 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 	const adminAlerts = await adminAlertsJob(db, now());
 	const rateLimits = await rateLimitsJob(db, now());
 	const auditLog = await auditLogJob(options.auditDb ?? db);
+	// Last: it is the longest once a month, and its failure holds nothing else back.
+	const openData = await openDataJob(db, now(), options.storage);
 	return {
 		expirations: expirations && {
 			expired: expirations.expired,
@@ -623,5 +638,6 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 		adminAlerts,
 		rateLimits,
 		auditLog,
+		openData,
 	};
 }

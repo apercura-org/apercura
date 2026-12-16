@@ -110,6 +110,7 @@ export const SI_RESERVED_SEGMENTS = [
 	"on-duty-pharmacies",
 	"locum",
 	"na-vaso-spletno-stran",
+	"open-data",
 ] as const;
 
 /** True when `slug` can be served as a Slovenian listing page. */

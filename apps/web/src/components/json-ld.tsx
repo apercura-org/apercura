@@ -1,4 +1,5 @@
 import type { Graph } from "schema-dts";
+import type { DcatDocument } from "~/lib/dcat";
 
 /**
  * JSON for an inline `<script>`: `<`, `>` and `&` become `\u` escapes, so the
@@ -13,8 +14,11 @@ export function serializeJsonLd(data: unknown): string {
 	);
 }
 
-/** The page's structured data: one JSON-LD `@graph` per page. */
-export function JsonLd({ data }: { data: Graph }) {
+/**
+ * The page's structured data: one schema.org `@graph` per page, and the catalogue of the files a
+ * page of open data offers.
+ */
+export function JsonLd({ data }: { data: Graph | DcatDocument }) {
 	return (
 		<script
 			type="application/ld+json"

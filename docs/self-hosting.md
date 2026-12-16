@@ -927,6 +927,14 @@ that write it and approves each text before it is public. Logos need the object 
 page shows openings and replacements only while `FEATURE_OPENINGS` and `FEATURE_LOCUM` are on. Turning
 the feature off hides every page at once and deletes nothing.
 
+## Open data files
+
+Set `FEATURE_OPEN_DATA=true` and recreate the app and the scheduler to publish France's
+establishments as open data files, a new edition every month ([open-data.md](./open-data.md)). They
+go to the object storage, under `open-data/`, and are downloaded through the app. The first edition
+is written by the next run of the scheduler after an import of France. Turning the feature off hides
+the page and the files at once; those already written stay in the storage.
+
 ## Pages managed by their structure
 
 Set `FEATURE_STRUCTURES=true` and recreate the app: the person in charge of a French health centre

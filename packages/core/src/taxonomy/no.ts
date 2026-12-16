@@ -185,6 +185,7 @@ export const NO_RESERVED_SEGMENTS = [
 	"on-duty-pharmacies",
 	"locum",
 	"pa-din-nettside",
+	"open-data",
 ] as const;
 
 /** True when `slug` can be served as a Norwegian listing page. */

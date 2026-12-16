@@ -417,6 +417,7 @@ export const RESERVED_SEGMENTS = [
 	"remplacement",
 	"sur-votre-site",
 	"opposition-demarchage",
+	"donnees-ouvertes",
 ] as const;
 
 /** True when `segment` is reserved by the app and must never resolve to a listing. */

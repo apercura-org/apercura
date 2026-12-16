@@ -81,6 +81,7 @@ export const MT_RESERVED_SEGMENTS = [
 	"on-duty-pharmacies",
 	"locum",
 	"on-your-website",
+	"open-data",
 ] as const;
 
 /** True when `slug` can be served as a Maltese listing page. */

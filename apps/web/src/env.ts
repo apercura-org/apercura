@@ -327,6 +327,14 @@ const serverFields = z.object({
 		.default("false")
 		.transform((value) => value === "true" || value === "1"),
 	/**
+	 * The directory's establishments given back as open data files (France, docs/open-data.md). Off
+	 * by default: no file is written, the page and the downloads answer 404. Needs the S3 storage.
+	 */
+	FEATURE_OPEN_DATA: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
 	 * Waiting list of online booking, a switch of each calendar (docs/self-hosting.md). Off by
 	 * default: nothing is offered nor sent; the clean-up of existing entries runs either way.
 	 */

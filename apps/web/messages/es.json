@@ -19479,6 +19479,86 @@
 			"open": "Su página ya está verificada: abrir los anuncios"
 		}
 	},
+	"OpenDataPage": {
+		"metaTitle": "Datos abiertos: centros sanitarios · Apercura",
+		"metaDescription": "Descargue los centros sanitarios de Francia: nombres, tipos, direcciones y coordenadas, cada mes, en CSV y GeoJSON con la Licence Ouverte 2.0.",
+		"title": "Datos abiertos",
+		"datasetTitle": "Centros sanitarios de Francia",
+		"lead": "Los centros del directorio, para descargar y reutilizar libremente: una nueva edición cada mes, elaborada a partir de registros públicos.",
+		"latest": {
+			"heading": "Edición de {month}",
+			"intro": "{count, plural, one {# centro} many {# de centros} other {# centros}}, según el archivo FINESS del {source}. Publicada el {published}.",
+			"replaces": "Esta edición sustituye a todas las anteriores. Elimine las que conserve y deje de difundirlas."
+		},
+		"none": {
+			"heading": "Ninguna edición por ahora",
+			"body": "La próxima edición aparecerá aquí en cuanto esté lista."
+		},
+		"files": {
+			"caption": "Archivos de la edición de {month}",
+			"file": "Archivo",
+			"size": "Tamaño",
+			"checksum": "Huella SHA-256",
+			"kilobytes": "{size} kB",
+			"megabytes": "{size} MB",
+			"names": {
+				"csv": "Centros, CSV",
+				"geojson": "Centros, GeoJSON",
+				"datapackage": "Descripción de los archivos, JSON (Data Package)"
+			}
+		},
+		"content": {
+			"heading": "Qué contienen los archivos",
+			"holds": "Una fila por cada centro que tiene una página en el directorio: farmacias, residencias de mayores, laboratorios, centros de salud, hospitales, clínicas y los demás lugares a los que un paciente acude o llama. Cada uno figura en su municipio actual, con su departamento y su región, y con las coordenadas que da el registro o, en su defecto, el centro del municipio.",
+			"leavesOut": "Los archivos no citan a ningún profesional. No contienen números de teléfono ni direcciones de correo electrónico, nada de lo que un centro haya añadido a su página, ni ningún centro cuya página se haya retirado.",
+			"formulas": "El archivo CSV está en UTF-8, separado por comas, con los nombres de los campos en la primera línea. Un texto que empieza por un carácter que una hoja de cálculo leería como una fórmula va precedido de un apóstrofo. Los códigos son textos: conserve sus ceros iniciales al abrir el archivo."
+		},
+		"licence": {
+			"heading": "Licencia y menciones",
+			"body": "Los archivos se publican con la Licence Ouverte 2.0 (Etalab): puede reutilizarlos, también con fines comerciales, siempre que cite las fuentes siguientes y la fecha de los datos.",
+			"read": "Leer la Licence Ouverte 2.0"
+		},
+		"objection": {
+			"heading": "Oponerse a una publicación",
+			"body": "Un centro lleva a veces el nombre de una persona, por ejemplo una farmacia. Esa persona puede oponerse a su publicación, en virtud del artículo 21 del RGPD y sin justificarse. La página se oculta en cuanto llega la solicitud y los archivos se retiran al mismo tiempo, y luego se elaboran de nuevo sin el centro.",
+			"reuse": "Si reutiliza estos archivos, sustituya su copia al menos una vez al mes: una edición se elabora de nuevo cuando alguien se opone, y así le llega una oposición.",
+			"link": "Oponerse a la publicación de una página"
+		},
+		"fields": {
+			"heading": "Campos",
+			"intro": "El archivo GeoJSON contiene los mismos campos; sus coordenadas son la geometría de cada objeto.",
+			"name": "Campo",
+			"type": "Tipo",
+			"description": "Descripción",
+			"types": {
+				"string": "Texto",
+				"number": "Número",
+				"date": "Fecha",
+				"uri": "Dirección web"
+			},
+			"items": {
+				"finess": "Número FINESS del centro, 9 caracteres. Identifica la fila.",
+				"name": "Nombre, tal como lo escribe el registro.",
+				"kind": "Tipo de centro en el directorio (pharmacie, ehpad, laboratoire…), según su categoría.",
+				"category_code": "Categoría del centro en el registro (nomenclatura TRE_R66).",
+				"address": "Número y calle.",
+				"postcode": "Código postal, 5 cifras.",
+				"town": "Localidad de la dirección postal, tal como la escribe el registro.",
+				"commune_code": "Código INSEE del municipio actual o, en París, Lyon y Marsella, del distrito municipal.",
+				"commune_name": "Nombre de ese municipio o distrito.",
+				"department_code": "Código INSEE del departamento.",
+				"department_name": "Nombre del departamento.",
+				"region_code": "Código INSEE de la región.",
+				"region_name": "Nombre de la región.",
+				"latitude": "Latitud en grados decimales (WGS 84).",
+				"longitude": "Longitud en grados decimales (WGS 84).",
+				"location_precision": "«establishment» para el punto que da el registro, «commune» para el centro del municipio.",
+				"care_offered": "Para un centro de salud, la atención que ofrece según el directorio del seguro de enfermedad, separada por una barra vertical.",
+				"page_url": "Dirección de la página del centro.",
+				"source_date": "Fecha del archivo FINESS del que procede la fila."
+			}
+		}
+	},
 	"ClaimLetter": {
 		"claimant": {
 			"metaTitle": "Código recibido por correo · Apercura",
