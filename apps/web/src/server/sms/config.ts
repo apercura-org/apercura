@@ -76,6 +76,11 @@ export const SMS_LIMITS = {
 	requestTimeoutMs: 15_000,
 	/** A message being sent for longer than this was interrupted: it is never sent again. */
 	leaseMs: 2 * 60_000,
+	/**
+	 * Stripe is told of a message's parts this long after they were counted (docs/billing.md): well
+	 * past the lease, so that one the provider refused was given back before.
+	 */
+	billingHoldMs: 10 * 60_000,
 	/** Time one `jobs:tick` gives to the provider; what is left waits for the next one. */
 	tickBudgetMs: 60_000,
 	/** A reminder this close to the appointment is of no use any more. */

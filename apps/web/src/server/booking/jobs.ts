@@ -7,6 +7,7 @@ import { cacheTags } from "~/server/cache-tags";
 import { writeAudit } from "~/server/phi";
 import { purgeExpiredRateLimits } from "~/server/rate-limit";
 import { sendAdminAlerts } from "../admin-alerts";
+import { runBillingJob } from "../billing/job";
 import { purgeClaimDocuments } from "../claims/service";
 import { runQueuedLandingRefresh } from "../gdpr/minimise";
 import { runLocumJob } from "../locum/lifecycle";
@@ -476,6 +477,14 @@ export function proApiJob(db: Database, nowMs: number) {
 }
 
 /**
+ * Paid services: what Stripe said and what it must know (usage), whatever could not be done when it
+ * happened. The subscriptions of closed practices are ended whatever FEATURE_BILLING says.
+ */
+export function billingJob(db: Database, nowMs: number) {
+	return withAdvisoryLock(db, "jobs:billing", () => runBillingJob(db, nowMs));
+}
+
+/**
  * The waiting list: what time ends is deleted whatever FEATURE_WAITLIST says, then the people
  * waiting are told of the starts that came free.
  */
@@ -518,8 +527,8 @@ export function auditLogJob(db: Database) {
 /**
  * One `jobs:tick`: expirations, waiting list, reminders, outbox, text messages, notifications,
  * closed practices, absences, statements about new patients, external calendars, next free slots,
- * purges, queued listing counts, retention, replacements, openings, messages and expired rate-limit
- * counters.
+ * purges, queued listing counts, retention, replacements, openings, messages, paid services and
+ * expired rate-limit counters.
  */
 export async function runTick(db: Database, options: TickOptions = {}) {
 	const now = options.nowMs ?? Date.now;
@@ -543,6 +552,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 	});
 	// After the outbox, so a closed practice's cancellation emails usually leave first.
 	const closures = await closuresJob(db, now());
+	const billing = await billingJob(db, now());
 	const absences = await absencesJob(db, now());
 	const newPatients = await newPatientsJob(db, now());
 	// Before the next free slots, which its busy times change.
@@ -585,6 +595,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 		openings,
 		messaging,
 		proApi,
+		billing,
 		adminAlerts,
 		rateLimits,
 		auditLog,

@@ -70,6 +70,8 @@ export const NOTIFICATION_KINDS = {
 	licence_revoked: define({ topic: "account", params: z.strictObject({}) }),
 	/** A month before the last day: time to send the next one. */
 	licence_expiring: define({ topic: "account", params: z.strictObject({ until: z.iso.date() }) }),
+	/** To the owner: a paid service stopped for the period, at the cap they set. */
+	billing_cap_reached: define({ topic: "account", params: z.strictObject({}) }),
 	/** A patient booked a time online. */
 	booking_confirmed: define({ topic: "bookings", params: z.strictObject(slot) }),
 	/** A patient asks for a time the practice must accept. */

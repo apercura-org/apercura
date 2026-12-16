@@ -11,3 +11,6 @@ export const locum = pgSchema("locum");
 
 /** Messages between health professionals. Never patient data. */
 export const messaging = pgSchema("messaging");
+
+/** Paid services: customers, subscriptions and usage. No card, no invoice, never patient data. */
+export const billing = pgSchema("billing");

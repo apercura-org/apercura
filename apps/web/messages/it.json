@@ -4001,6 +4001,16 @@
 				"Il dettaglio è nella coda dell’area professionisti, dietro il suo secondo fattore."
 			],
 			"action": "Aprire le licenze"
+		},
+		"billingCapReached": {
+			"subject": "Ha raggiunto il suo limite di spesa",
+			"title": "Ha raggiunto il suo limite di spesa",
+			"body": [
+				"Buongiorno {name},",
+				"Il consumo dei servizi a pagamento del suo studio ha raggiunto il limite che ha fissato per questo periodo di fatturazione. Il servizio è sospeso: oltre il limite non viene fatturato nulla.",
+				"Riprenderà nel prossimo periodo. Per riprenderlo subito, aumenti il limite."
+			],
+			"action": "Vedere il mio consumo"
 		}
 	},
 	"Profile": {
@@ -7671,6 +7681,10 @@
 			"locum_licence_ended": {
 				"title": "Una licenza da studente non copre più una sostituzione",
 				"body": "La sostituzione che inizia il {date} non è annullata: concordi il seguito con l’altra parte."
+			},
+			"billing_cap_reached": {
+				"title": "Ha raggiunto il suo limite di spesa",
+				"body": "Un servizio a pagamento è sospeso fino al prossimo periodo. Aumenti il limite per riprenderlo."
 			}
 		},
 		"email": {
@@ -19410,6 +19424,132 @@
 			"open": "La sua pagina è già verificata: aprire gli annunci"
 		}
 	},
+	"Billing": {
+		"nav": "Servizi a pagamento",
+		"metaTitle": "Servizi a pagamento",
+		"title": "Servizi a pagamento",
+		"lead": "Sono a pagamento solo i servizi che hanno un costo a ogni utilizzo. Tutto il resto su Apercura è gratuito.",
+		"ownerOnly": {
+			"title": "Solo il titolare della pagina gestisce i servizi a pagamento",
+			"body": "Chieda al titolare della pagina di abbonarsi, fissare un limite di spesa o aprire le fatture."
+		},
+		"back": {
+			"active": "Il suo abbonamento è attivo.",
+			"waiting": "Stripe non ha ancora confermato l’abbonamento. Ricarichi questa pagina tra un momento: se ha pagato, non deve fare altro."
+		},
+		"features": {
+			"phone_assistant": "L’assistente telefonico risponde alle chiamate del suo studio.",
+			"sms": "Vengono inviati SMS ai suoi pazienti."
+		},
+		"offers": {
+			"title": "Abbonarsi",
+			"lead": "Il pagamento avviene sulla pagina di Stripe. La sua carta non passa mai da Apercura.",
+			"elsewhere": "I servizi a pagamento sono venduti solo agli studi situati in Francia.",
+			"unavailable": "Al momento non è possibile leggere i prezzi da Stripe. Riprovi tra qualche minuto.",
+			"none": "Al momento non è proposto alcun servizio a pagamento.",
+			"subscribe": "Abbonarsi su Stripe"
+		},
+		"plan": {
+			"title": "Il suo abbonamento",
+			"halted": {
+				"title": "Il suo abbonamento è sospeso",
+				"body": "I servizi che comprende non funzionano più. Verifichi il pagamento e le fatture sulla pagina di Stripe."
+			},
+			"pastDue": {
+				"title": "L’ultimo pagamento non è riuscito",
+				"body": "I suoi servizi funzionano ancora mentre Stripe riprova. Verifichi la sua carta sulla pagina di Stripe."
+			},
+			"unread": "Al momento non è possibile mostrare i dettagli di questo abbonamento. Si trovano sulla pagina di Stripe.",
+			"ends": "Termina il {date} e non sarà rinnovato.",
+			"renews": "Si rinnova il {date}."
+		},
+		"usage": {
+			"title": "Consumo del periodo",
+			"since": "Dal {date}, primo giorno del periodo di fatturazione in corso.",
+			"stopped": {
+				"title": "Ha raggiunto il suo limite di spesa",
+				"body": "Il servizio è sospeso e riprenderà nel prossimo periodo. Aumenti il limite per riprenderlo subito."
+			},
+			"kinds": {
+				"voice_minute": {
+					"label": "Assistente telefonico",
+					"count": "{count, plural, one {# minuto} many {# di minuti} other {# minuti}}"
+				},
+				"sms": {
+					"label": "SMS",
+					"count": "{count, plural, one {# parte di messaggio} many {# di parti di messaggio} other {# parti di messaggio}}"
+				}
+			},
+			"line": "{quantity}, {amount}",
+			"total": "Totale del consumo",
+			"cap": "Il suo limite",
+			"noCap": "Nessun limite",
+			"note": "Importi calcolati sulla stessa base dei prezzi indicati sopra, senza la parte fissa dell’abbonamento. Fa fede la fattura di Stripe."
+		},
+		"cap": {
+			"title": "Limite di spesa",
+			"lead": "Limita il costo del consumo in un periodo di fatturazione, senza la parte fissa dell’abbonamento. Raggiunto il limite, il servizio si ferma e la avvisiamo per e-mail.",
+			"label": "Limite del consumo",
+			"none": "Nessun limite",
+			"capped": "Fermare a un importo",
+			"amount": "Importo massimo per periodo, in euro",
+			"amountHint": "Sulla stessa base dei prezzi: se sono IVA esclusa, lo è anche il limite.",
+			"invalid": "Inserisca un importo tra 0 e 10.000 euro.",
+			"save": "Salvare il limite",
+			"saved": "Il limite è stato salvato.",
+			"failed": "Il limite non è stato salvato. Riprovi."
+		},
+		"portal": {
+			"title": "Carta, fatture e fine dell’abbonamento",
+			"lead": "Sulla pagina di Stripe può cambiare carta, scaricare le fatture e terminare l’abbonamento.",
+			"open": "Aprire il mio spazio su Stripe"
+		},
+		"leave": {
+			"pending": "Apertura della pagina di Stripe",
+			"errors": {
+				"ALREADY_SUBSCRIBED": "Il suo studio ha già un abbonamento. Ricarichi la pagina per vederlo.",
+				"NOT_IN_FRANCE": "I servizi a pagamento sono venduti solo agli studi situati in Francia.",
+				"TOO_MANY_REQUESTS": "Troppi tentativi. Riprovi tra un’ora.",
+				"UNKNOWN": "Non è stato possibile aprire la pagina di Stripe e non è stato addebitato nulla. Riprovi tra qualche minuto."
+			}
+		},
+		"prices": {
+			"tax": {
+				"inclusive": "{text}, IVA inclusa",
+				"exclusive": "{text}, IVA esclusa"
+			},
+			"included": "incluso",
+			"each": "{amount} l’uno",
+			"flat": "{amount} per lo scaglione",
+			"beyond": "Oltre {count, number}",
+			"range": "Da {from, number} a {to, number}",
+			"step": "{range}: {price}",
+			"every": {
+				"day": "{count, plural, one {{amount} al giorno} many {{amount} ogni # di giorni} other {{amount} ogni # giorni}}",
+				"week": "{count, plural, one {{amount} a settimana} many {{amount} ogni # di settimane} other {{amount} ogni # settimane}}",
+				"month": "{count, plural, one {{amount} al mese} many {{amount} ogni # di mesi} other {{amount} ogni # mesi}}",
+				"year": "{count, plural, one {{amount} all’anno} many {{amount} ogni # di anni} other {{amount} ogni # anni}}"
+			},
+			"usage": {
+				"voice_minute": "Minuti dell’assistente telefonico",
+				"sms": "SMS inviati, per parte di messaggio"
+			},
+			"volume": "Il prezzo dello scaglione raggiunto si applica a tutte le unità del periodo."
+		},
+		"free": {
+			"title": "Che cosa resta gratuito",
+			"lead": "Con o senza abbonamento, per tutti gli studi.",
+			"items": {
+				"page": "La sua pagina, la sua verifica e i suoi aggiornamenti",
+				"search": "Il suo posto nell’elenco e nella ricerca",
+				"booking": "La prenotazione online, senza commissioni sugli appuntamenti",
+				"reminders": "Le conferme e i promemoria per e-mail",
+				"agenda": "La sua agenda e l’accesso del suo team",
+				"data": "L’esportazione e la cancellazione dei suoi dati"
+			},
+			"ranking": "Apercura non vende posizioni nei risultati, né pubblicità, né visibilità. Un abbonamento non cambia nulla nell’ordine della ricerca."
+		}
+	},
 	"ProApi": {
 		"noScript": "Questo modulo ha bisogno di JavaScript: verifica nel suo browser che lei non sia un robot, senza terzi. Lo attivi, oppure ci scriva all’indirizzo delle note legali.",
 		"errors": {
@@ -19659,7 +19799,7 @@
 			"capInvalid": "Indichi un numero intero tra 1 e {max}.",
 			"save": "Salvare",
 			"saved": "Le modifiche sono salvate.",
-			"notIncluded": "I promemoria via SMS non sono inclusi per il suo studio.",
+			"notIncluded": "Nessun SMS viene inviato: il suo studio non ha un abbonamento che li comprende, oppure ha raggiunto il limite di spesa. Veda la pagina Servizi a pagamento.",
 			"month": "Questo mese",
 			"sent": "Messaggi inviati",
 			"segments": "Parti di messaggio conteggiate",

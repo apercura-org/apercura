@@ -15,6 +15,7 @@ const PRO_APP = [
 	"/pro/aujourdhui",
 	"/pro/agenda",
 	"/pro/equipe",
+	"/pro/facturation",
 	"/pro/notifications",
 	"/pro/remplacements",
 	"/pro/page",

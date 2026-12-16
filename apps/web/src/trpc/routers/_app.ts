@@ -3,6 +3,7 @@ import { accountRouter } from "./account";
 import { adminRouter } from "./admin";
 import { agendaRouter } from "./agenda";
 import { auditRouter } from "./audit";
+import { billingRouter } from "./billing";
 import { bookingRouter } from "./booking";
 import { calendarRouter } from "./calendar";
 import { calendarSyncRouter } from "./calendar-sync";
@@ -50,6 +51,7 @@ export const appRouter = createTRPCRouter({
 	openings: openingsRouter,
 	messaging: messagingRouter,
 	proApi: proApiRouter,
+	billing: billingRouter,
 	admin: adminRouter,
 });
 

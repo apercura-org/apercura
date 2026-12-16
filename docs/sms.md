@@ -166,10 +166,19 @@ it (GDPR, article 28), and add it to the privacy notice and to the
 
 ## Billing
 
-`apps/web/src/server/sms/billing.ts` is the one place that meets what a practice pays for: `allowed`
-says whether it may send messages, `record` is told of the parts of each message sent, in the same
-transaction, with a key that names the message. By default every practice may, and nothing is
-recorded.
+With `FEATURE_BILLING` off, every practice may send reminders and nothing is recorded. With it on
+([billing.md](billing.md)), they are a paid service, the feature `sms` of a plan, and
+`apps/web/src/server/sms/billing.ts` is the one place where the two meet:
+
+- A practice without a subscription that includes them, or whose spending cap is reached, sends
+  nothing. Its agenda settings say so, the box is no longer offered to the patients who book
+  meanwhile, and the messages due are skipped for good (`BILLING_REFUSED`). The e-mails still leave.
+- The parts of a message are recorded just before the request, after the caps above, in the
+  transaction that makes the last checks: the spending cap holds whatever the number of workers. Both
+  caps apply, the one in parts a month and the one in euros over a billing period.
+- A message that certainly did not leave (refused, or to be tried again) is given back at once, and
+  counted anew, at its new size, if it is tried again. One that may have left stays billed, as it
+  stays counted: the provider may bill it.
 
 ## Turning it off
 

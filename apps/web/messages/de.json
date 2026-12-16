@@ -4003,6 +4003,16 @@
 				"Die Einzelheiten stehen in der Warteschlange des Bereichs für Gesundheitsfachkräfte, hinter Ihrem zweiten Faktor."
 			],
 			"action": "Lizenzen öffnen"
+		},
+		"billingCapReached": {
+			"subject": "Ihre Ausgabenobergrenze ist erreicht",
+			"title": "Ihre Ausgabenobergrenze ist erreicht",
+			"body": [
+				"Guten Tag {name},",
+				"Die Nutzung der kostenpflichtigen Dienste Ihrer Praxis hat die Obergrenze erreicht, die Sie für diesen Abrechnungszeitraum festgelegt haben. Der Dienst ist angehalten: Über die Obergrenze hinaus wird nichts berechnet.",
+				"Im nächsten Zeitraum läuft er weiter. Um ihn sofort fortzusetzen, erhöhen Sie die Obergrenze."
+			],
+			"action": "Meine Nutzung ansehen"
 		}
 	},
 	"Profile": {
@@ -7673,6 +7683,10 @@
 			"locum_licence_ended": {
 				"title": "Eine Vertretungslizenz deckt eine Vertretung nicht mehr ab",
 				"body": "Die Vertretung ab {date} ist nicht abgesagt: Klären Sie das weitere Vorgehen mit der anderen Seite."
+			},
+			"billing_cap_reached": {
+				"title": "Ihre Ausgabenobergrenze ist erreicht",
+				"body": "Ein kostenpflichtiger Dienst ist bis zum nächsten Zeitraum angehalten. Erhöhen Sie die Obergrenze, um ihn fortzusetzen."
 			}
 		},
 		"email": {
@@ -19412,6 +19426,132 @@
 			"open": "Ihre Seite ist bereits geprüft: Angebote öffnen"
 		}
 	},
+	"Billing": {
+		"nav": "Kostenpflichtige Dienste",
+		"metaTitle": "Kostenpflichtige Dienste",
+		"title": "Kostenpflichtige Dienste",
+		"lead": "Kostenpflichtig sind nur die Dienste, die bei jeder Nutzung Kosten verursachen. Alles andere auf Apercura ist kostenlos.",
+		"ownerOnly": {
+			"title": "Nur der Inhaber der Seite verwaltet die kostenpflichtigen Dienste",
+			"body": "Bitten Sie den Inhaber der Seite, ein Abonnement abzuschließen, eine Obergrenze festzulegen oder die Rechnungen zu öffnen."
+		},
+		"back": {
+			"active": "Ihr Abonnement ist aktiv.",
+			"waiting": "Stripe hat das Abonnement noch nicht bestätigt. Laden Sie diese Seite gleich neu: Wenn Sie bezahlt haben, müssen Sie nichts weiter tun."
+		},
+		"features": {
+			"phone_assistant": "Der Telefonassistent nimmt die Anrufe Ihrer Praxis an.",
+			"sms": "Ihre Patientinnen und Patienten erhalten SMS."
+		},
+		"offers": {
+			"title": "Abonnieren",
+			"lead": "Sie bezahlen auf der Seite von Stripe. Ihre Karte läuft nie über Apercura.",
+			"elsewhere": "Kostenpflichtige Dienste werden nur an Praxen in Frankreich verkauft.",
+			"unavailable": "Die Preise können im Moment nicht bei Stripe abgerufen werden. Versuchen Sie es in einigen Minuten erneut.",
+			"none": "Zurzeit wird kein kostenpflichtiger Dienst angeboten.",
+			"subscribe": "Auf Stripe abonnieren"
+		},
+		"plan": {
+			"title": "Ihr Abonnement",
+			"halted": {
+				"title": "Ihr Abonnement ist angehalten",
+				"body": "Die enthaltenen Dienste funktionieren nicht mehr. Prüfen Sie die Zahlung und die Rechnungen auf der Seite von Stripe."
+			},
+			"pastDue": {
+				"title": "Die letzte Zahlung ist fehlgeschlagen",
+				"body": "Ihre Dienste funktionieren weiter, während Stripe es erneut versucht. Prüfen Sie Ihre Karte auf der Seite von Stripe."
+			},
+			"unread": "Die Einzelheiten dieses Abonnements können im Moment nicht angezeigt werden. Sie stehen auf der Seite von Stripe.",
+			"ends": "Es endet am {date} und wird nicht verlängert.",
+			"renews": "Es verlängert sich am {date}."
+		},
+		"usage": {
+			"title": "Nutzung im Zeitraum",
+			"since": "Seit dem {date}, dem ersten Tag des laufenden Abrechnungszeitraums.",
+			"stopped": {
+				"title": "Ihre Ausgabenobergrenze ist erreicht",
+				"body": "Der Dienst ist angehalten und läuft im nächsten Zeitraum weiter. Erhöhen Sie die Obergrenze, um ihn sofort fortzusetzen."
+			},
+			"kinds": {
+				"voice_minute": {
+					"label": "Telefonassistent",
+					"count": "{count, plural, one {# Minute} other {# Minuten}}"
+				},
+				"sms": {
+					"label": "SMS",
+					"count": "{count, plural, one {# SMS-Teil} other {# SMS-Teile}}"
+				}
+			},
+			"line": "{quantity}, {amount}",
+			"total": "Nutzung insgesamt",
+			"cap": "Ihre Obergrenze",
+			"noCap": "Keine Obergrenze",
+			"note": "Beträge auf derselben Grundlage wie die Preise oben, ohne den festen Teil des Abonnements. Maßgeblich ist die Rechnung von Stripe."
+		},
+		"cap": {
+			"title": "Ausgabenobergrenze",
+			"lead": "Sie begrenzt die Kosten der Nutzung in einem Abrechnungszeitraum, ohne den festen Teil des Abonnements. Ist sie erreicht, hält der Dienst an und wir benachrichtigen Sie per E-Mail.",
+			"label": "Grenze der Nutzung",
+			"none": "Keine Grenze",
+			"capped": "Bei einem Betrag anhalten",
+			"amount": "Höchstbetrag pro Zeitraum, in Euro",
+			"amountHint": "Auf derselben Grundlage wie die Preise: Verstehen sie sich ohne MwSt., gilt das auch für die Obergrenze.",
+			"invalid": "Geben Sie einen Betrag zwischen 0 und 10.000 Euro ein.",
+			"save": "Obergrenze speichern",
+			"saved": "Die Obergrenze ist gespeichert.",
+			"failed": "Die Obergrenze wurde nicht gespeichert. Versuchen Sie es erneut."
+		},
+		"portal": {
+			"title": "Karte, Rechnungen und Ende des Abonnements",
+			"lead": "Auf der Seite von Stripe ändern Sie Ihre Karte, laden Ihre Rechnungen herunter und beenden das Abonnement.",
+			"open": "Meinen Bereich auf Stripe öffnen"
+		},
+		"leave": {
+			"pending": "Die Seite von Stripe wird geöffnet",
+			"errors": {
+				"ALREADY_SUBSCRIBED": "Ihre Praxis hat bereits ein Abonnement. Laden Sie die Seite neu, um es zu sehen.",
+				"NOT_IN_FRANCE": "Kostenpflichtige Dienste werden nur an Praxen in Frankreich verkauft.",
+				"TOO_MANY_REQUESTS": "Zu viele Versuche. Versuchen Sie es in einer Stunde erneut.",
+				"UNKNOWN": "Die Seite von Stripe konnte nicht geöffnet werden, es wurde nichts abgebucht. Versuchen Sie es in einigen Minuten erneut."
+			}
+		},
+		"prices": {
+			"tax": {
+				"inclusive": "{text}, inkl. MwSt.",
+				"exclusive": "{text}, zzgl. MwSt."
+			},
+			"included": "inbegriffen",
+			"each": "je {amount}",
+			"flat": "{amount} für die Stufe",
+			"beyond": "Über {count, number}",
+			"range": "Von {from, number} bis {to, number}",
+			"step": "{range}: {price}",
+			"every": {
+				"day": "{count, plural, one {{amount} pro Tag} other {{amount} alle # Tage}}",
+				"week": "{count, plural, one {{amount} pro Woche} other {{amount} alle # Wochen}}",
+				"month": "{count, plural, one {{amount} pro Monat} other {{amount} alle # Monate}}",
+				"year": "{count, plural, one {{amount} pro Jahr} other {{amount} alle # Jahre}}"
+			},
+			"usage": {
+				"voice_minute": "Minuten des Telefonassistenten",
+				"sms": "Gesendete SMS, je SMS-Teil"
+			},
+			"volume": "Der Preis der erreichten Stufe gilt für alle Einheiten des Zeitraums."
+		},
+		"free": {
+			"title": "Was kostenlos bleibt",
+			"lead": "Mit oder ohne Abonnement, für alle Praxen.",
+			"items": {
+				"page": "Ihre Seite, ihre Überprüfung und ihre Aktualisierung",
+				"search": "Ihr Platz im Verzeichnis und in der Suche",
+				"booking": "Die Online-Terminbuchung, ohne Provision auf Termine",
+				"reminders": "Bestätigungen und Erinnerungen per E-Mail",
+				"agenda": "Ihr Terminkalender und der Zugang Ihres Teams",
+				"data": "Der Export und die Löschung Ihrer Daten"
+			},
+			"ranking": "Apercura verkauft weder Plätze in den Ergebnissen noch Werbung noch Sichtbarkeit. Ein Abonnement ändert nichts an der Reihenfolge der Suche."
+		}
+	},
 	"ProApi": {
 		"noScript": "Dieses Formular braucht JavaScript: Es prüft in Ihrem Browser, dass Sie kein Roboter sind, ohne Dritte. Schalten Sie es ein oder schreiben Sie uns an die Adresse im Impressum.",
 		"errors": {
@@ -19661,7 +19801,7 @@
 			"capInvalid": "Geben Sie eine ganze Zahl zwischen 1 und {max} ein.",
 			"save": "Speichern",
 			"saved": "Ihre Änderungen sind gespeichert.",
-			"notIncluded": "Erinnerungen per SMS sind für Ihre Praxis nicht enthalten.",
+			"notIncluded": "Es geht keine SMS hinaus: Ihre Praxis hat kein Abonnement, das sie enthält, oder ihre Ausgabenobergrenze ist erreicht. Siehe die Seite Kostenpflichtige Dienste.",
 			"month": "Diesen Monat",
 			"sent": "Gesendete Nachrichten",
 			"segments": "Gezählte SMS-Teile",

@@ -313,6 +313,29 @@ describe("environment validation messages", () => {
 		).toEqual(["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT"]);
 	});
 
+	it("asks for Stripe's settings only when paid services are on, and reads the plans", () => {
+		const billing = {
+			FEATURE_BILLING: "true",
+			STRIPE_SECRET_KEY: "rk_test_synthetic",
+			STRIPE_WEBHOOK_SECRET: "whsec_synthetic",
+			BILLING_PLANS: "messages:price_1+price_2:sms",
+		};
+		expect(serverSchema.parse(VALID).FEATURE_BILLING).toBe(false);
+		expect(issuesOf(serverSchema, { ...VALID, ...billing })).toEqual([]);
+		expect(issuesOf(serverSchema, { ...VALID, FEATURE_BILLING: "true" })).toEqual([
+			"STRIPE_SECRET_KEY is required when FEATURE_BILLING is on (docs/billing.md)",
+			"STRIPE_WEBHOOK_SECRET is required when FEATURE_BILLING is on (docs/billing.md)",
+			"BILLING_PLANS is required when FEATURE_BILLING is on (docs/billing.md)",
+		]);
+		expect(
+			issuesOf(serverSchema, { ...VALID, ...billing, BILLING_PLANS: "messages:price_1:ranking" }),
+		).toEqual(["BILLING_PLANS cannot be read (docs/billing.md)"]);
+		// A publishable key cannot do the work, and may have been pasted by mistake.
+		expect(
+			issuesOf(serverSchema, { ...VALID, ...billing, STRIPE_SECRET_KEY: "pk_test_synthetic" }),
+		).toEqual(["STRIPE_SECRET_KEY must be a secret or restricted key"]);
+	});
+
 	it.each([
 		["push.example.org, *.push.example.net", 0],
 		["https://push.example.org", 1],

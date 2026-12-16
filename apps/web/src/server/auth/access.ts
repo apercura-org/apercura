@@ -8,6 +8,8 @@
  * Replacements (`locum`): an assistant prepares missions and reads the applications; only the
  * owner and the practitioners commit the practice (`engage`: accept or cancel an engagement).
  *
+ * Paid services (`billing`): the owner alone, who pays for them.
+ *
  * A temporary membership (a locum during a replacement) has no role of its own: it is an assistant
  * held to one practitioner's agenda (`membershipCan`).
  *
@@ -24,6 +26,7 @@ export const statements = {
 	security: ["read", "update"],
 	audit: ["read"],
 	locum: ["read", "write", "engage"],
+	billing: ["manage"],
 } as const;
 
 export const ac = createAccessControl(statements);
@@ -37,6 +40,7 @@ export const owner = ac.newRole({
 	security: ["read", "update"],
 	audit: ["read"],
 	locum: ["read", "write", "engage"],
+	billing: ["manage"],
 });
 
 export const practitioner = ac.newRole({

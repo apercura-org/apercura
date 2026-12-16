@@ -13,8 +13,12 @@ import {
 	appointmentTypes,
 	auditEvents,
 	availabilityExceptions,
+	billingCustomers,
+	billingSubscriptions,
+	billingUsage,
 	calendars,
 	member,
+	notifications,
 	organization,
 	places,
 	practitioners,
@@ -31,6 +35,7 @@ import { and, eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET, POST } from "~/app/api/sms/report/route";
 import { exportAccount } from "~/server/account/service";
+import { FAKE_KEY, FAKE_PLANS, fakeStripe } from "~/test/fake-stripe";
 import { isolatedDatabase } from "~/test/isolated-database";
 import {
 	type Context,
@@ -41,6 +46,9 @@ import {
 import { agendaRouter } from "~/trpc/routers/agenda";
 import { bookingRouter } from "~/trpc/routers/booking";
 import { smsRouter } from "~/trpc/routers/sms";
+import { reportUsage } from "../billing/report";
+import { billingRuntime } from "../billing/runtime";
+import { releaseUsage } from "../billing/usage";
 import { BROWSER_COOKIE } from "../booking/config";
 import { purge, smsJob } from "../booking/jobs";
 import type { RenderedMail } from "../booking/mail-content";
@@ -738,19 +746,190 @@ describe.skipIf(!url)("reminders by text message (database)", { timeout: 30_000 
 			await tick();
 			expect(taken).toEqual([]);
 		});
+	});
 
-		it("records each message sent once for what the practice pays", async () => {
-			const record = vi.spyOn(smsBilling, "record");
-			const id = await queuedMessage();
-			await send();
+	describe("what the practice pays for (FEATURE_BILLING)", () => {
+		const stripe = fakeStripe();
+		const RATE = {
+			mode: "graduated",
+			tiers: [{ upTo: null, unitAmount: "10", flatAmount: "0" }],
+		};
+
+		beforeEach(async () => {
+			vi.stubEnv("FEATURE_BILLING", "true");
+			vi.stubEnv("FEATURE_NOTIFICATIONS", "true");
+			vi.stubEnv("STRIPE_SECRET_KEY", FAKE_KEY);
+			vi.stubEnv("BILLING_PLANS", FAKE_PLANS);
+			vi.stubEnv("STRIPE_METER_SMS", "apercura_sms");
+			vi.stubGlobal("fetch", stripe.fetch);
+			stripe.reset();
+			stripe.meterEvents.clear();
+			await db.delete(billingCustomers);
+			await db.delete(notifications);
+		});
+		afterEach(async () => {
+			vi.unstubAllGlobals();
+			await db.update(organization).set({ name: PRACTICE }).where(eq(organization.id, org));
+		});
+
+		/** The practice pays ten cents a part, over the weeks of these tests. */
+		async function subscribe(capCents: number | null = null) {
+			const [customer] = await db
+				.insert(billingCustomers)
+				.values({ organizationId: org, stripeCustomerId: "cus_sms", spendingCapCents: capCents })
+				.returning({ id: billingCustomers.id });
+			await db.insert(billingSubscriptions).values({
+				id: "sub_sms",
+				customerId: customer?.id ?? "",
+				planKey: "messages",
+				status: "active",
+				rates: { sms: RATE },
+				currentPeriodStart: new Date(base - DAY),
+				currentPeriodEnd: new Date(base + 29 * DAY),
+				startedAt: new Date(base - DAY),
+				syncedAt: new Date(base),
+			});
+		}
+
+		const lines = () => db.select().from(billingUsage).orderBy(billingUsage.occurredAt);
+		const notices = async () =>
+			(await db.select().from(notifications)).filter(({ kind }) => kind === "billing_cap_reached");
+
+		async function queued(times: readonly string[], practiceName = PRACTICE) {
+			await db.update(organization).set({ name: practiceName }).where(eq(organization.id, org));
+			const calendar = await openCalendar();
+			const ids = [];
+			for (const time of times) ids.push((await book(calendar, at(3, time))).id);
+			clock.now = at(2, times.at(-1) ?? "") + MINUTE;
+			await enqueueSmsReminders(db, clock.now);
+			return ids;
+		}
+
+		it("sends nothing for a practice without a subscription", async () => {
+			await subscribe();
+			const [id = ""] = await queued(["10:00"]);
+			await db.update(billingSubscriptions).set({ status: "canceled" });
+			expect(await send()).toMatchObject({ sent: 0, skipped: 1 });
+			expect(taken).toEqual([]);
+			expect(await messageOf(id)).toMatchObject({
+				status: "skipped",
+				lastError: "BILLING_REFUSED",
+				segments: null,
+			});
+			expect(await lines()).toEqual([]);
+		});
+
+		it("sends up to the spending cap, then nothing, and tells the owner", async () => {
+			await subscribe(20);
+			const [, , third = ""] = await queued(["10:00", "10:30", "11:00"]);
+			expect(await send()).toMatchObject({ sent: 2, skipped: 1 });
+			expect(taken).toHaveLength(2);
+			expect(await lines()).toHaveLength(2);
+			expect(await messageOf(third)).toMatchObject({ lastError: "BILLING_REFUSED" });
+			expect(await notices()).toMatchObject([{ userId: owner }]);
+		});
+
+		it("keeps the notice of a refusal decided as the message was about to leave", async () => {
+			// One part fits, this message takes two.
+			await subscribe(10);
+			const [id = ""] = await queued(["10:00"], "Cabinet Exemple du Grand Parc des Essais");
+			expect(await send()).toMatchObject({ sent: 0, skipped: 1 });
+			expect(taken).toEqual([]);
+			expect(await messageOf(id)).toMatchObject({
+				status: "skipped",
+				lastError: "BILLING_REFUSED",
+				segments: null,
+			});
+			expect(await lines()).toEqual([]);
+			expect(await notices()).toHaveLength(1);
+		});
+
+		it("records a message once, and tells Stripe once it cannot be given back", async () => {
+			await subscribe();
+			const [id = ""] = await queued(["10:00"]);
+			const runtime = billingRuntime();
+			if (!runtime) throw new Error("The fake has a key");
+			answer = async () => {
+				// Counted before it leaves, and the report job leaves it alone meanwhile.
+				expect(await lines()).toHaveLength(1);
+				expect(await reportUsage(db, runtime, clock.now)).toMatchObject({ reported: 0 });
+				return null;
+			};
+			expect(await send()).toMatchObject({ sent: 1 });
 			await tick();
 			const message = await messageOf(id);
-			expect(record).toHaveBeenCalledTimes(1);
-			expect(record.mock.calls[0]?.[1]).toEqual({
-				organizationId: org,
-				quantity: 1,
-				key: `sms:${message?.id}`,
+			expect(message).toMatchObject({ status: "sent", segments: 1 });
+			expect(await lines()).toMatchObject([
+				{ kind: "sms", quantity: 1, idempotencyKey: `sms:${message?.id}`, reportedAt: null },
+			]);
+			expect(await reportUsage(db, runtime, clock.now + 10 * MINUTE)).toMatchObject({
+				reported: 1,
 			});
+			expect([...stripe.meterEvents.values()]).toEqual([
+				{ name: "apercura_sms", customer: "cus_sms", value: 1 },
+			]);
+		});
+
+		it("gives back a message refused for good, not one that may have left", async () => {
+			await subscribe();
+			await queued(["10:00"]);
+			answer = async () => {
+				throw new SmsError("refused", "HTTP_400");
+			};
+			expect(await send()).toMatchObject({ failed: 1 });
+			expect(await lines()).toEqual([]);
+
+			clock.now = base;
+			await queued(["11:00"]);
+			answer = async () => {
+				throw new SmsError("unknown", "NO_ANSWER");
+			};
+			expect(await send()).toMatchObject({ failed: 1 });
+			expect(await lines()).toHaveLength(1);
+		});
+
+		it("counts a message tried again once, at the size it leaves with", async () => {
+			await subscribe();
+			const [id = ""] = await queued(["14:30"]);
+			answer = async () => {
+				expect(await lines()).toMatchObject([{ quantity: 1 }]);
+				throw new SmsError("retry", "HTTP_503");
+			};
+			expect(await send()).toMatchObject({ waiting: 1 });
+			expect(await lines()).toEqual([]);
+
+			// Two parts, now that the practice's name is longer.
+			const name = "Cabinet Exemple du Grand Parc des Essais";
+			await db.update(organization).set({ name }).where(eq(organization.id, org));
+			answer = async () => null;
+			clock.now += MINUTE;
+			expect(await send()).toMatchObject({ sent: 1 });
+			expect(await messageOf(id)).toMatchObject({ attempts: 2, segments: 2 });
+			expect(await lines()).toMatchObject([{ quantity: 2 }]);
+		});
+
+		it("never takes back a line Stripe was told of", async () => {
+			await subscribe();
+			await queued(["10:00"]);
+			await send();
+			const [line] = await lines();
+			const release = () =>
+				db.transaction((tx) =>
+					releaseUsage(tx, { organizationId: org, idempotencyKey: line?.idempotencyKey ?? "" }),
+				);
+			await db.update(billingUsage).set({ attempts: 1 });
+			await release();
+			expect(await lines()).toHaveLength(1);
+			await db.update(billingUsage).set({ attempts: 0 });
+			await release();
+			expect(await lines()).toEqual([]);
+		});
+
+		it("records nothing, and holds nothing back, once it is off", async () => {
+			vi.stubEnv("FEATURE_BILLING", "false");
+			await queued(["10:00"]);
+			expect(await send()).toMatchObject({ sent: 1 });
+			expect(await lines()).toEqual([]);
 		});
 	});
 

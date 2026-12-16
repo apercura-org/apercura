@@ -59,6 +59,7 @@ export const PRO_MESSAGES = {
 		"Agenda.common",
 		"auth.errors",
 	],
+	billing: ["Billing.leave", "Billing.cap"],
 	openings: [
 		"Openings",
 		"Locum.common",

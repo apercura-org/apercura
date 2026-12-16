@@ -26,6 +26,7 @@ import {
 	WIDGET_CONTENT_SECURITY_POLICY,
 	widgetPathPattern,
 } from "./lib/security-headers";
+import { billingOffered } from "./server/billing/config";
 import {
 	BOOKING_COUNTRIES,
 	patientMessagesOffered,
@@ -377,6 +378,9 @@ const PATIENT_MESSAGE_PAGES = /^\/[^/]+\/pro\/messages-patients(?:\/|$)/;
 /** The pages of the establishments their structure manages: the same path in every locale. */
 const STRUCTURE_PAGES = /^\/[^/]+\/pro\/structures(?:\/|$)/;
 
+/** The page of the paid services: the same path in every locale. */
+const BILLING_PAGE = /^\/[^/]+\/pro\/facturation(?:\/|$)/;
+
 /**
  * A page of a module that is switched off (or not offered in the locale's market), or the guide
  * that explains one (`isSwitchedOffGuide`): its address is that of a page that does not exist, a
@@ -397,6 +401,7 @@ function switchedOffPage(request: NextRequest): NextResponse | null {
 		(STRUCTURE_PAGES.test(pathname) && !structuresOffered(locale)) ||
 		(PRO_API_PAGES.has(pathname) && !proApiPageEnabled()) ||
 		(PRO_API_ADMIN_PAGES.test(pathname) && !proApiAdminEnabled()) ||
+		(BILLING_PAGE.test(pathname) && !billingOffered(locale)) ||
 		isSwitchedOffGuide(pathname);
 	if (!off) return null;
 	const target = request.nextUrl.clone();
@@ -479,8 +484,7 @@ const LOCALE_PREFIX = new RegExp(`^/(?:${LOCALE_SEGMENTS.join("|")})(?:/|$)`, "i
  *    they render for each request (`dutyRouteAnswer`). So is the 404 of the notifications' pages
  *    and of the practice site's editor where there are none (`hiddenNotificationsPage`,
  *    `hiddenPracticeSitePage`).
- * 6c. Replacements between practitioners and the establishments' pages when they are switched
- *    off: a 404 (`switchedOffPage`).
+ * 6c. The pages of a module that is switched off: a 404 (`switchedOffPage`).
  * 6d. France's static pages that speak of a module (its tools, the privacy notice, the terms, the
  *    guides): served from their copy for the modules switched on (`pageWithModules`).
  * 7. Locale routing (next-intl): every locale under its prefix (`/fr`, `/fr-en`, `/fr-de`…).

@@ -37,6 +37,7 @@ import {
 import { and, desc, eq, inArray, isNull, ne, sql } from "drizzle-orm";
 import { parsePractitionerRef } from "~/lib/practitioner-ref";
 import { recordAudit } from "../audit";
+import { closeBilling } from "../billing/lifecycle";
 import { revokeOrganizationFeeds } from "../booking/feeds";
 import {
 	generateManageToken,
@@ -769,6 +770,8 @@ async function approveInTx(
 		namedOn.push(...ended.practitionerIds);
 		// What they looked for under this name is not the new owner's word.
 		await withdrawOpenings(tx, organizationId, now.getTime());
+		// Nor is what they subscribed to: they stop paying, and their card and invoices stay theirs.
+		await closeBilling(tx, { organizationId, nowMs: now.getTime() });
 		// Their web site names them as its publisher: it is theirs, not the page's.
 		await tx.delete(practiceSites).where(eq(practiceSites.practitionerId, practitioner.id));
 	} else {

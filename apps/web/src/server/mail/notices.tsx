@@ -29,7 +29,8 @@ export type NoticeKind =
 	| "licenceRefused"
 	| "licenceRevoked"
 	| "licenceReminder"
-	| "adminLicences";
+	| "adminLicences"
+	| "billingCapReached";
 
 /**
  * Sends one of the platform's short notices in the recipient's locale.

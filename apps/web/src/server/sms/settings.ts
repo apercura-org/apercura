@@ -52,7 +52,7 @@ export async function smsSettingsOf(
 			})
 			.from(smsOutbox)
 			.where(eq(smsOutbox.organizationId, organizationId)),
-		smsBilling.allowed(db, organizationId),
+		smsBilling.allowed(db, organizationId, nowMs),
 	]);
 	const maxCap = serverMonthlyCap();
 	return {
@@ -97,7 +97,7 @@ export async function saveSmsSettings(
 ) {
 	assertOffered();
 	if (input.monthlyCap > serverMonthlyCap()) throw new BookingError("INVALID_INPUT");
-	if (input.enabled && !(await smsBilling.allowed(db, organizationId))) {
+	if (input.enabled && !(await smsBilling.allowed(db, organizationId, nowMs))) {
 		throw new BookingError("SMS_NOT_INCLUDED");
 	}
 	const values = { ...input, updatedAt: new Date(nowMs) };
