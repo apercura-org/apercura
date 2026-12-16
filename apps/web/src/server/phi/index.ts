@@ -10,7 +10,7 @@ import "server-only";
  * Importing `@apercura/core/crypto` anywhere else fails `bun run check` (Biome
  * `noRestrictedImports`, see biome.json).
  */
-import { randomUUID } from "node:crypto";
+import { createHmac, randomUUID } from "node:crypto";
 import {
 	blindIndex,
 	type DataKey,
@@ -518,6 +518,18 @@ export function patientIndexes(
 		emailBidx: values.email ? blindIndex(values.email, key, "email") : null,
 		phoneBidx: values.phone ? blindIndex(values.phone, key, "phone") : null,
 	};
+}
+
+/**
+ * Keyed hash of the commune of a home visit (INSEE code), stored beside the appointment: the
+ * server tells which commune of a service area it is without decrypting the address. The codes are
+ * public and few: only the key, which the database does not hold, keeps it from being read there.
+ */
+export function communeIndex(organizationId: string, communeCode: string): string {
+	return createHmac("sha256", organizationIndexKey(organizationId))
+		.update(`commune:${communeCode}`, "utf8")
+		.digest("hex")
+		.slice(0, 32);
 }
 
 // ---------------------------------------------------------------------------

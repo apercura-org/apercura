@@ -145,6 +145,7 @@ export const APP_SEGMENTS = [
 	"territoires",
 	"territory-logo",
 	"theme.js",
+	"tournee",
 	"trpc",
 	"unsubscribe",
 	"verification",

@@ -5,6 +5,7 @@ export * from "./care";
 export * from "./claim-letters";
 export * from "./claims";
 export * from "./directory";
+export * from "./home-rounds";
 export * from "./locum";
 export * from "./locum-handover";
 export * from "./locum-openings";

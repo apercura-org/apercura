@@ -12,6 +12,7 @@ import {
 } from "../time/local";
 import { type Interval, subtractIntervals, unionIntervals } from "./intervals";
 import { assertOccupancyType, occupancy } from "./occupancy";
+import { distanceConflict } from "./travel";
 import type {
 	AppointmentType,
 	AvailabilityException,
@@ -187,7 +188,9 @@ function offeredToPatient(query: SlotQuery): boolean {
  * - the appointment itself (without buffers) ends inside its window — buffers may spill out;
  * - `occupancy(type, s)` overlaps no busy interval (half-open, so back-to-back is fine), and a
  *   home visit's travel before it overlaps no entry that does not travel, nor the other way
- *   round (the rule of {@link travelConflict}).
+ *   round (the rule of {@link travelConflict});
+ * - the travel to and from each busy interval that states one fits too (the rule of
+ *   {@link distanceConflict}).
  *
  * Pure: no clock read, no I/O.
  *
@@ -239,7 +242,9 @@ export function computeSlots(input: ComputeSlotsInput): number[] {
 			end: interval.endMs,
 		})),
 	);
-	const travelMs = (type.travelMin ?? 0) * MINUTE_MS;
+	const distant = input.busy.filter((interval) => interval.travel !== undefined);
+	const travelMin = type.travelMin ?? 0;
+	const travelMs = travelMin * MINUTE_MS;
 	const stepMs = settings.stepMin * MINUTE_MS;
 	const durationMs = type.durationMin * MINUTE_MS;
 
@@ -264,7 +269,20 @@ export function computeSlots(input: ComputeSlotsInput): number[] {
 						overlapsAny(still, occupied.fromMs - travelMs, occupied.untilMs)
 					: overlapsAny(still, occupied.fromMs, occupied.untilMs) ||
 						overlapsAny(visitsWithTravelBefore, occupied.fromMs, occupied.untilMs);
-			if (!blocked) {
+			if (
+				!blocked &&
+				!distant.some((interval) =>
+					distanceConflict(
+						{ ...occupied, travelMin },
+						{
+							fromMs: interval.startMs,
+							untilMs: interval.endMs,
+							travelMin: interval.travelMin ?? 0,
+						},
+						interval.travel,
+					),
+				)
+			) {
 				slots.push(start);
 			}
 		}

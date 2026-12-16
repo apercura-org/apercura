@@ -3103,7 +3103,10 @@
 			"bloodTest": "Prise de sang",
 			"injection": "Injection",
 			"dressing": "Pansement",
-			"homeCare": "Soins à domicile"
+			"homeCare": "Soins à domicile",
+			"homeRehabilitation": "Rééducation à domicile",
+			"homeFollowUp": "Visite à domicile de la sage-femme",
+			"homeConsultation": "Visite à domicile du médecin"
 		},
 		"email": {
 			"wordmark": "Apercura",
@@ -5173,6 +5176,76 @@
 				"proof": "La vérification anti-robot n’a pas abouti. Réessayez dans un instant.",
 				"claimed": "Cette page est déjà gérée par son praticien : ouvrez une revendication."
 			}
+		}
+	},
+	"HomeRounds": {
+		"settings": {
+			"heading": "Tournées à domicile",
+			"lead": "Le temps gardé pour le trajet entre deux rendez-vous, quand l’un d’eux est une visite à domicile.",
+			"mode": "Temps de trajet",
+			"modeFixed": "Fixe : le temps de trajet de chaque motif",
+			"modeDistance": "Selon la distance entre les communes",
+			"modeDistanceHint": "Le temps est calculé entre les centres des deux communes, puis arrondi aux 5 minutes supérieures. Il n’est jamais plus court que le temps de trajet du motif. Un horaire n’est proposé aux patients que s’il convient à toutes les communes que vous desservez.",
+			"pace": "Où vous roulez le plus",
+			"paceTown": "En ville (25 km/h en moyenne)",
+			"paceCountry": "À la campagne (50 km/h en moyenne)",
+			"kept": "Les rendez-vous déjà pris gardent leur horaire.",
+			"save": "Enregistrer",
+			"saved": "Temps de trajet enregistrés."
+		},
+		"page": {
+			"metaTitle": "Tournée à domicile",
+			"title": "Tournée à domicile",
+			"lead": "Les visites à domicile d’une journée dans l’ordre, avec les trajets entre elles.",
+			"link": "Tournée à domicile",
+			"back": "Retour à l’agenda",
+			"days": "Jour affiché",
+			"previous": "Jour précédent",
+			"today": "Aujourd’hui",
+			"next": "Jour suivant",
+			"print": "Imprimer la tournée",
+			"printNote": "La page imprimée contient des noms et des adresses : gardez-la sur vous, puis détruisez-la.",
+			"loading": "Chargement de la tournée",
+			"stops": "Étapes de la journée",
+			"empty": "Aucune visite à domicile ce jour-là.",
+			"total": "Trajets au total : {duration}",
+			"minutes": "{minutes} min",
+			"hours": "{hours} h {minutes} min",
+			"leg": "Trajet : {duration}",
+			"legUnknown": "Trajet : {duration} (temps fixe, commune inconnue)",
+			"fromPractice": "Depuis le cabinet : {duration}",
+			"backToPractice": "Retour au cabinet : {duration}",
+			"estimate": "Les trajets sont calculés entre les centres des communes, à partir de celle du cabinet. Prévoyez plus pour la circulation et le stationnement.",
+			"late": "Ne tient pas : vous arriveriez {duration} après le début.",
+			"lateCount": "{count, plural, one {# étape ne peut pas être atteinte à l’heure.} many {# étapes ne peuvent pas être atteintes à l’heure.} other {# étapes ne peuvent pas être atteintes à l’heure.}}",
+			"pending": "Demande en attente de votre réponse",
+			"noAddress": "Aucune adresse notée",
+			"atPractice": "Soin au cabinet",
+			"movable": "Cet horaire peut bouger",
+			"map": "Ouvrir dans l’application de cartes",
+			"mapHint": "« Ouvrir dans l’application de cartes » donne la rue et la commune à l’application de cartes de votre appareil, qui peut les envoyer à son éditeur. Le nom du patient n’est pas donné.",
+			"copy": "Copier l’adresse",
+			"copied": "Adresse copiée.",
+			"copyFailed": "L’adresse n’a pas pu être copiée.",
+			"failed": "Cela n’a pas fonctionné. Réessayez dans un instant."
+		},
+		"proposal": {
+			"heading": "Un ordre plus court",
+			"lead": "Cochez les visites dont l’horaire peut bouger : un horaire donné à un patient reste fixe tant que vous ne le faites pas. Rien ne change avant votre confirmation.",
+			"ask": "Proposer un ordre",
+			"none": "Aucun ordre plus court avec les visites que vous avez cochées.",
+			"noneMarked": "Cochez au moins une visite dont l’horaire peut bouger.",
+			"gain": "Les trajets passeraient de {before} à {after}.",
+			"moves": "Nouveaux horaires à confirmer",
+			"move": "{patient} : {from} → {to}",
+			"tick": "Cochez chaque nouvel horaire que vous confirmez.",
+			"confirm": "Déplacer les visites cochées",
+			"nothingTicked": "Cochez au moins un nouvel horaire.",
+			"told": "Chaque patient dont l’adresse e-mail est confirmée est prévenu du nouvel horaire.",
+			"moved": "{count, plural, one {La visite a été déplacée.} many {Les # visites ont été déplacées.} other {Les # visites ont été déplacées.}}",
+			"toCall": "Sans adresse e-mail confirmée, à appeler : {patients}.",
+			"taken": "Ces horaires ne tiennent pas avec le reste de l’agenda. Cochez tous les nouveaux horaires, ou demandez un autre ordre.",
+			"changed": "L’agenda a changé entre-temps. Demandez un autre ordre."
 		}
 	},
 	"Agenda": {

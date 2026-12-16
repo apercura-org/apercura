@@ -13,6 +13,7 @@ import { ExceptionsEditor } from "./settings/exceptions-editor";
 import { FeedSettings } from "./settings/feed-settings";
 import { Gate } from "./settings/gate";
 import { PlacesList } from "./settings/places-list";
+import { RoundsSettings } from "./settings/rounds-settings";
 import { RulesEditor } from "./settings/rules-editor";
 import { type Calendar, type Overview, SettingsSection } from "./settings/settings-shared";
 import { SmsSettings } from "./settings/sms-settings";
@@ -34,15 +35,19 @@ export function AgendaSettings({
 	organizationId,
 	calendarSync,
 	sms,
+	homeRounds,
 }: {
 	organizationId: string;
 	/** Set when the practitioner's own calendar can be linked (FEATURE_CALENDAR_SYNC). */
 	calendarSync: CalendarSyncOptions | null;
 	/** Whether reminders can be sent by text message (FEATURE_SMS). */
 	sms: boolean;
+	/** Whether travel times may come from the distance (FEATURE_HOME_ROUNDS). */
+	homeRounds: boolean;
 }) {
 	const t = useTranslations("Agenda.settings");
 	const tSms = useTranslations("Sms.settings");
+	const tRounds = useTranslations("HomeRounds.settings");
 	const tCommon = useTranslations("Agenda.common");
 	const locale = useLocale();
 	const trpc = useTRPC();
@@ -84,6 +89,7 @@ export function AgendaSettings({
 					["settings-rules", t("rules.heading")],
 					["settings-exceptions", t("exceptions.heading")],
 					["settings-booking", t("booking.heading")],
+					...(homeRounds ? [["settings-rounds", tRounds("heading")] as const] : []),
 					["settings-feed", t("feed.heading")],
 					...(calendarSync ? [["settings-sync", t("sync.heading")] as const] : []),
 					...(sms ? [["settings-sms", tSms("heading")] as const] : []),
@@ -136,6 +142,7 @@ export function AgendaSettings({
 						patientMessagesOffered={data.patientMessagesOffered}
 						calendarSync={calendarSync}
 						sms={sms}
+						homeRounds={homeRounds}
 						onChanged={refresh}
 					/>
 				) : null}
@@ -154,6 +161,7 @@ function CalendarSettings({
 	patientMessagesOffered,
 	calendarSync,
 	sms,
+	homeRounds,
 	onChanged,
 }: {
 	organizationId: string;
@@ -164,10 +172,12 @@ function CalendarSettings({
 	patientMessagesOffered: boolean;
 	calendarSync: CalendarSyncOptions | null;
 	sms: boolean;
+	homeRounds: boolean;
 	onChanged: () => Promise<unknown>;
 }) {
 	const t = useTranslations("Agenda.settings");
 	const tSms = useTranslations("Sms.settings");
+	const tRounds = useTranslations("HomeRounds.settings");
 	const editor = { organizationId, calendar, onChanged };
 	return (
 		<div className="flex flex-col gap-12 lg:gap-16">
@@ -195,6 +205,11 @@ function CalendarSettings({
 					patientMessagesOffered={patientMessagesOffered}
 				/>
 			</SettingsSection>
+			{homeRounds ? (
+				<SettingsSection id="settings-rounds" title={tRounds("heading")} lead={tRounds("lead")}>
+					<RoundsSettings {...editor} />
+				</SettingsSection>
+			) : null}
 			<SettingsSection id="settings-feed" title={t("feed.heading")} lead={t("feed.lead")}>
 				<FeedSettings {...editor} />
 			</SettingsSection>

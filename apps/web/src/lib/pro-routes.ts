@@ -21,6 +21,7 @@ export const PRO_ROUTES = {
 	agendaSettings: "/pro/agenda/reglages",
 	accessLog: "/pro/agenda/journal",
 	patientMessages: "/pro/messages-patients",
+	homeRound: "/pro/agenda/tournee",
 	team: "/pro/equipe",
 	structures: "/pro/structures",
 	notifications: "/pro/notifications",

@@ -3103,7 +3103,10 @@
 			"bloodTest": "Blood test",
 			"injection": "Injection",
 			"dressing": "Wound dressing",
-			"homeCare": "Home care"
+			"homeCare": "Home care",
+			"homeRehabilitation": "Rehabilitation at home",
+			"homeFollowUp": "Midwife home visit",
+			"homeConsultation": "Doctor’s home visit"
 		},
 		"email": {
 			"wordmark": "Apercura",
@@ -5173,6 +5176,76 @@
 				"proof": "The anti-robot check did not complete. Try again in a moment.",
 				"claimed": "This page is already managed by its practitioner: open a claim."
 			}
+		}
+	},
+	"HomeRounds": {
+		"settings": {
+			"heading": "Home visit rounds",
+			"lead": "How much time is kept for travel between two appointments, when one of them is a home visit.",
+			"mode": "Travel time",
+			"modeFixed": "Fixed: the travel time of each reason",
+			"modeDistance": "From the distance between the towns",
+			"modeDistanceHint": "The time is worked out between the centres of the two towns and rounded up to 5 minutes. It is never shorter than the travel time of the reason. Patients are offered a time only if it suits every town you serve.",
+			"pace": "Where you mostly drive",
+			"paceTown": "In town (25 km/h on average)",
+			"paceCountry": "In the country (50 km/h on average)",
+			"kept": "Appointments already taken keep their times.",
+			"save": "Save",
+			"saved": "Travel times saved."
+		},
+		"page": {
+			"metaTitle": "Home visit round",
+			"title": "Home visit round",
+			"lead": "The home visits of a day in order, with the travel between them.",
+			"link": "Home visit round",
+			"back": "Back to the agenda",
+			"days": "Day shown",
+			"previous": "Previous day",
+			"today": "Today",
+			"next": "Next day",
+			"print": "Print the round",
+			"printNote": "The printed page holds names and addresses: keep it with you, then destroy it.",
+			"loading": "Loading the round",
+			"stops": "Stops of the day",
+			"empty": "No home visit on this day.",
+			"total": "Travel in total: {duration}",
+			"minutes": "{minutes} min",
+			"hours": "{hours} h {minutes} min",
+			"leg": "Travel: {duration}",
+			"legUnknown": "Travel: {duration} (fixed time, the town is not known)",
+			"fromPractice": "From the practice: {duration}",
+			"backToPractice": "Back to the practice: {duration}",
+			"estimate": "Travel is worked out between the centres of the towns, from the practice’s own town. Allow more for traffic and parking.",
+			"late": "Does not fit: you would arrive {duration} after the start.",
+			"lateCount": "{count, plural, one {# stop cannot be reached in time.} other {# stops cannot be reached in time.}}",
+			"pending": "Request waiting for your answer",
+			"noAddress": "No address noted",
+			"atPractice": "Care at the practice",
+			"movable": "This time may move",
+			"map": "Open in the map app",
+			"mapHint": "“Open in the map app” gives the street and the town to the map application of your device, which may send them to its publisher. The patient’s name is not given.",
+			"copy": "Copy the address",
+			"copied": "Address copied.",
+			"copyFailed": "The address could not be copied.",
+			"failed": "That did not work. Try again in a moment."
+		},
+		"proposal": {
+			"heading": "A shorter order",
+			"lead": "Mark the visits whose time may move: a time given to a patient stays fixed until you do. Nothing changes until you confirm.",
+			"ask": "Propose an order",
+			"none": "No shorter order was found with the visits you marked.",
+			"noneMarked": "Mark at least one visit whose time may move.",
+			"gain": "Travel would go from {before} to {after}.",
+			"moves": "New times to confirm",
+			"move": "{patient}: {from} → {to}",
+			"tick": "Tick each new time you confirm.",
+			"confirm": "Move the ticked visits",
+			"nothingTicked": "Tick at least one new time.",
+			"told": "Each patient with a confirmed e-mail address is told of the new time.",
+			"moved": "{count, plural, one {The visit was moved.} other {The # visits were moved.}}",
+			"toCall": "No confirmed e-mail address, call them: {patients}.",
+			"taken": "These times do not fit with the rest of the agenda. Tick every new time, or ask for another order.",
+			"changed": "The agenda changed in the meantime. Ask for another order."
 		}
 	},
 	"Agenda": {

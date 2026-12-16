@@ -3105,7 +3105,10 @@
 			"bloodTest": "Blutabnahme",
 			"injection": "Injektion",
 			"dressing": "Verbandswechsel",
-			"homeCare": "Pflege zu Hause"
+			"homeCare": "Pflege zu Hause",
+			"homeRehabilitation": "Physiotherapie zu Hause",
+			"homeFollowUp": "Hausbesuch der Hebamme",
+			"homeConsultation": "Ärztlicher Hausbesuch"
 		},
 		"email": {
 			"wordmark": "Apercura",
@@ -5175,6 +5178,76 @@
 				"proof": "Die Prüfung gegen Roboter wurde nicht abgeschlossen. Versuchen Sie es gleich noch einmal.",
 				"claimed": "Diese Seite wird bereits von ihrer Gesundheitsfachkraft verwaltet: Eröffnen Sie eine Beanspruchung."
 			}
+		}
+	},
+	"HomeRounds": {
+		"settings": {
+			"heading": "Hausbesuchstouren",
+			"lead": "Wie viel Zeit für die Fahrt zwischen zwei Terminen freigehalten wird, wenn einer davon ein Hausbesuch ist.",
+			"mode": "Fahrzeit",
+			"modeFixed": "Fest: die Fahrzeit jeder Terminart",
+			"modeDistance": "Nach der Entfernung zwischen den Orten",
+			"modeDistanceHint": "Die Zeit wird zwischen den Mittelpunkten der beiden Orte berechnet und auf 5 Minuten aufgerundet. Sie ist nie kürzer als die Fahrzeit der Terminart. Patienten wird eine Uhrzeit nur angeboten, wenn sie für alle Ihre Orte passt.",
+			"pace": "Wo Sie meistens fahren",
+			"paceTown": "In der Stadt (im Schnitt 25 km/h)",
+			"paceCountry": "Auf dem Land (im Schnitt 50 km/h)",
+			"kept": "Bereits vergebene Termine behalten ihre Uhrzeit.",
+			"save": "Speichern",
+			"saved": "Fahrzeiten gespeichert."
+		},
+		"page": {
+			"metaTitle": "Hausbesuchstour",
+			"title": "Hausbesuchstour",
+			"lead": "Die Hausbesuche eines Tages in ihrer Reihenfolge, mit den Fahrten dazwischen.",
+			"link": "Hausbesuchstour",
+			"back": "Zurück zum Terminkalender",
+			"days": "Angezeigter Tag",
+			"previous": "Vorheriger Tag",
+			"today": "Heute",
+			"next": "Nächster Tag",
+			"print": "Tour drucken",
+			"printNote": "Der Ausdruck enthält Namen und Adressen: Behalten Sie ihn bei sich und vernichten Sie ihn danach.",
+			"loading": "Tour wird geladen",
+			"stops": "Stationen des Tages",
+			"empty": "Kein Hausbesuch an diesem Tag.",
+			"total": "Fahrzeit insgesamt: {duration}",
+			"minutes": "{minutes} Min.",
+			"hours": "{hours} Std. {minutes} Min.",
+			"leg": "Fahrt: {duration}",
+			"legUnknown": "Fahrt: {duration} (feste Zeit, Ort nicht bekannt)",
+			"fromPractice": "Ab der Praxis: {duration}",
+			"backToPractice": "Zurück zur Praxis: {duration}",
+			"estimate": "Die Fahrten werden zwischen den Mittelpunkten der Orte berechnet, ab dem Ort der Praxis. Planen Sie mehr Zeit für Verkehr und Parkplatzsuche ein.",
+			"late": "Passt nicht: Sie kämen {duration} nach Beginn an.",
+			"lateCount": "{count, plural, one {# Station ist nicht rechtzeitig erreichbar.} other {# Stationen sind nicht rechtzeitig erreichbar.}}",
+			"pending": "Anfrage wartet auf Ihre Antwort",
+			"noAddress": "Keine Adresse notiert",
+			"atPractice": "Behandlung in der Praxis",
+			"movable": "Diese Uhrzeit ist verschiebbar",
+			"map": "In der Karten-App öffnen",
+			"mapHint": "„In der Karten-App öffnen“ gibt Straße und Ort an die Karten-App Ihres Geräts weiter, die sie an ihren Anbieter senden kann. Der Name des Patienten wird nicht weitergegeben.",
+			"copy": "Adresse kopieren",
+			"copied": "Adresse kopiert.",
+			"copyFailed": "Die Adresse konnte nicht kopiert werden.",
+			"failed": "Das hat nicht funktioniert. Versuchen Sie es gleich noch einmal."
+		},
+		"proposal": {
+			"heading": "Eine kürzere Reihenfolge",
+			"lead": "Markieren Sie die Besuche, deren Uhrzeit verschiebbar ist: Eine mit dem Patienten vereinbarte Uhrzeit bleibt bis dahin fest. Nichts ändert sich ohne Ihre Bestätigung.",
+			"ask": "Reihenfolge vorschlagen",
+			"none": "Mit den markierten Besuchen wurde keine kürzere Reihenfolge gefunden.",
+			"noneMarked": "Markieren Sie mindestens einen Besuch, dessen Uhrzeit verschiebbar ist.",
+			"gain": "Die Fahrzeit würde von {before} auf {after} sinken.",
+			"moves": "Neue Uhrzeiten zum Bestätigen",
+			"move": "{patient}: {from} → {to}",
+			"tick": "Haken Sie jede neue Uhrzeit an, die Sie bestätigen.",
+			"confirm": "Angehakte Besuche verschieben",
+			"nothingTicked": "Haken Sie mindestens eine neue Uhrzeit an.",
+			"told": "Jeder Patient mit bestätigter E-Mail-Adresse wird über die neue Uhrzeit informiert.",
+			"moved": "{count, plural, one {Der Besuch wurde verschoben.} other {Die # Besuche wurden verschoben.}}",
+			"toCall": "Ohne bestätigte E-Mail-Adresse, bitte anrufen: {patients}.",
+			"taken": "Diese Uhrzeiten passen nicht zum übrigen Terminkalender. Haken Sie alle neuen Uhrzeiten an oder lassen Sie eine andere Reihenfolge vorschlagen.",
+			"changed": "Der Terminkalender hat sich inzwischen geändert. Lassen Sie eine andere Reihenfolge vorschlagen."
 		}
 	},
 	"Agenda": {

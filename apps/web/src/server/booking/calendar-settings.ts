@@ -1,4 +1,9 @@
-import { isInseeCode, normalizeServiceArea, presetsForSpecialty } from "@apercura/core/booking";
+import {
+	homeVisitPresets,
+	isInseeCode,
+	normalizeServiceArea,
+	presetsForSpecialty,
+} from "@apercura/core/booking";
 import {
 	parseLocalDate,
 	parseLocalDateTime,
@@ -23,7 +28,7 @@ import type { Locale } from "~/i18n/locales";
 import { hashOpaqueToken, newOpaqueToken } from "~/server/phi";
 import { siteAddressLine } from "~/server/queries/site-address";
 import { findCalendar } from "./availability";
-import { patientMessagesEnabled, waitlistEnabled } from "./config";
+import { homeRoundsEnabled, patientMessagesEnabled, waitlistEnabled } from "./config";
 import { BookingError, isUniqueViolation } from "./errors";
 import { agendaRequirements } from "./gate";
 import { areaCommunes, assertKnownCommunes, communesAround } from "./home-visit";
@@ -83,7 +88,12 @@ export async function presetsFor(
 		throw new BookingError("NOT_FOUND");
 	}
 	const t = createTranslator({ locale, messages: messagesFor(locale) });
-	return presetsForSpecialty(row.listingSlug ?? "").map((preset) => ({
+	const slug = row.listingSlug ?? "";
+	const presets = [
+		...presetsForSpecialty(slug),
+		...(homeRoundsEnabled() ? homeVisitPresets(slug) : []),
+	];
+	return presets.map((preset) => ({
 		...preset,
 		name: t(preset.nameKey as never),
 	}));

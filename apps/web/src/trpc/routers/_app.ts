@@ -11,6 +11,7 @@ import { claimLettersRouter } from "./claim-letters";
 import { claimsRouter } from "./claims";
 import { gdprRouter } from "./gdpr";
 import { healthRouter } from "./health";
+import { homeRoundsRouter } from "./home-rounds";
 import { locumRouter } from "./locum";
 import { locumHandoverRouter } from "./locum-handover";
 import { messagingRouter } from "./messaging";
@@ -38,6 +39,7 @@ export const appRouter = createTRPCRouter({
 	calendar: calendarRouter,
 	calendarSync: calendarSyncRouter,
 	sms: smsRouter,
+	homeRounds: homeRoundsRouter,
 	team: teamRouter,
 	audit: auditRouter,
 	notifications: notificationsRouter,

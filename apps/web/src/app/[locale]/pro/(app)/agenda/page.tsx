@@ -8,11 +8,12 @@ import { WeekView } from "~/components/pro/agenda/week-view";
 import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
+import { Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { NO_INDEX, resolveLocale } from "~/lib/locale";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { requireProAccess } from "~/server/auth/guard";
-import { patientMessagesOffered } from "~/server/booking/config";
+import { homeRoundsEnabled, patientMessagesOffered } from "~/server/booking/config";
 import { getDb } from "~/server/db";
 import { activeAgendaAccess } from "~/server/locum/handover/active-access";
 import { getProContext } from "~/server/pro-context";
@@ -48,6 +49,7 @@ async function Week({
 		);
 	}
 	const { practice } = await getProContext(userId);
+	const tRounds = await getTranslations({ locale, namespace: "HomeRounds.page" });
 	return (
 		<ProShell
 			locale={locale}
@@ -59,6 +61,13 @@ async function Week({
 				<OpenReplacements locale={locale} accesses={accesses} />
 				{practice && patientMessagesOffered(locale) ? (
 					<UnreadMessages organizationId={practice.organizationId} />
+				) : null}
+				{practice && homeRoundsEnabled() ? (
+					<p>
+						<Link href={PRO_ROUTES.homeRound} className="link inline-flex min-h-11 items-center">
+							{tRounds("link")}
+						</Link>
+					</p>
 				) : null}
 				{practice ? (
 					<WeekView

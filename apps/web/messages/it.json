@@ -3103,7 +3103,10 @@
 			"bloodTest": "Prelievo di sangue",
 			"injection": "Iniezione",
 			"dressing": "Medicazione",
-			"homeCare": "Cure a domicilio"
+			"homeCare": "Cure a domicilio",
+			"homeRehabilitation": "Riabilitazione a domicilio",
+			"homeFollowUp": "Visita domiciliare dell’ostetrica",
+			"homeConsultation": "Visita medica a domicilio"
 		},
 		"email": {
 			"wordmark": "Apercura",
@@ -5173,6 +5176,76 @@
 				"proof": "La verifica anti-robot non si è conclusa. Riprovi tra un momento.",
 				"claimed": "Questa pagina è già gestita dal suo professionista: apra una rivendicazione."
 			}
+		}
+	},
+	"HomeRounds": {
+		"settings": {
+			"heading": "Giri di visite a domicilio",
+			"lead": "Il tempo tenuto libero per il tragitto tra due appuntamenti, quando uno dei due è una visita a domicilio.",
+			"mode": "Tempo di tragitto",
+			"modeFixed": "Fisso: il tempo di tragitto di ogni motivo",
+			"modeDistance": "In base alla distanza tra i comuni",
+			"modeDistanceHint": "Il tempo è calcolato tra i centri dei due comuni e arrotondato ai 5 minuti superiori. Non è mai più breve del tempo di tragitto del motivo. Un orario è proposto ai pazienti solo se va bene per tutti i comuni che serve.",
+			"pace": "Dove guida di più",
+			"paceTown": "In città (25 km/h in media)",
+			"paceCountry": "In campagna (50 km/h in media)",
+			"kept": "Gli appuntamenti già presi mantengono il loro orario.",
+			"save": "Salva",
+			"saved": "Tempi di tragitto salvati."
+		},
+		"page": {
+			"metaTitle": "Giro di visite a domicilio",
+			"title": "Giro di visite a domicilio",
+			"lead": "Le visite a domicilio di una giornata in ordine, con i tragitti tra l’una e l’altra.",
+			"link": "Giro di visite a domicilio",
+			"back": "Torna all’agenda",
+			"days": "Giorno mostrato",
+			"previous": "Giorno precedente",
+			"today": "Oggi",
+			"next": "Giorno successivo",
+			"print": "Stampa il giro",
+			"printNote": "La pagina stampata contiene nomi e indirizzi: la tenga con sé, poi la distrugga.",
+			"loading": "Caricamento del giro",
+			"stops": "Tappe della giornata",
+			"empty": "Nessuna visita a domicilio in questo giorno.",
+			"total": "Tragitti in totale: {duration}",
+			"minutes": "{minutes} min",
+			"hours": "{hours} h {minutes} min",
+			"leg": "Tragitto: {duration}",
+			"legUnknown": "Tragitto: {duration} (tempo fisso, comune sconosciuto)",
+			"fromPractice": "Dallo studio: {duration}",
+			"backToPractice": "Ritorno allo studio: {duration}",
+			"estimate": "I tragitti sono calcolati tra i centri dei comuni, a partire da quello dello studio. Preveda più tempo per il traffico e il parcheggio.",
+			"late": "Non ci sta: arriverebbe {duration} dopo l’inizio.",
+			"lateCount": "{count, plural, one {# tappa non è raggiungibile in tempo.} many {# tappe non sono raggiungibili in tempo.} other {# tappe non sono raggiungibili in tempo.}}",
+			"pending": "Richiesta in attesa della sua risposta",
+			"noAddress": "Nessun indirizzo annotato",
+			"atPractice": "Cura in studio",
+			"movable": "Questo orario può cambiare",
+			"map": "Apri nell’app delle mappe",
+			"mapHint": "«Apri nell’app delle mappe» dà la via e il comune all’app delle mappe del suo dispositivo, che può inviarli al suo editore. Il nome del paziente non viene dato.",
+			"copy": "Copia l’indirizzo",
+			"copied": "Indirizzo copiato.",
+			"copyFailed": "Non è stato possibile copiare l’indirizzo.",
+			"failed": "Non ha funzionato. Riprovi tra un momento."
+		},
+		"proposal": {
+			"heading": "Un ordine più breve",
+			"lead": "Selezioni le visite il cui orario può cambiare: un orario dato a un paziente resta fisso finché non lo fa. Nulla cambia senza la sua conferma.",
+			"ask": "Proponi un ordine",
+			"none": "Nessun ordine più breve con le visite selezionate.",
+			"noneMarked": "Selezioni almeno una visita il cui orario può cambiare.",
+			"gain": "I tragitti passerebbero da {before} a {after}.",
+			"moves": "Nuovi orari da confermare",
+			"move": "{patient}: {from} → {to}",
+			"tick": "Selezioni ogni nuovo orario che conferma.",
+			"confirm": "Sposta le visite selezionate",
+			"nothingTicked": "Selezioni almeno un nuovo orario.",
+			"told": "Ogni paziente con un indirizzo e-mail confermato è avvisato del nuovo orario.",
+			"moved": "{count, plural, one {La visita è stata spostata.} many {Le # visite sono state spostate.} other {Le # visite sono state spostate.}}",
+			"toCall": "Senza indirizzo e-mail confermato, da chiamare: {patients}.",
+			"taken": "Questi orari non si conciliano con il resto dell’agenda. Selezioni tutti i nuovi orari o chieda un altro ordine.",
+			"changed": "L’agenda è cambiata nel frattempo. Chieda un altro ordine."
 		}
 	},
 	"Agenda": {

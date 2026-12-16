@@ -28,6 +28,7 @@ import type { Executor } from "~/server/db-executor";
 import { externalBusy } from "./calendar-sync/busy";
 import { inBookingMarket } from "./config";
 import { BookingError } from "./errors";
+import { neighbourTravel, type VisitPlace } from "./home-rounds/visit-places";
 import { at } from "./sql-time";
 
 export type CalendarRow = typeof calendars.$inferSelect;
@@ -166,11 +167,14 @@ export async function busyIntervals(
 	untilMs: number,
 	nowMs: number,
 	excludeAppointmentId?: string,
+	/** The appointment looked for: its practice may count travel from the distance. */
+	place?: VisitPlace,
 ): Promise<BusyInterval[]> {
 	const now = new Date(nowMs);
-	const [rows, external] = await Promise.all([
+	const [rows, external, neighbours] = await Promise.all([
 		db
 			.select({
+				id: appointments.id,
 				from: appointments.occupiedFrom,
 				until: appointments.occupiedUntil,
 				travelMin: appointments.travelMin,
@@ -187,13 +191,27 @@ export async function busyIntervals(
 				),
 			),
 		externalBusy(db, practitionerId, fromMs, untilMs),
+		place
+			? neighbourTravel(db, {
+					place,
+					practitionerId,
+					fromMs,
+					untilMs,
+					nowMs,
+					excludeId: excludeAppointmentId,
+				})
+			: undefined,
 	]);
 	// A home visit's travel before it blocks entries that do not travel (see `travelConflict`).
-	const occupied = rows.map((row) => ({
-		startMs: row.from.getTime(),
-		endMs: row.until.getTime(),
-		...(row.travelMin > 0 ? { travelMin: row.travelMin } : {}),
-	}));
+	const occupied = rows.map((row) => {
+		const travel = neighbours?.get(row.id)?.travel;
+		return {
+			startMs: row.from.getTime(),
+			endMs: row.until.getTime(),
+			...(row.travelMin > 0 ? { travelMin: row.travelMin } : {}),
+			...(travel ? { travel } : {}),
+		};
+	});
 	return [...occupied, ...external];
 }
 
@@ -228,6 +246,12 @@ export async function slotQuery(
 					endMs,
 					nowMs,
 					options.excludeAppointmentId,
+					{
+						calendarId: calendar.id,
+						location: type.location,
+						appointmentId: options.excludeAppointmentId,
+						area: type.serviceAreaCodes,
+					},
 				),
 	]);
 	return {

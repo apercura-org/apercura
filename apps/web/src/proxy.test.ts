@@ -307,6 +307,21 @@ describe("the messages of a practice with its patients", () => {
 	});
 });
 
+describe("the round of home visits", () => {
+	afterEach(() => vi.unstubAllEnvs());
+
+	it("does not exist without its feature, and leaves the agenda alone", async () => {
+		const hidden = async (pathname: string) =>
+			rewritten(await ask("apercura.example.org", pathname))?.endsWith("/-") ?? false;
+		vi.stubEnv("FEATURE_BOOKING", "true");
+		vi.stubEnv("FEATURE_HOME_ROUNDS", "");
+		expect(await hidden("/fr/pro/agenda/tournee")).toBe(true);
+		expect(await hidden("/fr/pro/agenda")).toBe(false);
+		vi.stubEnv("FEATURE_HOME_ROUNDS", "true");
+		expect(await hidden("/fr/pro/agenda/tournee")).toBe(false);
+	});
+});
+
 describe("the pages of the API for professionals' software", () => {
 	beforeEach(() => {
 		vi.stubEnv("FEATURE_PRO_API", "");
