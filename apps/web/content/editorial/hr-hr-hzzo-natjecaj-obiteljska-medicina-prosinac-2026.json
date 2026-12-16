@@ -1,0 +1,53 @@
+{
+  "locale": "hr-HR",
+  "kind": "news",
+  "slug": "hzzo-natjecaj-obiteljska-medicina-prosinac-2026",
+  "title": "HZZO otvorio natječaj za obiteljsku medicinu do 22. prosinca",
+  "description": "Rok se odnosi na ponude za ugovaranje obiteljske medicine. Osigurane osobe mogu zasebno provjeriti popis liječnika i lokacije ordinacija.",
+  "publishedAt": "2026-12-16",
+  "updatedAt": "2026-12-16",
+  "eventDate": "2026-12-15",
+  "sources": [
+    {
+      "title": "HZZO je s danom 15. prosinca 2026. godine raspisao Natječaj za sklapanje ugovora o provođenju primarne zdravstvene zaštite iz obveznog zdravstvenog osiguranja za djelatnost obiteljske (opće) medicine za potrebe popune Mreže javne zdravstvene službe.",
+      "publisher": "Hrvatski zavod za zdravstveno osiguranje",
+      "url": "https://hzzo.hr/novosti/hzzo-je-s-danom-15-prosinca-2026-godine-raspisao-natjecaj-za-sklapanje-ugovora-o",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "title": "Pravo na slobodan izbor doktora primarne zdravstvene zaštite",
+      "publisher": "Hrvatski zavod za zdravstveno osiguranje",
+      "url": "https://hzzo.hr/pitanja-i-odgovori/15",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Na što se odnosi rok",
+      "paragraphs": [
+        "HZZO je 15. prosinca 2026. raspisao natječaj za sklapanje ugovora u obiteljskoj medicini radi popune Mreže javne zdravstvene službe. Ponude se primaju od 15. do 22. prosinca."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Što objava znači za pacijente",
+      "paragraphs": [
+        "Datum 22. prosinca označava kraj roka za ponude. Iz objave natječaja ne može se zaključiti koja je ordinacija sklopila ugovor ni prima li nove pacijente."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Gdje provjeriti lokaciju ordinacije",
+      "paragraphs": [
+        "Na stranicama HZZO-a u rubrici Obvezno zdravstveno osiguranje otvorite Ugovoreni sadržaj zdravstvene zaštite u RH. U dijelu o ugovorenoj primarnoj zdravstvenoj zaštiti potražite popis liječnika s lokacijama ordinacija."
+      ],
+      "evidence": [
+        1
+      ]
+    }
+  ]
+}
