@@ -257,6 +257,24 @@ const serverFields = z.object({
 		.default("false")
 		.transform((value) => value === "true" || value === "1"),
 	/**
+	 * Practitioners may link their own calendar (iCalendar address or CalDAV account): its busy
+	 * times block bookings. Off by default: the section is hidden, the procedures answer NOT_FOUND
+	 * and the busy times already read stop blocking.
+	 */
+	FEATURE_CALENDAR_SYNC: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
+	 * Lets those calendars live on a private network (10/8, 172.16/12, 192.168/16, fc00::/7), for a
+	 * self-hosted Nextcloud next to the app. Off by default: any practitioner could otherwise make
+	 * the server call the machines around it.
+	 */
+	CALENDAR_SYNC_ALLOW_PRIVATE_HOSTS: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
 	 * Claims by documents and registry phone callback (needs S3 storage and the
 	 * encryption keys). On by default; `false` leaves Pro Santé Connect and the
 	 * registry email only.

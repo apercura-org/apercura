@@ -132,6 +132,11 @@ export function EntryDialog({
 					) : null}
 				</div>
 				{entry.unreachable ? <Notice tone="error">{tCommon("unreachable")}</Notice> : null}
+				{entry.busyElsewhere ? (
+					<Notice tone="info" role="none">
+						{tCommon("busyElsewhere")}
+					</Notice>
+				) : null}
 				{problem ? <Notice tone="error">{problem}</Notice> : null}
 
 				{entry.status === "pending" && !isBlock ? (

@@ -167,6 +167,11 @@ export function TodayView({
 							{where(next) ? <span>{where(next)}</span> : null}
 						</p>
 						{next.unreachable ? <Notice tone="error">{tCommon("unreachable")}</Notice> : null}
+						{next.busyElsewhere ? (
+							<Notice tone="info" role="none">
+								{tCommon("busyElsewhere")}
+							</Notice>
+						) : null}
 					</div>
 				) : (
 					<p className="text-body text-ink">

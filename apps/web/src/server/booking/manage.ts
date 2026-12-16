@@ -24,6 +24,7 @@ import {
 	slotGrid,
 	toCoreType,
 } from "./availability";
+import { assertNotBusyElsewhere } from "./calendar-sync/busy";
 import { BOOKING_LIMITS, bookingEnabled } from "./config";
 import { ensureBookingConstraints } from "./constraints";
 import { BookingError, isExclusionViolation } from "./errors";
@@ -356,6 +357,12 @@ export async function rescheduleManaged(
 				travelMin: row.travelMin,
 				nowMs,
 				excludeId: row.id,
+			});
+			await assertNotBusyElsewhere(tx, {
+				practitionerId: row.practitionerId,
+				fromMs: occupied.fromMs,
+				untilMs: occupied.untilMs,
+				travelMin: row.travelMin,
 			});
 			const [updated] = await tx
 				.update(appointments)

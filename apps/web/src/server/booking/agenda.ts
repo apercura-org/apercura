@@ -30,6 +30,7 @@ import {
 } from "~/server/phi";
 import { siteAddressLine } from "~/server/queries/site-address";
 import { findCalendar, findType, toCoreType } from "./availability";
+import { busyElsewhere } from "./calendar-sync/busy";
 import { BOOKING_LIMITS } from "./config";
 import { ensureBookingConstraints } from "./constraints";
 import { BookingError, isExclusionViolation, isUniqueViolation } from "./errors";
@@ -184,6 +185,10 @@ export async function listAgenda(
 					communeName: address.commune ? (communes.get(address.commune) ?? null) : null,
 				}
 			: null;
+	const overlaps = await busyElsewhere(
+		rt.db,
+		rows.filter((row) => row.kind === "appointment").map((row) => row.id),
+	);
 	return rows
 		.map((row) => ({ row, status: effectiveStatus(lifecycleEntry(row), nowMs) }))
 		.filter(({ status }) => status !== "expired")
@@ -215,6 +220,8 @@ export async function listAgenda(
 					: null,
 				/** Emails could not be delivered: call the patient. */
 				unreachable: row.patientUnreachableAt !== null,
+				/** The practitioner's own calendar holds something else at that time. */
+				busyElsewhere: (status === "pending" || status === "confirmed") && overlaps.has(row.id),
 			};
 		});
 }

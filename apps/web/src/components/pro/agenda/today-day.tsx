@@ -83,7 +83,10 @@ export function TodayDayTable({
 										</span>
 									)}
 								</DataTableCell>
-								<DataTableCell>{isBlock ? "" : tCommon(`status.${entry.status}`)}</DataTableCell>
+								<DataTableCell>
+									{isBlock ? "" : tCommon(`status.${entry.status}`)}
+									{entry.busyElsewhere ? `, ${tCommon("busyElsewhereShort")}` : ""}
+								</DataTableCell>
 								<DataTableCell>
 									<span className="flex flex-wrap gap-x-1">
 										{active ? (

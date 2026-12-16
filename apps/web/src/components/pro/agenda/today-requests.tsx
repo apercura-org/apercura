@@ -74,6 +74,7 @@ export function TodayRequests({
 							{entry.expiresAt
 								? ` · ${t("requests.deadline", { date: format.dateTime(entry.expiresAt) })}`
 								: ""}
+							{entry.busyElsewhere ? ` · ${tCommon("busyElsewhereShort")}` : ""}
 						</span>
 					</span>
 					<span className="flex flex-wrap gap-3">

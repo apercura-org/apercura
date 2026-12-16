@@ -347,6 +347,25 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
   - _Abuse_: 10 publications and 20 direct proposals a day per practice, counted under a lock; 30
     applications a day, 60 messages an hour and 5 reports of a conversation a day per person; one
     digest of new missions an hour at most per person, and one alert per conversation until it is read.
+- **The practitioner's own calendar (`FEATURE_CALENDAR_SYNC`, off by default)**:
+  - _Requests to addresses people type (SSRF)_: every request goes through
+    `booking/calendar-sync/safe-request.ts`: https with a valid certificate, the name resolved once,
+    refused when any of its addresses is not public (IPv4 special ranges, everything outside
+    `2000::/3`, 6to4, Teredo, cloud metadata), and the connection made to the address checked, not to
+    the name. Each redirect goes through the same checks, three at most. 10 seconds, 5 MB, no
+    compression. `CALENDAR_SYNC_ALLOW_PRIVATE_HOSTS` opens the private ranges only. The answer is
+    never shown: the interface gets one of five error codes.
+  - _Credentials_: address, user name and password encrypted with the practice's data key, returned by
+    no procedure, deleted with the link, the practice, or when the page changes hands. They are sent
+    to the origin the practitioner typed only: an account served from another one stops there, shows
+    its address and waits for their agreement.
+  - _Hostile content_: XML with a document type declaration is refused and no entity is expanded;
+    recurrences run under a budget of steps, since some rules never match a day.
+  - _Data_: titles, places, guests and notes are dropped before the file is parsed. Only merged busy
+    ranges are stored. Events written out say "Appointment", the type if asked, never the patient.
+  - _Booking_: busy times enter the slots through one query and are checked again in the transaction
+    of the hold, under the practitioner's lock that a reading takes too.
+  - _Abuse_: 20 links or account readings an hour per person, 5 refreshes per 10 minutes per calendar.
 - **Minimisation of removed practitioners (issue #116, GDPR art. 5(1)(c))**:
   - _What stays_: the `directory.suppressions` row only (country, id scheme, national id,
     reason `objection` or `owner`, who recorded it, when). On a confirmed objection

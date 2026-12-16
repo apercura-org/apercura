@@ -8,6 +8,7 @@ import {
 	newManageNonce,
 } from "~/server/phi";
 import { findCalendar, findType, nearestAlternatives } from "./availability";
+import { assertNotBusyElsewhere } from "./calendar-sync/busy";
 import { assertMaySendCode, consumeCodes, countWrongCode, matchesCode } from "./codes";
 import { BOOKING_LIMITS, bookingEnabled } from "./config";
 import { ensureBookingConstraints } from "./constraints";
@@ -142,6 +143,16 @@ export async function verify(
 					travelMin: row.travelMin,
 					nowMs,
 					excludeId: row.id,
+				});
+			}
+			// Past its time, whether the sweep saw it or not: nothing held the slot against the
+			// practitioner's own calendar.
+			if (row.status === "expired" || (row.expiresAt && row.expiresAt <= now)) {
+				await assertNotBusyElsewhere(tx, {
+					practitionerId: row.practitionerId,
+					fromMs: row.occupiedFrom.getTime(),
+					untilMs: row.occupiedUntil.getTime(),
+					travelMin: row.travelMin,
 				});
 			}
 			const ids: string[] = [];

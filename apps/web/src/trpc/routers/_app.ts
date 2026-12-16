@@ -5,6 +5,7 @@ import { agendaRouter } from "./agenda";
 import { auditRouter } from "./audit";
 import { bookingRouter } from "./booking";
 import { calendarRouter } from "./calendar";
+import { calendarSyncRouter } from "./calendar-sync";
 import { claimsRouter } from "./claims";
 import { gdprRouter } from "./gdpr";
 import { healthRouter } from "./health";
@@ -25,6 +26,7 @@ export const appRouter = createTRPCRouter({
 	booking: bookingRouter,
 	agenda: agendaRouter,
 	calendar: calendarRouter,
+	calendarSync: calendarSyncRouter,
 	team: teamRouter,
 	audit: auditRouter,
 	notifications: notificationsRouter,

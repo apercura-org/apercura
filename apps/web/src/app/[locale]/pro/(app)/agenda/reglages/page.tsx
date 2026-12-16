@@ -12,6 +12,7 @@ import type { Locale } from "~/i18n/routing";
 import { NO_INDEX, resolveLocale } from "~/lib/locale";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { requireProAccess } from "~/server/auth/guard";
+import { calendarSyncEnabled } from "~/server/booking/calendar-sync/config";
 import { getProContext } from "~/server/pro-context";
 
 export const instant = false;
@@ -39,7 +40,10 @@ async function Settings({ locale }: { locale: Locale }) {
 			{!practice ? (
 				<NoPractice locale={locale} />
 			) : practice.isOwner ? (
-				<AgendaSettings organizationId={practice.organizationId} />
+				<AgendaSettings
+					organizationId={practice.organizationId}
+					calendarSync={calendarSyncEnabled()}
+				/>
 			) : (
 				<EmptyState
 					title={t("ownerOnly.title")}

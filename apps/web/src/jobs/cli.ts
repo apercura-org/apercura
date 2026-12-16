@@ -2,14 +2,14 @@
  * Scheduled jobs, run by the host's scheduler (same image as the app):
  *
  *   bun run jobs:tick            expirations, waiting list, reminders, outbox, notifications,
- *                                closed practices, absences, new patients, next free slots,
- *                                purges, queued listing counts, retention, replacements, admin
- *                                alerts and expired rate-limit counters
+ *                                closed practices, absences, new patients, external calendars,
+ *                                next free slots, purges, queued listing counts, retention,
+ *                                replacements, admin alerts and expired rate-limit counters
  *   bun run jobs:tick outbox     one sub-job only (expire | waitlist | reminders | outbox |
  *                                notifications | closures | absences | new-patients |
- *                                next-free | purge | claim-documents | landing-counts |
- *                                requests | page-views | locum | admin-alerts |
- *                                rate-limits | audit-log)
+ *                                calendar-sync | next-free | purge | claim-documents |
+ *                                landing-counts | requests | page-views | locum |
+ *                                admin-alerts | rate-limits | audit-log)
  *   bun run jobs:tick rotate-keys after a master key rotation, never scheduled: moves every
  *                                key and platform ciphertext to ENCRYPTION_ACTIVE_KEY
  *   bun run jobs:tick warm       the next slice of the cache warm-up (its own schedule; see
@@ -31,6 +31,7 @@ const SUB_JOBS = [
 	"notifications",
 	"absences",
 	"new-patients",
+	"calendar-sync",
 	"next-free",
 	"purge",
 	"claim-documents",
@@ -82,6 +83,7 @@ async function main() {
 			notifications: () => jobs.notificationsJob(db, { now }),
 			absences: () => jobs.absencesJob(db, now()),
 			"new-patients": () => jobs.newPatientsJob(db, now()),
+			"calendar-sync": () => jobs.calendarSyncJob(db, now()),
 			"next-free": () =>
 				jobs.withAdvisoryLock(db, "jobs:next-free", () => jobs.refreshAllNextFree(db, now())),
 			purge: () => jobs.withAdvisoryLock(db, "jobs:purge", () => jobs.purge(db, now())),

@@ -24,6 +24,7 @@ export const GLOBAL_MAINTENANCE = [
 	"pageViewsJob",
 	"locumJob",
 	"waitlistJob",
+	"calendarSyncJob",
 	"adminAlertsJob",
 	"rateLimitsJob",
 	"auditLogJob",
@@ -47,6 +48,8 @@ export const GLOBAL_MAINTENANCE = [
 	"sendAdminAlert",
 	"sendAdminAlerts",
 	"alertAdminsQuietly",
+	// ~/server/booking/calendar-sync: reads and writes every linked calendar.
+	"purgePastBusy",
 	// ~/server/notifications/job.ts: sends every account's emails and push messages.
 	"runNotifications",
 	"purgeNotifications",
@@ -69,6 +72,10 @@ export const SCOPABLE_MAINTENANCE = {
 	finalizeClosures: { argument: 2 },
 	/** `processOutbox(db, { nowMs, ids })` */
 	processOutbox: { option: "ids" },
+	/** `syncDueCalendars(db, { nowMs, untilMs, linkId })` */
+	syncDueCalendars: { option: "linkId" },
+	/** `processCalendarWrites(db, { nowMs, untilMs, linkId })` */
+	processCalendarWrites: { option: "linkId" },
 } as const satisfies Record<string, { argument: number } | { option: string }>;
 
 /** SQL that works on whole tables, in the file's own queries. */

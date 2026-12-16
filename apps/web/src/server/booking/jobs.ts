@@ -14,6 +14,9 @@ import { purgeAuditLogs, purgeClosedRequests, purgePageViews } from "../retentio
 import { refreshAbsences } from "../schedule/job";
 import { refreshNewPatients } from "../schedule/new-patients-job";
 import { getStorage, type StorageDriver, storageConfigured } from "../storage";
+import { calendarSyncEnabled, SYNC_LIMITS } from "./calendar-sync/config";
+import { purgePastBusy, syncDueCalendars } from "./calendar-sync/reader";
+import { processCalendarWrites } from "./calendar-sync/writer";
 import { finalizeClosures } from "./closure";
 import { practitionerTransaction } from "./locks";
 import { refreshNextFree } from "./next-free";
@@ -352,6 +355,24 @@ export function closuresJob(db: Database, nowMs: number) {
 }
 
 /**
+ * The practitioners' own calendars (FEATURE_CALENDAR_SYNC): the ones due are read, and the
+ * appointments waiting for one are written to it. Bounded in time: what is left waits for the next
+ * run.
+ */
+export function calendarSyncJob(db: Database, nowMs: number) {
+	return withAdvisoryLock(db, "jobs:calendar-sync", async () => {
+		const purged = await purgePastBusy(db, nowMs);
+		if (!calendarSyncEnabled()) return { purged, reads: null, writes: null };
+		const options = { nowMs, untilMs: Date.now() + SYNC_LIMITS.tickBudgetMs };
+		const [reads, writes] = await Promise.all([
+			syncDueCalendars(db, options),
+			processCalendarWrites(db, options),
+		]);
+		return { purged, reads, writes };
+	});
+}
+
+/**
  * The listing-count rebuilds the app left because an import held its lock (a removal confirmed
  * during an import, `refreshLandingCounts`): run once the lock is free, then their listings and
  * the sitemaps are expired in the app (`sendRevalidation`).
@@ -439,9 +460,9 @@ export function auditLogJob(db: Database) {
 }
 
 /**
- * One `jobs:tick`: expirations, waiting list, reminders, outbox, notifications, closed practices, absences,
- * statements about new patients, next free slots, purges, queued listing counts, retention,
- * replacements and expired rate-limit counters.
+ * One `jobs:tick`: expirations, waiting list, reminders, outbox, notifications, closed practices,
+ * absences, statements about new patients, external calendars, next free slots, purges, queued
+ * listing counts, retention, replacements and expired rate-limit counters.
  */
 export async function runTick(db: Database, options: TickOptions = {}) {
 	const now = options.nowMs ?? Date.now;
@@ -463,6 +484,8 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 	const closures = await closuresJob(db, now());
 	const absences = await absencesJob(db, now());
 	const newPatients = await newPatientsJob(db, now());
+	// Before the next free slots, which its busy times change.
+	const calendarSync = await calendarSyncJob(db, now());
 	const nextFree = await withAdvisoryLock(db, "jobs:next-free", () =>
 		refreshAllNextFree(db, now()),
 	);
@@ -489,6 +512,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 		},
 		absences,
 		newPatients,
+		calendarSync,
 		nextFree,
 		purged,
 		claimDocuments,
