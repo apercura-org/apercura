@@ -1,0 +1,152 @@
+import { LOCUM_PARTIES } from "@apercura/core/locum";
+import type { Database } from "@apercura/db";
+import { TRPCError } from "@trpc/server";
+import { z } from "zod";
+import {
+	billingDetailsSchema,
+	contestReasonSchema,
+	feeNoteSchema,
+	statementDataSchema,
+} from "~/lib/locum-statement-schema";
+import type { Permissions } from "~/server/auth/access";
+import { locumEnabled } from "~/server/locum/config";
+import { locumTrpc } from "~/server/locum/errors";
+import {
+	billingDetails,
+	feeNoteForm,
+	issueFeeNote,
+	saveBillingDetails,
+} from "~/server/locum/statement-billing";
+import { statementYear } from "~/server/locum/statement-year";
+import {
+	acceptStatement,
+	contestStatement,
+	correctStatement,
+	createStatement,
+	discardStatement,
+	engagementStatements,
+	reviseStatement,
+	type StatementParty,
+	saveStatement,
+	sendStatement,
+	setCollector,
+	statement,
+} from "~/server/locum/statements";
+import { type Context, createTRPCRouter, memberProcedure, mfaProcedure } from "../init";
+
+/** After the access checks, so a switched-off feature answers the same to everyone allowed. */
+function assertEnabled() {
+	if (!locumEnabled()) throw new TRPCError({ code: "NOT_FOUND", message: "LOCUM_DISABLED" });
+}
+
+/** A locum, on their own engagements. */
+const asLocum = mfaProcedure.use(({ ctx, next }) => {
+	assertEnabled();
+	return next({ ctx: { party: { side: "locum", userId: ctx.user.id } satisfies StatementParty } });
+});
+
+/** A member, on the engagements of their practice. */
+const asPractice = (action: NonNullable<Permissions["locum"]>[number]) =>
+	memberProcedure({ locum: [action] }).use(({ ctx, next }) => {
+		assertEnabled();
+		return next({
+			ctx: {
+				party: { side: "practice", organizationId: ctx.organizationId } satisfies StatementParty,
+			},
+		});
+	});
+
+const engagementId = z.object({ engagementId: z.uuid() });
+const statementId = z.object({ statementId: z.uuid() });
+const statementAt = statementId.extend({ revision: z.number().int().positive() });
+const inputs = {
+	engagementId,
+	statementId,
+	statementAt,
+	year: z.object({ year: z.number().int().min(2000).max(2100).nullable().default(null) }),
+	collector: engagementId.extend({ collectedBy: z.enum(LOCUM_PARTIES) }),
+	create: engagementId.extend({
+		month: z
+			.string()
+			.regex(/^\d{4}-\d{2}$/)
+			.nullable(),
+	}),
+	save: statementAt.extend({ data: statementDataSchema }),
+	contest: statementAt.extend({ reason: contestReasonSchema }),
+	billing: z.object({ data: billingDetailsSchema }),
+	feeNote: statementId.extend({ data: feeNoteSchema }),
+};
+
+/** What the procedure adds to the client's input: the side it established, the time it is. */
+interface Established {
+	party: StatementParty;
+	nowMs: number;
+}
+
+/** Runs a service with the validated input, for the side the procedure established. */
+function call<Input extends Pick<Established, "party">, Result>(
+	service: (db: Database, input: Input) => Promise<Result>,
+) {
+	return (opts: {
+		ctx: Context & { party: StatementParty };
+		input: Omit<Input, keyof Established>;
+	}) => {
+		const { ctx, input } = opts;
+		const established: Established = { party: ctx.party, nowMs: (ctx.now ?? Date.now)() };
+		return locumTrpc(() => service(ctx.db(), { ...input, ...established } as unknown as Input));
+	};
+}
+
+/**
+ * The statements of an engagement and their fee notes (docs/locum.md): the same procedures for
+ * either side, `mine` for the locum and `practice` for a member of the practice. An assistant
+ * prepares a statement; the owner and the practitioners send and answer it, and issue fee notes.
+ */
+export const locumStatementsRouter = createTRPCRouter({
+	mine: createTRPCRouter({
+		ofEngagement: asLocum.input(inputs.engagementId).query(call(engagementStatements)),
+		get: asLocum.input(inputs.statementId).query(call(statement)),
+		year: asLocum.input(inputs.year).query(call(statementYear)),
+		setCollector: asLocum.input(inputs.collector).mutation(call(setCollector)),
+		create: asLocum.input(inputs.create).mutation(call(createStatement)),
+		correct: asLocum.input(inputs.statementId).mutation(call(correctStatement)),
+		save: asLocum.input(inputs.save).mutation(call(saveStatement)),
+		discard: asLocum.input(inputs.statementAt).mutation(call(discardStatement)),
+		send: asLocum.input(inputs.statementAt).mutation(call(sendStatement)),
+		revise: asLocum.input(inputs.statementAt).mutation(call(reviseStatement)),
+		accept: asLocum.input(inputs.statementAt).mutation(call(acceptStatement)),
+		contest: asLocum.input(inputs.contest).mutation(call(contestStatement)),
+		billing: asLocum.query(({ ctx }) => locumTrpc(() => billingDetails(ctx.db(), ctx.party))),
+		saveBilling: asLocum
+			.input(inputs.billing)
+			.mutation(({ ctx, input }) =>
+				locumTrpc(() => saveBillingDetails(ctx.db(), ctx.party, input.data)),
+			),
+		feeNoteForm: asLocum.input(inputs.statementId).query(call(feeNoteForm)),
+		issueFeeNote: asLocum.input(inputs.feeNote).mutation(call(issueFeeNote)),
+	}),
+	practice: createTRPCRouter({
+		ofEngagement: asPractice("read").input(inputs.engagementId).query(call(engagementStatements)),
+		get: asPractice("read").input(inputs.statementId).query(call(statement)),
+		year: asPractice("read").input(inputs.year).query(call(statementYear)),
+		setCollector: asPractice("engage").input(inputs.collector).mutation(call(setCollector)),
+		create: asPractice("write").input(inputs.create).mutation(call(createStatement)),
+		correct: asPractice("write").input(inputs.statementId).mutation(call(correctStatement)),
+		save: asPractice("write").input(inputs.save).mutation(call(saveStatement)),
+		discard: asPractice("write").input(inputs.statementAt).mutation(call(discardStatement)),
+		send: asPractice("engage").input(inputs.statementAt).mutation(call(sendStatement)),
+		revise: asPractice("engage").input(inputs.statementAt).mutation(call(reviseStatement)),
+		accept: asPractice("engage").input(inputs.statementAt).mutation(call(acceptStatement)),
+		contest: asPractice("engage").input(inputs.contest).mutation(call(contestStatement)),
+		billing: asPractice("engage").query(({ ctx }) =>
+			locumTrpc(() => billingDetails(ctx.db(), ctx.party)),
+		),
+		saveBilling: asPractice("engage")
+			.input(inputs.billing)
+			.mutation(({ ctx, input }) =>
+				locumTrpc(() => saveBillingDetails(ctx.db(), ctx.party, input.data)),
+			),
+		feeNoteForm: asPractice("engage").input(inputs.statementId).query(call(feeNoteForm)),
+		issueFeeNote: asPractice("engage").input(inputs.feeNote).mutation(call(issueFeeNote)),
+	}),
+});

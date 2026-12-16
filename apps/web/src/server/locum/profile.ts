@@ -103,6 +103,11 @@ export async function ownProfileId(db: Executor, userId: string): Promise<string
 	return profile.id;
 }
 
+/** Whether the person ever activated a locum profile, whatever it and their page are now. */
+export async function hasLocumProfile(db: Executor, userId: string): Promise<boolean> {
+	return (await profileRow(db, userId)) !== null;
+}
+
 /** What the profile form shows: the facts read from the page, then the person's own answers. */
 export async function locumProfile(db: Database, userId: string) {
 	const row = await profileRow(db, userId);

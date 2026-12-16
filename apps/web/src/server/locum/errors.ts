@@ -35,7 +35,30 @@ export type LocumErrorCode =
 	| "PROPOSAL_CLOSED"
 	/** The practice has proposed enough for one day. */
 	| "PROPOSAL_LIMIT"
-	| "FAVOURITES_FULL";
+	| "FAVOURITES_FULL"
+	/** Statements: nobody said who collects the fees of this engagement yet. */
+	| "COLLECTOR_REQUIRED"
+	/** The other side collects the fees: the statement is theirs to write. */
+	| "NOT_COLLECTOR"
+	/** A statement is being written or answered: who collects cannot change meanwhile. */
+	| "COLLECTOR_LOCKED"
+	/** A statement already covers these days. */
+	| "PERIOD_TAKEN"
+	| "PERIOD_NOT_STARTED"
+	| "PERIOD_NOT_OVER"
+	/** Not a day of the engagement within the statement's period. */
+	| "UNKNOWN_DAY"
+	| "FUTURE_DAY"
+	| "NO_DAYS"
+	/** No share of the fees nor daily amount, or travel allowances without their share. */
+	| "TERMS_REQUIRED"
+	| "ENGAGEMENT_CANCELLED"
+	/** The other side's account or practice is gone: nobody could answer. */
+	| "OTHER_SIDE_LEFT"
+	/** No billing details yet to issue a fee note from. */
+	| "BILLING_REQUIRED"
+	/** A fee note needs an accepted statement under which the issuer is owed something. */
+	| "NOTHING_DUE";
 
 const TRPC_CODES: Record<LocumErrorCode, TRPCError["code"]> = {
 	NOT_FOUND: "NOT_FOUND",
@@ -62,6 +85,20 @@ const TRPC_CODES: Record<LocumErrorCode, TRPCError["code"]> = {
 	PROPOSAL_CLOSED: "CONFLICT",
 	PROPOSAL_LIMIT: "TOO_MANY_REQUESTS",
 	FAVOURITES_FULL: "CONFLICT",
+	COLLECTOR_REQUIRED: "PRECONDITION_FAILED",
+	NOT_COLLECTOR: "FORBIDDEN",
+	COLLECTOR_LOCKED: "CONFLICT",
+	PERIOD_TAKEN: "CONFLICT",
+	PERIOD_NOT_STARTED: "PRECONDITION_FAILED",
+	PERIOD_NOT_OVER: "PRECONDITION_FAILED",
+	UNKNOWN_DAY: "BAD_REQUEST",
+	FUTURE_DAY: "BAD_REQUEST",
+	NO_DAYS: "BAD_REQUEST",
+	TERMS_REQUIRED: "BAD_REQUEST",
+	ENGAGEMENT_CANCELLED: "CONFLICT",
+	OTHER_SIDE_LEFT: "CONFLICT",
+	BILLING_REQUIRED: "PRECONDITION_FAILED",
+	NOTHING_DUE: "CONFLICT",
 };
 
 export class LocumError extends Error {

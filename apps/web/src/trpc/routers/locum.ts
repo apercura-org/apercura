@@ -59,6 +59,7 @@ import {
 } from "~/server/locum/proposals";
 import { missionForLocum, missionsForYou, searchMissions } from "~/server/locum/search";
 import { type Context, createTRPCRouter, memberProcedure, mfaProcedure } from "../init";
+import { locumStatementsRouter } from "./locum-statements";
 
 /** After the access checks, so a switched-off feature answers the same to everyone allowed. */
 function assertEnabled() {
@@ -568,4 +569,6 @@ export const locumRouter = createTRPCRouter({
 				),
 			),
 	}),
+
+	statements: locumStatementsRouter,
 });

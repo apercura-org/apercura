@@ -15,6 +15,10 @@
 #     the tailed l and serifed I alternates (cv03, cv04) the body copy uses.
 # Open Graph (WOFF, src/server/og): static 500 and 600 at the Display optical size, the
 # image renderer reads neither WOFF2 nor variable fonts.
+# PDF documents (WOFF, src/server/pdf): static 400 and 600 at the Text optical size, latin and
+# latin-ext in one file: a document embeds one font per weight, and only the glyphs it prints.
+# Roundness stays at the default (50), the only one the font names: each weight then carries a
+# PostScript name of its own, which a PDF embeds.
 set -eu
 PYTHON="${PYTHON:-python3}"
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -42,4 +46,11 @@ for weight in 500 600; do
 		wght="$weight" -o "$work/og-$weight.ttf"
 	subset "$work/og-$weight.ttf" "$latin" woff "$here/og/allo-latin-$weight.woff"
 	subset "$work/og-$weight.ttf" "$latin_ext" woff "$here/og/allo-latin-ext-$weight.woff"
+done
+
+mkdir -p "$here/pdf"
+for weight in 400 600; do
+	"$PYTHON" -m fontTools.varLib.instancer -q --static --update-name-table "$source_font" \
+		ROND=50 opsz=14 wght="$weight" -o "$work/pdf-$weight.ttf"
+	subset "$work/pdf-$weight.ttf" "$latin,$latin_ext" woff "$here/pdf/allo-$weight.woff"
 done

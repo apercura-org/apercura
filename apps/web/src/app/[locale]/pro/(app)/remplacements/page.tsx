@@ -15,6 +15,7 @@ import type { Locale } from "~/i18n/routing";
 import { NO_INDEX, resolveLocale } from "~/lib/locale";
 import { locumLabels } from "~/lib/locum-labels";
 import { PRO_ROUTES } from "~/lib/pro-routes";
+import { standaloneLink } from "~/lib/rhythm";
 import { requireProAccess } from "~/server/auth/guard";
 import { locumEnabled } from "~/server/locum/config";
 import { locumPractice } from "~/server/locum/practice";
@@ -102,6 +103,14 @@ async function Hub({
 							</ul>
 						</nav>
 					) : null}
+					<p>
+						<Link
+							href={{ pathname: PRO_ROUTES.locumStatements, query: { cote: SIDES[side] } }}
+							className={`link ${standaloneLink}`}
+						>
+							{t("statements")}
+						</Link>
+					</p>
 					{side === "practice" && practice ? (
 						<PageSection
 							id="locum-practice"

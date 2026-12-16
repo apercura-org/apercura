@@ -14,6 +14,7 @@ import {
 	unframedSource,
 } from "./src/lib/security-headers";
 import { OG_FONT_FILES } from "./src/server/og/font-files";
+import { PDF_FONT_FILES } from "./src/server/pdf/font-files";
 import { SITE_FONT_FILES } from "./src/server/practice-site/font-files";
 
 const nextConfig: NextConfig = {
@@ -26,13 +27,14 @@ const nextConfig: NextConfig = {
 	partialPrefetching: true,
 	output: "standalone",
 	outputFileTracingRoot: monorepoRoot,
-	// The Open Graph images read their fonts with fs at request time, which tracing cannot
-	// follow: ship those exact files with the routes that draw them.
+	// The Open Graph images and the PDF documents read their fonts with fs at request time, which
+	// tracing cannot follow: ship those exact files with the routes that draw them.
 	outputFileTracingIncludes: {
 		"/og/**": OG_FONT_FILES.map((file) => `./${file}`),
 		// So do the practice sites and their export, with the fonts' licence.
 		"/site/**": SITE_FONT_FILES.map((file) => `./${file}`),
 		"/api/pro/site/**": SITE_FONT_FILES.map((file) => `./${file}`),
+		"/api/pro/locum/**": Object.values(PDF_FONT_FILES).map((file) => `./${file}`),
 	},
 	// Pages, route responses and "use cache" results go to Valkey when CACHE_REDIS_URL is set
 	// at run time, bounded by its memory limit; otherwise these handlers hand every call to
@@ -54,9 +56,10 @@ const nextConfig: NextConfig = {
 	reactStrictMode: true,
 	poweredByHeader: false,
 	transpilePackages: ["@apercura/core", "@apercura/db", "@apercura/monitoring", "@apercura/ui"],
-	// The Sentry SDK (error tracking, docs/monitoring.md) loads as it is published, from
-	// node_modules: never bundled, never sent to a browser.
-	serverExternalPackages: ["@sentry/node", "@sentry/core"],
+	// Loaded as they are published, from node_modules, never bundled nor sent to a browser: the
+	// Sentry SDK (error tracking, docs/monitoring.md), and pdfkit with its font reader
+	// (src/server/pdf), whose modules look for files next to themselves.
+	serverExternalPackages: ["@sentry/node", "@sentry/core", "pdfkit"],
 	async redirects() {
 		// Browsers ask for /favicon.ico whatever the page says: the 48 px site icon.
 		return [{ source: "/favicon.ico", destination: "/icon/48", permanent: true }];

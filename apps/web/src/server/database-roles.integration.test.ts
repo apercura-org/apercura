@@ -9,7 +9,7 @@
  *   (migration 0054).
  * - apercura_readonly (support, audits) writes nothing and reads no secret.
  * - apercura_app cannot rewrite or erase the audit logs.
- * - schema `locum` (migration 0062) is the app's alone.
+ * - schema `locum` (migrations 0062 and 0066) is the app's alone.
  * - apercura_jobs (audit log retention) holds no table privilege: it may only
  *   call care.purge_audit_events(), which nobody else may call.
  * - practitioner sessions keep a truncated IP, unreadable by the read-only role.
@@ -273,16 +273,20 @@ describe.skipIf(!url)("database roles (database)", () => {
 		expect(locum.sort()).toEqual([
 			"applications",
 			"availability",
+			"billing_details",
 			"engagement_days",
 			"engagements",
 			"favourite_locums",
 			"favourite_practices",
+			"fee_notes",
 			"mission_alerts",
 			"mission_days",
 			"mission_matches",
 			"missions",
 			"profiles",
 			"proposals",
+			"statement_days",
+			"statements",
 		]);
 		for (const role of ["apercura_etl", "apercura_readonly", "apercura_jobs", "public"]) {
 			const [schema] = await db.$client<{ ok: boolean }[]>`
@@ -293,7 +297,9 @@ describe.skipIf(!url)("database roles (database)", () => {
 		const reachable: string[] = [];
 		for (const table of locum) {
 			for (const privilege of privileges) {
-				expect(await can("apercura_app", `locum.${table}`, privilege), table).toBe(true);
+				// An issued fee note never changes: it only goes with its statement.
+				const granted = table !== "fee_notes" || privilege === "SELECT" || privilege === "INSERT";
+				expect(await can("apercura_app", `locum.${table}`, privilege), table).toBe(granted);
 				for (const role of ["apercura_etl", "apercura_readonly", "apercura_jobs"]) {
 					if (await can(role, `locum.${table}`, privilege)) {
 						reachable.push(`${role} ${table} ${privilege}`);

@@ -10,6 +10,7 @@ import { closeProposals } from "./closing";
 import { locumEnabled } from "./config";
 import { alertLocums, matchLocums } from "./matching";
 import { tellOtherSide } from "./notices";
+import { endStatements, exportStatements } from "./statement-lifecycle";
 
 /*
  * What happens to replacements when a person or a practice leaves, and with time. None of it
@@ -80,7 +81,8 @@ async function cancelLiveEngagements(
  * A practice closes: its missions are withdrawn, the applications it received and the proposals it
  * sent are closed, and its confirmed engagements that are not over are cancelled. Neither side
  * keeps the other in mind any more. The organization's own deletion then removes the missions;
- * past engagements keep the names they copied until their retention.
+ * past engagements keep the names they copied until their retention, with their accepted
+ * statements.
  */
 export async function closeLocumPractice(
 	tx: Transaction,
@@ -109,6 +111,10 @@ export async function closeLocumPractice(
 	await tx.execute(sql`
 		delete from locum.favourite_practices where organization_id = ${organizationId}
 	`);
+	await endStatements(tx, {
+		engagements: sql`e.organization_id = ${organizationId}`,
+		billedOrganizations: sql`(${organizationId})`,
+	});
 	if (missions.length === 0) return { missions: 0, engagements };
 	const ids = missions.map((mission) => mission.id);
 	const decidedAt = new Date(nowMs);
@@ -147,7 +153,8 @@ export async function closeLocumPractice(
 /**
  * A person leaves, or loses their page to its rightful owner: their confirmed engagements that
  * are not over are cancelled, then their profile is erased with their applications, the days they
- * marked, the proposals they received and the favourites on both sides.
+ * marked, the proposals they received, the favourites on both sides and the billing details of the
+ * practices they own. The other side keeps the accepted statements.
  */
 export async function eraseLocumProfile(
 	tx: Transaction,
@@ -158,6 +165,13 @@ export async function eraseLocumProfile(
 		.from(locumProfiles)
 		.where(eq(locumProfiles.userId, input.userId))
 		.for("update");
+	await endStatements(tx, {
+		engagements: profile ? sql`e.profile_id = ${profile.id}::uuid` : sql`false`,
+		billedOrganizations: sql`(
+			select m.organization_id from directory.member m where m.user_id = ${input.userId}
+				and 'owner' = any (regexp_split_to_array(m.role, '\\s*,\\s*'))
+		)`,
+	});
 	if (!profile) return { engagements: 0 };
 	const engagements = await cancelLiveEngagements(
 		tx,
@@ -339,5 +353,6 @@ export async function exportLocum(
 			engagements: [...asPractice],
 			favouriteLocums: kept?.count ?? 0,
 		},
+		...(await exportStatements(db, input)),
 	};
 }

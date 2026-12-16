@@ -5345,6 +5345,7 @@
 				"activate": "Vertretungsprofil aktivieren",
 				"availability": "Verfügbare Tage angeben"
 			},
+			"statements": "Abrechnungen und Honorarnoten",
 			"tabsLabel": "Vertretungen",
 			"tabs": {
 				"missions": "Alle Einsätze",
@@ -5892,6 +5893,300 @@
 			"skipped": "{count, plural, one {# Tag war schon durch eine Vertretung belegt: Er bleibt, wie er ist.} other {# Tage waren schon durch eine Vertretung belegt: Sie bleiben, wie sie sind.}}",
 			"saving": "Wird gespeichert",
 			"saved": "Ihre Tage sind gespeichert."
+		},
+		"statements": {
+			"noPatientData": "Nur Beträge: niemals ein Patientenname, eine Behandlung oder andere Patientendaten, auch nicht in der Notiz.",
+			"due": "{from} schuldet {to} {amount}.",
+			"nothingDue": "Keine Seite schuldet der anderen etwas.",
+			"sides": {
+				"locum": "Sie als Vertretung",
+				"practice": "Ihre Praxis"
+			},
+			"errors": {
+				"NOT_FOUND": "Diese Abrechnung ist nicht mehr verfügbar.",
+				"STALE_REVISION": "Die Abrechnung wurde geändert, seit Sie sie geöffnet haben. Laden Sie die Seite neu und versuchen Sie es noch einmal.",
+				"TRANSITION_REFUSED": "Das ist im jetzigen Stand nicht möglich. Die Seite zeigt ihn nun so, wie er ist.",
+				"COLLECTOR_REQUIRED": "Geben Sie zuerst an, wer die Honorare einnimmt.",
+				"NOT_COLLECTOR": "Die Seite, die die Honorare einnimmt, erstellt die Abrechnung.",
+				"COLLECTOR_LOCKED": "Eine Abrechnung ist noch offen. Schließen Sie sie ab, bevor Sie ändern, wer die Honorare einnimmt.",
+				"PERIOD_TAKEN": "Für diese Tage gibt es schon eine Abrechnung.",
+				"PERIOD_NOT_STARTED": "Dieser Zeitraum hat noch nicht begonnen.",
+				"PERIOD_NOT_OVER": "Der letzte Tag dieses Zeitraums ist noch nicht erreicht.",
+				"FUTURE_DAY": "Ein künftiger Tag kann noch keinen Betrag haben.",
+				"NO_DAYS": "Füllen Sie mindestens einen gearbeiteten Tag aus.",
+				"TERMS_REQUIRED": "Geben Sie den Honoraranteil oder den Mindestbetrag pro Tag an, und den Anteil an den Fahrtkosten, falls es welche gibt.",
+				"ENGAGEMENT_CANCELLED": "Diese Vertretung wurde abgesagt: Hier kann dafür keine neue Abrechnung erstellt werden.",
+				"OTHER_SIDE_LEFT": "Die andere Seite hat ihr Konto geschlossen: Niemand könnte auf diese Abrechnung antworten.",
+				"NOT_ELIGIBLE": "Für Rechnungsangaben brauchen Sie Ihre geprüfte Seite.",
+				"NOTHING_DUE": "Aus dieser Abrechnung haben Sie nichts zu berechnen, oder die Honorarnote besteht schon."
+			},
+			"status": {
+				"draft": "Entwurf",
+				"sent": "Wartet auf Antwort",
+				"contested": "Beanstandet",
+				"accepted": "Angenommen",
+				"superseded": "Ersetzt"
+			},
+			"section": {
+				"heading": "Honorarabrechnungen",
+				"intro": "Die Seite, die die Honorare eingenommen hat, trägt einen Gesamtbetrag pro Tag ein; die andere nimmt an oder beanstandet. Apercura berechnet, wer wem wie viel schuldet, und verwahrt kein Geld.",
+				"wholeEngagement": "Die ganze Vertretung",
+				"collector": {
+					"is": "{name} nimmt die Honorare ein.",
+					"youWrite": "Ihre Seite erstellt die Abrechnung.",
+					"theyWrite": "{name} erstellt die Abrechnung, und Sie antworten darauf.",
+					"unknown": "Noch ist nicht angegeben, wer die Honorare einnimmt.",
+					"change": "Ändern",
+					"question": "Wer erhält die Zahlungen der Patienten und der Kassen?",
+					"usual": "Im Mustervertrag Ihres Ordre ist es {name}. Entscheidend ist Ihr eigener Vertrag.",
+					"noUsual": "Ihr Ordre veröffentlicht für jeden Fall einen Mustervertrag. Entscheidend ist Ihr eigener Vertrag.",
+					"party": {
+						"locum": "{name}, die Vertretung",
+						"practice": "{name}, wird vertreten"
+					},
+					"required": "Wählen Sie eine der beiden Antworten.",
+					"save": "Speichern",
+					"saved": "Gespeichert. Die andere Seite sieht es auch."
+				},
+				"caption": "Abrechnungen dieser Vertretung",
+				"columns": {
+					"period": "Zeitraum",
+					"status": "Status",
+					"due": "Ergebnis"
+				},
+				"correction": "Korrektur",
+				"notSent": "Noch nicht gesendet",
+				"create": {
+					"heading": "Abrechnung erstellen",
+					"hint": "Für die ganze Vertretung oder, wenn sie mehrere Monate umfasst, Monat für Monat.",
+					"later": "{period}, ab {date}"
+				},
+				"waitingForThem": "{name} hat noch keine Abrechnung gesendet. Sie erscheint dann hier. Apercura verschickt dazu keine E-Mail: Schauen Sie wieder auf dieser Seite vorbei."
+			},
+			"page": {
+				"metaTitle": "Honorarabrechnung",
+				"titleDay": "Abrechnung vom {date}",
+				"titlePeriod": "Abrechnung vom {from} bis {to}",
+				"lead": "Vertretung von {replaced} durch {locum}.",
+				"stateLabel": "Stand der Abrechnung",
+				"state": {
+					"writer": {
+						"draft": "Nur Ihre Seite sieht diesen Entwurf.",
+						"sent": "{name} kann sie jetzt annehmen oder beanstanden. Apercura verschickt keine E-Mail: Geben Sie Bescheid.",
+						"contested": "{name} ist nicht einverstanden. Überarbeiten Sie die Abrechnung und senden Sie sie erneut.",
+						"accepted": "Beide Seiten sind einverstanden: Sie ändert sich nicht mehr.",
+						"superseded": "Eine korrigierte Abrechnung hat sie ersetzt. Sie bleibt unverändert erhalten."
+					},
+					"reader": {
+						"draft": "Diese Abrechnung ist ein Entwurf.",
+						"sent": "{name} wartet auf Ihre Antwort. Prüfen Sie die Tage und die Beträge.",
+						"contested": "Sie haben sie beanstandet. {name} kann sie überarbeiten und erneut senden.",
+						"accepted": "Beide Seiten sind einverstanden: Sie ändert sich nicht mehr.",
+						"superseded": "Eine korrigierte Abrechnung hat sie ersetzt. Sie bleibt unverändert erhalten."
+					}
+				},
+				"acceptedOn": "Angenommen am {date}",
+				"sentOn": "Gesendet am {date}",
+				"corrects": "Ersetzt nach der Annahme die am {date} angenommene Abrechnung",
+				"corrected": "Ersetzt die am {date} angenommene Abrechnung",
+				"correctedBy": "Korrektur ansehen",
+				"contestedBecause": "Angegebener Grund",
+				"accept": "Annehmen",
+				"acceptDialog": {
+					"title": "Diese Abrechnung annehmen?",
+					"body": "Sie wird für Sie beide endgültig. Ein später entdeckter Fehler wird mit einer neuen Abrechnung korrigiert, die ebenfalls angenommen werden muss.",
+					"confirm": "Abrechnung annehmen",
+					"cancel": "Jetzt nicht"
+				},
+				"accepted": "Die Abrechnung ist angenommen.",
+				"contest": "Beanstanden",
+				"contestDialog": {
+					"title": "Diese Abrechnung beanstanden?",
+					"body": "Die andere Seite liest Ihren Grund, überarbeitet die Abrechnung und sendet sie erneut.",
+					"reason": "Grund",
+					"reasonHint": "Welcher Tag oder welcher Betrag nicht stimmt, in einem Satz. Niemals Patientendaten.",
+					"reasonInvalid": "Geben Sie einen Grund an, als einfachen Text.",
+					"confirm": "Abrechnung beanstanden",
+					"cancel": "Jetzt nicht"
+				},
+				"contested": "Die Abrechnung ist beanstandet.",
+				"takeBack": "Zurücknehmen und ändern",
+				"rework": "Abrechnung überarbeiten",
+				"revised": "Die Abrechnung ist wieder ein Entwurf.",
+				"correct": "Mit einer neuen Abrechnung korrigieren",
+				"download": "Abrechnung herunterladen (PDF, auf Französisch)",
+				"assistantNote": "Der Inhaber oder eine Fachkraft der Praxis antwortet auf eine Abrechnung.",
+				"note": "Buchhaltungsnotiz",
+				"back": "Zurück zur Vertretung"
+			},
+			"days": {
+				"heading": "Tag für Tag",
+				"day": "Tag",
+				"part": "Tageszeit",
+				"fees": "Honorare",
+				"travel": "Fahrtkosten",
+				"notWorked": "Nicht gearbeitet"
+			},
+			"breakdown": {
+				"heading": "Wer wem wie viel schuldet",
+				"fees": "Eingenommene Honorare",
+				"feesShare": "Anteil der Vertretung, {share} der Honorare",
+				"travel": "Eingenommene Fahrtkosten",
+				"travelShare": "Anteil der Vertretung, {share} der Fahrtkosten",
+				"topUp": "Aufstockung auf {amount} pro Tag",
+				"total": "Insgesamt für {name}",
+				"changed": "Die Bedingungen weichen von denen der Vertretung ab",
+				"agreedShare": "Vereinbarter Honoraranteil: {share}.",
+				"agreedNoShare": "Es war kein Honoraranteil vereinbart.",
+				"agreedMinimum": "Vereinbarter Mindestbetrag pro Tag: {amount}.",
+				"agreedNoMinimum": "Es war kein Mindestbetrag pro Tag vereinbart."
+			},
+			"form": {
+				"amounts": "Eingenommene Beträge pro Tag",
+				"amountsHint": "Ein Gesamtbetrag pro Tag, in Euro. Lassen Sie einen Tag leer, an dem nicht gearbeitet wurde; geben Sie 0 ein für einen Arbeitstag ohne Honorare.",
+				"withTravel": "Es gibt Fahrtkosten, die getrennt zählen",
+				"partOfDay": "{day}, {part}",
+				"on": "{day} (€)",
+				"feesOn": "Honorare, {day} (€)",
+				"travelOn": "Fahrtkosten, {day} (€)",
+				"toCome": "Dieser Tag steht noch bevor.",
+				"amountInvalid": "Geben Sie einen Betrag in Euro ein, höchstens {max}.",
+				"travelWithoutFees": "Geben Sie auch die Honorare dieses Tages an, 0 falls keine.",
+				"daysRequired": "Füllen Sie vor dem Senden mindestens einen gearbeiteten Tag aus.",
+				"terms": "Bedingungen",
+				"termsHint": "Sie stammen aus der Vertretung. Ändern Sie sie nur, wenn Ihr Vertrag etwas anderes sagt: Die andere Seite sieht den Unterschied.",
+				"share": "Honoraranteil der Vertretung (%)",
+				"shareInvalid": "Geben Sie einen Prozentsatz von 0 bis 100 ein, mit höchstens zwei Nachkommastellen.",
+				"termsRequired": "Geben Sie einen Honoraranteil oder einen Mindestbetrag pro Tag an.",
+				"minimum": "Mindestbetrag pro Tag für die Vertretung (€)",
+				"minimumHint": "Wird Tag für Tag mit dem Honoraranteil verglichen; die Hälfte für einen halben Tag. Leer, wenn keiner vereinbart ist.",
+				"minimumInvalid": "Geben Sie einen Betrag in Euro ein, oder lassen Sie das Feld leer.",
+				"travelShare": "Anteil der Vertretung an den Fahrtkosten (%)",
+				"note": "Buchhaltungsnotiz (freiwillig)",
+				"noteHint": "Eine kurze Zeile, die die andere Seite liest und die auf der Abrechnung steht. Niemals Patientendaten.",
+				"noteInvalid": "Nur einfacher Text, in der erlaubten Länge.",
+				"notOver": "Sie können sie ab {date} senden, dem letzten Tag des Zeitraums. Speichern Sie bis dahin Ihren Entwurf.",
+				"assistantNote": "Der Inhaber oder eine Fachkraft der Praxis sendet die Abrechnung.",
+				"send": "Abrechnung senden",
+				"save": "Entwurf speichern",
+				"saved": "Der Entwurf ist gespeichert.",
+				"discard": "Entwurf löschen",
+				"discardDialog": {
+					"title": "Diesen Entwurf löschen?",
+					"body": "Seine Beträge gehen verloren. Sie können für denselben Zeitraum eine neue Abrechnung erstellen.",
+					"confirm": "Entwurf löschen"
+				}
+			},
+			"feeNote": {
+				"heading": "Honorarnote",
+				"intro": "Dieser Betrag steht Ihnen zu: Sie können die zugehörige Honorarnote aus der Abrechnung und Ihren Rechnungsangaben erstellen.",
+				"start": "Honorarnote vorbereiten",
+				"theirs": "Dieser Betrag steht {name} zu. Eine hier erstellte Honorarnote erscheint auf dieser Seite.",
+				"assistantNote": "Der Inhaber oder eine Fachkraft der Praxis erstellt die Honorarnote.",
+				"issued": "Honorarnote {number}, ausgestellt am {date}.",
+				"superseded": "Diese Abrechnung wurde ersetzt: Ihre Honorarnote gilt nicht mehr. Hat dieselbe Seite nach der Korrektur noch etwas zu berechnen, hebt die neue Note diese auf. Andernfalls fragen Sie Ihre Buchhaltung, wie sie zu stornieren ist.",
+				"download": "Honorarnote herunterladen (PDF, auf Französisch)",
+				"keep": "Bewahren Sie eine eigene Kopie in Ihrer Buchhaltung auf: Apercura löscht Abrechnungen und Honorarnoten zusammen mit der Vertretung, einige Zeit nach deren Ende.",
+				"issuer": "Aussteller",
+				"issuerFirst": "Ihre Rechnungsangaben stehen auf der Honorarnote. Sie geben sie einmal ein; sie bleiben für die nächsten gespeichert.",
+				"soleTrader": "{name}, EI",
+				"siren": "SIREN {siren}",
+				"editIssuer": "Meine Rechnungsangaben ändern",
+				"client": "Empfänger",
+				"clientHint": "Prüfen Sie Name und Adresse: Sie stammen aus den Rechnungsangaben der anderen Seite oder sonst aus der Vertretung.",
+				"vat": {
+					"label": "Umsatzsteuer auf diesen Betrag",
+					"care": "Befreit: Es sind Honorare für Behandlungen (Artikel 261, 4, 1° des französischen Steuergesetzbuchs)",
+					"careHint": "Apercura entscheidet das nicht für Sie. Die französische Steuerverwaltung befreit Beträge, die eine Vertretung für Behandlungen erhält.",
+					"occasional": "Nicht steuerbar: Diese Vertretung ist gelegentlich",
+					"occasionalHint": "Apercura entscheidet das nicht für Sie. Der Anteil, den die vertretene Person behält, unterliegt der Umsatzsteuer, außer bei einer gelegentlichen Vertretung, und die amtliche Auslegung nennt für „gelegentlich“ keine Zahl: Fragen Sie im Zweifel Ihre Buchhaltung.",
+					"other": "Ein anderer Fall, oder ich weiß es nicht",
+					"otherHint": "Apercura erstellt diese Honorarnote nicht. Geben Sie die angenommene Abrechnung Ihrer Buchhaltung, die Ihnen sagt, was auf der Note stehen muss.",
+					"required": "Wählen Sie den zutreffenden Fall."
+				},
+				"dueOn": "Zahlbar bis (freiwillig)",
+				"dueOnHint": "Das Datum aus Ihrem Vertrag, falls es eines gibt. Die Honorarnote nennt weder Skonto noch Verzugsbedingungen: Fragen Sie Ihre Buchhaltung, ob sie nötig sind.",
+				"final": "Nach dem Ausstellen erhält die Honorarnote die nächste Nummer Ihrer Reihe und ändert sich nicht mehr.",
+				"issue": "Honorarnote ausstellen"
+			},
+			"billing": {
+				"name": "Name oder Firma",
+				"nameHint": "Wie auf Ihren anderen Honorarnoten.",
+				"required": "Füllen Sie dieses Feld aus, als einfachen Text.",
+				"soleTrader": "Ich arbeite als Einzelunternehmer (entrepreneur individuel)",
+				"soleTraderHint": "Dann steht die Abkürzung „EI“ nach Ihrem Namen.",
+				"addressLine": "Adresse",
+				"postcode": "Postleitzahl",
+				"postcodeInvalid": "Geben Sie die fünf Ziffern einer französischen Postleitzahl ein.",
+				"town": "Ort",
+				"siren": "SIREN-Nummer",
+				"sirenHint": "Neun Ziffern: die ersten neun Ihrer SIRET-Nummer.",
+				"sirenInvalid": "Das ist keine gültige SIREN-Nummer. Prüfen Sie die neun Ziffern.",
+				"save": "Meine Angaben speichern",
+				"saved": "Ihre Rechnungsangaben sind gespeichert."
+			},
+			"billingPage": {
+				"metaTitle": "Rechnungsangaben",
+				"title": "Ihre Rechnungsangaben",
+				"lead": "Sie stehen auf den Honorarnoten, die Sie ausstellen, und werden der anderen Seite einer Abrechnung als Rechnungsname und -adresse vorgeschlagen. Bereits ausgestellte Noten ändern sich nicht.",
+				"back": "Zurück zu den Abrechnungen",
+				"empty": {
+					"title": "Keine Honorarnote auszustellen",
+					"body": "Rechnungsangaben hinterlegt eine Vertretung mit Profil, oder der Inhaber oder eine Fachkraft einer Praxis.",
+					"action": "Zurück zu den Vertretungen"
+				}
+			},
+			"yearPage": {
+				"metaTitle": "Abrechnungen und Honorarnoten",
+				"title": "Abrechnungen und Honorarnoten",
+				"lead": "Was die Vertretungen eingebracht haben und wer wem wie viel schuldete, Jahr für Jahr. Eine Abrechnung beginnt auf der Seite ihrer Vertretung.",
+				"billing": "Meine Rechnungsangaben",
+				"back": "Zurück zu den Vertretungen",
+				"empty": {
+					"title": "Noch keine Abrechnung",
+					"body": "Abrechnungen erscheinen hier, sobald Sie jemanden vertreten oder vertreten werden."
+				}
+			},
+			"year": {
+				"waiting": {
+					"heading": "Zu erledigen",
+					"none": "Keine Abrechnung wartet auf Sie."
+				},
+				"heading": "Angenommen im Jahr {year}",
+				"intro": "Es zählen nur Abrechnungen, mit denen beide Seiten einverstanden sind, am Tag der Annahme. Eine Korrektur zählt anstelle der Abrechnung, die sie ersetzt.",
+				"yearsLabel": "Jahre",
+				"none": "Im Jahr {year} wurde keine Abrechnung angenommen.",
+				"fees": "Eingenommene Honorare",
+				"travel": "Eingenommene Fahrtkosten",
+				"own": "Ihr Anteil",
+				"columns": {
+					"period": "Zeitraum",
+					"accepted": "Angenommen am",
+					"note": "Honorarnote",
+					"fees": "Eingenommen",
+					"due": "Geschuldet",
+					"person": "Person",
+					"statements": "Abrechnungen",
+					"total": "Summe"
+				},
+				"noNote": "Keine",
+				"youOwe": "Sie schulden ihn",
+				"owedToYou": "Steht Ihnen zu",
+				"export": "Das Jahr für die Buchhaltung herunterladen (CSV, auf Französisch)",
+				"paid": {
+					"heading": "Was Sie schuldeten, pro Person, im Jahr {year}",
+					"intro": "Die nach den angenommenen Abrechnungen geschuldeten Beträge, ob bezahlt oder nicht."
+				},
+				"received": {
+					"heading": "Was Ihnen zustand, pro Person, im Jahr {year}",
+					"intro": "Die Ihnen nach den angenommenen Abrechnungen zustehenden Beträge, ob bezahlt oder nicht."
+				},
+				"das2": {
+					"title": "Denken Sie an die DAS2",
+					"above": "Mindestens eine Person liegt hier über {amount}. Wenn Sie ihr im Laufe des Jahres wirklich so viel gezahlt haben, müssen Sie es melden.",
+					"hint": "In Frankreich meldet Honorare über {amount} im Jahr an dieselbe Person, wer sie zahlt (DAS2; BOI-BIC-DECLA-30-70-20, § 140). Die Meldung zählt die im Jahr geleisteten Zahlungen, auch die außerhalb von Apercura. Diese Zahlen sind eine Hilfe, keine Erklärung."
+				}
+			}
 		}
 	},
 	"LocumRules": {

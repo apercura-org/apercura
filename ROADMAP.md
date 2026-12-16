@@ -846,9 +846,10 @@ physiotherapists), behind `FEATURE_LOCUM`, off by default. How it works: [docs/l
   contact details once confirmed, the history of both sides, and the steps each profession's code of
   conduct asks for, with their articles. Then the matching job and its "For you" list, the alerts (in
   the app, by e-mail and on devices), the availability calendar, the search for locums who agreed to
-  be found, direct proposals and private favourites.
-- **Remaining**: messaging, licences of students allowed to replace, contracts and fee statements.
-  Countries other than France.
+  be found, direct proposals and private favourites. Then the settlement of fees: statements, fee
+  notes, yearly summary, PDF and CSV.
+- **Remaining**: messaging, licences of students allowed to replace and contracts. Countries other
+  than France.
 
 ### Scope
 

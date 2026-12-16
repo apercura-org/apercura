@@ -13,13 +13,18 @@
  *   constraint `engagement_days_no_overlap` (EXCLUDE USING gist) refuses a second live engagement
  *   on a half-day the locum already gave. It is created by the migration: Drizzle cannot express
  *   it.
+ * - What both sides agreed on stays as it is: triggers refuse any change to an accepted statement
+ *   and to its days, and the app's role can neither update nor delete a fee note.
  */
 import { sql } from "drizzle-orm";
 import {
+	type AnyPgColumn,
+	bigint,
 	boolean,
 	check,
 	customType,
 	date,
+	foreignKey,
 	index,
 	integer,
 	numeric,
@@ -27,6 +32,7 @@ import {
 	smallint,
 	text,
 	timestamp,
+	unique,
 	uniqueIndex,
 	uuid,
 } from "drizzle-orm/pg-core";
@@ -266,6 +272,11 @@ export const locumEngagements = locum.table(
 		cancelCause: text(),
 		/** The short reason typed by the side that cancelled. Never patient data. */
 		cancelReason: text(),
+		/**
+		 * Who receives the patients' payments, `locum` or `practice`: that side writes the statements.
+		 * Null until one of them says so; a later change leaves the statements already written alone.
+		 */
+		feesCollectedBy: text(),
 		createdAt: createdAt(),
 		updatedAt: updatedAt(),
 	},
@@ -290,6 +301,10 @@ export const locumEngagements = locum.table(
 			sql`(${table.status} = 'cancelled') = (${table.cancelledAt} is not null and ${table.cancelledBy} is not null and ${table.cancelCause} is not null)`,
 		),
 		check("engagements_cancel_reason_check", sql`char_length(${table.cancelReason}) <= 300`),
+		check(
+			"engagements_fees_collected_by_check",
+			sql`${table.feesCollectedBy} in ('locum', 'practice')`,
+		),
 	],
 );
 
@@ -469,5 +484,184 @@ export const locumFavouritePractices = locum.table(
 			columns: [table.profileId, table.organizationId],
 		}),
 		index("favourite_practices_organization_idx").on(table.organizationId),
+	],
+);
+
+/**
+ * Who a practice's fee notes are from: typed once by an owner or a practitioner of it. A locum's
+ * are those of the practice that holds their own page. Erased as soon as that person leaves.
+ */
+export const locumBillingDetails = locum.table(
+	"billing_details",
+	{
+		id: uuid().primaryKey().defaultRandom(),
+		organizationId: text()
+			.notNull()
+			.references(() => organization.id, { onDelete: "cascade" }),
+		name: text().notNull(),
+		/** "Entrepreneur individuel": the abbreviation "EI" is then printed after the name. */
+		soleTrader: boolean().notNull(),
+		addressLine: text().notNull(),
+		postcode: text().notNull(),
+		town: text().notNull(),
+		siren: text().notNull(),
+		/**
+		 * Number of the last fee note. Incremented in the transaction that writes the note, under this
+		 * row's lock: two notes at once get two numbers in a row, and a failed one leaves no gap.
+		 */
+		lastNumber: integer().notNull().default(0),
+		createdAt: createdAt(),
+		updatedAt: updatedAt(),
+	},
+	(table) => [
+		uniqueIndex("billing_details_organization_uq").on(table.organizationId),
+		check("billing_details_siren_check", sql`${table.siren} ~ '^[0-9]{9}$'`),
+	],
+);
+
+/**
+ * What was collected during an engagement, or one of its months, and who owes the other how much.
+ * Written by the side that collected, answered by the other. Amounts only: never patient data.
+ * Two constraints of the migration keep one statement being written and one accepted per period
+ * of an engagement (`statements_one_open`, `statements_one_accepted`).
+ */
+export const locumStatements = locum.table(
+	"statements",
+	{
+		id: uuid().primaryKey().defaultRandom(),
+		engagementId: uuid()
+			.notNull()
+			.references(() => locumEngagements.id, { onDelete: "cascade" }),
+		/** The accepted statement this one replaces, once accepted itself. Same period. */
+		correctsId: uuid().references((): AnyPgColumn => locumStatements.id, { onDelete: "set null" }),
+		/** `YYYY-MM`, or null for the whole engagement. */
+		month: text(),
+		/** First and last day of the engagement in that period. */
+		startsOn: date().notNull(),
+		endsOn: date().notNull(),
+		/** `locum` or `practice`, as the engagement said when the statement was started. */
+		collectedBy: text().notNull(),
+		/** The terms, from the engagement; the writer may adjust them and the other side reads both. */
+		locumShareBps: integer(),
+		travelShareBps: integer(),
+		dailyMinimumCents: integer(),
+		/** One short accounting note. Never patient data. */
+		note: text(),
+		/** `draft`, `sent`, `contested`, `accepted` or `superseded` (by an accepted correction). */
+		status: text().notNull().default("draft"),
+		/** Bumped by every change: an answer names the revision it was given on. */
+		revision: integer().notNull().default(1),
+		/** Why the other side contested it. Erased once the statement is accepted. */
+		contestReason: text(),
+		/** The debt, written when the statement is sent; 0 and no one when nothing is owed. */
+		dueCents: bigint({ mode: "number" }),
+		/** `locum` or `practice`. */
+		dueFrom: text(),
+		sentAt: timestamp({ withTimezone: true }),
+		acceptedAt: timestamp({ withTimezone: true }),
+		/**
+		 * The day it counts for in the yearly summary: the one it was accepted on, or for a correction
+		 * that of the statement it replaces.
+		 */
+		countedOn: date(),
+		createdAt: createdAt(),
+		updatedAt: updatedAt(),
+	},
+	(table) => [
+		unique("statements_engagement_uq").on(table.id, table.engagementId),
+		index("statements_engagement_idx").on(table.engagementId, table.startsOn),
+		index("statements_corrects_idx").on(table.correctsId),
+		check(
+			"statements_status_check",
+			sql`${table.status} in ('draft', 'sent', 'contested', 'accepted', 'superseded')`,
+		),
+		check("statements_period_check", sql`${table.startsOn} <= ${table.endsOn}`),
+		check("statements_collected_by_check", sql`${table.collectedBy} in ('locum', 'practice')`),
+		check("statements_locum_share_check", sql`${table.locumShareBps} between 0 and 10000`),
+		check("statements_travel_share_check", sql`${table.travelShareBps} between 0 and 10000`),
+		check("statements_daily_minimum_check", sql`${table.dailyMinimumCents} between 1 and 1000000`),
+		check("statements_note_check", sql`char_length(${table.note}) <= 300`),
+		check("statements_contest_reason_check", sql`char_length(${table.contestReason}) <= 300`),
+		check(
+			"statements_due_check",
+			sql`${table.dueCents} >= 0 and (${table.dueCents} = 0) = (${table.dueFrom} is null) and (${table.dueFrom} is null or ${table.dueFrom} in ('locum', 'practice'))`,
+		),
+		check(
+			"statements_accepted_check",
+			sql`${table.status} not in ('accepted', 'superseded') or num_nonnulls(${table.dueCents}, ${table.sentAt}, ${table.acceptedAt}, ${table.countedOn}) = 4`,
+		),
+	],
+);
+
+/** One worked day of a statement. Both foreign keys hold it to a day of the engagement. */
+export const locumStatementDays = locum.table(
+	"statement_days",
+	{
+		statementId: uuid().notNull(),
+		engagementId: uuid().notNull(),
+		date: date().notNull(),
+		/** Fees collected that day, in cents: a total, never an act. */
+		feesCents: integer().notNull(),
+		/** Travel allowances of the day, apart from the fees. */
+		travelCents: integer().notNull().default(0),
+	},
+	(table) => [
+		primaryKey({ name: "statement_days_pk", columns: [table.statementId, table.date] }),
+		foreignKey({
+			name: "statement_days_statement_fk",
+			columns: [table.statementId, table.engagementId],
+			foreignColumns: [locumStatements.id, locumStatements.engagementId],
+		}).onDelete("cascade"),
+		foreignKey({
+			name: "statement_days_engagement_day_fk",
+			columns: [table.engagementId, table.date],
+			foreignColumns: [locumEngagementDays.engagementId, locumEngagementDays.date],
+		}).onDelete("cascade"),
+		index("statement_days_engagement_day_idx").on(table.engagementId, table.date),
+		check("statement_days_fees_check", sql`${table.feesCents} between 0 and 5000000`),
+		check("statement_days_travel_check", sql`${table.travelCents} between 0 and 5000000`),
+	],
+);
+
+/**
+ * The note the side that is owed money issues on an accepted statement, as printed that day: a
+ * copy of both parties' details. Kept with the engagement when either of them leaves.
+ */
+export const locumFeeNotes = locum.table(
+	"fee_notes",
+	{
+		id: uuid().primaryKey().defaultRandom(),
+		statementId: uuid()
+			.notNull()
+			.references(() => locumStatements.id, { onDelete: "cascade" }),
+		/** Whose series the number belongs to; null once these details are erased. */
+		billingDetailsId: uuid().references(() => locumBillingDetails.id, { onDelete: "set null" }),
+		/** 1, 2, 3… without a gap for each issuer. */
+		number: integer().notNull(),
+		/** The note of the corrected statement, which this one cancels and replaces. */
+		replacesId: uuid().references((): AnyPgColumn => locumFeeNotes.id, { onDelete: "set null" }),
+		issuedOn: date().notNull(),
+		issuerName: text().notNull(),
+		issuerSoleTrader: boolean().notNull(),
+		issuerAddressLine: text().notNull(),
+		issuerPostcode: text().notNull(),
+		issuerTown: text().notNull(),
+		issuerSiren: text().notNull(),
+		clientName: text().notNull(),
+		clientAddressLine: text().notNull(),
+		clientPostcode: text().notNull(),
+		clientTown: text().notNull(),
+		/** The issuer's own choice: `care` (exempt, care) or `occasional` (occasional replacement). */
+		vat: text().notNull(),
+		/** Day it is to be paid by, when the issuer states one. */
+		dueOn: date(),
+		createdAt: createdAt(),
+	},
+	(table) => [
+		uniqueIndex("fee_notes_statement_uq").on(table.statementId),
+		uniqueIndex("fee_notes_number_uq").on(table.billingDetailsId, table.number),
+		index("fee_notes_replaces_idx").on(table.replacesId),
+		check("fee_notes_number_check", sql`${table.number} > 0`),
+		check("fee_notes_vat_check", sql`${table.vat} in ('care', 'occasional')`),
 	],
 );
