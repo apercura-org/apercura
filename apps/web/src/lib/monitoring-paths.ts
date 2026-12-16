@@ -63,6 +63,7 @@ export const APP_SEGMENTS = [
 	"mcp",
 	"media",
 	"mentions-legales",
+	"messages",
 	"missions",
 	"monitoring",
 	"notifications",

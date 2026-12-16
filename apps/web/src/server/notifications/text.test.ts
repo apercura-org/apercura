@@ -34,9 +34,25 @@ describe("the sentences of a notification", () => {
 		);
 	});
 
+	it("says who wrote a message, and never what", () => {
+		const sender = "Camille Exemple";
+		expect(notificationText("en", "locum_message", { sender })).toEqual({
+			title: "New message",
+			body: "New message from Camille Exemple.",
+		});
+		const withText = { sender, text: "The code is 4271B" };
+		expect(NOTIFICATION_KINDS.locum_message.params.safeParse(withText).success).toBe(false);
+	});
+
 	it.each(["fr", "en", "de", "es", "it"] as const)("has every kind in %s", (locale) => {
 		for (const kind of Object.keys(NOTIFICATION_KINDS)) {
-			const params = [{ practitioner: "Camille Exemple" }, slot, { count: 3 }, replacement].find(
+			const params = [
+				{ practitioner: "Camille Exemple" },
+				slot,
+				{ count: 3 },
+				replacement,
+				{ sender: "Camille Exemple" },
+			].find(
 				(candidate) =>
 					NOTIFICATION_KINDS[kind as NotificationKind].params.safeParse(candidate).success,
 			);

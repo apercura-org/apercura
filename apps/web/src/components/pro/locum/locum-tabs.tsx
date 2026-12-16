@@ -3,6 +3,7 @@
 import { Tab, TabList, TabPanel, Tabs } from "@apercura/ui";
 import { useTranslations } from "next-intl";
 import type { LocumLabels } from "~/lib/locum-labels";
+import { MyConversations, useMyConversations } from "./conversations";
 import { FavouritePractices } from "./favourites";
 import { ForYou } from "./for-you";
 import { MissionSearch } from "./mission-search";
@@ -27,6 +28,7 @@ export function LocumTabs({
 	findable: boolean;
 }) {
 	const t = useTranslations("Locum.hub");
+	const { unread } = useMyConversations();
 	return (
 		<Tabs>
 			<TabList aria-label={t("tabsLabel")}>
@@ -35,6 +37,7 @@ export function LocumTabs({
 				<Tab id="proposals">{t("tabs.proposals")}</Tab>
 				<Tab id="applications">{t("tabs.applications")}</Tab>
 				<Tab id="engagements">{t("tabs.engagements")}</Tab>
+				<Tab id="messages">{t("tabs.messages", { count: unread })}</Tab>
 			</TabList>
 			{active ? (
 				<TabPanel id="for-you" className="pt-6">
@@ -55,6 +58,9 @@ export function LocumTabs({
 			<TabPanel id="engagements" className="flex flex-col gap-10 pt-6">
 				<MyEngagements labels={labels} />
 				<FavouritePractices labels={labels} />
+			</TabPanel>
+			<TabPanel id="messages" className="pt-6">
+				<MyConversations />
 			</TabPanel>
 		</Tabs>
 	);

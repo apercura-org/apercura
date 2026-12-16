@@ -58,7 +58,9 @@ export type LocumErrorCode =
 	/** No billing details yet to issue a fee note from. */
 	| "BILLING_REQUIRED"
 	/** A fee note needs an accepted statement under which the issuer is owed something. */
-	| "NOTHING_DUE";
+	| "NOTHING_DUE"
+	/** A side closed the conversation, or has left. */
+	| "CONVERSATION_CLOSED";
 
 const TRPC_CODES: Record<LocumErrorCode, TRPCError["code"]> = {
 	NOT_FOUND: "NOT_FOUND",
@@ -99,6 +101,7 @@ const TRPC_CODES: Record<LocumErrorCode, TRPCError["code"]> = {
 	OTHER_SIDE_LEFT: "CONFLICT",
 	BILLING_REQUIRED: "PRECONDITION_FAILED",
 	NOTHING_DUE: "CONFLICT",
+	CONVERSATION_CLOSED: "CONFLICT",
 };
 
 export class LocumError extends Error {

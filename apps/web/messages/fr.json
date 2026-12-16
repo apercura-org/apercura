@@ -4699,7 +4699,8 @@
 				"wrong_info": "Information erronée",
 				"retired": "Retraité",
 				"deceased": "Décédé",
-				"impersonation": "Usurpation"
+				"impersonation": "Usurpation",
+				"conversation": "Messages entre praticiens"
 			},
 			"resolve": "Marquer comme traité",
 			"dismiss": "Écarter"
@@ -5256,7 +5257,7 @@
 			"owner": "Tout : la page, l’équipe, les réglages de prise de rendez-vous, le journal des accès.",
 			"practitioner": "L’agenda et la page publique. Ni l’équipe, ni les réglages de prise de rendez-vous, ni le journal des accès.",
 			"assistant": "L’agenda seulement : la journée, la semaine, les demandes, les rendez-vous et les plages bloquées. Ni la page, ni l’équipe, ni les réglages, ni le journal des accès.",
-			"locum": "Remplacements : la secrétaire ou le secrétaire peut préparer et publier des missions, lire les candidatures et les décliner. Accepter une candidature, proposer une mission à un remplaçant ou annuler un remplacement revient au titulaire et aux praticiens."
+			"locum": "Remplacements : la secrétaire ou le secrétaire peut préparer et publier des missions, lire les candidatures et les décliner, et échanger des messages avec les remplaçants. Accepter une candidature, proposer une mission à un remplaçant ou annuler un remplacement revient au titulaire et aux praticiens."
 		},
 		"invite": {
 			"heading": "Inviter une personne",
@@ -5350,7 +5351,8 @@
 				"applications": "Mes candidatures",
 				"engagements": "Mes remplacements",
 				"forYou": "Pour vous",
-				"proposals": "Demandes directes"
+				"proposals": "Demandes directes",
+				"messages": "{count, plural, =0 {Messages} one {Messages, # non lu} many {Messages, # non lus} other {Messages, # non lus}}"
 			}
 		},
 		"profilePage": {
@@ -5406,7 +5408,8 @@
 			"INVALID_DAYS": "Ces jours ne peuvent pas être indiqués : choisissez une période dans les 12 prochains mois.",
 			"PROPOSAL_CLOSED": "Cette demande est terminée : elle a reçu une réponse, ou le délai est passé.",
 			"PROPOSAL_LIMIT": "Votre cabinet peut envoyer 20 demandes directes par jour, et celle-ci dépasserait ce nombre. Choisissez moins de personnes, ou réessayez demain.",
-			"FAVOURITES_FULL": "Votre liste est pleine. Retirez quelqu’un, puis réessayez."
+			"FAVOURITES_FULL": "Votre liste est pleine. Retirez quelqu’un, puis réessayez.",
+			"CONVERSATION_CLOSED": "Cette conversation est close : plus personne ne peut y écrire."
 		},
 		"common": {
 			"generatedTitle": "{occupation}, {town}",
@@ -5852,6 +5855,68 @@
 			},
 			"last": "Dernier remplacement ensemble : {period}"
 		},
+		"conversationPage": {
+			"metaTitle": "Messages · Remplacements",
+			"title": "Messages avec {name}",
+			"titleGone": "Messages",
+			"practiceLead": "Partagés par les membres de votre cabinet qui gèrent ses remplacements.",
+			"locumLead": "Lus par les membres du cabinet qui gèrent ses remplacements.",
+			"back": "Retour aux remplacements"
+		},
+		"messages": {
+			"write": "Écrire un message",
+			"writeTo": "Écrire un message à {name}",
+			"heading": "Messages",
+			"noneAsLocum": "Aucun message pour le moment. Vous pouvez écrire à un cabinet depuis une mission à laquelle vous avez répondu, une demande directe ou un remplacement.",
+			"noneForPractice": "Aucun message pour le moment. Vous pouvez écrire à un remplaçant depuis sa candidature, une demande envoyée ou un remplacement.",
+			"gone": "Une personne qui a quitté Apercura",
+			"unread": "{count, plural, one {# non lu} many {# non lus} other {# non lus}}",
+			"closedBadge": "Close",
+			"last": "Dernier message le {date}",
+			"writeLabel": "Écrire",
+			"noPatientData": "Aucune donnée de patient ici.",
+			"message": "Votre message",
+			"messageHint": "Texte simple, {max, number} caractères au plus. L’autre partie est prévenue que vous avez écrit, jamais de ce que vous écrivez.",
+			"messageInvalid": "Écrivez un message en texte simple, de {max, number} caractères au plus.",
+			"send": "Envoyer",
+			"sending": "Envoi…",
+			"sent": "Votre message est envoyé.",
+			"limit": "Vous avez envoyé 60 messages en une heure. Patientez un peu, puis réessayez.",
+			"closedByYou": "Cette conversation a été close de votre côté.",
+			"closedByOther": "Cette conversation a été close par l’autre partie.",
+			"reopens": "Une nouvelle candidature ou un nouveau remplacement entre vous la rouvre. Les messages restent lisibles.",
+			"left": "L’autre partie a quitté Apercura. Ses messages sont supprimés et plus personne ne peut écrire ici.",
+			"order": "Du plus récent au plus ancien.",
+			"empty": "Aucun message pour le moment.",
+			"arrived": "{count, plural, one {# nouveau message} many {# nouveaux messages} other {# nouveaux messages}}",
+			"you": "Vous",
+			"deleted": "Message supprimé",
+			"delete": "Supprimer",
+			"deleteLabel": "Supprimer votre message du {date}",
+			"deletedNow": "Votre message est supprimé.",
+			"deleteDialog": {
+				"title": "Supprimer ce message ?",
+				"body": "Son texte est supprimé pour les deux parties, définitivement. La mention « Message supprimé » reste à sa place.",
+				"confirm": "Supprimer le message"
+			},
+			"close": "Clore la conversation",
+			"closedNow": "La conversation est close.",
+			"closeDialog": {
+				"title": "Clore cette conversation ?",
+				"body": "Plus personne ne peut y écrire, jusqu’à une nouvelle candidature ou un nouveau remplacement entre vous. Les messages restent lisibles.",
+				"confirm": "Clore la conversation",
+				"keep": "La laisser ouverte"
+			},
+			"report": "Signaler un problème",
+			"reported": "Votre signalement est transmis aux administrateurs.",
+			"reportDialog": {
+				"title": "Signaler un problème dans cette conversation",
+				"body": "Les administrateurs de ce site ne voient pas les messages. Ils reçoivent ce que vous écrivez ici, le nom de l’autre partie et votre adresse e-mail, pour vous répondre.",
+				"message": "Ce qui s’est passé",
+				"hint": "Citez les mots qui comptent. Jamais de donnée de patient.",
+				"confirm": "Envoyer le signalement"
+			}
+		},
 		"availabilityPage": {
 			"metaTitle": "Vos disponibilités",
 			"title": "Vos disponibilités",
@@ -6274,7 +6339,7 @@
 			},
 			"locum": {
 				"name": "Remplacements",
-				"description": "Les offres de remplacement et leurs réponses."
+				"description": "Les offres de remplacement, leurs réponses et les messages."
 			}
 		},
 		"kinds": {
@@ -6337,6 +6402,10 @@
 			"locum_proposal_declined": {
 				"title": "Votre demande est déclinée",
 				"body": "Un remplaçant a décliné le remplacement qui commence le {date}."
+			},
+			"locum_message": {
+				"title": "Nouveau message",
+				"body": "Nouveau message de {sender}."
 			},
 			"unknown": {
 				"title": "Nouvelle notification",

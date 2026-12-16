@@ -324,8 +324,15 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
     number of days that fit: never the calendar, the phone or the e-mail. An unknown id, a hidden
     profile and an ineligible one are skipped alike, and only counted. Favourites are read by their
     own side alone.
+  - _Messages_: a conversation opens only from an application, a proposal or an engagement between
+    the two sides, read again for the caller. Every call finds the caller's side from the conversation
+    itself (the locum's account, or a member whose role has `locum: write`); anyone else gets
+    `NOT_FOUND`. Texts are ciphertexts under the platform key, bound to their row, re-encrypted by
+    `rotate-keys`, and never in an alert, a log or an error. Printed as text; only an address of this
+    instance becomes a link. Deleting erases the ciphertext. Administrators do not see them: a report
+    holds what the reporter writes.
   - _Notifications_: they hold a first day or a count, never a name, a place or a practice; the page
-    they open checks the reader again.
+    they open checks the reader again. An alert of a message holds the sender's public page name.
   - _Concurrency_: decisions lock the mission, the profile, then the application, and name the
     revision they were taken on; a partial unique index and an exclusion constraint on half-days
     hold whatever the code does. A conflict names dates, never the other practice.
@@ -338,7 +345,8 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
     an accepted statement and the app's role can neither update nor delete a fee note; numbers come
     from a row-locked counter. The CSV neutralises cells that a spreadsheet would run as a formula.
   - _Abuse_: 10 publications and 20 direct proposals a day per practice, counted under a lock; 30
-    applications a day per person; one digest of new missions an hour at most per person.
+    applications a day, 60 messages an hour and 5 reports of a conversation a day per person; one
+    digest of new missions an hour at most per person, and one alert per conversation until it is read.
 - **Minimisation of removed practitioners (issue #116, GDPR art. 5(1)(c))**:
   - _What stays_: the `directory.suppressions` row only (country, id scheme, national id,
     reason `objection` or `owner`, who recorded it, when). On a confirmed objection

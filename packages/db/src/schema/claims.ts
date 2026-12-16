@@ -180,7 +180,11 @@ export const removalRequests = directory.table(
 	],
 );
 
-/** "Report an error" on a public page: wrong information, retired, deceased, impersonation. */
+/**
+ * "Report an error" on a public page: wrong information, retired, deceased, impersonation. Also
+ * `conversation`: what a practitioner reports of their messages about replacements, with the page
+ * of the other side.
+ */
 export const reports = directory.table(
 	"reports",
 	{
@@ -202,7 +206,7 @@ export const reports = directory.table(
 			.where(sql`${table.status} = 'open'`),
 		check(
 			"reports_kind_check",
-			sql`${table.kind} in ('wrong_info', 'retired', 'deceased', 'impersonation')`,
+			sql`${table.kind} in ('wrong_info', 'retired', 'deceased', 'impersonation', 'conversation')`,
 		),
 		check("reports_status_check", sql`${table.status} in ('open', 'resolved', 'dismissed')`),
 	],

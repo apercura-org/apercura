@@ -704,6 +704,7 @@ export const routing = defineRouting({
 		"/pro/remplacements/releves": "/pro/remplacements/releves",
 		"/pro/remplacements/releves/[id]": "/pro/remplacements/releves/[id]",
 		"/pro/remplacements/facturation": "/pro/remplacements/facturation",
+		"/pro/remplacements/messages/[id]": "/pro/remplacements/messages/[id]",
 		"/pro/invitation/[id]": "/pro/invitation/[id]",
 		"/pro/admin/revendications": "/pro/admin/revendications",
 		"/pro/admin/revendications/[id]": "/pro/admin/revendications/[id]",

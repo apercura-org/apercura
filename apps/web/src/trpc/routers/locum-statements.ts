@@ -1,6 +1,5 @@
 import { LOCUM_PARTIES } from "@apercura/core/locum";
 import type { Database } from "@apercura/db";
-import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import {
 	billingDetailsSchema,
@@ -9,7 +8,6 @@ import {
 	statementDataSchema,
 } from "~/lib/locum-statement-schema";
 import type { Permissions } from "~/server/auth/access";
-import { locumEnabled } from "~/server/locum/config";
 import { locumTrpc } from "~/server/locum/errors";
 import {
 	billingDetails,
@@ -32,29 +30,23 @@ import {
 	setCollector,
 	statement,
 } from "~/server/locum/statements";
-import { type Context, createTRPCRouter, memberProcedure, mfaProcedure } from "../init";
-
-/** After the access checks, so a switched-off feature answers the same to everyone allowed. */
-function assertEnabled() {
-	if (!locumEnabled()) throw new TRPCError({ code: "NOT_FOUND", message: "LOCUM_DISABLED" });
-}
+import { type Context, createTRPCRouter } from "../init";
+import { personProcedure, practiceProcedure } from "../locum-procedures";
 
 /** A locum, on their own engagements. */
-const asLocum = mfaProcedure.use(({ ctx, next }) => {
-	assertEnabled();
-	return next({ ctx: { party: { side: "locum", userId: ctx.user.id } satisfies StatementParty } });
-});
+const asLocum = personProcedure.use(({ ctx, next }) =>
+	next({ ctx: { party: { side: "locum", userId: ctx.user.id } satisfies StatementParty } }),
+);
 
 /** A member, on the engagements of their practice. */
 const asPractice = (action: NonNullable<Permissions["locum"]>[number]) =>
-	memberProcedure({ locum: [action] }).use(({ ctx, next }) => {
-		assertEnabled();
-		return next({
+	practiceProcedure(action).use(({ ctx, next }) =>
+		next({
 			ctx: {
 				party: { side: "practice", organizationId: ctx.organizationId } satisfies StatementParty,
 			},
-		});
-	});
+		}),
+	);
 
 const engagementId = z.object({ engagementId: z.uuid() });
 const statementId = z.object({ statementId: z.uuid() });

@@ -13,6 +13,7 @@ import type { AppRouter } from "~/trpc/routers/_app";
 import { ActionStatus } from "../agenda/agenda-shared";
 import { FavouriteButton } from "./favourite-button";
 import { type Result, useLocumError, useLocumText } from "./locum-shared";
+import { MessageButton } from "./message-button";
 
 type Outputs = inferRouterOutputs<AppRouter>["locum"]["missions"];
 type Application = Outputs["applications"][number];
@@ -134,6 +135,7 @@ export function MissionApplications({
 									</Link>
 								</h3>
 								<Badge>{tCommon(`applicationStatus.${item.status}`)}</Badge>
+								<MessageButton link="application" id={item.id} name={item.name} />
 								<FavouriteButton
 									target={{ organizationId, profileId: item.profileId }}
 									name={item.name}

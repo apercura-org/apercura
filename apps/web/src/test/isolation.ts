@@ -37,6 +37,7 @@ export const GLOBAL_MAINTENANCE = [
 	"runLocumJob",
 	"runWaitlist",
 	"sweepWaitlist",
+	"purgeConversations",
 	// ~/server/locum/matching.ts: matches every due mission and profile, and tells everyone due.
 	"matchLocums",
 	"alertLocums",

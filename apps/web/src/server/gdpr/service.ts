@@ -7,7 +7,7 @@ import { describeError } from "~/trpc/error-redaction";
 import { recordAudit } from "../audit";
 import { pgErrorCode } from "../booking/errors";
 import { openText, sealText } from "../crypto/platform";
-import type { Transaction } from "../db-executor";
+import type { Executor, Transaction } from "../db-executor";
 import { practitionerWhere } from "../practitioner-ref";
 import { type Revalidate, refreshPractitioners } from "../refresh";
 import type { StorageDriver } from "../storage";
@@ -379,10 +379,26 @@ export async function submitReport(
 		if (!practitioner) throw new GdprError("NOT_FOUND");
 		practitionerId = practitioner.id;
 	}
+	return storeReport(db, { ...input, practitionerId });
+}
+
+/**
+ * Puts a report in the administrators' queue, encrypted: one of the public form's, or what a
+ * practitioner reports of their messages about a replacement (`conversation`).
+ */
+export async function storeReport(
+	db: Executor,
+	input: {
+		practitionerId: number | null;
+		kind: ReportKind | "conversation";
+		message: string;
+		contact: string | null;
+	},
+) {
 	const id = randomUUID();
 	await db.insert(reports).values({
 		id,
-		practitionerId,
+		practitionerId: input.practitionerId,
 		kind: input.kind,
 		contentEnc: sealText(
 			JSON.stringify({ message: input.message, contact: input.contact }),

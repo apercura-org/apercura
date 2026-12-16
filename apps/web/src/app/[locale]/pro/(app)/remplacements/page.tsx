@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { PageSection } from "~/components/page-frame";
+import { PracticeConversations } from "~/components/pro/locum/conversations";
 import { FavouriteLocums } from "~/components/pro/locum/favourites";
 import { LocumTabs } from "~/components/pro/locum/locum-tabs";
 import { PracticeMissions } from "~/components/pro/locum/practice-missions";
@@ -127,7 +128,8 @@ async function Hub({
 								labels={labels}
 								headingId="locum-practice"
 							/>
-							<div className="pt-6">
+							<div className="flex flex-col gap-10 pt-6">
+								<PracticeConversations organizationId={practice.organizationId} />
 								<FavouriteLocums organizationId={practice.organizationId} labels={labels} />
 							</div>
 						</PageSection>

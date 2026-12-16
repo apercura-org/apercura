@@ -1,5 +1,4 @@
 import { periodLength } from "@apercura/core/locum";
-import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import {
 	applicationMessageSchema,
@@ -11,7 +10,6 @@ import {
 	missionSchema,
 	proposalSchema,
 } from "~/lib/locum-schema";
-import type { Permissions } from "~/server/auth/access";
 import {
 	applyToMission,
 	confirmTerms,
@@ -26,7 +24,7 @@ import {
 	setAvailability,
 } from "~/server/locum/availability";
 import { missionLocums } from "~/server/locum/candidates";
-import { LOCUM_LIMITS, locumEnabled } from "~/server/locum/config";
+import { LOCUM_LIMITS } from "~/server/locum/config";
 import {
 	acceptApplication,
 	acceptProposal,
@@ -58,32 +56,10 @@ import {
 	sendProposals,
 } from "~/server/locum/proposals";
 import { missionForLocum, missionsForYou, searchMissions } from "~/server/locum/search";
-import { type Context, createTRPCRouter, memberProcedure, mfaProcedure } from "../init";
+import { createTRPCRouter } from "../init";
+import { limit, nowOf, personProcedure, practiceProcedure } from "../locum-procedures";
+import { locumMessagesRouter } from "./locum-messages";
 import { locumStatementsRouter } from "./locum-statements";
-
-/** After the access checks, so a switched-off feature answers the same to everyone allowed. */
-function assertEnabled() {
-	if (!locumEnabled()) throw new TRPCError({ code: "NOT_FOUND", message: "LOCUM_DISABLED" });
-}
-
-/** A person acting for themselves, as a locum. */
-const personProcedure = mfaProcedure.use(({ next }) => {
-	assertEnabled();
-	return next();
-});
-
-/** A member acting for a practice. */
-const practiceProcedure = (action: NonNullable<Permissions["locum"]>[number]) =>
-	memberProcedure({ locum: [action] }).use(({ next }) => {
-		assertEnabled();
-		return next();
-	});
-
-const nowOf = (ctx: Context) => (ctx.now ?? Date.now)();
-
-async function limit(ctx: Context, key: string, rule: { max: number; windowSeconds: number }) {
-	if (!(await ctx.rateLimit(key, rule))) throw new TRPCError({ code: "TOO_MANY_REQUESTS" });
-}
 
 const revision = z.number().int().positive();
 const missionId = z.object({ missionId: z.uuid() });
@@ -399,6 +375,8 @@ export const locumRouter = createTRPCRouter({
 				}),
 			),
 	}),
+
+	messages: locumMessagesRouter,
 
 	/** Who each side keeps in mind. Never shown to the other. */
 	favourites: createTRPCRouter({

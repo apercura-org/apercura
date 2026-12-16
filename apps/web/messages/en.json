@@ -4699,7 +4699,8 @@
 				"wrong_info": "Wrong information",
 				"retired": "Retired",
 				"deceased": "Deceased",
-				"impersonation": "Impersonation"
+				"impersonation": "Impersonation",
+				"conversation": "Messages between practitioners"
 			},
 			"resolve": "Mark as handled",
 			"dismiss": "Dismiss"
@@ -5256,7 +5257,7 @@
 			"owner": "Everything: the page, the team, the booking settings, the access log.",
 			"practitioner": "The agenda and the public page. Not the team, the booking settings or the access log.",
 			"assistant": "The agenda only: the day, the week, requests, appointments and blocks. Not the page, the team, the booking settings or the access log.",
-			"locum": "Replacements: the assistant can prepare and publish missions, read the applications and decline them. Accepting an application, proposing a mission to a locum or cancelling a replacement is for the owner and the practitioners."
+			"locum": "Replacements: the assistant can prepare and publish missions, read the applications and decline them, and exchange messages with the locums. Accepting an application, proposing a mission to a locum or cancelling a replacement is for the owner and the practitioners."
 		},
 		"invite": {
 			"heading": "Invite someone",
@@ -5350,7 +5351,8 @@
 				"applications": "My applications",
 				"engagements": "My replacements",
 				"forYou": "For you",
-				"proposals": "Direct requests"
+				"proposals": "Direct requests",
+				"messages": "{count, plural, =0 {Messages} one {Messages, # unread} other {Messages, # unread}}"
 			}
 		},
 		"profilePage": {
@@ -5406,7 +5408,8 @@
 			"INVALID_DAYS": "These days cannot be marked: choose a period within the next 12 months.",
 			"PROPOSAL_CLOSED": "This request is over: it has been answered, or the time to answer has passed.",
 			"PROPOSAL_LIMIT": "Your practice can send 20 direct requests a day, and this would go over. Choose fewer people, or try again tomorrow.",
-			"FAVOURITES_FULL": "Your list is full. Remove someone, then try again."
+			"FAVOURITES_FULL": "Your list is full. Remove someone, then try again.",
+			"CONVERSATION_CLOSED": "This conversation is closed: nobody can write in it any more."
 		},
 		"common": {
 			"generatedTitle": "{occupation}, {town}",
@@ -5852,6 +5855,68 @@
 			},
 			"last": "Last replacement together: {period}"
 		},
+		"conversationPage": {
+			"metaTitle": "Messages · Replacements",
+			"title": "Messages with {name}",
+			"titleGone": "Messages",
+			"practiceLead": "Shared by the members of your practice who manage its replacements.",
+			"locumLead": "Read by the members of the practice who manage its replacements.",
+			"back": "Back to replacements"
+		},
+		"messages": {
+			"write": "Write a message",
+			"writeTo": "Write a message to {name}",
+			"heading": "Messages",
+			"noneAsLocum": "No message yet. You can write to a practice from a mission you applied to, a direct request or a replacement.",
+			"noneForPractice": "No message yet. You can write to a locum from their application, a request you sent or a replacement.",
+			"gone": "Someone who has left Apercura",
+			"unread": "{count, plural, one {# unread} other {# unread}}",
+			"closedBadge": "Closed",
+			"last": "Last message on {date}",
+			"writeLabel": "Write",
+			"noPatientData": "No patient data here.",
+			"message": "Your message",
+			"messageHint": "Plain text, {max, number} characters at most. The other side is told that you wrote, never what.",
+			"messageInvalid": "Write a message in plain text, {max, number} characters at most.",
+			"send": "Send",
+			"sending": "Sending…",
+			"sent": "Your message is sent.",
+			"limit": "You have sent 60 messages within an hour. Wait a little, then try again.",
+			"closedByYou": "This conversation was closed on your side.",
+			"closedByOther": "This conversation was closed by the other side.",
+			"reopens": "A new application or a new replacement between you opens it again. The messages stay readable.",
+			"left": "The other side has left Apercura. Its messages are deleted, and nobody can write here any more.",
+			"order": "Latest first.",
+			"empty": "No message yet.",
+			"arrived": "{count, plural, one {# new message} other {# new messages}}",
+			"you": "You",
+			"deleted": "Message deleted",
+			"delete": "Delete",
+			"deleteLabel": "Delete your message of {date}",
+			"deletedNow": "Your message is deleted.",
+			"deleteDialog": {
+				"title": "Delete this message?",
+				"body": "Its text is deleted for both sides, for good. “Message deleted” stays in its place.",
+				"confirm": "Delete the message"
+			},
+			"close": "Close the conversation",
+			"closedNow": "The conversation is closed.",
+			"closeDialog": {
+				"title": "Close this conversation?",
+				"body": "Neither side can write any more, until a new application or a new replacement between you. The messages stay readable.",
+				"confirm": "Close the conversation",
+				"keep": "Keep it open"
+			},
+			"report": "Report a problem",
+			"reported": "Your report has reached the administrators.",
+			"reportDialog": {
+				"title": "Report a problem in this conversation",
+				"body": "The administrators of this site do not see the messages. They receive what you write here, the name of the other side and your e-mail address, to answer you.",
+				"message": "What happened",
+				"hint": "Quote the words that matter. Never any patient data.",
+				"confirm": "Send the report"
+			}
+		},
 		"availabilityPage": {
 			"metaTitle": "Your availability",
 			"title": "Your availability",
@@ -6274,7 +6339,7 @@
 			},
 			"locum": {
 				"name": "Locum work",
-				"description": "Locum offers and the answers to them."
+				"description": "Locum offers, the answers to them and messages."
 			}
 		},
 		"kinds": {
@@ -6337,6 +6402,10 @@
 			"locum_proposal_declined": {
 				"title": "Your request is declined",
 				"body": "A locum declined the replacement that starts on {date}."
+			},
+			"locum_message": {
+				"title": "New message",
+				"body": "New message from {sender}."
 			},
 			"unknown": {
 				"title": "New notification",

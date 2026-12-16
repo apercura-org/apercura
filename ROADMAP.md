@@ -847,9 +847,9 @@ physiotherapists), behind `FEATURE_LOCUM`, off by default. How it works: [docs/l
   conduct asks for, with their articles. Then the matching job and its "For you" list, the alerts (in
   the app, by e-mail and on devices), the availability calendar, the search for locums who agreed to
   be found, direct proposals and private favourites. Then the settlement of fees: statements, fee
-  notes, yearly summary, PDF and CSV.
-- **Remaining**: messaging, licences of students allowed to replace and contracts. Countries other
-  than France.
+  notes, yearly summary, PDF and CSV. Messages between a practice and a locum who already have an
+  application, a proposal or a replacement in common.
+- **Remaining**: licences of students allowed to replace and contracts. Countries other than France.
 
 ### Scope
 
@@ -860,10 +860,10 @@ physiotherapists), behind `FEATURE_LOCUM`, off by default. How it works: [docs/l
 | **Alerts**          | A new mission that suits a locum notifies them: same profession and specialty, within their own radius (default 50 km, between 1 and 500), with at least one day that fits if they marked any. One digest an hour at most; an urgent mission at once. Channels: in the app, by e-mail, on devices. No criteria of their own beside the profile. |
 | **Availability**    | A per-day calendar: the locum marks the days, mornings or afternoons they can work. No mark means unknown. One row per locum and day.                                                                                                                                                                                                           |
 | **Direct booking**  | A practice proposes one of its missions to one or several locums who agreed to be found; the first to accept has it. Status `pending`, `accepted`, `declined` or `closed`, with a time to answer that the practice chooses.                                                                                                                     |
-| **Messaging**       | One conversation per practice and locum pair.                                                                                                                                                                                                                                                                                                   |
+| **Messaging**       | One conversation per practice and locum pair, opened from what they have in common. Plain text, encrypted; either side may close it.                                                                                                                                                                                                            |
 | **Favourites**      | A private list on each side, never shown to the other: no note, no rating.                                                                                                                                                                                                                                                                      |
 | **History**         | Past missions for both sides.                                                                                                                                                                                                                                                                                                                   |
-| **Marketplace hub** | Tabs for the locum: "For you" (the matches), "All missions", "Direct requests", "My applications", "My replacements".                                                                                                                                                                                                                           |
+| **Marketplace hub** | Tabs for the locum: "For you" (the matches), "All missions", "Direct requests", "My applications", "My replacements", "Messages".                                                                                                                                                                                                               |
 
 ### How it fits Apercura
 

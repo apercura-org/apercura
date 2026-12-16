@@ -24,6 +24,8 @@ export const LOCUM_FIELDS = {
 	dailyMinimum: 10_000,
 	message: 1000,
 	cancelReason: 300,
+	/** A message of a conversation, or a report about one. */
+	conversationMessage: 2000,
 } as const;
 
 /** How far ahead days can be marked as available: a year, the last day included. */
@@ -112,6 +114,10 @@ export const proposalSchema = z.object({
 });
 
 export const applicationMessageSchema = optionalText(LOCUM_FIELDS.message, true);
+export const conversationMessageSchema = plainText(LOCUM_FIELDS.conversationMessage, true).refine(
+	(value) => value.length > 0,
+	{ message: "required" },
+);
 export const cancelReasonSchema = plainText(LOCUM_FIELDS.cancelReason).refine(
 	(value) => value.length > 0,
 	{ message: "required" },
