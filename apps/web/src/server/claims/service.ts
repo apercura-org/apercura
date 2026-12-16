@@ -956,7 +956,7 @@ export async function verifyPhoneCallback(
 	db: Database,
 	input: { claimId: string; adminId: string; code: string; phone: string; headers?: Headers },
 ) {
-	return db.transaction(async (tx) => {
+	const verified = await db.transaction(async (tx) => {
 		const claim = await loadClaim(tx, input.claimId);
 		if (!claim) throw new ClaimError("NOT_FOUND");
 		assertOpen(claim);
@@ -990,8 +990,10 @@ export async function verifyPhoneCallback(
 			subjectId: input.claimId,
 			headers: input.headers,
 		});
-		if (!ok) throw new ClaimError("INVALID_CODE");
+		return ok;
 	});
+	// Once committed: thrown inside, it would undo the count of the attempts and the audit row.
+	if (!verified) throw new ClaimError("INVALID_CODE");
 }
 
 /** An administrator accepts the uploaded documents as genuine. */
