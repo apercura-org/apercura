@@ -2538,9 +2538,29 @@
 				"footFind": "Praksise aadress, telefoninumber ja praktiline teave."
 			}
 		},
+		"site": {
+			"heading": "Teie veebilehel",
+			"lead": "Nupp või väike kaart, mille saate oma veebilehele kleepida. Mõlemad viivad teie lehele Apercuras. Tasuta, ilma skripti, küpsiste ja külastajate jälgimiseta.",
+			"unpublished": "Avaldage kõigepealt oma leht: nupp ja kaart näitavad avaldatud lehte.",
+			"buttonHeading": "Nupp",
+			"buttonLead": "Link teie lehele. Selle tekst on osa koodist: kui eelvaade muutub, kopeerige kood uuesti.",
+			"buttonCode": "Nupu HTML-kood",
+			"cardHeading": "Kaart",
+			"cardLead": "Teie nimi, aadress, selle päeva lahtiolekuajad, teie puudumised ja, kui veebis broneerimine on avatud, teie lähim vaba aeg. See uueneb ise.",
+			"cardCode": "Kaardi HTML-kood",
+			"theme": "Kaardi värvid",
+			"themeAuto": "Nagu külastaja seadmes",
+			"hint": "Kleepige see oma veebilehe sellele lehele, kus see peab olema nähtav.",
+			"pageLabel": "Vaata meie lehte"
+		},
 		"badge": {
 			"lead": "Leia mind"
 		}
+	},
+	"Widget": {
+		"title": "{name} Apercuras",
+		"seePage": "Vaata lehte Apercuras",
+		"missing": "See leht ei ole saadaval."
 	},
 	"Editorial": {
 		"title": "Terviseuudised ja juhendid",

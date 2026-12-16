@@ -5775,10 +5775,30 @@
 				"footFind": "Adresse, Telefon und praktische Informationen der Praxis."
 			}
 		},
+		"site": {
+			"heading": "Auf Ihrer Website",
+			"lead": "Eine Schaltfläche oder eine kleine Karte zum Einfügen auf Ihrer Website. Beide führen zu Ihrer Seite auf Apercura. Kostenlos, ohne Skript, ohne Cookie, ohne Verfolgung von Besuchern.",
+			"unpublished": "Veröffentlichen Sie zuerst Ihre Seite: Schaltfläche und Karte zeigen eine veröffentlichte Seite.",
+			"buttonHeading": "Die Schaltfläche",
+			"buttonLead": "Ein Link zu Ihrer Seite. Der Text ist Teil des Codes: Kopieren Sie den Code erneut, wenn sich die Vorschau ändert.",
+			"buttonCode": "HTML-Code der Schaltfläche",
+			"cardHeading": "Die Karte",
+			"cardLead": "Ihr Name, Ihre Adresse, die Öffnungszeiten des Tages, Ihre Abwesenheiten und, wenn die Online-Terminbuchung offen ist, Ihr nächster freier Termin. Sie aktualisiert sich von selbst.",
+			"cardCode": "HTML-Code der Karte",
+			"theme": "Farben der Karte",
+			"themeAuto": "Wie auf dem Gerät der Besucher",
+			"hint": "Fügen Sie ihn in die Seite Ihrer Website ein, auf der das Element erscheinen soll.",
+			"pageLabel": "Zur Seite meiner Praxis"
+		},
 		"badge": {
 			"lead": "Finden Sie mich auf",
 			"brand": "Apercura"
 		}
+	},
+	"Widget": {
+		"title": "{name} auf Apercura",
+		"seePage": "Seite auf Apercura ansehen",
+		"missing": "Diese Seite ist nicht verfügbar."
 	},
 	"Guides": {
 		"metaTitle": "Ratgeber zur Gesundheitsversorgung in Frankreich · Apercura",

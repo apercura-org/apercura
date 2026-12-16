@@ -2377,9 +2377,29 @@
 				"footFind": "Adresse, telefonnummer og praktisk informasjon om virksomheten."
 			}
 		},
+		"site": {
+			"heading": "På nettstedet deres",
+			"lead": "En knapp eller et lite kort å lime inn på nettstedet deres. Begge fører til siden deres på Apercura. Gratis, uten skript, uten informasjonskapsler, uten sporing av besøkende.",
+			"unpublished": "Publiser siden deres først: knappen og kortet viser en publisert side.",
+			"buttonHeading": "Knappen",
+			"buttonLead": "En lenke til siden deres. Teksten er en del av koden: kopier koden på nytt hvis forhåndsvisningen endrer seg.",
+			"buttonCode": "HTML-koden til knappen",
+			"cardHeading": "Kortet",
+			"cardLead": "Navnet deres, adressen, dagens åpningstider, fravær og, når timebestilling på nett er åpen, neste ledige tid. Det oppdateres av seg selv.",
+			"cardCode": "HTML-koden til kortet",
+			"theme": "Fargene på kortet",
+			"themeAuto": "Som på enheten til den besøkende",
+			"hint": "Lim den inn på siden på nettstedet der dette skal vises.",
+			"pageLabel": "Se siden vår"
+		},
 		"badge": {
 			"lead": "Finn oss på"
 		}
+	},
+	"Widget": {
+		"title": "{name} på Apercura",
+		"seePage": "Se siden på Apercura",
+		"missing": "Denne siden er ikke tilgjengelig."
 	},
 	"Editorial": {
 		"title": "Helsenyheter og veiledninger",

@@ -2424,9 +2424,29 @@
 				"footFind": "Iestādes adrese, tālruņa numurs un praktiskā informācija."
 			}
 		},
+		"site": {
+			"heading": "Jūsu tīmekļvietnē",
+			"lead": "Poga vai neliela kartīte, ko ielīmēt savā tīmekļvietnē. Abas ved uz jūsu lapu Apercurā. Bez maksas, bez skriptiem, bez sīkdatnēm, bez apmeklētāju izsekošanas.",
+			"unpublished": "Vispirms publicējiet savu lapu: poga un kartīte rāda publicētu lapu.",
+			"buttonHeading": "Poga",
+			"buttonLead": "Saite uz jūsu lapu. Tās teksts ir koda daļa: ja priekšskatījums mainās, nokopējiet kodu vēlreiz.",
+			"buttonCode": "Pogas HTML kods",
+			"cardHeading": "Kartīte",
+			"cardLead": "Jūsu nosaukums, adrese, attiecīgās dienas darba laiks, prombūtne un, kad tiešsaistes pieraksts ir atvērts, tuvākais brīvais laiks. Tā atjauninās pati.",
+			"cardCode": "Kartītes HTML kods",
+			"theme": "Kartītes krāsas",
+			"themeAuto": "Kā apmeklētāja ierīcē",
+			"hint": "Ielīmējiet to savas tīmekļvietnes lapā, kur tam jāparādās.",
+			"pageLabel": "Skatīt mūsu lapu"
+		},
 		"badge": {
 			"lead": "Atrodiet mani"
 		}
+	},
+	"Widget": {
+		"title": "{name} Apercurā",
+		"seePage": "Skatīt lapu Apercurā",
+		"missing": "Šī lapa nav pieejama."
 	},
 	"Editorial": {
 		"title": "Veselības jaunumi un ceļveži",

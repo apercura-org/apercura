@@ -2,7 +2,7 @@ import { Notice } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "~/i18n/routing";
 import { emergencyNumbersText } from "~/lib/emergency-numbers";
-import { absenceMessage } from "~/lib/schedule-text";
+import { type NamedPlace, pageAbsence } from "~/lib/schedule-text";
 import type { ShownAbsence } from "~/server/schedule/read";
 
 /**
@@ -19,7 +19,7 @@ export async function AbsenceNotice({
 }: {
 	absences: readonly ShownAbsence[];
 	/** The page's places, to name the one an absence is about when there are several. */
-	places: readonly { siteId: number; name: string }[];
+	places: readonly NamedPlace[];
 	/** The page is a practice's or a facility's: it closes, a person is away. */
 	closes: boolean;
 	country: string;
@@ -31,11 +31,7 @@ export async function AbsenceNotice({
 		<Notice role="none" className="-mt-4 lg:-mt-8">
 			<ul className="flex flex-col gap-2">
 				{absences.map((absence) => {
-					const onePlace = absence.siteId !== null && places.length > 1;
-					const { key, values } = absenceMessage(absence, locale, closes || onePlace);
-					const place = onePlace
-						? places.find((item) => item.siteId === absence.siteId)?.name
-						: undefined;
+					const { key, values, place } = pageAbsence(absence, { places, closes, locale });
 					return (
 						<li key={absence.id}>
 							<p className="font-semibold">

@@ -1853,9 +1853,29 @@
 			"printHint": "V dialógu tlače zvoľte veľkosť papiera podľa plagátu a mierku 100 %, bez hlavičky a päty.",
 			"sheetLabel": "Náhľad plagátu"
 		},
+		"site": {
+			"heading": "Na vašom webe",
+			"lead": "Tlačidlo alebo malá karta, ktoré vložíte na svoj web. Obe vedú na vašu stránku na Apercure. Zadarmo, bez skriptu, bez cookies, bez sledovania návštevníkov.",
+			"unpublished": "Najprv svoju stránku zverejnite: tlačidlo aj karta ukazujú zverejnenú stránku.",
+			"buttonHeading": "Tlačidlo",
+			"buttonLead": "Odkaz na vašu stránku. Jeho text je súčasťou kódu: ak sa náhľad zmení, skopírujte kód znova.",
+			"buttonCode": "HTML kód tlačidla",
+			"cardHeading": "Karta",
+			"cardLead": "Vaše meno, adresa, ordinačné hodiny daného dňa, vaše neprítomnosti a, keď je otvorené online objednávanie, najbližší voľný termín. Aktualizuje sa sama.",
+			"cardCode": "HTML kód karty",
+			"theme": "Farby karty",
+			"themeAuto": "Ako na zariadení návštevníka",
+			"hint": "Vložte ho na tú stránku svojho webu, kde sa má zobraziť.",
+			"pageLabel": "Pozrieť našu stránku"
+		},
 		"badge": {
 			"lead": "Nájdete ma na"
 		}
+	},
+	"Widget": {
+		"title": "{name} na Apercure",
+		"seePage": "Pozrieť stránku na Apercure",
+		"missing": "Táto stránka nie je dostupná."
 	},
 	"Astryx": {
 		"button": {

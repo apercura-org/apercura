@@ -18,6 +18,9 @@
  * ALTCHA from a `blob:` URL, hence `worker-src 'self' blob:`; map styles,
  * tiles, glyphs and sprites come from the origin of NEXT_PUBLIC_MAP_STYLE_URL.
  *
+ * One path may be framed by other sites, the card a practitioner embeds
+ * (`widgetPathPattern`), under a policy of its own that loads and runs nothing.
+ *
  * Pure module: imported by next.config.ts, the proxy and tests.
  */
 
@@ -38,6 +41,11 @@ export interface CspOptions {
 	mapOrigins?: readonly string[];
 	/** Origins photos are served from when it is not the app (S3_PUBLIC_URL). */
 	imageOrigins?: readonly string[];
+	/**
+	 * Lets the page frame our own documents: the practitioner space, whose share kit previews the
+	 * card. The whole space, as a client navigation keeps the policy of the page it started from.
+	 */
+	ownFrames?: boolean;
 	/** Behind HTTPS: ask the browser to upgrade any `http:` subresource. */
 	upgradeInsecureRequests?: boolean;
 }
@@ -80,7 +88,7 @@ export function contentSecurityPolicy(options: CspOptions = {}): string {
 		["child-src", "'self'", "blob:"],
 		["manifest-src", "'self'"],
 		["media-src", "'self'"],
-		["frame-src", "'none'"],
+		["frame-src", options.ownFrames ? "'self'" : "'none'"],
 		["object-src", "'none'"],
 		["base-uri", "'none'"],
 		["form-action", "'self'"],
@@ -93,6 +101,33 @@ export function contentSecurityPolicy(options: CspOptions = {}): string {
 /** Policy of API responses (JSON, files): nothing may load, run or frame them. */
 export const API_CONTENT_SECURITY_POLICY =
 	"default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+
+/** The card's path below a locale prefix, for a well-formed slug and nothing below it. */
+const WIDGET_PATH = "/widget/praticien/[a-z0-9-]+";
+
+const prefixGroup = (prefixes: readonly string[]) =>
+	`(?:${prefixes.map((segment) => segment.replace(/[^A-Za-z-]/g, "")).join("|")})`;
+
+/**
+ * The only path other sites may frame: the card a practitioner embeds on their own site. It shows
+ * public facts and one link that opens a new tab: no form, no session, nothing a click could be
+ * stolen for. Booking asks for health information and stays on pages nobody may frame.
+ */
+export function widgetPathPattern(prefixes: readonly string[]): RegExp {
+	return new RegExp(`^/${prefixGroup(prefixes)}${WIDGET_PATH}$`);
+}
+
+/** Every path but the card's, as a `source` of next.config.ts's headers: they refuse framing. */
+export function unframedSource(prefixes: readonly string[]): string {
+	return `/:path((?!${prefixGroup(prefixes)}${WIDGET_PATH}$).*)`;
+}
+
+/** The header of every path but the card's, next to `frame-ancestors 'none'` in their policies. */
+export const FRAME_DENIED = { key: "X-Frame-Options", value: "DENY" };
+
+/** Policy of the card: its inline style and nothing else, on any site. */
+export const WIDGET_CONTENT_SECURITY_POLICY =
+	"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors *";
 
 /** Geolocation for "near me" on our own pages; every other powerful feature off. */
 export const PERMISSIONS_POLICY = [
@@ -122,7 +157,8 @@ export const HSTS = "max-age=63072000; includeSubDomains";
 export const HSTS_PRELOAD = `${HSTS}; preload`;
 
 /**
- * Headers every response carries (pages, API, assets). HSTS only when the
+ * Headers every response carries (pages, API, assets); `FRAME_DENIED` joins them everywhere but on
+ * the card. HSTS only when the
  * public origin is HTTPS in a production build: a browser would otherwise
  * pin a development host to HTTPS. `preload` only when asked (HSTS_PRELOAD):
  * it signals consent to the preload list, which is slow to leave, so forks and
@@ -136,7 +172,6 @@ export function baseSecurityHeaders(options: {
 	const headers = [
 		{ key: "X-Content-Type-Options", value: "nosniff" },
 		{ key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-		{ key: "X-Frame-Options", value: "DENY" },
 		{ key: "Permissions-Policy", value: PERMISSIONS_POLICY },
 		// Sign-in with Pro Santé Connect is a full-page redirect, never a popup.
 		{ key: "Cross-Origin-Opener-Policy", value: "same-origin" },
@@ -156,9 +191,8 @@ export function baseSecurityHeaders(options: {
  * rendered per request.
  */
 export function noncePathPattern(prefixes: readonly string[]): RegExp {
-	const prefix = prefixes.map((segment) => segment.replace(/[^A-Za-z-]/g, "")).join("|");
 	// `/pro` itself is the public, cached presentation page: static policy.
-	return new RegExp(`^/(?:${prefix})/(?:pro/.+|rdv/?)$`);
+	return new RegExp(`^/${prefixGroup(prefixes)}/(?:pro/.+|rdv/?)$`);
 }
 
 /** A fresh nonce: 16 random bytes in base64. */

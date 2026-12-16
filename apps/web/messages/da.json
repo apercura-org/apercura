@@ -1765,9 +1765,29 @@
 			"printHint": "Vælg plakatens papirstørrelse og skala 100 % i udskriftsdialogen, uden sidehoved og sidefod.",
 			"sheetLabel": "Forhåndsvisning af plakaten"
 		},
+		"site": {
+			"heading": "På jeres websted",
+			"lead": "En knap eller et lille kort til at indsætte på jeres websted. Begge fører til jeres side på Apercura. Gratis, uden script, uden cookies, uden sporing af besøgende.",
+			"unpublished": "Offentliggør først jeres side: knappen og kortet viser en offentliggjort side.",
+			"buttonHeading": "Knappen",
+			"buttonLead": "Et link til jeres side. Teksten er en del af koden: kopiér koden igen, hvis forhåndsvisningen ændrer sig.",
+			"buttonCode": "Knappens HTML-kode",
+			"cardHeading": "Kortet",
+			"cardLead": "Jeres navn, jeres adresse, dagens åbningstider, jeres fravær og, når onlinebooking er åben, jeres næste ledige tid. Det opdateres af sig selv.",
+			"cardCode": "Kortets HTML-kode",
+			"theme": "Kortets farver",
+			"themeAuto": "Som på den besøgendes enhed",
+			"hint": "Indsæt den på den side på jeres websted, hvor den skal vises.",
+			"pageLabel": "Se vores side"
+		},
 		"badge": {
 			"lead": "Find os på"
 		}
+	},
+	"Widget": {
+		"title": "{name} på Apercura",
+		"seePage": "Se siden på Apercura",
+		"missing": "Denne side er ikke tilgængelig."
 	},
 	"Astryx": {
 		"button": {

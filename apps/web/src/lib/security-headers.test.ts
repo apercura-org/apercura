@@ -2,7 +2,9 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
+import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
 import { describe, expect, it } from "vitest";
+import nextConfig from "../../next.config";
 import {
 	baseSecurityHeaders,
 	contentSecurityPolicy,
@@ -11,6 +13,8 @@ import {
 	originOf,
 	REACT_TIMING_SCRIPT,
 	REACT_TIMING_SCRIPT_HASH,
+	WIDGET_CONTENT_SECURITY_POLICY,
+	widgetPathPattern,
 } from "./security-headers";
 
 const directive = (policy: string, name: string) =>
@@ -36,6 +40,12 @@ describe("content security policy", () => {
 			expect(directive(policy, "form-action")).toEqual(["'self'"]);
 			expect(directive(policy, "default-src")).toEqual(["'self'"]);
 		}
+	});
+
+	it("frames our own documents only where asked: the practitioner space's preview", () => {
+		const policy = contentSecurityPolicy({ nonce: newNonce(), ownFrames: true });
+		expect(directive(policy, "frame-src")).toEqual(["'self'"]);
+		expect(directive(policy, "frame-ancestors")).toEqual(["'none'"]);
 	});
 
 	it("runs per-request scripts by nonce, never by 'unsafe-inline'", () => {
@@ -130,6 +140,63 @@ describe("nonce routes", () => {
 	});
 });
 
+describe("framing by other sites", () => {
+	const prefixes = ["fr", "fr-en", "gb"];
+	const pattern = widgetPathPattern(prefixes);
+	const slug = "camille-exemple-19999990013";
+	const widgets = prefixes.map((prefix) => `/${prefix}/widget/praticien/${slug}`);
+	const others = [
+		"/",
+		"/fr",
+		"/fr/pro",
+		"/fr/pro/connexion",
+		"/fr/pro/partager",
+		"/fr/rdv",
+		`/fr/praticien/${slug}`,
+		`/fr/praticien/${slug}/signaler`,
+		"/fr/widget",
+		"/fr/widget/praticien",
+		"/fr/widget/praticien/",
+		`/fr/widget/praticien/${slug}/`,
+		`/fr/widget/praticien/${slug}/signaler`,
+		`/fr/widget/praticien/${slug}.rsc`,
+		`/fr/widget/praticien/${slug}%2Fpro`,
+		`/fr/widget/etablissement/${slug}`,
+		`/fr/pro/widget/praticien/${slug}`,
+		`/widget/praticien/${slug}`,
+		`/xx/widget/praticien/${slug}`,
+		`//fr/widget/praticien/${slug}`,
+		"/api/health",
+		"/mcp",
+		"/robots.txt",
+		"/_next/static/chunks/main.js",
+	];
+
+	it("is open to the embedded card's exact path, and to no other", () => {
+		for (const path of widgets) expect(pattern.test(path), path).toBe(true);
+		for (const path of others) expect(pattern.test(path), path).toBe(false);
+	});
+
+	it("is refused by X-Frame-Options on every other path, as Next.js matches them", async () => {
+		const rules = (await nextConfig.headers?.()) ?? [];
+		const refused = (path: string) =>
+			rules.some(
+				(rule) =>
+					rule.headers.some(({ key, value }) => key === "X-Frame-Options" && value === "DENY") &&
+					getPathMatch(rule.source, { strict: true })(path) !== false,
+			);
+		for (const path of widgets) expect(refused(path), path).toBe(false);
+		for (const path of others) expect(refused(path), path).toBe(true);
+	});
+
+	it("gives the card a policy that loads, runs and submits nothing", () => {
+		expect(WIDGET_CONTENT_SECURITY_POLICY).not.toMatch(/script|'self'|unsafe-eval/);
+		expect(directive(WIDGET_CONTENT_SECURITY_POLICY, "default-src")).toEqual(["'none'"]);
+		expect(directive(WIDGET_CONTENT_SECURITY_POLICY, "base-uri")).toEqual(["'none'"]);
+		expect(directive(WIDGET_CONTENT_SECURITY_POLICY, "form-action")).toEqual(["'none'"]);
+	});
+});
+
 describe("base security headers", () => {
 	const keys = (headers: { key: string }[]) => headers.map((header) => header.key);
 
@@ -160,13 +227,12 @@ describe("base security headers", () => {
 		).not.toContain("Strict-Transport-Security");
 	});
 
-	it("always sends nosniff, a referrer policy, no framing and a permissions policy", () => {
+	it("always sends nosniff, a referrer policy and a permissions policy", () => {
 		const headers = Object.fromEntries(
 			baseSecurityHeaders({ production: false, appUrl: undefined }).map((h) => [h.key, h.value]),
 		);
 		expect(headers["X-Content-Type-Options"]).toBe("nosniff");
 		expect(headers["Referrer-Policy"]).toBe("strict-origin-when-cross-origin");
-		expect(headers["X-Frame-Options"]).toBe("DENY");
 		expect(headers["Cross-Origin-Opener-Policy"]).toBe("same-origin");
 		expect(headers["Permissions-Policy"]).toContain("camera=()");
 		expect(headers["Permissions-Policy"]).toContain("geolocation=(self)");

@@ -2463,9 +2463,29 @@
 				"footFind": "Adresa, telefonní číslo a praktické informace o zařízení."
 			}
 		},
+		"site": {
+			"heading": "Na vašem webu",
+			"lead": "Tlačítko nebo malá karta, které vložíte na svůj web. Obojí vede na vaši stránku na Apercuře. Zdarma, bez skriptu, bez cookies, bez sledování návštěvníků.",
+			"unpublished": "Nejprve svou stránku zveřejněte: tlačítko i karta ukazují zveřejněnou stránku.",
+			"buttonHeading": "Tlačítko",
+			"buttonLead": "Odkaz na vaši stránku. Jeho text je součástí kódu: pokud se náhled změní, zkopírujte kód znovu.",
+			"buttonCode": "HTML kód tlačítka",
+			"cardHeading": "Karta",
+			"cardLead": "Vaše jméno, adresa, ordinační hodiny daného dne, vaše nepřítomnosti a, když je otevřené online objednávání, nejbližší volný termín. Aktualizuje se sama.",
+			"cardCode": "HTML kód karty",
+			"theme": "Barvy karty",
+			"themeAuto": "Jako na zařízení návštěvníka",
+			"hint": "Vložte ho na tu stránku svého webu, kde se má zobrazit.",
+			"pageLabel": "Zobrazit naši stránku"
+		},
 		"badge": {
 			"lead": "Najdete mě na"
 		}
+	},
+	"Widget": {
+		"title": "{name} na Apercuře",
+		"seePage": "Zobrazit stránku na Apercuře",
+		"missing": "Tato stránka není dostupná."
 	},
 	"Editorial": {
 		"title": "Zdravotnické novinky a průvodci",

@@ -5773,10 +5773,30 @@
 				"footFind": "Address, phone number and practical information of the practice."
 			}
 		},
+		"site": {
+			"heading": "On your website",
+			"lead": "A button or a small card to paste on your website. Both lead to your page on Apercura. Free, no script, no cookie, no visitor tracking.",
+			"unpublished": "Publish your page first: the button and the card show a published page.",
+			"buttonHeading": "The button",
+			"buttonLead": "A link to your page. Its text is part of the code: copy the code again if the preview changes.",
+			"buttonCode": "HTML code of the button",
+			"cardHeading": "The card",
+			"cardLead": "Your name, your address, the day’s opening hours, your absences and, when online booking is open, your next free time. It stays up to date by itself.",
+			"cardCode": "HTML code of the card",
+			"theme": "Colours of the card",
+			"themeAuto": "As on the visitor’s device",
+			"hint": "Paste it into the page of your website where it should appear.",
+			"pageLabel": "See my practice page"
+		},
 		"badge": {
 			"lead": "Find me on",
 			"brand": "Apercura"
 		}
+	},
+	"Widget": {
+		"title": "{name} on Apercura",
+		"seePage": "See the page on Apercura",
+		"missing": "This page is not available."
 	},
 	"Guides": {
 		"metaTitle": "Practical guides to health care in France · Apercura",

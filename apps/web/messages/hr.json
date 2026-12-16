@@ -1894,9 +1894,29 @@
 				"footFind": "Adresa, broj telefona i praktični podaci ordinacije."
 			}
 		},
+		"site": {
+			"heading": "Na Vašoj mrežnoj stranici",
+			"lead": "Gumb ili mala kartica koje zalijepite na svoju mrežnu stranicu. Oboje vode na Vašu stranicu na Apercuri. Besplatno, bez skripte, bez kolačića, bez praćenja posjetitelja.",
+			"unpublished": "Najprije objavite svoju stranicu: gumb i kartica prikazuju objavljenu stranicu.",
+			"buttonHeading": "Gumb",
+			"buttonLead": "Poveznica na Vašu stranicu. Njezin je tekst dio koda: ponovno kopirajte kod ako se pregled promijeni.",
+			"buttonCode": "HTML kod gumba",
+			"cardHeading": "Kartica",
+			"cardLead": "Vaše ime, adresa, radno vrijeme tog dana, Vaše odsutnosti i, kada je internetsko naručivanje otvoreno, Vaš prvi slobodan termin. Ažurira se sama.",
+			"cardCode": "HTML kod kartice",
+			"theme": "Boje kartice",
+			"themeAuto": "Kao na uređaju posjetitelja",
+			"hint": "Zalijepite ga na ono mjesto svoje mrežne stranice na kojem se treba prikazati.",
+			"pageLabel": "Pogledajte našu stranicu"
+		},
 		"badge": {
 			"lead": "Pronađite me na"
 		}
+	},
+	"Widget": {
+		"title": "{name} na Apercuri",
+		"seePage": "Pogledajte stranicu na Apercuri",
+		"missing": "Ova stranica nije dostupna."
 	},
 	"Astryx": {
 		"button": {

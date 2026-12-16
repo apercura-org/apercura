@@ -74,3 +74,21 @@ export function absenceMessage(
 		},
 	};
 }
+
+/** A page's places as an absence names them. */
+export type NamedPlace = { siteId: number; name: string };
+
+/**
+ * The same for an absence of a page: about one of its several places, it names the place, which
+ * closes whoever the page is about.
+ */
+export function pageAbsence(
+	absence: { siteId: number | null; startsOn: string; endsOn: string },
+	{ places, closes, locale }: { places: readonly NamedPlace[]; closes: boolean; locale: string },
+) {
+	const onePlace = absence.siteId !== null && places.length > 1;
+	return {
+		...absenceMessage(absence, locale, closes || onePlace),
+		place: onePlace ? places.find((item) => item.siteId === absence.siteId)?.name : undefined,
+	};
+}

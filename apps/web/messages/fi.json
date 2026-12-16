@@ -2527,9 +2527,29 @@
 				"footFind": "Palvelupaikan osoite, puhelinnumero ja käytännön tiedot."
 			}
 		},
+		"site": {
+			"heading": "Verkkosivustollasi",
+			"lead": "Painike tai pieni kortti liitettäväksi verkkosivustollesi. Molemmat johtavat sivullesi Apercurassa. Maksuton, ei skriptiä, ei evästettä, ei kävijöiden seurantaa.",
+			"unpublished": "Julkaise sivusi ensin: painike ja kortti näyttävät julkaistun sivun.",
+			"buttonHeading": "Painike",
+			"buttonLead": "Linkki sivullesi. Teksti on osa koodia: kopioi koodi uudelleen, jos esikatselu muuttuu.",
+			"buttonCode": "Painikkeen HTML-koodi",
+			"cardHeading": "Kortti",
+			"cardLead": "Nimesi, osoitteesi, päivän aukioloajat, poissaolosi ja, kun verkkoajanvaraus on avoinna, seuraava vapaa aikasi. Se päivittyy itsestään.",
+			"cardCode": "Kortin HTML-koodi",
+			"theme": "Kortin värit",
+			"themeAuto": "Kuten kävijän laitteella",
+			"hint": "Liitä se verkkosivustosi sille sivulle, jolla sen pitää näkyä.",
+			"pageLabel": "Katso sivumme"
+		},
 		"badge": {
 			"lead": "Löydä meidät palvelusta"
 		}
+	},
+	"Widget": {
+		"title": "{name} Apercurassa",
+		"seePage": "Katso sivu Apercurassa",
+		"missing": "Tämä sivu ei ole saatavilla."
 	},
 	"Editorial": {
 		"title": "Terveysuutiset ja oppaat",

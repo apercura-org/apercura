@@ -102,6 +102,7 @@ export const APP_SEGMENTS = [
 	"unsubscribe",
 	"verification",
 	"verification-email",
+	"widget",
 	"_ui",
 ] as const;
 

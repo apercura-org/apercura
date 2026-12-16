@@ -5773,10 +5773,30 @@
 				"footFind": "Adresse, téléphone et informations pratiques du cabinet."
 			}
 		},
+		"site": {
+			"heading": "Sur votre site",
+			"lead": "Un bouton ou une petite carte à coller sur votre site. Les deux mènent à votre page sur Apercura. Gratuit, sans script, sans cookie, sans suivi des visiteurs.",
+			"unpublished": "Publiez d’abord votre page : le bouton et la carte montrent une page publiée.",
+			"buttonHeading": "Le bouton",
+			"buttonLead": "Un lien vers votre page. Son texte fait partie du code : copiez de nouveau le code si l’aperçu change.",
+			"buttonCode": "Code HTML du bouton",
+			"cardHeading": "La carte",
+			"cardLead": "Votre nom, votre adresse, les horaires du jour, vos absences et, quand la prise de rendez-vous en ligne est ouverte, votre prochain horaire libre. Elle se met à jour toute seule.",
+			"cardCode": "Code HTML de la carte",
+			"theme": "Couleurs de la carte",
+			"themeAuto": "Comme l’appareil du visiteur",
+			"hint": "À coller dans la page de votre site où il doit apparaître.",
+			"pageLabel": "Voir la page de mon cabinet"
+		},
 		"badge": {
 			"lead": "Retrouvez-moi sur",
 			"brand": "Apercura"
 		}
+	},
+	"Widget": {
+		"title": "{name} sur Apercura",
+		"seePage": "Voir la page sur Apercura",
+		"missing": "Cette page n’est pas disponible."
 	},
 	"Guides": {
 		"metaTitle": "Guides pratiques sur les soins en France · Apercura",
