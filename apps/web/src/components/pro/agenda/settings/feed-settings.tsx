@@ -105,7 +105,7 @@ export function FeedSettings({ organizationId, calendar, onChanged }: CalendarEd
 				>
 					{t("fullNames")}
 				</Switch>
-				<p className="ps-15 text-meta text-ink-muted">{t("fullNamesHint")}</p>
+				<p className="ps-12 text-meta text-ink-muted">{t("fullNamesHint")}</p>
 			</div>
 		</div>
 	);

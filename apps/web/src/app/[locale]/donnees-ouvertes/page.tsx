@@ -242,7 +242,9 @@ async function Files({ locale, edition }: { locale: Locale; edition: OpenDataEdi
 								{t(`names.${NAMES[file.name]}`)}
 							</a>
 						</DataTableCell>
-						<DataTableCell label={t("size")}>{size(file.bytes)}</DataTableCell>
+						<DataTableCell label={t("size")}>
+							<span className="whitespace-nowrap">{size(file.bytes)}</span>
+						</DataTableCell>
 						<DataTableCell label={t("checksum")}>
 							<code className="break-all text-meta" translate="no">
 								{file.sha256}

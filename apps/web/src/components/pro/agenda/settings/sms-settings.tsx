@@ -127,7 +127,7 @@ function SettingsForm({
 				>
 					{t("enabled")}
 				</Switch>
-				<p className="max-w-[65ch] ps-15 text-meta text-ink-muted">{t("enabledHint")}</p>
+				<p className="max-w-[65ch] ps-12 text-meta text-ink-muted">{t("enabledHint")}</p>
 			</div>
 			<RadioGroup label={t("delay")} description={t("delayHint")} value={delay} onChange={setDelay}>
 				<Radio value="24">{t("delay24")}</Radio>

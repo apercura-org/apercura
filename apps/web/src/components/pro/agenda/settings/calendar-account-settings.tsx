@@ -70,7 +70,7 @@ export function AccountForm({
 				<Switch isSelected={withWriting} onChange={setWithWriting}>
 					{t("withWriting")}
 				</Switch>
-				<p className="max-w-[65ch] ps-15 text-meta text-ink-muted">{t(`writes.${provider}`)}</p>
+				<p className="max-w-[65ch] ps-12 text-meta text-ink-muted">{t(`writes.${provider}`)}</p>
 			</div>
 			{error ? <Notice tone="error">{messageOf(error)}</Notice> : null}
 			<div>

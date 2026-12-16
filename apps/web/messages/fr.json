@@ -6310,7 +6310,7 @@
 			"state": {
 				"confirmed": "Les deux parties sont d’accord.",
 				"completed": "Le dernier jour est passé.",
-				"cancelled": "Ce remplacement n’aura pas lieu."
+				"cancelled": "Les jours encore à venir n’auront pas lieu."
 			},
 			"cancelledByLocum": "Annulé par le remplaçant le {date}.",
 			"cancelledByPractice": "Annulé par le cabinet le {date}.",
