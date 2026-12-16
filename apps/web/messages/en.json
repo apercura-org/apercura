@@ -6260,6 +6260,7 @@
 				"daysRequired": "Fill in at least one worked day before sending.",
 				"terms": "Terms",
 				"termsHint": "They come from the replacement. Change them only if your contract says otherwise: the other side sees the difference.",
+				"termsHintContract": "They come from your contract: the other side sees any difference.",
 				"share": "Locum’s share of the fees (%)",
 				"shareInvalid": "Enter a percentage from 0 to 100, with two decimals at most.",
 				"termsRequired": "Enter a share of the fees or a daily minimum.",
@@ -6417,6 +6418,326 @@
 			"physioContract": "The written contract is sent to the council within one month of signing. The Ordre asks for it before the start."
 		}
 	},
+	"LocumContract": {
+		"form": {
+			"byPractice": "The practice",
+			"byLocum": "The locum",
+			"address": "Professional address",
+			"council": "Council of the Ordre you are registered with",
+			"councilHint": "For example: Conseil départemental du Rhône.",
+			"reasonLegend": "Reason for the replacement",
+			"reason": "Why the replaced nurse is away",
+			"reasonHint": "Printed in the contract. Never give a medical detail: “personal reason” is enough.",
+			"choose": "Choose",
+			"reasons": {
+				"leave": "Holidays",
+				"training": "Training",
+				"duties": "Professional or elected duties",
+				"personal": "Personal reason"
+			},
+			"feesLegend": "Fees",
+			"feesHint": "We suggest no rate: write what you agreed on together.",
+			"collectedBy": "Who collects the fees",
+			"retrocession": "Locum’s share of the fees (%)",
+			"retrocessionHint": "From 0 to 100, for example 72.5.",
+			"dailyMinimum": "Minimum guaranteed per day (€, optional)",
+			"dailyMinimumHint": "Half of it for a half-day. Leave empty if there is none.",
+			"travel": "Travel allowances",
+			"travelLocum": "All to the locum",
+			"travelShared": "Shared like the fees",
+			"paymentDays": "Days to pay the balance after the last day",
+			"upToDays": "{max} days at most.",
+			"upToMonths": "{max} months at most.",
+			"equipmentLegend": "Premises and equipment",
+			"equipment": "What the locum may use",
+			"equipmentHint": "In French, as it is printed in the contract. For example: “un cabinet équipé, le logiciel du cabinet et le secrétariat”.",
+			"optionalLegend": "Optional clauses",
+			"optionalHint": "Added only if you tick them, and marked as optional in the contract.",
+			"notice": "Either party may end the contract early, with notice",
+			"noticeDays": "Notice, in days",
+			"restriction": "The locum will not set up practice nearby for a time",
+			"restrictionHint": "The code imposes no such ban: it exists only if you write it here. Keep it limited in time and space.",
+			"restrictionMonths": "Length, in months",
+			"restrictionArea": "Area concerned",
+			"restrictionAreaHint": "In French, for example: “la commune de Lyon”.",
+			"waiver": "We set aside the two-year ban on setting up nearby",
+			"waiverHintNurse": "By law it applies after more than three months of replacement of the same nurse. The contract recalls the rule; this agreement is notified to the council.",
+			"waiverHintPhysio": "By law it applies from three months of replacement of the same physiotherapist. The contract recalls the rule; this agreement is notified to the council.",
+			"errors": {
+				"required": "Fill in this field.",
+				"invalid": "This does not look right. Check what you typed.",
+				"tooLarge": "This is over the maximum.",
+				"markup": "Write plain text, without < or >."
+			}
+		},
+		"days": {
+			"from": "From",
+			"to": "To",
+			"partLabel": "Part of the day",
+			"part": {
+				"full": "Full day",
+				"morning": "Morning",
+				"afternoon": "Afternoon"
+			},
+			"weekdays": "Days of the week",
+			"add": "Add these days",
+			"periodInvalid": "Give a first day, and a last day that is not before it.",
+			"noneFound": "No such weekday in this period. Change the dates or the weekdays.",
+			"tooMany": "{count} days at most in one contract.",
+			"count": "{count, plural, one {# day in the contract} other {# days in the contract}}",
+			"partOf": "Part of the day on {date}",
+			"remove": "Remove {date}"
+		},
+		"generator": {
+			"profession": "Your profession",
+			"professions": {
+				"10": "Doctor",
+				"50": "Midwife",
+				"60": "Nurse",
+				"70": "Physiotherapist",
+				"40": "Dentist"
+			},
+			"replaced": "Replaced practitioner",
+			"locum": "Locum",
+			"personHint": "What you leave blank is printed “À compléter”, to fill in by hand.",
+			"person": {
+				"name": "First and last name",
+				"rpps": "RPPS number",
+				"address": "Professional address",
+				"council": "Council of the Ordre"
+			},
+			"daysLegend": "Place and days",
+			"place": "Place of the replacement",
+			"placeHint": "Name and address of the practice.",
+			"daysMissing": "Add at least one day.",
+			"privacy": "Your answers are sent once to make the PDF. We neither store nor log them.",
+			"submit": "Download the contract (PDF)",
+			"pending": "Making the PDF…",
+			"outcome": {
+				"done": "The PDF is in your downloads. Read it in full before anyone signs it.",
+				"invalid": "Some answers were refused. Check the form, then try again.",
+				"proof": "The check against robots did not pass. Try again.",
+				"tooMany": "You have made many contracts in a short time. Try again in an hour.",
+				"generic": "The PDF could not be made. Check your connection, then try again."
+			}
+		},
+		"notice": {
+			"title": "A template to check, not legal advice",
+			"body": "We wrote this text ourselves. It is not a model of an Ordre, and no Ordre has approved it. Read it in full; your departmental council can tell you what it expects.",
+			"french": "The contract is in French, whatever the language of this page: French law applies to it and French councils read it."
+		},
+		"dentists": {
+			"title": "Dentists: use the model of your Ordre",
+			"body": "The contract of a replaced dentist must follow the model of the Ordre national des chirurgiens-dentistes (article R. 4127-275 of the Code de la santé publique). We cannot offer another text.",
+			"link": "Open the Ordre’s model contract"
+		},
+		"page": {
+			"metaTitle": "Locum contract for France, as a PDF · Apercura",
+			"metaDescription": "Make a replacement contract for a doctor, midwife, nurse or physiotherapist in France. Free, no account: your answers are neither stored nor logged.",
+			"title": "Replacement contract",
+			"lead": "Fill in the form and get a contract to read, print and sign, for a replacement between self-employed health professionals in France.",
+			"formHeading": "Your contract",
+			"noScript": "The form needs JavaScript, which is off here.",
+			"nextHeading": "After the download",
+			"next": {
+				"read": "Read the whole contract, both of you, and correct what does not match your agreement.",
+				"sign": "Print two copies and sign both. This page offers no electronic signature.",
+				"send": "Send it to the departmental council of the Ordre before the first day. The legal limit is one month after signing (article L. 4113-9 of the Code de la santé publique)."
+			}
+		},
+		"pro": {
+			"metaTitle": "Replacement contract",
+			"title": "Contract with {name}",
+			"dentistTitle": "Replacement contract",
+			"lead": "The practice prepares it, you both read it, you both sign it.",
+			"back": "Back to the replacement",
+			"linkHeading": "Contract",
+			"linkBody": "A written contract, made from what you agreed on, to sign here or on paper.",
+			"link": "Open the contract"
+		},
+		"view": {
+			"cancelled": "This replacement is cancelled: its contract no longer applies. You can still read it, and nothing new can be signed.",
+			"nothingYet": "The practice has not proposed a contract yet. You will be notified when it does.",
+			"contractTitle": "Contract {reference}",
+			"amendmentTitle": "Amendment {reference} to {amended}",
+			"terminated": "Ended",
+			"status": {
+				"draft": "Draft",
+				"proposed": "Proposed",
+				"partly_signed": "Signed by one side",
+				"signed": "Signed",
+				"signed_on_paper": "Signed on paper",
+				"void": "Given up"
+			},
+			"state": {
+				"practice": {
+					"draft": "The locum does not see a draft. Propose it when it is ready.",
+					"proposed": "The locum can read it. Each of you signs, or asks for a change.",
+					"partly_signed": "One signature is missing.",
+					"signed": "Both sides signed. It can no longer be changed.",
+					"signed_on_paper": "You keep the signed paper copy: we only store the unsigned text.",
+					"void": "Nobody is bound by it."
+				},
+				"locum": {
+					"draft": "The practice is changing it. You will be notified of the new version.",
+					"proposed": "Read it, then sign it or ask for a change.",
+					"partly_signed": "One signature is missing.",
+					"signed": "Both sides signed. It can no longer be changed.",
+					"signed_on_paper": "You keep the signed paper copy: we only store the unsigned text.",
+					"void": "Nobody is bound by it."
+				}
+			},
+			"changeByYou": "You asked for a change",
+			"changeByOther": "The locum asks for a change",
+			"read": "Read version {version} (PDF)",
+			"readSigned": "Open the signed contract (PDF)",
+			"readUnsigned": "Open the document as it was signed, without the signature page (PDF)",
+			"party": {
+				"practice": "Replaced practitioner",
+				"locum": "Locum"
+			},
+			"signedBy": "{party}: signed by {name}, {date}",
+			"notSigned": "{party}: not signed yet",
+			"none": "none",
+			"differs": {
+				"title": "This contract differs from what was agreed on with the replacement",
+				"rate": "Locum’s share of the fees: {contract} here, {agreed} agreed on.",
+				"minimum": "Minimum per day: {contract} here, {agreed} agreed on."
+			},
+			"draft": {
+				"heading": "Prepare the contract",
+				"amendHeading": "Prepare an amendment",
+				"lead": "The names, RPPS numbers, days and place come from the replacement. Nothing leaves your practice until you propose it.",
+				"detailsLegend": "Replaced practitioner",
+				"propose": "Propose it to the locum",
+				"save": "Save the draft",
+				"proposed": "The contract is proposed: the locum has been notified.",
+				"saved": "The draft is saved.",
+				"assistant": "An owner or a practitioner of the practice proposes the contract."
+			},
+			"details": {
+				"heading": "Your details in the contract",
+				"missing": "Your address and your council are printed in the contract. Nobody can sign it before you give them.",
+				"correct": "Correcting them makes a new version: a signature already given no longer counts.",
+				"submit": "Add them to the contract",
+				"done": "A new version is ready, with your details."
+			},
+			"sign": {
+				"heading": "Sign",
+				"what": "This is a simple electronic signature (eIDAS regulation, article 25). It is valid, but it is not a qualified signature: nothing presumes it reliable if someone contests it.",
+				"recorded": "We record your account, the time, the fingerprint of the document and the name you type. They are printed on the last page.",
+				"physio": "The Ordre des masseurs-kinésithérapeutes asks for a qualified signature in its FAQ. Check with your council, or sign on paper.",
+				"legend": "Your signature",
+				"consent": "I have read this document and I agree to sign it.",
+				"consentMissing": "Tick the box once you have read the document.",
+				"name": "Type your first and last name",
+				"nameHint": "As printed in the contract: {name}.",
+				"nameMissing": "Type your name to sign.",
+				"hash": "Fingerprint of the document (SHA-256): {hash}",
+				"submit": "Sign the contract",
+				"done": "Your signature is recorded.",
+				"waiting": "You have signed. The other signature is missing.",
+				"incompletePractice": "The locum must first add their address and their council. You will be notified of the new version to sign.",
+				"incompleteLocum": "Add your details above first: they make the version to sign.",
+				"notYou": "Only {name} can sign here, from their own account."
+			},
+			"factor": {
+				"heading": "Confirm it is you",
+				"lead": "Your second factor was checked more than 15 minutes ago. Check it again to sign.",
+				"code": "6-digit code from your app",
+				"submit": "Check and sign",
+				"passkey": "Use a passkey and sign",
+				"signInAgain": "Sign out, then sign in again: you can then sign for 15 minutes."
+			},
+			"onPaper": {
+				"lead": "Neither of you has to sign here: you may print the contract and sign it on paper.",
+				"label": "We signed on paper",
+				"body": "This ends the signature here, for both of you. Keep the signed copies: nothing has to be sent to us.",
+				"done": "The contract is marked as signed on paper."
+			},
+			"notOnPaper": {
+				"label": "We have not signed on paper",
+				"body": "The contract becomes a draft of the practice again.",
+				"request": "We have not signed on paper.",
+				"done": "The contract is a draft again."
+			},
+			"change": {
+				"heading": "Change the contract",
+				"leadPractice": "You edit it as a draft, then propose a new version. Signatures already given no longer count.",
+				"leadLocum": "Say what should change: the practice edits it, then proposes a new version. Signatures already given no longer count.",
+				"label": "Edit the contract",
+				"body": "It becomes a draft again, and any signature already given no longer counts.",
+				"request": "What should change",
+				"requestHint": "Read by the practice. Never any patient data.",
+				"send": "Ask for this change",
+				"donePractice": "The contract is a draft again: edit it below.",
+				"doneLocum": "Your request is sent to the practice."
+			},
+			"abandon": {
+				"label": "Give up this contract",
+				"body": "It cannot be signed any more. You can prepare another one.",
+				"done": "The contract is given up."
+			},
+			"amend": "Prepare an amendment",
+			"council": {
+				"heading": "Send it to the council of the Ordre",
+				"who": {
+					"10": "Except in an emergency, the replaced doctor first tells their departmental council who replaces them and when. The contract then goes to the council. We never send it for you.",
+					"50": "Except in an emergency, the replaced midwife first tells their departmental council who replaces them and when. The contract then goes to the council. We never send it for you.",
+					"60": "Both nurses send the contract, each to the departmental council they are registered with. We never send it for you.",
+					"70": "The replaced physiotherapist first tells their departmental council who replaces them and when. The contract then goes to the council. We never send it for you."
+				},
+				"before": "Send it before the first day, {date}.",
+				"deadline": "The legal limit is {date}, one month after signing (article L. 4113-9 of the Code de la santé publique).",
+				"otherSent": "The other side says it sent it on {date}.",
+				"otherNotSent": "The other side has not said that it sent it.",
+				"mineSent": "You sent it on {date}.",
+				"address": "E-mail address of your council",
+				"addressHint": "Find it on the council’s own site. We do not keep it.",
+				"mail": "Prepare the message in my mailbox",
+				"attach": "The message cannot carry the file by itself: attach the PDF before you send it.",
+				"sentOn": "Sent on",
+				"sentOnInvalid": "Give the day you sent it, today at the latest.",
+				"save": "I sent it",
+				"saved": "Noted: we will not remind you again.",
+				"undo": "I have not sent it",
+				"undone": "The sending is no longer noted."
+			},
+			"keep": {
+				"heading": "How long we keep it",
+				"deleted": "This replacement is deleted after {date}, with its contracts, statements and fee notes. Download the PDFs before then, or ask us to keep them.",
+				"keptByYou": "You asked us to keep this replacement after {date}, with its contracts, statements and fee notes. Untick the box to let them be deleted.",
+				"keptByOther": "The other side asked us to keep this replacement after {date}, with its contracts, statements and fee notes.",
+				"tick": "Keep them until I say otherwise",
+				"kept": "They will be kept.",
+				"released": "They will be deleted after that date, unless the other side keeps them."
+			},
+			"history": {
+				"heading": "History",
+				"line": "{date} · {party}: {event}",
+				"kind": {
+					"proposed": "proposed version {version}",
+					"completed": "added their details (version {version})",
+					"change_requested": "asked to change version {version}",
+					"signed": "signed version {version}",
+					"signed_on_paper": "said version {version} was signed on paper",
+					"reopened": "said version {version} was not signed on paper",
+					"voided": "gave up the contract",
+					"sent_to_council": "said it was sent to the council"
+				}
+			},
+			"errors": {
+				"STALE_REVISION": "The contract has changed since you opened it. Here it is as it is now: read it again.",
+				"TRANSITION_REFUSED": "This is not possible any more. The page now shows the contract as it is.",
+				"ENGAGEMENT_CANCELLED": "The replacement is cancelled: nothing new can be signed.",
+				"CONTRACT_INCOMPLETE": "Details are missing in the contract. Complete them first.",
+				"CONTRACT_OUTDATED": "Our text has changed since this contract was proposed. The practice must propose it again.",
+				"NOT_THE_SIGNER": "Only the practitioner named in the contract can sign it, from their own account.",
+				"SIGNER_NAME": "The name you typed is not the one in the contract.",
+				"PRACTICE_NOT_ELIGIBLE": "The practice’s page must be verified and online to prepare a contract."
+			}
+		}
+	},
 	"Notifications": {
 		"metaTitle": "Notifications",
 		"title": "Notifications",
@@ -6568,6 +6889,30 @@
 			"calendar_sync_failed": {
 				"title": "Your calendar no longer answers",
 				"body": "It has not been read for a day. The busy times already known still block bookings."
+			},
+			"locum_contract_proposed": {
+				"title": "Contract to read and sign",
+				"body": "A contract for the replacement starting on {date} awaits you."
+			},
+			"locum_contract_completed": {
+				"title": "New version to sign",
+				"body": "The locum added their details to the contract for the replacement starting on {date}."
+			},
+			"locum_contract_change": {
+				"title": "Change asked for in a contract",
+				"body": "The locum asks to change the contract for the replacement starting on {date}."
+			},
+			"locum_contract_partly_signed": {
+				"title": "Your signature is missing",
+				"body": "The other side signed the contract for the replacement starting on {date}."
+			},
+			"locum_contract_signed": {
+				"title": "Contract signed",
+				"body": "Both sides signed the contract for the replacement starting on {date}. Send it to your council of the Ordre."
+			},
+			"locum_contract_council": {
+				"title": "Contract to send to your council",
+				"body": "You have not said that you sent the contract for the replacement starting on {date}."
 			},
 			"unknown": {
 				"title": "New notification",

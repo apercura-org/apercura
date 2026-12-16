@@ -818,6 +818,11 @@ const PAGES: Expected[] = [
 		types: ["WebPage", "BreadcrumbList"],
 	},
 	{
+		path: "/fr/remplacement/contrat",
+		robots: "index, follow",
+		types: ["WebPage", "BreadcrumbList"],
+	},
+	{
 		path: "/fr/a-propos",
 		robots: "index, follow",
 		types: ["AboutPage", "BreadcrumbList"],

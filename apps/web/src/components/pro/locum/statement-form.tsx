@@ -254,7 +254,9 @@ export function StatementForm({
 						<h2 id="statement-terms" className="type-title text-ink">
 							{t("terms")}
 						</h2>
-						<p className="max-w-[65ch] text-body text-ink">{t("termsHint")}</p>
+						<p className="max-w-[65ch] text-body text-ink">
+							{t(statement.agreed.fromContract ? "termsHintContract" : "termsHint")}
+						</p>
 					</div>
 					<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						<TextField

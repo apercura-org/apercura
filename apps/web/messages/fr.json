@@ -6260,6 +6260,7 @@
 				"daysRequired": "Remplissez au moins un jour travaillé avant d’envoyer.",
 				"terms": "Conditions",
 				"termsHint": "Elles viennent du remplacement. Ne les changez que si votre contrat dit autre chose : l’autre partie voit la différence.",
+				"termsHintContract": "Elles viennent de votre contrat : l’autre partie voit toute différence.",
 				"share": "Part des honoraires pour le remplaçant (%)",
 				"shareInvalid": "Saisissez un pourcentage de 0 à 100, avec deux décimales au plus.",
 				"termsRequired": "Indiquez une part des honoraires ou un minimum par jour.",
@@ -6417,6 +6418,326 @@
 			"physioContract": "Le contrat écrit est transmis au conseil dans le mois qui suit sa signature. L’Ordre le demande avant le début."
 		}
 	},
+	"LocumContract": {
+		"form": {
+			"byPractice": "Le praticien remplacé",
+			"byLocum": "Le remplaçant",
+			"address": "Adresse professionnelle",
+			"council": "Conseil de l’Ordre où vous êtes inscrit",
+			"councilHint": "Par exemple : Conseil départemental du Rhône.",
+			"reasonLegend": "Motif du remplacement",
+			"reason": "Motif de l’absence de l’infirmier remplacé",
+			"reasonHint": "Imprimé dans le contrat. N’y mettez jamais de détail médical : « raison personnelle » suffit.",
+			"choose": "Choisir",
+			"reasons": {
+				"leave": "Congés",
+				"training": "Formation",
+				"duties": "Fonctions professionnelles ou électives",
+				"personal": "Raison personnelle"
+			},
+			"feesLegend": "Honoraires",
+			"feesHint": "Nous ne proposons aucun taux : indiquez ce que vous avez convenu ensemble.",
+			"collectedBy": "Qui encaisse les honoraires",
+			"retrocession": "Part du remplaçant sur les honoraires (%)",
+			"retrocessionHint": "De 0 à 100, par exemple 72,5.",
+			"dailyMinimum": "Minimum garanti par jour (€, facultatif)",
+			"dailyMinimumHint": "La moitié pour une demi-journée. Laissez vide s’il n’y en a pas.",
+			"travel": "Indemnités de déplacement",
+			"travelLocum": "En totalité au remplaçant",
+			"travelShared": "Partagées comme les honoraires",
+			"paymentDays": "Délai de paiement du solde, en jours après le dernier jour",
+			"upToDays": "{max} jours au plus.",
+			"upToMonths": "{max} mois au plus.",
+			"equipmentLegend": "Locaux et matériel",
+			"equipment": "Ce qui est mis à la disposition du remplaçant",
+			"equipmentHint": "En français, tel que ce sera imprimé. Par exemple : « un cabinet équipé, le logiciel du cabinet et le secrétariat ».",
+			"optionalLegend": "Clauses facultatives",
+			"optionalHint": "Ajoutées seulement si vous les cochez, et signalées comme facultatives dans le contrat.",
+			"notice": "Chaque partie peut mettre fin au contrat plus tôt, avec un préavis",
+			"noticeDays": "Préavis, en jours",
+			"restriction": "Le remplaçant ne s’installe pas à proximité pendant un temps",
+			"restrictionHint": "Le code n’impose aucune interdiction : elle n’existe que si vous l’écrivez ici. Limitez-la dans le temps et dans l’espace.",
+			"restrictionMonths": "Durée, en mois",
+			"restrictionArea": "Zone concernée",
+			"restrictionAreaHint": "Par exemple : « la commune de Lyon ».",
+			"waiver": "Nous écartons l’interdiction de s’installer pendant deux ans",
+			"waiverHintNurse": "La loi la prévoit après plus de trois mois de remplacement d’un même infirmier. Le contrat rappelle la règle ; cet accord est notifié au conseil de l’Ordre.",
+			"waiverHintPhysio": "La loi la prévoit à partir de trois mois de remplacement d’un même masseur-kinésithérapeute. Le contrat rappelle la règle ; cet accord est notifié au conseil de l’Ordre.",
+			"errors": {
+				"required": "Remplissez ce champ.",
+				"invalid": "Cette valeur ne convient pas. Vérifiez votre saisie.",
+				"tooLarge": "Cette valeur dépasse le maximum.",
+				"markup": "Écrivez du texte simple, sans < ni >."
+			}
+		},
+		"days": {
+			"from": "Du",
+			"to": "Au",
+			"partLabel": "Moment",
+			"part": {
+				"full": "Journée",
+				"morning": "Matin",
+				"afternoon": "Après-midi"
+			},
+			"weekdays": "Jours de la semaine",
+			"add": "Ajouter ces jours",
+			"periodInvalid": "Indiquez un premier jour, et un dernier jour qui ne le précède pas.",
+			"noneFound": "Aucun de ces jours dans la période. Changez les dates ou les jours de la semaine.",
+			"tooMany": "{count} jours au plus dans un contrat.",
+			"count": "{count, plural, one {# jour dans le contrat} many {# jours dans le contrat} other {# jours dans le contrat}}",
+			"partOf": "Moment de la journée, {date}",
+			"remove": "Retirer {date}"
+		},
+		"generator": {
+			"profession": "Votre profession",
+			"professions": {
+				"10": "Médecin",
+				"50": "Sage-femme",
+				"60": "Infirmier",
+				"70": "Masseur-kinésithérapeute",
+				"40": "Chirurgien-dentiste"
+			},
+			"replaced": "Praticien remplacé",
+			"locum": "Remplaçant",
+			"personHint": "Ce que vous laissez vide est imprimé « À compléter », à remplir à la main.",
+			"person": {
+				"name": "Prénom et nom",
+				"rpps": "Numéro RPPS",
+				"address": "Adresse professionnelle",
+				"council": "Conseil de l’Ordre"
+			},
+			"daysLegend": "Lieu et jours",
+			"place": "Lieu du remplacement",
+			"placeHint": "Nom et adresse du cabinet.",
+			"daysMissing": "Ajoutez au moins un jour.",
+			"privacy": "Vos réponses sont envoyées une seule fois pour produire le PDF. Nous ne les conservons pas et ne les journalisons pas.",
+			"submit": "Télécharger le contrat (PDF)",
+			"pending": "Préparation du PDF…",
+			"outcome": {
+				"done": "Le PDF est dans vos téléchargements. Relisez-le en entier avant toute signature.",
+				"invalid": "Certaines réponses ont été refusées. Vérifiez le formulaire, puis réessayez.",
+				"proof": "La vérification anti-robots n’a pas abouti. Réessayez.",
+				"tooMany": "Vous avez produit beaucoup de contrats en peu de temps. Réessayez dans une heure.",
+				"generic": "Le PDF n’a pas pu être produit. Vérifiez votre connexion, puis réessayez."
+			}
+		},
+		"notice": {
+			"title": "Un modèle à vérifier, pas un conseil juridique",
+			"body": "Nous avons rédigé ce texte nous-mêmes. Ce n’est pas le modèle d’un Ordre et aucun Ordre ne l’a approuvé. Relisez-le en entier ; votre conseil départemental peut vous dire ce qu’il attend.",
+			"french": "Le contrat est en français quelle que soit la langue de cette page : il relève du droit français et est lu par les conseils français."
+		},
+		"dentists": {
+			"title": "Chirurgiens-dentistes : utilisez le contrat type de votre Ordre",
+			"body": "Le contrat de remplacement d’un chirurgien-dentiste doit être conforme au contrat type de l’Ordre national des chirurgiens-dentistes (article R. 4127-275 du code de la santé publique). Nous ne pouvons pas en proposer un autre.",
+			"link": "Ouvrir le contrat type de l’Ordre"
+		},
+		"page": {
+			"metaTitle": "Contrat de remplacement en PDF, sans compte · Apercura",
+			"metaDescription": "Préparez un contrat de remplacement de médecin, sage-femme, infirmier ou masseur-kinésithérapeute. Gratuit, sans compte : rien n’est conservé.",
+			"title": "Contrat de remplacement",
+			"lead": "Remplissez le formulaire et obtenez un contrat à relire, imprimer et signer, pour un remplacement entre professionnels de santé libéraux.",
+			"formHeading": "Votre contrat",
+			"noScript": "Le formulaire a besoin de JavaScript, qui est désactivé ici.",
+			"nextHeading": "Après le téléchargement",
+			"next": {
+				"read": "Relisez tout le contrat, tous les deux, et corrigez ce qui ne correspond pas à votre accord.",
+				"sign": "Imprimez deux exemplaires et signez-les. Cette page ne propose pas de signature électronique.",
+				"send": "Envoyez-le au conseil départemental de l’Ordre avant le premier jour. La limite légale est d’un mois après la signature (article L. 4113-9 du code de la santé publique)."
+			}
+		},
+		"pro": {
+			"metaTitle": "Contrat de remplacement",
+			"title": "Contrat avec {name}",
+			"dentistTitle": "Contrat de remplacement",
+			"lead": "Le cabinet le prépare, vous le lisez et le signez tous les deux.",
+			"back": "Retour au remplacement",
+			"linkHeading": "Contrat",
+			"linkBody": "Un contrat écrit, préparé à partir de votre accord, à signer ici ou sur papier.",
+			"link": "Ouvrir le contrat"
+		},
+		"view": {
+			"cancelled": "Ce remplacement est annulé : son contrat ne s’applique plus. Vous pouvez toujours le lire, et plus rien ne peut être signé.",
+			"nothingYet": "Le cabinet n’a pas encore proposé de contrat. Vous recevrez une notification quand il le fera.",
+			"contractTitle": "Contrat {reference}",
+			"amendmentTitle": "Avenant {reference} à {amended}",
+			"terminated": "Terminé",
+			"status": {
+				"draft": "Brouillon",
+				"proposed": "Proposé",
+				"partly_signed": "Signé par une partie",
+				"signed": "Signé",
+				"signed_on_paper": "Signé sur papier",
+				"void": "Abandonné"
+			},
+			"state": {
+				"practice": {
+					"draft": "Le remplaçant ne voit pas un brouillon. Proposez-le quand il est prêt.",
+					"proposed": "Le remplaçant peut le lire. Chacun signe, ou demande une modification.",
+					"partly_signed": "Il manque une signature.",
+					"signed": "Les deux parties ont signé. Il ne peut plus être modifié.",
+					"signed_on_paper": "Conservez l’exemplaire papier signé : nous ne gardons que le texte non signé.",
+					"void": "Il n’engage personne."
+				},
+				"locum": {
+					"draft": "Le cabinet le modifie. Vous recevrez une notification pour la nouvelle version.",
+					"proposed": "Lisez-le, puis signez-le ou demandez une modification.",
+					"partly_signed": "Il manque une signature.",
+					"signed": "Les deux parties ont signé. Il ne peut plus être modifié.",
+					"signed_on_paper": "Conservez l’exemplaire papier signé : nous ne gardons que le texte non signé.",
+					"void": "Il n’engage personne."
+				}
+			},
+			"changeByYou": "Vous avez demandé une modification",
+			"changeByOther": "Le remplaçant demande une modification",
+			"read": "Lire la version {version} (PDF)",
+			"readSigned": "Ouvrir le contrat signé (PDF)",
+			"readUnsigned": "Ouvrir le document présenté à la signature, sans la page de signature (PDF)",
+			"party": {
+				"practice": "Praticien remplacé",
+				"locum": "Remplaçant"
+			},
+			"signedBy": "{party} : signé par {name}, {date}",
+			"notSigned": "{party} : pas encore signé",
+			"none": "aucun",
+			"differs": {
+				"title": "Ce contrat diffère de ce qui a été convenu pour le remplacement",
+				"rate": "Part du remplaçant : {contract} ici, {agreed} convenus.",
+				"minimum": "Minimum par jour : {contract} ici, {agreed} convenu."
+			},
+			"draft": {
+				"heading": "Préparer le contrat",
+				"amendHeading": "Préparer un avenant",
+				"lead": "Les noms, les numéros RPPS, les jours et le lieu viennent du remplacement. Rien ne sort de votre cabinet tant que vous ne l’avez pas proposé.",
+				"detailsLegend": "Praticien remplacé",
+				"propose": "Proposer au remplaçant",
+				"save": "Enregistrer le brouillon",
+				"proposed": "Le contrat est proposé : le remplaçant en est notifié.",
+				"saved": "Le brouillon est enregistré.",
+				"assistant": "Un responsable ou un praticien du cabinet propose le contrat."
+			},
+			"details": {
+				"heading": "Vos coordonnées dans le contrat",
+				"missing": "Votre adresse et votre conseil de l’Ordre figurent dans le contrat. Personne ne peut le signer avant que vous les indiquiez.",
+				"correct": "Les corriger crée une nouvelle version : une signature déjà donnée ne compte plus.",
+				"submit": "Les ajouter au contrat",
+				"done": "Une nouvelle version est prête, avec vos coordonnées."
+			},
+			"sign": {
+				"heading": "Signer",
+				"what": "C’est une signature électronique simple (règlement eIDAS, article 25). Elle est valable, mais ce n’est pas une signature qualifiée : rien ne la présume fiable si quelqu’un la conteste.",
+				"recorded": "Nous enregistrons votre compte, l’heure, l’empreinte du document et le nom que vous saisissez. Ils sont imprimés sur la dernière page.",
+				"physio": "L’Ordre des masseurs-kinésithérapeutes demande une signature qualifiée dans sa foire aux questions. Vérifiez auprès de votre conseil, ou signez sur papier.",
+				"legend": "Votre signature",
+				"consent": "J’ai lu ce document et j’accepte de le signer.",
+				"consentMissing": "Cochez la case après avoir lu le document.",
+				"name": "Saisissez vos prénom et nom",
+				"nameHint": "Tels qu’imprimés dans le contrat : {name}.",
+				"nameMissing": "Saisissez votre nom pour signer.",
+				"hash": "Empreinte du document (SHA-256) : {hash}",
+				"submit": "Signer le contrat",
+				"done": "Votre signature est enregistrée.",
+				"waiting": "Vous avez signé. Il manque l’autre signature.",
+				"incompletePractice": "Le remplaçant doit d’abord ajouter son adresse et son conseil de l’Ordre. Vous recevrez une notification pour la nouvelle version à signer.",
+				"incompleteLocum": "Ajoutez d’abord vos coordonnées ci-dessus : elles créent la version à signer.",
+				"notYou": "Seule la personne nommée, {name}, peut signer ici, depuis son propre compte."
+			},
+			"factor": {
+				"heading": "Confirmez que c’est vous",
+				"lead": "Votre second facteur a été vérifié il y a plus de 15 minutes. Vérifiez-le à nouveau pour signer.",
+				"code": "Code à 6 chiffres de votre application",
+				"submit": "Vérifier et signer",
+				"passkey": "Utiliser une clé d’accès et signer",
+				"signInAgain": "Déconnectez-vous, puis reconnectez-vous : vous pourrez alors signer pendant 15 minutes."
+			},
+			"onPaper": {
+				"lead": "Personne n’est obligé de signer ici : vous pouvez imprimer le contrat et le signer sur papier.",
+				"label": "Nous avons signé sur papier",
+				"body": "Cela met fin à la signature ici, pour vous deux. Conservez les exemplaires signés : vous n’avez rien à nous envoyer.",
+				"done": "Le contrat est indiqué comme signé sur papier."
+			},
+			"notOnPaper": {
+				"label": "Nous n’avons pas signé sur papier",
+				"body": "Le contrat redevient un brouillon du cabinet.",
+				"request": "Nous n’avons pas signé sur papier.",
+				"done": "Le contrat est de nouveau un brouillon."
+			},
+			"change": {
+				"heading": "Modifier le contrat",
+				"leadPractice": "Vous le modifiez comme un brouillon, puis proposez une nouvelle version. Les signatures déjà données ne comptent plus.",
+				"leadLocum": "Dites ce qui doit changer : le cabinet le modifie, puis propose une nouvelle version. Les signatures déjà données ne comptent plus.",
+				"label": "Modifier le contrat",
+				"body": "Il redevient un brouillon, et une signature déjà donnée ne compte plus.",
+				"request": "Ce qui doit changer",
+				"requestHint": "Lu par le cabinet. Jamais de donnée de patient.",
+				"send": "Demander cette modification",
+				"donePractice": "Le contrat est de nouveau un brouillon : modifiez-le ci-dessous.",
+				"doneLocum": "Votre demande est transmise au cabinet."
+			},
+			"abandon": {
+				"label": "Abandonner ce contrat",
+				"body": "Il ne peut plus être signé. Vous pouvez en préparer un autre.",
+				"done": "Le contrat est abandonné."
+			},
+			"amend": "Préparer un avenant",
+			"council": {
+				"heading": "L’envoyer au conseil de l’Ordre",
+				"who": {
+					"10": "Sauf urgence, le médecin remplacé indique d’abord à son conseil départemental qui le remplace et quand. Le contrat est ensuite transmis au conseil. Nous ne l’envoyons jamais à votre place.",
+					"50": "Sauf urgence, la sage-femme remplacée indique d’abord à son conseil départemental qui la remplace et quand. Le contrat est ensuite transmis au conseil. Nous ne l’envoyons jamais à votre place.",
+					"60": "Les deux infirmiers transmettent le contrat, chacun au conseil départemental où il est inscrit. Nous ne l’envoyons jamais à votre place.",
+					"70": "Le masseur-kinésithérapeute remplacé indique d’abord à son conseil départemental qui le remplace et quand. Le contrat est ensuite transmis au conseil. Nous ne l’envoyons jamais à votre place."
+				},
+				"before": "Envoyez-le avant le premier jour, le {date}.",
+				"deadline": "La limite légale est le {date}, un mois après la signature (article L. 4113-9 du code de la santé publique).",
+				"otherSent": "L’autre partie indique l’avoir envoyé le {date}.",
+				"otherNotSent": "L’autre partie n’a pas indiqué l’avoir envoyé.",
+				"mineSent": "Vous l’avez envoyé le {date}.",
+				"address": "Adresse e-mail de votre conseil",
+				"addressHint": "À trouver sur le site du conseil. Nous ne la conservons pas.",
+				"mail": "Préparer le message dans ma messagerie",
+				"attach": "Le message ne peut pas contenir le fichier : joignez le PDF avant de l’envoyer.",
+				"sentOn": "Envoyé le",
+				"sentOnInvalid": "Indiquez le jour de l’envoi, aujourd’hui au plus tard.",
+				"save": "Je l’ai envoyé",
+				"saved": "C’est noté : nous ne vous le rappellerons plus.",
+				"undo": "Je ne l’ai pas envoyé",
+				"undone": "L’envoi n’est plus noté."
+			},
+			"keep": {
+				"heading": "Combien de temps nous le gardons",
+				"deleted": "Ce remplacement est supprimé après le {date}, avec ses contrats, ses relevés et ses notes d’honoraires. Téléchargez les PDF avant, ou demandez-nous de les garder.",
+				"keptByYou": "Vous nous avez demandé de garder ce remplacement après le {date}, avec ses contrats, ses relevés et ses notes d’honoraires. Décochez la case pour les laisser supprimer.",
+				"keptByOther": "L’autre partie nous a demandé de garder ce remplacement après le {date}, avec ses contrats, ses relevés et ses notes d’honoraires.",
+				"tick": "Les garder jusqu’à ce que je dise le contraire",
+				"kept": "Ils seront gardés.",
+				"released": "Ils seront supprimés après cette date, sauf si l’autre partie les garde."
+			},
+			"history": {
+				"heading": "Historique",
+				"line": "{date} · {party} : {event}",
+				"kind": {
+					"proposed": "a proposé la version {version}",
+					"completed": "a ajouté ses coordonnées (version {version})",
+					"change_requested": "a demandé à modifier la version {version}",
+					"signed": "a signé la version {version}",
+					"signed_on_paper": "a indiqué que la version {version} était signée sur papier",
+					"reopened": "a indiqué que la version {version} n’était pas signée sur papier",
+					"voided": "a abandonné le contrat",
+					"sent_to_council": "a indiqué l’avoir envoyé au conseil"
+				}
+			},
+			"errors": {
+				"STALE_REVISION": "Le contrat a changé depuis que vous l’avez ouvert. Le voici dans son état actuel : relisez-le.",
+				"TRANSITION_REFUSED": "Ce n’est plus possible. La page montre maintenant le contrat dans son état actuel.",
+				"ENGAGEMENT_CANCELLED": "Le remplacement est annulé : plus rien ne peut être signé.",
+				"CONTRACT_INCOMPLETE": "Il manque des informations dans le contrat. Complétez-les d’abord.",
+				"CONTRACT_OUTDATED": "Notre texte a changé depuis que ce contrat a été proposé. Le cabinet doit le proposer à nouveau.",
+				"NOT_THE_SIGNER": "Seul le praticien nommé dans le contrat peut le signer, depuis son propre compte.",
+				"SIGNER_NAME": "Le nom saisi n’est pas celui du contrat.",
+				"PRACTICE_NOT_ELIGIBLE": "La page du cabinet doit être vérifiée et en ligne pour préparer un contrat."
+			}
+		}
+	},
 	"Notifications": {
 		"metaTitle": "Notifications",
 		"title": "Notifications",
@@ -6568,6 +6889,30 @@
 			"calendar_sync_failed": {
 				"title": "Votre agenda ne répond plus",
 				"body": "Il n’a pas pu être lu depuis un jour. Les moments occupés déjà connus bloquent toujours les réservations."
+			},
+			"locum_contract_proposed": {
+				"title": "Contrat à lire et à signer",
+				"body": "Un contrat vous attend pour le remplacement qui commence le {date}."
+			},
+			"locum_contract_completed": {
+				"title": "Nouvelle version à signer",
+				"body": "Le remplaçant a ajouté ses coordonnées au contrat du remplacement qui commence le {date}."
+			},
+			"locum_contract_change": {
+				"title": "Modification demandée sur un contrat",
+				"body": "Le remplaçant demande à modifier le contrat du remplacement qui commence le {date}."
+			},
+			"locum_contract_partly_signed": {
+				"title": "Il manque votre signature",
+				"body": "L’autre partie a signé le contrat du remplacement qui commence le {date}."
+			},
+			"locum_contract_signed": {
+				"title": "Contrat signé",
+				"body": "Les deux parties ont signé le contrat du remplacement qui commence le {date}. Envoyez-le à votre conseil de l’Ordre."
+			},
+			"locum_contract_council": {
+				"title": "Contrat à envoyer à votre conseil de l’Ordre",
+				"body": "Vous n’avez pas indiqué avoir envoyé le contrat du remplacement qui commence le {date}."
 			},
 			"unknown": {
 				"title": "Nouvelle notification",

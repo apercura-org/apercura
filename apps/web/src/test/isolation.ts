@@ -43,6 +43,7 @@ export const GLOBAL_MAINTENANCE = [
 	// ~/server/locum/matching.ts: matches every due mission and profile, and tells everyone due.
 	"matchLocums",
 	"alertLocums",
+	"remindCouncils",
 	"purgeAuditLogs",
 	"purgeClaimDocuments",
 	"drainStorageDeletions",

@@ -14,6 +14,7 @@
 		"./duty": "./src/duty/index.ts",
 		"./geo": "./src/geo/index.ts",
 		"./locum": "./src/locum/index.ts",
+		"./locum/contract": "./src/locum/contract/index.ts",
 		"./new-patients": "./src/new-patients.ts",
 		"./practice-site": "./src/practice-site.ts",
 		"./profile": "./src/profile.ts",

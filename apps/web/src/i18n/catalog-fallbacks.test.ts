@@ -148,6 +148,7 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"Schedule.newPatients.notFamilyDoctor": ["FR"],
 	// Replacements between practitioners: France's professions and the rules of its Ordres.
 	Locum: ["FR"],
+	LocumContract: ["FR"],
 	LocumRules: ["FR"],
 	"auth.app.nav.locum": ["FR"],
 	// Practice sites are France's: their legal notice, and the rules the editor recalls

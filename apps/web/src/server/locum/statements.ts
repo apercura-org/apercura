@@ -16,6 +16,7 @@ import {
 	statementPeriods,
 	USUAL_COLLECTOR,
 } from "@apercura/core/locum";
+import { FULL_SHARE_BPS } from "@apercura/core/retrocession";
 import type { Database } from "@apercura/db";
 import {
 	locumEngagementDays,
@@ -30,6 +31,7 @@ import { isExclusionViolation } from "~/server/booking/errors";
 import type { Executor, Transaction } from "~/server/db-executor";
 import { markPathRead } from "~/server/notifications/inbox";
 import { todayIn } from "./clock";
+import { contentOf, latestConcluded } from "./contracts";
 import { LocumError } from "./errors";
 import { dropStatementNotices, statementPath, tellOfStatement } from "./notices";
 import { ownProfileId } from "./profile";
@@ -155,15 +157,25 @@ function settles(
 	);
 }
 
-/** The terms a statement starts from: those both sides agreed on, travel allowances unsaid. */
-const agreedTerms = (engagement: EngagementRow) => ({
-	locumShareBps:
-		engagement.retrocessionPercent === null
-			? null
-			: Math.round(engagement.retrocessionPercent * 100),
-	travelShareBps: null,
-	dailyMinimumCents: engagement.dailyMinimumCents,
-});
+/**
+ * The terms both sides agreed on, which a statement starts from: those of their latest concluded
+ * contract, else of the replacement, which says nothing of the travel allowances.
+ */
+async function agreedTerms(db: Executor, engagement: EngagementRow) {
+	const contract = await latestConcluded(db, engagement.id);
+	const { retrocessionPercent, dailyMinimumCents } = contract
+		? contentOf(contract).terms
+		: engagement;
+	const locumShareBps = retrocessionPercent === null ? null : Math.round(retrocessionPercent * 100);
+	const travel = contract && contentOf(contract).terms.travelAllowances;
+	return {
+		locumShareBps,
+		travelShareBps:
+			travel === "locum" ? FULL_SHARE_BPS : travel === "shared" ? locumShareBps : null,
+		dailyMinimumCents,
+		fromContract: contract !== null,
+	};
+}
 
 /** New statements are for a confirmed or completed engagement somebody can still answer for. */
 function requireAnswerable(engagement: EngagementRow) {
@@ -287,6 +299,7 @@ export async function createStatement(
 				)
 				.limit(1);
 			if (accepted) throw new LocumError("PERIOD_TAKEN");
+			const { fromContract: _, ...terms } = await agreedTerms(tx, engagement);
 			const [statement] = await tx
 				.insert(locumStatements)
 				.values({
@@ -295,7 +308,7 @@ export async function createStatement(
 					startsOn: period.from,
 					endsOn: period.to,
 					collectedBy: input.party.side,
-					...agreedTerms(engagement),
+					...terms,
 				})
 				.returning({ id: locumStatements.id });
 			if (!statement) throw new Error("Statement not inserted");
@@ -564,8 +577,8 @@ export async function statement(
 		periodOver: own.endsOn <= today,
 		today,
 		terms,
-		/** What the engagement said, when the statement says otherwise. */
-		agreed: agreedTerms(engagement),
+		/** What both sides agreed on, when the statement says otherwise. */
+		agreed: await agreedTerms(db, engagement),
 		note: own.note,
 		contestReason: own.contestReason,
 		sentAt: own.sentAt,

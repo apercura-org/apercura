@@ -28,6 +28,7 @@ market: its pages live under `/fr`, their interface translations under
 | `/fr/a-propos`, `/fr/donnees`, …               | `/fr-en/about`, `/fr-en/data` | yes                                                         |
 | `/fr/guides`, `/fr/guides/{slug}`              | `/fr-en/guides/…`             | yes (fr); the articles are French only                      |
 | `/fr/remplacement/calcul-retrocession`         | `/fr-en/locum/…`              | yes (fr); France only, see below                            |
+| `/fr/remplacement/contrat`                     | `/fr-en/locum/contract`       | yes (fr); France only, with `FEATURE_LOCUM_CONTRACTS`       |
 | `/fr/widget/praticien/{slug}` (embedded card)  | same path, `/fr-en/widget/…`  | [never](#button-and-card-for-other-sites) (`noindex`)       |
 | `/fr/sur-votre-site` (a town's list, its code) | `/fr-en/on-your-website`      | yes; see [below](#a-towns-list-for-other-sites)             |
 | `/fr/widget/commune/{dept}[/{commune}]`        | same path, `/fr-en/widget/…`  | never (`noindex`)                                           |
@@ -150,6 +151,15 @@ and the worked example, both rendered on the server, give the method. The page s
 percentage. Each fact it states comes from a page listed in `src/lib/retrocession-sources.ts`
 with the day it was read: read the page again before changing a fact (the DAS2 threshold among
 them), then move its date.
+
+### Replacement contract generator
+
+`/fr/remplacement/contrat` makes a replacement contract as a PDF, without an account, in France's
+market only and while `FEATURE_LOCUM_CONTRACTS` is on (the proxy answers 404 otherwise, and the
+sitemap leaves it out). The page is static; its form posts once to `/api/locum/contract`, behind a
+proof of work and 10 requests an hour per client, and nothing is stored or logged. No page links to
+it yet: static pages are built before the flag is known. The text and its rules:
+[locum.md](locum.md#contracts).
 
 ### The international home
 

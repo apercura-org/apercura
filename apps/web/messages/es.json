@@ -6258,6 +6258,7 @@
 				"daysRequired": "Rellene al menos un día trabajado antes de enviar.",
 				"terms": "Condiciones",
 				"termsHint": "Proceden de la sustitución. Cámbielas solo si su contrato dice otra cosa: la otra parte ve la diferencia.",
+				"termsHintContract": "Proceden de su contrato: la otra parte ve cualquier diferencia.",
 				"share": "Parte de los honorarios para el sustituto (%)",
 				"shareInvalid": "Escriba un porcentaje de 0 a 100, con dos decimales como máximo.",
 				"termsRequired": "Indique una parte de los honorarios o un mínimo por día.",
@@ -6415,6 +6416,326 @@
 			"physioContract": "El contrato por escrito se envía al consejo en el mes siguiente a la firma. El Colegio pide recibirlo antes de empezar."
 		}
 	},
+	"LocumContract": {
+		"form": {
+			"byPractice": "La persona sustituida",
+			"byLocum": "La persona sustituta",
+			"address": "Dirección profesional",
+			"council": "Consejo del Colegio (Ordre) en el que está inscrito",
+			"councilHint": "Por ejemplo: Conseil départemental du Rhône.",
+			"reasonLegend": "Motivo de la sustitución",
+			"reason": "Motivo de la ausencia del enfermero sustituido",
+			"reasonHint": "Se imprime en el contrato. No dé nunca un detalle médico: «motivo personal» basta.",
+			"choose": "Elegir",
+			"reasons": {
+				"leave": "Vacaciones",
+				"training": "Formación",
+				"duties": "Funciones profesionales o electivas",
+				"personal": "Motivo personal"
+			},
+			"feesLegend": "Honorarios",
+			"feesHint": "No proponemos ningún porcentaje: escriba lo que han acordado juntos.",
+			"collectedBy": "Quién cobra los honorarios",
+			"retrocession": "Parte del sustituto sobre los honorarios (%)",
+			"retrocessionHint": "De 0 a 100, por ejemplo 72,5.",
+			"dailyMinimum": "Mínimo garantizado por día (€, opcional)",
+			"dailyMinimumHint": "La mitad por media jornada. Déjelo vacío si no hay.",
+			"travel": "Indemnizaciones por desplazamiento",
+			"travelLocum": "Íntegras para el sustituto",
+			"travelShared": "Repartidas como los honorarios",
+			"paymentDays": "Plazo de pago del saldo, en días tras el último día",
+			"upToDays": "{max} días como máximo.",
+			"upToMonths": "{max} meses como máximo.",
+			"equipmentLegend": "Local y material",
+			"equipment": "Lo que el sustituto puede usar",
+			"equipmentHint": "En francés, tal como se imprime en el contrato. Por ejemplo: «un cabinet équipé, le logiciel du cabinet et le secrétariat».",
+			"optionalLegend": "Cláusulas opcionales",
+			"optionalHint": "Solo se añaden si las marca, y el contrato las señala como opcionales.",
+			"notice": "Cada parte puede poner fin al contrato antes, con un preaviso",
+			"noticeDays": "Preaviso, en días",
+			"restriction": "El sustituto no se instala cerca durante un tiempo",
+			"restrictionHint": "El código no impone ninguna prohibición: solo existe si la escribe aquí. Limítela en el tiempo y en el espacio.",
+			"restrictionMonths": "Duración, en meses",
+			"restrictionArea": "Zona afectada",
+			"restrictionAreaHint": "En francés, por ejemplo: «la commune de Lyon».",
+			"waiver": "Descartamos la prohibición de instalarse durante dos años",
+			"waiverHintNurse": "La ley la prevé tras más de tres meses de sustitución de un mismo enfermero. El contrato recuerda la regla; este acuerdo se notifica al consejo.",
+			"waiverHintPhysio": "La ley la prevé a partir de tres meses de sustitución de un mismo fisioterapeuta. El contrato recuerda la regla; este acuerdo se notifica al consejo.",
+			"errors": {
+				"required": "Rellene este campo.",
+				"invalid": "Este valor no es correcto. Compruebe lo que ha escrito.",
+				"tooLarge": "Este valor supera el máximo.",
+				"markup": "Escriba texto simple, sin < ni >."
+			}
+		},
+		"days": {
+			"from": "Del",
+			"to": "Al",
+			"partLabel": "Momento",
+			"part": {
+				"full": "Jornada completa",
+				"morning": "Mañana",
+				"afternoon": "Tarde"
+			},
+			"weekdays": "Días de la semana",
+			"add": "Añadir estos días",
+			"periodInvalid": "Indique un primer día y un último día que no sea anterior.",
+			"noneFound": "Ninguno de esos días en el período. Cambie las fechas o los días de la semana.",
+			"tooMany": "{count} días como máximo en un contrato.",
+			"count": "{count, plural, one {# día en el contrato} many {# días en el contrato} other {# días en el contrato}}",
+			"partOf": "Momento del día, {date}",
+			"remove": "Quitar {date}"
+		},
+		"generator": {
+			"profession": "Su profesión",
+			"professions": {
+				"10": "Médico",
+				"50": "Matrona",
+				"60": "Enfermero",
+				"70": "Fisioterapeuta",
+				"40": "Dentista"
+			},
+			"replaced": "Profesional sustituido",
+			"locum": "Sustituto",
+			"personHint": "Lo que deje vacío se imprime como «À compléter», para rellenarlo a mano.",
+			"person": {
+				"name": "Nombre y apellidos",
+				"rpps": "Número RPPS",
+				"address": "Dirección profesional",
+				"council": "Consejo del Colegio (Ordre)"
+			},
+			"daysLegend": "Lugar y días",
+			"place": "Lugar de la sustitución",
+			"placeHint": "Nombre y dirección de la consulta.",
+			"daysMissing": "Añada al menos un día.",
+			"privacy": "Sus respuestas se envían una sola vez para crear el PDF. No las guardamos ni las registramos.",
+			"submit": "Descargar el contrato (PDF)",
+			"pending": "Preparando el PDF…",
+			"outcome": {
+				"done": "El PDF está en sus descargas. Léalo entero antes de que nadie firme.",
+				"invalid": "Se han rechazado algunas respuestas. Compruebe el formulario e inténtelo de nuevo.",
+				"proof": "La comprobación contra robots no ha funcionado. Inténtelo de nuevo.",
+				"tooMany": "Ha creado muchos contratos en poco tiempo. Inténtelo de nuevo en una hora.",
+				"generic": "No se ha podido crear el PDF. Compruebe su conexión e inténtelo de nuevo."
+			}
+		},
+		"notice": {
+			"title": "Un modelo por comprobar, no asesoramiento jurídico",
+			"body": "Hemos redactado este texto nosotros mismos. No es un modelo de ningún Colegio (Ordre), y ninguno lo ha aprobado. Léalo entero; su consejo departamental puede decirle qué espera.",
+			"french": "El contrato está en francés, sea cual sea el idioma de esta página: se rige por el derecho francés y lo leen los consejos franceses."
+		},
+		"dentists": {
+			"title": "Dentistas: utilicen el contrato modelo de su Colegio",
+			"body": "El contrato de sustitución de un dentista debe ajustarse al modelo del Ordre national des chirurgiens-dentistes (artículo R. 4127-275 del Code de la santé publique). No podemos ofrecer otro texto.",
+			"link": "Abrir el contrato modelo del Colegio"
+		},
+		"page": {
+			"metaTitle": "Contrato de sustitución para Francia en PDF · Apercura",
+			"metaDescription": "Prepare un contrato de sustitución de médico, matrona, enfermero o fisioterapeuta en Francia. Gratis, sin cuenta: no guardamos nada.",
+			"title": "Contrato de sustitución",
+			"lead": "Rellene el formulario y obtenga un contrato para leer, imprimir y firmar, para una sustitución entre profesionales sanitarios autónomos en Francia.",
+			"formHeading": "Su contrato",
+			"noScript": "El formulario necesita JavaScript, que aquí está desactivado.",
+			"nextHeading": "Después de la descarga",
+			"next": {
+				"read": "Lean los dos el contrato entero y corrijan lo que no corresponda a su acuerdo.",
+				"sign": "Impriman dos ejemplares y firmen ambos. Esta página no ofrece firma electrónica.",
+				"send": "Envíenlo al consejo departamental del Colegio (Ordre) antes del primer día. El límite legal es de un mes tras la firma (artículo L. 4113-9 del Code de la santé publique)."
+			}
+		},
+		"pro": {
+			"metaTitle": "Contrato de sustitución",
+			"title": "Contrato con {name}",
+			"dentistTitle": "Contrato de sustitución",
+			"lead": "La consulta lo prepara y los dos lo leen y lo firman.",
+			"back": "Volver a la sustitución",
+			"linkHeading": "Contrato",
+			"linkBody": "Un contrato escrito, preparado a partir de su acuerdo, para firmar aquí o en papel.",
+			"link": "Abrir el contrato"
+		},
+		"view": {
+			"cancelled": "Esta sustitución está anulada: su contrato ya no se aplica. Puede seguir leyéndolo, pero no se puede firmar nada nuevo.",
+			"nothingYet": "La consulta aún no ha propuesto ningún contrato. Recibirá una notificación cuando lo haga.",
+			"contractTitle": "Contrato {reference}",
+			"amendmentTitle": "Modificación {reference} de {amended}",
+			"terminated": "Terminado",
+			"status": {
+				"draft": "Borrador",
+				"proposed": "Propuesto",
+				"partly_signed": "Firmado por una parte",
+				"signed": "Firmado",
+				"signed_on_paper": "Firmado en papel",
+				"void": "Abandonado"
+			},
+			"state": {
+				"practice": {
+					"draft": "El sustituto no ve un borrador. Propóngalo cuando esté listo.",
+					"proposed": "El sustituto puede leerlo. Cada uno firma, o pide un cambio.",
+					"partly_signed": "Falta una firma.",
+					"signed": "Ambas partes han firmado. Ya no se puede modificar.",
+					"signed_on_paper": "Conserve el ejemplar firmado en papel: solo guardamos el texto sin firmar.",
+					"void": "No compromete a nadie."
+				},
+				"locum": {
+					"draft": "La consulta lo está modificando. Recibirá una notificación con la nueva versión.",
+					"proposed": "Léalo y luego fírmelo o pida un cambio.",
+					"partly_signed": "Falta una firma.",
+					"signed": "Ambas partes han firmado. Ya no se puede modificar.",
+					"signed_on_paper": "Conserve el ejemplar firmado en papel: solo guardamos el texto sin firmar.",
+					"void": "No compromete a nadie."
+				}
+			},
+			"changeByYou": "Ha pedido un cambio",
+			"changeByOther": "El sustituto pide un cambio",
+			"read": "Leer la versión {version} (PDF)",
+			"readSigned": "Abrir el contrato firmado (PDF)",
+			"readUnsigned": "Abrir el documento tal como se firmó, sin la página de firmas (PDF)",
+			"party": {
+				"practice": "Profesional sustituido",
+				"locum": "Sustituto"
+			},
+			"signedBy": "{party}: firmado por {name}, {date}",
+			"notSigned": "{party}: aún sin firmar",
+			"none": "ninguno",
+			"differs": {
+				"title": "Este contrato difiere de lo acordado para la sustitución",
+				"rate": "Parte del sustituto: {contract} aquí, {agreed} acordado.",
+				"minimum": "Mínimo por día: {contract} aquí, {agreed} acordado."
+			},
+			"draft": {
+				"heading": "Preparar el contrato",
+				"amendHeading": "Preparar una modificación",
+				"lead": "Los nombres, los números RPPS, los días y el lugar vienen de la sustitución. Nada sale de su consulta hasta que lo propone.",
+				"detailsLegend": "Profesional sustituido",
+				"propose": "Proponer al sustituto",
+				"save": "Guardar el borrador",
+				"proposed": "El contrato está propuesto: se ha notificado al sustituto.",
+				"saved": "El borrador está guardado.",
+				"assistant": "Un responsable o un profesional de la consulta propone el contrato."
+			},
+			"details": {
+				"heading": "Sus datos en el contrato",
+				"missing": "Su dirección y su consejo figuran en el contrato. Nadie puede firmarlo antes de que los indique.",
+				"correct": "Corregirlos crea una nueva versión: una firma ya dada deja de contar.",
+				"submit": "Añadirlos al contrato",
+				"done": "Una nueva versión está lista, con sus datos."
+			},
+			"sign": {
+				"heading": "Firmar",
+				"what": "Es una firma electrónica simple (Reglamento eIDAS, artículo 25). Es válida, pero no es una firma cualificada: nada la presume fiable si alguien la impugna.",
+				"recorded": "Registramos su cuenta, la hora, la huella del documento y el nombre que escribe. Se imprimen en la última página.",
+				"physio": "El Colegio de fisioterapeutas (Ordre) pide una firma cualificada en sus preguntas frecuentes. Consulte con su consejo o firme en papel.",
+				"legend": "Su firma",
+				"consent": "He leído este documento y acepto firmarlo.",
+				"consentMissing": "Marque la casilla cuando haya leído el documento.",
+				"name": "Escriba su nombre y apellidos",
+				"nameHint": "Tal como figuran en el contrato: {name}.",
+				"nameMissing": "Escriba su nombre para firmar.",
+				"hash": "Huella del documento (SHA-256): {hash}",
+				"submit": "Firmar el contrato",
+				"done": "Su firma está registrada.",
+				"waiting": "Usted ha firmado. Falta la otra firma.",
+				"incompletePractice": "El sustituto debe añadir primero su dirección y su consejo. Recibirá una notificación con la nueva versión por firmar.",
+				"incompleteLocum": "Añada primero sus datos arriba: crean la versión por firmar.",
+				"notYou": "Aquí solo puede firmar {name}, desde su propia cuenta."
+			},
+			"factor": {
+				"heading": "Confirme que es usted",
+				"lead": "Su segundo factor se comprobó hace más de 15 minutos. Compruébelo de nuevo para firmar.",
+				"code": "Código de 6 cifras de su aplicación",
+				"submit": "Comprobar y firmar",
+				"passkey": "Usar una llave de acceso y firmar",
+				"signInAgain": "Cierre la sesión y vuelva a entrar: podrá firmar durante 15 minutos."
+			},
+			"onPaper": {
+				"lead": "Nadie está obligado a firmar aquí: pueden imprimir el contrato y firmarlo en papel.",
+				"label": "Hemos firmado en papel",
+				"body": "Esto pone fin a la firma aquí, para los dos. Conserven los ejemplares firmados: no hay que enviarnos nada.",
+				"done": "El contrato figura como firmado en papel."
+			},
+			"notOnPaper": {
+				"label": "No hemos firmado en papel",
+				"body": "El contrato vuelve a ser un borrador de la consulta.",
+				"request": "No hemos firmado en papel.",
+				"done": "El contrato vuelve a ser un borrador."
+			},
+			"change": {
+				"heading": "Modificar el contrato",
+				"leadPractice": "Lo edita como borrador y luego propone una nueva versión. Las firmas ya dadas dejan de contar.",
+				"leadLocum": "Diga qué debe cambiar: la consulta lo edita y propone una nueva versión. Las firmas ya dadas dejan de contar.",
+				"label": "Editar el contrato",
+				"body": "Vuelve a ser un borrador, y una firma ya dada deja de contar.",
+				"request": "Qué debe cambiar",
+				"requestHint": "Lo lee la consulta. Nunca datos de pacientes.",
+				"send": "Pedir este cambio",
+				"donePractice": "El contrato vuelve a ser un borrador: edítelo abajo.",
+				"doneLocum": "Su petición se ha enviado a la consulta."
+			},
+			"abandon": {
+				"label": "Abandonar este contrato",
+				"body": "Ya no se puede firmar. Puede preparar otro.",
+				"done": "El contrato está abandonado."
+			},
+			"amend": "Preparar una modificación",
+			"council": {
+				"heading": "Enviarlo al consejo del Colegio (Ordre)",
+				"who": {
+					"10": "Salvo urgencia, el médico sustituido comunica antes a su consejo departamental quién lo sustituye y cuándo. Después, el contrato se envía al consejo. Nunca lo enviamos por usted.",
+					"50": "Salvo urgencia, la matrona sustituida comunica antes a su consejo departamental quién la sustituye y cuándo. Después, el contrato se envía al consejo. Nunca lo enviamos por usted.",
+					"60": "Los dos enfermeros envían el contrato, cada uno al consejo departamental en el que está inscrito. Nunca lo enviamos por usted.",
+					"70": "El fisioterapeuta sustituido comunica antes a su consejo departamental quién lo sustituye y cuándo. Después, el contrato se envía al consejo. Nunca lo enviamos por usted."
+				},
+				"before": "Envíelo antes del primer día, el {date}.",
+				"deadline": "El límite legal es el {date}, un mes después de la firma (artículo L. 4113-9 del Code de la santé publique).",
+				"otherSent": "La otra parte indica que lo envió el {date}.",
+				"otherNotSent": "La otra parte no ha indicado que lo haya enviado.",
+				"mineSent": "Usted lo envió el {date}.",
+				"address": "Correo electrónico de su consejo",
+				"addressHint": "La encontrará en el sitio del consejo. No la guardamos.",
+				"mail": "Preparar el mensaje en mi correo",
+				"attach": "El mensaje no incluye el archivo: adjunte el PDF antes de enviarlo.",
+				"sentOn": "Enviado el",
+				"sentOnInvalid": "Indique el día del envío, hoy como muy tarde.",
+				"save": "Lo he enviado",
+				"saved": "Anotado: no se lo recordaremos más.",
+				"undo": "No lo he enviado",
+				"undone": "El envío ya no figura."
+			},
+			"keep": {
+				"heading": "Cuánto tiempo lo guardamos",
+				"deleted": "Esta sustitución se elimina después del {date}, con sus contratos, sus liquidaciones y sus notas de honorarios. Descargue los PDF antes, o pídanos que los guardemos.",
+				"keptByYou": "Nos ha pedido que guardemos esta sustitución después del {date}, con sus contratos, sus liquidaciones y sus notas de honorarios. Desmarque la casilla para que se eliminen.",
+				"keptByOther": "La otra parte nos ha pedido que guardemos esta sustitución después del {date}, con sus contratos, sus liquidaciones y sus notas de honorarios.",
+				"tick": "Guardarlos hasta que diga lo contrario",
+				"kept": "Se guardarán.",
+				"released": "Se eliminarán después de esa fecha, salvo que la otra parte los guarde."
+			},
+			"history": {
+				"heading": "Historial",
+				"line": "{date} · {party}: {event}",
+				"kind": {
+					"proposed": "propuso la versión {version}",
+					"completed": "añadió sus datos (versión {version})",
+					"change_requested": "pidió cambiar la versión {version}",
+					"signed": "firmó la versión {version}",
+					"signed_on_paper": "indicó que la versión {version} se firmó en papel",
+					"reopened": "indicó que la versión {version} no se firmó en papel",
+					"voided": "abandonó el contrato",
+					"sent_to_council": "indicó haberlo enviado al consejo"
+				}
+			},
+			"errors": {
+				"STALE_REVISION": "El contrato ha cambiado desde que lo abrió. Aquí está como es ahora: vuelva a leerlo.",
+				"TRANSITION_REFUSED": "Ya no es posible. La página muestra ahora el contrato como está.",
+				"ENGAGEMENT_CANCELLED": "La sustitución está anulada: no se puede firmar nada nuevo.",
+				"CONTRACT_INCOMPLETE": "Faltan datos en el contrato. Complételos primero.",
+				"CONTRACT_OUTDATED": "Nuestro texto ha cambiado desde que se propuso este contrato. La consulta debe proponerlo de nuevo.",
+				"NOT_THE_SIGNER": "Solo el profesional nombrado en el contrato puede firmarlo, desde su propia cuenta.",
+				"SIGNER_NAME": "El nombre escrito no es el del contrato.",
+				"PRACTICE_NOT_ELIGIBLE": "La página de la consulta debe estar verificada y en línea para preparar un contrato."
+			}
+		}
+	},
 	"Notifications": {
 		"metaTitle": "Notificaciones",
 		"title": "Notificaciones",
@@ -6566,6 +6887,30 @@
 			"calendar_sync_failed": {
 				"title": "Su calendario ya no responde",
 				"body": "No se ha podido leer desde hace un día. Los momentos ocupados ya conocidos siguen bloqueando las reservas."
+			},
+			"locum_contract_proposed": {
+				"title": "Contrato por leer y firmar",
+				"body": "Le espera un contrato para la sustitución que empieza el {date}."
+			},
+			"locum_contract_completed": {
+				"title": "Nueva versión por firmar",
+				"body": "El sustituto ha añadido sus datos al contrato de la sustitución que empieza el {date}."
+			},
+			"locum_contract_change": {
+				"title": "Cambio pedido en un contrato",
+				"body": "El sustituto pide cambiar el contrato de la sustitución que empieza el {date}."
+			},
+			"locum_contract_partly_signed": {
+				"title": "Falta su firma",
+				"body": "La otra parte ha firmado el contrato de la sustitución que empieza el {date}."
+			},
+			"locum_contract_signed": {
+				"title": "Contrato firmado",
+				"body": "Ambas partes han firmado el contrato de la sustitución que empieza el {date}. Envíelo a su consejo del Colegio (Ordre)."
+			},
+			"locum_contract_council": {
+				"title": "Contrato por enviar a su consejo",
+				"body": "No ha indicado que haya enviado el contrato de la sustitución que empieza el {date}."
 			},
 			"unknown": {
 				"title": "Nueva notificación",

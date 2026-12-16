@@ -1,5 +1,5 @@
 import "server-only";
-import { isUrgent, type LocumParty } from "@apercura/core/locum";
+import { isUrgent, type LocumParty, otherParty } from "@apercura/core/locum";
 import { locumProfiles } from "@apercura/db/schema";
 import { inArray, sql } from "drizzle-orm";
 import type { Permissions } from "~/server/auth/access";
@@ -17,6 +17,9 @@ export const engagementPath = (engagementId: string) =>
 	`/pro/remplacements/engagements/${engagementId}`;
 export const conversationPath = (conversationId: string) =>
 	`/pro/remplacements/messages/${conversationId}`;
+export const contractPath = (engagementId: string) => `${engagementPath(engagementId)}/contrat`;
+/** The reference printed on a contract. Not in ./contracts: the jobs read it, and need no PDF. */
+export const contractReference = (id: string) => `REM-${id.slice(0, 8).toUpperCase()}`;
 export const statementPath = (statementId: string) => `/pro/remplacements/releves/${statementId}`;
 
 /** Kinds about one mission or one replacement: all of them carry its first day. */
@@ -140,6 +143,37 @@ export async function tellOfStatement(
 			urgent: false,
 		},
 		kind === "locum_statement_sent" ? "engage" : "write",
+	);
+}
+
+/** Who in a practice a step of a contract calls: a change is made by whoever prepares the draft. */
+const CONTRACT_ACTIONS = {
+	locum_contract_proposed: "engage",
+	locum_contract_completed: "engage",
+	locum_contract_change: "write",
+	locum_contract_partly_signed: "engage",
+	locum_contract_signed: "write",
+	locum_contract_council: "engage",
+} as const satisfies Partial<Record<LocumNoticeKind, LocumAction>>;
+
+/** Tells one side (`to`) about a contract. The page is the replacement's: it holds them all. */
+export async function tellOfContract(
+	tx: Transaction,
+	engagement: EngagementSides,
+	to: LocumParty,
+	event: { kind: keyof typeof CONTRACT_ACTIONS; dedupeKey: string; nowMs: number },
+) {
+	await tellAcross(
+		tx,
+		engagement,
+		otherParty(to),
+		notice(
+			event.kind,
+			engagement,
+			{ path: contractPath(engagement.id), dedupeKey: `locum-contract:${event.dedupeKey}` },
+			event.nowMs,
+		),
+		CONTRACT_ACTIONS[event.kind],
 	);
 }
 

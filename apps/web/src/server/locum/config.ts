@@ -22,6 +22,8 @@ export const LOCUM_LIMITS = {
 	pageSize: 20,
 	/** Messages of a conversation before "show earlier ones". */
 	messagePageSize: 30,
+	/** How long before a signature the second factor may have been checked. */
+	signatureMfaMinutes: 15,
 } as const;
 
 /**
@@ -30,4 +32,13 @@ export const LOCUM_LIMITS = {
  */
 export function locumEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
 	return env.FEATURE_LOCUM === "true" || env.FEATURE_LOCUM === "1";
+}
+
+/**
+ * Whether the replacement contracts are offered (FEATURE_LOCUM_CONTRACTS, off by default, nothing
+ * without FEATURE_LOCUM). As above, the cleanup never asks.
+ */
+export function contractsEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
+	const own = env.FEATURE_LOCUM_CONTRACTS === "true" || env.FEATURE_LOCUM_CONTRACTS === "1";
+	return own && locumEnabled(env);
 }

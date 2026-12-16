@@ -8,6 +8,7 @@ import { LOCUM_RETENTION, retentionMonths } from "~/server/retention-config";
 import { todaySql } from "./clock";
 import { closeProposals } from "./closing";
 import { locumEnabled } from "./config";
+import { contractKept, endContracts, exportContracts, remindCouncils } from "./contract-lifecycle";
 import { alertLocums, matchLocums } from "./matching";
 import {
 	exportMessages,
@@ -88,7 +89,7 @@ async function cancelLiveEngagements(
  * sent are closed, and its confirmed engagements that are not over are cancelled. Neither side
  * keeps the other in mind any more, and what the practice wrote to locums is erased. The
  * organization's own deletion then removes the missions; past engagements keep the names they
- * copied until their retention, with their accepted statements.
+ * copied until their retention, with their concluded contracts and accepted statements.
  */
 export async function closeLocumPractice(
 	tx: Transaction,
@@ -121,6 +122,7 @@ export async function closeLocumPractice(
 		engagements: sql`e.organization_id = ${organizationId}`,
 		billedOrganizations: sql`(${organizationId})`,
 	});
+	await endContracts(tx, sql`e.organization_id = ${organizationId}`, "practice");
 	await leaveAsPractice(tx, organizationId);
 	if (missions.length === 0) return { missions: 0, engagements };
 	const ids = missions.map((mission) => mission.id);
@@ -161,7 +163,8 @@ export async function closeLocumPractice(
  * A person leaves, or loses their page to its rightful owner: their confirmed engagements that
  * are not over are cancelled, then their profile is erased with their applications, the days they
  * marked, the proposals they received, the messages they wrote, the favourites on both sides and
- * the billing details of the practices they own. The other side keeps the accepted statements.
+ * the billing details of the practices they own. The other side keeps the concluded contracts and
+ * the accepted statements.
  */
 export async function eraseLocumProfile(
 	tx: Transaction,
@@ -186,6 +189,7 @@ export async function eraseLocumProfile(
 		{ side: "locum", cause: input.cause },
 		input.nowMs,
 	);
+	await endContracts(tx, sql`e.profile_id = ${profile.id}::uuid`, "locum");
 	await leaveAsLocum(tx, profile.id);
 	await tx.delete(locumProfiles).where(eq(locumProfiles.id, profile.id));
 	return { engagements };
@@ -196,9 +200,11 @@ export async function eraseLocumProfile(
  * completed engagements), then deletes what is older than LOCUM_RETENTION_MONTHS after its last
  * day, and at once what no longer serves: the days gone by, the matches of missions that are not
  * open, the memory of alerts about missions that are over. The applications and the proposals go
- * with their mission, the days with their engagement. A conversation goes as long after its last
- * message. With the feature on, it then matches what
- * changed and tells the people concerned (matching.ts).
+ * with their mission; the days, the contracts, the statements and the fee notes with their
+ * engagement, all of it kept while a side asks for that (`contractKept`). A conversation goes as
+ * long after its last message. With the feature on, it then matches what changed and tells the
+ * people concerned (matching.ts), and reminds both sides to send a concluded contract to their
+ * council.
  */
 export async function runLocumJob(db: Database, nowMs: number) {
 	const expired = await db.transaction(async (tx) => {
@@ -250,7 +256,9 @@ export async function runLocumJob(db: Database, nowMs: number) {
 		)
 	`);
 	const limit = sql`(${at(nowMs)} - make_interval(months => ${retentionMonths(LOCUM_RETENTION)}))::date`;
-	const engagements = await db.execute(sql`delete from locum.engagements where ends_on < ${limit}`);
+	const engagements = await db.execute(sql`
+		delete from locum.engagements e where e.ends_on < ${limit} and not ${contractKept}
+	`);
 	const missions = await db.execute(sql`delete from locum.missions where ends_on < ${limit}`);
 	const conversations = await purgeConversations(db, limit);
 	return {
@@ -263,6 +271,7 @@ export async function runLocumJob(db: Database, nowMs: number) {
 		...(locumEnabled()
 			? { matched: await matchLocums(db, nowMs), alerted: await alertLocums(db, nowMs) }
 			: {}),
+		reminded: await remindCouncils(db, nowMs),
 	};
 }
 
@@ -366,5 +375,6 @@ export async function exportLocum(
 			favouriteLocums: kept?.count ?? 0,
 		},
 		...(await exportStatements(db, input)),
+		...(await exportContracts(db, input)),
 	};
 }

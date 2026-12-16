@@ -2,7 +2,8 @@
 
 A practice that needs a replacement publishes a mission; a practitioner who takes replacements
 applies, or is asked directly; once one side has accepted the other, both get an engagement with the
-agreed terms, then settle the fees with [statements](#statements). This page describes the model.
+agreed terms. They may sign a [contract](#contracts), then settle the fees with
+[statements](#statements). This page describes the model.
 What comes next is in the [roadmap](../ROADMAP.md#locum-marketplace).
 
 - **Off by default**: `FEATURE_LOCUM=true` turns it on ([configuration](./configuration.md)). Off,
@@ -27,16 +28,17 @@ A person can be on both sides, but cannot apply to a practice they belong to. Ap
 same profession and, for doctors, the same specialty: other specialties are listed with the reason
 one cannot apply. The matches, the search for locums and direct proposals follow the same rule.
 
-| Organization permission | What it allows                                                                                                        | Roles                          |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| `locum: read`           | missions, their applications, the locums that suit them, engagements, favourites                                      | owner, practitioner, assistant |
-| `locum: write`          | write, publish and withdraw missions, decline, keep favourites, prepare statements, message locums                    | owner, practitioner, assistant |
-| `locum: engage`         | accept an application, propose a mission to locums, cancel an engagement, send and answer statements, issue fee notes | owner, practitioner            |
+| Organization permission | What it allows                                                                                                                                    | Roles                          |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `locum: read`           | missions, their applications, the locums that suit them, engagements, favourites                                                                  | owner, practitioner, assistant |
+| `locum: write`          | write, publish and withdraw missions, decline, keep favourites, prepare contracts and statements, message locums                                  | owner, practitioner, assistant |
+| `locum: engage`         | accept an application, propose a mission to locums, cancel an engagement, send and answer statements, issue fee notes, propose or sign a contract | owner, practitioner            |
 
 ## Tables
 
 Schema `locum` (`packages/db/src/schema/locum.ts`, migrations `0062_locum`, `0065_locum_matching`,
-`0066_locum_statements` and `0067_locum_messages`). Only `apercura_app` has access to it.
+`0066_locum_statements`, `0067_locum_messages` and `0070_locum_contracts`). Only `apercura_app` has
+access to it.
 
 | Table                                     | Content                                                                                     |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -46,6 +48,8 @@ Schema `locum` (`packages/db/src/schema/locum.ts`, migrations `0062_locum`, `006
 | `applications`                            | a locum's answer, with a message; one live application per profile and mission              |
 | `engagements`                             | the agreement: terms, place and names of both parties, copied as printed that day           |
 | `engagement_days`                         | its days, with the half-days they take                                                      |
+| `contracts`                               | the contracts of an engagement: content, status, version, hashes and keys of the PDFs       |
+| `contract_events`                         | their trail: proposals, signatures, changes, sendings; append-only                          |
 | `statements`                              | what was collected over an engagement or one of its months, the terms, and who owes whom    |
 | `statement_days`                          | one amount of fees and one of travel allowances per worked day                              |
 | `billing_details`                         | an organization's name, address and SIREN on its fee notes, and the last number it used     |
@@ -73,10 +77,12 @@ practitioner always goes through.
 | Proposal    | `pending`, `accepted`, `declined`, `closed`            |
 | Engagement  | `confirmed`, `completed`, `cancelled`                  |
 | Statement   | `draft`, `sent`, `contested`, `accepted`, `superseded` |
+| Contract    | see [Contracts](#contracts)                            |
 
 Days are civil dates in the time zone of the place. `expired` (the first day of an open mission has
-passed), a proposal whose time is over and `completed` (the last day of an engagement has passed) are
-derived on every read; the `locum` job only writes them down. "Urgent" (starts within 48 hours) is computed and never stored.
+passed), a proposal whose time is over and `completed` (the last day of an engagement has passed)
+are derived on every read; the `locum` job only writes them down. "Urgent" (starts within 48 hours)
+is computed and never stored.
 
 ## Agreeing
 
@@ -172,15 +178,17 @@ With [notifications](./configuration.md) on, each event below writes one, in the
 (e-mail and devices by default; each account chooses). As for every topic, e-mails leave once an hour
 at most, urgent ones at once. Everything works without them.
 
-| To           | When                                                                              |
-| ------------ | --------------------------------------------------------------------------------- |
-| The locum    | new missions match: one digest an hour at most; an urgent mission at once         |
-| The locum    | an application is accepted or declined; a practice proposes a mission             |
-| The locum    | a mission they answered or were asked for is filled by someone else, or withdrawn |
-| The practice | an application arrives; a proposal is accepted or declined                        |
-| Either side  | the other side cancels the engagement                                             |
-| Either side  | the other side sends, accepts or contests a statement, or issues its fee note     |
-| Either side  | the other side writes: one alert per person and conversation, until they read it  |
+| To           | When                                                                                   |
+| ------------ | -------------------------------------------------------------------------------------- |
+| The locum    | new missions match: one digest an hour at most; an urgent mission at once              |
+| The locum    | an application is accepted or declined; a practice proposes a mission                  |
+| The locum    | a mission they answered or were asked for is filled by someone else, or withdrawn      |
+| The practice | an application arrives; a proposal is accepted or declined                             |
+| Either side  | the other side cancels the engagement                                                  |
+| Either side  | a [contract](#contracts) awaits them, is signed by both, or is to be sent to a council |
+| The practice | the locum completes the contract or asks for a change                                  |
+| Either side  | the other side sends, accepts or contests a statement, or issues its fee note          |
+| Either side  | the other side writes: one alert per person and conversation, until they read it       |
 
 They hold a first day or a count, never a name or a place: the page they open says the rest to
 whoever may read it. The one exception is a message, "New message from" the name on the sender's
@@ -192,6 +200,10 @@ disagreement. In a practice, a statement to answer is told to the members with `
 those with `write`. Opening the statement settles what the person was told of it. When its writer
 takes it back, or a side leaves before it is accepted, its alerts are deleted: they would lead to a
 page that no longer opens.
+
+About a [contract](#contracts), each step is told once. In a practice, a change asked for and a
+contract signed by both are told to the members with `write`, the rest to those with `engage`.
+Opening the page of the contracts settles what the person was told of them.
 
 ## Who sees what
 
@@ -209,8 +221,51 @@ Distances are measured from the locum's base town, or from a chosen town, to the
 place, else to the centre of its town. A mission with no position at all is listed last, without a
 distance.
 
-Limits: 10 missions published or reopened and 20 direct proposals a day per practice, 30 applications
-a day per person, 200 favourites, 60 messages an hour and 5 reports a day per person (`apps/web/src/server/locum/config.ts`).
+Limits: 10 missions published or reopened and 20 direct proposals a day per practice, 30
+applications a day per person, 200 favourites, 60 messages an hour and 5 reports a day per person
+(`apps/web/src/server/locum/config.ts`).
+
+## Contracts
+
+`FEATURE_LOCUM_CONTRACTS=true` adds a written contract to an engagement
+(`/pro/remplacements/engagements/{id}/contrat`) and a public generator (`/remplacement/contrat`).
+Nothing without `FEATURE_LOCUM`. Signing needs the S3 storage and the encryption keys. Either side may
+also do without: a contract is never required here to write a statement.
+
+**The text** is ours and always in French: French law applies and French councils read it. It lives in
+`packages/core/src/locum/contract`, one template version per profession (`medecin-2026-12`), with the
+articles it cites. No council of the Ordre approved it, and the interface says so. Dentists have none:
+article R. 4127-275 makes their Ordre's own model compulsory, so the page links to it. Changing a
+sentence needs a new template version: a contract proposed with the former one must then be proposed
+again before anyone signs it, and a signed one never changes.
+
+| Status            | Next                                                                               |
+| ----------------- | ---------------------------------------------------------------------------------- |
+| `draft`           | the practice proposes it (a PDF, its SHA-256, a version) or gives it up (`void`)   |
+| `proposed`        | a signature, a change asked (back to `draft`), "signed on paper", given up         |
+| `partly_signed`   | the same; a change or new details void the signature already given                 |
+| `signed`          | final: a trigger refuses any change. An amendment is another contract linked to it |
+| `signed_on_paper` | final too, unless one side says it was not signed                                  |
+
+- **The parties, days and place** are copied from the engagement and never typed. Each side types its
+  own address and council; the locum's make a new version. One contract at a time is open.
+- **Reading** goes through `/api/pro/locum/contracts/{id}`, for the two sides only. The PDFs are in
+  S3, encrypted under the platform key, and have no public address.
+- **Signing** is a simple electronic signature (eIDAS, article 25), not a qualified one, and either
+  side may sign on paper instead. It takes the verified claim of the page named in the contract, a
+  second factor checked in the last 15 minutes, the name as printed, and the hash of the document
+  read. The server makes the PDF again and compares the hash. `locum.contract_events` keeps the
+  person, the server's time, the hash, the template version and the name; the app cannot change or
+  delete a row. No IP address or browser is recorded. The last page of the signed PDF prints all of
+  it.
+- **The council of the Ordre**: each side prepares a message in its own mailbox and says when it
+  sent the contract. Apercura sends nothing to a council and does not keep its address. The page
+  asks for it before the first day and shows the legal limit, one month after signing (L. 4113-9).
+  Until a side says it is done, `jobs:tick locum` notifies it twice: three days after signing, or
+  two days before the start when that is sooner, then three weeks after signing.
+- **Cancelled engagement**: its contract stays readable, marked as ended; nothing new can be signed.
+- **Public generator**: the form is posted once to `/api/locum/contract` with a proof of work and 10
+  contracts an hour per client. The PDF comes back in the answer; nothing is stored or logged.
 
 ## Statements
 
@@ -226,8 +281,9 @@ which uses the same fee split as the public calculator (`packages/core/src/retro
   day outside the engagement, and a day to come is refused too. The only free text is one accounting
   note of 300 characters.
 - **The terms** (share of the fees, share of the travel allowances, guaranteed daily minimum) come
-  from the engagement and may be adjusted: the other side then reads both. The minimum tops up each
-  worked day below it. The split is rounded once, on the total of the period.
+  from the latest concluded [contract](#contracts), else from the engagement, which says nothing of
+  the travel allowances. They may be adjusted: the other side then reads both. The minimum tops up
+  each worked day below it. The split is rounded once, on the total of the period.
 - **The period** is the whole engagement or one calendar month of it, and a statement is sent from
   its last day on. Exclusion constraints allow one statement being written and one accepted
   over the same days.
@@ -273,28 +329,35 @@ official texts, not legal advice. Add a rule only with its verified source.
 
 - **Account deleted**, or page given back to its rightful owner after a contested claim: the
   person's engagements that are not over are cancelled, and their profile erased with their
-  applications, marked days, matches, proposals and favourites, and their place in the practices' lists.
+  applications, marked days, matches, proposals and favourites, and their place in the practices'
+  lists.
 - **Practice closed**: its missions are withdrawn, the applications and proposals closed, its
-  engagements that are not over cancelled, and the favourites on both sides deleted. A transferred practice keeps its missions; they are not offered again until
-  its page has an owner with a verified claim.
-- **Statements** follow the engagement. When a side leaves, the statements not yet accepted and its
-  billing details are erased; accepted ones and fee notes stay for the other side.
+  engagements that are not over cancelled, and the favourites on both sides deleted. A transferred
+  practice keeps its missions; they are not offered again until its page has an owner with a
+  verified claim.
+- **Contracts** follow the engagement, files included. When a side leaves, one that is not concluded
+  yet is erased; a concluded one stays for the other side.
+- **Statements** follow the engagement too. When a side leaves, the statements not yet accepted and
+  its billing details are erased; accepted ones and fee notes stay for the other side.
 - **Their messages** go with them, on either side: the text and the author's name are erased, with
   the alerts that named them. The other side keeps reading what it wrote itself, and nobody can write
   any more. Once both sides are gone, the conversation is deleted. When a member deletes their account
   and the practice goes on, only that member's messages are erased and the conversation stays open.
 - **Conversations** are deleted `LOCUM_RETENTION_MONTHS` after their last message.
 - **Past engagements** keep the names they copied until `LOCUM_RETENTION_MONTHS` (24 by default)
-  after their last day. `jobs:tick locum` then deletes them, with their statements and fee notes and
-  the missions, applications and proposals of the same age. Accounting records must be kept for
-  longer than that: the pages tell both sides to download theirs. Days gone by and the matches of a
-  mission that is no longer open are deleted at once.
+  after their last day. `jobs:tick locum` then deletes them, with their contracts, statements and
+  fee notes, and the missions, applications and proposals of the same age. Accounting records must
+  be kept for longer than that: the pages tell both sides to download theirs. Days gone by and the
+  matches of a mission that is no longer open are deleted at once.
+- **Kept longer**: once a contract is concluded, either side may ask on its page to keep the
+  engagement past that date. All of it stays, for both sides: days, contracts, statements and fee
+  notes. It ends when neither side asks any more, or when the one that asked leaves.
 - The **account export** holds both sides: profile, marked days, matches, applications, proposals,
-  favourites, engagements, statements, fee notes and billing details, and the missions of the
-  practices the person owns. The people who applied to those, were asked or are in a practice's list
-  are only counted. So are the messages received: it holds the text of those the person wrote.
+  favourites, engagements, contracts, statements, fee notes and billing details, and the missions of
+  the practices the person owns. The people who applied to those, were asked or are in a practice's
+  list are only counted. So are the messages received: it holds the text of those the person wrote.
 
 ## Not there yet
 
-Licences of students allowed to replace, contracts and countries other than France are in the
+Licences of students allowed to replace and countries other than France are in the
 [roadmap](../ROADMAP.md#locum-marketplace).

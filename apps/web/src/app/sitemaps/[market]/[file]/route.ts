@@ -2,10 +2,12 @@ import { connection } from "next/server";
 import { FRANCE_SEGMENT } from "~/i18n/locales";
 import { editorialPaths } from "~/lib/editorial/catalog";
 import { guidePaths } from "~/lib/guides/catalog";
+import { CONTRACT_GENERATOR_PATH } from "~/lib/locum-contract-path";
 import { sitemapAlternates } from "~/lib/seo";
 import { siteOrigin } from "~/lib/site-url";
 import { MARKET_STATIC_PATHS, marketPagePath, urlSetXml, xmlResponse } from "~/lib/sitemap-xml";
 import { hasDatabaseUrl } from "~/server/db";
+import { contractsEnabled } from "~/server/locum/config";
 import {
 	getSitemapEntries,
 	SITEMAP_KINDS,
@@ -38,6 +40,10 @@ export async function GET(
 	if (kind === "pages" && chunk === 0) {
 		// The static pages (the home and the institutional pages with the hreflang set of their
 		// head), then the guides with the date of their last change.
+		const paths = [
+			...MARKET_STATIC_PATHS[segment],
+			...(segment === FRANCE_SEGMENT && contractsEnabled() ? [CONTRACT_GENERATOR_PATH] : []),
+		];
 		const articles = new Map<string, string>();
 		for (const entry of [
 			...(segment === FRANCE_SEGMENT ? guidePaths() : []),
@@ -48,7 +54,7 @@ export async function GET(
 		}
 		return xmlResponse(
 			urlSetXml([
-				...MARKET_STATIC_PATHS[segment].map((path) => ({
+				...paths.map((path) => ({
 					loc: `${origin}${marketPagePath(segment, path)}`,
 					alternates: sitemapAlternates(path),
 				})),

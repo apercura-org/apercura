@@ -15,6 +15,8 @@
  *   it.
  * - What both sides agreed on stays as it is: triggers refuse any change to an accepted statement
  *   and to its days, and the app's role can neither update nor delete a fee note.
+ * - Contracts are the exception to "rewrites nothing": they belong to their engagement and go with
+ *   it, but nothing edits a signed one.
  */
 import { sql } from "drizzle-orm";
 import {
@@ -27,6 +29,7 @@ import {
 	foreignKey,
 	index,
 	integer,
+	jsonb,
 	numeric,
 	primaryKey,
 	smallint,
@@ -541,7 +544,10 @@ export const locumStatements = locum.table(
 		endsOn: date().notNull(),
 		/** `locum` or `practice`, as the engagement said when the statement was started. */
 		collectedBy: text().notNull(),
-		/** The terms, from the engagement; the writer may adjust them and the other side reads both. */
+		/**
+		 * The terms, from the concluded contract, else from the engagement; the writer may adjust them
+		 * and the other side reads both.
+		 */
 		locumShareBps: integer(),
 		travelShareBps: integer(),
 		dailyMinimumCents: integer(),
@@ -752,5 +758,134 @@ export const locumConversationReads = locum.table(
 			columns: [table.conversationId, table.userId],
 		}),
 		index("conversation_reads_user_idx").on(table.userId),
+	],
+);
+
+/**
+ * A replacement contract, or an amendment of one (`FEATURE_LOCUM_CONTRACTS`). `signed` is final:
+ * the trigger `contracts_keep_signed` (migration 0070) lets only the follow-up columns change, and
+ * `contracts_release_documents` queues the files a row no longer names for deletion.
+ */
+export const locumContracts = locum.table(
+	"contracts",
+	{
+		id: uuid().primaryKey().defaultRandom(),
+		engagementId: uuid()
+			.notNull()
+			.references(() => locumEngagements.id, { onDelete: "cascade" }),
+		/** The concluded contract this one amends. */
+		amendsId: uuid().references((): AnyPgColumn => locumContracts.id, { onDelete: "cascade" }),
+		/** Page of the replaced practitioner: only the holder of its verified claim signs for it. */
+		replacedPractitionerId: integer().references(() => practitioners.id, { onDelete: "set null" }),
+		/** `draft`, `proposed`, `partly_signed`, `signed`, `signed_on_paper` or `void`. */
+		status: text().notNull().default("draft"),
+		/** 0 until the first proposal, then one more for each document to sign. */
+		version: integer().notNull().default(0),
+		/** What the parties agreed on (`ContractContent` of @apercura/core). Never patient data. */
+		content: jsonb().notNull(),
+		/** Wording of the proposed document, and the date written in it. */
+		templateVersion: text(),
+		proposedAt: timestamp({ withTimezone: true }),
+		/** The document to sign, encrypted in the object storage, and the SHA-256 of its bytes. */
+		documentKey: text(),
+		documentSha256: text(),
+		/** The same document with its signature page. */
+		signedKey: text(),
+		signedSha256: text(),
+		/** When both sides had signed, on screen or (as declared) on paper. */
+		concludedAt: timestamp({ withTimezone: true }),
+		/** What a side asked to change, until the next proposal. Never patient data. */
+		changeRequest: text(),
+		changeRequestedBy: text(),
+		/** Day each side says it sent the contract to its council: ends its reminders. */
+		practiceSentOn: date(),
+		locumSentOn: date(),
+		/** Rounds of reminders already sent about it, two at most. */
+		councilReminders: smallint().notNull().default(0),
+		/** A side that asks for it keeps the contract past LOCUM_RETENTION_MONTHS. */
+		practiceKeeps: boolean().notNull().default(false),
+		locumKeeps: boolean().notNull().default(false),
+		createdAt: createdAt(),
+		updatedAt: updatedAt(),
+	},
+	(table) => [
+		uniqueIndex("contracts_one_open_uq")
+			.on(table.engagementId)
+			.where(sql`${table.status} in ('draft', 'proposed', 'partly_signed')`),
+		uniqueIndex("contracts_one_original_uq")
+			.on(table.engagementId)
+			.where(sql`${table.amendsId} is null and ${table.status} <> 'void'`),
+		index("contracts_engagement_idx").on(table.engagementId),
+		index("contracts_amends_idx").on(table.amendsId),
+		index("contracts_replaced_practitioner_idx").on(table.replacedPractitionerId),
+		check(
+			"contracts_status_check",
+			sql`${table.status} in ('draft', 'proposed', 'partly_signed', 'signed', 'signed_on_paper', 'void')`,
+		),
+		check(
+			"contracts_document_check",
+			sql`${table.status} in ('draft', 'void') or num_nulls(${table.documentKey}, ${table.documentSha256}, ${table.templateVersion}, ${table.proposedAt}) = 0`,
+		),
+		check(
+			"contracts_signed_check",
+			sql`${table.status} <> 'signed' or num_nulls(${table.signedKey}, ${table.signedSha256}) = 0`,
+		),
+		check(
+			"contracts_concluded_check",
+			sql`(${table.status} in ('signed', 'signed_on_paper')) = (${table.concludedAt} is not null)`,
+		),
+		check("contracts_council_reminders_check", sql`${table.councilReminders} between 0 and 2`),
+		check("contracts_change_request_check", sql`char_length(${table.changeRequest}) <= 1000`),
+		check(
+			"contracts_change_requested_by_check",
+			sql`${table.changeRequestedBy} in ('practice', 'locum')`,
+		),
+	],
+);
+
+/**
+ * What happened to a contract, in order: the audit trail of its signatures. Append-only: the app
+ * may read and add rows, never change or delete one (they go with their contract).
+ */
+export const locumContractEvents = locum.table(
+	"contract_events",
+	{
+		id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+		contractId: uuid()
+			.notNull()
+			.references(() => locumContracts.id, { onDelete: "cascade" }),
+		version: integer().notNull(),
+		/**
+		 * `proposed`, `completed`, `change_requested`, `signed`, `signed_on_paper`, `reopened`,
+		 * `voided` or `sent_to_council`.
+		 */
+		kind: text().notNull(),
+		/** `practice` or `locum`. */
+		side: text().notNull(),
+		userId: text().references(() => user.id, { onDelete: "set null" }),
+		at: timestamp({ withTimezone: true }).notNull(),
+		/** For `proposed`, `completed` and `signed`: the exact document, and the wording it uses. */
+		documentSha256: text(),
+		templateVersion: text(),
+		/** For `signed`: the name as typed, and when the person's second factor was last checked. */
+		signerName: text(),
+		mfaVerifiedAt: timestamp({ withTimezone: true }),
+	},
+	(table) => [
+		index("contract_events_contract_idx").on(table.contractId, table.id),
+		index("contract_events_user_idx").on(table.userId),
+		/** One signature per side and version, whatever the app does. */
+		uniqueIndex("contract_events_one_signature_uq")
+			.on(table.contractId, table.version, table.side)
+			.where(sql`${table.kind} = 'signed'`),
+		check(
+			"contract_events_kind_check",
+			sql`${table.kind} in ('proposed', 'completed', 'change_requested', 'signed', 'signed_on_paper', 'reopened', 'voided', 'sent_to_council')`,
+		),
+		check("contract_events_side_check", sql`${table.side} in ('practice', 'locum')`),
+		check(
+			"contract_events_signed_check",
+			sql`${table.kind} <> 'signed' or num_nulls(${table.documentSha256}, ${table.templateVersion}, ${table.signerName}, ${table.mfaVerifiedAt}) = 0`,
+		),
 	],
 );

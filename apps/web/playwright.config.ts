@@ -69,6 +69,7 @@ const PROD_ENV = {
 	// Replacements between practitioners (locum.spec.ts, which also starts a server of its
 	// own with the feature off).
 	FEATURE_LOCUM: "true",
+	FEATURE_LOCUM_CONTRACTS: "true",
 	...PSC,
 	...E2E_BOOKING_ENV,
 };
