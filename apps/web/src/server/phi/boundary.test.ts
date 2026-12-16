@@ -110,6 +110,7 @@ describe("patient data decryption boundary", () => {
 				opens &&
 				![
 					"apps/web/src/server/claims/service.ts",
+					"apps/web/src/server/claims/letters/code.ts",
 					"apps/web/src/server/gdpr/service.ts",
 					"apps/web/src/server/contact-requests/service.ts",
 					"apps/web/src/server/locum/message-text.ts",

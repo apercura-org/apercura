@@ -1,5 +1,5 @@
 import "server-only";
-import { claimPolicyOfPage, registryPhones } from "@apercura/core";
+import { registryPhones } from "@apercura/core";
 import {
 	FR_FINESS_SCHEME,
 	FR_STRUCTURE_PROFESSIONS,
@@ -12,6 +12,7 @@ import type { Accessibility } from "~/lib/owner-content";
 import type { StructureData } from "~/lib/structure-schema";
 import { recordAudit } from "../audit";
 import { closeOrganization, finalizeClosures } from "../booking/closure";
+import { claimLettersEnabled } from "../claims/letters/config";
 import { ClaimError, claimSubject, openClaim } from "../claims/service";
 import type { Transaction } from "../db-executor";
 import { notify } from "../notifications/notify";
@@ -50,18 +51,24 @@ async function findStructure(db: Database | Transaction, finess: string) {
 	return row ?? null;
 }
 
-/** Whether an administrator has a number of the register to call: no claim stands without one. */
-async function hasRegistryPhone(
+/**
+ * What the register gives to prove a claim with: a number an administrator calls, an address a code
+ * can be posted to (FEATURE_CLAIM_BY_POST). Its policy needs one of them, besides the document.
+ */
+async function registryContacts(
 	db: Database | Transaction,
 	page: NonNullable<Awaited<ReturnType<typeof findStructure>>>,
 ) {
-	return registryPhones((await claimSubject(db, page)).subject).length > 0;
+	const { subject } = await claimSubject(db, page);
+	const post = claimLettersEnabled() && subject.hasPostalAddress === true;
+	return { post, reachable: post || registryPhones(subject).length > 0 };
 }
 
 /** What the claim's first page says about a structure. */
 export async function structurePreview(db: Database, finess: string) {
 	const page = await findStructure(db, finess);
 	if (!page) throw new ClaimError("NOT_FOUND");
+	const contacts = await registryContacts(db, page);
 	return {
 		id: page.id,
 		slug: page.slug,
@@ -69,22 +76,20 @@ export async function structurePreview(db: Database, finess: string) {
 		finess: page.nationalId,
 		listingSlug: page.listingSlug,
 		claimStatus: page.claimStatus,
-		claimable: await hasRegistryPhone(db, page),
+		claimable: contacts.reachable,
+		/** A code can be posted to it, in place of the call. */
+		byPost: contacts.post,
 	};
 }
 
 /**
- * Opens (or returns) the caller's claim on a structure. Refused at once when the register has no
- * phone to call: its policy needs that call, so the claim could never be approved.
+ * Opens (or returns) the caller's claim on a structure. Refused at once when the register has
+ * neither a phone to call nor an address to write to: the claim could never be approved.
  */
 export async function startStructureClaim(db: Database, userId: string, finess: string) {
 	return openClaim(db, userId, async (tx) => {
 		const page = await findStructure(tx, finess);
-		if (
-			page &&
-			claimPolicyOfPage(page).reviewRequires.includes("phone_callback") &&
-			!(await hasRegistryPhone(tx, page))
-		) {
+		if (page && !(await registryContacts(tx, page)).reachable) {
 			throw new ClaimError("METHOD_UNAVAILABLE");
 		}
 		return page;

@@ -220,6 +220,9 @@ const ONE_MARKET: Readonly<Record<string, MarketCountry>> = {
 	// Only France has students' licences to check.
 	"Admin.licences.": "FR",
 	"emails.adminLicences.": "FR",
+	// Nor letters to post.
+	"ClaimLetter.": "FR",
+	"emails.adminLetters.": "FR",
 	"Agenda.week.waitlist.": "FR",
 	"LocumContract.": "FR",
 	"Openings.": "FR",

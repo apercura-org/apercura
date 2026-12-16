@@ -195,6 +195,13 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"auth.security.data.structureEffect": ["FR"],
 	"Claim.documents.kind.structure_mandate": ["FR"],
 	"Claim.structure": ["FR"],
+	// A code sent by post to the register's address: France's claim policy only.
+	ClaimLetter: ["FR"],
+	"Claim.methods.letter": ["FR"],
+	"emails.claimLetterSent": ["FR"],
+	"emails.claimLetterReminder": ["FR"],
+	"emails.claimLetterReturned": ["FR"],
+	"emails.claimLetterCancelled": ["FR"],
 	"Establishment.structure": ["FR"],
 	"PractitionerPage.structures": ["FR"],
 	Structures: ["FR"],
@@ -326,6 +333,8 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	ProApi: ["FR"],
 	"ProApi.admin": [],
 	"emails.adminLicences": [],
+	"auth.app.nav.adminLetters": [],
+	"emails.adminLetters": [],
 	"Claim.identifiers": [],
 };
 

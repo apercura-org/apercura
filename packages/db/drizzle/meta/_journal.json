@@ -582,6 +582,13 @@
       "when": 1798062270000,
       "tag": "0082_territories",
       "breakpoints": true
+    },
+    {
+      "idx": 83,
+      "version": "7",
+      "when": 1798062330000,
+      "tag": "0083_claim_by_post",
+      "breakpoints": true
     }
   ]
 }

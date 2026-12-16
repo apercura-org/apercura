@@ -10,6 +10,7 @@ import { PRO_ROUTES } from "~/lib/pro-routes";
 import { getServerSession } from "~/server/auth/session";
 import { BILLING_COUNTRY, billingOffered } from "~/server/billing/config";
 import { patientMessagesOffered } from "~/server/booking/config";
+import { claimLettersEnabled } from "~/server/claims/letters/config";
 import { getDb } from "~/server/db";
 import { locumEnabled } from "~/server/locum/config";
 import { hasLicence } from "~/server/locum/licences";
@@ -130,6 +131,9 @@ export async function ProShell({
 	const admin: ProNavItem[] = context?.isPlatformAdmin
 		? [
 				{ href: PRO_ROUTES.adminClaims, label: t("app.nav.adminClaims") },
+				...(claimLettersEnabled()
+					? [{ href: PRO_ROUTES.adminLetters, label: t("app.nav.adminLetters") }]
+					: []),
 				...(locumEnabled()
 					? [{ href: PRO_ROUTES.adminLicences, label: t("app.nav.adminLicences") }]
 					: []),

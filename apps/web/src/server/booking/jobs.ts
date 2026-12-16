@@ -8,6 +8,7 @@ import { writeAudit } from "~/server/phi";
 import { purgeExpiredRateLimits } from "~/server/rate-limit";
 import { sendAdminAlerts } from "../admin-alerts";
 import { runBillingJob } from "../billing/job";
+import { runClaimLetters } from "../claims/letters/job";
 import { purgeClaimDocuments } from "../claims/service";
 import { runQueuedLandingRefresh } from "../gdpr/minimise";
 import { runLocumJob } from "../locum/lifecycle";
@@ -439,6 +440,14 @@ export function requestsJob(db: Database, nowMs: number) {
 	return withAdvisoryLock(db, "jobs:requests", () => purgeClosedRequests(db, nowMs));
 }
 
+/**
+ * Letters that prove a claim: codes past their 30 days end and old rows are deleted, whatever
+ * FEATURE_CLAIM_BY_POST says; with the feature on, claimants are reminded before that.
+ */
+export function claimLettersJob(db: Database, nowMs: number) {
+	return withAdvisoryLock(db, "jobs:claim-letters", () => runClaimLetters(db, nowMs));
+}
+
 /** Daily page-view counters older than their retention (13 months) are deleted. */
 export function pageViewsJob(db: Database, nowMs: number) {
 	return withAdvisoryLock(db, "jobs:page-views", () => purgePageViews(db, nowMs));
@@ -574,6 +583,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 	);
 	const purged = await withAdvisoryLock(db, "jobs:purge", () => purge(db, now()));
 	const claimDocuments = await purgeClaimDocumentsJob(db, now(), options.storage);
+	const claimLetters = await claimLettersJob(db, now());
 	const landingCounts = await landingCountsJob(db);
 	const requests = await requestsJob(db, now());
 	const pageViews = await pageViewsJob(db, now());
@@ -601,6 +611,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 		nextFree,
 		purged,
 		claimDocuments,
+		claimLetters,
 		landingCounts,
 		requests,
 		pageViews,

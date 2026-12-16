@@ -3722,6 +3722,7 @@
 				"structures": "Centros",
 				"adminLicences": "Licencias de estudiante",
 				"adminFigures": "Cifras",
+				"adminLetters": "Cartas",
 				"adminApi": "Acceso a la API",
 				"adminOptouts": "Oposiciones comerciales",
 				"messages": "Mensajes"
@@ -4000,6 +4001,55 @@
 			],
 			"action": "Abrir las licencias"
 		},
+		"claimLetterSent": {
+			"subject": "Su carta está en camino",
+			"title": "Su carta está en camino",
+			"body": [
+				"Hola, {name}:",
+				"La carta con el código para la página de {page} se ha enviado a la dirección que figura en el registro nacional.",
+				"Cuando llegue, abra su reclamación e introduzca el código. Es válido hasta el {until}."
+			],
+			"action": "Abrir mi reclamación"
+		},
+		"claimLetterReminder": {
+			"subject": "El código de su carta caduca el {until}",
+			"title": "El código de su carta caduca el {until}",
+			"body": [
+				"Hola, {name}:",
+				"El código enviado por correo para la página de {page} aún no se ha utilizado. Es válido hasta el {until}.",
+				"Si la carta no ha llegado, podrá pedir otra cuando el código haya caducado, o utilizar otra prueba."
+			],
+			"action": "Abrir mi reclamación"
+		},
+		"claimLetterReturned": {
+			"subject": "Su carta ha sido devuelta",
+			"title": "Su carta ha sido devuelta",
+			"body": [
+				"Hola, {name}:",
+				"El correo ha devuelto la carta enviada para la página de {page}: su código ya no es válido.",
+				"Compruebe la dirección en el registro nacional o utilice otra prueba."
+			],
+			"action": "Abrir mi reclamación"
+		},
+		"claimLetterCancelled": {
+			"subject": "Su carta se ha anulado",
+			"title": "Su carta se ha anulado",
+			"body": [
+				"Hola, {name}:",
+				"La carta pedida para reclamar la página de {page} se ha anulado: su código no funciona. La página de su reclamación indica el motivo.",
+				"La reclamación sigue abierta: puede utilizar otra prueba."
+			],
+			"action": "Abrir mi reclamación"
+		},
+		"adminLetters": {
+			"subject": "{count, plural, one {# carta por enviar} many {# cartas por enviar} other {# cartas por enviar}}",
+			"title": "{count, plural, one {Una carta por imprimir y enviar} many {# cartas por imprimir y enviar} other {# cartas por imprimir y enviar}}",
+			"body": [
+				"{count, plural, one {Se ha pedido una carta} many {Se han pedido # cartas} other {Se han pedido # cartas}} desde el último aviso.",
+				"El archivo para imprimir está en el espacio profesional, tras su segundo factor."
+			],
+			"action": "Abrir las cartas"
+		},
 		"billingCapReached": {
 			"subject": "Ha alcanzado su límite de gasto",
 			"title": "Ha alcanzado su límite de gasto",
@@ -4137,6 +4187,11 @@
 				"codeLabel": "Código para leer en voz alta",
 				"codeHint": "Manténgalo en pantalla o anótelo: por su seguridad, solo lo mostramos ahora.",
 				"done": "La verificación por llamada ha confirmado la reclamación."
+			},
+			"letter": {
+				"title": "Un código enviado por correo postal",
+				"short": "Carta",
+				"summary": "Escribimos a la dirección de la consulta que figura en el registro nacional, con un código que se introduce en su espacio. Cuente con unos días de reparto; la reserva se abre 7 días después de validar el código."
 			}
 		},
 		"check": {
@@ -4289,11 +4344,14 @@
 			"invalidFiness": "Este número FINESS no es válido: tiene 9 caracteres.",
 			"howHeading": "Cómo comprobamos que usted es responsable",
 			"documentSummary": "Un documento que le designe como responsable, o el mandato de esa persona, y después una llamada al número del centro en el registro. Se examina en 48 horas, en días laborables.",
+			"letterSummary": "En lugar de la llamada, un código enviado por correo postal a la dirección del centro en el registro, que se introduce en su espacio. El documento sigue siendo necesario, y un administrador decide.",
 			"workspaceLead": "Demuestre que es responsable de este centro con un documento y una llamada.",
+			"workspaceLeadByPost": "Demuestre que es responsable de este centro con un documento, y una llamada o un código enviado por correo postal.",
 			"documentLead": "Envíe un documento que le designe como responsable del centro (sus estatutos, por ejemplo) o un mandato firmado por esa persona. Se cifra antes de guardarse y se elimina 30 días después de la decisión.",
 			"phoneLead": "Durante el examen, alguien de nuestro equipo llama al centro al {phone}, el número del registro (nunca un número que usted nos dé). Quien responda lee el código que se muestra aquí.",
 			"phoneHint": "Muéstrelo cuando esté en el centro, o déselo a quien responda al teléfono. Pedir uno nuevo anula el anterior.",
 			"reviewLead": "Un administrador comprueba su documento y llama al centro. Recibirá la respuesta por correo en 48 horas, en días laborables.",
+			"reviewLeadByPost": "El código de la carta sustituye a la llamada: un administrador comprueba su documento y decide. Recibirá la respuesta por correo electrónico en 48 horas, en días laborables.",
 			"reviewBody": "Tenga a mano su código: llamamos al centro al número del registro.",
 			"contestReview": "Esta página ya tiene un titular verificado: un administrador decide, con su documento y la llamada al centro.",
 			"continue": "Abrir el centro"
@@ -4823,6 +4881,7 @@
 			"approve": "Aprobar la reclamación",
 			"reject": "Rechazar la reclamación",
 			"notApprovable": "La aprobación requiere Pro Santé Connect, el correo electrónico del registro, o bien un documento y una verificación telefónica satisfactoria (Pro Santé Connect en caso de impugnación frente a un titular verificado con él).",
+			"notApprovableStructure": "La aprobación requiere un documento, y una verificación telefónica satisfactoria o el código de una carta.",
 			"reasonRequired": "Motivo (enviado al reclamante)",
 			"reasonOptional": "Nota (opcional)",
 			"reasonHint": "Indique con sencillez qué falta o qué es incorrecto.",
@@ -19418,6 +19477,89 @@
 			"body": "Se responde y se publica desde una página verificada de una de estas cinco profesiones. Es gratis, y el correo electrónico de la consulta solo se da una vez aceptado el contacto.",
 			"claim": "Encontrar y reclamar su página",
 			"open": "Su página ya está verificada: abrir los anuncios"
+		}
+	},
+	"ClaimLetter": {
+		"claimant": {
+			"metaTitle": "Código recibido por correo · Apercura",
+			"title": "Un código enviado por correo postal",
+			"lead": "Enviamos una carta a la dirección que el registro nacional indica para esta página. El código que contiene confirma la reclamación.",
+			"structureLead": "Enviamos una carta a la dirección que el registro nacional indica para este centro. El código que contiene sustituye a la llamada; su documento sigue siendo necesario, y un administrador decide.",
+			"done": "El código de la carta confirmó la reclamación.",
+			"structureDone": "El código es correcto: no hace falta ninguna llamada. Añada su documento si aún no lo ha hecho y envíe la reclamación para su examen.",
+			"addressLabel": "Dirección de la carta",
+			"addressHint": "Esta dirección procede del registro nacional y no se puede cambiar aquí. Si no está actualizada, pida primero que se corrija el registro o utilice otra prueba.",
+			"request": "Pedir la carta",
+			"requestAgain": "Pedir una nueva carta",
+			"requestHint": "Una persona imprime y envía la carta. En ella figura su nombre, para que quien la abra sepa quién la ha pedido.",
+			"giveUp": "Renunciar a esta carta",
+			"pending": "Espere, por favor",
+			"state": {
+				"requested": "Carta pedida el {date}. Se imprimirá y se enviará.",
+				"sent": "Carta enviada el {sent}. Su código es válido hasta el {until}.",
+				"returned": "Correos devolvió la carta: no se pudo localizar a nadie en esta dirección.",
+				"expired": "El código de la última carta ha caducado.",
+				"failed": "Demasiados códigos erróneos: la última carta ya no es válida.",
+				"cancelled": {
+					"claimant": "Usted renunció a la última carta.",
+					"admin": "No hemos podido enviar esta carta.",
+					"address_changed": "La dirección ha cambiado en el registro desde que se pidió la carta: su código ya no es válido.",
+					"claim_closed": "La última carta se anuló junto con su reclamación."
+				}
+			},
+			"code": {
+				"label": "Código de la carta",
+				"hint": "8 caracteres, con o sin el guion. {count, plural, one {Queda # intento} many {Quedan # intentos} other {Quedan # intentos}}.",
+				"submit": "Validar el código"
+			},
+			"errors": {
+				"generic": "Se ha producido un error. Inténtelo de nuevo en un momento.",
+				"MALFORMED": "El código tiene 8 caracteres, letras y cifras. Compruébelo en la carta.",
+				"INVALID_CODE": "No es el código de la carta. Compruebe cada carácter.",
+				"LETTER_PENDING": "Ya hay una carta en curso para esta página.",
+				"LETTER_LIMIT": "Se han enviado demasiadas cartas en los últimos doce meses. Utilice otra prueba.",
+				"METHOD_UNAVAILABLE": "Esta prueba no está disponible para esta página.",
+				"NOT_OPEN": "Esta reclamación está cerrada: ya no se puede modificar.",
+				"FROZEN": "Esta cuenta está bloqueada y no puede reclamar una página.",
+				"TOO_MANY": "Demasiados intentos. Inténtelo más tarde."
+			}
+		},
+		"admin": {
+			"metaTitle": "Cartas · Administración · Apercura",
+			"title": "Cartas",
+			"lead": "Las cartas que llevan el código de una reclamación, para imprimir, enviar y seguir.",
+			"failed": "La acción no se ha completado. Inténtelo de nuevo.",
+			"steps": {
+				"print": "Descargue el archivo del día e imprímalo a una cara: una hoja por carta. Lea antes los nombres: alguien los ha escrito.",
+				"post": "Doble cada hoja en tres, métala en un sobre con ventana, envíela y márquela como enviada.",
+				"returned": "Cuando el correo devuelva un sobre, marque su carta como devuelta. La referencia está impresa en la carta."
+			},
+			"auditNote": "El archivo contiene los códigos. Su descarga queda en el registro de auditoría, con su cuenta y la hora. Elimínelo una vez impresas las cartas.",
+			"empty": {
+				"title": "Ninguna carta por imprimir",
+				"body": "Las cartas que se pidan aparecerán aquí."
+			},
+			"dayHeading": "{day}: {count, plural, one {# carta por enviar} many {# cartas por enviar} other {# cartas por enviar}}",
+			"sentHeading": "{count, plural, one {# carta en curso} many {# cartas en curso} other {# cartas en curso}}",
+			"print": "{count, plural, one {Descargar la carta (PDF)} many {Descargar las # cartas (PDF)} other {Descargar las # cartas (PDF)}}",
+			"markAllSent": "{count, plural, one {Marcar la carta impresa como enviada} many {Marcar las # cartas impresas como enviadas} other {Marcar las # cartas impresas como enviadas}}",
+			"markSent": "Marcar como enviada",
+			"markReturned": "Marcar como devuelta",
+			"cancel": "Anular",
+			"reference": "Referencia {reference}",
+			"own": "Su propia petición: se ocupa otro administrador.",
+			"columns": {
+				"address": "Dirección",
+				"claimant": "Pedida por",
+				"state": "Estado",
+				"actions": "Acciones"
+			},
+			"state": {
+				"waiting": "Por imprimir",
+				"printed": "Impresa el {date}, sin enviar",
+				"sent": "Enviada el {date}",
+				"until": "Código válido hasta el {date}"
+			}
 		}
 	},
 	"Territories": {

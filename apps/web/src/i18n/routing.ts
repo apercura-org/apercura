@@ -680,6 +680,8 @@ export const routing = defineRouting({
 		"/pro/tableau-de-bord": "/pro/tableau-de-bord",
 		"/pro/revendiquer": "/pro/revendiquer",
 		"/pro/revendiquer/[id]": "/pro/revendiquer/[id]",
+		// Printed on the letter that proves a claim: short enough to type.
+		"/pro/courrier": "/pro/courrier",
 		"/pro/revendication-email": "/pro/revendication-email",
 		"/pro/bienvenue": "/pro/bienvenue",
 		"/pro/page": "/pro/page",
@@ -736,6 +738,7 @@ export const routing = defineRouting({
 		"/pro/admin/territoires": "/pro/admin/territoires",
 		"/pro/admin/territoires/[id]": "/pro/admin/territoires/[id]",
 		"/pro/territoire": "/pro/territoire",
+		"/pro/admin/courriers": "/pro/admin/courriers",
 		"/_ui": "/_ui",
 		// Manage an appointment from the email link (token in the fragment, never indexed).
 		"/rdv": "/rdv",

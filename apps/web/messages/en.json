@@ -3722,6 +3722,7 @@
 				"structures": "Establishments",
 				"adminLicences": "Student licences",
 				"adminFigures": "Figures",
+				"adminLetters": "Letters",
 				"adminApi": "API access",
 				"adminOptouts": "Commercial objections",
 				"messages": "Messages"
@@ -4002,6 +4003,55 @@
 			],
 			"action": "Open the licences"
 		},
+		"claimLetterSent": {
+			"subject": "Your letter is on its way",
+			"title": "Your letter is on its way",
+			"body": [
+				"Hello {name},",
+				"The letter with the code for the page of {page} has been posted to the address the national register holds.",
+				"When it arrives, open your claim and type the code. It works until {until}."
+			],
+			"action": "Open my claim"
+		},
+		"claimLetterReminder": {
+			"subject": "The code of your letter expires on {until}",
+			"title": "The code of your letter expires on {until}",
+			"body": [
+				"Hello {name},",
+				"The code sent by post for the page of {page} has not been used yet. It works until {until}.",
+				"If the letter has not arrived, you can ask for another one once the code has expired, or use another proof."
+			],
+			"action": "Open my claim"
+		},
+		"claimLetterReturned": {
+			"subject": "Your letter came back",
+			"title": "Your letter came back",
+			"body": [
+				"Hello {name},",
+				"The post returned the letter sent for the page of {page}: its code no longer works.",
+				"Check the address with the national register, or use another proof."
+			],
+			"action": "Open my claim"
+		},
+		"claimLetterCancelled": {
+			"subject": "Your letter was cancelled",
+			"title": "Your letter was cancelled",
+			"body": [
+				"Hello {name},",
+				"The letter asked for to claim the page of {page} was cancelled: its code does not work. Your claim's page says why.",
+				"The claim stays open: you can use another proof."
+			],
+			"action": "Open my claim"
+		},
+		"adminLetters": {
+			"subject": "{count, plural, one {# letter to post} other {# letters to post}}",
+			"title": "{count, plural, one {One letter to print and post} other {# letters to print and post}}",
+			"body": [
+				"{count, plural, one {One letter was asked for} other {# letters were asked for}} since the last alert.",
+				"The file to print is in the practitioner space, behind your second factor."
+			],
+			"action": "Open the letters"
+		},
 		"billingCapReached": {
 			"subject": "Your spending cap is reached",
 			"title": "Your spending cap is reached",
@@ -4139,6 +4189,11 @@
 				"codeLabel": "Code to read out",
 				"codeHint": "Keep it on screen or note it down: for your security we only show it now.",
 				"done": "The phone callback confirmed the claim."
+			},
+			"letter": {
+				"title": "A code sent by post",
+				"short": "Letter",
+				"summary": "We write to the address the national register holds for the practice, with a code to type in your space. Allow a few days for the post; booking opens 7 days after the code is accepted."
 			}
 		},
 		"check": {
@@ -4291,11 +4346,14 @@
 			"invalidFiness": "This FINESS number is not valid: it has 9 characters.",
 			"howHeading": "How we check that you are in charge",
 			"documentSummary": "A document that names you as the person in charge, or their mandate, then a call to the establishment’s number in the register. Reviewed within 48 hours, on working days.",
+			"letterSummary": "In place of the call, a code sent by post to the establishment’s address in the register, to type in your space. The document is still needed, and an administrator decides.",
 			"workspaceLead": "Prove that you are in charge of this establishment with a document and a call.",
+			"workspaceLeadByPost": "Prove that you are in charge of this establishment with a document, and a call or a code sent by post.",
 			"documentLead": "Send a document that names you as the person in charge of the establishment (its statutes, for instance), or a mandate signed by that person. It is encrypted before it is stored, and deleted 30 days after the decision.",
 			"phoneLead": "During the review, a member of our team calls the establishment at {phone}, the register’s number (never a number you give us). Whoever answers reads out the code shown here.",
 			"phoneHint": "Show it when you are at the establishment, or give it to whoever answers the phone. Asking for a new one cancels the previous one.",
 			"reviewLead": "An administrator checks your document and calls the establishment. You get the answer by email within 48 hours, on working days.",
+			"reviewLeadByPost": "The code of the letter stands for the call: an administrator checks your document and decides. You get the answer by email within 48 hours, on working days.",
 			"reviewBody": "Keep your callback code at hand: we call the establishment at the register’s number.",
 			"contestReview": "This page already has a verified owner: an administrator decides, with your document and the call to the establishment.",
 			"continue": "Open the establishment"
@@ -4825,6 +4883,7 @@
 			"approve": "Approve the claim",
 			"reject": "Reject the claim",
 			"notApprovable": "Approval needs Pro Santé Connect, the registry email, or a document and a successful phone callback (Pro Santé Connect in a contest against an owner verified with it).",
+			"notApprovableStructure": "Approval needs a document, and a successful phone callback or the code of a letter.",
 			"reasonRequired": "Reason (sent to the claimant)",
 			"reasonOptional": "Note (optional)",
 			"reasonHint": "Say what is missing or wrong, plainly.",
@@ -19420,6 +19479,89 @@
 			"body": "Openings are answered and published from a verified page of one of these five professions. It is free, and the practice’s e-mail address is given only once it accepts the contact.",
 			"claim": "Find and claim your page",
 			"open": "Your page is already verified: open the openings"
+		}
+	},
+	"ClaimLetter": {
+		"claimant": {
+			"metaTitle": "Code received by post · Apercura",
+			"title": "A code sent by post",
+			"lead": "We send a letter to the address the national register holds for this page. The code it carries confirms the claim.",
+			"structureLead": "We send a letter to the address the national register holds for this establishment. The code it carries stands for the call; your document is still needed, and an administrator decides.",
+			"done": "The code of the letter confirmed the claim.",
+			"structureDone": "The code is right: no call is needed. Add your document if you have not yet, then send the claim for review.",
+			"addressLabel": "Address of the letter",
+			"addressHint": "This address comes from the national register and cannot be changed here. If it is out of date, have the register corrected first, or use another proof.",
+			"request": "Ask for the letter",
+			"requestAgain": "Ask for a new letter",
+			"requestHint": "The letter is printed and posted by a person. It says your name, so that whoever opens it knows who asked.",
+			"giveUp": "Give this letter up",
+			"pending": "Please wait",
+			"state": {
+				"requested": "Letter asked for on {date}. It will be printed and posted.",
+				"sent": "Letter sent on {sent}. Its code works until {until}.",
+				"returned": "The post returned the letter: nobody could be reached at this address.",
+				"expired": "The code of the last letter has expired.",
+				"failed": "Too many wrong codes: the last letter no longer works.",
+				"cancelled": {
+					"claimant": "You gave the last letter up.",
+					"admin": "We could not send this letter.",
+					"address_changed": "The address changed in the register since the letter was asked for: its code no longer works.",
+					"claim_closed": "The last letter was cancelled with its claim."
+				}
+			},
+			"code": {
+				"label": "Code of the letter",
+				"hint": "8 characters, with or without the hyphen. {count, plural, one {# attempt left} other {# attempts left}}.",
+				"submit": "Confirm the code"
+			},
+			"errors": {
+				"generic": "Something went wrong. Please try again in a moment.",
+				"MALFORMED": "The code has 8 characters, letters and figures. Check it against the letter.",
+				"INVALID_CODE": "This is not the code of the letter. Check each character.",
+				"LETTER_PENDING": "A letter is already under way for this page.",
+				"LETTER_LIMIT": "Too many letters were sent over the last twelve months. Use another proof.",
+				"METHOD_UNAVAILABLE": "This proof is not available for this page.",
+				"NOT_OPEN": "This claim is closed: it can no longer change.",
+				"FROZEN": "This account is frozen and cannot claim a page.",
+				"TOO_MANY": "Too many attempts. Try again later."
+			}
+		},
+		"admin": {
+			"metaTitle": "Letters · Administration · Apercura",
+			"title": "Letters",
+			"lead": "The letters that carry a claim's code, to print, post and follow.",
+			"failed": "The action did not go through. Try again.",
+			"steps": {
+				"print": "Download the file of the day and print it on one side: one sheet per letter. Read the names first: someone typed them.",
+				"post": "Fold each sheet in three, put it in a window envelope, post it, then mark it as sent.",
+				"returned": "When the post returns an envelope, mark its letter as returned. The reference is printed on the letter."
+			},
+			"auditNote": "The file contains the codes. Downloading it is written to the audit log, with your account and the time. Delete it once the letters are printed.",
+			"empty": {
+				"title": "No letter to print",
+				"body": "The letters the claimants ask for appear here."
+			},
+			"dayHeading": "{day}: {count, plural, one {# letter to post} other {# letters to post}}",
+			"sentHeading": "{count, plural, one {# letter under way} other {# letters under way}}",
+			"print": "{count, plural, one {Download the letter (PDF)} other {Download the # letters (PDF)}}",
+			"markAllSent": "{count, plural, one {Mark the printed letter as sent} other {Mark the # printed letters as sent}}",
+			"markSent": "Mark as sent",
+			"markReturned": "Mark as returned",
+			"cancel": "Cancel",
+			"reference": "Reference {reference}",
+			"own": "Your own request: another administrator handles it.",
+			"columns": {
+				"address": "Address",
+				"claimant": "Asked by",
+				"state": "Status",
+				"actions": "Actions"
+			},
+			"state": {
+				"waiting": "To print",
+				"printed": "Printed on {date}, not sent",
+				"sent": "Sent on {date}",
+				"until": "Code valid until {date}"
+			}
 		}
 	},
 	"Territories": {

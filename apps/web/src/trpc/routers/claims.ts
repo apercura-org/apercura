@@ -2,7 +2,8 @@ import { formatPersonName } from "@apercura/core";
 import type { Database } from "@apercura/db";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { alertAdminsQuietly } from "~/server/admin-alerts";
+import { type AdminAlertKind, alertAdminsQuietly } from "~/server/admin-alerts";
+import { claimLettersEnabled } from "~/server/claims/letters/config";
 import {
 	afterApproval,
 	notifyClaimReceived,
@@ -39,11 +40,11 @@ const claimId = z.object({ claimId: z.uuid() });
 const ref = z.object({ ref: practitionerRefInput });
 
 /**
- * The administrators' alert of a claim that reached their queue (batched: see
+ * The administrators' alert of a claim, or a letter to post, that reached its queue (batched: see
  * ~/server/admin-alerts), after the response when the request allows it.
  */
-function alertClaimQueue(ctx: Context, db: Database) {
-	const task = () => alertAdminsQuietly(db, "claims");
+export function alertClaimQueue(ctx: Context, db: Database, kind: AdminAlertKind = "claims") {
+	const task = () => alertAdminsQuietly(db, kind);
 	if (ctx.defer) ctx.defer(task);
 	else void task();
 }
@@ -51,6 +52,7 @@ function alertClaimQueue(ctx: Context, db: Database) {
 const methodOptions = () => ({
 	pscEnabled: pscConfigured(),
 	documentsEnabled: claimDocumentsEnabled(),
+	lettersEnabled: claimLettersEnabled(),
 });
 
 /**

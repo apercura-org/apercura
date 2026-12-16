@@ -389,3 +389,21 @@ describe("the pages of territories", () => {
 		expect(await at("/be-fr/remplacement/territoires/pays-exemple")).toBe("/fr-BE/-");
 	});
 });
+
+describe("the pages of claims by post", () => {
+	afterEach(() => vi.unstubAllEnvs());
+
+	it("exist with the feature on and a key to encrypt the codes", async () => {
+		const at = async (pathname: string) =>
+			rewritten(await ask("apercura.example.org", pathname))?.endsWith("/-") ?? false;
+		const pages = ["/fr/pro/courrier", "/fr/pro/admin/courriers"];
+		vi.stubEnv("ENCRYPTION_KEYS", "");
+		vi.stubEnv("BLIND_INDEX_KEY", "synthetic");
+		for (const page of pages) expect(await at(page)).toBe(true);
+		vi.stubEnv("FEATURE_CLAIM_BY_POST", "true");
+		for (const page of pages) expect(await at(page)).toBe(true);
+		vi.stubEnv("ENCRYPTION_KEYS", "1:synthetic");
+		vi.stubEnv("ENCRYPTION_ACTIVE_KEY", "1");
+		for (const page of pages) expect(await at(page)).toBe(false);
+	});
+});

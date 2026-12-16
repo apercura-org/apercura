@@ -33,6 +33,7 @@ export const GLOBAL_MAINTENANCE = [
 	"rateLimitsJob",
 	"auditLogJob",
 	"purgeClaimDocumentsJob",
+	"claimLettersJob",
 	"landingCountsJob",
 	"notificationsJob",
 	// What those jobs run.
@@ -41,6 +42,7 @@ export const GLOBAL_MAINTENANCE = [
 	"purgeStructureLinks",
 	"purgePageViews",
 	"runLocumJob",
+	"runClaimLetters",
 	// ~/server/locum/licence-lifecycle.ts: every licence that ended or ends soon.
 	"expireLicences",
 	"remindLicences",

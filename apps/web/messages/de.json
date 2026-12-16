@@ -3724,6 +3724,7 @@
 				"structures": "Einrichtungen",
 				"adminLicences": "Vertretungslizenzen",
 				"adminFigures": "Zahlen",
+				"adminLetters": "Briefe",
 				"adminApi": "API-Zugang",
 				"adminOptouts": "Widersprüche gegen Werbung",
 				"messages": "Nachrichten"
@@ -4004,6 +4005,55 @@
 			],
 			"action": "Lizenzen öffnen"
 		},
+		"claimLetterSent": {
+			"subject": "Ihr Brief ist unterwegs",
+			"title": "Ihr Brief ist unterwegs",
+			"body": [
+				"Guten Tag {name},",
+				"der Brief mit dem Code für die Seite von {page} wurde an die Adresse aus dem nationalen Register versandt.",
+				"Wenn er ankommt, öffnen Sie Ihre Beanspruchung und geben Sie den Code ein. Er gilt bis zum {until}."
+			],
+			"action": "Meine Beanspruchung öffnen"
+		},
+		"claimLetterReminder": {
+			"subject": "Der Code aus Ihrem Brief läuft am {until} ab",
+			"title": "Der Code aus Ihrem Brief läuft am {until} ab",
+			"body": [
+				"Guten Tag {name},",
+				"der per Post gesandte Code für die Seite von {page} wurde noch nicht verwendet. Er gilt bis zum {until}.",
+				"Ist der Brief nicht angekommen, können Sie nach Ablauf des Codes einen neuen anfordern oder einen anderen Nachweis verwenden."
+			],
+			"action": "Meine Beanspruchung öffnen"
+		},
+		"claimLetterReturned": {
+			"subject": "Ihr Brief kam zurück",
+			"title": "Ihr Brief kam zurück",
+			"body": [
+				"Guten Tag {name},",
+				"die Post hat den Brief für die Seite von {page} zurückgesandt: Sein Code gilt nicht mehr.",
+				"Prüfen Sie die Adresse beim nationalen Register oder verwenden Sie einen anderen Nachweis."
+			],
+			"action": "Meine Beanspruchung öffnen"
+		},
+		"claimLetterCancelled": {
+			"subject": "Ihr Brief wurde storniert",
+			"title": "Ihr Brief wurde storniert",
+			"body": [
+				"Guten Tag {name},",
+				"der Brief, mit dem die Seite von {page} beansprucht werden sollte, wurde storniert: Sein Code funktioniert nicht. Den Grund nennt die Seite Ihrer Beanspruchung.",
+				"Die Beanspruchung bleibt offen: Sie können einen anderen Nachweis verwenden."
+			],
+			"action": "Meine Beanspruchung öffnen"
+		},
+		"adminLetters": {
+			"subject": "{count, plural, one {# Brief aufzugeben} other {# Briefe aufzugeben}}",
+			"title": "{count, plural, one {Ein Brief zu drucken und aufzugeben} other {# Briefe zu drucken und aufzugeben}}",
+			"body": [
+				"Seit der letzten Benachrichtigung {count, plural, one {wurde ein Brief angefordert} other {wurden # Briefe angefordert}}.",
+				"Die Datei zum Drucken liegt im Bereich für Gesundheitsfachkräfte, hinter Ihrem zweiten Faktor."
+			],
+			"action": "Briefe öffnen"
+		},
 		"billingCapReached": {
 			"subject": "Ihre Ausgabenobergrenze ist erreicht",
 			"title": "Ihre Ausgabenobergrenze ist erreicht",
@@ -4141,6 +4191,11 @@
 				"codeLabel": "Vorzulesender Code",
 				"codeHint": "Lassen Sie ihn auf dem Bildschirm oder notieren Sie ihn: Zu Ihrer Sicherheit zeigen wir ihn nur jetzt an.",
 				"done": "Der telefonische Rückruf hat die Beanspruchung bestätigt."
+			},
+			"letter": {
+				"title": "Ein Code per Post",
+				"short": "Brief",
+				"summary": "Wir schreiben an die Praxisadresse aus dem nationalen Register und schicken einen Code, den Sie in Ihrem Bereich eingeben. Rechnen Sie mit einigen Tagen Postlaufzeit; die Terminbuchung öffnet 7 Tage nach der Bestätigung des Codes."
 			}
 		},
 		"check": {
@@ -4293,11 +4348,14 @@
 			"invalidFiness": "Diese FINESS-Nummer ist ungültig: Sie hat 9 Zeichen.",
 			"howHeading": "So prüfen wir, dass Sie verantwortlich sind",
 			"documentSummary": "Ein Dokument, das Sie als verantwortliche Person nennt, oder deren Vollmacht, dann ein Anruf unter der Nummer der Einrichtung im Register. Geprüft innerhalb von 48 Stunden an Werktagen.",
+			"letterSummary": "Anstelle des Anrufs ein Code per Post an die Adresse der Einrichtung im Register, den Sie in Ihrem Bereich eingeben. Das Dokument bleibt erforderlich, und ein Administrator entscheidet.",
 			"workspaceLead": "Weisen Sie mit einem Dokument und einem Anruf nach, dass Sie für diese Einrichtung verantwortlich sind.",
+			"workspaceLeadByPost": "Weisen Sie mit einem Dokument und mit einem Anruf oder einem Code per Post nach, dass Sie für diese Einrichtung verantwortlich sind.",
 			"documentLead": "Senden Sie ein Dokument, das Sie als verantwortliche Person der Einrichtung nennt (zum Beispiel ihre Satzung), oder eine von dieser Person unterschriebene Vollmacht. Es wird vor dem Speichern verschlüsselt und 30 Tage nach der Entscheidung gelöscht.",
 			"phoneLead": "Während der Prüfung ruft unser Team die Einrichtung unter {phone} an, der Nummer des Registers (nie unter einer Nummer, die Sie uns geben). Wer antwortet, liest den hier angezeigten Code vor.",
 			"phoneHint": "Zeigen Sie ihn an, wenn Sie vor Ort sind, oder geben Sie ihn der Person, die ans Telefon geht. Ein neuer Code macht den vorherigen ungültig.",
 			"reviewLead": "Ein Administrator prüft Ihr Dokument und ruft die Einrichtung an. Sie erhalten die Antwort innerhalb von 48 Stunden an Werktagen per E-Mail.",
+			"reviewLeadByPost": "Der Code aus dem Brief ersetzt den Anruf: Ein Administrator prüft Ihr Dokument und entscheidet. Sie erhalten die Antwort innerhalb von 48 Stunden an Werktagen per E-Mail.",
 			"reviewBody": "Halten Sie Ihren Rückrufcode bereit: Wir rufen die Einrichtung unter der Nummer des Registers an.",
 			"contestReview": "Diese Seite hat bereits einen verifizierten Inhaber: Ein Administrator entscheidet anhand Ihres Dokuments und des Anrufs bei der Einrichtung.",
 			"continue": "Einrichtung öffnen"
@@ -4827,6 +4885,7 @@
 			"approve": "Beanspruchung genehmigen",
 			"reject": "Beanspruchung ablehnen",
 			"notApprovable": "Für eine Genehmigung sind Pro Santé Connect, die E-Mail-Adresse aus dem Register oder ein Dokument und ein erfolgreicher telefonischer Rückruf erforderlich (Pro Santé Connect bei einem Einspruch gegen einen damit verifizierten Inhaber).",
+			"notApprovableStructure": "Für eine Genehmigung sind ein Dokument und ein erfolgreicher telefonischer Rückruf oder der Code aus einem Brief erforderlich.",
 			"reasonRequired": "Grund (geht an die antragstellende Person)",
 			"reasonOptional": "Notiz (optional)",
 			"reasonHint": "Beschreiben Sie einfach, was fehlt oder falsch ist.",
@@ -19424,6 +19483,89 @@
 			"body": "Geantwortet und veröffentlicht wird von einer geprüften Seite eines dieser fünf Berufe aus. Das ist kostenlos, und die E-Mail-Adresse der Praxis wird erst mitgeteilt, wenn sie den Kontakt annimmt.",
 			"claim": "Ihre Seite finden und übernehmen",
 			"open": "Ihre Seite ist bereits geprüft: Angebote öffnen"
+		}
+	},
+	"ClaimLetter": {
+		"claimant": {
+			"metaTitle": "Code per Post erhalten · Apercura",
+			"title": "Ein Code per Post",
+			"lead": "Wir senden einen Brief an die Adresse, die das nationale Register für diese Seite führt. Der Code darin bestätigt die Beanspruchung.",
+			"structureLead": "Wir senden einen Brief an die Adresse, die das nationale Register für diese Einrichtung führt. Der Code darin ersetzt den Anruf; Ihr Dokument bleibt erforderlich, und ein Administrator entscheidet.",
+			"done": "Der Code aus dem Brief hat die Beanspruchung bestätigt.",
+			"structureDone": "Der Code stimmt: Es ist kein Anruf nötig. Fügen Sie Ihr Dokument hinzu, falls noch nicht geschehen, und senden Sie die Beanspruchung dann zur Prüfung.",
+			"addressLabel": "Adresse des Briefs",
+			"addressHint": "Diese Adresse stammt aus dem nationalen Register und kann hier nicht geändert werden. Ist sie veraltet, lassen Sie zuerst das Register berichtigen oder verwenden Sie einen anderen Nachweis.",
+			"request": "Brief anfordern",
+			"requestAgain": "Neuen Brief anfordern",
+			"requestHint": "Der Brief wird von einer Person gedruckt und aufgegeben. Er nennt Ihren Namen, damit die Person, die ihn öffnet, weiß, wer ihn angefordert hat.",
+			"giveUp": "Auf diesen Brief verzichten",
+			"pending": "Bitte warten",
+			"state": {
+				"requested": "Brief am {date} angefordert. Er wird gedruckt und aufgegeben.",
+				"sent": "Brief am {sent} versandt. Sein Code gilt bis zum {until}.",
+				"returned": "Die Post hat den Brief zurückgesandt: Unter dieser Adresse war niemand erreichbar.",
+				"expired": "Der Code des letzten Briefs ist abgelaufen.",
+				"failed": "Zu viele falsche Codes: Der letzte Brief gilt nicht mehr.",
+				"cancelled": {
+					"claimant": "Sie haben auf den letzten Brief verzichtet.",
+					"admin": "Wir konnten diesen Brief nicht versenden.",
+					"address_changed": "Die Adresse hat sich im Register seit der Anforderung geändert: Der Code gilt nicht mehr.",
+					"claim_closed": "Der letzte Brief wurde mit seiner Beanspruchung storniert."
+				}
+			},
+			"code": {
+				"label": "Code aus dem Brief",
+				"hint": "8 Zeichen, mit oder ohne Bindestrich. {count, plural, one {Noch # Versuch} other {Noch # Versuche}}.",
+				"submit": "Code bestätigen"
+			},
+			"errors": {
+				"generic": "Es ist ein Fehler aufgetreten. Versuchen Sie es gleich noch einmal.",
+				"MALFORMED": "Der Code hat 8 Zeichen, Buchstaben und Ziffern. Vergleichen Sie ihn mit dem Brief.",
+				"INVALID_CODE": "Das ist nicht der Code aus dem Brief. Prüfen Sie jedes Zeichen.",
+				"LETTER_PENDING": "Für diese Seite ist bereits ein Brief unterwegs.",
+				"LETTER_LIMIT": "In den letzten zwölf Monaten wurden zu viele Briefe versandt. Verwenden Sie einen anderen Nachweis.",
+				"METHOD_UNAVAILABLE": "Dieser Nachweis ist für diese Seite nicht verfügbar.",
+				"NOT_OPEN": "Diese Beanspruchung ist abgeschlossen: Sie kann sich nicht mehr ändern.",
+				"FROZEN": "Dieses Konto ist gesperrt und kann keine Seite beanspruchen.",
+				"TOO_MANY": "Zu viele Versuche. Versuchen Sie es später noch einmal."
+			}
+		},
+		"admin": {
+			"metaTitle": "Briefe · Verwaltung · Apercura",
+			"title": "Briefe",
+			"lead": "Die Briefe mit dem Code einer Beanspruchung: drucken, aufgeben und verfolgen.",
+			"failed": "Die Aktion ist fehlgeschlagen. Versuchen Sie es noch einmal.",
+			"steps": {
+				"print": "Laden Sie die Datei des Tages herunter und drucken Sie sie einseitig: ein Blatt pro Brief. Lesen Sie zuerst die Namen: Jemand hat sie eingegeben.",
+				"post": "Falten Sie jedes Blatt zweimal, stecken Sie es in einen Fensterumschlag, geben Sie es auf und markieren Sie es als versandt.",
+				"returned": "Sendet die Post einen Umschlag zurück, markieren Sie den Brief als zurückgesandt. Das Aktenzeichen steht auf dem Brief."
+			},
+			"auditNote": "Die Datei enthält die Codes. Das Herunterladen wird mit Ihrem Konto und der Uhrzeit im Prüfprotokoll vermerkt. Löschen Sie sie, sobald die Briefe gedruckt sind.",
+			"empty": {
+				"title": "Kein Brief zu drucken",
+				"body": "Hier erscheinen die angeforderten Briefe."
+			},
+			"dayHeading": "{day}: {count, plural, one {# Brief aufzugeben} other {# Briefe aufzugeben}}",
+			"sentHeading": "{count, plural, one {# Brief unterwegs} other {# Briefe unterwegs}}",
+			"print": "{count, plural, one {Den Brief herunterladen (PDF)} other {Die # Briefe herunterladen (PDF)}}",
+			"markAllSent": "{count, plural, one {Den gedruckten Brief als versandt markieren} other {Die # gedruckten Briefe als versandt markieren}}",
+			"markSent": "Als versandt markieren",
+			"markReturned": "Als zurückgesandt markieren",
+			"cancel": "Stornieren",
+			"reference": "Aktenzeichen {reference}",
+			"own": "Ihre eigene Anforderung: Eine andere Administratorin oder ein anderer Administrator kümmert sich darum.",
+			"columns": {
+				"address": "Adresse",
+				"claimant": "Angefordert von",
+				"state": "Status",
+				"actions": "Aktionen"
+			},
+			"state": {
+				"waiting": "Zu drucken",
+				"printed": "Am {date} gedruckt, noch nicht versandt",
+				"sent": "Am {date} versandt",
+				"until": "Code gültig bis zum {date}"
+			}
 		}
 	},
 	"Territories": {

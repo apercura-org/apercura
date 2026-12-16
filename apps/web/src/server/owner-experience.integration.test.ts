@@ -343,6 +343,7 @@ describe.skipIf(!url)("owner experience (database)", async () => {
 			contact_requests: { status: "sent", count: 2 },
 			claims: { status: "nothing" },
 			licences: { status: "nothing" },
+			letters: { status: "nothing" },
 		});
 		expect(sent).toHaveLength(2);
 		// Nothing new: nothing sent, however long it waits.

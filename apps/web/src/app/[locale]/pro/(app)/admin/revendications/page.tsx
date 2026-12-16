@@ -27,7 +27,7 @@ export const instant = false;
 
 type Props = PageProps<"/[locale]/pro/admin/revendications">;
 
-const METHODS = ["psc", "registry_email", "document", "phone_callback"] as const;
+const METHODS = ["psc", "registry_email", "letter", "document", "phone_callback"] as const;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const locale = resolveLocale((await params).locale);

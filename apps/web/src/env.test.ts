@@ -227,7 +227,11 @@ describe("environment validation messages", () => {
 	});
 
 	it("lets structures manage their page only when asked", () => {
+		expect(serverSchema.parse(VALID).FEATURE_CLAIM_BY_POST).toBe(false);
 		expect(serverSchema.parse(VALID).FEATURE_STRUCTURES).toBe(false);
+		expect(
+			serverSchema.parse({ ...VALID, FEATURE_CLAIM_BY_POST: "true" }).FEATURE_CLAIM_BY_POST,
+		).toBe(true);
 		expect(serverSchema.parse({ ...VALID, FEATURE_STRUCTURES: "true" }).FEATURE_STRUCTURES).toBe(
 			true,
 		);

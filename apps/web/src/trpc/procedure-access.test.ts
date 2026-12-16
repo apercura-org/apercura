@@ -142,6 +142,15 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"claims.confirmEmail": PUBLIC,
 	"claims.withdraw": MFA,
 
+	// A code sent by post (FEATURE_CLAIM_BY_POST): the claimant's side, then the administrators'.
+	"claimLetters.get": MFA,
+	"claimLetters.request": MFA,
+	"claimLetters.giveUp": MFA,
+	"claimLetters.redeem": MFA,
+	"claimLetters.queue": ADMIN,
+	"claimLetters.markSent": ADMIN,
+	"claimLetters.stop": ADMIN,
+
 	"profile.get": PAGE_READ,
 	"profile.save": PAGE_WRITE,
 	"profile.publish": PAGE_WRITE,

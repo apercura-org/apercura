@@ -25,6 +25,7 @@ import { closeBilling, exportBilling } from "../billing/lifecycle";
 import { closeOrganization, finalizeClosures } from "../booking/closure";
 import { revokeOrganizationFeeds } from "../booking/feeds";
 import { messagesWrittenBy } from "../booking/patient-messages";
+import { exportLetters } from "../claims/letters/service";
 import { takeLicenceDocuments } from "../locum/licence-lifecycle";
 import { eraseLocumProfile, exportLocum } from "../locum/lifecycle";
 import { eraseAuthor } from "../locum/message-lifecycle";
@@ -37,8 +38,8 @@ import { handOverStructure } from "../structures/service";
 /**
  * A JSON copy of everything the platform holds about the account (GDPR art.
  * 15 and 20): profile, sign-in methods (never their secrets), sessions,
- * memberships and organizations, claims with their checks and document
- * metadata, the page content, opening hours, statements about new patients, absences and web site of
+ * memberships and organizations, claims with their checks, document metadata and letters, the page
+ * content, opening hours, statements about new patients, absences and web site of
  * the practitioners and structures it owns, the links between them, the calendars linked to its
  * agendas and their busy times (never their address or password), what its practices chose for the
  * reminders by text message, its replacements on both sides (as a locum and as a practice), its
@@ -129,6 +130,7 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 				.from(claimDocuments)
 				.where(inArray(claimDocuments.claimId, claimIds))
 		: [];
+	const letters = await exportLetters(db, claimIds);
 	const ownedOrgs = memberships.filter((item) => item.role.split(",").includes("owner"));
 	const pages = ownedOrgs.length
 		? await db
@@ -282,6 +284,7 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 			...claim,
 			checks: checks.filter((check) => check.claimId === claim.id),
 			documents: documents.filter((document) => document.claimId === claim.id),
+			letters: letters.filter((letter) => letter.claimId === claim.id),
 		})),
 		pages,
 		notifications: told,

@@ -91,9 +91,19 @@ HDS perimeter and outgoing email (minimal content).
 - **Pages managed by their structure** (`FEATURE_STRUCTURES`). A structure's organization holds the
   same roles as a practice's, so the separation is in one place: `memberProcedure` refuses a
   structure unless a procedure says it serves one, and the upload and feed routes refuse it too. Its
-  claim always ends with an administrator, after a call to a number of the register; a link with a
-  practitioner is a line on two pages and is read by no access check. Any takeover of a claimed page,
-  a practitioner's included, now cancels the open invitations of the former team.
+  claim always ends with an administrator, after a call to a number of the register or the code of a
+  letter to its address (below); a link with a practitioner is a line on two pages and is read by no
+  access check. Any takeover of a claimed page, a practitioner's included, now cancels the open
+  invitations of the former team.
+- **Claims by post** (`FEATURE_CLAIM_BY_POST`, [claim-by-post.md](./claim-by-post.md)). The address is
+  the register's, never one a person gave. The code is 8 characters of 23 (about 36 bits), refused
+  after 5 wrong answers counted under a row lock. It is kept as an HMAC under a key derived from
+  `BLIND_INDEX_KEY`, bound to its letter, plus, until the letter is posted, a copy under the platform
+  key: a copy of the database alone does not let anyone guess codes offline, the database with the
+  app's environment does. Both go when the letter ends, 30 days after it was posted at the latest (a
+  letter nobody prints waits until it is cancelled). Administrators read the codes they print: each
+  print is audited, and nobody handles the letter of their own claim. The code verifies a
+  practitioner's claim alone; a structure's still needs its document and an administrator.
 - **Infrastructure.** The image is multi-stage, runs as `node`, holds no
   secret (built with `SKIP_ENV_VALIDATION`, `.env*` excluded from the
   context); the self-hosted stack publishes the app only, on 127.0.0.1; the

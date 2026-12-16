@@ -60,7 +60,13 @@ export function ClaimStatus({ data }: { data: ClaimData }) {
 		return (
 			<Notice tone="info" title={t("status.in_review")} role="status">
 				{data.isStructure
-					? t(claim.contest ? "structure.contestReview" : "structure.reviewBody")
+					? t(
+							data.checks.letter === "passed"
+								? "structure.reviewLeadByPost"
+								: claim.contest
+									? "structure.contestReview"
+									: "structure.reviewBody",
+						)
 					: t(claim.contest ? "status.contestReview" : "status.reviewBody")}
 			</Notice>
 		);
