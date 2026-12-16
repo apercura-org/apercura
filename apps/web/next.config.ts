@@ -10,6 +10,7 @@ import { routing } from "./src/i18n/routing";
 import {
 	API_CONTENT_SECURITY_POLICY,
 	baseSecurityHeaders,
+	callPermissionsPolicy,
 	FRAME_DENIED,
 	unframedSource,
 } from "./src/lib/security-headers";
@@ -141,6 +142,17 @@ const nextConfig: NextConfig = {
 			{ source: `/${anyPrefix}/rdv`, headers: manage },
 			{ source: `/${anyPrefix}/rdv/:path+`, headers: manage },
 			{ source: `/${anyPrefix}/alerte-nouveaux-patients/gerer`, headers: manage },
+			// The camera and the microphone, on the two pages of a video consultation alone: they
+			// replace the policy every response carries. Without FEATURE_TELECONSULTATION, which is
+			// only known at run time, both answer 404.
+			{
+				source: `/${anyPrefix}/rdv/teleconsultation`,
+				headers: [{ key: "Permissions-Policy", value: callPermissionsPolicy({ screen: false }) }],
+			},
+			{
+				source: `/${anyPrefix}/pro/agenda/teleconsultation/:id`,
+				headers: [{ key: "Permissions-Policy", value: callPermissionsPolicy({ screen: true }) }],
+			},
 		];
 	},
 };

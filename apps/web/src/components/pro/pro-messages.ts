@@ -28,6 +28,8 @@ export const PRO_MESSAGES = {
 		"Agenda.entry",
 		"PatientMessages.agenda",
 		"PatientMessages.thread",
+		"Teleconsultation.entry",
+		"Teleconsultation.place",
 	],
 	agenda: [
 		"Agenda.common",
@@ -36,6 +38,8 @@ export const PRO_MESSAGES = {
 		"Agenda.entry",
 		"PatientMessages.agenda",
 		"PatientMessages.thread",
+		"Teleconsultation.entry",
+		"Teleconsultation.place",
 	],
 	agendaSettings: [
 		"Agenda.common",
@@ -43,11 +47,18 @@ export const PRO_MESSAGES = {
 		"PatientMessages.settings",
 		"Sms.settings",
 		"HomeRounds.settings",
+		"Teleconsultation.settings",
 	],
 	patientMessages: ["Agenda.common", "PatientMessages.list", "PatientMessages.thread"],
 	homeRound: ["Agenda.common", "HomeRounds"],
-	accessLog: ["Agenda.common", "Agenda.log"],
+	accessLog: ["Agenda.common", "Agenda.log", "Teleconsultation.log"],
 	assistant: ["VoiceAssistant.page", "Agenda.common"],
+	videoCall: [
+		"Teleconsultation.staff",
+		"Teleconsultation.room",
+		"Teleconsultation.devices",
+		"Agenda.common",
+	],
 	notifications: [
 		"Notifications.list",
 		"Notifications.settings",

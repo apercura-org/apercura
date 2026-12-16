@@ -24,6 +24,7 @@ export function ReasonStep({
 	onSubmit: (calendarId: string, typeId: string, communeCode: string | null) => void;
 }) {
 	const t = useTranslations("booking.panel");
+	const tVideo = useTranslations("Teleconsultation.place");
 	const format = useFormatter();
 	const [place, setPlace] = useState(calendarId ?? calendars[0]?.id ?? "");
 	const [reason, setReason] = useState(typeId ?? "");
@@ -104,6 +105,7 @@ export function ReasonStep({
 									{[
 										t("reason.duration", { minutes: type.durationMin }),
 										type.location === "home" ? t("reason.atHome") : null,
+										type.video ? tVideo("byVideo") : null,
 										audience(type.audience),
 									]
 										.filter(Boolean)

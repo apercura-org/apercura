@@ -19,6 +19,11 @@ export function manageUrl(locale: Locale, token: string): string {
 	return `${appOrigin()}${localePath(locale, "/rdv")}#t=${token}`;
 }
 
+/** The patient's call, for an appointment held by video: the same token, in the fragment too. */
+export function videoCallUrl(locale: Locale, token: string): string {
+	return `${appOrigin()}${localePath(locale, "/rdv/teleconsultation")}#t=${token}`;
+}
+
 /** The page that asks before taking someone off the waiting list. */
 export function waitlistWithdrawalPage(locale: Locale, token: string): string {
 	return `${localePath(locale, "/rdv/liste-attente")}?${new URLSearchParams({ token })}`;

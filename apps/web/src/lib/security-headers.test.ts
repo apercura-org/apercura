@@ -7,10 +7,13 @@ import { describe, expect, it } from "vitest";
 import nextConfig from "../../next.config";
 import {
 	baseSecurityHeaders,
+	callPathPattern,
+	callPermissionsPolicy,
 	contentSecurityPolicy,
 	newNonce,
 	noncePathPattern,
 	originOf,
+	PERMISSIONS_POLICY,
 	REACT_TIMING_SCRIPT,
 	REACT_TIMING_SCRIPT_HASH,
 	WIDGET_CONTENT_SECURITY_POLICY,
@@ -119,6 +122,7 @@ describe("nonce routes", () => {
 			"/fr/rdv",
 			"/fr-en/rdv",
 			"/fr/rdv/liste-attente",
+			"/fr/rdv/teleconsultation",
 		]) {
 			expect(pattern.test(path), path).toBe(true);
 		}
@@ -138,6 +142,61 @@ describe("nonce routes", () => {
 		]) {
 			expect(pattern.test(path), path).toBe(false);
 		}
+	});
+});
+
+describe("video consultations", () => {
+	const appointment = "2f0e8c4e-1111-4a4a-9b9b-123456789abc";
+	const patient = "/fr/rdv/teleconsultation";
+	const practitioner = `/fr-en/pro/agenda/teleconsultation/${appointment}`;
+	const others = [
+		"/fr",
+		"/fr/rdv",
+		"/fr/rdv/liste-attente",
+		"/fr/pro/agenda",
+		"/fr/pro/agenda/reglages",
+		"/fr/pro/agenda/teleconsultation",
+		"/fr/praticien/camille-exemple-1",
+	];
+	/** The last rule wins, as Next.js applies them. */
+	const permissions = async (path: string) =>
+		((await nextConfig.headers?.()) ?? [])
+			.filter((rule) => getPathMatch(rule.source, { strict: true })(path) !== false)
+			.flatMap((rule) => rule.headers)
+			.findLast((header) => header.key === "Permissions-Policy")?.value;
+
+	it("have pages of their own", () => {
+		const pattern = callPathPattern(["fr", "fr-en"]);
+		for (const path of [patient, practitioner]) expect(pattern.test(path), path).toBe(true);
+		for (const path of others) expect(pattern.test(path), path).toBe(false);
+	});
+
+	it("may use the camera and the microphone there, and nowhere else", async () => {
+		for (const path of [patient, practitioner]) {
+			const value = await permissions(path);
+			for (const feature of ["camera", "microphone", "autoplay"]) {
+				expect(value, path).toContain(`${feature}=(self)`);
+			}
+			expect(value, path).toContain("usb=()");
+		}
+		for (const path of others) expect(await permissions(path), path).toBe(PERMISSIONS_POLICY);
+		expect(PERMISSIONS_POLICY).toContain("camera=()");
+		expect(PERMISSIONS_POLICY).toContain("microphone=()");
+	});
+
+	it("let the practitioner alone show a screen", async () => {
+		expect(await permissions(practitioner)).toContain("display-capture=(self)");
+		expect(await permissions(patient)).toContain("display-capture=()");
+		expect(callPermissionsPolicy({ screen: false })).not.toContain("display-capture=(self)");
+	});
+
+	it("reach the media server from the policies that name it only", () => {
+		const callOrigins = ["wss://media.example.org", "https://media.example.org"];
+		expect(directive(contentSecurityPolicy({ callOrigins }), "connect-src")).toEqual([
+			"'self'",
+			...callOrigins,
+		]);
+		expect(contentSecurityPolicy()).not.toContain("media.example.org");
 	});
 });
 

@@ -98,6 +98,7 @@ describe("public page Cache-Control", () => {
 			"/fr/rdv/liste-attente",
 			"/fr/alerte-nouveaux-patients",
 			"/fr-en/alerte-nouveaux-patients/gerer",
+			"/fr/rdv/teleconsultation",
 			"/fr/recherche",
 			"/fr-en/search",
 			"/fr-de/suche",

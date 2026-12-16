@@ -91,7 +91,7 @@ export async function practiceFacts(
 			instructions: calendar.publicInstructions,
 			replaced: calendar.replacements,
 			kinds: calendar.types
-				.filter((type) => type.location === "site")
+				.filter((type) => type.location === "site" && !type.video)
 				.map((type) => ({
 					type_id: type.id,
 					name: type.name,
@@ -99,6 +99,10 @@ export async function practiceFacts(
 					for_patients: type.audience,
 				})),
 			home_visits: calendar.types.some((type) => type.location === "home"),
+			// Their link leaves by email, which a caller does not give.
+			held_by_video_booked_only_online: calendar.types
+				.filter((type) => type.video)
+				.map((type) => type.name),
 		})),
 	};
 }

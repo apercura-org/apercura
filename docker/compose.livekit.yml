@@ -1,0 +1,61 @@
+# The media server of the consultations by video (docs/teleconsultation.md). Optional: nothing
+# else in this folder needs it, and the app never uses it without FEATURE_TELECONSULTATION=true.
+#
+#   docker compose --env-file docker/.env.selfhost -f docker/compose.livekit.yml up -d
+#
+# It carries the sound and picture of consultations: run it where health data may be hosted
+# (HDS, in France), like the app itself. It records nothing: no egress service is deployed.
+#
+# Network. The host's own, as LiveKit deploys it: media has to leave from the address browsers are
+# given, which a bridge network would hide. On a Linux host, open in the firewall:
+#
+#   7881/tcp          media over TCP, where UDP is blocked
+#   50000-60000/udp   media
+#   3478/udp          TURN and STUN, for browsers behind a strict network address translation
+#
+# and keep 7880/tcp closed: it is plain HTTP, for the reverse proxy on this host, which serves
+# LIVEKIT_URL over TLS and passes WebSocket upgrades on.
+#
+# TURN. Some hospital networks let nothing out but TLS on port 443. To serve them, give TURN a host
+# name and a certificate of its own, and replace `udp_port` below with:
+#
+#   tls_port: 443            # or 5349, with a layer 4 proxy that brings 443 to it
+#   cert_file: /certs/turn.crt
+#   key_file: /certs/turn.key
+#
+# With neither, LiveKit sends browsers to Google's public STUN servers, which then see the
+# addresses of patients: keep one of them.
+
+services:
+  livekit:
+    image: livekit/livekit-server:v1.14.0
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      # The pair the app signs its tokens with.
+      LIVEKIT_KEYS: "${LIVEKIT_API_KEY:?set LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET:?set LIVEKIT_API_SECRET}"
+      LIVEKIT_CONFIG: |
+        port: 7880
+        rtc:
+          tcp_port: 7881
+          port_range_start: 50000
+          port_range_end: 60000
+          # Given rather than discovered: the discovery asks a third party's STUN server.
+          use_external_ip: false
+          node_ip: ${LIVEKIT_NODE_IP:?set LIVEKIT_NODE_IP to the public IPv4 address of this host}
+        room:
+          # Only the app creates rooms: a token still valid cannot open a closed one again.
+          auto_create: false
+          max_participants: 2
+        turn:
+          enabled: true
+          domain: ${LIVEKIT_TURN_DOMAIN:?set LIVEKIT_TURN_DOMAIN to a name of this host}
+          udp_port: 3478
+        logging:
+          # Its informational lines name rooms.
+          level: warn
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

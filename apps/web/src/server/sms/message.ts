@@ -16,13 +16,15 @@ function shortName(name: string): string {
 /**
  * The reminder: date, time, practice and link, in the patient's language. A text message shows on a
  * locked screen and stays in two operators' records, so it says nothing of the reason, the
- * specialty or the patient. Nothing may follow the link: some phones would take it for its end.
+ * specialty or the patient. One held by video says so: the practice's name alone would send the
+ * patient there. Nothing may follow the link: some phones would take it for its end.
  */
 export function reminderText(input: {
 	startsAtMs: number;
 	timeZone: string;
 	locale: Locale;
 	practiceName: string;
+	byVideo: boolean;
 	link: string;
 }): string {
 	const t = createTranslator({
@@ -32,7 +34,7 @@ export function reminderText(input: {
 	});
 	const parts = slotParts(input.startsAtMs, input.timeZone, input.locale);
 	return toGsm7(
-		t("reminder", {
+		t(input.byVideo ? "videoReminder" : "reminder", {
 			date: parts.dayLabel,
 			time: slotTime(parts),
 			practice: shortName(input.practiceName),

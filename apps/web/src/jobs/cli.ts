@@ -3,17 +3,18 @@
  *
  *   bun run jobs:tick            expirations, waiting list, reminders, outbox, notifications,
  *                                closed practices, absences, new patients and their alerts,
- *                                external calendars, travel times, next free slots, purges,
- *                                queued listing counts, retention, replacements, openings,
- *                                messages, phone assistant, paid services, admin alerts,
- *                                expired rate-limit counters and the monthly open data files
+ *                                external calendars, travel times, next free slots, video calls
+ *                                left open, purges, queued listing counts, retention,
+ *                                replacements, openings, messages, phone assistant, paid services,
+ *                                admin alerts, expired rate-limit counters and the monthly open
+ *                                data files
  *   bun run jobs:tick outbox     one sub-job only (expire | waitlist | reminders | outbox |
  *                                notifications | closures | absences | new-patients |
  *                                new-patient-alerts | calendar-sync | travel-times | next-free |
- *                                purge | claim-documents | claim-letters | landing-counts |
- *                                requests | page-views | locum | openings | messaging | voice |
- *                                pro-api | billing | admin-alerts | rate-limits | audit-log |
- *                                open-data)
+ *                                video-calls | purge | claim-documents | claim-letters |
+ *                                landing-counts | requests | page-views | locum | openings |
+ *                                messaging | voice | pro-api | billing | admin-alerts |
+ *                                rate-limits | audit-log | open-data)
  *   bun run jobs:tick sms        reminders by text message (FEATURE_SMS), part of every tick
  *   bun run jobs:tick rotate-keys after a master key rotation, never scheduled: moves every
  *                                key and platform ciphertext to ENCRYPTION_ACTIVE_KEY
@@ -41,6 +42,7 @@ const SUB_JOBS = [
 	"calendar-sync",
 	"travel-times",
 	"next-free",
+	"video-calls",
 	"purge",
 	"claim-documents",
 	"claim-letters",
@@ -104,6 +106,7 @@ async function main() {
 			"travel-times": () => jobs.travelTimesJob(db, now()),
 			"next-free": () =>
 				jobs.withAdvisoryLock(db, "jobs:next-free", () => jobs.refreshAllNextFree(db, now())),
+			"video-calls": () => jobs.videoCallsJob(db, now()),
 			purge: () => jobs.withAdvisoryLock(db, "jobs:purge", () => jobs.purge(db, now())),
 			"claim-documents": () => jobs.purgeClaimDocumentsJob(db, now()),
 			"claim-letters": () => jobs.claimLettersJob(db, now()),

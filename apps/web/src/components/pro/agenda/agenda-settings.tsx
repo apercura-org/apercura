@@ -7,6 +7,7 @@ import { type ComponentProps, useState } from "react";
 import { Link } from "~/i18n/navigation";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { useTRPC } from "~/trpc/client";
+import { VideoTypes } from "../teleconsultation/video-types";
 import { BookingRules } from "./settings/booking-rules";
 import { CalendarSyncSettings } from "./settings/calendar-sync-settings";
 import { ExceptionsEditor } from "./settings/exceptions-editor";
@@ -36,6 +37,7 @@ export function AgendaSettings({
 	calendarSync,
 	sms,
 	homeRounds,
+	teleconsultation,
 }: {
 	organizationId: string;
 	/** Set when the practitioner's own calendar can be linked (FEATURE_CALENDAR_SYNC). */
@@ -44,11 +46,14 @@ export function AgendaSettings({
 	sms: boolean;
 	/** Whether travel times may come from the distance (FEATURE_HOME_ROUNDS). */
 	homeRounds: boolean;
+	/** Whether appointments may be held by video (FEATURE_TELECONSULTATION). */
+	teleconsultation: boolean;
 }) {
 	const t = useTranslations("Agenda.settings");
 	const tSms = useTranslations("Sms.settings");
 	const tRounds = useTranslations("HomeRounds.settings");
 	const tCommon = useTranslations("Agenda.common");
+	const tVideo = useTranslations("Teleconsultation.settings");
 	const locale = useLocale();
 	const trpc = useTRPC();
 	const queryClient = useQueryClient();
@@ -86,6 +91,7 @@ export function AgendaSettings({
 			? [
 					["settings-gate", t("gate.heading")],
 					["settings-types", t("types.heading")],
+					...(teleconsultation ? [["settings-video", tVideo("heading")] as const] : []),
 					["settings-rules", t("rules.heading")],
 					["settings-exceptions", t("exceptions.heading")],
 					["settings-booking", t("booking.heading")],
@@ -143,6 +149,7 @@ export function AgendaSettings({
 						calendarSync={calendarSync}
 						sms={sms}
 						homeRounds={homeRounds}
+						teleconsultation={teleconsultation}
 						onChanged={refresh}
 					/>
 				) : null}
@@ -162,6 +169,7 @@ function CalendarSettings({
 	calendarSync,
 	sms,
 	homeRounds,
+	teleconsultation,
 	onChanged,
 }: {
 	organizationId: string;
@@ -173,11 +181,13 @@ function CalendarSettings({
 	calendarSync: CalendarSyncOptions | null;
 	sms: boolean;
 	homeRounds: boolean;
+	teleconsultation: boolean;
 	onChanged: () => Promise<unknown>;
 }) {
 	const t = useTranslations("Agenda.settings");
 	const tSms = useTranslations("Sms.settings");
 	const tRounds = useTranslations("HomeRounds.settings");
+	const tVideo = useTranslations("Teleconsultation.settings");
 	const editor = { organizationId, calendar, onChanged };
 	return (
 		<div className="flex flex-col gap-12 lg:gap-16">
@@ -188,6 +198,11 @@ function CalendarSettings({
 			<SettingsSection id="settings-types" title={t("types.heading")} lead={t("types.lead")}>
 				<TypesEditor {...editor} />
 			</SettingsSection>
+			{teleconsultation ? (
+				<SettingsSection id="settings-video" title={tVideo("heading")} lead={tVideo("lead")}>
+					<VideoTypes {...editor} />
+				</SettingsSection>
+			) : null}
 			<SettingsSection id="settings-rules" title={t("rules.heading")} lead={t("rules.lead")}>
 				<RulesEditor {...editor} />
 			</SettingsSection>

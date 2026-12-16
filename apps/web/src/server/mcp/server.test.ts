@@ -421,6 +421,7 @@ describe("list_appointment_slots", () => {
 						durationMin: 15,
 						audience: "all",
 						location: "site" as const,
+						video: true,
 						serviceArea: [],
 					},
 				],
@@ -484,11 +485,13 @@ describe("list_appointment_slots", () => {
 		const [calendar] = answer.calendars as {
 			appointmentTypes: {
 				durationMinutes: number;
+				byVideo: boolean;
 				availability: { slots: { startsAt: string; localTime: string; bookingUrl: string }[] };
 			}[];
 		}[];
 		const type = calendar?.appointmentTypes[0];
 		expect(type?.durationMinutes).toBe(15);
+		expect(type?.byVideo).toBe(true);
 		const slot = type?.availability.slots[0];
 		expect(slot).toMatchObject({ startsAt: start.toISOString(), localTime: "09:30" });
 		const link = new URL(slot?.bookingUrl ?? "");

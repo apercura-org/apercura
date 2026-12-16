@@ -6,6 +6,7 @@ import { and, eq, gt, sql } from "drizzle-orm";
 import { bookingLinkQuery } from "~/components/booking/preselection";
 import { toLocale } from "~/i18n/locales";
 import { type AuditContext, readWaitlistEmail, revealOtpCode } from "~/server/phi";
+import { videoTypePlace } from "~/server/teleconsultation/texts";
 import { type CalendarRow, findCalendar, findType } from "../availability";
 import { waitlistEnabled } from "../config";
 import { BookingError } from "../errors";
@@ -236,7 +237,12 @@ async function compose(
 		label: t("waitlistWithdrawAction"),
 	};
 	const who = { label: t("labels.with"), value: place.practitionerName };
-	const where = place.address ? [{ label: t("labels.address"), value: place.address }] : [];
+	const byVideo = await videoTypePlace(db, entry.appointmentTypeId, locale);
+	const where = byVideo
+		? [{ label: t("labels.place"), value: byVideo }]
+		: place.address
+			? [{ label: t("labels.address"), value: place.address }]
+			: [];
 	const headers = {
 		"List-Unsubscribe": `<${appOrigin()}${waitlistWithdrawalAction(locale, token)}>`,
 		"List-Unsubscribe-Post": "List-Unsubscribe=One-Click",

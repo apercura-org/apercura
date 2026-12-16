@@ -166,6 +166,8 @@ export async function listAppointmentSlots(ctx: McpContext, input: AppointmentSl
 						durationMinutes: type.durationMin,
 						forPatients: type.audience,
 						location: type.location,
+						// The patient then goes nowhere: `place` is only where the practice is.
+						byVideo: type.video,
 						homeVisitArea:
 							type.location === "home"
 								? type.serviceArea.map((commune) => ({

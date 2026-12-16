@@ -22,6 +22,7 @@ import { bookingSlots } from "~/server/booking/public";
 import type { BookingRuntime } from "~/server/booking/runtime";
 import { ToolFailure } from "~/server/mcp/result";
 import { normalizePatientPhone } from "~/server/phi";
+import { videoTypeIds } from "~/server/teleconsultation/types";
 import {
 	type CallScope,
 	cancelByPhone,
@@ -196,6 +197,24 @@ export function callTools(context: CallToolsContext): VoiceTools {
 		return number ?? "";
 	};
 
+	/** A kind of appointment that can be taken by phone: at the practice. */
+	const phoneType = async (calendarId: string, typeId: string) => {
+		const type = await findType(rt.db, calendarId, typeId);
+		if (type.location === "home") {
+			throw new Refused(
+				"HOME_VISIT",
+				"Home visits are requested with request_home_visit, if you have it.",
+			);
+		}
+		if ((await videoTypeIds(rt.db, [type.id])).has(type.id)) {
+			throw new Refused(
+				"BY_VIDEO",
+				"This kind is held by video and its link is sent by email: it is booked online, on the practice's page, never by phone. Say so, or offer to take a message if you can.",
+			);
+		}
+		return type;
+	};
+
 	const freeTimes = async (input: unknown): Promise<ToolOutcome> => {
 		const asked = parse(inputs.free_times, input);
 		const calendar = await findCalendar(rt.db, asked.calendar_id, {
@@ -203,13 +222,7 @@ export function callTools(context: CallToolsContext): VoiceTools {
 			practitionerId,
 			openOnly: true,
 		});
-		const type = await findType(rt.db, calendar.id, asked.type_id);
-		if (type.location === "home") {
-			return refused(
-				"HOME_VISIT",
-				"Home visits are requested with request_home_visit, if you have it.",
-			);
-		}
+		const type = await phoneType(calendar.id, asked.type_id);
 		const today = localToday(calendar.timeZone, rt.nowMs());
 		const from = asked.from && asked.from > today ? asked.from : today;
 		const days = VOICE_SERVER_LIMITS.daysRead;
@@ -251,10 +264,10 @@ export function callTools(context: CallToolsContext): VoiceTools {
 			practitionerId,
 			openOnly: true,
 		});
+		const type = await phoneType(calendar.id, asked.type_id);
 		let appointmentId = "simulation";
-		let typeName: string;
+		let typeName = type.name;
 		if (simulated) {
-			const type = await findType(rt.db, calendar.id, asked.type_id);
 			const { slots } = await bookingSlots(rt, {
 				calendarId: calendar.id,
 				typeId: type.id,
@@ -264,11 +277,10 @@ export function callTools(context: CallToolsContext): VoiceTools {
 			if (!slots.some((slot) => slot.getTime() === asked.starts_at.getTime())) {
 				return refused("NOT_POSSIBLE", "This time is not free. Ask free_times again.");
 			}
-			typeName = type.name;
 		} else {
 			const held = await holdByPhone(rt, scope, {
 				calendarId: calendar.id,
-				typeId: asked.type_id,
+				typeId: type.id,
 				startsAt: asked.starts_at,
 				patient: {
 					firstName: asked.first_name,

@@ -42,6 +42,8 @@ export interface CspOptions {
 	mapOrigins?: readonly string[];
 	/** Origins photos are served from when it is not the app (S3_PUBLIC_URL). */
 	imageOrigins?: readonly string[];
+	/** Origins of the media server, on the pages of a video consultation only. */
+	callOrigins?: readonly string[];
 	/**
 	 * Lets the page frame our own documents: the practitioner space, whose share kit previews the
 	 * card (the whole space, as a client navigation keeps the policy of the page it started from),
@@ -71,6 +73,7 @@ export function contentSecurityPolicy(options: CspOptions = {}): string {
 	const dev = options.development === true;
 	const map = unique(options.mapOrigins ?? []);
 	const images = unique(options.imageOrigins ?? []);
+	const calls = unique(options.callOrigins ?? []);
 	if (options.nonce !== undefined && !/^[A-Za-z0-9+/_-]{16,}={0,2}$/.test(options.nonce)) {
 		throw new Error("Invalid CSP nonce");
 	}
@@ -85,7 +88,7 @@ export function contentSecurityPolicy(options: CspOptions = {}): string {
 		["style-src", "'self'", "'unsafe-inline'"],
 		["img-src", "'self'", "data:", "blob:", ...map, ...images],
 		["font-src", "'self'", "data:"],
-		["connect-src", "'self'", ...map, ...(dev ? ["ws:", "wss:"] : [])],
+		["connect-src", "'self'", ...map, ...calls, ...(dev ? ["ws:", "wss:"] : [])],
 		["worker-src", "'self'", "blob:"],
 		["child-src", "'self'", "blob:"],
 		["manifest-src", "'self'"],
@@ -158,6 +161,28 @@ export const PERMISSIONS_POLICY = [
 	"xr-spatial-tracking=()",
 ].join(", ");
 
+/**
+ * The same on a page that holds a video consultation, whose document alone may use the camera, the
+ * microphone and the sound of a call; the practitioner may also show their screen. A policy
+ * belongs to the document, so these pages are opened by a full load, never by a client navigation.
+ */
+export function callPermissionsPolicy({ screen }: { screen: boolean }): string {
+	const allowed = ["autoplay", "camera", "microphone", ...(screen ? ["display-capture"] : [])];
+	return PERMISSIONS_POLICY.split(", ")
+		.map((entry) => {
+			const [feature = ""] = entry.split("=");
+			return allowed.includes(feature) ? `${feature}=(self)` : entry;
+		})
+		.join(", ");
+}
+
+/** The pages of a video consultation: the patient's, and the practitioner's of one appointment. */
+export function callPathPattern(prefixes: readonly string[]): RegExp {
+	return new RegExp(
+		`^/${prefixGroup(prefixes)}/(?:rdv/teleconsultation|pro/agenda/teleconsultation/[^/]+)/?$`,
+	);
+}
+
 /** Two years and every subdomain: what the HSTS preload list requires (https://hstspreload.org). */
 export const HSTS = "max-age=63072000; includeSubDomains";
 /** The same with `preload`: the domain may then be submitted to the browsers' preload list. */
@@ -194,13 +219,15 @@ export function baseSecurityHeaders(options: {
 }
 
 /**
- * The practitioner space, the appointment page and the page that leaves a waiting list, under any
- * locale prefix (`fr`, `fr-en`…):
+ * The practitioner space, the appointment page, its video consultation and the page that leaves a
+ * waiting list, under any locale prefix (`fr`, `fr-en`…):
  * rendered per request.
  */
 export function noncePathPattern(prefixes: readonly string[]): RegExp {
 	// `/pro` itself is the public, cached presentation page: static policy.
-	return new RegExp(`^/${prefixGroup(prefixes)}/(?:pro/.+|rdv(?:/liste-attente)?/?)$`);
+	return new RegExp(
+		`^/${prefixGroup(prefixes)}/(?:pro/.+|rdv(?:/(?:liste-attente|teleconsultation))?/?)$`,
+	);
 }
 
 /** A fresh nonce: 16 random bytes in base64. */

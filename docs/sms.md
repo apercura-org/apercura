@@ -16,7 +16,7 @@ Three choices come before a message leaves:
 ## What the message says
 
 The date, the time, the practice's name and the link of the appointment, in the language the patient
-booked in. Never the reason, the specialty nor the patient's name: a text message shows on a locked
+booked in, and that it is held by video when it is. Never the reason, the specialty nor the patient's name: a text message shows on a locked
 screen and stays in the operators' records. The practice's name is the one of its account: the
 agenda settings show the message as a patient receives it, so that a practice whose name says too
 much can see it.

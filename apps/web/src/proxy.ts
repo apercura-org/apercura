@@ -20,6 +20,7 @@ import { MODULES_SEGMENT } from "./lib/public-modules";
 import { requestHost } from "./lib/request-host";
 import {
 	API_CONTENT_SECURITY_POLICY,
+	callPathPattern,
 	contentSecurityPolicy,
 	newNonce,
 	noncePathPattern,
@@ -53,6 +54,7 @@ import { isSwitchedOffGuide, pageWithModules } from "./server/public-modules";
 import { SEARCH_CHECKED_HEADER, searchRedirect } from "./server/search-redirect";
 import { timed, withServerTiming } from "./server/server-timing";
 import { structuresOffered } from "./server/structures/config";
+import { callOrigins, teleconsultationEnabled } from "./server/teleconsultation/config";
 import { territoriesOffered } from "./server/territories/config";
 import { missingTerritoryPage } from "./server/territories/routes";
 import { voiceAssistantEnabled } from "./server/voice/enabled";
@@ -92,6 +94,7 @@ function intlFor(pathname: string) {
 
 const NONCE_PATHS = noncePathPattern(LOCALE_SEGMENTS);
 const WIDGET_PATHS = widgetPathPattern(LOCALE_SEGMENTS);
+const CALL_PATHS = callPathPattern(LOCALE_SEGMENTS);
 
 function cspOptions() {
 	const production = process.env.NODE_ENV === "production";
@@ -118,10 +121,11 @@ function cachedPagePolicy(): { csp: string } {
 }
 
 /**
- * The page's Content-Security-Policy (see ~/lib/security-headers): with a
- * fresh nonce for the practitioner space and the appointment page, rendered
- * per request; the frames' own, which lets other sites frame them; the static policy for cached
- * public pages and redirects, which lets the one page that previews a frame show it.
+ * The page's Content-Security-Policy (see ~/lib/security-headers): with a fresh nonce for the
+ * practitioner space and the appointment page, rendered per request (the pages of a video
+ * consultation also reach the media server); the frames' own, which lets other sites frame them;
+ * the static policy for cached public pages and redirects, which lets the one page that previews a
+ * frame show it.
  */
 function pagePolicy(request: NextRequest): { csp: string; nonce?: string } {
 	if (WIDGET_PATHS.test(request.nextUrl.pathname)) {
@@ -138,7 +142,8 @@ function pagePolicy(request: NextRequest): { csp: string; nonce?: string } {
 	const nonce = newNonce();
 	// The appointment page frames nothing.
 	const ownFrames = request.nextUrl.pathname.includes("/pro/");
-	return { csp: contentSecurityPolicy({ ...cspOptions(), nonce, ownFrames }), nonce };
+	const call = CALL_PATHS.test(request.nextUrl.pathname) ? { callOrigins: callOrigins() } : {};
+	return { csp: contentSecurityPolicy({ ...cspOptions(), ...call, nonce, ownFrames }), nonce };
 }
 
 /**
@@ -504,6 +509,18 @@ function waitlistNotFound(request: NextRequest): NextResponse | null {
 	return secured(NextResponse.rewrite(target), cachedPagePolicy());
 }
 
+/** Video consultations switched off, or a market without online booking: a real 404. */
+function callNotFound(request: NextRequest): NextResponse | null {
+	const { pathname } = request.nextUrl;
+	const locale = CALL_PATHS.test(pathname) ? localeOf(pathname) : undefined;
+	if (!locale || (teleconsultationEnabled() && BOOKING_COUNTRIES.includes(marketOf(locale)))) {
+		return null;
+	}
+	const target = request.nextUrl.clone();
+	target.pathname = notFoundPath(locale);
+	return secured(NextResponse.rewrite(target), cachedPagePolicy());
+}
+
 const LOCALE_PREFIX = new RegExp(`^/(?:${LOCALE_SEGMENTS.join("|")})(?:/|$)`, "i");
 
 /**
@@ -528,7 +545,8 @@ const LOCALE_PREFIX = new RegExp(`^/(?:${LOCALE_SEGMENTS.join("|")})(?:/|$)`, "i
  *    and of the practice site's editor where there are none (`hiddenNotificationsPage`,
  *    `hiddenPracticeSitePage`), and of a territory's page that is not online
  *    (`missingTerritoryPage`).
- * 6c. The pages of a module that is switched off: a 404 (`switchedOffPage`).
+ * 6c. The pages of a module that is switched off: a 404 (`switchedOffPage`,
+ *    `callNotFound`).
  * 6d. France's static pages that speak of a module (its tools, the privacy notice, the terms, the
  *    guides): served from their copy for the modules switched on (`pageWithModules`).
  * 7. Locale routing (next-intl): every locale under its prefix (`/fr`, `/fr-en`, `/fr-de`…).
@@ -571,6 +589,8 @@ export default async function proxy(request: NextRequest) {
 	if (switchedOff) return switchedOff;
 	const waitlistOff = waitlistNotFound(request);
 	if (waitlistOff) return waitlistOff;
+	const callOff = callNotFound(request);
+	if (callOff) return callOff;
 	const shortcut = await searchShortcut(request);
 	const timing = <T extends Response>(answer: T): T => {
 		if (shortcut.serverTiming) answer.headers.set("Server-Timing", shortcut.serverTiming);

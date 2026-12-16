@@ -647,6 +647,12 @@ perimeter from the server; the practitioner may hand the street and the commune 
 application of their own device, and the page says so before. A printed round holds names and
 addresses: the practice is responsible for the sheet.
 
+Consultations by video (`FEATURE_TELECONSULTATION`, off by default,
+[how it works](../teleconsultation.md)) carry the sound and picture of care through a media server
+the operator runs. Nothing is recorded; when a call started and ended and which side came are kept
+with the appointment. This assessment does not cover it yet: complete it, and have the media server
+hosted like the application, before it is turned on.
+
 #### 3.6.3 Retention and backups
 
 Patient data is purged at the end of the appointment plus 90 days by default (30 to 365 set

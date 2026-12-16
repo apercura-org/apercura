@@ -123,7 +123,7 @@ For a practitioner who takes online bookings on Apercura.
 | `patient`                     | `new`, `existing` | Optional: types open to that kind of patient                     |
 
 Returns each open calendar (place, time zone, whether it accepts new patients, the practice's
-instructions) and its appointment types (name, duration, at the practice or home visit), each
+instructions) and its appointment types (name, duration, at the practice, by video or home visit), each
 with up to 40 free times. Every calendar, type and time has a `bookingUrl`. A practitioner
 without online booking is answered with `online: false` and the page's public phone.
 

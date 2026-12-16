@@ -5389,6 +5389,7 @@
 			"lastName": "Last name",
 			"email": "Email (optional)",
 			"emailHint": "The first email only asks the patient to confirm this address. Details follow once confirmed, so a typo never sends them to a stranger.",
+			"videoWithoutEmail": "This appointment is held by video and its link is sent by email only. Without an email address, the patient will not receive it: add one, or choose an appointment at the practice.",
 			"phone": "Phone (optional)",
 			"submit": "Add the appointment",
 			"submitBlock": "Block this time",
@@ -19565,6 +19566,187 @@
 			"open": "Your page is already verified: open the openings"
 		}
 	},
+	"Teleconsultation": {
+		"place": {
+			"byVideo": "By video"
+		},
+		"email": {
+			"open": "Open the video consultation",
+			"note": "The link opens 10 minutes before the appointment. No account and nothing to install: a browser is enough."
+		},
+		"manage": {
+			"title": "Your consultation by video",
+			"body": "The page opens on {opensAt}. You can check your camera and microphone there, then wait for the practitioner.",
+			"open": "Open the video consultation"
+		},
+		"settings": {
+			"heading": "Consultations by video",
+			"lead": "Choose the appointment types held by video. The patient receives a link instead of your address.",
+			"empty": "Create an appointment type at the practice first.",
+			"booked": "Appointments already booked keep the place they were booked with.",
+			"savedVideo": "{name}: new appointments are held by video.",
+			"savedPlace": "{name}: new appointments are held at the practice.",
+			"failed": "The consultations by video could not be loaded or saved. Try again."
+		},
+		"entry": {
+			"label": "Consultation by video",
+			"loading": "Loading the consultation by video",
+			"failed": "The state of the consultation by video could not be read.",
+			"early": "The consultation opens: {time}.",
+			"closed": "The consultation by video is closed.",
+			"ended": "The consultation by video has ended.",
+			"waiting": "The patient is in the waiting room.",
+			"started": "The patient has been let in.",
+			"notWaiting": "The patient is not in the waiting room yet.",
+			"open": "Open the video consultation",
+			"assistant": "Only a practitioner enters a consultation."
+		},
+		"log": {
+			"purpose": "Consultation by video",
+			"join_call": "Entered the consultation",
+			"admit_call": "Patient let in",
+			"end_call": "Consultation ended"
+		},
+		"patient": {
+			"metaTitle": "Consultation by video",
+			"title": "Consultation by video",
+			"loading": "Loading your consultation",
+			"offline": "The server does not answer. This page keeps trying.",
+			"emergency": "In a life-threatening emergency, do not wait here: call {numbers}.",
+			"appointment": "Appointment with {practitioner}: {date}.",
+			"early": "The waiting room opens: {time}. You can leave this page open.",
+			"before": {
+				"title": "Before you enter",
+				"body": "{practitioner} is expecting you. Check your camera and microphone, then enter the waiting room.",
+				"wait": "Enter the waiting room",
+				"join": "Join the consultation"
+			},
+			"waiting": {
+				"title": "You are in the waiting room",
+				"body": "{practitioner} can see that you are here and will let you in. Keep this page open.",
+				"leave": "Leave the waiting room"
+			},
+			"ended": {
+				"title": "The consultation has ended",
+				"body": "{practitioner} ended the consultation. You can close this page."
+			},
+			"closed": {
+				"title": "This consultation is closed",
+				"body": "The appointment is over, was moved or was cancelled. The link in your latest email shows where it stands."
+			},
+			"invalid": {
+				"title": "This link leads to no consultation",
+				"body": "Open it again from your confirmation email, in full."
+			}
+		},
+		"staff": {
+			"metaTitle": "Consultation by video",
+			"title": "Consultation by video",
+			"lead": "Open the room, then let the patient in. Nothing is recorded.",
+			"loading": "Loading the consultation",
+			"loadFailed": "The consultation could not be loaded.",
+			"retry": "Try again",
+			"when": "{date}, until {end}",
+			"early": "The consultation opens: {time}.",
+			"closed": "This consultation is closed: its time is over, or the appointment was cancelled.",
+			"ended": "The consultation has ended. You can open it again if it was ended by mistake.",
+			"waiting": "The patient is in the waiting room.",
+			"notWaiting": "The patient is not in the waiting room yet.",
+			"open": "Open the room",
+			"openAgain": "Open the room again",
+			"assistant": "Only a practitioner enters a consultation.",
+			"with": "Patient: {name}",
+			"failed": "That did not work. Try again.",
+			"admit": "Let the patient in",
+			"end": "End the consultation",
+			"endTitle": "End the consultation for both of you?",
+			"endBody": "The room closes and the patient is disconnected.",
+			"endKeep": "Continue the consultation"
+		},
+		"devices": {
+			"intro": "Your browser will ask to use your camera and microphone. The check stays on your device.",
+			"check": "Check camera and microphone",
+			"again": "Check again",
+			"denied": {
+				"title": "The browser refused access",
+				"body": "Allow the camera and microphone for this site in your browser’s settings, then check again. You can also enter without them."
+			},
+			"missing": {
+				"title": "A device was not found",
+				"body": "Connect a camera or microphone, then check again. A camera is not required."
+			},
+			"busy": {
+				"title": "A device could not be started",
+				"body": "Another program may be using it. Close that program, then check again."
+			},
+			"cameraWorks": "Your camera works.",
+			"noCamera": "No camera: you will be heard, not seen.",
+			"heard": "Your microphone picks up sound.",
+			"speak": "Say a few words to test your microphone.",
+			"preview": "What your camera shows",
+			"level": "Microphone level",
+			"useCamera": "Enter with the camera on"
+		},
+		"room": {
+			"title": "Consultation in progress",
+			"state": {
+				"connecting": "Connecting…",
+				"reconnecting": "The connection dropped. Reconnecting…",
+				"lost": "The connection is lost. Check your network, then connect again.",
+				"elsewhere": "The consultation is open in another window or on another device.",
+				"ended": "The consultation has ended."
+			},
+			"present": {
+				"patient": "The patient is connected.",
+				"practitioner": "The practitioner is connected."
+			},
+			"muted": {
+				"patient": "The patient is connected, with the microphone off.",
+				"practitioner": "The practitioner is connected, with the microphone off."
+			},
+			"absent": {
+				"patient": "The patient is not connected.",
+				"practitioner": "The practitioner is not connected."
+			},
+			"noPicture": {
+				"patient": "The patient’s camera is off.",
+				"practitioner": "The practitioner’s camera is off."
+			},
+			"picture": {
+				"screen": "Shared screen",
+				"patient": "The patient’s camera",
+				"practitioner": "The practitioner’s camera",
+				"own": "Your camera"
+			},
+			"retry": "Connect again",
+			"takeBack": "Continue in this window",
+			"soundBlocked": "Your browser is holding back the sound.",
+			"allowSound": "Turn the sound on",
+			"problem": {
+				"microphone": {
+					"title": "The microphone could not be turned on",
+					"body": "Allow it for this site in your browser’s settings, or close the program that uses it, then try again."
+				},
+				"camera": {
+					"title": "The camera could not be turned on",
+					"body": "The consultation goes on without it. Allow it in your browser’s settings to try again."
+				},
+				"screen": {
+					"title": "Your screen is not shared",
+					"body": "The browser did not allow it, or no window was chosen."
+				}
+			},
+			"controls": "Microphone, camera and screen",
+			"microphoneOff": "Turn the microphone off",
+			"microphoneOn": "Turn the microphone on",
+			"cameraOff": "Turn the camera off",
+			"cameraOn": "Turn the camera on",
+			"screenOff": "Stop sharing the screen",
+			"screenOn": "Share the screen",
+			"back": "Back",
+			"leave": "Leave the call"
+		}
+	},
 	"VoiceAssistant": {
 		"spoken": {
 			"opening": "Hello, this is an automated assistant, an artificial intelligence, answering for {practice}.",
@@ -20558,7 +20740,8 @@
 	},
 	"Sms": {
 		"text": {
-			"reminder": "Appointment: {date} at {time}, {practice}. View or cancel: {link}"
+			"reminder": "Appointment: {date} at {time}, {practice}. View or cancel: {link}",
+			"videoReminder": "Appointment by video: {date} at {time}, {practice}. View or cancel: {link}"
 		},
 		"booking": {
 			"reminder24": "Remind me by text message 24 hours before",

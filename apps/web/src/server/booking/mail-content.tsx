@@ -15,6 +15,7 @@ import {
 	revealOtpCode,
 } from "~/server/phi";
 import { siteAddressLine } from "~/server/queries/site-address";
+import { videoMailTexts } from "~/server/teleconsultation/texts";
 import {
 	agendaUrl,
 	appOrigin,
@@ -22,6 +23,7 @@ import {
 	manageUrl,
 	practitionerPageUrl,
 	senderAddress,
+	videoCallUrl,
 } from "./format";
 import { communeNames } from "./home-visit";
 import type { OutboxKind } from "./outbox";
@@ -105,6 +107,14 @@ const WITH_MANAGE_LINK = new Set<OutboxKind>([
 
 /** Kinds that name nobody, not even the reader: the page behind the link tells the rest. */
 const WITHOUT_GREETING = new Set<OutboxKind>(["practice_entry", "message_from_practice"]);
+
+/** Kinds that carry the link of a consultation by video: the appointment stands. */
+const WITH_VIDEO_LINK = new Set<OutboxKind>([
+	"booking_confirmed",
+	"booking_accepted",
+	"booking_rescheduled",
+	"reminder",
+]);
 
 interface Place {
 	practitionerName: string;
@@ -212,12 +222,15 @@ async function composePatientMail(
 	const commune = patient.commune
 		? ((await communeNames(db, [patient.commune])).get(patient.commune) ?? null)
 		: null;
-	// "À domicile — Lyon" for a home visit, the practice's address otherwise.
+	const video = await videoMailTexts(db, appointment.id, locale);
+	// "À domicile — Lyon" for a home visit, "by video", the practice's address otherwise.
 	const where = atHome
 		? { label: t("labels.place"), value: commune ? t("atHomeIn", { commune }) : t("atHome") }
-		: place.address
-			? { label: t("labels.address"), value: place.address }
-			: null;
+		: video
+			? { label: t("labels.place"), value: video.place }
+			: place.address
+				? { label: t("labels.address"), value: place.address }
+				: null;
 
 	let code: string | null = null;
 	if (kind === "booking_code") {
@@ -265,6 +278,13 @@ async function composePatientMail(
 	if (method === "REQUEST") {
 		notes.push(t("calendarNote"));
 	}
+	const videoLink =
+		video && token && WITH_VIDEO_LINK.has(kind)
+			? { href: videoCallUrl(locale, token), label: video.open }
+			: null;
+	if (video && videoLink) {
+		notes.push(video.note);
+	}
 
 	const { html, text } = await renderMail({
 		lang: locale,
@@ -286,6 +306,7 @@ async function composePatientMail(
 					}
 				: null,
 		notes,
+		secondary: videoLink,
 	});
 
 	const sender = senderAddress();
@@ -355,14 +376,17 @@ async function composePracticeMail(
 		const key = TEMPLATE[kind];
 		// A home visit says so, without the patient's commune or street: practice emails carry no
 		// patient data (the agenda shows it).
+		const video = await videoMailTexts(db, appointment.id, locale);
 		const details = [
 			{ label: t("labels.date"), value: slot.date },
 			{ label: t("labels.time"), value: slot.time },
 			...(appointment.location === "home"
 				? [{ label: t("labels.place"), value: t("atHome") }]
-				: place.address
-					? [{ label: t("labels.address"), value: place.address }]
-					: []),
+				: video
+					? [{ label: t("labels.place"), value: video.place }]
+					: place.address
+						? [{ label: t("labels.address"), value: place.address }]
+						: []),
 		];
 		if (kind === "practice_request" && appointment.expiresAt) {
 			const deadline = formatSlot(appointment.expiresAt.getTime(), place.timeZone, locale);

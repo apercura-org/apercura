@@ -31,6 +31,8 @@ export const GLOBAL_MAINTENANCE = [
 	"waitlistJob",
 	"newPatientAlertsJob",
 	"calendarSyncJob",
+	"videoCallsJob",
+	"closeLapsedCalls",
 	"adminAlertsJob",
 	"rateLimitsJob",
 	"auditLogJob",

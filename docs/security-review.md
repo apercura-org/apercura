@@ -572,6 +572,19 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
     settings say.
   - _Their permissions_: free/busy and a calendar of our own at Google. Microsoft cannot limit writing
     to one calendar: the application only ever names the one it created.
+- **Consultations by video (`FEATURE_TELECONSULTATION`, off by default)**:
+  - _Entering a call_: the patient needs the token of their appointment page, which browsers keep in
+    the fragment, and the practitioner's admission; the practice's side needs the agenda's write
+    permission and a role that gives care. Neither gets a token for the media server outside the
+    link's hours, except to come back to a call under way, for two hours after the planned end.
+  - _Tokens of the media server_: one random room, one role, two minutes, no name; neither side can
+    create, list or record rooms. A browser's token is in the query string of its connection: the
+    reverse proxy must not log it.
+  - _Camera and microphone_: refused by `Permissions-Policy` everywhere but on the call's two pages,
+    the only ones whose policy names the media server.
+  - _Data_: the room's name is erased at the end of the call and never logged; media is encrypted to
+    the server, not end to end.
+  - _Abuse_: 240 requests a minute per address, 30 connections per side per 10 minutes for one call.
 - **Minimisation of removed practitioners (issue #116, GDPR art. 5(1)(c))**:
   - _What stays_: the `directory.suppressions` row only (country, id scheme, national id,
     reason `objection` or `owner`, who recorded it, when). On a confirmed objection

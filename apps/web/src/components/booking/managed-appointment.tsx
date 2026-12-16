@@ -11,6 +11,7 @@ import { useTRPCClient } from "~/trpc/client";
 import { AppointmentMessages } from "./appointment-messages";
 import { bookingErrorCode, type ManagedAppointment, siteAddress } from "./booking-types";
 import { ManageReschedule } from "./manage-reschedule";
+import { VideoCallLink } from "./video-call-link";
 
 /**
  * The appointment behind the email link, and what the patient can still do online: confirm a
@@ -28,6 +29,7 @@ export function ManagedAppointmentView({
 }) {
 	const t = useTranslations("booking.manage");
 	const tEmail = useTranslations("booking.email");
+	const tVideo = useTranslations("Teleconsultation.place");
 	const tTaxonomy = useTranslations("taxonomy");
 	const tP = useTranslations("Practitioner");
 	const tSms = useTranslations("Sms.manage");
@@ -54,9 +56,11 @@ export function ManagedAppointmentView({
 			? appointment.homeCommune
 				? tEmail("atHomeIn", { commune: appointment.homeCommune })
 				: tEmail("atHome")
-			: site
-				? [site.name, siteAddress(site)].filter(Boolean).join(", ")
-				: null;
+			: appointment.video
+				? tVideo("byVideo")
+				: site
+					? [site.name, siteAddress(site)].filter(Boolean).join(", ")
+					: null;
 	const phone = site?.phone ? formatPhoneFr(site.phone) : null;
 	const patient = [appointment.patient.firstName, appointment.patient.lastName]
 		.filter(Boolean)
@@ -168,6 +172,10 @@ export function ManagedAppointmentView({
 					<FieldRow label={t("rows.patient")} value={patient} emptyLabel={tP("notProvided")} />
 				</FieldList>
 			</section>
+
+			{appointment.video && appointment.status === "confirmed" ? (
+				<VideoCallLink token={token} opensAt={label(appointment.video.opensAt.getTime())} />
+			) : null}
 
 			{appointment.needsConfirmation && live ? (
 				<section aria-labelledby="confirm-email" className="flex flex-col gap-3">

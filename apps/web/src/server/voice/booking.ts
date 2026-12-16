@@ -43,6 +43,7 @@ import {
 	patientIndexes,
 	sealAppointment,
 } from "~/server/phi";
+import { videoTypeIds } from "~/server/teleconsultation/types";
 import { VOICE_SERVER_LIMITS } from "./config";
 
 /*
@@ -188,6 +189,10 @@ export async function holdByPhone(
 			await expireStaleOverlapping(tx, { ...range, nowMs, actor: "patient" });
 			await assertTravelFree(tx, { ...range, travelMin: 0, nowMs });
 			await assertNotBusyElsewhere(tx, { ...range, travelMin: 0 });
+			// Turned to video since its times were given: the caller has no email for the link.
+			if ((await videoTypeIds(tx, [type.id])).has(type.id)) {
+				throw new BookingError("INVALID_INPUT");
+			}
 			await tx.insert(appointments).values({
 				id: appointmentId,
 				organizationId,

@@ -5387,6 +5387,7 @@
 			"lastName": "Apellidos",
 			"email": "Correo electrónico (opcional)",
 			"emailHint": "El primer correo electrónico solo pide al paciente que confirme esta dirección. Los detalles se envían una vez confirmada, para que un error tipográfico nunca los haga llegar a un desconocido.",
+			"videoWithoutEmail": "Esta cita es por vídeo y su enlace solo se envía por correo electrónico. Sin una dirección, el paciente no lo recibirá: añada una o elija una cita en la consulta.",
 			"phone": "Teléfono (opcional)",
 			"submit": "Añadir la cita",
 			"submitBlock": "Bloquear esta hora",
@@ -19563,6 +19564,187 @@
 			"open": "Su página ya está verificada: abrir los anuncios"
 		}
 	},
+	"Teleconsultation": {
+		"place": {
+			"byVideo": "Por vídeo"
+		},
+		"email": {
+			"open": "Abrir la consulta por vídeo",
+			"note": "El enlace se abre 10 minutos antes de la cita. Sin cuenta ni instalación: basta con un navegador."
+		},
+		"manage": {
+			"title": "Su consulta por vídeo",
+			"body": "La página se abre el {opensAt}. Allí podrá comprobar su cámara y su micrófono y después esperar al profesional.",
+			"open": "Abrir la consulta por vídeo"
+		},
+		"settings": {
+			"heading": "Consultas por vídeo",
+			"lead": "Elija los tipos de cita que se realizan por vídeo. El paciente recibe un enlace en lugar de su dirección.",
+			"empty": "Cree primero un tipo de cita en la consulta.",
+			"booked": "Las citas ya reservadas mantienen el lugar previsto al reservar.",
+			"savedVideo": "{name}: las nuevas citas se realizan por vídeo.",
+			"savedPlace": "{name}: las nuevas citas se realizan en la consulta.",
+			"failed": "No se han podido cargar o guardar las consultas por vídeo. Inténtelo de nuevo."
+		},
+		"entry": {
+			"label": "Consulta por vídeo",
+			"loading": "Cargando la consulta por vídeo",
+			"failed": "No se ha podido leer el estado de la consulta por vídeo.",
+			"early": "La consulta se abre: {time}.",
+			"closed": "La consulta por vídeo está cerrada.",
+			"ended": "La consulta por vídeo ha terminado.",
+			"waiting": "El paciente está en la sala de espera.",
+			"started": "Se ha dejado entrar al paciente.",
+			"notWaiting": "El paciente aún no está en la sala de espera.",
+			"open": "Abrir la consulta por vídeo",
+			"assistant": "Solo un profesional entra en una consulta."
+		},
+		"log": {
+			"purpose": "Consulta por vídeo",
+			"join_call": "Entrada en la consulta",
+			"admit_call": "Paciente admitido",
+			"end_call": "Consulta terminada"
+		},
+		"patient": {
+			"metaTitle": "Consulta por vídeo",
+			"title": "Consulta por vídeo",
+			"loading": "Cargando su consulta",
+			"offline": "El servidor no responde. Esta página sigue intentándolo.",
+			"emergency": "En una emergencia vital, no espere aquí: llame al {numbers}.",
+			"appointment": "Cita con {practitioner}: {date}.",
+			"early": "La sala de espera se abre: {time}. Puede dejar esta página abierta.",
+			"before": {
+				"title": "Antes de entrar",
+				"body": "{practitioner} le espera. Compruebe su cámara y su micrófono y entre después en la sala de espera.",
+				"wait": "Entrar en la sala de espera",
+				"join": "Unirse a la consulta"
+			},
+			"waiting": {
+				"title": "Está en la sala de espera",
+				"body": "{practitioner} ve que está aquí y le dejará entrar. Mantenga esta página abierta.",
+				"leave": "Salir de la sala de espera"
+			},
+			"ended": {
+				"title": "La consulta ha terminado",
+				"body": "{practitioner} ha terminado la consulta. Puede cerrar esta página."
+			},
+			"closed": {
+				"title": "Esta consulta está cerrada",
+				"body": "La cita ha pasado, se ha cambiado o se ha cancelado. El enlace de su último correo muestra su estado."
+			},
+			"invalid": {
+				"title": "Este enlace no lleva a ninguna consulta",
+				"body": "Ábralo de nuevo, completo, desde su correo de confirmación."
+			}
+		},
+		"staff": {
+			"metaTitle": "Consulta por vídeo",
+			"title": "Consulta por vídeo",
+			"lead": "Abra la sala y deje entrar después al paciente. No se graba nada.",
+			"loading": "Cargando la consulta",
+			"loadFailed": "No se ha podido cargar la consulta.",
+			"retry": "Intentar de nuevo",
+			"when": "{date}, hasta las {end}",
+			"early": "La consulta se abre: {time}.",
+			"closed": "Esta consulta está cerrada: su hora ha pasado o la cita se ha cancelado.",
+			"ended": "La consulta ha terminado. Puede abrirla de nuevo si se terminó por error.",
+			"waiting": "El paciente está en la sala de espera.",
+			"notWaiting": "El paciente aún no está en la sala de espera.",
+			"open": "Abrir la sala",
+			"openAgain": "Abrir la sala de nuevo",
+			"assistant": "Solo un profesional entra en una consulta.",
+			"with": "Paciente: {name}",
+			"failed": "No ha funcionado. Inténtelo de nuevo.",
+			"admit": "Dejar entrar al paciente",
+			"end": "Terminar la consulta",
+			"endTitle": "¿Terminar la consulta para ambos?",
+			"endBody": "La sala se cierra y el paciente queda desconectado.",
+			"endKeep": "Continuar la consulta"
+		},
+		"devices": {
+			"intro": "Su navegador pedirá usar su cámara y su micrófono. La comprobación no sale de su dispositivo.",
+			"check": "Comprobar la cámara y el micrófono",
+			"again": "Comprobar de nuevo",
+			"denied": {
+				"title": "El navegador ha denegado el acceso",
+				"body": "Permita la cámara y el micrófono para este sitio en los ajustes del navegador y compruebe de nuevo. También puede entrar sin ellos."
+			},
+			"missing": {
+				"title": "No se ha encontrado un dispositivo",
+				"body": "Conecte una cámara o un micrófono y compruebe de nuevo. La cámara no es obligatoria."
+			},
+			"busy": {
+				"title": "No se ha podido iniciar un dispositivo",
+				"body": "Puede que otro programa lo esté usando. Ciérrelo y compruebe de nuevo."
+			},
+			"cameraWorks": "Su cámara funciona.",
+			"noCamera": "Sin cámara: se le oirá, pero no se le verá.",
+			"heard": "Su micrófono capta el sonido.",
+			"speak": "Diga unas palabras para probar su micrófono.",
+			"preview": "Lo que muestra su cámara",
+			"level": "Nivel del micrófono",
+			"useCamera": "Entrar con la cámara activada"
+		},
+		"room": {
+			"title": "Consulta en curso",
+			"state": {
+				"connecting": "Conectando…",
+				"reconnecting": "Se ha cortado la conexión. Reconectando…",
+				"lost": "Se ha perdido la conexión. Compruebe su red y vuelva a conectarse.",
+				"elsewhere": "La consulta está abierta en otra ventana o en otro dispositivo.",
+				"ended": "La consulta ha terminado."
+			},
+			"present": {
+				"patient": "El paciente está conectado.",
+				"practitioner": "El profesional está conectado."
+			},
+			"muted": {
+				"patient": "El paciente está conectado, con el micrófono apagado.",
+				"practitioner": "El profesional está conectado, con el micrófono apagado."
+			},
+			"absent": {
+				"patient": "El paciente no está conectado.",
+				"practitioner": "El profesional no está conectado."
+			},
+			"noPicture": {
+				"patient": "La cámara del paciente está apagada.",
+				"practitioner": "La cámara del profesional está apagada."
+			},
+			"picture": {
+				"screen": "Pantalla compartida",
+				"patient": "Cámara del paciente",
+				"practitioner": "Cámara del profesional",
+				"own": "Su cámara"
+			},
+			"retry": "Volver a conectarse",
+			"takeBack": "Continuar en esta ventana",
+			"soundBlocked": "Su navegador está bloqueando el sonido.",
+			"allowSound": "Activar el sonido",
+			"problem": {
+				"microphone": {
+					"title": "No se ha podido activar el micrófono",
+					"body": "Permítalo para este sitio en los ajustes del navegador, o cierre el programa que lo usa, e inténtelo de nuevo."
+				},
+				"camera": {
+					"title": "No se ha podido activar la cámara",
+					"body": "La consulta continúa sin ella. Permítala en los ajustes del navegador para intentarlo de nuevo."
+				},
+				"screen": {
+					"title": "Su pantalla no se comparte",
+					"body": "El navegador no lo ha permitido o no se ha elegido ninguna ventana."
+				}
+			},
+			"controls": "Micrófono, cámara y pantalla",
+			"microphoneOff": "Apagar el micrófono",
+			"microphoneOn": "Activar el micrófono",
+			"cameraOff": "Apagar la cámara",
+			"cameraOn": "Activar la cámara",
+			"screenOff": "Dejar de compartir la pantalla",
+			"screenOn": "Compartir la pantalla",
+			"back": "Volver",
+			"leave": "Salir de la llamada"
+		}
+	},
 	"VoiceAssistant": {
 		"spoken": {
 			"opening": "Buenos días, le atiende un asistente automático, una inteligencia artificial, en nombre de {practice}.",
@@ -20556,7 +20738,8 @@
 	},
 	"Sms": {
 		"text": {
-			"reminder": "Su cita: {date} a las {time}, {practice}. Ver o cancelar: {link}"
+			"reminder": "Su cita: {date} a las {time}, {practice}. Ver o cancelar: {link}",
+			"videoReminder": "Su cita por vídeo: {date} a las {time}, {practice}. Ver o cancelar: {link}"
 		},
 		"booking": {
 			"reminder24": "Recordármela por SMS 24 horas antes",

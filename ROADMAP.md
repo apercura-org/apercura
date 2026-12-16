@@ -156,8 +156,11 @@ test, reflow at 390 px and a Lighthouse CI score of 100. What is left is manual:
     ([ADR 0002](./docs/adr/0002-multi-country.md)). Medic Remplacement already covered Belgium
     (INAMI numbers), Switzerland (GLN) and Germany (Approbation), and its notes live on in
     [`docs/reference/medical-systems-by-country.md`](./docs/reference/medical-systems-by-country.md).
-12. **Teleconsultation**, with a video provider that meets the same hosting requirements as the
-    rest of the booking data.
+12. **Teleconsultation**: the call and its waiting room are built, off by default
+    (`FEATURE_TELECONSULTATION`), on a media server the instance runs itself
+    ([how it works](./docs/teleconsultation.md)). Before it is turned on: a certified host of health
+    data for the app and that server, and the DPIA. Payment, prescriptions and documents are not
+    planned yet.
 13. **Home visits, next steps.** Self-employed nurses already book home visits
     ([#75](https://github.com/apercura-org/apercura/issues/75)): a service area of communes, the
     patient's address encrypted and shown to the practice only, a fixed travel time kept free

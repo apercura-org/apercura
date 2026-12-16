@@ -1056,6 +1056,12 @@ patients at home: travel counted from the distance between communes, the round o
 order to confirm. Nothing else is needed. For travel times by road, run an OSRM server of your own and
 set `ROUTING_URL`: [home-rounds.md](./home-rounds.md#a-routing-server-optional).
 
+## Consultations by video
+
+`FEATURE_TELECONSULTATION=true` lets a practice hold appointment types by video, on a LiveKit server
+you run with `docker/compose.livekit.yml`. Leave it off until the app and that server are with a
+certified host of health data. Setup, ports and what is kept: [teleconsultation.md](./teleconsultation.md).
+
 ## Backups and restore
 
 Three things to back up, together:

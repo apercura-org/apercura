@@ -128,6 +128,15 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"homeRounds.settings": AGENDA_OWNER,
 	"homeRounds.saveSettings": AGENDA_OWNER,
 
+	"teleconsultation.types": AGENDA_OWNER,
+	"teleconsultation.setType": AGENDA_OWNER,
+	"teleconsultation.state": AGENDA_READ,
+	"teleconsultation.open": AGENDA_WRITE,
+	"teleconsultation.admit": AGENDA_WRITE,
+	"teleconsultation.end": AGENDA_WRITE,
+	"teleconsultation.patient.status": PUBLIC,
+	"teleconsultation.patient.join": PUBLIC,
+
 	"team.list": anyTeam({ member: ["update"] }),
 	"team.invite": anyTeam({ invitation: ["create"] }),
 	"team.cancelInvitation": anyTeam({ invitation: ["cancel"] }),
@@ -546,6 +555,10 @@ describe("procedure access", () => {
 			"homeRounds.proposal",
 			"homeRounds.setMovable",
 			"homeRounds.move",
+			"teleconsultation.state",
+			"teleconsultation.open",
+			"teleconsultation.admit",
+			"teleconsultation.end",
 		]);
 	});
 

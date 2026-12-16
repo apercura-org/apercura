@@ -24,6 +24,7 @@ import { refreshNewPatients } from "../schedule/new-patients-job";
 import { runSms } from "../sms/job";
 import type { SmsProvider } from "../sms/provider";
 import { getStorage, type StorageDriver, storageConfigured } from "../storage";
+import { closeLapsedCalls } from "../teleconsultation/job";
 import { runVoiceJob } from "../voice/lifecycle";
 import { purgeAccountRequests } from "./calendar-sync/accounts/connect";
 import { processRevocations } from "./calendar-sync/accounts/revocations";
@@ -275,6 +276,13 @@ export async function purge(db: Database, nowMs: number) {
 				row.id,
 			]);
 		}
+		if (rows.length > 0) {
+			// That someone consulted by video, and when the call began, is about them too.
+			await tx.execute(sql`
+				delete from care.video_consultations v using care.appointments a
+				where a.id = v.appointment_id and a.purged_at = ${at(now)}
+			`);
+		}
 		for (const [organizationId, ids] of byOrganization) {
 			await writeAudit(
 				tx,
@@ -410,6 +418,11 @@ export function calendarSyncJob(db: Database, nowMs: number) {
 		]);
 		return { purged, revocations, reads, writes };
 	});
+}
+
+/** The video consultations nobody closed: their rooms, and what only served the call. */
+export function videoCallsJob(db: Database, nowMs: number) {
+	return withAdvisoryLock(db, "jobs:video-calls", () => closeLapsedCalls(db, nowMs));
 }
 
 /**
@@ -592,8 +605,9 @@ export function auditLogJob(db: Database) {
 /**
  * One `jobs:tick`: expirations, waiting list, reminders, outbox, text messages, notifications,
  * closed practices, absences, statements about new patients and their alerts, external calendars,
- * travel times, next free slots, purges, queued listing counts, retention, replacements, openings,
- * messages, the phone assistant's data, paid services, expired rate-limit counters and open data.
+ * travel times, next free slots, video calls left open, purges, queued listing counts, retention,
+ * replacements, openings, messages, the phone assistant's data, paid services, expired rate-limit
+ * counters and open data.
  */
 export async function runTick(db: Database, options: TickOptions = {}) {
 	const now = options.nowMs ?? Date.now;
@@ -628,6 +642,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 	const nextFree = await withAdvisoryLock(db, "jobs:next-free", () =>
 		refreshAllNextFree(db, now()),
 	);
+	const videoCalls = await videoCallsJob(db, now());
 	const purged = await withAdvisoryLock(db, "jobs:purge", () => purge(db, now()));
 	const claimDocuments = await purgeClaimDocumentsJob(db, now(), options.storage);
 	const claimLetters = await claimLettersJob(db, now());
@@ -659,6 +674,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 		calendarSync,
 		travelTimes,
 		nextFree,
+		videoCalls,
 		purged,
 		claimDocuments,
 		claimLetters,

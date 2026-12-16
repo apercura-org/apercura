@@ -18,6 +18,7 @@ import { calendarSyncEnabled } from "~/server/booking/calendar-sync/config";
 import { homeRoundsEnabled } from "~/server/booking/config";
 import { getProContext } from "~/server/pro-context";
 import { smsEnabled } from "~/server/sms/config";
+import { teleconsultationEnabled } from "~/server/teleconsultation/config";
 
 export const instant = false;
 
@@ -65,6 +66,7 @@ async function Settings({
 					}
 					sms={smsEnabled()}
 					homeRounds={homeRoundsEnabled()}
+					teleconsultation={teleconsultationEnabled()}
 				/>
 			) : (
 				<EmptyState

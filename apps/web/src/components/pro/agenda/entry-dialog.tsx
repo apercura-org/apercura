@@ -6,6 +6,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useTRPC } from "~/trpc/client";
+import { VideoCallEntry } from "../teleconsultation/video-call-entry";
 import {
 	type AgendaEntry,
 	errorCode,
@@ -38,6 +39,7 @@ export function EntryDialog({
 	const t = useTranslations("Agenda.entry");
 	const tCommon = useTranslations("Agenda.common");
 	const tMessages = useTranslations("PatientMessages.agenda");
+	const tVideo = useTranslations("Teleconsultation.place");
 	const trpc = useTRPC();
 	const refresh = useAgendaRefresh();
 	const patientName = usePatientName();
@@ -99,6 +101,9 @@ export function EntryDialog({
 									/>
 								</>
 							) : null}
+							{entry.video ? (
+								<FieldRow label={t("place")} value={tVideo("byVideo")} emptyLabel="—" />
+							) : null}
 							<FieldRow
 								label={t("phone")}
 								value={
@@ -139,6 +144,9 @@ export function EntryDialog({
 					<Notice tone="info" role="none">
 						{tCommon("busyElsewhere")}
 					</Notice>
+				) : null}
+				{entry.video && entry.status === "confirmed" ? (
+					<VideoCallEntry organizationId={organizationId} appointmentId={entry.id} />
 				) : null}
 				{problem ? <Notice tone="error">{problem}</Notice> : null}
 

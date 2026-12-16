@@ -5391,6 +5391,7 @@
 			"lastName": "Nachname",
 			"email": "E-Mail-Adresse (optional)",
 			"emailHint": "Die erste E-Mail bittet den Patienten nur, diese Adresse zu bestätigen. Die Einzelheiten folgen nach der Bestätigung, sodass ein Tippfehler sie nie an eine fremde Person schickt.",
+			"videoWithoutEmail": "Dieser Termin findet per Video statt, und der Link wird nur per E-Mail gesendet. Ohne E-Mail-Adresse erhält ihn der Patient nicht: Geben Sie eine an oder wählen Sie einen Termin in der Praxis.",
 			"phone": "Telefon (optional)",
 			"submit": "Termin hinzufügen",
 			"submitBlock": "Diese Uhrzeit sperren",
@@ -19569,6 +19570,187 @@
 			"open": "Ihre Seite ist bereits geprüft: Angebote öffnen"
 		}
 	},
+	"Teleconsultation": {
+		"place": {
+			"byVideo": "Per Video"
+		},
+		"email": {
+			"open": "Videosprechstunde öffnen",
+			"note": "Der Link öffnet sich 10 Minuten vor dem Termin. Kein Konto, keine Installation: Ein Browser genügt."
+		},
+		"manage": {
+			"title": "Ihre Videosprechstunde",
+			"body": "Die Seite öffnet am {opensAt}. Dort können Sie Kamera und Mikrofon prüfen und dann auf die Praxis warten.",
+			"open": "Videosprechstunde öffnen"
+		},
+		"settings": {
+			"heading": "Videosprechstunden",
+			"lead": "Wählen Sie die Terminarten, die per Video stattfinden. Die Patienten erhalten einen Link statt Ihrer Adresse.",
+			"empty": "Legen Sie zuerst eine Terminart in der Praxis an.",
+			"booked": "Bereits gebuchte Termine behalten den Ort, mit dem sie gebucht wurden.",
+			"savedVideo": "{name}: Neue Termine finden per Video statt.",
+			"savedPlace": "{name}: Neue Termine finden in der Praxis statt.",
+			"failed": "Die Videosprechstunden konnten nicht geladen oder gespeichert werden. Versuchen Sie es erneut."
+		},
+		"entry": {
+			"label": "Videosprechstunde",
+			"loading": "Videosprechstunde wird geladen",
+			"failed": "Der Stand der Videosprechstunde konnte nicht gelesen werden.",
+			"early": "Die Videosprechstunde öffnet: {time}.",
+			"closed": "Die Videosprechstunde ist geschlossen.",
+			"ended": "Die Videosprechstunde ist beendet.",
+			"waiting": "Der Patient ist im Wartezimmer.",
+			"started": "Der Patient wurde eingelassen.",
+			"notWaiting": "Der Patient ist noch nicht im Wartezimmer.",
+			"open": "Videosprechstunde öffnen",
+			"assistant": "Nur Behandelnde können eine Sprechstunde betreten."
+		},
+		"log": {
+			"purpose": "Videosprechstunde",
+			"join_call": "Sprechstunde betreten",
+			"admit_call": "Patient eingelassen",
+			"end_call": "Sprechstunde beendet"
+		},
+		"patient": {
+			"metaTitle": "Videosprechstunde",
+			"title": "Videosprechstunde",
+			"loading": "Ihre Sprechstunde wird geladen",
+			"offline": "Der Server antwortet nicht. Diese Seite versucht es weiter.",
+			"emergency": "Warten Sie bei Lebensgefahr nicht hier: Rufen Sie {numbers} an.",
+			"appointment": "Termin bei {practitioner}: {date}.",
+			"early": "Das Wartezimmer öffnet: {time}. Sie können diese Seite geöffnet lassen.",
+			"before": {
+				"title": "Bevor Sie eintreten",
+				"body": "{practitioner} erwartet Sie. Prüfen Sie Kamera und Mikrofon und betreten Sie dann das Wartezimmer.",
+				"wait": "Wartezimmer betreten",
+				"join": "An der Sprechstunde teilnehmen"
+			},
+			"waiting": {
+				"title": "Sie sind im Wartezimmer",
+				"body": "{practitioner} sieht, dass Sie da sind, und lässt Sie eintreten. Lassen Sie diese Seite geöffnet.",
+				"leave": "Wartezimmer verlassen"
+			},
+			"ended": {
+				"title": "Die Sprechstunde ist beendet",
+				"body": "{practitioner} hat die Sprechstunde beendet. Sie können diese Seite schließen."
+			},
+			"closed": {
+				"title": "Diese Sprechstunde ist geschlossen",
+				"body": "Der Termin ist vorbei, verschoben oder abgesagt. Der Link in Ihrer letzten E-Mail zeigt den aktuellen Stand."
+			},
+			"invalid": {
+				"title": "Dieser Link führt zu keiner Sprechstunde",
+				"body": "Öffnen Sie ihn noch einmal vollständig aus Ihrer Bestätigungs-E-Mail."
+			}
+		},
+		"staff": {
+			"metaTitle": "Videosprechstunde",
+			"title": "Videosprechstunde",
+			"lead": "Öffnen Sie den Raum und lassen Sie dann den Patienten eintreten. Es wird nichts aufgezeichnet.",
+			"loading": "Sprechstunde wird geladen",
+			"loadFailed": "Die Sprechstunde konnte nicht geladen werden.",
+			"retry": "Erneut versuchen",
+			"when": "{date}, bis {end}",
+			"early": "Die Sprechstunde öffnet: {time}.",
+			"closed": "Diese Sprechstunde ist geschlossen: Die Zeit ist vorbei oder der Termin wurde abgesagt.",
+			"ended": "Die Sprechstunde ist beendet. Wurde sie versehentlich beendet, können Sie sie wieder öffnen.",
+			"waiting": "Der Patient ist im Wartezimmer.",
+			"notWaiting": "Der Patient ist noch nicht im Wartezimmer.",
+			"open": "Raum öffnen",
+			"openAgain": "Raum wieder öffnen",
+			"assistant": "Nur Behandelnde können eine Sprechstunde betreten.",
+			"with": "Patient: {name}",
+			"failed": "Das hat nicht funktioniert. Versuchen Sie es erneut.",
+			"admit": "Patienten eintreten lassen",
+			"end": "Sprechstunde beenden",
+			"endTitle": "Sprechstunde für beide beenden?",
+			"endBody": "Der Raum wird geschlossen und die Verbindung zum Patienten getrennt.",
+			"endKeep": "Sprechstunde fortsetzen"
+		},
+		"devices": {
+			"intro": "Ihr Browser fragt nach dem Zugriff auf Kamera und Mikrofon. Die Prüfung bleibt auf Ihrem Gerät.",
+			"check": "Kamera und Mikrofon prüfen",
+			"again": "Erneut prüfen",
+			"denied": {
+				"title": "Der Browser hat den Zugriff verweigert",
+				"body": "Erlauben Sie Kamera und Mikrofon für diese Seite in den Browser-Einstellungen und prüfen Sie erneut. Sie können auch ohne sie eintreten."
+			},
+			"missing": {
+				"title": "Ein Gerät wurde nicht gefunden",
+				"body": "Schließen Sie Kamera oder Mikrofon an und prüfen Sie erneut. Eine Kamera ist nicht nötig."
+			},
+			"busy": {
+				"title": "Ein Gerät konnte nicht gestartet werden",
+				"body": "Vielleicht nutzt es ein anderes Programm. Schließen Sie es und prüfen Sie erneut."
+			},
+			"cameraWorks": "Ihre Kamera funktioniert.",
+			"noCamera": "Keine Kamera: Man hört Sie, sieht Sie aber nicht.",
+			"heard": "Ihr Mikrofon nimmt Ton auf.",
+			"speak": "Sagen Sie ein paar Worte, um Ihr Mikrofon zu testen.",
+			"preview": "Das Bild Ihrer Kamera",
+			"level": "Mikrofonpegel",
+			"useCamera": "Mit eingeschalteter Kamera eintreten"
+		},
+		"room": {
+			"title": "Laufende Sprechstunde",
+			"state": {
+				"connecting": "Verbindung wird aufgebaut…",
+				"reconnecting": "Die Verbindung ist abgebrochen. Sie wird wiederhergestellt…",
+				"lost": "Die Verbindung ist verloren. Prüfen Sie Ihr Netzwerk und verbinden Sie sich erneut.",
+				"elsewhere": "Die Sprechstunde ist in einem anderen Fenster oder auf einem anderen Gerät geöffnet.",
+				"ended": "Die Sprechstunde ist beendet."
+			},
+			"present": {
+				"patient": "Der Patient ist verbunden.",
+				"practitioner": "Die Praxis ist verbunden."
+			},
+			"muted": {
+				"patient": "Der Patient ist verbunden, das Mikrofon ist aus.",
+				"practitioner": "Die Praxis ist verbunden, das Mikrofon ist aus."
+			},
+			"absent": {
+				"patient": "Der Patient ist nicht verbunden.",
+				"practitioner": "Die Praxis ist nicht verbunden."
+			},
+			"noPicture": {
+				"patient": "Die Kamera des Patienten ist aus.",
+				"practitioner": "Die Kamera der Praxis ist aus."
+			},
+			"picture": {
+				"screen": "Geteilter Bildschirm",
+				"patient": "Kamera des Patienten",
+				"practitioner": "Kamera der Praxis",
+				"own": "Ihre Kamera"
+			},
+			"retry": "Erneut verbinden",
+			"takeBack": "In diesem Fenster fortfahren",
+			"soundBlocked": "Ihr Browser hält den Ton zurück.",
+			"allowSound": "Ton einschalten",
+			"problem": {
+				"microphone": {
+					"title": "Das Mikrofon konnte nicht eingeschaltet werden",
+					"body": "Erlauben Sie es für diese Seite in den Browser-Einstellungen oder schließen Sie das Programm, das es nutzt, und versuchen Sie es erneut."
+				},
+				"camera": {
+					"title": "Die Kamera konnte nicht eingeschaltet werden",
+					"body": "Die Sprechstunde läuft ohne sie weiter. Erlauben Sie sie in den Browser-Einstellungen, um es erneut zu versuchen."
+				},
+				"screen": {
+					"title": "Ihr Bildschirm wird nicht geteilt",
+					"body": "Der Browser hat es nicht erlaubt oder es wurde kein Fenster ausgewählt."
+				}
+			},
+			"controls": "Mikrofon, Kamera und Bildschirm",
+			"microphoneOff": "Mikrofon ausschalten",
+			"microphoneOn": "Mikrofon einschalten",
+			"cameraOff": "Kamera ausschalten",
+			"cameraOn": "Kamera einschalten",
+			"screenOff": "Bildschirm nicht mehr teilen",
+			"screenOn": "Bildschirm teilen",
+			"back": "Zurück",
+			"leave": "Anruf verlassen"
+		}
+	},
 	"VoiceAssistant": {
 		"spoken": {
 			"opening": "Guten Tag, hier spricht ein automatischer Assistent, eine künstliche Intelligenz, für {practice}.",
@@ -20562,7 +20744,8 @@
 	},
 	"Sms": {
 		"text": {
-			"reminder": "Ihr Termin: {date} um {time}, {practice}. Ansehen/absagen: {link}"
+			"reminder": "Ihr Termin: {date} um {time}, {practice}. Ansehen/absagen: {link}",
+			"videoReminder": "Ihr Videotermin: {date} um {time}, {practice}. Ansehen/absagen: {link}"
 		},
 		"booking": {
 			"reminder24": "24 Stunden vorher per SMS erinnern",
