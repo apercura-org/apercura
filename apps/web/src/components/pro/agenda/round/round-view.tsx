@@ -18,7 +18,14 @@ import { instantToLocalDate, parseIsoDate } from "~/lib/agenda-time";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { useTRPC } from "~/trpc/client";
 import { PrintButton } from "../../print-button";
-import { AccessNote, CalendarSelect, useAgendaFormat } from "../agenda-shared";
+import {
+	CalendarSelect,
+	type HostedOrganization,
+	NO_STRUCTURE,
+	UnreadAgendas,
+	useAgendaCalendars,
+} from "../agenda-calendars";
+import { AccessNote, useAgendaFormat } from "../agenda-shared";
 import { RoundProposal } from "./round-proposal";
 import { type RoundStop, useDuration } from "./round-shared";
 import { RoundStops } from "./round-stops";
@@ -32,11 +39,17 @@ export function RoundView({
 	isOwner,
 	initialDay,
 	initialCalendarId,
+	hosted = NO_STRUCTURE,
+	byProfessional = false,
 }: {
 	organizationId: string;
 	isOwner: boolean;
 	initialDay: string | undefined;
 	initialCalendarId: string | null;
+	/** The structures that run an agenda for this practitioner: shown among their places. */
+	hosted?: readonly HostedOrganization[];
+	/** A structure's agendas, told apart by professional; its page has its own way back. */
+	byProfessional?: boolean;
 }) {
 	const t = useTranslations("HomeRounds.page");
 	const tCommon = useTranslations("Agenda.common");
@@ -47,12 +60,19 @@ export function RoundView({
 	useEffect(() => setNowMs(Date.now()), []);
 	const [anchor, setAnchor] = useState<CalendarDate | null>(() => parseIsoDate(initialDay));
 	const [calendarId, setCalendarId] = useState<string | null>(initialCalendarId);
-	const calendars = useQuery(trpc.agenda.calendars.queryOptions({ organizationId }));
-	const calendar =
-		calendars.data?.find((item) => item.id === calendarId) ?? calendars.data?.[0] ?? null;
+	const calendarsQuery = useAgendaCalendars([
+		organizationId,
+		...hosted.map((structure) => structure.organizationId),
+	]);
+	const { calendars } = calendarsQuery;
+	const calendar = calendars.find((item) => item.id === calendarId) ?? calendars[0] ?? null;
 	const timeZone = calendar?.timeZone ?? "Europe/Paris";
 	const date = anchor ?? (nowMs === null ? null : instantToLocalDate(nowMs, timeZone));
-	const day = { organizationId, calendarId: calendar?.id ?? "", date: date?.toString() ?? "" };
+	const day = {
+		organizationId: calendar?.organizationId ?? organizationId,
+		calendarId: calendar?.id ?? "",
+		date: date?.toString() ?? "",
+	};
 	const round = useQuery({
 		...trpc.homeRounds.day.queryOptions(day),
 		enabled: calendar !== null && date !== null,
@@ -77,8 +97,19 @@ export function RoundView({
 		</Notice>
 	);
 
-	if (calendars.isError) return retry(calendars.refetch);
-	if (calendars.isPending || date === null) return <SkeletonText lines={4} label={t("loading")} />;
+	if (calendarsQuery.isError) return retry(calendarsQuery.refetch);
+	if (calendarsQuery.isPending || date === null) {
+		return <SkeletonText lines={4} label={t("loading")} />;
+	}
+	const unreadAgendas = (
+		<UnreadAgendas
+			hosted={hosted}
+			unread={calendarsQuery.unread}
+			onRetry={() => void calendarsQuery.refetch()}
+		/>
+	);
+	// Without a practice agenda, a structure's that could not be read is no reason to offer one.
+	if (!calendar && calendarsQuery.unread.length > 0) return unreadAgendas;
 	if (!calendar) {
 		return (
 			<EmptyState
@@ -96,14 +127,23 @@ export function RoundView({
 	}
 
 	const onMovable = (stop: RoundStop, movable: boolean) =>
-		setMovable.mutate({ organizationId, appointmentId: stop.id, movable });
+		setMovable.mutate({
+			organizationId: calendar.organizationId,
+			appointmentId: stop.id,
+			movable,
+		});
 	const visits = round.data?.stops.filter((stop) => stop.kind === "visit") ?? [];
 	const late = round.data?.stops.filter((stop) => stop.lateMin > 0).length ?? 0;
 
 	return (
 		<div className="round-sheet flex flex-col gap-8">
 			<div className="flex flex-wrap items-end justify-between gap-4 print:hidden">
-				<CalendarSelect calendars={calendars.data} value={calendar.id} onChange={setCalendarId} />
+				<CalendarSelect
+					calendars={calendars}
+					value={calendar.id}
+					onChange={setCalendarId}
+					byProfessional={byProfessional}
+				/>
 				<nav aria-label={t("days")} className="flex flex-wrap items-center gap-2">
 					<Button
 						intent="ink"
@@ -127,6 +167,7 @@ export function RoundView({
 				</nav>
 			</div>
 
+			{unreadAgendas}
 			<section aria-labelledby="round-stops" className="flex flex-col gap-4">
 				<h2 className="type-title text-ink" aria-live="polite">
 					{format.localDay(date)}
@@ -180,11 +221,13 @@ export function RoundView({
 			) : null}
 			<div className="flex flex-col gap-2 print:hidden">
 				<AccessNote isOwner={isOwner} />
-				<p>
-					<Link href={PRO_ROUTES.agenda} className="link inline-flex min-h-11 items-center">
-						{t("back")}
-					</Link>
-				</p>
+				{byProfessional ? null : (
+					<p>
+						<Link href={PRO_ROUTES.agenda} className="link inline-flex min-h-11 items-center">
+							{t("back")}
+						</Link>
+					</p>
+				)}
 			</div>
 		</div>
 	);

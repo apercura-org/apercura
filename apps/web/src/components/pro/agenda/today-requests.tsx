@@ -17,13 +17,14 @@ import {
  * request's "accept" is the page's next step, the accent; the others' are secondary.
  */
 export function TodayRequests({
-	organizationId,
+	organizationOf,
 	requests,
 	timeZone,
 	where,
 	onNotice,
 }: {
-	organizationId: string;
+	/** Whose agenda an entry is in: the practice's own, or one a structure runs. */
+	organizationOf: (entry: AgendaEntry) => string;
 	requests: readonly AgendaEntry[];
 	timeZone: string;
 	where: (entry: AgendaEntry) => string | null;
@@ -39,7 +40,7 @@ export function TodayRequests({
 
 	const answer = (entry: AgendaEntry, decision: "approve" | "decline") =>
 		decide.mutate(
-			{ organizationId, appointmentId: entry.id, decision },
+			{ organizationId: organizationOf(entry), appointmentId: entry.id, decision },
 			{
 				onSuccess: () => {
 					onNotice({

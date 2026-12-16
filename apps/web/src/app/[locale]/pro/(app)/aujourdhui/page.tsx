@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 async function Today({ locale }: { locale: Locale }) {
 	const access = await requireProAccess(locale, ["ready"]);
 	const t = await getTranslations({ locale, namespace: "Agenda.today" });
-	const { practice } = await getProContext(access.session.user.id);
+	const { practice, hostedAgendas } = await getProContext(access.session.user.id);
 	return (
 		<ProShell
 			locale={locale}
@@ -40,7 +40,11 @@ async function Today({ locale }: { locale: Locale }) {
 					{patientMessagesOffered(locale) ? (
 						<UnreadMessages organizationId={practice.organizationId} />
 					) : null}
-					<TodayView organizationId={practice.organizationId} isOwner={practice.isOwner} />
+					<TodayView
+						organizationId={practice.organizationId}
+						isOwner={practice.isOwner}
+						hosted={hostedAgendas}
+					/>
 				</div>
 			) : (
 				<NoPractice locale={locale} />

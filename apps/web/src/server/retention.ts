@@ -9,6 +9,7 @@ import {
 	REPORT_RETENTION,
 	retentionMonths,
 } from "./retention-config";
+import { purgeStructureAgendas } from "./structures/agendas/lifecycle";
 import { purgeStructureLinks } from "./structures/lifecycle";
 
 /*
@@ -70,6 +71,7 @@ export async function purgeClosedRequests(
 		removalRequests: removals.count ?? 0,
 		contactRequests: contacts.count ?? 0,
 		structureInvitations: await purgeStructureLinks(db, nowMs),
+		structureAgendas: await purgeStructureAgendas(db, nowMs),
 	};
 }
 

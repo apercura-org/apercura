@@ -37,9 +37,10 @@ const CODE_FOR: Record<StructureError["code"], TRPCError["code"]> = {
 	DECLINED: "PRECONDITION_FAILED",
 	TOO_MANY: "BAD_REQUEST",
 	NO_SUCH_MEMBER: "BAD_REQUEST",
+	NO_PLACE: "PRECONDITION_FAILED",
 };
 
-async function structureCall<T>(run: () => Promise<T>): Promise<T> {
+export async function structureCall<T>(run: () => Promise<T>): Promise<T> {
 	try {
 		return await service(run);
 	} catch (error) {
@@ -81,7 +82,7 @@ const ownPage = memberProcedure({ organization: ["update"] }).use(({ next }) => 
 	return next();
 });
 
-const finess = z.object({
+export const finess = z.object({
 	finess: z
 		.string()
 		.max(300)
@@ -188,14 +189,14 @@ export const structuresRouter = createTRPCRouter({
 	close: endStructure.mutation(({ ctx }) =>
 		structureCall(async () => {
 			const id = await structureId(ctx.db(), ctx.organizationId);
-			await closeStructure(ctx.db(), {
+			const { returned } = await closeStructure(ctx.db(), {
 				structureId: id,
 				organizationId: ctx.organizationId,
 				userId: ctx.user.id,
 				nowMs: nowOf(ctx),
 				headers: ctx.headers,
 			});
-			await refreshPractitioners(ctx.db().$client, [id]);
+			await refreshPractitioners(ctx.db().$client, [id, ...returned]);
 			return { ok: true as const };
 		}),
 	),

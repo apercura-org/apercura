@@ -22,6 +22,7 @@ export * from "./schemas";
 export * from "./sms";
 export * from "./staging";
 export * from "./stats";
+export * from "./structure-agendas";
 export * from "./structures";
 export * from "./teleconsultation";
 export * from "./territories";

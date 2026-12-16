@@ -15,6 +15,8 @@ import { PRO_ROUTES } from "~/lib/pro-routes";
 import { standaloneLink } from "~/lib/rhythm";
 import { requireProAccess } from "~/server/auth/guard";
 import { patientMessagesOffered } from "~/server/booking/config";
+import { threadOrganization } from "~/server/booking/patient-messages";
+import { getDb } from "~/server/db";
 import { getProContext } from "~/server/pro-context";
 
 export const instant = false;
@@ -30,8 +32,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 async function Thread({ locale, id }: { locale: Locale; id: string }) {
 	if (!patientMessagesOffered(locale)) notFound();
 	const access = await requireProAccess(locale, ["ready"]);
-	const { practice } = await getProContext(access.session.user.id);
-	if (!practice || !z.uuid().safeParse(id).success) notFound();
+	const { practice, structures, hostedAgendas } = await getProContext(access.session.user.id);
+	if (!z.uuid().safeParse(id).success) notFound();
+	// Their practice's, or that of an agenda a structure runs: for its team, or for them.
+	const found = await threadOrganization(
+		getDb(),
+		id,
+		[practice ?? [], structures, hostedAgendas].flat().map((item) => item.organizationId),
+	);
+	const organizationId = found ?? practice?.organizationId;
+	if (!organizationId) notFound();
+	const isPractice = organizationId === practice?.organizationId;
+	const structure = structures.find((item) => item.organizationId === organizationId);
 	const t = await getTranslations({ locale, namespace: "PatientMessages.page" });
 	return (
 		<ProShell
@@ -42,16 +54,19 @@ async function Thread({ locale, id }: { locale: Locale; id: string }) {
 		>
 			<div className="flex flex-col gap-8">
 				<MessageThread
-					organizationId={practice.organizationId}
+					organizationId={organizationId}
 					appointmentId={id}
 					withAppointment
+					structureId={structure?.organizationId}
 				/>
-				<AccessNote isOwner={practice.isOwner} />
-				<p>
-					<Link href={PRO_ROUTES.patientMessages} className={`link ${standaloneLink}`}>
-						{t("back")}
-					</Link>
-				</p>
+				<AccessNote isOwner={isPractice && practice.isOwner} />
+				{isPractice ? (
+					<p>
+						<Link href={PRO_ROUTES.patientMessages} className={`link ${standaloneLink}`}>
+							{t("back")}
+						</Link>
+					</p>
+				) : null}
 			</div>
 		</ProShell>
 	);

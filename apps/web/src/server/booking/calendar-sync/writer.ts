@@ -73,7 +73,9 @@ async function send(db: Database, write: ClaimedWrite, nowMs: number) {
 	if (!row) return;
 	const { appointment, link } = row;
 	const calendar = await linkedCalendar(db, link, nowMs);
-	if (!WRITTEN.includes(appointment.status)) {
+	// Handed over to another practice's agenda: no longer this calendar's to show.
+	const moved = appointment.calendarId !== link.calendarId;
+	if (moved || !WRITTEN.includes(appointment.status)) {
 		await calendar.remove?.(appointment.id);
 		return;
 	}

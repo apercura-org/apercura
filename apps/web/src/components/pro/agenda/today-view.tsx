@@ -2,7 +2,7 @@
 
 import { formatPhoneFr } from "@apercura/core";
 import { Badge, Button, buttonClass, EmptyState, Notice, SkeletonText } from "@apercura/ui";
-import { useQuery } from "@tanstack/react-query";
+import { type UseQueryResult, useQueries } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "~/i18n/navigation";
@@ -10,9 +10,9 @@ import { dayBounds, instantToLocalDate, localMinutes } from "~/lib/agenda-time";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { useTRPC } from "~/trpc/client";
 import { AddEntryDialog } from "./add-entry-dialog";
+import { type HostedOrganization, UnreadAgendas, useAgendaCalendars } from "./agenda-calendars";
 import {
 	AccessNote,
-	type AgendaCalendar,
 	type AgendaEntry,
 	placeName,
 	sectionHeading,
@@ -22,10 +22,13 @@ import {
 } from "./agenda-shared";
 import { EntryDialog } from "./entry-dialog";
 import { nextFreeStart } from "./next-free";
+import { readTogether } from "./read-together";
 import { TodayDayTable } from "./today-day";
 import { TodayRequests } from "./today-requests";
 
 const DAY_MS = 86_400_000;
+
+const NO_STRUCTURE: readonly HostedOrganization[] = [];
 
 function useClock() {
 	const [now, setNow] = useState(() => Date.now());
@@ -43,38 +46,63 @@ function useClock() {
 export function TodayView({
 	organizationId,
 	isOwner,
+	hosted = NO_STRUCTURE,
 }: {
 	organizationId: string;
 	isOwner: boolean;
+	/** The structures that run an agenda for this practitioner: their day is one. */
+	hosted?: readonly HostedOrganization[];
 }) {
 	const t = useTranslations("Agenda.today");
 	const tCommon = useTranslations("Agenda.common");
 	const trpc = useTRPC();
 	const nowMs = useClock();
-	const calendarsQuery = useQuery(trpc.agenda.calendars.queryOptions({ organizationId }));
-	const calendars = calendarsQuery.data ?? [];
-	const main = calendars[0];
+	const organizations = [organizationId, ...hosted.map((structure) => structure.organizationId)];
+	const calendarsQuery = useAgendaCalendars(organizations);
+	const { calendars } = calendarsQuery;
+	// Where an entry is added: never an agenda a structure is about to stop running.
+	const main = calendars.find((calendar) => calendar.hosting !== "ending") ?? calendars[0];
 	const timeZone = main?.timeZone ?? "Europe/Paris";
 	const today = instantToLocalDate(nowMs, timeZone);
 	const [dayStart, dayEnd] = dayBounds(today, timeZone);
 	// Rounded to the hour so the query key (and the audited read) does not change every minute.
 	const hourMs = Math.floor(nowMs / 3_600_000) * 3_600_000;
-	const dayQuery = useQuery({
-		...trpc.agenda.list.queryOptions({
-			organizationId,
-			from: new Date(dayStart),
-			to: new Date(dayEnd),
-		}),
-		enabled: main !== undefined,
+	const byId = useMemo(
+		() => new Map(calendars.map((calendar) => [calendar.id, calendar])),
+		[calendars],
+	);
+	/** The entries of several agendas as one, in time order. */
+	const together = (results: UseQueryResult<AgendaEntry[], unknown>[]) => ({
+		...readTogether(results, organizations),
+		refetch: () => Promise.all(results.map((result) => result.refetch())),
+		// An entry is shown, and changed, with its calendar: without it, it is one of the unread.
+		entries: results
+			.flatMap((result) => result.data ?? [])
+			.filter((entry) => byId.has(entry.calendarId))
+			.sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime()),
 	});
-	const requestsQuery = useQuery({
-		...trpc.agenda.list.queryOptions({
-			organizationId,
-			from: new Date(hourMs - 3_600_000),
-			to: new Date(hourMs + 42 * DAY_MS - 3_600_000),
-			statuses: ["pending"],
-		}),
-		enabled: main !== undefined,
+	const dayQuery = useQueries({
+		queries: organizations.map((id) => ({
+			...trpc.agenda.list.queryOptions({
+				organizationId: id,
+				from: new Date(dayStart),
+				to: new Date(dayEnd),
+			}),
+			enabled: main !== undefined,
+		})),
+		combine: together,
+	});
+	const requestsQuery = useQueries({
+		queries: organizations.map((id) => ({
+			...trpc.agenda.list.queryOptions({
+				organizationId: id,
+				from: new Date(hourMs - 3_600_000),
+				to: new Date(hourMs + 42 * DAY_MS - 3_600_000),
+				statuses: ["pending"],
+			}),
+			enabled: main !== undefined,
+		})),
+		combine: together,
 	});
 	const format = useAgendaFormat(timeZone);
 	const patientName = usePatientName();
@@ -84,20 +112,16 @@ export function TodayView({
 	const [adding, setAdding] = useState<"appointment" | "block" | null>(null);
 	const [notice, setNotice] = useState<{ tone: "success" | "error"; text: string } | null>(null);
 
-	const byId = useMemo(
-		() => new Map<string, AgendaCalendar>(calendars.map((calendar) => [calendar.id, calendar])),
-		[calendars],
-	);
-	const day = (dayQuery.data ?? []).filter(
-		(entry) => entry.kind === "block" || entry.status !== "held",
-	);
+	const organizationOf = (entry: AgendaEntry) =>
+		byId.get(entry.calendarId)?.organizationId ?? organizationId;
+	const day = dayQuery.entries.filter((entry) => entry.kind === "block" || entry.status !== "held");
 	const appointments = day.filter((entry) => entry.kind === "appointment");
 	const next = appointments.find(
 		(entry) =>
 			(entry.status === "confirmed" || entry.status === "pending") &&
 			entry.endsAt.getTime() > nowMs,
 	);
-	const requests = (requestsQuery.data ?? []).filter((entry) => entry.status === "pending");
+	const requests = requestsQuery.entries.filter((entry) => entry.status === "pending");
 
 	if (calendarsQuery.isPending) {
 		return <SkeletonText lines={5} label={tCommon("patient")} />;
@@ -111,6 +135,18 @@ export function TodayView({
 				</Button>
 			</Notice>
 		);
+	}
+	const reads = [calendarsQuery, dayQuery, requestsQuery];
+	const unreadAgendas = (
+		<UnreadAgendas
+			hosted={hosted}
+			unread={reads.flatMap((query) => query.unread)}
+			onRetry={() => void Promise.all(reads.map((query) => query.refetch()))}
+		/>
+	);
+	// Without a practice agenda, a structure's that could not be read is no reason to offer one.
+	if (!main && calendarsQuery.unread.length > 0) {
+		return unreadAgendas;
 	}
 	if (!main) {
 		return (
@@ -144,6 +180,7 @@ export function TodayView({
 		<div className="flex flex-col gap-12">
 			<p className="text-lead text-ink">{format.localDay(today)}</p>
 			{notice ? <Notice tone={notice.tone}>{notice.text}</Notice> : null}
+			{unreadAgendas}
 
 			<section aria-labelledby="today-next" className="flex flex-col gap-4">
 				<h2 id="today-next" className={sectionHeading}>
@@ -208,7 +245,7 @@ export function TodayView({
 				) : day.length === 0 ? null : (
 					// An empty day is said once, under "Next patient".
 					<TodayDayTable
-						organizationId={organizationId}
+						organizationOf={organizationOf}
 						entries={day}
 						timeZone={timeZone}
 						nowMs={nowMs}
@@ -230,7 +267,7 @@ export function TodayView({
 					<p className="text-body text-ink">{t("requests.empty")}</p>
 				) : (
 					<TodayRequests
-						organizationId={organizationId}
+						organizationOf={organizationOf}
 						requests={requests}
 						timeZone={timeZone}
 						where={where}
@@ -244,7 +281,7 @@ export function TodayView({
 			{opened ? (
 				<EntryDialog
 					key={opened.id}
-					organizationId={organizationId}
+					organizationId={organizationOf(opened)}
 					entry={opened}
 					timeZone={byId.get(opened.calendarId)?.timeZone ?? timeZone}
 					nowMs={nowMs}
@@ -256,7 +293,7 @@ export function TodayView({
 			) : null}
 			{adding ? (
 				<AddEntryDialog
-					organizationId={organizationId}
+					organizationId={main.organizationId}
 					calendar={main}
 					initial={
 						adding === "appointment"

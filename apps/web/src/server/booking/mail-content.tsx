@@ -15,6 +15,7 @@ import {
 	revealOtpCode,
 } from "~/server/phi";
 import { siteAddressLine } from "~/server/queries/site-address";
+import { hostedPractitioner } from "~/server/structures/agendas/access";
 import { videoMailTexts } from "~/server/teleconsultation/texts";
 import {
 	agendaUrl,
@@ -345,16 +346,29 @@ async function composePatientMail(
 	];
 }
 
-/** Members who receive practice notifications: owners and practitioners, never assistants. */
-async function practiceRecipients(db: Executor, organizationId: string) {
+/**
+ * Who a practice email goes to: the owners and the practitioners of the organization, never its
+ * assistants. For an agenda a structure runs, the practitioner whose agenda it is too.
+ */
+async function practiceRecipients(db: Executor, organizationId: string, calendarId: string) {
+	const hosted = await hostedPractitioner(db, calendarId);
 	const rows = await db
 		.select({ email: user.email, locale: user.locale, role: member.role })
 		.from(member)
 		.innerJoin(user, eq(user.id, member.userId))
 		.where(eq(member.organizationId, organizationId));
-	return rows.filter((row) =>
-		row.role.split(",").some((role) => ["owner", "practitioner"].includes(role.trim())),
-	);
+	const team = rows
+		.filter((row) =>
+			row.role.split(",").some((role) => ["owner", "practitioner"].includes(role.trim())),
+		)
+		.map(({ email, locale }) => ({
+			email,
+			locale,
+			structureId: hosted ? organizationId : null,
+		}));
+	return !hosted || team.some((row) => row.email === hosted.email)
+		? team
+		: [...team, { email: hosted.email, locale: hosted.locale, structureId: null }];
 }
 
 async function composePracticeMail(
@@ -362,14 +376,22 @@ async function composePracticeMail(
 	kind: OutboxKind,
 	appointment: AppointmentRow,
 ): Promise<RenderedMail[]> {
-	const recipients = await practiceRecipients(db, appointment.organizationId);
-	const byLocale = new Map<Locale, string[]>();
-	for (const recipient of recipients) {
-		const locale = toLocale(recipient.locale);
-		byLocale.set(locale, [...(byLocale.get(locale) ?? []), recipient.email]);
+	const recipients = await practiceRecipients(
+		db,
+		appointment.organizationId,
+		appointment.calendarId,
+	);
+	// One email per language and page to open: the structure's agenda, or the practitioner's own.
+	const groups = new Map<string, { locale: Locale; structureId: string | null; to: string[] }>();
+	for (const { locale: stored, structureId, email } of recipients) {
+		const locale = toLocale(stored);
+		const key = `${locale}:${structureId ?? ""}`;
+		const group = groups.get(key) ?? { locale, structureId, to: [] };
+		group.to.push(email);
+		groups.set(key, group);
 	}
 	const mails: RenderedMail[] = [];
-	for (const [locale, to] of byLocale) {
+	for (const { locale, structureId, to } of groups.values()) {
 		const t = translator(locale);
 		const place = await loadPlace(db, appointment.calendarId, locale);
 		const slot = formatSlot(appointment.startsAt.getTime(), place.timeZone, locale);
@@ -401,7 +423,11 @@ async function composePracticeMail(
 			title: t(`${key}.title`),
 			paragraphs: [t(`${key}.body`)],
 			details,
-			action: { href: agendaUrl(locale), label: t("agendaAction"), fallback: t("fallback") },
+			action: {
+				href: agendaUrl(locale, structureId),
+				label: t("agendaAction"),
+				fallback: t("fallback"),
+			},
 		});
 		mails.push({ to, subject: t(`${key}.subject`, { date: slot.shortDate }), html, text });
 	}

@@ -24,7 +24,7 @@ import {
  * the quick actions of each row (open it to cancel or remove, mark a no-show after its start).
  */
 export function TodayDayTable({
-	organizationId,
+	organizationOf,
 	entries,
 	timeZone,
 	nowMs,
@@ -32,7 +32,8 @@ export function TodayDayTable({
 	onOpen,
 	onNotice,
 }: {
-	organizationId: string;
+	/** Whose agenda an entry is in: the practice's own, or one a structure runs. */
+	organizationOf: (entry: AgendaEntry) => string;
 	entries: readonly AgendaEntry[];
 	timeZone: string;
 	nowMs: number;
@@ -107,7 +108,7 @@ export function TodayDayTable({
 												isPending={noShow.isPending && noShow.variables?.appointmentId === entry.id}
 												onPress={() =>
 													noShow.mutate(
-														{ organizationId, appointmentId: entry.id },
+														{ organizationId: organizationOf(entry), appointmentId: entry.id },
 														{
 															onSuccess: () => {
 																onNotice({ tone: "success", text: t("actions.noShowDone") });

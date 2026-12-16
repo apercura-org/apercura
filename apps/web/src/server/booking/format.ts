@@ -40,8 +40,12 @@ export function practitionerPageUrl(locale: Locale, slug: string): string {
 }
 
 /** The practice's day in the agenda ("Today"). */
-export function agendaUrl(locale: Locale): string {
-	return `${appOrigin()}${localePath(locale, "/pro/aujourdhui")}`;
+export function agendaUrl(locale: Locale, structureId: string | null = null): string {
+	// A structure's team opens the structure's agenda, which is not a page of their own practice.
+	const path = structureId
+		? localePath(locale, "/pro/structures/[id]/agenda", { id: structureId })
+		: localePath(locale, "/pro/aujourdhui");
+	return `${appOrigin()}${path}`;
 }
 
 /** The page where an invited person joins a practice. */

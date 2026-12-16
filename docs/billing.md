@@ -29,6 +29,8 @@ when each use of it costs the platform money, and for no other reason.
 - The page is `/pro/facturation`, for the owner of the practice alone (permission `billing`).
 - Only a practice whose verified page is in France can subscribe. The page exists under France's
   addresses (`/fr`, `/fr-en`…) only.
+- A health centre or a group practice cannot subscribe yet, so the paid services are refused on the
+  [agendas it runs](structures.md#what-goes-with-the-agenda).
 
 ### For the modules that sell a service
 

@@ -18,11 +18,14 @@ export function Gate({
 	organizationId,
 	calendar,
 	requirements,
+	ownPage = true,
 	onChanged,
 }: {
 	organizationId: string;
 	calendar: Calendar;
 	requirements: Overview["requirements"];
+	/** The reader edits the page the fees are stated on: not a structure, for its practitioners. */
+	ownPage?: boolean;
 	onChanged: () => Promise<unknown>;
 }) {
 	const t = useTranslations("Agenda.settings.gate");
@@ -94,11 +97,13 @@ export function Gate({
 					{pageBlockers ? (
 						<>
 							<p className="max-w-[65ch] text-meta text-ink-muted">{t("deontology")}</p>
-							<p>
-								<Link href={PRO_ROUTES.pageEditor} className={buttonClass("ink")}>
-									{t("editPage")}
-								</Link>
-							</p>
+							{ownPage ? (
+								<p>
+									<Link href={PRO_ROUTES.pageEditor} className={buttonClass("ink")}>
+										{t("editPage")}
+									</Link>
+								</p>
+							) : null}
 						</>
 					) : null}
 				</>

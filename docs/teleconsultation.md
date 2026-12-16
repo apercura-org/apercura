@@ -32,7 +32,8 @@ A call under way does not stop with the link: until the practitioner ends it, an
 the planned end at most, whoever loses the connection can come back. The room is then closed.
 
 Owners, practitioners and a locum within their access can hold a call. An assistant sees who waits
-and cannot enter.
+and cannot enter. On an [agenda a structure runs](./structures.md#what-goes-with-the-agenda), only the
+practitioner whose agenda it is can enter.
 
 ## Access
 

@@ -2,9 +2,9 @@ import { z } from "zod";
 import { listAuditEvents } from "~/server/booking/audit-log";
 import { createTRPCRouter, memberProcedure } from "../init";
 
-/** The practice's access log (plan §10): owners only (`audit:read`). */
+/** The access log of a practice, or of a structure (plan §10): owners only (`audit:read`). */
 export const auditRouter = createTRPCRouter({
-	list: memberProcedure({ audit: ["read"] })
+	list: memberProcedure({ audit: ["read"] }, { of: "any" })
 		.input(
 			z.object({
 				cursor: z.number().int().positive().nullish(),

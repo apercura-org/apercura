@@ -960,8 +960,9 @@ the establishment page the directory made from FINESS+, then manages it with the
 row of `directory.practitioners` (scheme `FR-FINESS`), so its claim, its profile, its opening hours
 and closures and its team are the same tables and the same code. What differs is in
 `src/server/structures/`. A structure is an organization whose page is an establishment: the
-procedures of practices (agenda, photo, statistics, practice site, replacements, removal of the
-page) refuse it by default (`memberProcedure`, `src/trpc/init.ts`).
+procedures of practices (photo, statistics, practice site, replacements, removal of the page) refuse
+it by default (`memberProcedure`, `src/trpc/init.ts`). With `FEATURE_BOOKING` on too, a structure can
+also run the agenda a practitioner has there, with their agreement: [structures](./structures.md).
 
 **The claim** starts from the FINESS number, never from a name. One way only: a document that names
 the person in charge or their mandate, and a call by an administrator to the number of the register,
@@ -987,7 +988,7 @@ keep the register's. A structure has no photo, fees nor statistics.
 **The professionals it presents** (`directory.structure_professionals`) are practitioners whose page
 is claimed. The structure invites one by RPPS number; the owner of the page accepts or declines, and
 either side ends it at any time. Only accepted links are shown, on both pages, and "book" is a link
-to the practitioner's own booking panel. The link gives the structure no access to the
+to the practitioner's own booking panel. The link alone gives the structure no access to the
 practitioner's page, agenda or figures. Someone who declined or left is not asked again by the same
 structure for 90 days. The practitioners listed from the register's addresses stay as they are.
 

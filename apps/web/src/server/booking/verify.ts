@@ -7,6 +7,7 @@ import {
 	manageTokenFor,
 	newManageNonce,
 } from "~/server/phi";
+import { hostedPractitioner } from "~/server/structures/agendas/access";
 import { findCalendar, findType, nearestAlternatives } from "./availability";
 import { assertNotBusyElsewhere } from "./calendar-sync/busy";
 import { assertMaySendCode, consumeCodes, countWrongCode, matchesCode } from "./codes";
@@ -192,14 +193,29 @@ export async function verify(
 				])),
 			);
 			// The practice's own email above is unchanged; nothing here tells who the patient is.
+			const news = {
+				kind: pending ? ("booking_request" as const) : ("booking_confirmed" as const),
+				params: { startsAt: updated.startsAt.getTime(), timeZone: calendar.timeZone },
+				dedupeKey: `appointment:${updated.id}:${updated.status}`,
+			};
+			const practicePath = pending ? "/pro/aujourdhui" : "/pro/agenda";
+			// An agenda a structure runs: its team answers from the structure's own page, and the
+			// practitioner, who is not of the team, hears of it with the rest of their agenda.
+			const hosted = await hostedPractitioner(tx, calendar.id);
 			await notify(tx, {
+				...news,
 				to: { membersWho: { agenda: ["write"] } },
 				organizationId: updated.organizationId,
-				kind: pending ? "booking_request" : "booking_confirmed",
-				params: { startsAt: updated.startsAt.getTime(), timeZone: calendar.timeZone },
-				path: pending ? "/pro/aujourdhui" : "/pro/agenda",
-				dedupeKey: `appointment:${updated.id}:${updated.status}`,
+				path: hosted ? `/pro/structures/${updated.organizationId}/agenda` : practicePath,
 			});
+			if (hosted) {
+				await notify(tx, {
+					...news,
+					to: [hosted.userId],
+					organizationId: hosted.practiceId,
+					path: practicePath,
+				});
+			}
 			await consumeCodes(tx, { appointmentId: row.id }, now);
 			if (!pending) {
 				await endForBooking(tx, updated, nowMs);

@@ -168,6 +168,17 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 						JOIN directory.practitioners st ON st.id = l.structure_id
 						JOIN directory.practitioners pro ON pro.id = l.practitioner_id
 						WHERE ${practitioners.id} IN (l.structure_id, l.practitioner_id))`,
+					structureAgendas: sql<unknown[]>`(
+						SELECT coalesce(jsonb_agg(jsonb_build_object(
+							'structure', st.last_name, 'finess', st.national_id,
+							'professional', concat_ws(' ', pro.first_name, pro.last_name),
+							'rpps', pro.national_id, 'status', h.status, 'requestedBy', h.requested_by,
+							'requestedAt', h.requested_at, 'answeredAt', h.answered_at,
+							'endedAt', h.ended_at) ORDER BY h.requested_at, h.id), '[]'::jsonb)
+						FROM care.structure_agendas h
+						JOIN directory.practitioners st ON st.id = h.structure_id
+						JOIN directory.practitioners pro ON pro.id = h.practitioner_id
+						WHERE ${practitioners.id} IN (h.structure_id, h.practitioner_id))`,
 					site: sql<unknown>`(
 						SELECT to_jsonb(s) - 'practitioner_id' - 'organization_id' - 'user_id'
 						FROM directory.practice_sites s
@@ -378,7 +389,10 @@ export async function deletionPlan(db: Database, userId: string) {
  *   patients, absences and web site deleted (the page itself stays, built from open
  *   data, unless the owner removed it);
  * - a structure handed to a member keeps its page, its statements and its professionals, with the
- *   member as its verified owner;
+ *   member as its verified owner, and the agendas it runs; one that closes hands what is still to
+ *   come in them to the practitioners' own practices;
+ * - an agenda a structure runs for the practitioner ends: its patients stay the structure's, which
+ *   honours their appointments and is told;
  * - its replacements as a locum: confirmed ones that are not over are cancelled, the profile and
  *   its applications erased; past ones keep the copied names until their own retention. A practice
  *   handed to a member keeps its missions, a closed one loses them;
@@ -438,6 +452,8 @@ export async function deleteAccount(
 					toUserId: outcome.memberUserId,
 				});
 				if (!promoted) throw new AccountError("NO_SUCH_MEMBER");
+				// The agendas it runs go on with the team; the leaving owner's feed links do not.
+				await revokeOrganizationFeeds(tx, practice.organizationId);
 				continue;
 			}
 			if (outcome.kind === "transfer") {
@@ -459,11 +475,12 @@ export async function deleteAccount(
 				await closeBilling(tx, { organizationId: practice.organizationId, nowMs });
 			} else if (!closed.has(practice.organizationId)) {
 				closed.add(practice.organizationId);
-				await closeOrganization(tx, {
+				const { returned } = await closeOrganization(tx, {
 					organizationId: practice.organizationId,
 					actor: `user:${input.userId}`,
 					nowMs,
 				});
+				practitionerIds.push(...returned);
 				await recordAudit(tx, {
 					actor: input.userId,
 					action: "organization.close",

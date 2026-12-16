@@ -3,6 +3,7 @@ import type { Database } from "@apercura/db";
 import { member, passkey, user } from "@apercura/db/schema";
 import { and, eq, sql } from "drizzle-orm";
 import { activeAgendaAccess } from "../locum/handover/active-access";
+import { hostedAgendasOf } from "../structures/agendas/access";
 import { type AgendaScope, TEMPORARY_ROLE } from "./access";
 
 export interface Membership {
@@ -11,14 +12,18 @@ export interface Membership {
 	role: string;
 	/** The organization is a structure: the owner of an establishment's page. */
 	isStructure: boolean;
-	/** Set on a temporary membership (a locum during a replacement): all it may reach. */
+	/**
+	 * Set on a membership that is not the team's: a locum during a replacement, or the practitioner
+	 * whose agenda a structure runs. All it may reach.
+	 */
 	scope: AgendaScope | null;
 }
 
 /**
  * The caller's membership in one organization at `nowMs`, read from the database (never from the
- * session): a member of the team, else a locum whose temporary access is open at this instant. The
- * window is compared here, on every request, whether or not the job deleted what is over.
+ * session): a member of the team, else a locum whose temporary access is open at this instant, else
+ * the practitioner whose agenda the structure runs. The window is compared here, on every request,
+ * whether or not the job deleted what is over.
  */
 export async function findMembership(
 	db: Database,
@@ -40,14 +45,24 @@ export async function findMembership(
 		.limit(1);
 	if (row) return { ...row, scope: null };
 	const [access] = await activeAgendaAccess(db, { userId, organizationId, nowMs });
-	return access
+	if (access) {
+		return {
+			id: access.engagementIds[0],
+			organizationId,
+			role: TEMPORARY_ROLE,
+			// Replacements are a practitioner's.
+			isStructure: false,
+			scope: { practitionerId: access.practitionerId, from: access.from, until: access.until },
+		};
+	}
+	const [hosted] = await hostedAgendasOf(db, { userId, organizationId, nowMs });
+	return hosted
 		? {
-				id: access.engagementIds[0],
+				id: hosted.id,
 				organizationId,
 				role: TEMPORARY_ROLE,
-				// Replacements are a practitioner's.
-				isStructure: false,
-				scope: { practitionerId: access.practitionerId, from: access.from, until: access.until },
+				isStructure: true,
+				scope: hosted.scope,
 			}
 		: null;
 }

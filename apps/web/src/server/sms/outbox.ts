@@ -166,6 +166,8 @@ async function decide(
 ): Promise<Decision> {
 	if (!subject || subject.appointment.purgedAt !== null) return { kind: "skip", reason: "GONE" };
 	const { appointment, timeZone } = subject;
+	// Handed over to another practice since it was taken: taken again at once, as that one's.
+	if (appointment.organizationId !== row.organization_id) return { kind: "wait", untilMs: nowMs };
 	if (appointment.status !== "confirmed") return { kind: "skip", reason: "NOT_CONFIRMED" };
 	if (subject.withdrawnAt) return { kind: "skip", reason: "CONSENT_WITHDRAWN" };
 	if (!subject.enabled) return { kind: "skip", reason: "TURNED_OFF" };
@@ -194,7 +196,9 @@ async function decide(
 			["phone"],
 		)
 	).get(appointment.id);
-	if (!patient?.phone || !isMobileNumber(patient.phone)) {
+	// Gone or handed over between the two readings: decided again at once, on what it has become.
+	if (!patient) return { kind: "wait", untilMs: nowMs };
+	if (!patient.phone || !isMobileNumber(patient.phone)) {
 		return { kind: "skip", reason: "NOT_MOBILE" };
 	}
 	const locale = toLocale(appointment.patientLocale);
@@ -223,7 +227,11 @@ async function reserve(
 ): Promise<"reserved" | "changed" | "capped" | "unpaid"> {
 	return db.transaction(async (tx) => {
 		const [current] = await tx
-			.select({ revision: appointments.revision, status: appointments.status })
+			.select({
+				organizationId: appointments.organizationId,
+				revision: appointments.revision,
+				status: appointments.status,
+			})
 			.from(appointments)
 			.where(eq(appointments.id, row.appointment_id))
 			.for("share");
@@ -238,6 +246,7 @@ async function reserve(
 			.for("update");
 		if (
 			current?.status !== "confirmed" ||
+			current.organizationId !== row.organization_id ||
 			current.revision !== input.revision ||
 			!consent ||
 			consent.withdrawnAt !== null ||
@@ -292,13 +301,13 @@ export async function sendDueSms(db: Database, options: SendSmsOptions): Promise
 	const result: SendSmsResult = { sent: 0, skipped: 0, waiting: 0, failed: 0 };
 	if (options.ids?.length === 0) return result;
 	const only = options.ids
-		? sql`and id in (${sql.join(
+		? sql`and o.id in (${sql.join(
 				options.ids.map((id) => sql`${id}::uuid`),
 				sql`, `,
 			)})`
 		: sql``;
 	const lost = await db.execute(sql`
-		update care.sms_outbox
+		update care.sms_outbox o
 		set status = 'failed', last_error = 'INTERRUPTED', lease_token = null, lease_until = null
 		where status = 'sending' and lease_until < ${at(options.now())} ${only}
 	`);
@@ -309,14 +318,16 @@ export async function sendDueSms(db: Database, options: SendSmsOptions): Promise
 		const leaseToken = randomUUID();
 		const [row] = await db.execute<ClaimedSms>(sql`
 			with due as (
-				select id from care.sms_outbox
-				where status = 'pending' and next_attempt_at <= ${at(nowMs)} ${only}
-				order by next_attempt_at
+				select o.id, a.organization_id from care.sms_outbox o
+				join care.appointments a on a.id = o.appointment_id
+				where o.status = 'pending' and o.next_attempt_at <= ${at(nowMs)} ${only}
+				order by o.next_attempt_at
 				limit 1
-				for update skip locked
+				for update of o skip locked
 			)
 			update care.sms_outbox o
-			set status = 'sending', lease_token = ${leaseToken},
+			-- The practice that has the appointment now sends it, and pays for it.
+			set organization_id = due.organization_id, status = 'sending', lease_token = ${leaseToken},
 				lease_until = ${at(nowMs + SMS_LIMITS.leaseMs)}, attempts = o.attempts + 1
 			from due where o.id = due.id
 			returning o.id, o.organization_id, o.appointment_id, o.attempts

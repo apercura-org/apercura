@@ -179,6 +179,10 @@ With `FEATURE_BILLING` off, every practice may send reminders and nothing is rec
 - A message that certainly did not leave (refused, or to be tried again) is given back at once, and
   counted anew, at its new size, if it is tried again. One that may have left stays billed, as it
   stays counted: the provider may bill it.
+- The organization that holds the appointment when the message leaves is the one that pays. After a
+  [hand-over](structures.md#who-can-read-what), a message already sent stays billed to the former one.
+- A health centre or a group practice cannot subscribe yet: with billing on, the
+  [agendas it runs](structures.md#what-goes-with-the-agenda) send no text message.
 
 ## Turning it off
 

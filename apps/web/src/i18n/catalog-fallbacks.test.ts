@@ -214,6 +214,7 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"Establishment.structure": ["FR"],
 	"PractitionerPage.structures": ["FR"],
 	Structures: ["FR"],
+	StructureAgendas: ["FR"],
 	"emails.structureInvitation": ["FR"],
 	"emails.structureSuperseded": ["FR"],
 	"emails.structureTeamInvitation": ["FR"],

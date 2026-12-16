@@ -34,12 +34,18 @@ const price = (amount: number, maxAmount: number | null) =>
 
 /**
  * What the assistant may say about a practice: the facts its public page prints, read by the
- * directory's own MCP tool, and the kinds of appointment its open calendars offer. A page that the
+ * directory's own MCP tool, and the kinds of appointment its own open calendars offer, not those of
+ * an agenda a structure runs for the practitioner: the assistant cannot book there. A page that the
  * directory does not show gives nothing here either (the MCP tool refuses it).
  */
 export async function practiceFacts(
 	rt: BookingRuntime,
-	practice: { practitionerId: number; slug: string; language: VoiceLanguage },
+	practice: {
+		organizationId: string;
+		practitionerId: number;
+		slug: string;
+		language: VoiceLanguage;
+	},
 ) {
 	const { language } = practice;
 	const page = await readablePractitionerPage({
@@ -49,7 +55,10 @@ export async function practiceFacts(
 	});
 	const [facts, { calendars }] = await Promise.all([
 		describePractitioner(page, language, language),
-		bookingOptions(rt, { practitionerId: practice.practitionerId }),
+		bookingOptions(rt, {
+			practitionerId: practice.practitionerId,
+			organizationId: practice.organizationId,
+		}),
 	]);
 	const { fees } = facts;
 	return {

@@ -5,9 +5,16 @@ import { asTrpc } from "~/server/booking/errors";
 import { SMS_CAP } from "~/server/sms/cap";
 import { saveSmsSettings, smsSettingsOf } from "~/server/sms/settings";
 import { createTRPCRouter, memberProcedure } from "../init";
+import { assertMayHoldAgendas } from "./agenda-access";
 
-/** Owners only, as the rest of the booking settings. */
-const owner = memberProcedure({ agenda: ["open"] });
+/**
+ * Owners only, as the rest of the booking settings: of a practice, or of a structure for the
+ * agendas it runs.
+ */
+const owner = memberProcedure({ agenda: ["open"] }, { of: "any" }).use(({ ctx, next }) => {
+	assertMayHoldAgendas(ctx);
+	return next();
+});
 
 /**
  * Reminders of appointments by text message, for the whole practice (FEATURE_SMS: both answer

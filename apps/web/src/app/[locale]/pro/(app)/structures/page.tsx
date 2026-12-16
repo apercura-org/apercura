@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
+import { PractitionerAgendas } from "~/components/pro/structures/practitioner-agendas";
 import { StructureAnswers } from "~/components/pro/structures/structure-answers";
 import { getPathname, Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
@@ -12,6 +13,7 @@ import { NO_INDEX, resolveLocale } from "~/lib/locale";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { requireProAccess } from "~/server/auth/guard";
 import { getProContext } from "~/server/pro-context";
+import { structureAgendasEnabled } from "~/server/structures/agendas/config";
 import { caller } from "~/trpc/server";
 
 export const instant = false;
@@ -38,10 +40,15 @@ async function Structures({ locale }: { locale: Locale }) {
 	const invited = practice
 		? await caller.structures.ofPractice({ organizationId: practice.organizationId })
 		: [];
+	const tAgendas = await getTranslations({ locale, namespace: "StructureAgendas" });
+	const agendas =
+		practice && structureAgendasEnabled()
+			? await caller.structureAgendas.ofPractice({ organizationId: practice.organizationId })
+			: null;
 	return (
 		<ProShell
 			locale={locale}
-			messages={PRO_MESSAGES.structures}
+			messages={PRO_MESSAGES.structureAgendas}
 			current={PRO_ROUTES.structures}
 			title={t("title")}
 			lead={t("lead")}
@@ -56,7 +63,10 @@ async function Structures({ locale }: { locale: Locale }) {
 							<li key={structure.organizationId}>
 								<Link
 									href={{
-										pathname: "/pro/structures/[id]",
+										// A secretary has no other page there than the agendas.
+										pathname: structure.canEdit
+											? "/pro/structures/[id]"
+											: "/pro/structures/[id]/agenda",
 										params: { id: structure.organizationId },
 									}}
 									className="link inline-flex min-h-11 items-center text-body"
@@ -75,6 +85,15 @@ async function Structures({ locale }: { locale: Locale }) {
 					</h2>
 					<p className="max-w-[65ch] text-body text-ink">{t("answers.lead")}</p>
 					<StructureAnswers organizationId={practice.organizationId} structures={invited} />
+				</section>
+			) : null}
+			{practice && agendas ? (
+				<section aria-labelledby="structures-agendas" className="flex flex-col gap-4">
+					<h2 id="structures-agendas" className={heading}>
+						{tAgendas("practitioner.heading")}
+					</h2>
+					<p className="max-w-[65ch] text-body text-ink">{tAgendas("practitioner.lead")}</p>
+					<PractitionerAgendas organizationId={practice.organizationId} agendas={agendas} />
 				</section>
 			) : null}
 			<section aria-labelledby="structures-claim" className="flex max-w-2xl flex-col gap-4">

@@ -3,6 +3,7 @@ import { structureProfessionals } from "@apercura/db/schema";
 import { eq, or, sql } from "drizzle-orm";
 import { at } from "../booking/sql-time";
 import type { Transaction } from "../db-executor";
+import { endAgendasOfPractitioner } from "./agendas/lifecycle";
 import { STRUCTURE_LINK_DAYS } from "./config";
 
 /*
@@ -11,10 +12,12 @@ import { STRUCTURE_LINK_DAYS } from "./config";
  */
 
 /**
- * Every link of a page, whichever side it is on: its owner is gone, or it goes back to what the
- * register says. The pages at the other end expire with this one's cache tag.
+ * Every link of a page, whichever side it is on, and the agendas a structure runs for it: its
+ * owner is gone, or it goes back to what the register says. The pages at the other end expire with
+ * this one's cache tag.
  */
-export async function deleteStructureLinks(tx: Transaction, pageId: number) {
+export async function deleteStructureLinks(tx: Transaction, pageId: number, nowMs = Date.now()) {
+	await endAgendasOfPractitioner(tx, pageId, nowMs);
 	await tx
 		.delete(structureProfessionals)
 		.where(

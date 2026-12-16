@@ -32,10 +32,17 @@ import { PRO_ROUTES } from "~/lib/pro-routes";
 import { useTRPC } from "~/trpc/client";
 import { AddEntryDialog } from "./add-entry-dialog";
 import {
+	CalendarSelect,
+	type HostedOrganization,
+	isOver,
+	NO_STRUCTURE,
+	UnreadAgendas,
+	useAgendaCalendars,
+} from "./agenda-calendars";
+import {
 	AccessNote,
 	type AgendaCalendar,
 	type AgendaEntry,
-	CalendarSelect,
 	SHOWN_IN_GRID,
 	useAgendaFormat,
 	usePatientName,
@@ -92,21 +99,31 @@ export function WeekView({
 	isOwner,
 	initialDay,
 	initialCalendarId = null,
+	hosted = NO_STRUCTURE,
+	byProfessional = false,
 }: {
 	organizationId: string;
 	isOwner: boolean;
 	/** The day and the calendar a link to the agenda asks for, when it does. */
 	initialDay?: string | undefined;
 	initialCalendarId?: string | null | undefined;
+	/** The structures that run an agenda for this practitioner: shown among their places. */
+	hosted?: readonly HostedOrganization[];
+	/** A structure's agendas, told apart by professional: they are all at the same place. */
+	byProfessional?: boolean;
 }) {
 	const t = useTranslations("Agenda.week");
 	const tCommon = useTranslations("Agenda.common");
 	const tMessages = useTranslations("PatientMessages.agenda");
+	const tAgendas = useTranslations("StructureAgendas.agenda");
 	const trpc = useTRPC();
 	const nowMs = useNow();
 	const [view, setView] = useInitialView();
-	const calendarsQuery = useQuery(trpc.agenda.calendars.queryOptions({ organizationId }));
-	const calendars = calendarsQuery.data ?? [];
+	const calendarsQuery = useAgendaCalendars([
+		organizationId,
+		...hosted.map((structure) => structure.organizationId),
+	]);
+	const { calendars } = calendarsQuery;
 	const [calendarId, setCalendarId] = useState<string | null>(initialCalendarId);
 	const calendar = calendars.find((item) => item.id === calendarId) ?? calendars[0] ?? null;
 	const timeZone = calendar?.timeZone ?? "Europe/Paris";
@@ -129,7 +146,7 @@ export function WeekView({
 
 	const listQuery = useQuery({
 		...trpc.agenda.list.queryOptions({
-			organizationId,
+			organizationId: calendar?.organizationId ?? organizationId,
 			calendarId: calendar?.id,
 			from: new Date(range?.from ?? 0),
 			to: new Date(range?.to ?? 1),
@@ -255,6 +272,17 @@ export function WeekView({
 			</Notice>
 		);
 	}
+	const unreadAgendas = (
+		<UnreadAgendas
+			hosted={hosted}
+			unread={calendarsQuery.unread}
+			onRetry={() => void calendarsQuery.refetch()}
+		/>
+	);
+	// Without a practice agenda, a structure's that could not be read is no reason to offer one.
+	if (!calendar && calendarsQuery.unread.length > 0) {
+		return unreadAgendas;
+	}
 	if (!calendar) {
 		return (
 			<EmptyState
@@ -285,9 +313,20 @@ export function WeekView({
 				onPage={page}
 				onCurrent={() => setAnchor(null)}
 				placeSelect={
-					<CalendarSelect calendars={calendars} value={calendar.id} onChange={setCalendarId} />
+					<CalendarSelect
+						calendars={calendars}
+						value={calendar.id}
+						onChange={setCalendarId}
+						byProfessional={byProfessional}
+					/>
 				}
 			/>
+			{unreadAgendas}
+			{isOver(calendar, byProfessional) ? (
+				<Notice tone="info" role="none">
+					{tAgendas("over")}
+				</Notice>
+			) : null}
 			<p className="hidden text-meta text-ink-muted md:block">{t("keyboardHint")}</p>
 			{listQuery.isError ? (
 				<Notice tone="error">
@@ -312,7 +351,7 @@ export function WeekView({
 					}
 					onCellAction={(day, minute) => {
 						const date = dates[day];
-						if (date) setAdding({ date, minute });
+						if (date && !isOver(calendar, byProfessional)) setAdding({ date, minute });
 					}}
 					onEntryAction={(id) => setOpened(entries.find((entry) => entry.id === id) ?? null)}
 					onPageChange={page}
@@ -332,7 +371,7 @@ export function WeekView({
 			{adding ? (
 				<AddEntryDialog
 					key={`${adding.date.toString()}-${adding.minute}`}
-					organizationId={organizationId}
+					organizationId={calendar.organizationId}
 					calendar={calendar}
 					initial={adding}
 					isOpen
@@ -344,7 +383,7 @@ export function WeekView({
 			{opened ? (
 				<EntryDialog
 					key={opened.id}
-					organizationId={organizationId}
+					organizationId={calendar.organizationId}
 					entry={opened}
 					timeZone={timeZone}
 					nowMs={nowMs ?? Date.now()}

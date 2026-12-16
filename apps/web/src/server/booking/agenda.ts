@@ -12,7 +12,9 @@ import {
 	availabilityRules,
 	calendars,
 	places,
+	practitioners,
 	sites,
+	structureAgendas,
 } from "@apercura/db/schema";
 import { and, asc, eq, gte, inArray, lt, ne, sql } from "drizzle-orm";
 import type { Locale } from "~/i18n/locales";
@@ -30,6 +32,7 @@ import {
 	sealAppointment,
 } from "~/server/phi";
 import { siteAddressLine } from "~/server/queries/site-address";
+import { hostingOf } from "~/server/structures/agendas/access";
 import { bookByVideo, videoAppointmentIds, videoTypeIds } from "~/server/teleconsultation/types";
 import { findCalendar, findType, toCoreType } from "./availability";
 import { busyElsewhere } from "./calendar-sync/busy";
@@ -313,6 +316,7 @@ export async function createEntry(
 	try {
 		await ensureOrganizationKey(rt.db, staff.organizationId);
 		const ids = await practitionerTransaction(rt.db, calendar.practitionerId, async (tx) => {
+			await assertRunning(tx, calendar);
 			await overrideHolds(
 				tx,
 				staff,
@@ -431,6 +435,7 @@ export async function blockTime(
 	const id = randomUUID();
 	try {
 		await practitionerTransaction(rt.db, calendar.practitionerId, async (tx) => {
+			await assertRunning(tx, calendar);
 			await overrideHolds(tx, staff, calendar.practitionerId, fromMs, untilMs, nowMs);
 			// A block is an absence: it must leave the travel before a home visit free.
 			await assertTravelFree(tx, {
@@ -578,6 +583,16 @@ export async function markNoShow(
 	return { status: "no_show" as const };
 }
 
+/**
+ * Nothing new in an agenda a structure no longer runs: its practitioner agreed until the end of
+ * the agreement, and what was already booked is all that is left to honour. Asked under the
+ * practitioner's lock, which the end of an agreement takes too.
+ */
+async function assertRunning(tx: Transaction, calendar: { id: string; organizationId: string }) {
+	const hosting = await hostingOf(tx, calendar);
+	if (hosting === "ending" || hosting === "over") throw new BookingError("AGENDA_NOT_READY");
+}
+
 /** The calendars the caller may name. */
 export const calendarScope = ({ organizationId, scope }: StaffContext) => ({
 	organizationId,
@@ -641,10 +656,21 @@ export async function listAgendaCalendars(rt: BookingRuntime, staff: StaffContex
 			addressLine: siteAddressLine,
 			postcode: sites.postcode,
 			placeName: places.name,
+			/** Whose agenda it is: a structure runs several. */
+			practitioner: {
+				titleCode: practitioners.titleCode,
+				civilityCode: practitioners.civilityCode,
+				firstName: practitioners.firstName,
+				lastName: practitioners.lastName,
+			},
+			/** Run by a structure: `accepted`, or `ending` (nothing new). Null: no such agreement. */
+			hosting: structureAgendas.status,
 		})
 		.from(calendars)
 		.innerJoin(sites, eq(sites.id, calendars.siteId))
+		.innerJoin(practitioners, eq(practitioners.id, calendars.practitionerId))
 		.leftJoin(places, eq(places.id, sites.placeId))
+		.leftJoin(structureAgendas, eq(structureAgendas.calendarId, calendars.id))
 		.where(
 			and(
 				eq(calendars.organizationId, staff.organizationId),

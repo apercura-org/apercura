@@ -982,6 +982,12 @@ at `/pro/admin/courriers` and posts them, about once a week: nothing is sent by 
 `LEGAL_PUBLISHER_ADDRESS`, which the letters print as the sender's. Letters under way when the
 feature is turned off again can no longer be used.
 
+With `FEATURE_BOOKING` on as well, a structure can run the agenda of a practitioner who works there,
+once both agree ([structures](./structures.md)). There is no other variable. It needs
+`ENCRYPTION_KEYS`, as every agenda, and the scheduler: `jobs:tick` refreshes the next free time shown
+on the structure's page and deletes the agreements that are over. Turning either feature off stops
+online booking in those agendas and cancels nothing: the appointments come back with the feature.
+
 ## Practice sites
 
 Set `FEATURE_PRACTICE_SITES=true` and recreate the app: the owner of a claimed

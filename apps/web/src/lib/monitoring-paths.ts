@@ -18,6 +18,7 @@ export const APP_SEGMENTS = [
 	"affiche",
 	"agenda",
 	"alerte-nouveaux-patients",
+	"agendas",
 	"annuaire",
 	"api",
 	"assistant",

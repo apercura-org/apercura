@@ -31,10 +31,12 @@ export type EstablishmentOwn = {
 	specialties: string[];
 };
 
-/** A practitioner who agreed to be shown by the structure. */
+/** A practitioner who agreed to be shown by the structure, or whose agenda it runs. */
 export type StructureProfessional = PractitionerLink & {
 	/** They take online bookings: the link to their own page opens there. */
 	bookable: boolean;
+	/** The structure runs their agenda here and it takes bookings: that agenda, not another place. */
+	here: { calendarId: string; nextFreeAt: string | null; timeZone: string } | null;
 };
 
 /** What the structure that manages the page states (FEATURE_STRUCTURES). */
@@ -267,8 +269,9 @@ export async function getEstablishment(slug: string, finess: string): Promise<Es
 
 /**
  * What the structure that manages an establishment's page states, with its professionals: those
- * who accepted, while their own page is claimed and open to visitors. Tagged with each of them, so
- * that one who leaves the directory leaves this page at once. Null while nobody manages the page.
+ * who accepted, or whose agenda it runs and opened (`care.structure_agendas`), while their own page
+ * is claimed and open to visitors. Tagged with each of them, so that one who leaves the directory
+ * leaves this page at once. Null while nobody manages the page.
  */
 async function structureStatements(
 	id: number,
@@ -289,7 +292,14 @@ async function structureStatements(
 			AND pr.published_at IS NOT NULL
 	`;
 	if (!row) return null;
-	const linked = await sql<(StructureProfessional & { shown: boolean })[]>`
+	const linked = await sql<
+		(Omit<StructureProfessional, "here"> & {
+			shown: boolean;
+			calendarId: string | null;
+			nextFreeAt: Date | string | null;
+			timeZone: string | null;
+		})[]
+	>`
 		SELECT p.id, p.slug, p.title_code AS "titleCode", p.civility_code AS "civilityCode",
 			p.first_name AS "firstName", p.last_name AS "lastName", p.listing_slug AS "listingSlug",
 			${bookingEnabled()} AND EXISTS (
@@ -297,10 +307,22 @@ async function structureStatements(
 			) AS bookable,
 			p.status = 'active' AND p.claim_status = 'claimed' AND p.withheld_at IS NULL AND EXISTS (
 				SELECT 1 FROM directory.practitioner_pages pg WHERE pg.practitioner_id = p.id
-			) AS shown
-		FROM directory.structure_professionals l
-		JOIN directory.practitioners p ON p.id = l.practitioner_id
-		WHERE l.structure_id = ${id} AND l.status = 'accepted'
+			) AND (l.id IS NOT NULL OR c.id IS NOT NULL) AS shown,
+			c.id AS "calendarId", h.next_free_at AS "nextFreeAt", c.time_zone AS "timeZone"
+		FROM directory.practitioners p
+		LEFT JOIN directory.structure_professionals l
+			ON l.practitioner_id = p.id AND l.structure_id = ${id} AND l.status = 'accepted'
+		LEFT JOIN care.structure_agendas h
+			ON h.practitioner_id = p.id AND h.structure_id = ${id} AND h.status = 'accepted'
+		LEFT JOIN care.calendars c
+			ON c.id = h.calendar_id AND c.status = 'open' AND ${bookingEnabled()}
+		WHERE p.id IN (
+			SELECT practitioner_id FROM directory.structure_professionals
+			WHERE structure_id = ${id} AND status = 'accepted'
+			UNION
+			SELECT practitioner_id FROM care.structure_agendas
+			WHERE structure_id = ${id} AND status = 'accepted'
+		)
 		ORDER BY directory.text_norm(p.last_name), directory.text_norm(p.first_name), p.id
 	`;
 	if (linked.length > 0) cacheTag(...linked.map((item) => cacheTags.practitioner(item.id)));
@@ -311,7 +333,17 @@ async function structureStatements(
 			...facts,
 			professionals: linked
 				.filter((item) => item.shown)
-				.map(({ shown: _shown, ...professional }) => professional),
+				.map(({ shown: _shown, calendarId, nextFreeAt, timeZone, ...professional }) => ({
+					...professional,
+					here:
+						calendarId && timeZone
+							? {
+									calendarId,
+									nextFreeAt: nextFreeAt ? new Date(nextFreeAt).toISOString() : null,
+									timeZone,
+								}
+							: null,
+				})),
 		},
 	};
 }

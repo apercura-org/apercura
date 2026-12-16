@@ -48,7 +48,7 @@ async function Week({
 			/>
 		);
 	}
-	const { practice } = await getProContext(userId);
+	const { practice, hostedAgendas } = await getProContext(userId);
 	const tRounds = await getTranslations({ locale, namespace: "HomeRounds.page" });
 	return (
 		<ProShell
@@ -73,6 +73,7 @@ async function Week({
 					<WeekView
 						organizationId={practice.organizationId}
 						isOwner={practice.isOwner}
+						hosted={hostedAgendas}
 						initialDay={typeof jour === "string" ? jour : undefined}
 						initialCalendarId={typeof calendrier === "string" ? calendrier : null}
 					/>

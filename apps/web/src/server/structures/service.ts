@@ -272,7 +272,8 @@ export async function transferStructure(
 
 /**
  * Closes a structure: its team loses access at once, and its page goes back to the register's
- * facts. The owner's account stays.
+ * facts. The owner's account stays. The agendas it ran go back to the practitioners' practices
+ * (`returned`), with the appointments still to come.
  */
 export async function closeStructure(
 	db: Database,
@@ -284,8 +285,8 @@ export async function closeStructure(
 		headers?: Headers;
 	},
 ) {
-	await db.transaction(async (tx) => {
-		await closeOrganization(tx, {
+	const returned = await db.transaction(async (tx) => {
+		const closed = await closeOrganization(tx, {
 			organizationId: input.organizationId,
 			actor: `user:${input.userId}`,
 			nowMs: input.nowMs,
@@ -302,8 +303,10 @@ export async function closeStructure(
 			subjectId: input.organizationId,
 			headers: input.headers,
 		});
+		return closed.returned;
 	});
 	await finalizeClosures(db, input.nowMs, [input.organizationId]).catch((error: unknown) => {
 		console.error("Structure closure left to the scheduled jobs:", error);
 	});
+	return { returned };
 }

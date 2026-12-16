@@ -32,6 +32,7 @@ vi.mock("~/server/booking/public", () => ({
 
 it("gives ids to book only for what happens at the practice", async () => {
 	const { appointments } = await practiceFacts({} as BookingRuntime, {
+		organizationId: "practice",
 		practitionerId: 1,
 		slug: "camille-exemple",
 		language: "fr",

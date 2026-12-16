@@ -22,8 +22,7 @@ telephony worker talks to, plus the settings of the practice and a trial in writ
 3. **Measured quality.** The [evaluation](#evaluation) passes its blocking thresholds on a set
    that was not written by hand next to the code, with the model that will answer.
 
-A second lock stands behind the feature flag: without `VOICE_WORKER_SECRET` the worker's API answers
-503. Leave the variable unset until then. The page says that no line is connected, and the trial
+A second lock stands behind the feature flag: without `VOICE_WORKER_SECRET` the worker's API answers 503. Leave the variable unset until then. The page says that no line is connected, and the trial
 works without it.
 
 ## How a turn works
@@ -71,6 +70,8 @@ patient, the caller's number or a cancellation code.
   are booked online, or takes a message.
 - **Cancelling** works for appointments the assistant took, with the date, the time and the
   six-digit code it spoke. Five tries a day for one time, 30 an hour for one practice.
+- **Agendas run by a health centre** are not the practice's: the assistant neither offers nor books
+  their times, and cannot cancel an appointment [handed over](structures.md#who-can-read-what) to one.
 - **Messages** and requests for home visits reach `/pro/assistant` and the notifications of the
   practice (`FEATURE_NOTIFICATIONS`), without their content.
 - **The transfer** goes to the number in the settings. It is also what happens when the model

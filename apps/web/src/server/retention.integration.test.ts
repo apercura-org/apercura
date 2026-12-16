@@ -93,6 +93,7 @@ describe.skipIf(!url)("retention (database)", () => {
 			removalRequests: 2,
 			contactRequests: 0,
 			structureInvitations: 0,
+			structureAgendas: 0,
 		});
 		const kept = async () =>
 			[

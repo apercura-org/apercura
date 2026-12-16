@@ -12,9 +12,9 @@ import { revalidate } from "./revalidate";
 /*
  * A health centre's page, from the claim of its person in charge to its visitors: the document and
  * the call, the administrator's decision, the facts and the hours it states, the practitioner it
- * invites and who leaves, the team, the hand-over and the end. The fictitious centre of the
- * fixtures and a practitioner no other spec uses; the feature is on on the second server only, and
- * absent from the first one, where directory.spec.ts reads the same centre.
+ * invites and who leaves, the agenda it runs, the team, the hand-over and the end. The fictitious
+ * centre of the fixtures and a practitioner no other spec uses; the feature is on on the second
+ * server only, and absent from the first one, where directory.spec.ts reads the same centre.
  */
 
 const CENTRE = {
@@ -128,6 +128,37 @@ async function openStructure(page: Page) {
 	await page.goto("/fr/pro/structures");
 	await page.getByRole("main").getByRole("link", { name: CENTRE.name, exact: true }).click();
 	await expect(page.getByRole("heading", { level: 1, name: CENTRE.name })).toBeVisible();
+}
+
+const AGENDA_CALLS = /\/api\/trpc\/[^?]*agenda\.(calendars|list)/;
+
+/** Answers the agenda's reads of one organization with an error, the others as the server does. */
+async function failAgendasOf(page: Page, organizationId: string) {
+	await page.route(AGENDA_CALLS, async (route) => {
+		const asked = new URL(route.request().url());
+		const inputs = JSON.parse(asked.searchParams.get("input") ?? "{}") as Record<
+			string,
+			{ json?: { organizationId?: string } }
+		>;
+		const response = await route.fetch();
+		const answers = (await response.json()) as unknown[];
+		await route.fulfill({
+			response,
+			json: answers.map((answer, index) =>
+				inputs[index]?.json?.organizationId === organizationId
+					? {
+							error: {
+								json: {
+									message: "UNAVAILABLE",
+									code: -32603,
+									data: { code: "INTERNAL_SERVER_ERROR", httpStatus: 500 },
+								},
+							},
+						}
+					: answer,
+			),
+		});
+	});
 }
 
 test.beforeAll(async ({ browser, request }) => {
@@ -296,9 +327,96 @@ test("a practitioner it invites shows on both pages once they accept, and no mor
 	await expect(reference).toHaveAccessibleDescription(/a refusé ou s’est retiré récemment/);
 });
 
+test("the centre runs the agenda of a practitioner who agrees, until they leave", async () => {
+	test.setTimeout(240_000);
+	const { page } = owner;
+	await openStructure(page);
+	await tabs(page).getByRole("link", { name: "Agenda du jour" }).click();
+	await expect(shown(page, "Aucun agenda pour l’instant")).toBeVisible();
+	await check(page, "structure-agenda-empty");
+	await page.getByRole("link", { name: "Proposer de tenir un agenda" }).click();
+	const reference = page.getByRole("textbox", { name: "Numéro RPPS ou adresse de la page" });
+	await reference.fill("19999990153");
+	await page.getByRole("button", { name: "Envoyer la proposition" }).click();
+	await expect(reference).toHaveAccessibleDescription(/Personne ne gère la page/);
+	await reference.fill(DOCTOR.rpps);
+	await page.getByRole("button", { name: "Envoyer la proposition" }).click();
+	await expect(shown(page, "Proposition envoyée.")).toBeVisible();
+	await expect(shown(page, /Proposition du .*, sans réponse$/)).toBeVisible();
+	await check(page, "structure-agendas-asked");
+
+	// The practitioner says yes from their own space: they read what it means first.
+	const visitor = doctor.page;
+	await visitor.goto("/fr/pro/structures");
+	await check(visitor, "practitioner-agendas-asked");
+	await visitor.getByRole("button", { name: `Accepter la proposition de ${CENTRE.name}` }).click();
+	const accept = visitor.getByRole("alertdialog");
+	await expect(accept.getByText(/les rendez-vous pris sur place appartiennent/)).toBeVisible();
+	await check(visitor, "practitioner-agendas-accept");
+	await accept.getByRole("button", { name: "Accepter", exact: true }).click();
+	await expect(shown(visitor, /tient désormais votre agenda sur place/)).toBeVisible();
+
+	// The structure sets it up. Opening it is the settings page's own affair (agenda.spec.ts).
+	await page.reload();
+	await page.getByRole("link", { name: /^Configurer/ }).click();
+	await expect(page.getByRole("heading", { level: 1, name: CENTRE.name })).toBeVisible();
+	await expect(page.getByRole("link", { name: "Revenir aux agendas" })).toBeVisible();
+	await check(page, "structure-agenda-settings");
+	const [hosted] = await sql<{ id: string }[]>`
+		UPDATE care.calendars c SET status = 'open', opened_at = now()
+		FROM care.structure_agendas h
+		JOIN directory.practitioners p ON p.id = h.practitioner_id
+		WHERE h.calendar_id = c.id AND p.national_id = ${DOCTOR.rpps}
+		RETURNING c.id
+	`;
+	expect(hosted).toBeDefined();
+
+	// The day of every professional, for the team; with their own agenda, for the practitioner.
+	await tabs(page).getByRole("link", { name: "Agenda du jour" }).click();
+	await expect(shown(page, "Rien ce jour-là.")).toBeVisible();
+	await page.getByRole("button", { name: "Ajouter un rendez-vous" }).click();
+	await expect(page.getByRole("dialog", { name: "Ajouter à l’agenda" })).toBeVisible();
+	await page.keyboard.press("Escape");
+	await check(page, "structure-agenda-day");
+	await visitor.goto("/fr/pro/aujourdhui");
+	await expect(visitor.getByRole("heading", { name: "Prochain patient" })).toBeVisible();
+	await check(visitor, "today-with-structure");
+
+	// The structure's agenda cannot be read: theirs stays on the page, which says what is missing.
+	const unread = shown(visitor, `L’agenda tenu par ${CENTRE.name} n’a pas pu être lu.`);
+	await expect(unread).toHaveCount(0);
+	const centreId = /structures\/([^/]+)\//.exec(page.url())?.[1] ?? "";
+	expect(centreId).not.toBe("");
+	await failAgendasOf(visitor, centreId);
+	await visitor.reload();
+	await expect(unread).toBeVisible();
+	await expect(visitor.getByRole("heading", { name: "Prochain patient" })).toBeVisible();
+	await check(visitor, "today-structure-unread");
+	await visitor.unroute(AGENDA_CALLS);
+	await visitor.getByRole("button", { name: "Réessayer" }).click();
+	await expect(unread).toHaveCount(0);
+
+	// They leave: nobody was expected, so it is over at once, on both sides.
+	await visitor.goto("/fr/pro/structures");
+	await visitor
+		.getByRole("button", { name: `Ne plus confier votre agenda à ${CENTRE.name}` })
+		.click();
+	await visitor
+		.getByRole("alertdialog")
+		.getByRole("button", { name: "Se retirer", exact: true })
+		.click();
+	await expect(shown(visitor, `${CENTRE.name} ne tient plus votre agenda.`)).toBeVisible();
+	await tabs(page).getByRole("link", { name: "Agendas tenus" }).click();
+	await expect(page).toHaveURL(/\/agendas$/);
+	await page.reload();
+	await expect(shown(page, "La structure ne tient aucun agenda pour l’instant.")).toBeVisible();
+});
+
 test("the owner invites a manager, hands the page over, and the new owner gives it up", async () => {
 	test.setTimeout(180_000);
 	const { page } = owner;
+	// The same two people went through many pages in the minute before: theirs is a fresh count.
+	await sql`DELETE FROM directory.rate_limits WHERE key LIKE 'user:%'`;
 	await openStructure(page);
 	await tabs(page).getByRole("link", { name: "Équipe" }).click();
 	await page.getByLabel("Adresse e-mail").fill(doctor.email);
@@ -316,8 +434,13 @@ test("the owner invites a manager, hands the page over, and the new owner gives 
 	await manager.getByRole("button", { name: "Rejoindre l’équipe" }).click();
 	await expect(manager).toHaveURL(/\/fr\/pro\/structures$/);
 	await openStructure(manager);
-	// The page and the hours only: the team, the professionals and the ownership are the owner's.
-	await expect(tabs(manager).getByRole("link")).toHaveText(["Page", "Horaires et fermetures"]);
+	// The page, the hours and the day of the agendas: the team, the professionals and the ownership
+	// are the owner's.
+	await expect(tabs(manager).getByRole("link")).toHaveText([
+		"Page",
+		"Horaires et fermetures",
+		"Agenda du jour",
+	]);
 	await expect(manager.getByRole("heading", { name: "Qui est responsable" })).toHaveCount(0);
 	const response = await manager.goto(`${manager.url()}/equipe`);
 	expect(response?.status()).toBeLessThan(500);
@@ -334,7 +457,11 @@ test("the owner invites a manager, hands the page over, and the new owner gives 
 	await confirm.getByRole("button", { name: "Transmettre", exact: true }).click();
 	await expect(page).toHaveURL(/\/fr\/pro\/structures$/);
 	await openStructure(page);
-	await expect(tabs(page).getByRole("link")).toHaveText(["Page", "Horaires et fermetures"]);
+	await expect(tabs(page).getByRole("link")).toHaveText([
+		"Page",
+		"Horaires et fermetures",
+		"Agenda du jour",
+	]);
 
 	await openStructure(manager);
 	await manager.getByRole("button", { name: "Ne plus gérer cette page" }).click();
@@ -358,7 +485,13 @@ test.describe("switched off", () => {
 
 	test("nothing of it exists", async ({ page }) => {
 		const structure = "/fr/pro/structures/00000000-0000-4000-8000-000000000000";
-		for (const path of ["/fr/pro/structures", structure, `${structure}/horaires`]) {
+		for (const path of [
+			"/fr/pro/structures",
+			structure,
+			`${structure}/horaires`,
+			`${structure}/agenda`,
+			`${structure}/agendas`,
+		]) {
 			expect((await page.request.get(path)).status(), path).toBe(404);
 		}
 		await page.goto(PUBLIC);
