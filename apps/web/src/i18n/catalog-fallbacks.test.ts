@@ -149,8 +149,14 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	// Replacements between practitioners: France's professions and the rules of its Ordres.
 	Locum: ["FR"],
 	LocumContract: ["FR"],
+	LocumHandover: ["FR"],
 	LocumRules: ["FR"],
 	"auth.app.nav.locum": ["FR"],
+	// The replacement a practitioner's page names, which only an engagement enters.
+	"Schedule.replaced": ["FR"],
+	"Schedule.replacedDay": ["FR"],
+	"Schedule.replacedDates": ["FR"],
+	"Schedule.replacedSome": ["FR"],
 	// Practice sites are France's: their legal notice, and the rules the editor recalls
 	// (`practiceSitesOffered`).
 	"auth.app.nav.practiceSite": ["FR"],

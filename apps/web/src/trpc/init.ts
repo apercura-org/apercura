@@ -2,7 +2,7 @@ import type { Database } from "@apercura/db";
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 import { z } from "zod";
-import { type Permissions, roleCan } from "~/server/auth/access";
+import { membershipCan, type Permissions } from "~/server/auth/access";
 import { findMembership, isPlatformAdmin } from "~/server/auth/membership";
 import type { RateLimitRule } from "~/server/rate-limit";
 import { structuresEnabled } from "~/server/structures/config";
@@ -124,8 +124,9 @@ export function memberProcedure(
 		.meta({ access: "member", permissions, ...(of === "practice" ? {} : { of }) })
 		.input(z.object({ organizationId: z.string().min(1).max(64) }))
 		.use(async ({ ctx, input, next }) => {
-			const membership = await findMembership(ctx.db(), ctx.user.id, input.organizationId);
-			if (!membership || !roleCan(membership.role, permissions)) {
+			const nowMs = (ctx.now ?? Date.now)();
+			const membership = await findMembership(ctx.db(), ctx.user.id, input.organizationId, nowMs);
+			if (!membership || !membershipCan(membership, permissions)) {
 				// Same answer for "not a member" and "not allowed": no probing of organizations.
 				throw new TRPCError({ code: "FORBIDDEN" });
 			}
@@ -141,6 +142,8 @@ export function memberProcedure(
 					memberId: membership.id,
 					memberRole: membership.role,
 					isStructure: membership.isStructure,
+					/** Set for a locum's temporary access: what the agenda must hold the request to. */
+					agendaScope: membership.scope,
 				},
 			});
 		});

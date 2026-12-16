@@ -16,6 +16,7 @@ import {
 } from "@apercura/db/schema";
 import { and, asc, eq, gte, inArray, lt, ne, sql } from "drizzle-orm";
 import type { Locale } from "~/i18n/locales";
+import type { AgendaScope } from "~/server/auth/access";
 import type { Transaction } from "~/server/db-executor";
 import {
 	ensureOrganizationKey,
@@ -59,7 +60,15 @@ const DAY_MS = 86_400_000;
 export interface StaffContext {
 	organizationId: string;
 	userId: string;
+	/**
+	 * A locum's temporary access: one practitioner, and only what starts within its window. Null for
+	 * the practice's own team. Outside it, a calendar or an entry is answered as unknown.
+	 */
+	scope: AgendaScope | null;
 }
+
+const withinScope = ({ scope }: StaffContext, startMs: number, endMs = startMs) =>
+	scope === null || (startMs >= scope.from.getTime() && endMs <= scope.until.getTime());
 
 const actorOf = (staff: StaffContext) => `user:${staff.userId}`;
 
@@ -131,8 +140,11 @@ export async function listAgenda(
 	// Per person, not per IP: a hospital ward shares one address.
 	await limit(rt, `agenda-list:${staff.userId}`, BOOKING_LIMITS.agendaListsPerUser);
 	if (input.calendarId) {
-		await findCalendar(rt.db, input.calendarId, { organizationId: staff.organizationId });
+		await findCalendar(rt.db, input.calendarId, calendarScope(staff));
 	}
+	const { scope } = staff;
+	const from = scope && scope.from > input.from ? scope.from : input.from;
+	const to = scope && scope.until < input.to ? scope.until : input.to;
 	const rows = await rt.db
 		.select()
 		.from(appointments)
@@ -140,8 +152,9 @@ export async function listAgenda(
 			and(
 				eq(appointments.organizationId, staff.organizationId),
 				input.calendarId ? eq(appointments.calendarId, input.calendarId) : undefined,
-				gte(appointments.startsAt, input.from),
-				lt(appointments.startsAt, input.to),
+				scope ? eq(appointments.practitionerId, scope.practitionerId) : undefined,
+				gte(appointments.startsAt, from),
+				lt(appointments.startsAt, to),
 				ne(appointments.status, "expired"),
 				input.statuses?.length ? inArray(appointments.status, [...input.statuses]) : undefined,
 			),
@@ -257,9 +270,8 @@ export async function createEntry(
 	input: CreateEntryInput,
 ): Promise<StaffWriteResult> {
 	await ensureBookingConstraints(rt.db.$client);
-	const calendar = await findCalendar(rt.db, input.calendarId, {
-		organizationId: staff.organizationId,
-	});
+	const calendar = await findCalendar(rt.db, input.calendarId, calendarScope(staff));
+	if (!withinScope(staff, input.startsAt.getTime())) throw new BookingError("OUTSIDE_ACCESS");
 	const type = await findType(rt.db, calendar.id, input.typeId, true);
 	const firstName = input.patient.firstName.trim();
 	const lastName = input.patient.lastName.trim();
@@ -387,14 +399,13 @@ export async function blockTime(
 	input: { calendarId: string; startsAt: Date; endsAt: Date },
 ): Promise<StaffWriteResult> {
 	await ensureBookingConstraints(rt.db.$client);
-	const calendar = await findCalendar(rt.db, input.calendarId, {
-		organizationId: staff.organizationId,
-	});
+	const calendar = await findCalendar(rt.db, input.calendarId, calendarScope(staff));
 	const fromMs = input.startsAt.getTime();
 	const untilMs = input.endsAt.getTime();
 	if (!(untilMs > fromMs) || untilMs - fromMs > 31 * DAY_MS) {
 		throw new BookingError("INVALID_INPUT");
 	}
+	if (!withinScope(staff, fromMs, untilMs)) throw new BookingError("OUTSIDE_ACCESS");
 	const nowMs = rt.nowMs();
 	const id = randomUUID();
 	try {
@@ -460,7 +471,7 @@ export async function cancelEntry(
 	if (input.message?.trim()) {
 		await ensureOrganizationKey(rt.db, staff.organizationId);
 	}
-	const practitionerId = await practitionerOf(rt, input.appointmentId, staff.organizationId);
+	const practitionerId = await practitionerOf(rt, input.appointmentId, staff);
 	const result = await practitionerTransaction(rt.db, practitionerId, async (tx) => {
 		const row = await lockAppointment(tx, input.appointmentId, staff.organizationId);
 		const message = input.message?.trim() ? input.message.trim() : null;
@@ -500,7 +511,7 @@ export async function decideRequest(
 	input: { appointmentId: string; decision: "approve" | "decline" },
 ) {
 	const nowMs = rt.nowMs();
-	const practitionerId = await practitionerOf(rt, input.appointmentId, staff.organizationId);
+	const practitionerId = await practitionerOf(rt, input.appointmentId, staff);
 	const row = await practitionerTransaction(rt.db, practitionerId, async (tx) => {
 		const locked = await lockAppointment(tx, input.appointmentId, staff.organizationId);
 		const approve = input.decision === "approve";
@@ -538,7 +549,7 @@ export async function markNoShow(
 	input: { appointmentId: string },
 ) {
 	const nowMs = rt.nowMs();
-	const practitionerId = await practitionerOf(rt, input.appointmentId, staff.organizationId);
+	const practitionerId = await practitionerOf(rt, input.appointmentId, staff);
 	await practitionerTransaction(rt.db, practitionerId, async (tx) => {
 		const row = await lockAppointment(tx, input.appointmentId, staff.organizationId);
 		await applyTransition(tx, row, { type: "mark_no_show", nowMs }, { actor: actorOf(staff) });
@@ -546,16 +557,36 @@ export async function markNoShow(
 	return { status: "no_show" as const };
 }
 
-/** The practitioner of an organization's entry (it never changes), to lock their agenda. */
+/** The calendars the caller may name. */
+const calendarScope = ({ organizationId, scope }: StaffContext) => ({
+	organizationId,
+	...(scope ? { practitionerId: scope.practitionerId } : {}),
+});
+
+/**
+ * The practitioner of an entry the caller may change (it never changes), to lock their agenda.
+ */
 async function practitionerOf(
 	rt: BookingRuntime,
 	appointmentId: string,
-	organizationId: string,
+	{ organizationId, scope }: StaffContext,
 ): Promise<number> {
 	const [row] = await rt.db
 		.select({ practitionerId: appointments.practitionerId })
 		.from(appointments)
-		.where(and(eq(appointments.id, appointmentId), eq(appointments.organizationId, organizationId)))
+		.where(
+			and(
+				eq(appointments.id, appointmentId),
+				eq(appointments.organizationId, organizationId),
+				scope
+					? and(
+							eq(appointments.practitionerId, scope.practitionerId),
+							gte(appointments.startsAt, scope.from),
+							lt(appointments.startsAt, scope.until),
+						)
+					: undefined,
+			),
+		)
 		.limit(1);
 	if (!row) {
 		throw new BookingError("NOT_FOUND");
@@ -593,7 +624,12 @@ export async function listAgendaCalendars(rt: BookingRuntime, staff: StaffContex
 		.from(calendars)
 		.innerJoin(sites, eq(sites.id, calendars.siteId))
 		.leftJoin(places, eq(places.id, sites.placeId))
-		.where(eq(calendars.organizationId, staff.organizationId))
+		.where(
+			and(
+				eq(calendars.organizationId, staff.organizationId),
+				staff.scope ? eq(calendars.practitionerId, staff.scope.practitionerId) : undefined,
+			),
+		)
 		.orderBy(asc(calendars.createdAt));
 	if (rows.length === 0) {
 		return [];

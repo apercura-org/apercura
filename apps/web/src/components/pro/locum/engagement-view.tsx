@@ -98,6 +98,19 @@ export function EngagementView({
 						</Link>
 					</p>
 				) : null}
+				{cancelled ? null : (
+					<p className="text-body">
+						<Link
+							href={{
+								pathname: "/pro/remplacements/engagements/[id]/passation",
+								params: { id: engagement.id },
+							}}
+							className="link inline-flex min-h-11 items-center font-semibold"
+						>
+							{t(organizationId ? "handoverPractice" : "handoverLocum")}
+						</Link>
+					</p>
+				)}
 				<div className="flex flex-wrap gap-3">
 					{engagement.status === "confirmed" && canEngage ? (
 						<CancelEngagement

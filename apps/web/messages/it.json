@@ -3276,7 +3276,8 @@
 				"reason": "Motivo",
 				"date": "Data",
 				"time": "Ora",
-				"patient": "Paziente"
+				"patient": "Paziente",
+				"replacement": "{practitioner} è assente in questo giorno. La riceverà {locum}."
 			},
 			"reason": {
 				"heading": "Qual è il motivo dell’appuntamento?",
@@ -4517,7 +4518,11 @@
 			"statedOn": "Indicato il {date}",
 			"familyDoctor": "Accetta nuovi pazienti, anche come medico curante",
 			"notFamilyDoctor": "Accetta nuovi pazienti, ma non come medico curante"
-		}
+		},
+		"replaced": "Sostituzione affidata a <who>{name}</who>.",
+		"replacedDay": "Sostituzione affidata a <who>{name}</who> il {from}.",
+		"replacedDates": "Sostituzione affidata a <who>{name}</who> dal {from} al {until}.",
+		"replacedSome": "Sostituzione affidata a <who>{name}</who> in alcuni giorni, dal {from} al {until}."
 	},
 	"PracticeSite": {
 		"skip": "Vai al contenuto",
@@ -5065,7 +5070,8 @@
 			"address": "Indirizzo della visita (facoltativo)",
 			"addressHint": "Solo lo studio lo vede: le e-mail al paziente non lo contengono mai.",
 			"commune": "Comune",
-			"invalidAddress": "Indichi l’indirizzo e il suo comune, o nessuno dei due."
+			"invalidAddress": "Indichi l’indirizzo e il suo comune, o nessuno dei due.",
+			"outsideAccess": "Il suo accesso a questa agenda non copre questo orario."
 		},
 		"entry": {
 			"when": "Quando",
@@ -5357,7 +5363,9 @@
 			"action": {
 				"decrypt": "Leggere",
 				"alert": "Avviso",
-				"unknown": "{action}"
+				"unknown": "{action}",
+				"grant_access": "Accesso aperto",
+				"end_access": "Accesso chiuso"
 			},
 			"purpose": {
 				"agenda_list": "Agenda",
@@ -5365,12 +5373,18 @@
 				"manage": "La pagina del paziente",
 				"ics_feed": "Feed del calendario",
 				"decrypt_volume": "Più di 500 schede lette in un’ora",
-				"unknown": "{purpose}"
+				"unknown": "{purpose}",
+				"locum_access": "Accesso temporaneo di un sostituto",
+				"locum_access_revoked": "Chiuso in anticipo dallo studio",
+				"locum_access_cancelled": "Sostituzione annullata",
+				"locum_access_closed": "Account, studio o pagina chiusi",
+				"locum_access_expired": "Fine del periodo"
 			},
 			"records": "{count, plural, one {# scheda} many {# di schede} other {# schede}}",
 			"empty": "Ancora nessun accesso.",
 			"more": "Mostrare le voci precedenti",
-			"alert": "Il {date}, {name} ha letto più di 500 schede di pazienti in un’ora. Verifichi che fosse previsto; in caso contrario, revochi il suo accesso e cambi la sua password."
+			"alert": "Il {date}, {name} ha letto più di 500 schede di pazienti in un’ora. Verifichi che fosse previsto; in caso contrario, revochi il suo accesso e cambi la sua password.",
+			"accessWindow": "Dal {from} al {until}"
 		},
 		"feed": {
 			"name": "Agenda Apercura",
@@ -5905,7 +5919,9 @@
 				"reasonHint": "Una frase, letta dall’altra parte. Mai dati di pazienti.",
 				"reasonInvalid": "Indichi un motivo, in testo semplice.",
 				"confirm": "Annullare la sostituzione"
-			}
+			},
+			"handoverPractice": "Consegne: pagina pubblica, agenda, note pratiche",
+			"handoverLocum": "Consegne: il suo nome, l’agenda, le note dello studio"
 		},
 		"forYou": {
 			"intro": "Gli incarichi entro la sua distanza, in giorni che non ha già impegnato: prima i più prossimi nel tempo, poi i più vicini. Nessuno può pagare per comparire prima.",
@@ -6393,6 +6409,173 @@
 					"hint": "In Francia gli onorari versati a una stessa persona oltre {amount} all’anno sono dichiarati da chi li versa (DAS2; BOI-BIC-DECLA-30-70-20, § 140). La dichiarazione conta i pagamenti effettuati nell’anno, anche quelli fuori da Apercura. Queste cifre sono un aiuto, non una dichiarazione."
 				}
 			}
+		}
+	},
+	"LocumHandover": {
+		"page": {
+			"metaTitle": "Passaggio di consegne",
+			"practiceTitle": "Consegne a {name}",
+			"locumTitle": "Consegne per {name}",
+			"practiceLead": "La sua pagina pubblica, la sua agenda e che cosa deve sapere il sostituto.",
+			"locumLead": "Il suo nome sulla pagina pubblica, l’agenda e le note dello studio.",
+			"back": "Tornare alla sostituzione"
+		},
+		"over": {
+			"cancelled": "Questa sostituzione è annullata. Il nome non è più sulla pagina pubblica, l’accesso all’agenda è chiuso e le note sono eliminate.",
+			"practice": "L’ultimo giorno è passato. Può ancora revocare ciò che è aperto."
+		},
+		"publicPage": {
+			"heading": "La sua pagina pubblica",
+			"lead": "La sua pagina può indicare in quali giorni è assente e chi la sostituisce, con un link alla sua pagina se è online.",
+			"consentMissing": "{name} non ha ancora accettato che il suo nome compaia sulla sua pagina. Può farlo da questa sostituzione, nel proprio spazio.",
+			"consentGiven": "{name} accetta che il suo nome compaia sulla sua pagina.",
+			"noWholeDay": "Un’assenza sulla sua pagina copre giorni interi. Questa sostituzione ha solo mezze giornate: non c’è nulla da mostrare.",
+			"printed": "La sua pagina indica che {name} la sostituisce:",
+			"halfDays": "{count, plural, one {# mezza giornata non è mostrata: un’assenza copre giorni interi.} many {# di mezze giornate non sono mostrate: un’assenza copre giorni interi.} other {# mezze giornate non sono mostrate: un’assenza copre giorni interi.}}",
+			"bookingOpen": "La prenotazione online resta aperta in questi giorni. Prima di confermare, i pazienti leggono che li riceverà {name}.",
+			"bookingClosed": "Ha chiuso la prenotazione online per alcuni di questi giorni. Può modificarlo nelle sue assenze.",
+			"offline": "La sua pagina non è online. Finché non lo è, nessuno vede questa indicazione.",
+			"publish": "Mostrare sulla mia pagina",
+			"unpublish": "Togliere dalla mia pagina",
+			"absences": "Le mie assenze",
+			"done": {
+				"published": "La sua pagina indica ora chi la sostituisce.",
+				"unpublished": "La sua pagina non lo indica più."
+			}
+		},
+		"consent": {
+			"heading": "Il suo nome sulla pagina pubblica",
+			"lead": "Se accetta, lo studio può indicare sulla pagina di {name} che la sostituzione è affidata a lei, con le date e un link alla sua pagina se è online. I pazienti lo leggono anche prima di prenotare.",
+			"label": "Accetto che il mio nome sia mostrato",
+			"hint": "Può cambiare idea in qualsiasi momento: il suo nome viene tolto subito.",
+			"printed": "Il suo nome compare per questi giorni:",
+			"given": "Accetta che il suo nome sia mostrato. Ora lo studio può pubblicarlo.",
+			"withdrawn": "Il suo nome non compare più."
+		},
+		"access": {
+			"heading": "Accesso alla sua agenda",
+			"locumHeading": "Agenda di {name}",
+			"lead": "{name} può aprire la sua agenda durante la sostituzione, dal proprio account e con il proprio secondo fattore. Questo accesso permette di leggere i dati dei pazienti e di aggiungere, accettare o annullare appuntamenti.",
+			"scope": "Si apre soltanto l’agenda di {name}, e soltanto gli appuntamenti compresi tra le due date indicate sotto. La sua pagina, le impostazioni, il team, le sostituzioni e il registro degli accessi restano chiusi.",
+			"noAgenda": "Il suo studio non ha un’agenda su Apercura: non c’è nulla da aprire.",
+			"state": {
+				"none": "Nessun accesso è aperto.",
+				"open": "Aperto",
+				"planned": "Previsto"
+			},
+			"window": "Dal {from} al {until} incluso.",
+			"margin": "Giorni prima e dopo",
+			"marginHint": "Per preparare e per concludere: al massimo {max} giorni.",
+			"marginDays": "{days, plural, =0 {Nessuno} one {# giorno} many {# di giorni} other {# giorni}}",
+			"grant": "Aprire l’accesso",
+			"change": "Cambiare le date",
+			"revoke": "Chiudere l’accesso ora",
+			"confirm": {
+				"title": "Aprire la sua agenda?",
+				"body": "{name} leggerà i nomi, i recapiti e i motivi degli appuntamenti dei pazienti, dal {from} al {until} incluso. L’accesso si chiude da solo, e subito se la sostituzione viene annullata.",
+				"action": "Aprire l’accesso"
+			},
+			"done": {
+				"granted": "L’accesso è registrato, con le sue date.",
+				"revoked": "L’accesso è chiuso."
+			},
+			"openAgenda": "Aprire l’agenda",
+			"locumRule": "Vi legge dati sanitari: consulti solo ciò che serve alle cure del giorno. Ogni lettura è annotata nel registro degli accessi dello studio.",
+			"locumNone": "Lo studio non le ha aperto la sua agenda."
+		},
+		"appointments": {
+			"heading": "Appuntamenti già presi",
+			"lead": "Questi pazienti hanno prenotato prima della sostituzione. Non viene inviato loro nulla: mantenga o annulli ogni appuntamento nella sua agenda.",
+			"none": "Nessun appuntamento in questi giorni.",
+			"open": "Aprire {day} nell’agenda"
+		},
+		"sheet": {
+			"heading": "Note pratiche",
+			"practiceLead": "Solo {name} legge queste note, e solo finché la sostituzione è confermata. Se viene annullata, sono eliminate.",
+			"locumLead": "Scritte dallo studio. Può leggerle fino all’ultimo giorno della sostituzione.",
+			"closed": "L’ultimo giorno è passato: il sostituto non legge più queste note.",
+			"empty": "Lo studio non ha ancora scritto nulla.",
+			"gone": "Le note non sono più mostrate: l’ultimo giorno è passato.",
+			"rule": {
+				"title": "Né codici, né password, né pazienti",
+				"body": "Comunichi codici e password di persona o per telefono. Ciò che riguarda un paziente va nella sua cartella, mai qui."
+			},
+			"warning": "Né codici, né password, né nulla su un paziente.",
+			"fields": {
+				"software": {
+					"label": "Software",
+					"hint": "Il nome, dove è installato, chi può aiutare."
+				},
+				"access": {
+					"label": "Accesso allo studio",
+					"hint": "Ingresso, parcheggio, consegna delle chiavi."
+				},
+				"opening": {
+					"label": "Apertura e chiusura",
+					"hint": "Che cosa accendere, spegnere e chiudere a chiave."
+				},
+				"alarm": {
+					"label": "Allarme",
+					"hint": "Dove si trova e chi chiamare. Non scriva mai qui un codice, una password o un’informazione su un paziente."
+				},
+				"waste": {
+					"label": "Rifiuti sanitari",
+					"hint": "Dove vanno messi e quando vengono ritirati."
+				},
+				"laundry": {
+					"label": "Biancheria",
+					"hint": "Dove si trovano la biancheria pulita e quella usata."
+				},
+				"onCall": {
+					"label": "Guardie e reperibilità",
+					"hint": "Chi copre le sere e i fine settimana."
+				}
+			},
+			"contacts": {
+				"heading": "Contatti utili",
+				"hint": "Una funzione e un numero di telefono, senza nome. Al massimo {max}.",
+				"item": "Contatto {number}",
+				"role": "Funzione",
+				"phone": "Telefono",
+				"add": "Aggiungere un contatto",
+				"remove": "Togliere"
+			},
+			"missing": "Non compilato: {labels}.",
+			"save": "Salvare le note",
+			"saved": "Le note sono salvate.",
+			"errors": {
+				"secret": "Sembra un codice o una password. Lo tolga: lo comunichi di persona o per telefono, e scriva qui soltanto a chi chiederlo.",
+				"text": "Testo semplice, al massimo {max} caratteri.",
+				"role": "Una funzione in testo semplice, al massimo {max} caratteri.",
+				"phone": "Inserisca un numero di telefono francese."
+			}
+		},
+		"agenda": {
+			"title": "Agenda di {name}",
+			"notice": "Lei sostituisce {name}. Questa agenda è aperta per lei dal {from} al {until} incluso e mostra solo gli appuntamenti compresi tra queste date.",
+			"closedTitle": "Agenda della sostituzione",
+			"closedHeading": "Questa agenda non è aperta per lei",
+			"closedBody": "L’accesso non è iniziato, è terminato o è stato chiuso dallo studio.",
+			"replacements": "Le mie sostituzioni",
+			"listLabel": "Agende aperte per una sostituzione",
+			"open": "Aprire l’agenda di {name}"
+		},
+		"team": {
+			"heading": "Accessi temporanei",
+			"lead": "Questi sostituti leggono l’agenda durante una sostituzione. Non fanno parte del team e il loro accesso si chiude da solo.",
+			"open": "Aperto",
+			"planned": "Previsto",
+			"window": "Dal {from} al {until} incluso.",
+			"manage": "Consegne a {name}"
+		},
+		"errors": {
+			"CONSENT_REQUIRED": "Il sostituto non accetta, o non accetta più, che il suo nome compaia sulla sua pagina.",
+			"NO_WHOLE_DAY": "Non resta nessun giorno intero da mostrare.",
+			"ABSENCE_OVERLAP": "Una delle sue assenze copre solo alcuni di questi giorni. La corregga nelle sue assenze, poi riprovi.",
+			"ABSENCE_TAKEN": "La sua pagina mostra già un’altra sostituzione per questi giorni.",
+			"ABSENCE_LIMIT": "La sua pagina ha già troppe assenze. Elimini quelle vecchie, poi riprovi.",
+			"AGENDA_OFF": "L’agenda non è disponibile: non c’è nulla da aprire.",
+			"ALREADY_MEMBER": "Questa persona fa già parte del suo team e legge l’agenda con il proprio ruolo."
 		}
 	},
 	"LocumRules": {

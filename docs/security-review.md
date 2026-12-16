@@ -361,6 +361,19 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
   - _Abuse_: 10 publications and 20 direct proposals a day per practice, counted under a lock; 30
     applications a day, 60 messages an hour and 5 reports of a conversation a day per person; one
     digest of new missions an hour at most per person, and one alert per conversation until it is read.
+  - _Temporary access to an agenda_ (health data): a row of `locum.agenda_access`, never a member, so
+    nothing that reads `directory.member` (team, notifications, feeds, transfer of a practice)
+    counts it. `findMembership`, the guard of every procedure and upload route, compares its window
+    with the server's clock on each request and checks the engagement, the profile and the account
+    again; the job only deletes what is over. `membershipCan` refuses everything but `agenda: read`
+    and `agenda: write`, and a test lists the procedures that leaves; each of them is held to one
+    practitioner and to the window (`StaffContext.scope`). Second factor, rate limits and the access
+    log are the agenda's. Opening and ending an access are logged with its window. At most 7 days
+    around the engagement; granted and cancelled under the same lock.
+  - _The locum's name_ is printed only with their consent, read from the engagement on each
+    rendering, with the page's cache tags expired when it is withdrawn or the engagement cancelled.
+  - _Practical notes_: an obvious code or password is refused on the server; the check is a help
+    against carelessness, not a guarantee. Read by the locum while the engagement is confirmed only.
 - **The practitioner's own calendar (`FEATURE_CALENDAR_SYNC`, off by default)**:
   - _Requests to addresses people type (SSRF)_: every request goes through
     `booking/calendar-sync/safe-request.ts`: https with a valid certificate, the name resolved once,

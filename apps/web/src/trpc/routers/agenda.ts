@@ -1,6 +1,7 @@
 import { APPOINTMENT_STATUSES } from "@apercura/db/schema";
 import { z } from "zod";
 import { LOCALES } from "~/i18n/locales";
+import type { AgendaScope } from "~/server/auth/access";
 import {
 	blockTime,
 	cancelEntry,
@@ -18,14 +19,20 @@ import { homeAddress } from "./booking";
 
 const name = z.string().trim().min(1).max(100);
 
-const staff = (ctx: { organizationId: string; user: { id: string } }): StaffContext => ({
+const staff = (ctx: {
+	organizationId: string;
+	user: { id: string };
+	agendaScope: AgendaScope | null;
+}): StaffContext => ({
 	organizationId: ctx.organizationId,
 	userId: ctx.user.id,
+	scope: ctx.agendaScope,
 });
 
 /**
  * The practice's agenda (plan §9). Second factor and membership checked on every call; every
- * query is scoped by the organization read from the database, never by the client.
+ * query is scoped by the organization read from the database, never by the client. A locum's
+ * temporary access reaches these procedures and no other: each passes its scope on (`staff`).
  */
 export const agendaRouter = createTRPCRouter({
 	/** Entries in a range (at most 6 weeks), patient data decrypted with an audit row. */

@@ -216,6 +216,8 @@ export function ManagedAppointmentView({
 							appointmentId={appointment.appointmentId}
 							timeZone={timeZone}
 							startMs={startMs}
+							replacements={appointment.replacements}
+							practitionerName={practitionerName ?? ""}
 							label={label}
 							onMoved={() => refresh(t("rescheduled"))}
 							onFailed={fail}

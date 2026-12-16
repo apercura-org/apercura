@@ -3276,7 +3276,8 @@
 				"reason": "Reason",
 				"date": "Date",
 				"time": "Time",
-				"patient": "Patient"
+				"patient": "Patient",
+				"replacement": "{practitioner} is away on this day. {locum} will receive you."
 			},
 			"reason": {
 				"heading": "What is the appointment for?",
@@ -4517,7 +4518,11 @@
 			"statedOn": "Stated on {date}",
 			"familyDoctor": "Takes new patients, including as their family doctor",
 			"notFamilyDoctor": "Takes new patients, but not as their family doctor"
-		}
+		},
+		"replaced": "Replaced by <who>{name}</who>.",
+		"replacedDay": "Replaced by <who>{name}</who> on {from}.",
+		"replacedDates": "Replaced by <who>{name}</who> from {from} to {until}.",
+		"replacedSome": "Replaced by <who>{name}</who> on some days, from {from} to {until}."
 	},
 	"PracticeSite": {
 		"skip": "Skip to content",
@@ -5065,7 +5070,8 @@
 			"address": "Address of the visit (optional)",
 			"addressHint": "Only the practice sees it: emails to the patient never carry it.",
 			"commune": "Commune",
-			"invalidAddress": "Enter both the address and its commune, or neither."
+			"invalidAddress": "Enter both the address and its commune, or neither.",
+			"outsideAccess": "Your access to this agenda does not cover this time."
 		},
 		"entry": {
 			"when": "When",
@@ -5357,7 +5363,9 @@
 			"action": {
 				"decrypt": "Read",
 				"alert": "Alert",
-				"unknown": "{action}"
+				"unknown": "{action}",
+				"grant_access": "Access opened",
+				"end_access": "Access closed"
 			},
 			"purpose": {
 				"agenda_list": "Agenda",
@@ -5365,12 +5373,18 @@
 				"manage": "The patient’s own page",
 				"ics_feed": "Calendar feed",
 				"decrypt_volume": "More than 500 records read within an hour",
-				"unknown": "{purpose}"
+				"unknown": "{purpose}",
+				"locum_access": "A locum’s temporary access",
+				"locum_access_revoked": "Closed early by the practice",
+				"locum_access_cancelled": "Replacement cancelled",
+				"locum_access_closed": "Account, practice or page closed",
+				"locum_access_expired": "End of the period"
 			},
 			"records": "{count, plural, one {# record} other {# records}}",
 			"empty": "Nothing has been accessed yet.",
 			"more": "Show older entries",
-			"alert": "On {date}, {name} read more than 500 patient records within an hour. Check that it was expected; if not, remove their access and change your password."
+			"alert": "On {date}, {name} read more than 500 patient records within an hour. Check that it was expected; if not, remove their access and change your password.",
+			"accessWindow": "From {from} to {until}"
 		},
 		"feed": {
 			"name": "Apercura agenda",
@@ -5905,7 +5919,9 @@
 				"reasonHint": "One sentence, read by the other side. Never any patient data.",
 				"reasonInvalid": "Give a reason, in plain text.",
 				"confirm": "Cancel the replacement"
-			}
+			},
+			"handoverPractice": "Hand over: public page, agenda, practical notes",
+			"handoverLocum": "Handover: your name, the agenda, the practice’s notes"
 		},
 		"forYou": {
 			"intro": "Missions within your distance, on days you have not given away: the earliest first, then the nearest. Nobody can pay to come first.",
@@ -6393,6 +6409,173 @@
 					"hint": "In France, fees paid to one person above {amount} a year are declared by whoever pays them (DAS2; BOI-BIC-DECLA-30-70-20, § 140). The declaration counts payments made in the year, and those made outside Apercura too. These figures are a help, not a declaration."
 				}
 			}
+		}
+	},
+	"LocumHandover": {
+		"page": {
+			"metaTitle": "Handover",
+			"practiceTitle": "Hand over to {name}",
+			"locumTitle": "Handover for {name}",
+			"practiceLead": "Your public page, your agenda and what the locum needs to know.",
+			"locumLead": "Your name on the public page, the agenda and the practice’s notes.",
+			"back": "Back to the replacement"
+		},
+		"over": {
+			"cancelled": "This replacement is cancelled. The name is off the public page, the access to the agenda is closed and the notes are deleted.",
+			"practice": "The last day has passed. You can still take back what is open."
+		},
+		"publicPage": {
+			"heading": "Your public page",
+			"lead": "Your page can say which days you are away and who replaces you, with a link to their page when it is online.",
+			"consentMissing": "{name} has not agreed yet to their name appearing on your page. They can do so from this replacement, in their own space.",
+			"consentGiven": "{name} agrees to their name appearing on your page.",
+			"noWholeDay": "An absence on your page covers whole days. This replacement only has half-days, so there is nothing to show.",
+			"printed": "Your page says that {name} replaces you:",
+			"halfDays": "{count, plural, one {# half-day is not shown: an absence covers whole days.} other {# half-days are not shown: an absence covers whole days.}}",
+			"bookingOpen": "Online booking stays open on these days. Patients are told that {name} will receive them before they confirm.",
+			"bookingClosed": "You closed online booking for some of these days. You can change it in your absences.",
+			"offline": "Your page is not online. Nobody sees this until it is.",
+			"publish": "Show it on my page",
+			"unpublish": "Remove it from my page",
+			"absences": "My absences",
+			"done": {
+				"published": "Your page now shows who replaces you.",
+				"unpublished": "Your page does not show it any more."
+			}
+		},
+		"consent": {
+			"heading": "Your name on the public page",
+			"lead": "If you agree, the practice can show on {name}’s page that you replace them, with the dates and a link to your page when it is online. Patients also read it before they book.",
+			"label": "I agree to my name appearing",
+			"hint": "You can change your mind at any time: your name is removed at once.",
+			"printed": "Your name appears for these days:",
+			"given": "You agree to your name appearing. The practice can now publish it.",
+			"withdrawn": "Your name does not appear any more."
+		},
+		"access": {
+			"heading": "Access to your agenda",
+			"locumHeading": "{name}’s agenda",
+			"lead": "{name} can open your agenda during the replacement, from their own account and with their second factor. They read the patients’ details and can add, accept and cancel appointments.",
+			"scope": "Only {name}’s agenda opens, and only the appointments between the two dates below. Your page, settings, team, replacements and access log stay closed.",
+			"noAgenda": "Your practice has no agenda on Apercura: there is nothing to open.",
+			"state": {
+				"none": "No access is open.",
+				"open": "Open",
+				"planned": "Planned"
+			},
+			"window": "From {from} to {until} included.",
+			"margin": "Days before and after",
+			"marginHint": "To prepare and to close: {max} days at most.",
+			"marginDays": "{days, plural, =0 {None} one {# day} other {# days}}",
+			"grant": "Open the access",
+			"change": "Change the dates",
+			"revoke": "Close the access now",
+			"confirm": {
+				"title": "Open your agenda?",
+				"body": "{name} will read patients’ names, contact details and reasons for appointments, from {from} to {until} included. The access closes by itself, and at once if the replacement is cancelled.",
+				"action": "Open the access"
+			},
+			"done": {
+				"granted": "The access is recorded, with its dates.",
+				"revoked": "The access is closed."
+			},
+			"openAgenda": "Open the agenda",
+			"locumRule": "You read health data there: look only at what the day’s care needs. Each reading is written to the practice’s access log.",
+			"locumNone": "The practice has not opened its agenda to you."
+		},
+		"appointments": {
+			"heading": "Appointments already taken",
+			"lead": "These patients booked before the replacement. Nothing is sent to them: keep or cancel each appointment in your agenda.",
+			"none": "No appointment on these days.",
+			"open": "Open {day} in the agenda"
+		},
+		"sheet": {
+			"heading": "Practical notes",
+			"practiceLead": "Only {name} reads these notes, and only while the replacement is confirmed. They are deleted if it is cancelled.",
+			"locumLead": "Written by the practice. You can read them until the last day of the replacement.",
+			"closed": "The last day has passed: the locum does not read these notes any more.",
+			"empty": "The practice has not written anything yet.",
+			"gone": "The notes are not shown any more: the last day has passed.",
+			"rule": {
+				"title": "No code, no password, no patient",
+				"body": "Give codes and passwords in person or by phone. Anything about a patient belongs in their record, never here."
+			},
+			"warning": "No code, no password, nothing about a patient.",
+			"fields": {
+				"software": {
+					"label": "Software",
+					"hint": "Its name, where it is installed, who helps."
+				},
+				"access": {
+					"label": "Getting in",
+					"hint": "Entrance, parking, where the keys are handed over."
+				},
+				"opening": {
+					"label": "Opening and closing",
+					"hint": "What to switch on, off, and lock."
+				},
+				"alarm": {
+					"label": "Alarm",
+					"hint": "Where it is and whom to call. Never write a code or password here, nor anything about a patient."
+				},
+				"waste": {
+					"label": "Medical waste",
+					"hint": "Where it goes and when it is collected."
+				},
+				"laundry": {
+					"label": "Laundry",
+					"hint": "Where clean and used linen are kept."
+				},
+				"onCall": {
+					"label": "On-call duty",
+					"hint": "Who covers evenings and weekends."
+				}
+			},
+			"contacts": {
+				"heading": "Useful contacts",
+				"hint": "A role and a phone number, not a name. {max} at most.",
+				"item": "Contact {number}",
+				"role": "Role",
+				"phone": "Phone",
+				"add": "Add a contact",
+				"remove": "Remove"
+			},
+			"missing": "Not filled in: {labels}.",
+			"save": "Save the notes",
+			"saved": "The notes are saved.",
+			"errors": {
+				"secret": "This looks like a code or a password. Remove it: give it in person or by phone, and write here only whom to ask.",
+				"text": "Plain text, {max} characters at most.",
+				"role": "A role in plain text, {max} characters at most.",
+				"phone": "Enter a French phone number."
+			}
+		},
+		"agenda": {
+			"title": "{name}’s agenda",
+			"notice": "You replace {name}. This agenda is open to you from {from} to {until} included, and shows only the appointments between these dates.",
+			"closedTitle": "Replacement agenda",
+			"closedHeading": "This agenda is not open to you",
+			"closedBody": "The access has not started, has ended, or was closed by the practice.",
+			"replacements": "My replacements",
+			"listLabel": "Agendas open for a replacement",
+			"open": "Open {name}’s agenda"
+		},
+		"team": {
+			"heading": "Temporary access",
+			"lead": "These locums read the agenda during a replacement. They are not members of the team, and their access closes by itself.",
+			"open": "Open",
+			"planned": "Planned",
+			"window": "From {from} to {until} included.",
+			"manage": "Handover to {name}"
+		},
+		"errors": {
+			"CONSENT_REQUIRED": "The locum does not agree, or not any more, to their name appearing on your page.",
+			"NO_WHOLE_DAY": "There is no whole day left to show.",
+			"ABSENCE_OVERLAP": "One of your absences covers only some of these days. Correct it in your absences, then try again.",
+			"ABSENCE_TAKEN": "Your page already shows another replacement on these days.",
+			"ABSENCE_LIMIT": "Your page already has too many absences. Delete the old ones, then try again.",
+			"AGENDA_OFF": "The agenda is not available: there is nothing to open.",
+			"ALREADY_MEMBER": "This person is already a member of your team and reads the agenda with their own role."
 		}
 	},
 	"LocumRules": {

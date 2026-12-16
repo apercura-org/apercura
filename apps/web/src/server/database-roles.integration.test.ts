@@ -273,6 +273,7 @@ describe.skipIf(!url)("database roles (database)", () => {
 		const privileges = ["SELECT", "INSERT", "UPDATE", "DELETE"];
 		const locum = tables.filter((t) => t.schema === "locum").map((t) => t.table);
 		expect(locum.sort()).toEqual([
+			"agenda_access",
 			"applications",
 			"availability",
 			"billing_details",
@@ -285,6 +286,7 @@ describe.skipIf(!url)("database roles (database)", () => {
 			"favourite_locums",
 			"favourite_practices",
 			"fee_notes",
+			"handover_sheets",
 			"messages",
 			"mission_alerts",
 			"mission_days",

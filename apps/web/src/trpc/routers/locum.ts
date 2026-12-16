@@ -56,6 +56,7 @@ import {
 	sendProposals,
 } from "~/server/locum/proposals";
 import { missionForLocum, missionsForYou, searchMissions } from "~/server/locum/search";
+import { expireSchedulePages } from "~/server/schedule/service";
 import { createTRPCRouter } from "../init";
 import { limit, nowOf, personProcedure, practiceProcedure } from "../locum-procedures";
 import { locumContractsRouter } from "./locum-contracts";
@@ -513,14 +514,15 @@ export const locumRouter = createTRPCRouter({
 		cancel: personProcedure
 			.input(engagementId.extend({ reason: cancelReasonSchema }))
 			.mutation(({ ctx, input }) =>
-				locumTrpc(() =>
-					cancelEngagement(ctx.db(), {
+				locumTrpc(async () => {
+					const { practitionerIds } = await cancelEngagement(ctx.db(), {
 						party: { side: "locum", userId: ctx.user.id },
 						engagementId: input.engagementId,
 						reason: input.reason,
 						nowMs: nowOf(ctx),
-					}),
-				),
+					});
+					for (const id of practitionerIds) expireSchedulePages(id);
+				}),
 			),
 
 		getForPractice: practiceProcedure("read")
@@ -538,14 +540,15 @@ export const locumRouter = createTRPCRouter({
 		cancelForPractice: practiceProcedure("engage")
 			.input(engagementId.extend({ reason: cancelReasonSchema }))
 			.mutation(({ ctx, input }) =>
-				locumTrpc(() =>
-					cancelEngagement(ctx.db(), {
+				locumTrpc(async () => {
+					const { practitionerIds } = await cancelEngagement(ctx.db(), {
 						party: { side: "practice", organizationId: ctx.organizationId },
 						engagementId: input.engagementId,
 						reason: input.reason,
 						nowMs: nowOf(ctx),
-					}),
-				),
+					});
+					for (const id of practitionerIds) expireSchedulePages(id);
+				}),
 			),
 	}),
 

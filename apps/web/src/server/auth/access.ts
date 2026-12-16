@@ -8,6 +8,9 @@
  * Replacements (`locum`): an assistant prepares missions and reads the applications; only the
  * owner and the practitioners commit the practice (`engage`: accept or cancel an engagement).
  *
+ * A temporary membership (a locum during a replacement) has no role of its own: it is an assistant
+ * held to one practitioner's agenda (`membershipCan`).
+ *
  * Platform administrators are not an organization role: see `user.isPlatformAdmin`.
  * Pure module, safe to import from tests and client code.
  */
@@ -76,4 +79,31 @@ export function roleCan(storedRole: string, permissions: Permissions): boolean {
 			}
 			return roles[name as OrganizationRole].authorize(permissions as never).success;
 		});
+}
+
+/** What a temporary membership may reach: one practitioner's agenda, between two instants. */
+export interface AgendaScope {
+	practitionerId: number;
+	from: Date;
+	/** Not included. */
+	until: Date;
+}
+
+/** The role behind a temporary membership: the narrowest that runs the day's agenda. */
+export const TEMPORARY_ROLE: OrganizationRole = "assistant";
+
+/**
+ * Whether a membership grants every requested permission. A temporary one grants the agenda's and
+ * nothing else of its role: no replacements, no page, no team, whatever the roles become. Who
+ * asks for `agenda` must hold the request to `membership.scope`.
+ */
+export function membershipCan(
+	membership: { role: string; scope: AgendaScope | null },
+	permissions: Permissions,
+): boolean {
+	return (
+		roleCan(membership.role, permissions) &&
+		(membership.scope === null ||
+			Object.keys(permissions).every((resource) => resource === "agenda"))
+	);
 }

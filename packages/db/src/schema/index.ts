@@ -4,6 +4,7 @@ export * from "./care";
 export * from "./claims";
 export * from "./directory";
 export * from "./locum";
+export * from "./locum-handover";
 export * from "./notifications";
 export * from "./practice-sites";
 export * from "./schedule";

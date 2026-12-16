@@ -27,6 +27,7 @@ import { LOCUM_LIMITS } from "./config";
 import { locumStanding, missionSites, requireReplacedPractitioner } from "./eligibility";
 import { LocumError } from "./errors";
 import { isFavourite } from "./favourites";
+import { endHandover } from "./handover/ending";
 import { cursorAfter, type DateCursor, missionDays } from "./missions";
 import {
 	engagementPath,
@@ -324,13 +325,14 @@ export async function partyCondition(db: Executor, party: EngagementParty): Prom
 
 /**
  * Either side ends a replacement that is not over, with a reason the other reads. The half-days
- * are free again at once, and the practice may reopen the mission at its new revision.
+ * are free again at once, and the practice may reopen the mission at its new revision. What was
+ * handed over is taken back: the caller expires the pages returned.
  */
 export async function cancelEngagement(
 	db: Database,
 	input: { party: EngagementParty; engagementId: string; reason: string; nowMs: number },
 ) {
-	await db.transaction(async (tx) => {
+	return db.transaction(async (tx) => {
 		const mine = and(
 			eq(locumEngagements.id, input.engagementId),
 			await partyCondition(tx, input.party),
@@ -375,7 +377,8 @@ export async function cancelEngagement(
 			.set({ live: false })
 			.where(eq(locumEngagementDays.engagementId, engagement.id));
 		await tellOtherSide(tx, engagement, input.party.side, input.nowMs);
-		if (!engagement.missionId) return;
+		const handedOver = await endHandover(tx, { engagementId: engagement.id }, "cancelled");
+		if (!engagement.missionId) return handedOver;
 		await tx
 			.update(locumApplications)
 			.set(
@@ -402,6 +405,7 @@ export async function cancelEngagement(
 			.update(locumMissions)
 			.set({ revision: sql`${locumMissions.revision} + 1` })
 			.where(eq(locumMissions.id, engagement.missionId));
+		return handedOver;
 	});
 }
 

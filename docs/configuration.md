@@ -120,7 +120,8 @@ their unsubscribe links; for the waiting list, `FEATURE_BOOKING` and `FEATURE_WA
   90 days;
 - `page-views`: daily view counters older than `PAGE_VIEW_RETENTION_MONTHS`;
 - `locum`: replacements between practitioners ([locum.md](./locum.md)): missions whose first day has
-  passed expire, engagements whose last day has passed are completed, and everything older than
+  passed expire, engagements whose last day has passed are completed, accesses to an agenda that are
+  over are deleted (they open nothing since their last instant), and everything older than
   `LOCUM_RETENTION_MONTHS` is deleted, except a replacement a side asked to keep; conversations that
   long after their last message. That runs with `FEATURE_LOCUM` off too. With it on, the job then
   matches missions and locums and writes the alerts, which `notifications` sends. With

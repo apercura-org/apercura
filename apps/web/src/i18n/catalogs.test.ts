@@ -215,6 +215,7 @@ const ONE_MARKET: Readonly<Record<string, MarketCountry>> = {
 	"Agenda.settings.sync.": "FR",
 	"Notifications.": "FR",
 	"Locum.": "FR",
+	"LocumHandover.": "FR",
 	"Agenda.week.waitlist.": "FR",
 	"LocumContract.": "FR",
 };

@@ -12,6 +12,7 @@ import {
 } from "@apercura/core/schedule";
 import { instantToLocalDate } from "@apercura/core/time";
 import type { Sql } from "@apercura/db";
+import { replacementOfAbsence, type ShownReplacement } from "../locum/handover/public-name";
 import { scheduleTimeZone } from "./time-zone";
 
 /*
@@ -51,6 +52,8 @@ export type ShownAbsence = {
 	endsOn: string;
 	note: string | null;
 	phase: Extract<AbsencePhase, "announced" | "running">;
+	/** Who receives the patients meanwhile, until their last day. Only the page itself names them. */
+	replacement: ShownReplacement | null;
 };
 
 export type PractitionerSchedule = {
@@ -83,6 +86,7 @@ type ScheduleRow = {
 		startsOn: string;
 		endsOn: string;
 		note: string | null;
+		replacement: ShownReplacement | null;
 	}[];
 };
 
@@ -144,7 +148,8 @@ export async function readSchedules(
 					WHERE n.practitioner_id = p.id AND ${stillShown(sql, nowMs)}), '[]'::jsonb)
 					AS "newPatients",
 				coalesce((SELECT jsonb_agg(jsonb_build_object('id', x.id, 'siteId', x.site_id,
-						'startsOn', x.starts_on, 'endsOn', x.ends_on, 'note', x.note)
+						'startsOn', x.starts_on, 'endsOn', x.ends_on, 'note', x.note,
+						'replacement', ${replacementOfAbsence(sql)})
 						ORDER BY x.starts_on, x.id)
 					FROM directory.practitioner_absences x
 					WHERE x.practitioner_id = p.id AND x.ends_on >= ${ended}::date
@@ -168,10 +173,15 @@ function scheduleOf(row: ScheduleRow, nowMs: number): PractitionerSchedule {
 			row.country,
 			(row.places.find((place) => place.siteId === siteId) ?? row.places[0])?.regionCode ?? null,
 		);
-	const absences = row.absences.map((absence) => ({
-		...absence,
-		phase: absencePhase(absence, instantToLocalDate(nowMs, zoneOf(absence.siteId)).toString()),
-	}));
+	const absences = row.absences.map((absence) => {
+		const today = instantToLocalDate(nowMs, zoneOf(absence.siteId)).toString();
+		const { replacement } = absence;
+		return {
+			...absence,
+			phase: absencePhase(absence, today),
+			replacement: replacement && replacement.endsOn >= today ? replacement : null,
+		};
+	});
 	const confirmed = row.newPatients.map((statement) => statement.confirmedMs);
 	return {
 		practitionerId: row.id,

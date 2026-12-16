@@ -22,6 +22,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 import { useTRPC } from "~/trpc/client";
 import { ActionStatus } from "./agenda/agenda-shared";
+import { TemporaryAccesses } from "./locum/handover/temporary-accesses";
 import { TeamInvitations } from "./team/team-invitations";
 import {
 	ROLES,
@@ -280,6 +281,8 @@ export function TeamManager({
 			</section>
 
 			<ActionStatus result={result} className="min-h-0 -mt-8" />
+
+			{team.data ? <TemporaryAccesses accesses={team.data.temporary} /> : null}
 
 			{team.data ? (
 				<TeamInvitations

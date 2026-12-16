@@ -3278,7 +3278,8 @@
 				"reason": "Grund",
 				"date": "Datum",
 				"time": "Uhrzeit",
-				"patient": "Patient"
+				"patient": "Patient",
+				"replacement": "{practitioner} ist an diesem Tag abwesend. {locum} empfängt Sie."
 			},
 			"reason": {
 				"heading": "Wofür ist der Termin?",
@@ -4519,7 +4520,11 @@
 			"statedOn": "Angegeben am {date}",
 			"familyDoctor": "Nimmt neue Patientinnen und Patienten auf, auch als Hausärztin oder Hausarzt",
 			"notFamilyDoctor": "Nimmt neue Patientinnen und Patienten auf, aber nicht als Hausärztin oder Hausarzt"
-		}
+		},
+		"replaced": "Vertretung durch <who>{name}</who>.",
+		"replacedDay": "Vertretung durch <who>{name}</who> am {from}.",
+		"replacedDates": "Vertretung durch <who>{name}</who> vom {from} bis {until}.",
+		"replacedSome": "Vertretung durch <who>{name}</who> an einigen Tagen, vom {from} bis {until}."
 	},
 	"PracticeSite": {
 		"skip": "Zum Inhalt",
@@ -5067,7 +5072,8 @@
 			"address": "Adresse des Hausbesuchs (optional)",
 			"addressHint": "Nur die Praxis sieht sie: E-Mails an den Patienten enthalten sie nie.",
 			"commune": "Ort",
-			"invalidAddress": "Geben Sie Adresse und Ort an, oder keines von beiden."
+			"invalidAddress": "Geben Sie Adresse und Ort an, oder keines von beiden.",
+			"outsideAccess": "Ihr Zugriff auf diesen Terminkalender umfasst diese Zeit nicht."
 		},
 		"entry": {
 			"when": "Wann",
@@ -5359,7 +5365,9 @@
 			"action": {
 				"decrypt": "Lesen",
 				"alert": "Warnung",
-				"unknown": "{action}"
+				"unknown": "{action}",
+				"grant_access": "Zugriff geöffnet",
+				"end_access": "Zugriff geschlossen"
 			},
 			"purpose": {
 				"agenda_list": "Terminkalender",
@@ -5367,12 +5375,18 @@
 				"manage": "Die eigene Seite des Patienten",
 				"ics_feed": "Kalender-Abo",
 				"decrypt_volume": "Mehr als 500 Akten innerhalb einer Stunde gelesen",
-				"unknown": "{purpose}"
+				"unknown": "{purpose}",
+				"locum_access": "Vorübergehender Zugriff einer Vertretung",
+				"locum_access_revoked": "Von der Praxis vorzeitig geschlossen",
+				"locum_access_cancelled": "Vertretung abgesagt",
+				"locum_access_closed": "Konto, Praxis oder Seite geschlossen",
+				"locum_access_expired": "Ende des Zeitraums"
 			},
 			"records": "{count, plural, one {# Datensatz} other {# Datensätze}}",
 			"empty": "Bisher wurde auf nichts zugegriffen.",
 			"more": "Ältere Einträge anzeigen",
-			"alert": "Am {date} hat {name} innerhalb einer Stunde mehr als 500 Patientenakten gelesen. Prüfen Sie, ob das zu erwarten war; falls nicht, entziehen Sie den Zugriff und ändern Sie Ihr Passwort."
+			"alert": "Am {date} hat {name} innerhalb einer Stunde mehr als 500 Patientenakten gelesen. Prüfen Sie, ob das zu erwarten war; falls nicht, entziehen Sie den Zugriff und ändern Sie Ihr Passwort.",
+			"accessWindow": "Vom {from} bis {until}"
 		},
 		"feed": {
 			"name": "Apercura-Terminkalender",
@@ -5907,7 +5921,9 @@
 				"reasonHint": "Ein Satz, den die andere Seite liest. Niemals Patientendaten.",
 				"reasonInvalid": "Geben Sie einen Grund an, als einfachen Text.",
 				"confirm": "Vertretung absagen"
-			}
+			},
+			"handoverPractice": "Übergabe: öffentliche Seite, Terminkalender, praktische Notizen",
+			"handoverLocum": "Übergabe: Ihr Name, der Terminkalender, die Notizen der Praxis"
 		},
 		"forYou": {
 			"intro": "Einsätze in Ihrer Entfernung, an Tagen, die Sie noch nicht vergeben haben: die frühesten zuerst, dann die nächstgelegenen. Niemand kann für einen vorderen Platz bezahlen.",
@@ -6395,6 +6411,173 @@
 					"hint": "In Frankreich meldet Honorare über {amount} im Jahr an dieselbe Person, wer sie zahlt (DAS2; BOI-BIC-DECLA-30-70-20, § 140). Die Meldung zählt die im Jahr geleisteten Zahlungen, auch die außerhalb von Apercura. Diese Zahlen sind eine Hilfe, keine Erklärung."
 				}
 			}
+		}
+	},
+	"LocumHandover": {
+		"page": {
+			"metaTitle": "Übergabe",
+			"practiceTitle": "Übergabe an {name}",
+			"locumTitle": "Übergabe für {name}",
+			"practiceLead": "Ihre öffentliche Seite, Ihr Terminkalender und was die Vertretung wissen muss.",
+			"locumLead": "Ihr Name auf der öffentlichen Seite, der Terminkalender und die Notizen der Praxis.",
+			"back": "Zurück zur Vertretung"
+		},
+		"over": {
+			"cancelled": "Diese Vertretung ist abgesagt. Der Name steht nicht mehr auf der öffentlichen Seite, der Zugriff auf den Terminkalender ist geschlossen und die Notizen sind gelöscht.",
+			"practice": "Der letzte Tag ist vorbei. Sie können weiterhin zurücknehmen, was noch offen ist."
+		},
+		"publicPage": {
+			"heading": "Ihre öffentliche Seite",
+			"lead": "Ihre Seite kann angeben, an welchen Tagen Sie abwesend sind und wer Sie vertritt, mit einem Link zu deren Seite, wenn sie online ist.",
+			"consentMissing": "{name} hat noch nicht zugestimmt, dass der Name auf Ihrer Seite steht. Die Zustimmung wird bei dieser Vertretung im eigenen Bereich erteilt.",
+			"consentGiven": "{name} stimmt zu, dass der Name auf Ihrer Seite steht.",
+			"noWholeDay": "Eine Abwesenheit auf Ihrer Seite umfasst ganze Tage. Diese Vertretung besteht nur aus halben Tagen, daher gibt es nichts anzuzeigen.",
+			"printed": "Auf Ihrer Seite steht, dass {name} Sie vertritt:",
+			"halfDays": "{count, plural, one {# halber Tag wird nicht angezeigt: Eine Abwesenheit umfasst ganze Tage.} other {# halbe Tage werden nicht angezeigt: Eine Abwesenheit umfasst ganze Tage.}}",
+			"bookingOpen": "Die Online-Terminbuchung bleibt an diesen Tagen offen. Vor der Bestätigung erfahren die Patienten, dass {name} sie empfängt.",
+			"bookingClosed": "Sie haben die Online-Terminbuchung für einige dieser Tage geschlossen. Sie können das bei Ihren Abwesenheiten ändern.",
+			"offline": "Ihre Seite ist nicht online. Solange sieht das niemand.",
+			"publish": "Auf meiner Seite anzeigen",
+			"unpublish": "Von meiner Seite entfernen",
+			"absences": "Meine Abwesenheiten",
+			"done": {
+				"published": "Ihre Seite zeigt jetzt, wer Sie vertritt.",
+				"unpublished": "Ihre Seite zeigt es nicht mehr."
+			}
+		},
+		"consent": {
+			"heading": "Ihr Name auf der öffentlichen Seite",
+			"lead": "Wenn Sie zustimmen, kann die Praxis auf der Seite von {name} angeben, dass Sie die Vertretung übernehmen, mit den Daten und einem Link zu Ihrer Seite, wenn sie online ist. Patienten lesen es auch vor der Terminbuchung.",
+			"label": "Ich stimme zu, dass mein Name angezeigt wird",
+			"hint": "Sie können Ihre Meinung jederzeit ändern: Ihr Name wird sofort entfernt.",
+			"printed": "Ihr Name steht bei diesen Tagen:",
+			"given": "Sie stimmen zu, dass Ihr Name angezeigt wird. Die Praxis kann ihn jetzt veröffentlichen.",
+			"withdrawn": "Ihr Name wird nicht mehr angezeigt."
+		},
+		"access": {
+			"heading": "Zugriff auf Ihren Terminkalender",
+			"locumHeading": "Terminkalender von {name}",
+			"lead": "{name} kann Ihren Terminkalender während der Vertretung öffnen, mit dem eigenen Konto und dem eigenen zweiten Faktor. Dieser Zugriff erlaubt, Patientendaten zu lesen sowie Termine einzutragen, anzunehmen und abzusagen.",
+			"scope": "Nur der Terminkalender von {name} wird geöffnet, und nur die Termine zwischen den beiden unten genannten Daten. Ihre Seite, Einstellungen, Ihr Team, Ihre Vertretungen und das Zugriffsprotokoll bleiben geschlossen.",
+			"noAgenda": "Ihre Praxis hat keinen Terminkalender auf Apercura: Es gibt nichts zu öffnen.",
+			"state": {
+				"none": "Kein Zugriff ist offen.",
+				"open": "Offen",
+				"planned": "Geplant"
+			},
+			"window": "Vom {from} bis einschließlich {until}.",
+			"margin": "Tage davor und danach",
+			"marginHint": "Zum Vorbereiten und Abschließen: höchstens {max} Tage.",
+			"marginDays": "{days, plural, =0 {Keine} one {# Tag} other {# Tage}}",
+			"grant": "Zugriff öffnen",
+			"change": "Daten ändern",
+			"revoke": "Zugriff jetzt schließen",
+			"confirm": {
+				"title": "Ihren Terminkalender öffnen?",
+				"body": "{name} liest Namen, Kontaktdaten und Terminarten der Patienten, vom {from} bis einschließlich {until}. Der Zugriff schließt sich von selbst, und sofort, wenn die Vertretung abgesagt wird.",
+				"action": "Zugriff öffnen"
+			},
+			"done": {
+				"granted": "Der Zugriff ist mit seinen Daten gespeichert.",
+				"revoked": "Der Zugriff ist geschlossen."
+			},
+			"openAgenda": "Terminkalender öffnen",
+			"locumRule": "Sie lesen dort Gesundheitsdaten: Sehen Sie nur an, was für die Behandlungen des Tages nötig ist. Jeder Lesezugriff steht im Zugriffsprotokoll der Praxis.",
+			"locumNone": "Die Praxis hat Ihnen ihren Terminkalender nicht geöffnet."
+		},
+		"appointments": {
+			"heading": "Bereits vereinbarte Termine",
+			"lead": "Diese Patienten haben vor der Vertretung gebucht. Es wird ihnen nichts gesendet: Behalten oder sagen Sie jeden Termin in Ihrem Terminkalender ab.",
+			"none": "Kein Termin an diesen Tagen.",
+			"open": "{day} im Terminkalender öffnen"
+		},
+		"sheet": {
+			"heading": "Praktische Notizen",
+			"practiceLead": "Nur {name} liest diese Notizen, und nur solange die Vertretung bestätigt ist. Wird sie abgesagt, werden sie gelöscht.",
+			"locumLead": "Von der Praxis geschrieben. Sie können sie bis zum letzten Tag der Vertretung lesen.",
+			"closed": "Der letzte Tag ist vorbei: Die Vertretung liest diese Notizen nicht mehr.",
+			"empty": "Die Praxis hat noch nichts geschrieben.",
+			"gone": "Die Notizen werden nicht mehr angezeigt: Der letzte Tag ist vorbei.",
+			"rule": {
+				"title": "Kein Code, kein Passwort, kein Patient",
+				"body": "Geben Sie Codes und Passwörter persönlich oder am Telefon weiter. Was einen Patienten betrifft, gehört in seine Akte, niemals hierher."
+			},
+			"warning": "Kein Code, kein Passwort, nichts über einen Patienten.",
+			"fields": {
+				"software": {
+					"label": "Software",
+					"hint": "Ihr Name, wo sie installiert ist, wer hilft."
+				},
+				"access": {
+					"label": "Zugang zur Praxis",
+					"hint": "Eingang, Parkplatz, Übergabe der Schlüssel."
+				},
+				"opening": {
+					"label": "Öffnen und Schließen",
+					"hint": "Was ein- und auszuschalten und abzuschließen ist."
+				},
+				"alarm": {
+					"label": "Alarmanlage",
+					"hint": "Wo sie ist und wen man anruft. Schreiben Sie hier niemals einen Code, ein Passwort oder etwas über einen Patienten."
+				},
+				"waste": {
+					"label": "Medizinische Abfälle",
+					"hint": "Wohin sie kommen und wann sie abgeholt werden."
+				},
+				"laundry": {
+					"label": "Wäsche",
+					"hint": "Wo saubere und gebrauchte Wäsche liegt."
+				},
+				"onCall": {
+					"label": "Bereitschaftsdienst",
+					"hint": "Wer abends und am Wochenende zuständig ist."
+				}
+			},
+			"contacts": {
+				"heading": "Nützliche Kontakte",
+				"hint": "Eine Funktion und eine Telefonnummer, kein Name. Höchstens {max}.",
+				"item": "Kontakt {number}",
+				"role": "Funktion",
+				"phone": "Telefon",
+				"add": "Kontakt hinzufügen",
+				"remove": "Entfernen"
+			},
+			"missing": "Nicht ausgefüllt: {labels}.",
+			"save": "Notizen speichern",
+			"saved": "Die Notizen sind gespeichert.",
+			"errors": {
+				"secret": "Das sieht nach einem Code oder einem Passwort aus. Entfernen Sie es: Geben Sie es persönlich oder am Telefon weiter, und schreiben Sie hier nur, wen man fragen kann.",
+				"text": "Einfacher Text, höchstens {max} Zeichen.",
+				"role": "Eine Funktion als einfacher Text, höchstens {max} Zeichen.",
+				"phone": "Geben Sie eine französische Telefonnummer ein."
+			}
+		},
+		"agenda": {
+			"title": "Terminkalender von {name}",
+			"notice": "Sie vertreten {name}. Dieser Terminkalender ist für Sie vom {from} bis einschließlich {until} offen und zeigt nur die Termine zwischen diesen Daten.",
+			"closedTitle": "Terminkalender der Vertretung",
+			"closedHeading": "Dieser Terminkalender ist für Sie nicht offen",
+			"closedBody": "Der Zugriff hat noch nicht begonnen, ist beendet oder wurde von der Praxis geschlossen.",
+			"replacements": "Meine Vertretungen",
+			"listLabel": "Für eine Vertretung geöffnete Terminkalender",
+			"open": "Terminkalender von {name} öffnen"
+		},
+		"team": {
+			"heading": "Vorübergehende Zugriffe",
+			"lead": "Diese Vertretungen lesen den Terminkalender während einer Vertretung. Sie gehören nicht zum Team, und ihr Zugriff schließt sich von selbst.",
+			"open": "Offen",
+			"planned": "Geplant",
+			"window": "Vom {from} bis einschließlich {until}.",
+			"manage": "Übergabe an {name}"
+		},
+		"errors": {
+			"CONSENT_REQUIRED": "Die Vertretung stimmt nicht oder nicht mehr zu, dass ihr Name auf Ihrer Seite steht.",
+			"NO_WHOLE_DAY": "Es bleibt kein ganzer Tag, der angezeigt werden kann.",
+			"ABSENCE_OVERLAP": "Eine Ihrer Abwesenheiten umfasst nur einen Teil dieser Tage. Berichtigen Sie sie bei Ihren Abwesenheiten und versuchen Sie es erneut.",
+			"ABSENCE_TAKEN": "Ihre Seite zeigt für diese Tage bereits eine andere Vertretung.",
+			"ABSENCE_LIMIT": "Ihre Seite hat bereits zu viele Abwesenheiten. Löschen Sie die alten und versuchen Sie es erneut.",
+			"AGENDA_OFF": "Der Terminkalender ist nicht verfügbar: Es gibt nichts zu öffnen.",
+			"ALREADY_MEMBER": "Diese Person gehört bereits zu Ihrem Team und liest den Terminkalender mit ihrer eigenen Rolle."
 		}
 	},
 	"LocumRules": {

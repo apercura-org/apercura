@@ -3276,7 +3276,8 @@
 				"reason": "Motif",
 				"date": "Date",
 				"time": "Heure",
-				"patient": "Patient"
+				"patient": "Patient",
+				"replacement": "Absence de {practitioner} ce jour-là : {locum} vous recevra."
 			},
 			"reason": {
 				"heading": "Pour quel motif ?",
@@ -4517,7 +4518,11 @@
 			"statedOn": "Indiqué le {date}",
 			"familyDoctor": "Accepte de nouveaux patients, y compris comme médecin traitant",
 			"notFamilyDoctor": "Accepte de nouveaux patients, mais pas comme médecin traitant"
-		}
+		},
+		"replaced": "Remplacement assuré par <who>{name}</who>.",
+		"replacedDay": "Remplacement assuré par <who>{name}</who> le {from}.",
+		"replacedDates": "Remplacement assuré par <who>{name}</who> du {from} au {until}.",
+		"replacedSome": "Remplacement assuré par <who>{name}</who> certains jours, du {from} au {until}."
 	},
 	"PracticeSite": {
 		"skip": "Aller au contenu",
@@ -5065,7 +5070,8 @@
 			"address": "Adresse de la visite (facultatif)",
 			"addressHint": "Seul le cabinet la voit : les e-mails au patient ne la contiennent jamais.",
 			"commune": "Commune",
-			"invalidAddress": "Saisissez l’adresse et sa commune, ou aucune des deux."
+			"invalidAddress": "Saisissez l’adresse et sa commune, ou aucune des deux.",
+			"outsideAccess": "Votre accès à cet agenda ne couvre pas cet horaire."
 		},
 		"entry": {
 			"when": "Quand",
@@ -5357,7 +5363,9 @@
 			"action": {
 				"decrypt": "Lecture",
 				"alert": "Alerte",
-				"unknown": "{action}"
+				"unknown": "{action}",
+				"grant_access": "Accès ouvert",
+				"end_access": "Accès fermé"
 			},
 			"purpose": {
 				"agenda_list": "Agenda",
@@ -5365,12 +5373,18 @@
 				"manage": "Page du patient",
 				"ics_feed": "Flux d’agenda",
 				"decrypt_volume": "Plus de 500 dossiers lus en une heure",
-				"unknown": "{purpose}"
+				"unknown": "{purpose}",
+				"locum_access": "Accès temporaire d’un remplaçant",
+				"locum_access_revoked": "Fermé plus tôt par le cabinet",
+				"locum_access_cancelled": "Remplacement annulé",
+				"locum_access_closed": "Compte, cabinet ou page fermé",
+				"locum_access_expired": "Fin de la période"
 			},
 			"records": "{count, plural, one {# dossier} many {# dossiers} other {# dossiers}}",
 			"empty": "Aucun accès pour l’instant.",
 			"more": "Afficher les entrées plus anciennes",
-			"alert": "Le {date}, {name} a lu plus de 500 dossiers de patients en une heure. Vérifiez que c’était attendu ; sinon, retirez son accès et changez votre mot de passe."
+			"alert": "Le {date}, {name} a lu plus de 500 dossiers de patients en une heure. Vérifiez que c’était attendu ; sinon, retirez son accès et changez votre mot de passe.",
+			"accessWindow": "Du {from} au {until}"
 		},
 		"feed": {
 			"name": "Agenda Apercura",
@@ -5905,7 +5919,9 @@
 				"reasonHint": "Une phrase, lue par l’autre partie. Jamais de donnée de patient.",
 				"reasonInvalid": "Indiquez un motif, en texte simple.",
 				"confirm": "Annuler le remplacement"
-			}
+			},
+			"handoverPractice": "Passation : page publique, agenda, notes pratiques",
+			"handoverLocum": "Passation : votre nom, l’agenda, les notes du cabinet"
 		},
 		"forYou": {
 			"intro": "Les missions à votre portée, sur des jours que vous n’avez pas déjà pris : les plus proches dans le temps d’abord, puis les plus proches de chez vous. Personne ne peut payer pour passer devant.",
@@ -6393,6 +6409,173 @@
 					"hint": "Les honoraires versés à une même personne au-delà de {amount} par an sont déclarés par celui qui les verse (DAS2 ; BOI-BIC-DECLA-30-70-20, § 140). La déclaration compte les paiements faits dans l’année, y compris hors d’Apercura. Ces chiffres sont une aide, pas une déclaration."
 				}
 			}
+		}
+	},
+	"LocumHandover": {
+		"page": {
+			"metaTitle": "Passation",
+			"practiceTitle": "Passation à {name}",
+			"locumTitle": "Passation pour {name}",
+			"practiceLead": "Votre page publique, votre agenda et ce que le remplaçant doit savoir.",
+			"locumLead": "Votre nom sur la page publique, l’agenda et les notes du cabinet.",
+			"back": "Retour au remplacement"
+		},
+		"over": {
+			"cancelled": "Ce remplacement est annulé. Le nom est retiré de la page publique, l’accès à l’agenda est fermé et les notes sont supprimées.",
+			"practice": "Le dernier jour est passé. Vous pouvez encore retirer ce qui est ouvert."
+		},
+		"publicPage": {
+			"heading": "Votre page publique",
+			"lead": "Votre page peut indiquer vos jours d’absence et qui vous remplace, avec un lien vers sa page si elle est en ligne.",
+			"consentMissing": "{name} n’a pas encore accepté que son nom figure sur votre page. Son accord se donne depuis ce remplacement, dans son propre espace.",
+			"consentGiven": "{name} accepte que son nom figure sur votre page.",
+			"noWholeDay": "Une absence sur votre page couvre des jours entiers. Ce remplacement ne compte que des demi-journées : il n’y a rien à afficher.",
+			"printed": "Votre page indique que {name} vous remplace :",
+			"halfDays": "{count, plural, one {# demi-journée n’est pas affichée : une absence couvre des jours entiers.} many {# de demi-journées ne sont pas affichées : une absence couvre des jours entiers.} other {# demi-journées ne sont pas affichées : une absence couvre des jours entiers.}}",
+			"bookingOpen": "La prise de rendez-vous en ligne reste ouverte ces jours-là. Avant de confirmer, les patients lisent que {name} les recevra.",
+			"bookingClosed": "Vous avez fermé la prise de rendez-vous en ligne pour une partie de ces jours. Vous pouvez le modifier dans vos absences.",
+			"offline": "Votre page n’est pas en ligne. Personne ne voit cette information tant qu’elle ne l’est pas.",
+			"publish": "Afficher sur ma page",
+			"unpublish": "Retirer de ma page",
+			"absences": "Mes absences",
+			"done": {
+				"published": "Votre page indique maintenant qui vous remplace.",
+				"unpublished": "Votre page ne l’indique plus."
+			}
+		},
+		"consent": {
+			"heading": "Votre nom sur la page publique",
+			"lead": "Si vous l’acceptez, le cabinet peut indiquer sur la page de {name} que vous assurez son remplacement, avec les dates et un lien vers votre page si elle est en ligne. Les patients le lisent aussi avant de prendre rendez-vous.",
+			"label": "J’accepte que mon nom soit affiché",
+			"hint": "Vous pouvez changer d’avis à tout moment : votre nom est retiré aussitôt.",
+			"printed": "Votre nom est affiché pour ces jours :",
+			"given": "Vous acceptez que votre nom soit affiché. Le cabinet peut maintenant le publier.",
+			"withdrawn": "Votre nom n’est plus affiché."
+		},
+		"access": {
+			"heading": "Accès à votre agenda",
+			"locumHeading": "Agenda de {name}",
+			"lead": "{name} peut ouvrir votre agenda pendant le remplacement, depuis son propre compte et avec son second facteur. Cet accès permet de lire les données des patients et d’ajouter, d’accepter ou d’annuler des rendez-vous.",
+			"scope": "Seul l’agenda de {name} est ouvert, et seulement les rendez-vous compris entre les deux dates ci-dessous. Votre page, vos réglages, votre équipe, vos remplacements et le journal des accès restent fermés.",
+			"noAgenda": "Votre cabinet n’a pas d’agenda sur Apercura : il n’y a rien à ouvrir.",
+			"state": {
+				"none": "Aucun accès n’est ouvert.",
+				"open": "Ouvert",
+				"planned": "Prévu"
+			},
+			"window": "Du {from} au {until} inclus.",
+			"margin": "Jours avant et après",
+			"marginHint": "Pour préparer et pour terminer : {max} jours au plus.",
+			"marginDays": "{days, plural, =0 {Aucun} one {# jour} many {# de jours} other {# jours}}",
+			"grant": "Ouvrir l’accès",
+			"change": "Changer les dates",
+			"revoke": "Fermer l’accès maintenant",
+			"confirm": {
+				"title": "Ouvrir votre agenda ?",
+				"body": "{name} lira les noms, les coordonnées et les motifs de rendez-vous des patients, du {from} au {until} inclus. L’accès se ferme de lui-même, et aussitôt si le remplacement est annulé.",
+				"action": "Ouvrir l’accès"
+			},
+			"done": {
+				"granted": "L’accès est enregistré, avec ses dates.",
+				"revoked": "L’accès est fermé."
+			},
+			"openAgenda": "Ouvrir l’agenda",
+			"locumRule": "Vous y lisez des données de santé : ne consultez que ce qui est utile aux soins du jour. Chaque lecture est inscrite au journal des accès du cabinet.",
+			"locumNone": "Le cabinet ne vous a pas ouvert son agenda."
+		},
+		"appointments": {
+			"heading": "Rendez-vous déjà pris",
+			"lead": "Ces patients ont pris rendez-vous avant le remplacement. Rien ne leur est envoyé : maintenez ou annulez chaque rendez-vous dans votre agenda.",
+			"none": "Aucun rendez-vous ces jours-là.",
+			"open": "Ouvrir le {day} dans l’agenda"
+		},
+		"sheet": {
+			"heading": "Notes pratiques",
+			"practiceLead": "Ces notes sont lues par {name} et personne d’autre, tant que le remplacement est confirmé. Elles sont supprimées s’il est annulé.",
+			"locumLead": "Rédigées par le cabinet. Vous pouvez les lire jusqu’au dernier jour du remplacement.",
+			"closed": "Le dernier jour est passé : le remplaçant ne lit plus ces notes.",
+			"empty": "Le cabinet n’a encore rien écrit.",
+			"gone": "Les notes ne sont plus affichées : le dernier jour est passé.",
+			"rule": {
+				"title": "Ni code, ni mot de passe, ni patient",
+				"body": "Donnez les codes et les mots de passe de vive voix ou par téléphone. Ce qui concerne un patient a sa place dans son dossier, jamais ici."
+			},
+			"warning": "Ni code, ni mot de passe, ni information sur un patient.",
+			"fields": {
+				"software": {
+					"label": "Logiciel",
+					"hint": "Son nom, le poste où il est installé, qui peut aider."
+				},
+				"access": {
+					"label": "Accès au cabinet",
+					"hint": "Entrée, stationnement, remise des clés."
+				},
+				"opening": {
+					"label": "Ouverture et fermeture",
+					"hint": "Ce qu’il faut allumer, éteindre et fermer à clé."
+				},
+				"alarm": {
+					"label": "Alarme",
+					"hint": "Où elle se trouve et qui appeler. N’écrivez jamais ici de code, de mot de passe ni d’information sur un patient."
+				},
+				"waste": {
+					"label": "Déchets de soins",
+					"hint": "Où les déposer et quand ils sont collectés."
+				},
+				"laundry": {
+					"label": "Linge",
+					"hint": "Où se trouvent le linge propre et le linge utilisé."
+				},
+				"onCall": {
+					"label": "Gardes et astreintes",
+					"hint": "Qui assure les soirs et les week-ends."
+				}
+			},
+			"contacts": {
+				"heading": "Contacts utiles",
+				"hint": "Une fonction et un numéro de téléphone, sans nom. {max} au plus.",
+				"item": "Contact {number}",
+				"role": "Fonction",
+				"phone": "Téléphone",
+				"add": "Ajouter un contact",
+				"remove": "Retirer"
+			},
+			"missing": "Non renseigné : {labels}.",
+			"save": "Enregistrer les notes",
+			"saved": "Les notes sont enregistrées.",
+			"errors": {
+				"secret": "Ceci ressemble à un code ou à un mot de passe. Retirez-le : donnez-le de vive voix ou par téléphone, et indiquez seulement ici à qui le demander.",
+				"text": "Texte simple, {max} caractères au plus.",
+				"role": "Une fonction en texte simple, {max} caractères au plus.",
+				"phone": "Saisissez un numéro de téléphone français."
+			}
+		},
+		"agenda": {
+			"title": "Agenda de {name}",
+			"notice": "Vous remplacez {name}. Cet agenda vous est ouvert du {from} au {until} inclus, et n’affiche que les rendez-vous compris entre ces dates.",
+			"closedTitle": "Agenda de remplacement",
+			"closedHeading": "Cet agenda ne vous est pas ouvert",
+			"closedBody": "L’accès n’a pas commencé, est terminé ou a été fermé par le cabinet.",
+			"replacements": "Mes remplacements",
+			"listLabel": "Agendas ouverts pour un remplacement",
+			"open": "Ouvrir l’agenda de {name}"
+		},
+		"team": {
+			"heading": "Accès temporaires",
+			"lead": "Ces remplaçants lisent l’agenda pendant un remplacement. Ils ne font pas partie de l’équipe et leur accès se ferme de lui-même.",
+			"open": "Ouvert",
+			"planned": "Prévu",
+			"window": "Du {from} au {until} inclus.",
+			"manage": "Passation à {name}"
+		},
+		"errors": {
+			"CONSENT_REQUIRED": "Le remplaçant n’accepte pas, ou plus, que son nom figure sur votre page.",
+			"NO_WHOLE_DAY": "Il ne reste aucun jour entier à afficher.",
+			"ABSENCE_OVERLAP": "L’une de vos absences ne couvre qu’une partie de ces jours. Corrigez-la dans vos absences, puis réessayez.",
+			"ABSENCE_TAKEN": "Votre page indique déjà un autre remplacement pour ces jours.",
+			"ABSENCE_LIMIT": "Votre page compte déjà trop d’absences. Supprimez les anciennes, puis réessayez.",
+			"AGENDA_OFF": "L’agenda n’est pas disponible : il n’y a rien à ouvrir.",
+			"ALREADY_MEMBER": "Cette personne fait déjà partie de votre équipe et lit l’agenda avec son propre rôle."
 		}
 	},
 	"LocumRules": {

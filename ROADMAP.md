@@ -858,7 +858,9 @@ physiotherapists), behind `FEATURE_LOCUM`, off by default. How it works: [docs/l
   notes, yearly summary, PDF and CSV. Messages between a practice and a locum who already have an
   application, a proposal or a replacement in common. Behind a flag of their own
   (`FEATURE_LOCUM_CONTRACTS`), written contracts with a simple electronic signature, and a public
-  generator ([how](docs/locum.md#contracts)).
+  generator ([how](docs/locum.md#contracts)). Then the handover: the locum's name on the replaced
+  practitioner's page and in online booking, a temporary access to their agenda, the appointments
+  already taken, and the practice's notes.
 - **Remaining**: licences of students allowed to replace. Countries other than France.
 
 ### Scope

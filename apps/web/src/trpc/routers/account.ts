@@ -5,6 +5,7 @@ import { z } from "zod";
 import { AccountError, deleteAccount, deletionPlan } from "~/server/account/service";
 import { hasSecondFactor, secondFactors } from "~/server/auth/membership";
 import { afterAccountDeletion } from "~/server/gdpr/service";
+import { expireSchedulePages } from "~/server/schedule/service";
 import { getStorage, storageConfigured } from "~/server/storage";
 import { authedProcedure, createTRPCRouter, mfaProcedure } from "../init";
 
@@ -111,6 +112,7 @@ export const accountRouter = createTRPCRouter({
 					practices: input.practices,
 					headers: ctx.headers,
 				});
+				for (const id of result.namedOn) expireSchedulePages(id);
 				// Never fails the request: the account is already gone.
 				await afterAccountDeletion(ctx.db(), {
 					userId: ctx.user.id,

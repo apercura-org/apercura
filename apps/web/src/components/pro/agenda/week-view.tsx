@@ -25,6 +25,7 @@ import {
 	isoWeekday,
 	localMinutes,
 	minutesOf,
+	parseIsoDate,
 	weekStart,
 } from "~/lib/agenda-time";
 import { PRO_ROUTES } from "~/lib/pro-routes";
@@ -89,9 +90,14 @@ function openWindows(calendar: AgendaCalendar, date: CalendarDate) {
 export function WeekView({
 	organizationId,
 	isOwner,
+	initialDay,
+	initialCalendarId = null,
 }: {
 	organizationId: string;
 	isOwner: boolean;
+	/** The day and the calendar a link to the agenda asks for, when it does. */
+	initialDay?: string | undefined;
+	initialCalendarId?: string | null | undefined;
 }) {
 	const t = useTranslations("Agenda.week");
 	const tCommon = useTranslations("Agenda.common");
@@ -100,10 +106,10 @@ export function WeekView({
 	const [view, setView] = useInitialView();
 	const calendarsQuery = useQuery(trpc.agenda.calendars.queryOptions({ organizationId }));
 	const calendars = calendarsQuery.data ?? [];
-	const [calendarId, setCalendarId] = useState<string | null>(null);
+	const [calendarId, setCalendarId] = useState<string | null>(initialCalendarId);
 	const calendar = calendars.find((item) => item.id === calendarId) ?? calendars[0] ?? null;
 	const timeZone = calendar?.timeZone ?? "Europe/Paris";
-	const [anchor, setAnchor] = useState<CalendarDate | null>(null);
+	const [anchor, setAnchor] = useState<CalendarDate | null>(() => parseIsoDate(initialDay));
 	const today = nowMs === null ? null : instantToLocalDate(nowMs, timeZone);
 	const focusDate = anchor ?? today;
 

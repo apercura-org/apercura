@@ -319,6 +319,7 @@ test.describe("with the feature off", () => {
 			missionPath,
 			engagementPath,
 			`${HUB}/messages/00000000-0000-4000-8000-000000000000`,
+			`${engagementPath}/passation`,
 		]) {
 			const answer = await page.goto(`${origin}${path}`);
 			expect(answer?.status(), path).toBe(404);

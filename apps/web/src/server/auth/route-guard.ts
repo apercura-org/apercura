@@ -3,7 +3,7 @@ import type { Database } from "@apercura/db";
 import { USER_RATE_LIMIT } from "~/trpc/init";
 import { readBodyCapped, withBody } from "../http/body";
 import { consumeRateLimit } from "../rate-limit";
-import { type Permissions, roleCan } from "./access";
+import { membershipCan, type Permissions } from "./access";
 import { findMembership, isPlatformAdmin } from "./membership";
 import { getSessionFor } from "./session";
 
@@ -43,8 +43,8 @@ export async function requireMember(
 	organizationId: string,
 	permissions: Permissions,
 ) {
-	const membership = await findMembership(db, userId, organizationId);
-	if (!membership || membership.isStructure || !roleCan(membership.role, permissions)) {
+	const membership = await findMembership(db, userId, organizationId, Date.now());
+	if (!membership || membership.isStructure || !membershipCan(membership, permissions)) {
 		return deny(403);
 	}
 	return { ok: true, value: membership } as const;

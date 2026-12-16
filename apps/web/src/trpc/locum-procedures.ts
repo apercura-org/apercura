@@ -18,9 +18,12 @@ export const personProcedure = mfaProcedure.use(({ next }) => {
 	return next();
 });
 
-/** A member acting for a practice. */
-export const practiceProcedure = (action: NonNullable<Permissions["locum"]>[number]) =>
-	memberProcedure({ locum: [action] }).use(({ next }) => {
+/** A member acting for a practice, with whatever else of it the action touches. */
+export const practiceProcedure = (
+	action: NonNullable<Permissions["locum"]>[number],
+	also: Omit<Permissions, "locum"> = {},
+) =>
+	memberProcedure({ locum: [action], ...also }).use(({ next }) => {
 		assertEnabled();
 		return next();
 	});

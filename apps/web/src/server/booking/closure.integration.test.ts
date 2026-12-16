@@ -162,7 +162,7 @@ describe.skipIf(!url)("closing a practice (database)", { timeout: 30_000 }, asyn
 	) {
 		const result = await createEntry(
 			runtime(),
-			{ organizationId: orgId, userId },
+			{ organizationId: orgId, userId, scope: null },
 			{
 				calendarId: slot.calendarId,
 				typeId: slot.typeId,

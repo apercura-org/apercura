@@ -9,6 +9,8 @@ import { todaySql } from "./clock";
 import { closeProposals } from "./closing";
 import { locumEnabled } from "./config";
 import { contractKept, endContracts, exportContracts, remindCouncils } from "./contract-lifecycle";
+import { expireAgendaAccess } from "./handover/access";
+import { endHandover } from "./handover/ending";
 import { alertLocums, matchLocums } from "./matching";
 import {
 	exportMessages,
@@ -112,6 +114,7 @@ export async function closeLocumPractice(
 		{ side: "practice", cause: "practice_closed" },
 		nowMs,
 	);
+	await endHandover(tx, { organizationId }, "closed");
 	await tx.execute(sql`
 		delete from locum.favourite_locums where organization_id = ${organizationId}
 	`);
@@ -164,7 +167,8 @@ export async function closeLocumPractice(
  * are not over are cancelled, then their profile is erased with their applications, the days they
  * marked, the proposals they received, the messages they wrote, the favourites on both sides and
  * the billing details of the practices they own. The other side keeps the concluded contracts and
- * the accepted statements.
+ * the accepted statements. Returns the practitioners whose page named them, for the caller to
+ * expire.
  */
 export async function eraseLocumProfile(
 	tx: Transaction,
@@ -182,7 +186,7 @@ export async function eraseLocumProfile(
 				and 'owner' = any (regexp_split_to_array(m.role, '\\s*,\\s*'))
 		)`,
 	});
-	if (!profile) return { engagements: 0 };
+	if (!profile) return { engagements: 0, practitionerIds: [] };
 	const engagements = await cancelLiveEngagements(
 		tx,
 		sql`e.profile_id = ${profile.id}::uuid`,
@@ -191,20 +195,21 @@ export async function eraseLocumProfile(
 	);
 	await endContracts(tx, sql`e.profile_id = ${profile.id}::uuid`, "locum");
 	await leaveAsLocum(tx, profile.id);
+	const { practitionerIds } = await endHandover(tx, { profileId: profile.id }, "closed");
 	await tx.delete(locumProfiles).where(eq(locumProfiles.id, profile.id));
-	return { engagements };
+	return { engagements, practitionerIds };
 }
 
 /**
  * The `locum` job: writes down what reads already derive (expired missions and proposals,
- * completed engagements), then deletes what is older than LOCUM_RETENTION_MONTHS after its last
- * day, and at once what no longer serves: the days gone by, the matches of missions that are not
- * open, the memory of alerts about missions that are over. The applications and the proposals go
- * with their mission; the days, the contracts, the statements and the fee notes with their
- * engagement, all of it kept while a side asks for that (`contractKept`). A conversation goes as
- * long after its last message. With the feature on, it then matches what changed and tells the
- * people concerned (matching.ts), and reminds both sides to send a concluded contract to their
- * council.
+ * completed engagements, temporary accesses that are over), then deletes what is older than
+ * LOCUM_RETENTION_MONTHS after its last day, and at once what no longer serves: the days gone by,
+ * the matches of missions that are not open, the memory of alerts about missions that are over. The
+ * applications and the proposals go with their mission; the days, the contracts, the statements and
+ * the fee notes with their engagement, all of it kept while a side asks for that (`contractKept`).
+ * A conversation goes as long after its last message. With the feature on, it then matches what
+ * changed and tells the people concerned (matching.ts), and reminds both sides to send a concluded
+ * contract to their council.
  */
 export async function runLocumJob(db: Database, nowMs: number) {
 	const expired = await db.transaction(async (tx) => {
@@ -239,6 +244,7 @@ export async function runLocumJob(db: Database, nowMs: number) {
 		set status = 'closed', reason = 'expired', decided_at = expires_at, updated_at = now()
 		where status = 'pending' and expires_at <= ${at(nowMs)}
 	`);
+	const accesses = await expireAgendaAccess(db, nowMs);
 	// The earliest civil day anywhere: a day marked in Martinique is kept until it is over there.
 	await db.execute(sql`
 		delete from locum.availability where date < (${at(nowMs)} at time zone 'UTC')::date - 1
@@ -265,6 +271,7 @@ export async function runLocumJob(db: Database, nowMs: number) {
 		expired,
 		completed: completed.count ?? 0,
 		lapsed: lapsed.count ?? 0,
+		accesses,
 		engagements: engagements.count ?? 0,
 		missions: missions.count ?? 0,
 		conversations,
@@ -336,14 +343,23 @@ export async function exportLocum(
 		x.patients_per_day as "patientsPerDay", x.home_visits as "homeVisits", x.secretariat,
 		x.housing, x.on_call as "onCall", ${days("engagement")} as days, x.status,
 		x.cancelled_at as "cancelledAt", x.cancelled_by as "cancelledBy",
-		x.cancel_reason as "cancelReason", x.created_at as "createdAt"`;
+		x.cancel_reason as "cancelReason", x.name_consent_at as "nameConsentAt",
+		(select json_build_object('from', a.starts_at, 'until', a.expires_at)
+			from locum.agenda_access a where a.engagement_id = x.id) as "agendaAccess",
+		x.created_at as "createdAt"`;
 	const asLocum = await db.execute<Record<string, unknown>>(sql`
 		select ${engagementColumns} from locum.engagements x
 		join locum.profiles f on f.id = x.profile_id
 		where f.user_id = ${input.userId} order by x.starts_on, x.id
 	`);
 	const asPractice = await db.execute<Record<string, unknown>>(sql`
-		select ${engagementColumns} from locum.engagements x where ${owned} order by x.starts_on, x.id
+		select ${engagementColumns},
+			(select to_json(s) from (
+				select software, access, opening, alarm, contacts, waste, laundry,
+					on_call as "onCall", updated_at as "updatedAt"
+				from locum.handover_sheets where engagement_id = x.id
+			) s) as "handoverSheet"
+		from locum.engagements x where ${owned} order by x.starts_on, x.id
 	`);
 	const missions = await db.execute<Record<string, unknown>>(sql`
 		select x.id, x.title, x.description, x.retrocession_percent as "retrocessionPercent",

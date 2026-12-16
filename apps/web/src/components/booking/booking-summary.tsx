@@ -1,9 +1,14 @@
 "use client";
 
-import { FieldList, FieldRow } from "@apercura/ui";
+import { FieldList, FieldRow, Notice } from "@apercura/ui";
 import { useLocale, useTranslations } from "next-intl";
 import { slotParts, slotTime } from "~/lib/slot-format";
-import { type BookingCalendar, type BookingType, siteAddress } from "./booking-types";
+import {
+	type BookingCalendar,
+	type BookingType,
+	replacementOn,
+	siteAddress,
+} from "./booking-types";
 
 /** A home visit's commune among the type's service area. */
 export type HomeCommune = BookingType["serviceArea"][number];
@@ -22,7 +27,10 @@ export function usePlaceLabel() {
 			: [calendar.siteName, siteAddress(calendar)].filter(Boolean).join(", ");
 }
 
-/** Practitioner, place, reason and time of the booking, printed as booklet field rows. */
+/**
+ * Practitioner, place, reason and time of the booking, printed as booklet field rows, and who
+ * receives the patient instead when the practitioner is replaced that day.
+ */
 export function BookingSummary({
 	calendar,
 	type,
@@ -42,7 +50,8 @@ export function BookingSummary({
 	const placeLabel = usePlaceLabel();
 	const parts = slotParts(slotMs, calendar.timeZone, locale);
 	const place = placeLabel(calendar, type, commune);
-	return (
+	const replacement = replacementOn(calendar.replacements, parts.day);
+	const rows = (
 		<FieldList>
 			<FieldRow label={t("with")} value={practitionerName} emptyLabel={tP("notProvided")} />
 			<FieldRow label={t("reason")} value={type.name} emptyLabel={tP("notProvided")} />
@@ -54,5 +63,14 @@ export function BookingSummary({
 			/>
 			<FieldRow label={t("place")} value={place} emptyLabel={tP("notProvided")} />
 		</FieldList>
+	);
+	if (!replacement) return rows;
+	return (
+		<div className="flex flex-col gap-4">
+			<Notice tone="info" role="none">
+				{t("replacement", { locum: replacement, practitioner: practitionerName })}
+			</Notice>
+			{rows}
+		</div>
 	);
 }

@@ -244,6 +244,20 @@ Only with `FEATURE_STRUCTURES` on (off by default).
 | Rights            | Access and portability through the account export, on both sides; being found is withdrawn at any time in the profile; erasure with the account (profile, marked days, applications, proposals, favourites, billing details, contracts not yet concluded, statements not yet accepted and messages at once; past engagements, concluded contracts, accepted statements and fee notes keep the copied names until their retention, for the other side: **to confirm**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Security measures | CSM; second factor on every procedure; schema `locum` open to the app role only (`0062_locum.sql`, `0065_locum_matching.sql`, `0066_locum_statements.sql`, `0067_locum_messages.sql`, `0070_locum_contracts.sql`); messages and contract PDFs encrypted with the platform key; append-only trail of the signatures; queries scoped by organization or own profile; eligibility read again on every decision; 10 publications and 20 direct proposals a day per practice, 30 applications a day per person; matching on distance and dates only, no score, no decision taken by the job (`apps/web/src/server/locum`).                                                                                                                                                                                                                                                                                                                                                                                                |
 
+**Handing over** (`0071_locum_handover.sql`, `apps/web/src/server/locum/handover`) adds:
+
+- _Data_: the locum's consent to their name on the replaced practitioner's page, with its date; the
+  temporary access to the agenda (dates, who opened it); the practice's notes (software, premises,
+  alarm, waste, laundry, on-call duty, contacts as a role and a phone number), with no code, password
+  or patient data.
+- _Recipients_: the name, the public and the patients who book, while the locum consents; the notes,
+  the locum while the engagement is confirmed. Through the temporary access the locum reads the
+  patients' booking data of the replaced practitioner, as a member of the practice would, for the
+  engagement's days and 7 days around them at most (the booking processing above and its access log;
+  **the practice's instructions to the locum, to confirm**).
+- _Retention_: the access until its last day or the cancellation; the notes until the cancellation,
+  else as the engagement; the consent until it is withdrawn, else as the engagement.
+
 ### C-5. Security and audit logs
 
 | Field             | Content                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |

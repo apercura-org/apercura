@@ -2,9 +2,11 @@
 
 import { Button, Notice } from "@apercura/ui";
 import { useMutation } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { slotParts } from "~/lib/slot-format";
 import { useTRPCClient } from "~/trpc/client";
+import { type ManagedAppointment, replacementOn } from "./booking-types";
 import { SlotWindow } from "./slot-window";
 
 /**
@@ -16,6 +18,8 @@ export function ManageReschedule({
 	appointmentId,
 	timeZone,
 	startMs,
+	replacements,
+	practitionerName,
 	label,
 	onMoved,
 	onFailed,
@@ -25,6 +29,8 @@ export function ManageReschedule({
 	appointmentId: string;
 	timeZone: string;
 	startMs: number;
+	replacements: ManagedAppointment["replacements"];
+	practitionerName: string;
 	/** "lundi 3 mars, 09:30": a time as the patient reads it. */
 	label: (ms: number) => string;
 	onMoved: () => Promise<void>;
@@ -32,6 +38,8 @@ export function ManageReschedule({
 	onCancel: () => void;
 }) {
 	const t = useTranslations("booking.manage");
+	const tSummary = useTranslations("booking.panel.summary");
+	const locale = useLocale();
 	const client = useTRPCClient();
 	const [newSlot, setNewSlot] = useState<number | null>(null);
 	const [taken, setTaken] = useState<Date[] | null>(null);
@@ -49,6 +57,9 @@ export function ManageReschedule({
 		},
 		onError: onFailed,
 	});
+
+	const replacement =
+		newSlot === null ? null : replacementOn(replacements, slotParts(newSlot, timeZone, locale).day);
 
 	return (
 		<div className="flex flex-col gap-5">
@@ -89,6 +100,11 @@ export function ManageReschedule({
 				value={newSlot}
 				onChange={setNewSlot}
 			/>
+			{replacement ? (
+				<Notice tone="info" role="status">
+					{tSummary("replacement", { locum: replacement, practitioner: practitionerName })}
+				</Notice>
+			) : null}
 			<div className="flex flex-wrap-reverse items-center justify-between gap-3">
 				<Button intent="ink" size="lg" onPress={onCancel}>
 					{t("rescheduleCancel")}

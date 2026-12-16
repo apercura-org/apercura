@@ -14,6 +14,7 @@ const absence = (id: number, siteId: number | null) => ({
 	endsOn: "2027-08-20",
 	note: null,
 	phase: "announced" as const,
+	replacement: null,
 });
 
 describe("openingHoursInput", () => {
