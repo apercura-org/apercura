@@ -18,8 +18,9 @@
  * ALTCHA from a `blob:` URL, hence `worker-src 'self' blob:`; map styles,
  * tiles, glyphs and sprites come from the origin of NEXT_PUBLIC_MAP_STYLE_URL.
  *
- * One path may be framed by other sites, the card a practitioner embeds
- * (`widgetPathPattern`), under a policy of its own that loads and runs nothing.
+ * Two paths may be framed by other sites, the card a practitioner embeds and the
+ * list a town embeds (`widgetPathPattern`), under a policy of their own that loads
+ * and runs nothing.
  *
  * Pure module: imported by next.config.ts, the proxy and tests.
  */
@@ -43,7 +44,8 @@ export interface CspOptions {
 	imageOrigins?: readonly string[];
 	/**
 	 * Lets the page frame our own documents: the practitioner space, whose share kit previews the
-	 * card. The whole space, as a client navigation keeps the policy of the page it started from.
+	 * card (the whole space, as a client navigation keeps the policy of the page it started from),
+	 * and the page that previews a town's frame.
 	 */
 	ownFrames?: boolean;
 	/** Behind HTTPS: ask the browser to upgrade any `http:` subresource. */
@@ -102,30 +104,34 @@ export function contentSecurityPolicy(options: CspOptions = {}): string {
 export const API_CONTENT_SECURITY_POLICY =
 	"default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 
-/** The card's path below a locale prefix, for a well-formed slug and nothing below it. */
-const WIDGET_PATH = "/widget/praticien/[a-z0-9-]+";
+/**
+ * The frames' paths below a locale prefix, for well-formed slugs and nothing below them: a
+ * practitioner's card, and a town's list (`{department}` or `{department}/{town}`).
+ */
+const WIDGET_PATH = "/widget/(?:praticien/[a-z0-9-]+|commune/[a-z0-9-]+(?:/[a-z0-9-]+)?)";
 
 const prefixGroup = (prefixes: readonly string[]) =>
 	`(?:${prefixes.map((segment) => segment.replace(/[^A-Za-z-]/g, "")).join("|")})`;
 
 /**
- * The only path other sites may frame: the card a practitioner embeds on their own site. It shows
- * public facts and one link that opens a new tab: no form, no session, nothing a click could be
- * stolen for. Booking asks for health information and stays on pages nobody may frame.
+ * The only paths other sites may frame: the card a practitioner embeds on their own site and the
+ * list of a town's health professionals. They show public facts and links that open a new tab (or
+ * dial a number): no form, no session, nothing a click could be stolen for. Booking asks for
+ * health information and stays on pages nobody may frame.
  */
 export function widgetPathPattern(prefixes: readonly string[]): RegExp {
 	return new RegExp(`^/${prefixGroup(prefixes)}${WIDGET_PATH}$`);
 }
 
-/** Every path but the card's, as a `source` of next.config.ts's headers: they refuse framing. */
+/** Every path but the frames', as a `source` of next.config.ts's headers: they refuse framing. */
 export function unframedSource(prefixes: readonly string[]): string {
 	return `/:path((?!${prefixGroup(prefixes)}${WIDGET_PATH}$).*)`;
 }
 
-/** The header of every path but the card's, next to `frame-ancestors 'none'` in their policies. */
+/** The header of every path but the frames', next to `frame-ancestors 'none'` in their policies. */
 export const FRAME_DENIED = { key: "X-Frame-Options", value: "DENY" };
 
-/** Policy of the card: its inline style and nothing else, on any site. */
+/** Policy of the frames: their inline style and nothing else, on any site. */
 export const WIDGET_CONTENT_SECURITY_POLICY =
 	"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors *";
 
@@ -158,7 +164,7 @@ export const HSTS_PRELOAD = `${HSTS}; preload`;
 
 /**
  * Headers every response carries (pages, API, assets); `FRAME_DENIED` joins them everywhere but on
- * the card. HSTS only when the
+ * the frames. HSTS only when the
  * public origin is HTTPS in a production build: a browser would otherwise
  * pin a development host to HTTPS. `preload` only when asked (HSTS_PRELOAD):
  * it signals consent to the preload list, which is slow to leave, so forks and

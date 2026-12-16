@@ -57,17 +57,21 @@ type Direction = "localize" | "store";
  * A public path with its listing and place slugs in the other form: `localize` writes stored
  * slugs in the locale's language, `store` reads the language's slugs back to the stored ones.
  * A path that is not a listing (`/{listing}/{place}/{place}`) or a directory hub
- * (`/{directory}/{place}/{place}`) page of such a locale is returned as it is, its query and
- * fragment kept.
+ * (`/{directory}/{place}/{place}`) page of such a locale, or a town's frame
+ * (`/widget/commune/{place}/{place}`, whose slugs are its hub's), is returned as it is, its query
+ * and fragment kept.
  */
 function mapSlugs(path: string, direction: Direction): string {
 	const cut = path.search(/[?#]/);
 	const pathname = cut < 0 ? path : path.slice(0, cut);
 	const suffix = cut < 0 ? "" : path.slice(cut);
-	const [, prefix = "", first, department, place, ...rest] = pathname.split("/");
+	const [, prefix = "", ...below] = pathname.split("/");
 	const own = BY_PREFIX.get(`/${prefix}`);
-	if (!own || !first) return path;
+	if (!own) return path;
 	const { slugs, isListing, directory } = own;
+	const frame = below[0] === "widget" && below[1] === "commune";
+	const [first, department, place, ...rest] = frame ? [directory, ...below.slice(2)] : below;
+	if (!first) return path;
 
 	let listing = first;
 	if (first !== directory) {
@@ -75,7 +79,7 @@ function mapSlugs(path: string, direction: Direction): string {
 		if (!isListing(stored)) return path;
 		listing = direction === "store" ? stored : slugs.listing.localize(first);
 	}
-	const segments = [listing];
+	const segments = frame ? below.slice(0, 2) : [listing];
 	if (department !== undefined) {
 		const storedDepartment =
 			direction === "store" ? (slugs.top.canonical(department) ?? department) : department;

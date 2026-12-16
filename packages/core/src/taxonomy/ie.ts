@@ -114,6 +114,7 @@ export const IE_RESERVED_SEGMENTS = [
 	"_ui",
 	"on-duty-pharmacies",
 	"locum",
+	"on-your-website",
 ] as const;
 
 /** True when `slug` can be served as an Irish listing page. */

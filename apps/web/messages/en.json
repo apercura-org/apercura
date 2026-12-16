@@ -6237,7 +6237,42 @@
 	"Widget": {
 		"title": "{name} on Apercura",
 		"seePage": "See the page on Apercura",
-		"missing": "This page is not available."
+		"missing": "This page is not available.",
+		"town": {
+			"none": "The directory lists no healthcare professional or establishment here.",
+			"others": "The other lists ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "Healthcare in your town, on your website · Apercura",
+		"metaDescription": "A free list to paste on a website: a town’s healthcare professionals, its on-duty pharmacy or who to ask, and the emergency numbers. No cookie.",
+		"title": "Healthcare in your town, on your website",
+		"lead": "A free list to paste on the website of a town hall, a group of towns or a tourist office. It shows the same public facts as Apercura’s pages, and changes when they do.",
+		"link": "Put this list on your website",
+		"footer": "A town’s list for your website",
+		"formHeading": "Your code",
+		"noScript": "This form needs JavaScript, which is off here. Without it, you can link to your town’s page in the directory.",
+		"form": {
+			"town": "Town",
+			"townHint": "Type its name, then choose it in the list. A district or a department works too.",
+			"noTown": "No place by that name.",
+			"failed": "The code could not be prepared. Try again in a moment.",
+			"language": "Language of the list",
+			"frameCode": "HTML code of the list",
+			"linkCode": "HTML code of a plain link",
+			"linkHint": "For a website that does not accept the code above: the link opens your town’s page on Apercura."
+		},
+		"showsHeading": "What it shows",
+		"shows": [
+			"How many entries the directory has for each profession or kind of establishment, each linked to its list on Apercura.",
+			"The pharmacies on duty where Apercura receives the official rota; elsewhere, the official services that say which one is on duty.",
+			"The country’s emergency numbers.",
+			"The source of the data. Nothing else: no professional put forward, no advertising, no form."
+		],
+		"whoHeading": "Who can use it",
+		"who": "Anyone, free of charge and without an account: a town hall, a group of towns, a tourist office, an association.",
+		"visitorsHeading": "For your visitors",
+		"visitors": "The list sets no cookie, runs no script and measures no audience. As with any embedded content, the visitor’s browser contacts Apercura to display it. Links open in a new tab."
 	},
 	"Guides": {
 		"metaTitle": "Practical guides to health care in France · Apercura",

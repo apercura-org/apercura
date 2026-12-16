@@ -2446,7 +2446,42 @@
 	"Widget": {
 		"title": "{name} Apercurā",
 		"seePage": "Skatīt lapu Apercurā",
-		"missing": "Šī lapa nav pieejama."
+		"missing": "Šī lapa nav pieejama.",
+		"town": {
+			"none": "Katalogā šeit nav nevienas veselības aprūpes iestādes.",
+			"others": "Citi saraksti ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "Veselības aprūpe jūsu pašvaldībā, jūsu tīmekļvietnē",
+		"metaDescription": "Bezmaksas saraksts tīmekļvietnei: pašvaldības veselības aprūpes iestādes, dežūraptieka vai kam jautāt, neatliekamās palīdzības numuri. Bez sīkdatnēm.",
+		"title": "Veselības aprūpe jūsu pašvaldībā, jūsu tīmekļvietnē",
+		"lead": "Bezmaksas saraksts, ko ielīmēt pašvaldības, pašvaldību apvienības vai tūrisma informācijas centra tīmekļvietnē. Tas rāda tos pašus publiskos datus, ko Apercura lapas, un mainās kopā ar tām.",
+		"link": "Ievietot šo sarakstu savā tīmekļvietnē",
+		"footer": "Pašvaldības saraksts jūsu tīmekļvietnei",
+		"formHeading": "Jūsu kods",
+		"noScript": "Šai veidlapai vajadzīgs JavaScript, kas šeit ir izslēgts. Bez tā varat ievietot saiti uz savas pašvaldības lapu katalogā.",
+		"form": {
+			"town": "Vieta",
+			"townHint": "Ierakstiet nosaukumu un izvēlieties vietu sarakstā. Der arī novads.",
+			"noTown": "Nav vietas ar šādu nosaukumu.",
+			"failed": "Kodu neizdevās sagatavot. Pēc brīža mēģiniet vēlreiz.",
+			"language": "Saraksta valoda",
+			"frameCode": "Saraksta HTML kods",
+			"linkCode": "Vienkāršas saites HTML kods",
+			"linkHint": "Tīmekļvietnei, kas nepieņem iepriekšējo kodu: saite atver jūsu pašvaldības lapu Apercurā."
+		},
+		"showsHeading": "Ko tas rāda",
+		"shows": [
+			"Cik ierakstu katalogā ir par katru iestāžu veidu, ar saiti uz sarakstu Apercurā.",
+			"Dežūraptiekas tur, kur Apercura saņem oficiālo dežūru grafiku; citur oficiālos pakalpojumus, kas pasaka, kura aptieka dežurē.",
+			"Valsts neatliekamās palīdzības numurus.",
+			"Datu avotu. Neko citu: nevienas izceltas iestādes, nekādas reklāmas, nekādas veidlapas."
+		],
+		"whoHeading": "Kas to drīkst izmantot",
+		"who": "Ikviens, bez maksas un bez konta: pašvaldība, pašvaldību apvienība, tūrisma informācijas centrs, biedrība.",
+		"visitorsHeading": "Jūsu apmeklētājiem",
+		"visitors": "Saraksts neizvieto sīkdatnes, neizpilda skriptus un nemēra apmeklējumu. Kā jebkuram iegultam saturam, apmeklētāja pārlūks sazinās ar Apercura, lai to parādītu. Saites atveras jaunā cilnē."
 	},
 	"Editorial": {
 		"title": "Veselības jaunumi un ceļveži",

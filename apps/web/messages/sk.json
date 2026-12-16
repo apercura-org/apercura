@@ -1875,7 +1875,42 @@
 	"Widget": {
 		"title": "{name} na Apercure",
 		"seePage": "Pozrieť stránku na Apercure",
-		"missing": "Táto stránka nie je dostupná."
+		"missing": "Táto stránka nie je dostupná.",
+		"town": {
+			"none": "Adresár tu neuvádza žiadne zdravotnícke zariadenie.",
+			"others": "Ďalšie zoznamy ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "Zdravotná starostlivosť vo vašej obci, na vašom webe",
+		"metaDescription": "Bezplatný zoznam na vloženie na web: zdravotnícke zariadenia obce, lekáreň s pohotovosťou alebo koho sa opýtať a čísla tiesňového volania. Bez cookies.",
+		"title": "Zdravotná starostlivosť vo vašej obci, na vašom webe",
+		"lead": "Bezplatný zoznam na vloženie na web obce, združenia obcí alebo informačného centra. Ukazuje tie isté verejné údaje ako stránky Apercury a mení sa s nimi.",
+		"link": "Vložiť tento zoznam na svoj web",
+		"footer": "Zoznam obce pre váš web",
+		"formHeading": "Váš kód",
+		"noScript": "Tento formulár potrebuje JavaScript, ktorý je tu vypnutý. Bez neho môžete odkázať na stránku svojej obce v adresári.",
+		"form": {
+			"town": "Obec",
+			"townHint": "Napíšte jej názov a vyberte ju zo zoznamu. Zvoliť možno aj okres.",
+			"noTown": "Žiadne miesto s týmto názvom.",
+			"failed": "Kód sa nepodarilo pripraviť. Skúste to o chvíľu znova.",
+			"language": "Jazyk zoznamu",
+			"frameCode": "HTML kód zoznamu",
+			"linkCode": "HTML kód jednoduchého odkazu",
+			"linkHint": "Pre web, ktorý kód vyššie neprijíma: odkaz otvorí stránku vašej obce na Apercure."
+		},
+		"showsHeading": "Čo ukazuje",
+		"shows": [
+			"Koľko záznamov má adresár pre každý druh zariadenia, vždy s odkazom na zoznam na Apercure.",
+			"Lekárne s pohotovosťou tam, kde Apercura dostáva oficiálny rozpis; inde oficiálne služby, ktoré povedia, ktorá lekáreň ju má.",
+			"Čísla tiesňového volania v krajine.",
+			"Zdroj údajov. Nič viac: žiadne zvýhodnené zariadenie, žiadna reklama, žiadny formulár."
+		],
+		"whoHeading": "Kto ho môže použiť",
+		"who": "Ktokoľvek, zadarmo a bez účtu: obec, združenie obcí, informačné centrum, spolok.",
+		"visitorsHeading": "Pre vašich návštevníkov",
+		"visitors": "Zoznam neukladá cookies, nespúšťa žiadny skript a nemeria návštevnosť. Ako pri každom vloženom obsahu sa prehliadač návštevníka kvôli zobrazeniu spojí s Apercurou. Odkazy sa otvárajú na novej karte."
 	},
 	"Astryx": {
 		"button": {

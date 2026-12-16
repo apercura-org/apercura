@@ -95,6 +95,7 @@ export const NL_RESERVED_SEGMENTS = [
 	"_ui",
 	"on-duty-pharmacies",
 	"locum",
+	"op-uw-website",
 ] as const;
 
 /** True when `slug` can be served as a Dutch listing page. */

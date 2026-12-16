@@ -16,6 +16,7 @@ import {
 	suggestPractitioners,
 } from "~/server/queries/search";
 import { clientRateLimitKey, type RateLimitRule } from "~/server/rate-limit";
+import { readTownEmbed } from "~/server/town-widget";
 import type { Context } from "../init";
 import { createTRPCRouter, publicProcedure } from "../init";
 
@@ -155,5 +156,21 @@ export const searchRouter = createTRPCRouter({
 						: null,
 				})),
 			};
+		}),
+
+	/**
+	 * What a web site pastes to show a town's health professionals (`/sur-votre-site`): the
+	 * snippets of the place `placeId` of the locale's market, in that language; null without one.
+	 */
+	townEmbed: publicProcedure
+		.input(
+			z.object({
+				placeId: z.number().int().positive().max(2_147_483_647),
+				locale: z.enum(routing.locales),
+			}),
+		)
+		.query(async ({ ctx, input }) => {
+			await limitSuggestions(ctx);
+			return readTownEmbed(input.locale, input.placeId);
 		}),
 });

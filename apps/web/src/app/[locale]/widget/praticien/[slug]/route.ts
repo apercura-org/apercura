@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { LOCALE_TAGS } from "~/i18n/locales";
 import { resolveLocale } from "~/lib/locale";
-import { widgetCardHtml, widgetMissingHtml, widgetThemeOf } from "~/lib/widget";
+import { widgetCardHtml, widgetMissingHtml, widgetResponse, widgetThemeOf } from "~/lib/widget";
 import { hasDatabaseUrl } from "~/server/db";
 import { readWidget, type Widget } from "~/server/widget";
 
@@ -27,12 +27,9 @@ export async function GET(
 	}
 	const page = { lang: LOCALE_TAGS[locale], theme: widgetThemeOf(searchParams.get("theme")) };
 	if (widget.kind === "card") {
-		return html(widgetCardHtml(widget.card, { ...page, title: widget.title }), 200);
+		return widgetResponse(widgetCardHtml(widget.card, { ...page, title: widget.title }), 200);
 	}
 	const t = await getTranslations({ locale, namespace: "Widget" });
 	const text = t("missing");
-	return html(widgetMissingHtml(text, { ...page, title: text }), 404);
+	return widgetResponse(widgetMissingHtml(text, { ...page, title: text }), 404);
 }
-
-const html = (body: string, status: number) =>
-	new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8" } });

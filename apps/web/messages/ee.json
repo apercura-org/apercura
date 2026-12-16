@@ -2560,7 +2560,42 @@
 	"Widget": {
 		"title": "{name} Apercuras",
 		"seePage": "Vaata lehte Apercuras",
-		"missing": "See leht ei ole saadaval."
+		"missing": "See leht ei ole saadaval.",
+		"town": {
+			"none": "Kataloogis ei ole siin ühtegi tervishoiuteenuse osutajat.",
+			"others": "Teised loendid ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "Tervishoid teie omavalitsuses, teie veebilehel · Apercura",
+		"metaDescription": "Tasuta loend veebilehele kleepimiseks: omavalitsuse tervishoiuteenuse osutajad, valveapteek või kellelt seda küsida ja hädaabinumbrid. Ilma küpsisteta.",
+		"title": "Tervishoid teie omavalitsuses, teie veebilehel",
+		"lead": "Tasuta loend, mille saab kleepida omavalitsuse, omavalitsuste liidu või turismiinfokeskuse veebilehele. See näitab samu avalikke andmeid mis Apercura lehed ja muutub koos nendega.",
+		"link": "Pange see loend oma veebilehele",
+		"footer": "Omavalitsuse loend teie veebilehele",
+		"formHeading": "Teie kood",
+		"noScript": "See vorm vajab JavaScripti, mis on siin välja lülitatud. Ilma selleta saate linkida oma omavalitsuse lehele kataloogis.",
+		"form": {
+			"town": "Koht",
+			"townHint": "Kirjutage nimi ja valige koht loendist. Sobib ka omavalitsus.",
+			"noTown": "Sellise nimega kohta ei ole.",
+			"failed": "Koodi ei õnnestunud koostada. Proovige hetke pärast uuesti.",
+			"language": "Loendi keel",
+			"frameCode": "Loendi HTML-kood",
+			"linkCode": "Tavalise lingi HTML-kood",
+			"linkHint": "Veebilehele, mis ülaltoodud koodi ei luba: link avab teie omavalitsuse lehe Apercuras."
+		},
+		"showsHeading": "Mida see näitab",
+		"shows": [
+			"Mitu kirjet on kataloogis iga teenuseliigi kohta, koos lingiga loendile Apercuras.",
+			"Valveapteegid seal, kus Apercura saab ametliku valvegraafiku; mujal ametlikud teenused, mis ütlevad, milline apteek on valves.",
+			"Riigi hädaabinumbrid.",
+			"Andmete allikas. Ei midagi muud: ühtegi osutajat ei tõsteta esile, ei reklaami ega vormi."
+		],
+		"whoHeading": "Kes võib seda kasutada",
+		"who": "Igaüks, tasuta ja ilma kontota: omavalitsus, omavalitsuste liit, turismiinfokeskus, ühing.",
+		"visitorsHeading": "Teie külastajatele",
+		"visitors": "Loend ei salvesta küpsiseid, ei käivita skripte ega mõõda külastatavust. Nagu iga manustatud sisu puhul, võtab külastaja brauser selle kuvamiseks ühendust Apercuraga. Lingid avanevad uuel vahekaardil."
 	},
 	"Editorial": {
 		"title": "Terviseuudised ja juhendid",

@@ -12,6 +12,7 @@ import type { Locale } from "~/i18n/routing";
 import { euphonic } from "~/lib/euphony";
 import { getTaxonomyLabels } from "~/lib/labels";
 import { placeInText, placeLabel } from "~/lib/places";
+import { standaloneLink } from "~/lib/rhythm";
 import { CONTENT_LANGUAGES } from "~/lib/seo";
 import { absoluteUrl, siteOrigin } from "~/lib/site-url";
 import { breadcrumbNode, graph, ids, itemListNode, webPageNode } from "~/lib/structured-data";
@@ -39,6 +40,7 @@ export async function PlaceHub({
 }) {
 	const t = euphonic(await getTranslations({ locale, namespace: "Directory" }), locale);
 	const tListing = euphonic(await getTranslations({ locale, namespace: "Listing" }), locale);
+	const tTown = await getTranslations({ locale, namespace: "TownEmbed" });
 	const labels = await getTaxonomyLabels(locale);
 	// A province says so where it shares its name with its chief town ("dans la province de Liège").
 	const name = placeInText(place, locale, tListing);
@@ -150,6 +152,16 @@ export async function PlaceHub({
 						/>
 					</PageSection>
 				) : null}
+				<p>
+					{/* Loaded in full: the page's own policy lets it preview a frame (~/proxy). */}
+					<a
+						href={`${getPathname({ href: "/sur-votre-site", locale })}?lieu=${place.id}`}
+						rel="nofollow"
+						className={`link ${standaloneLink}`}
+					>
+						{tTown("link")}
+					</a>
+				</p>
 			</PageFrame>
 		</PublicPage>
 	);

@@ -1787,7 +1787,42 @@
 	"Widget": {
 		"title": "{name} på Apercura",
 		"seePage": "Se siden på Apercura",
-		"missing": "Denne side er ikke tilgængelig."
+		"missing": "Denne side er ikke tilgængelig.",
+		"town": {
+			"none": "Oversigten har intet apotek her.",
+			"others": "De andre lister ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "Apoteker i jeres kommune, på jeres websted · Apercura",
+		"metaDescription": "En gratis liste til at indsætte på et websted: apotekerne i en kommune, vagtapoteket eller hvem man spørger, og alarmnumrene. Uden cookies.",
+		"title": "Apoteker i jeres kommune, på jeres websted",
+		"lead": "En gratis liste til at indsætte på webstedet for en kommune, et kommunalt samarbejde eller et turistkontor. Den viser de samme offentlige oplysninger som Apercuras sider og ændrer sig med dem.",
+		"link": "Sæt denne liste på jeres websted",
+		"footer": "En kommunes liste til jeres websted",
+		"formHeading": "Jeres kode",
+		"noScript": "Formularen kræver JavaScript, som er slået fra her. Uden det kan I linke til jeres kommunes side i oversigten.",
+		"form": {
+			"town": "Sted",
+			"townHint": "Skriv navnet, og vælg stedet på listen. En region kan også bruges.",
+			"noTown": "Intet sted med det navn.",
+			"failed": "Koden kunne ikke laves. Prøv igen om lidt.",
+			"language": "Listens sprog",
+			"frameCode": "Listens HTML-kode",
+			"linkCode": "HTML-kode til et almindeligt link",
+			"linkHint": "Til et websted, der ikke tager imod koden ovenfor: linket åbner jeres kommunes side på Apercura."
+		},
+		"showsHeading": "Hvad den viser",
+		"shows": [
+			"Hvor mange apoteker oversigten har, med link til listen på Apercura.",
+			"Vagtapotekerne, hvor Apercura modtager den officielle vagtplan; ellers de officielle tjenester, der fortæller, hvilket apotek der har vagt.",
+			"Landets alarmnumre.",
+			"Oplysningernes kilde. Intet andet: intet fremhævet apotek, ingen reklame, ingen formular."
+		],
+		"whoHeading": "Hvem der må bruge den",
+		"who": "Alle, gratis og uden konto: en kommune, et kommunalt samarbejde, et turistkontor, en forening.",
+		"visitorsHeading": "For jeres besøgende",
+		"visitors": "Listen sætter ingen cookies, kører intet script og måler ikke besøg. Som med alt indlejret indhold kontakter den besøgendes browser Apercura for at vise den. Links åbner i en ny fane."
 	},
 	"Astryx": {
 		"button": {

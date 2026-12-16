@@ -1823,7 +1823,42 @@
 	"Widget": {
 		"title": "{name} op Apercura",
 		"seePage": "Pagina op Apercura bekijken",
-		"missing": "Deze pagina is niet beschikbaar."
+		"missing": "Deze pagina is niet beschikbaar.",
+		"town": {
+			"none": "De gids vermeldt hier geen zorgverlener of zorgaanbieder.",
+			"others": "De andere lijsten ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "Zorg in uw gemeente, op uw website · Apercura",
+		"metaDescription": "Een gratis lijst voor uw website: het zorgaanbod van een gemeente, de dienstdoende apotheek of wie u kunt vragen, en de noodnummers. Zonder cookie.",
+		"title": "Zorg in uw gemeente, op uw website",
+		"lead": "Een gratis lijst om op de website van een gemeente, een samenwerkingsverband of een toeristisch kantoor te plakken. Ze toont dezelfde openbare gegevens als de pagina’s van Apercura en verandert mee.",
+		"link": "Deze lijst op uw website zetten",
+		"footer": "De lijst van een gemeente voor uw website",
+		"formHeading": "Uw code",
+		"noScript": "Dit formulier heeft JavaScript nodig, dat hier uitstaat. Zonder JavaScript kunt u een link leggen naar de pagina van uw gemeente in de gids.",
+		"form": {
+			"town": "Plaats",
+			"townHint": "Typ de naam en kies de plaats in de lijst. Een provincie kan ook.",
+			"noTown": "Geen plaats met die naam.",
+			"failed": "De code kon niet worden gemaakt. Probeer het zo meteen opnieuw.",
+			"language": "Taal van de lijst",
+			"frameCode": "HTML-code van de lijst",
+			"linkCode": "HTML-code van een gewone link",
+			"linkHint": "Voor een website die de code hierboven niet aanvaardt: de link opent de pagina van uw gemeente op Apercura."
+		},
+		"showsHeading": "Wat de lijst toont",
+		"shows": [
+			"Hoeveel vermeldingen de gids heeft per soort zorg, telkens met een link naar de lijst op Apercura.",
+			"De dienstdoende apotheken waar Apercura het officiële rooster ontvangt; elders de officiële diensten die zeggen welke apotheek dienst heeft.",
+			"De noodnummers van het land.",
+			"De bron van de gegevens. Verder niets: geen uitgelichte zorgverlener, geen reclame, geen formulier."
+		],
+		"whoHeading": "Wie de lijst mag gebruiken",
+		"who": "Iedereen, gratis en zonder account: een gemeente, een samenwerkingsverband, een toeristisch kantoor, een vereniging.",
+		"visitorsHeading": "Voor uw bezoekers",
+		"visitors": "De lijst plaatst geen cookie, voert geen script uit en meet geen bezoek. Zoals bij elke ingesloten inhoud maakt de browser van de bezoeker verbinding met Apercura om de lijst te tonen. Links openen in een nieuw tabblad."
 	},
 	"Astryx": {
 		"button": {

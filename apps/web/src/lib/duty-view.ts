@@ -97,6 +97,15 @@ export function dutyHours(
 	};
 }
 
+/** Whether a duty on now ends on a later local day than `today` (the market's day, `YYYY-MM-DD`). */
+export function endsAfterToday(
+	slot: Pick<DutyEntry, "endsAt">,
+	timeZone: string,
+	today: string,
+): boolean {
+	return instantToLocalDate(slot.endsAt - 1, timeZone).toString() !== today;
+}
+
 /** A duty as schema.org opening hours: its weekday and hours, valid on that one date. */
 export function dutyOpeningHours(
 	slot: Pick<DutyEntry, "startsAt" | "endsAt">,

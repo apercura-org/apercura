@@ -8,25 +8,22 @@ import { isDepartmentCity, placeInText } from "~/lib/places";
 import { standaloneLink } from "~/lib/rhythm";
 import type { PlaceRef } from "~/server/queries/types";
 
-/**
- * The link to the pharmacies on duty: the market's page, or a department's or a commune's. Where
- * a rota covers the place, its live page ("today and over the next 7 days"); elsewhere, in a
- * market with pharmacy pages, its guide page (who to ask at night and on Sundays); in a market
- * without them, the market's page. Static, so a cached page may carry it: the page it opens says
- * who is on duty at the time it is read.
- */
-export async function DutyLink({
-	locale,
-	department = null,
-	commune = null,
-	className,
-}: {
-	locale: Locale;
+type DutyPlaces = {
 	department?: PlaceRef | null;
 	/** A commune of `department`, for its own page. */
 	commune?: PlaceRef | null;
-	className?: string;
-}) {
+};
+
+/**
+ * Where a place's pharmacies on duty are told, and the link's words: the market's page, or a
+ * department's or a commune's. Where a rota covers the place, its live page ("today and over the
+ * next 7 days"); elsewhere, in a market with pharmacy pages, its guide page (who to ask at night
+ * and on Sundays); in a market without them, the market's page.
+ */
+export async function dutyLinkOf(
+	locale: Locale,
+	{ department = null, commune = null }: DutyPlaces,
+): Promise<{ href: Href; text: string }> {
 	const country = marketOf(locale);
 	const level = department ? dutyPlaceLevel(country, department.code) : null;
 	// A city whose page is its department's (Paris, Berlin) links to the department's.
@@ -56,6 +53,20 @@ export async function DutyLink({
 			: live
 				? tLive("linkIn", place)
 				: tGuide("linkIn", place);
+	return { href, text };
+}
+
+/**
+ * The link to the pharmacies on duty (`dutyLinkOf`). Static, so a cached page may carry it: the
+ * page it opens says who is on duty at the time it is read.
+ */
+export async function DutyLink({
+	locale,
+	department,
+	commune,
+	className,
+}: DutyPlaces & { locale: Locale; className?: string }) {
+	const { href, text } = await dutyLinkOf(locale, { department, commune });
 	return (
 		<p className={className}>
 			<Link href={href} className={`link ${standaloneLink} font-semibold`}>

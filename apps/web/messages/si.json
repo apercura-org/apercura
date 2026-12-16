@@ -2453,7 +2453,42 @@
 	"Widget": {
 		"title": "{name} na Apercuri",
 		"seePage": "Oglejte si stran na Apercuri",
-		"missing": "Ta stran ni na voljo."
+		"missing": "Ta stran ni na voljo.",
+		"town": {
+			"none": "Imenik tukaj ne navaja nobenega zdravnika.",
+			"others": "Drugi seznami ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "Zdravniki v vašem kraju na vašem spletnem mestu · Apercura",
+		"metaDescription": "Brezplačen seznam za vaše spletno mesto: zdravniki v kraju, dežurna lekarna ali koga vprašati in številke za nujne primere. Brez piškotkov.",
+		"title": "Zdravniki v vašem kraju na vašem spletnem mestu",
+		"lead": "Brezplačen seznam, ki ga prilepite na spletno mesto občine, zveze občin ali turističnoinformacijskega centra. Prikazuje iste javne podatke kot strani Apercure in se spreminja z njimi.",
+		"link": "Dodajte ta seznam na svoje spletno mesto",
+		"footer": "Seznam kraja za vaše spletno mesto",
+		"formHeading": "Vaša koda",
+		"noScript": "Ta obrazec potrebuje JavaScript, ki je tukaj izklopljen. Brez njega lahko dodate povezavo na stran svojega kraja v imeniku.",
+		"form": {
+			"town": "Kraj",
+			"townHint": "Vpišite ime in izberite kraj s seznama. Izberete lahko tudi statistično regijo.",
+			"noTown": "Ni kraja s tem imenom.",
+			"failed": "Kode ni bilo mogoče pripraviti. Čez trenutek poskusite znova.",
+			"language": "Jezik seznama",
+			"frameCode": "Koda HTML seznama",
+			"linkCode": "Koda HTML navadne povezave",
+			"linkHint": "Za spletno mesto, ki zgornje kode ne sprejme: povezava odpre stran vašega kraja na Apercuri."
+		},
+		"showsHeading": "Kaj prikazuje",
+		"shows": [
+			"Koliko vnosov ima imenik za vsako vrsto oskrbe, s povezavo na seznam na Apercuri.",
+			"Dežurne lekarne, kjer Apercura prejema uradni razpored; drugje uradne vire, ki povedo, katera lekarna je dežurna.",
+			"Številke za nujne primere v državi.",
+			"Vir podatkov. Nič drugega: nobenega izpostavljenega zdravnika, nobenega oglasa, nobenega obrazca."
+		],
+		"whoHeading": "Kdo ga lahko uporablja",
+		"who": "Kdor koli, brezplačno in brez računa: občina, zveza občin, turističnoinformacijski center, društvo.",
+		"visitorsHeading": "Za vaše obiskovalce",
+		"visitors": "Seznam ne shranjuje piškotkov, ne izvaja skript in ne meri obiska. Kot pri vsaki vdelani vsebini se brskalnik obiskovalca za prikaz poveže z Apercuro. Povezave se odprejo v novem zavihku."
 	},
 	"Editorial": {
 		"title": "Zdravstvene novice in vodniki",

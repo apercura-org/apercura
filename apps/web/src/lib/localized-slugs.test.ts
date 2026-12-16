@@ -79,6 +79,7 @@ describe("storedSlugPath", () => {
 			"/be/woonzorgcentra/bruxelles-capitale-brussel-hoofdstad/bruxelles-brussel",
 		);
 		expect(storedSlugPath("/be-fr/annuaire/anvers")).toBe("/be-fr/annuaire/antwerpen");
+		expect(storedSlugPath("/ch/widget/commune/genf")).toBe("/ch/widget/commune/geneve");
 		// Already stored, or not a listing: nothing to read back.
 		expect(storedSlugPath("/ch/spital/zuerich")).toBeNull();
 		expect(storedSlugPath("/ch-fr/etablissement/x-h1")).toBeNull();
@@ -106,6 +107,9 @@ describe("slugMove", () => {
 			"/be/woonzorgcentra/brussel-hoofdstad/brussel",
 		],
 		["/ch-fr/annuaire/zuerich", "/ch-fr/annuaire/zurich"],
+		// A town's frame, under its hub's slugs.
+		["/ch-it/widget/commune/geneve", "/ch-it/widget/commune/ginevra"],
+		["/be/widget/commune/liege/liege", "/be/widget/commune/luik/liege"],
 	])("%s moves to %s", (from, to) => {
 		expect(slugMove(from)).toBe(to);
 		// In one hop: the target does not move again.
@@ -120,6 +124,7 @@ describe("slugMove", () => {
 		"/be/woonzorgcentra/oost-vlaanderen/gent",
 		"/be-fr/maisons-de-repos/liege/liege",
 		"/ch-fr/etablissement/hopital-exemple-h225608997",
+		"/ch-fr/widget/praticien/geneve",
 		"/fr/pharmacien",
 		"/it/farmacie/lazio/roma",
 	])("leaves %s where it is", (path) => {

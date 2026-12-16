@@ -164,6 +164,7 @@ export const STATIC_PATHS = [
 	"/",
 	"/pro",
 	"/annuaire",
+	"/sur-votre-site",
 	"/a-propos",
 	"/open-source",
 	"/donnees",

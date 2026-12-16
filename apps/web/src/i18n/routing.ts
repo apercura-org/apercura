@@ -57,6 +57,7 @@ export const CZECH_SEGMENTS: Readonly<Record<string, string>> = {
 	privacy: "ochrana-osobnich-udaju",
 	"legal-notice": "pravni-informace",
 	terms: "podminky-uziti",
+	"on-your-website": "na-vas-web",
 };
 
 /** An English path with its segments in Czech; parameters and unknown segments stay. */
@@ -85,6 +86,7 @@ export const ESTONIAN_SEGMENTS: Readonly<Record<string, string>> = {
 	privacy: "privaatsus",
 	"legal-notice": "oigusteave",
 	terms: "kasutustingimused",
+	"on-your-website": "teie-veebilehele",
 };
 
 /** An English path with its segments in Estonian; parameters and unknown segments stay. */
@@ -112,6 +114,7 @@ export const POLISH_SEGMENTS: Readonly<Record<string, string>> = {
 	privacy: "prywatnosc",
 	"legal-notice": "nota-prawna",
 	terms: "regulamin",
+	"on-your-website": "na-twoja-strone",
 };
 
 /** An English path with its segments in Polish; parameters and unknown segments stay. */
@@ -140,6 +143,7 @@ export const NORWEGIAN_SEGMENTS: Readonly<Record<string, string>> = {
 	privacy: "personvern",
 	"legal-notice": "juridisk",
 	terms: "vilkar",
+	"on-your-website": "pa-din-nettside",
 };
 
 /** An English path with its segments in Norwegian; parameters and unknown segments stay. */
@@ -168,6 +172,7 @@ export const FINNISH_SEGMENTS: Readonly<Record<string, string>> = {
 	privacy: "tietosuoja",
 	"legal-notice": "oikeudelliset-tiedot",
 	terms: "kayttoehdot",
+	"on-your-website": "omalle-sivustolle",
 };
 
 /** An English path with its segments in Finnish; parameters and unknown segments stay. */
@@ -195,6 +200,7 @@ export const LITHUANIAN_SEGMENTS: Readonly<Record<string, string>> = {
 	privacy: "privatumas",
 	"legal-notice": "teisine-informacija",
 	terms: "naudojimo-salygos",
+	"on-your-website": "jusu-svetainei",
 };
 
 /** An English path with its segments in Lithuanian; parameters and unknown segments stay. */
@@ -222,6 +228,7 @@ export const SLOVENIAN_SEGMENTS: Readonly<Record<string, string>> = {
 	privacy: "varstvo-osebnih-podatkov",
 	"legal-notice": "pravno-obvestilo",
 	terms: "pogoji-uporabe",
+	"on-your-website": "na-vaso-spletno-stran",
 };
 
 /**
@@ -247,6 +254,7 @@ export const CROATIAN_SEGMENTS: Readonly<Record<string, string>> = {
 	privacy: "zastita-osobnih-podataka",
 	"legal-notice": "impresum",
 	terms: "uvjeti-koristenja",
+	"on-your-website": "na-vasu-stranicu",
 };
 
 /**
@@ -269,6 +277,7 @@ export const SLOVAK_SEGMENTS: Readonly<Record<string, string>> = {
 	privacy: "ochrana-osobnych-udajov",
 	"legal-notice": "pravne-informacie",
 	terms: "podmienky-pouzivania",
+	"on-your-website": "na-vas-web",
 };
 
 /** An English path with its segments in Slovak; parameters and unknown segments stay. */
@@ -310,6 +319,7 @@ export const CYPRIOT_SEGMENTS: Readonly<Record<string, string>> = {
 	// The pharmacies on duty, as the Pharmaceutical Services' rota names them ("διημερεύοντα
 	// φαρμακεία", not Greece's "εφημερεύοντα").
 	"on-duty-pharmacies": "diimerevonta-farmakeia",
+	"on-your-website": "ston-istotopo-sas",
 };
 
 /** An English path with its segments in Greek; parameters and unknown segments stay. */
@@ -337,6 +347,7 @@ export const LATVIAN_SEGMENTS: Readonly<Record<string, string>> = {
 	privacy: "privatums",
 	"legal-notice": "juridiska-informacija",
 	terms: "lietosanas-noteikumi",
+	"on-your-website": "jusu-vietnei",
 };
 
 /** An English path with its segments in Latvian; parameters and unknown segments stay. */
@@ -365,6 +376,7 @@ export const SWEDISH_SEGMENTS: Readonly<Record<string, string>> = {
 	privacy: "integritet",
 	"legal-notice": "juridisk-information",
 	terms: "villkor",
+	"on-your-website": "pa-er-webbplats",
 };
 
 /** An English path with its segments in Swedish; parameters and unknown segments stay. */
@@ -393,6 +405,7 @@ export const DUTCH_SEGMENTS: Readonly<Record<string, string>> = {
 	privacy: "privacy",
 	"legal-notice": "juridische-informatie",
 	terms: "voorwaarden",
+	"on-your-website": "op-uw-website",
 };
 
 /** An English path with its segments in Dutch; parameters and unknown segments stay. */
@@ -422,6 +435,7 @@ export const DANISH_SEGMENTS: Readonly<Record<string, string>> = {
 	privacy: "privatliv",
 	"legal-notice": "juridisk-information",
 	terms: "vilkaar",
+	"on-your-website": "paa-jeres-hjemmeside",
 };
 
 /** An English path with its segments in Danish; parameters and unknown segments stay. */
@@ -452,6 +466,7 @@ export const ICELANDIC_SEGMENTS: Readonly<Record<string, string>> = {
 	privacy: "personuvernd",
 	"legal-notice": "lagalegar-upplysingar",
 	terms: "skilmalar",
+	"on-your-website": "a-vefinn-thinn",
 };
 
 /** An English path with its segments in Icelandic; parameters and unknown segments stay. */
@@ -794,6 +809,14 @@ export const routing = defineRouting({
 			de: "/praxisvertretung/honoraraufteilung",
 			es: "/sustitucion/reparto-honorarios",
 			it: "/sostituzione/ripartizione-onorari",
+		},
+		// The snippet that puts a town's health professionals on another site.
+		"/sur-votre-site": {
+			fr: "/sur-votre-site",
+			en: "/on-your-website",
+			de: "/auf-ihrer-website",
+			es: "/en-su-sitio-web",
+			it: "/sul-suo-sito",
 		},
 		"/[specialite]": "/[specialite]",
 		"/[specialite]/[dept]/[[...rest]]": "/[specialite]/[dept]/[[...rest]]",

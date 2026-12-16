@@ -253,6 +253,7 @@ export const CZ_RESERVED_SEGMENTS = [
 	"_ui",
 	"on-duty-pharmacies",
 	"locum",
+	"na-vas-web",
 ] as const;
 
 /** True when `slug` can be served as a Czech listing page. */

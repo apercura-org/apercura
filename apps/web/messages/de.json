@@ -6239,7 +6239,42 @@
 	"Widget": {
 		"title": "{name} auf Apercura",
 		"seePage": "Seite auf Apercura ansehen",
-		"missing": "Diese Seite ist nicht verfügbar."
+		"missing": "Diese Seite ist nicht verfügbar.",
+		"town": {
+			"none": "Das Verzeichnis führt hier keine Gesundheitsfachkraft und keine Einrichtung.",
+			"others": "Die weiteren Listen ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "Gesundheit in Ihrem Ort, auf Ihrer Website · Apercura",
+		"metaDescription": "Kostenlose Liste für Ihre Website: Gesundheitsfachkräfte eines Ortes, Apotheken-Notdienst oder wer Auskunft gibt, und die Notrufnummern. Ohne Cookie.",
+		"title": "Gesundheit in Ihrem Ort, auf Ihrer Website",
+		"lead": "Eine kostenlose Liste zum Einfügen auf der Website einer Gemeinde, eines Gemeindeverbands oder eines Tourismusbüros. Sie zeigt dieselben öffentlichen Angaben wie die Seiten von Apercura und ändert sich mit ihnen.",
+		"link": "Diese Liste auf Ihrer Website einfügen",
+		"footer": "Die Liste eines Ortes für Ihre Website",
+		"formHeading": "Ihr Code",
+		"noScript": "Dieses Formular benötigt JavaScript, das hier ausgeschaltet ist. Ohne JavaScript können Sie auf die Seite Ihres Ortes im Verzeichnis verlinken.",
+		"form": {
+			"town": "Ort",
+			"townHint": "Geben Sie den Namen ein und wählen Sie den Ort in der Liste. Auch ein Bezirk oder ein Kreis ist möglich.",
+			"noTown": "Kein Ort mit diesem Namen.",
+			"failed": "Der Code konnte nicht erstellt werden. Versuchen Sie es gleich noch einmal.",
+			"language": "Sprache der Liste",
+			"frameCode": "HTML-Code der Liste",
+			"linkCode": "HTML-Code eines einfachen Links",
+			"linkHint": "Für eine Website, die den Code oben nicht annimmt: Der Link öffnet die Seite Ihres Ortes auf Apercura."
+		},
+		"showsHeading": "Was sie zeigt",
+		"shows": [
+			"Wie viele Einträge das Verzeichnis je Beruf oder Art der Einrichtung hat, jeweils mit Link zur Liste auf Apercura.",
+			"Die Notdienstapotheken, wo Apercura den offiziellen Notdienstplan erhält; sonst die offiziellen Stellen, die Auskunft geben.",
+			"Die Notrufnummern des Landes.",
+			"Die Quelle der Daten. Sonst nichts: keine hervorgehobene Fachkraft, keine Werbung, kein Formular."
+		],
+		"whoHeading": "Wer sie nutzen kann",
+		"who": "Alle, kostenlos und ohne Konto: eine Gemeinde, ein Gemeindeverband, ein Tourismusbüro, ein Verein.",
+		"visitorsHeading": "Für Ihre Besucher",
+		"visitors": "Die Liste setzt kein Cookie, führt kein Skript aus und misst keine Reichweite. Wie bei jedem eingebetteten Inhalt ruft der Browser des Besuchers Apercura auf, um sie anzuzeigen. Links öffnen sich in einem neuen Tab."
 	},
 	"Guides": {
 		"metaTitle": "Ratgeber zur Gesundheitsversorgung in Frankreich · Apercura",

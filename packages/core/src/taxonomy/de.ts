@@ -246,6 +246,7 @@ export const DE_RESERVED_SEGMENTS = [
 	"_ui",
 	"apotheken-notdienst",
 	"praxisvertretung",
+	"auf-ihrer-website",
 ] as const;
 
 /** True when `slug` can be served as a German listing page. */

@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { marketOf } from "~/i18n/locales";
-import { type Href, Link } from "~/i18n/navigation";
+import { getPathname, type Href, Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { editorialFor } from "~/lib/editorial/catalog";
 import { LINKS } from "~/lib/links";
@@ -29,6 +29,7 @@ const footerLink =
 export async function SiteFooter({ locale }: { locale: Locale }) {
 	const t = await getTranslations({ locale, namespace: "Site" });
 	const tEditorial = await getTranslations({ locale, namespace: "Editorial" });
+	const tTown = await getTranslations({ locale, namespace: "TownEmbed" });
 	return (
 		<footer className="surface-paper mt-auto">
 			<div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 pt-16 pb-10 sm:px-8">
@@ -53,6 +54,12 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
 								</Link>
 							</li>
 						))}
+						<li>
+							{/* Loaded in full: the page's own policy lets it preview a frame (~/proxy). */}
+							<a href={getPathname({ href: "/sur-votre-site", locale })} className={footerLink}>
+								{tTown("footer")}
+							</a>
+						</li>
 						<li>
 							{/* The international home, outside the locales (and in English): a plain link. */}
 							<a href="/" hrefLang="en" className={footerLink}>

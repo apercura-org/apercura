@@ -108,6 +108,7 @@ export const FI_RESERVED_SEGMENTS = [
 	"_ui",
 	"on-duty-pharmacies",
 	"locum",
+	"omalle-sivustolle",
 ] as const;
 
 /** True when `slug` can be served as a Finnish listing page. */

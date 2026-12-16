@@ -53,12 +53,12 @@ export function channelName(
 }
 
 /** The host a link opens, as a reader recognises it (`3237.fr`, `aponet.de`). */
-function hostOf(url: string): string {
+export function hostOf(url: string): string {
 	return new URL(url).hostname.replace(/^www\./, "");
 }
 
 /** A channel's website in the page's language, where it has one per language (Belgium's). */
-function urlFor(channel: ResolvedChannel, locale: Locale): string | undefined {
+export function urlFor(channel: ResolvedChannel, locale: Locale): string | undefined {
 	return channel.urlByLanguage?.[CATALOG_LANGUAGES[locale]] ?? channel.url;
 }
 

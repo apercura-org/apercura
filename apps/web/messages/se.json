@@ -2388,7 +2388,42 @@
 	"Widget": {
 		"title": "{name} på Apercura",
 		"seePage": "Se sidan på Apercura",
-		"missing": "Den här sidan är inte tillgänglig."
+		"missing": "Den här sidan är inte tillgänglig.",
+		"town": {
+			"none": "Katalogen har ingen vårdverksamhet här.",
+			"others": "De andra listorna ({count})"
+		}
+	},
+	"TownEmbed": {
+		"metaTitle": "Vården i er kommun, på er webbplats · Apercura",
+		"metaDescription": "En gratis lista att klistra in på en webbplats: vården i en kommun, jourapoteket eller vem man frågar, och nödnumren. Utan kakor.",
+		"title": "Vården i er kommun, på er webbplats",
+		"lead": "En gratis lista att klistra in på webbplatsen för en kommun, ett kommunalförbund eller en turistbyrå. Den visar samma offentliga uppgifter som Apercuras sidor och ändras med dem.",
+		"link": "Lägg den här listan på er webbplats",
+		"footer": "En kommuns lista för er webbplats",
+		"formHeading": "Er kod",
+		"noScript": "Formuläret behöver JavaScript, som är avstängt här. Utan det kan ni länka till er kommuns sida i katalogen.",
+		"form": {
+			"town": "Ort",
+			"townHint": "Skriv namnet och välj orten i listan. Ett län går också bra.",
+			"noTown": "Ingen plats med det namnet.",
+			"failed": "Koden kunde inte skapas. Försök igen om en stund.",
+			"language": "Listans språk",
+			"frameCode": "Listans HTML-kod",
+			"linkCode": "HTML-kod för en vanlig länk",
+			"linkHint": "För en webbplats som inte tar emot koden ovan: länken öppnar er kommuns sida på Apercura."
+		},
+		"showsHeading": "Vad den visar",
+		"shows": [
+			"Hur många poster katalogen har för varje typ av verksamhet, med länk till listan på Apercura.",
+			"Jourapoteken där Apercura får den officiella jourlistan; annars de officiella tjänster som talar om vilket apotek som har jour.",
+			"Landets nödnummer.",
+			"Uppgifternas källa. Inget annat: ingen framhävd verksamhet, ingen reklam, inget formulär."
+		],
+		"whoHeading": "Vem som får använda den",
+		"who": "Alla, gratis och utan konto: en kommun, ett kommunalförbund, en turistbyrå, en förening.",
+		"visitorsHeading": "För era besökare",
+		"visitors": "Listan sätter inga kakor, kör inget skript och mäter inga besök. Som med allt inbäddat innehåll kontaktar besökarens webbläsare Apercura för att visa den. Länkar öppnas i en ny flik."
 	},
 	"Editorial": {
 		"title": "Hälsonyheter och guider",

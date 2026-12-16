@@ -110,7 +110,7 @@ const nextConfig: NextConfig = {
 		] as const;
 		return [
 			{ source: "/:path*", headers: security },
-			// No site may frame a page, the card a practitioner embeds on theirs excepted.
+			// No site may frame a page, the card and the list made for other sites excepted.
 			{ source: unframedSource(LOCALE_SEGMENTS), headers: [FRAME_DENIED] },
 			{ source: "/api/:path((?!admin/claim-documents/|pro/site/).*)", headers: api },
 			{ source: "/mcp", headers: mcp },
@@ -122,7 +122,7 @@ const nextConfig: NextConfig = {
 				headers: noindex,
 			})),
 			{ source: `/${anyPrefix}/pro/:path+`, headers: noindexNofollow },
-			// The embedded card repeats a page that is indexed itself.
+			// An embedded frame repeats a page that is indexed itself.
 			{ source: `/${anyPrefix}/widget/:path+`, headers: noindex },
 			...routing.locales.flatMap((locale) =>
 				forms.map((form) => ({

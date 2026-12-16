@@ -85,6 +85,7 @@ export const SE_RESERVED_SEGMENTS = [
 	"_ui",
 	"on-duty-pharmacies",
 	"locum",
+	"pa-er-webbplats",
 ] as const;
 
 /** True when `slug` can be served as a Swedish listing page. */

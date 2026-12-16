@@ -145,7 +145,11 @@ describe("framing by other sites", () => {
 	const prefixes = ["fr", "fr-en", "gb"];
 	const pattern = widgetPathPattern(prefixes);
 	const slug = "camille-exemple-19999990013";
-	const widgets = prefixes.map((prefix) => `/${prefix}/widget/praticien/${slug}`);
+	const widgets = prefixes.flatMap((prefix) => [
+		`/${prefix}/widget/praticien/${slug}`,
+		`/${prefix}/widget/commune/75-paris`,
+		`/${prefix}/widget/commune/69-rhone/lyon`,
+	]);
 	const others = [
 		"/",
 		"/fr",
@@ -163,6 +167,16 @@ describe("framing by other sites", () => {
 		`/fr/widget/praticien/${slug}.rsc`,
 		`/fr/widget/praticien/${slug}%2Fpro`,
 		`/fr/widget/etablissement/${slug}`,
+		"/fr/widget/commune",
+		"/fr/widget/commune/",
+		"/fr/widget/commune/69-rhone/",
+		"/fr/widget/commune/69-rhone/lyon/",
+		"/fr/widget/commune/69-rhone/lyon/rdv",
+		"/fr/widget/commune/69-rhone/lyon.rsc",
+		"/fr/widget/commune/69-rhone%2Flyon",
+		"/fr/annuaire/69-rhone/lyon",
+		"/fr/sur-votre-site",
+		"/widget/commune/69-rhone/lyon",
 		`/fr/pro/widget/praticien/${slug}`,
 		`/widget/praticien/${slug}`,
 		`/xx/widget/praticien/${slug}`,
@@ -173,7 +187,7 @@ describe("framing by other sites", () => {
 		"/_next/static/chunks/main.js",
 	];
 
-	it("is open to the embedded card's exact path, and to no other", () => {
+	it("is open to the frames' exact paths, and to no other", () => {
 		for (const path of widgets) expect(pattern.test(path), path).toBe(true);
 		for (const path of others) expect(pattern.test(path), path).toBe(false);
 	});
@@ -190,7 +204,7 @@ describe("framing by other sites", () => {
 		for (const path of others) expect(refused(path), path).toBe(true);
 	});
 
-	it("gives the card a policy that loads, runs and submits nothing", () => {
+	it("gives the frames a policy that loads, runs and submits nothing", () => {
 		expect(WIDGET_CONTENT_SECURITY_POLICY).not.toMatch(/script|'self'|unsafe-eval/);
 		expect(directive(WIDGET_CONTENT_SECURITY_POLICY, "default-src")).toEqual(["'none'"]);
 		expect(directive(WIDGET_CONTENT_SECURITY_POLICY, "base-uri")).toEqual(["'none'"]);
