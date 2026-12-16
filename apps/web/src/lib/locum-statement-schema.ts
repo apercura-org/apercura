@@ -3,7 +3,12 @@
  * (inline errors) and the server (the only one trusted). The only free texts are one short
  * accounting note, the reason of a refusal and the printed names and addresses.
  */
-import { isValidSiren, MAX_MISSION_DAYS, STATEMENT_DAY_MAX_CENTS } from "@apercura/core/locum";
+import {
+	DAY_PARTS,
+	isValidSiren,
+	MAX_MISSION_DAYS,
+	STATEMENT_DAY_MAX_CENTS,
+} from "@apercura/core/locum";
 import { FULL_SHARE_BPS } from "@apercura/core/retrocession";
 import { z } from "zod";
 import { LOCUM_FIELDS } from "./locum-schema";
@@ -46,6 +51,11 @@ export const statementDataSchema = z.object({
 });
 export type StatementData = z.output<typeof statementDataSchema>;
 
+/** The days worked before a cancellation; none is an answer too. */
+export const workedDaysSchema = z
+	.array(z.object({ date: z.iso.date(), part: z.enum(DAY_PARTS) }))
+	.max(MAX_MISSION_DAYS);
+
 export const contestReasonSchema = required(STATEMENT_FIELDS.reason);
 
 /** A name and a postal address, as printed on a fee note. */
@@ -85,5 +95,5 @@ export const feeNoteSchema = z.object({
 });
 export type FeeNoteData = z.output<typeof feeNoteSchema>;
 
-/** A fee note's number as printed: `RET-0001`, then up without a gap for each issuer. */
+/** The number of a fee note or a credit note: `RET-0001`, then up without a gap for each issuer. */
 export const feeNoteNumber = (number: number) => `RET-${String(number).padStart(4, "0")}`;

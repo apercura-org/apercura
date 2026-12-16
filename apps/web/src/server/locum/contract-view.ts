@@ -25,6 +25,7 @@ import {
 	statusOf,
 	visibleContracts,
 } from "./contracts";
+import { workedLists } from "./engagement-days";
 import { contractReference } from "./notices";
 
 /** One month after a contract is signed: the limit of the Code de la santé publique (L.4113-9). */
@@ -74,6 +75,11 @@ export async function engagementContracts(
 		profession: facts.profession,
 		startsOn: engagement.startsOn,
 		endsOn: engagement.endsOn,
+		/** The days worked before a cancellation, once both sides agree on them. */
+		workedDays:
+			engagement.status === "cancelled"
+				? ((await workedLists(db, engagement.id)).agreed?.days ?? null)
+				: null,
 		facts,
 		/** The rate agreed on with the replacement, to start the form from and to compare with. */
 		agreed: {

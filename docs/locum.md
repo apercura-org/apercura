@@ -41,7 +41,8 @@ one cannot apply. The matches, the search for locums and direct proposals follow
 
 Schema `locum` (`packages/db/src/schema/locum.ts` and `locum-handover.ts`, migrations `0062_locum`,
 `0065_locum_matching`, `0066_locum_statements`, `0067_locum_messages`, `0070_locum_contracts`,
-`0071_locum_handover` and `0072_locum_students`). Only `apercura_app` has access to it.
+`0071_locum_handover`, `0072_locum_students` and `0076_statement_corrections`). Only `apercura_app` has
+access to it.
 
 | Table                                     | Content                                                                                     |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -58,6 +59,7 @@ Schema `locum` (`packages/db/src/schema/locum.ts` and `locum-handover.ts`, migra
 | `statement_days`                          | one amount of fees and one of travel allowances per worked day                              |
 | `billing_details`                         | an organization's name, address and SIREN on its fee notes, and the last number it used     |
 | `fee_notes`                               | a fee note as issued: its number, a copy of both parties, the VAT choice                    |
+| `worked_day_lists`, `worked_days`         | the days worked before a cancellation: proposed by one side, then agreed                    |
 | `availability`                            | the days a locum marked, each `full`, `morning` or `afternoon`; no row means unknown        |
 | `mission_matches`                         | the open missions that suit each locum, with the distance and the days that fit             |
 | `mission_alerts`                          | who was already told about a mission, and on which terms                                    |
@@ -304,6 +306,7 @@ at most, urgent ones at once. Everything works without them.
 | Either side  | a [contract](#contracts) awaits them, is signed by both, or is to be sent to a council |
 | The practice | the locum completes the contract or asks for a change                                  |
 | Either side  | the other side sends, accepts or contests a statement, or issues its fee note          |
+| Either side  | a [correction](./locum-corrections.md#notifications) awaits them or was made           |
 | Either side  | a student's licence no longer covers a confirmed engagement                            |
 
 They hold a first day or a count, never a name or a place: the page they open says the rest to
@@ -424,7 +427,9 @@ which uses the same fee split as the public calculator (`packages/core/src/retro
   given on. Once accepted it is final: triggers refuse any change to it or to its days.
 - **Correcting** an accepted statement is a new one over the same period. The first one counts until
   the correction is accepted, then becomes `superseded`.
-- **A cancelled engagement**, or one whose other side left, accepts no new statement.
+- **A cancelled engagement**, or one whose other side left, accepts no new statement. With
+  `FEATURE_LOCUM_CORRECTIONS`, a replacement cancelled after it began can be settled for the days
+  both sides agree were worked: [locum-corrections.md](./locum-corrections.md).
 
 ### Fee notes
 
@@ -434,7 +439,12 @@ The side that is owed the money may issue one note per accepted statement
 - **Numbers** are continuous per issuer: the counter is a column of `billing_details`, incremented
   under its row lock in the transaction that writes the note, so a failure leaves no gap. A database
   sequence would. The app's role can neither update nor delete a note.
-- **After a correction**, the new note names the one it cancels and replaces.
+- **After a correction**, the new note names the one it cancels and replaces. With
+  `FEATURE_LOCUM_CORRECTIONS`, a credit note of the same series cancels the former note, and a new
+  one follows if something is still due. Both ways are in the tax authority's doctrine on invoices
+  ([BOI-TVA-DECLA-30-20-20-20, § 210](https://bofip.impots.gouv.fr/bofip/142-PGP.html)); what it
+  says and what stays to check with an accountant is in
+  [locum-corrections.md](./locum-corrections.md#the-rules-and-their-sources).
 - **VAT is never decided here.** The issuer picks one of two exemption sentences; any other case
   gets no note from Apercura and is sent to an accountant.
 - A note prints what `statement-text.ts` holds, and states no late-payment term or discount. Add a

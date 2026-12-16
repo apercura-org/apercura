@@ -6333,6 +6333,73 @@
 			"saving": "Guardando",
 			"saved": "Sus días están guardados."
 		},
+		"corrections": {
+			"workedDays": {
+				"heading": "Días trabajados antes de la cancelación",
+				"intro": "Esta sustitución se canceló después de empezar. Los días ya trabajados todavía se pueden liquidar: una parte los indica, la otra los confirma, y la liquidación solo incluye esos días.",
+				"agreed": "Las dos partes están de acuerdo en estos días.",
+				"mine": "Su lista espera la respuesta de {name}.",
+				"theirs": "{name} indica estos días. Confírmelos o envíe su propia lista.",
+				"none": "No se trabajó ningún día.",
+				"day": "{day}: {part}",
+				"question": "¿Qué se trabajó cada día?",
+				"hint": "Los días previstos hasta la cancelación. Si solo se trabajó una parte del día, elija esa parte.",
+				"settled": "Ya liquidado en una liquidación aceptada.",
+				"notWorked": "No trabajado",
+				"send": "Enviar la lista",
+				"sent": "La lista se ha enviado. La otra parte puede confirmarla.",
+				"confirm": "Confirmar estos días",
+				"confirmed": "Las dos partes están de acuerdo en los días trabajados.",
+				"propose": "Enviar otra lista",
+				"change": "Modificar la lista",
+				"assistantNote": "El titular o un profesional de la consulta indica y confirma los días.",
+				"closed": "La otra parte ha cerrado su cuenta: esta lista ya no cambia."
+			},
+			"creditNote": {
+				"needed": "La corrección cambia lo que se le debe. La nota {number}, emitida el {date}, se queda como está: una nota de abono la anula por completo. Después podrá emitir una nueva nota si todavía se le debe algo.",
+				"accountant": "Apercura no puede decir qué forma corresponde a su contabilidad: compruebe con su contable que una nota de abono es adecuada para esta corrección.",
+				"issue": "Anular la nota {number} con una nota de abono",
+				"assistantNote": "El titular o un profesional de la consulta emite la nota de abono.",
+				"dialog": {
+					"title": "¿Emitir esta nota de abono?",
+					"body": "Anula por completo la nota {number} y toma el siguiente número de su serie. Una vez emitida, ya no cambia.",
+					"confirm": "Emitir la nota de abono",
+					"cancel": "Ahora no"
+				},
+				"covering": "La nota {number}, emitida el {date}, sigue siendo válida: la corrección no cambia el importe debido.",
+				"superseded": "Una liquidación corregida ha reemplazado a esta. Si el importe ha cambiado, la parte que emitió esta nota la anula con una nota de abono, desde la página de la corrección.",
+				"cancelled": "Anulada por la nota de abono {number}, emitida el {date}.",
+				"download": "Descargar la nota de abono (PDF, en francés)",
+				"others": "Otros documentos de este periodo",
+				"noteItem": "Nota de honorarios {number}, emitida el {date} (PDF)",
+				"creditItem": "Nota de abono {number}, emitida el {date}, que anula la nota {about} (PDF)"
+			},
+			"year": {
+				"heading": "Notas y abonos emitidos en {year}",
+				"intro": "Las notas de honorarios menos las notas de abono, según el día de emisión. Una nota de abono cuenta en el año en que se emite, aunque la nota que anula sea del año anterior.",
+				"mine": "Usted ha facturado, neto",
+				"theirs": "Le han facturado, neto",
+				"note": "Nota de honorarios {number}",
+				"credit": "Nota de abono {number}",
+				"cancels": "Anula {number}",
+				"replaces": "Anula y reemplaza {number}",
+				"columns": {
+					"document": "Documento",
+					"issuedOn": "Emitido el",
+					"issuer": "Emitido por",
+					"amount": "Importe"
+				},
+				"export": "Descargar las notas y los abonos (CSV, en francés)"
+			},
+			"errors": {
+				"WORKED_DAYS_REQUIRED": "Las dos partes deben ponerse antes de acuerdo en los días trabajados antes de la cancelación.",
+				"DAY_SETTLED": "Una liquidación aceptada ya incluye uno de estos días: debe quedar en la lista tal como está.",
+				"UNKNOWN_DAY": "Uno de estos días no estaba previsto o es posterior a la cancelación.",
+				"CREDIT_NOTE_FIRST": "Anule primero la nota anterior con una nota de abono.",
+				"NOTHING_TO_CREDIT": "No hay ninguna nota que anular: ya está anulada o su importe sigue siendo correcto.",
+				"BILLING_REQUIRED": "Faltan sus datos de facturación. Complételos y vuelva a intentarlo."
+			}
+		},
 		"statements": {
 			"noPatientData": "Solo importes: nunca el nombre de un paciente, un acto ni ningún otro dato de pacientes, tampoco en la nota.",
 			"due": "{from} debe {amount} a {to}.",
@@ -7423,6 +7490,22 @@
 			"locum_fee_note_issued": {
 				"title": "Se ha emitido una nota de honorarios",
 				"body": "La nota de honorarios de la sustitución que empezó el {date} ya se puede descargar."
+			},
+			"locum_statement_corrected": {
+				"title": "Una liquidación corregida por comprobar",
+				"body": "La liquidación de honorarios de la sustitución que empezó el {date} se ha corregido y espera su respuesta."
+			},
+			"locum_credit_note_issued": {
+				"title": "Se ha anulado una nota de honorarios",
+				"body": "Una nota de abono anula una nota de honorarios de la sustitución que empezó el {date}. Ya se puede descargar."
+			},
+			"locum_worked_days_proposed": {
+				"title": "Días trabajados por confirmar",
+				"body": "La sustitución que empezó el {date} se canceló después de empezar. La otra parte indica los días trabajados y espera su respuesta."
+			},
+			"locum_worked_days_agreed": {
+				"title": "Los días trabajados están confirmados",
+				"body": "La otra parte confirma los días trabajados de la sustitución que empezó el {date}. Ya se pueden liquidar."
 			},
 			"locum_message": {
 				"title": "Nuevo mensaje",

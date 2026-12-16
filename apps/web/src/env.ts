@@ -318,6 +318,15 @@ const serverFields = z.object({
 		.default("false")
 		.transform((value) => value === "true" || value === "1"),
 	/**
+	 * Corrections of the statements of those replacements: the days worked before a cancellation are
+	 * settled once both sides agree on them, and a credit note cancels an issued fee note. Off by
+	 * default, nothing without FEATURE_LOCUM.
+	 */
+	FEATURE_LOCUM_CORRECTIONS: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
 	 * Claims by documents and registry phone callback (needs S3 storage and the
 	 * encryption keys). On by default; `false` leaves Pro Santé Connect and the
 	 * registry email only.

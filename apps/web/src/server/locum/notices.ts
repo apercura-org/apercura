@@ -124,9 +124,12 @@ export async function tellOfStatement(
 	engagement: EngagementSides,
 	by: LocumParty,
 	event: {
-		kind: Extract<LocumNoticeKind, `locum_statement_${string}` | "locum_fee_note_issued">;
+		kind: Extract<
+			LocumNoticeKind,
+			`locum_statement_${string}` | "locum_fee_note_issued" | "locum_credit_note_issued"
+		>;
 		statementId: string;
-		/** The revision the event made; a fee note is issued once, on one that no longer moves. */
+		/** The revision the event made; a note is issued once, on one that no longer moves. */
 		revision: number;
 	},
 ) {
@@ -142,7 +145,38 @@ export async function tellOfStatement(
 			params: { startsOn: engagement.startsOn },
 			urgent: false,
 		},
-		kind === "locum_statement_sent" ? "engage" : "write",
+		kind === "locum_statement_sent" || kind === "locum_statement_corrected" ? "engage" : "write",
+	);
+}
+
+/**
+ * Tells the side across from `by` about the days worked before a cancellation: a list to confirm,
+ * in a practice to those who may, or that its own was confirmed. Never urgent: they are over.
+ */
+export async function tellOfWorkedDays(
+	tx: Transaction,
+	engagement: EngagementSides,
+	by: LocumParty,
+	{
+		kind,
+		listId,
+	}: {
+		kind: Extract<LocumNoticeKind, `locum_worked_days_${string}`>;
+		listId: string;
+	},
+) {
+	await tellAcross(
+		tx,
+		engagement,
+		by,
+		{
+			kind,
+			path: engagementPath(engagement.id),
+			dedupeKey: `${kind}:${listId}`,
+			params: { startsOn: engagement.startsOn },
+			urgent: false,
+		},
+		kind === "locum_worked_days_proposed" ? "engage" : "write",
 	);
 }
 

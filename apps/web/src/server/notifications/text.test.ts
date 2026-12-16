@@ -36,11 +36,19 @@ describe("the sentences of a notification", () => {
 		expect(notificationText("fr", "locum_statement_contested", replacement).body).toBe(
 			"L’autre partie conteste votre relevé de rétrocession pour le remplacement commencé le 12 janvier. Le motif est sur la page du relevé.",
 		);
+		expect(notificationText("en", "locum_credit_note_issued", replacement)).toEqual({
+			title: "A fee note is cancelled",
+			body: "A credit note cancels a fee note for the replacement that started on 12 January. It can be downloaded.",
+		});
 		for (const kind of [
 			"locum_statement_sent",
 			"locum_statement_accepted",
 			"locum_statement_contested",
 			"locum_fee_note_issued",
+			"locum_statement_corrected",
+			"locum_credit_note_issued",
+			"locum_worked_days_proposed",
+			"locum_worked_days_agreed",
 		] as const) {
 			const { params } = NOTIFICATION_KINDS[kind];
 			expect(params.safeParse({ ...replacement, dueCents: 178_516 }).success, kind).toBe(false);

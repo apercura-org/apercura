@@ -55,6 +55,7 @@ export const PRO_MESSAGES = {
 		"Locum.errors",
 		"LocumContract.form",
 		"LocumContract.view",
+		"Locum.corrections.workedDays",
 		"Agenda.common",
 		"auth.errors",
 	],

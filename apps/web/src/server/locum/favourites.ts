@@ -170,9 +170,17 @@ async function favourites(
 			e.starts_on::text, e.ends_on::text
 		from (${people}) k
 		left join lateral (
-			select x.id, x.starts_on, x.ends_on from locum.engagements x
-			where ${pair} and x.status <> 'cancelled'
-			order by x.starts_on desc, x.id limit 1
+			select x.id, coalesce(w.starts_on, x.starts_on) as starts_on,
+				coalesce(w.ends_on, x.ends_on) as ends_on
+			from locum.engagements x
+			-- Cancelled after it began: it was done together on the days both sides agreed on.
+			left join lateral (
+				select min(d.date) as starts_on, max(d.date) as ends_on
+				from locum.worked_day_lists l join locum.worked_days d on d.list_id = l.id
+				where l.engagement_id = x.id and l.agreed_at is not null and x.status = 'cancelled'
+			) w on true
+			where ${pair} and (x.status <> 'cancelled' or w.starts_on is not null)
+			order by 2 desc, x.id limit 1
 		) e on true
 		order by directory.text_norm(k.last_name), directory.text_norm(k.first_name), k.id
 	`);

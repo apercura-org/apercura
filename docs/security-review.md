@@ -380,6 +380,10 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
     never cached). Sending, answering and billing need `locum: engage`. Triggers refuse any change to
     an accepted statement and the app's role can neither update nor delete a fee note; numbers come
     from a row-locked counter. The CSV neutralises cells that a spreadsheet would run as a formula.
+  - _Corrections_ (`FEATURE_LOCUM_CORRECTIONS`, [locum-corrections.md](locum-corrections.md)): the days
+    worked before a cancellation count only once the other side confirms the very list it read. A
+    credit note is a row of the append-only table of the fee notes, under the same counter. Both need
+    `locum: engage`, and their notices carry the first day alone.
   - _Abuse_: 10 publications and 20 direct proposals a day per practice, counted under a lock; 30
     applications and 5 licence requests a day, 60 messages an hour and 5 reports of a conversation a
     day per person; one digest of new missions an hour at most per person, and one alert per

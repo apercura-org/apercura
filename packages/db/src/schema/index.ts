@@ -6,6 +6,7 @@ export * from "./directory";
 export * from "./locum";
 export * from "./locum-handover";
 export * from "./locum-openings";
+export * from "./locum-worked-days";
 export * from "./messaging";
 export * from "./notifications";
 export * from "./patient-messages";

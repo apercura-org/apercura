@@ -369,6 +369,12 @@ export async function exportLocum(
 		x.cancel_reason as "cancelReason", x.name_consent_at as "nameConsentAt",
 		(select json_build_object('from', a.starts_at, 'until', a.expires_at)
 			from locum.agenda_access a where a.engagement_id = x.id) as "agendaAccess",
+		(select json_agg(json_build_object('proposedBy', l.proposed_by, 'proposedAt', l.proposed_at,
+				'agreedAt', l.agreed_at, 'days', (
+					select json_agg(json_build_object('date', w.date, 'part', w.part) order by w.date)
+					from locum.worked_days w where w.list_id = l.id
+				)) order by l.proposed_at)
+			from locum.worked_day_lists l where l.engagement_id = x.id) as "workedDays",
 		x.created_at as "createdAt"`;
 	const asLocum = await db.execute<Record<string, unknown>>(sql`
 		select ${engagementColumns} from locum.engagements x

@@ -373,7 +373,7 @@ test("the practice issues its fee note, and both read their year", async () => {
 	expect(bytes.toString("utf8")).toContain(";8950,55;0,00;6265,39;2685,16;2685,16;");
 
 	await theirs.goto(`${HUB}/releves?cote=cabinet`);
-	await expect(main(theirs).getByRole("cell", { name: "RET-0001" })).toBeVisible();
+	await expect(main(theirs).getByRole("cell", { name: "RET-0001", exact: true })).toBeVisible();
 	await expect(main(theirs).getByText("Pensez à la DAS2")).toHaveCount(0);
 	await expectAccessible(theirs, "year-practice");
 	await theirs.getByRole("link", { name: "Mes coordonnées de facturation" }).click();

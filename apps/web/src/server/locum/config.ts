@@ -44,3 +44,13 @@ export function contractsEnabled(env: NodeJS.ProcessEnv = process.env): boolean 
 	const own = env.FEATURE_LOCUM_CONTRACTS === "true" || env.FEATURE_LOCUM_CONTRACTS === "1";
 	return own && locumEnabled(env);
 }
+
+/**
+ * Whether a replacement cancelled after it began can be settled for the days worked, and an issued
+ * fee note be cancelled by a credit note (FEATURE_LOCUM_CORRECTIONS, off by default, nothing
+ * without FEATURE_LOCUM). What was agreed or issued is read, exported and deleted either way.
+ */
+export function correctionsEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
+	const own = env.FEATURE_LOCUM_CORRECTIONS === "true" || env.FEATURE_LOCUM_CORRECTIONS === "1";
+	return own && locumEnabled(env);
+}

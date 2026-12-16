@@ -23,6 +23,7 @@ import {
 	useContractApi,
 } from "./contract-shared";
 import { type Factors, SignContract } from "./contract-sign";
+import { DayList } from "./day-list";
 import { type Result, useSettledAlerts } from "./locum-shared";
 import { useFocusInvalid } from "./use-focus-invalid";
 
@@ -54,6 +55,7 @@ export function ContractView({
 	factors: Factors;
 }) {
 	const t = useTranslations("LocumContract.view");
+	const tWorked = useTranslations("Locum.corrections.workedDays");
 	const tCommon = useTranslations("Agenda.common");
 	const format = useFormatter();
 	const trpc = useTRPC();
@@ -142,6 +144,15 @@ export function ContractView({
 				<ActionStatus result={result} className="min-h-0" />
 			</div>
 			{cancelled ? <Notice role="none">{t("cancelled")}</Notice> : null}
+			{data.workedDays ? (
+				<section aria-labelledby="contract-worked-days" className="flex flex-col gap-2">
+					<h2 id="contract-worked-days" className="type-title text-ink">
+						{tWorked("heading")}
+					</h2>
+					<p className="text-body text-ink">{tWorked("agreed")}</p>
+					<DayList days={data.workedDays} />
+				</section>
+			) : null}
 			{!current && !practice ? <p className="text-body text-ink">{t("nothingYet")}</p> : null}
 			{current ? (
 				<ContractRecord key={current.id} contract={current} canAct={canEngage} {...shared}>

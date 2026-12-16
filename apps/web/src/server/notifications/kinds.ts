@@ -108,6 +108,14 @@ export const NOTIFICATION_KINDS = {
 	locum_statement_contested: define({ topic: "locum", params: z.strictObject(replacement) }),
 	/** To the side that owes the money. */
 	locum_fee_note_issued: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To the side that did not collect the fees: a correction of an accepted statement to answer. */
+	locum_statement_corrected: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To the side that was billed: the note it received is cancelled. */
+	locum_credit_note_issued: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** A cancelled replacement had begun: the other side lists the days worked, to be confirmed. */
+	locum_worked_days_proposed: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To the side that listed them: the other one confirms. */
+	locum_worked_days_agreed: define({ topic: "locum", params: z.strictObject(replacement) }),
 	/** Someone wrote: one until the conversation is read, and never a word of the message. */
 	locum_message: define({ topic: "locum", params: z.strictObject({ sender: publicName }) }),
 	/** The practitioner's own calendar has not answered for a day. */

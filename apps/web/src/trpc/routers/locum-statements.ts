@@ -6,12 +6,14 @@ import {
 	contestReasonSchema,
 	feeNoteSchema,
 	statementDataSchema,
+	workedDaysSchema,
 } from "~/lib/locum-statement-schema";
 import type { Permissions } from "~/server/auth/access";
 import { locumTrpc } from "~/server/locum/errors";
 import {
 	billingDetails,
 	feeNoteForm,
+	issueCreditNote,
 	issueFeeNote,
 	saveBillingDetails,
 } from "~/server/locum/statement-billing";
@@ -31,6 +33,7 @@ import {
 	setCollector,
 	statement,
 } from "~/server/locum/statements";
+import { confirmWorkedDays, proposeWorkedDays } from "~/server/locum/worked-days";
 import { type Context, createTRPCRouter } from "../init";
 import { personProcedure, practiceProcedure } from "../locum-procedures";
 
@@ -68,6 +71,8 @@ const inputs = {
 	contest: statementAt.extend({ reason: contestReasonSchema }),
 	billing: z.object({ data: billingDetailsSchema }),
 	feeNote: statementId.extend({ data: feeNoteSchema }),
+	proposeDays: engagementId.extend({ days: workedDaysSchema }),
+	confirmDays: engagementId.extend({ listId: z.uuid() }),
 };
 
 /** What the procedure adds to the client's input: the side it established, the time it is. */
@@ -103,7 +108,8 @@ function call<Input extends Pick<Established, "party">, Result>(
 /**
  * The statements of an engagement and their fee notes (docs/locum.md): the same procedures for
  * either side, `mine` for the locum and `practice` for a member of the practice. An assistant
- * prepares a statement; the owner and the practitioners send and answer it, and issue fee notes.
+ * prepares a statement; the owner and the practitioners send and answer it, issue the notes and
+ * the credit notes, and agree on the days worked before a cancellation.
  */
 export const locumStatementsRouter = createTRPCRouter({
 	mine: createTRPCRouter({
@@ -128,6 +134,9 @@ export const locumStatementsRouter = createTRPCRouter({
 			),
 		feeNoteForm: asLocum.input(inputs.statementId).query(call(feeNoteForm)),
 		issueFeeNote: asLocum.input(inputs.feeNote).mutation(call(issueFeeNote)),
+		issueCreditNote: asLocum.input(inputs.statementId).mutation(call(issueCreditNote)),
+		proposeWorkedDays: asLocum.input(inputs.proposeDays).mutation(call(proposeWorkedDays)),
+		confirmWorkedDays: asLocum.input(inputs.confirmDays).mutation(call(confirmWorkedDays)),
 	}),
 	practice: createTRPCRouter({
 		ofEngagement: asPractice("read").input(inputs.engagementId).query(call(engagementStatements)),
@@ -153,5 +162,12 @@ export const locumStatementsRouter = createTRPCRouter({
 			),
 		feeNoteForm: asPractice("engage").input(inputs.statementId).query(call(feeNoteForm)),
 		issueFeeNote: asPractice("engage").input(inputs.feeNote).mutation(call(issueFeeNote)),
+		issueCreditNote: asPractice("engage").input(inputs.statementId).mutation(call(issueCreditNote)),
+		proposeWorkedDays: asPractice("engage")
+			.input(inputs.proposeDays)
+			.mutation(call(proposeWorkedDays)),
+		confirmWorkedDays: asPractice("engage")
+			.input(inputs.confirmDays)
+			.mutation(call(confirmWorkedDays)),
 	}),
 });

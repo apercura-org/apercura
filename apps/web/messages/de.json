@@ -6337,6 +6337,73 @@
 			"saving": "Wird gespeichert",
 			"saved": "Ihre Tage sind gespeichert."
 		},
+		"corrections": {
+			"workedDays": {
+				"heading": "Vor der Absage gearbeitete Tage",
+				"intro": "Diese Vertretung wurde abgesagt, nachdem sie begonnen hatte. Die bereits gearbeiteten Tage können noch abgerechnet werden: Eine Seite gibt sie an, die andere bestätigt sie, und die Abrechnung umfasst nur diese Tage.",
+				"agreed": "Beide Seiten sind sich über diese Tage einig.",
+				"mine": "Ihre Liste wartet auf die Antwort von {name}.",
+				"theirs": "{name} gibt diese Tage an. Bestätigen Sie sie, oder senden Sie Ihre eigene Liste.",
+				"none": "Es wurde an keinem Tag gearbeitet.",
+				"day": "{day}: {part}",
+				"question": "Was wurde an jedem Tag gearbeitet?",
+				"hint": "Die bis zur Absage geplanten Tage. Wurde nur ein Teil des Tages gearbeitet, wählen Sie diesen Teil.",
+				"settled": "Bereits durch eine angenommene Abrechnung geregelt.",
+				"notWorked": "Nicht gearbeitet",
+				"send": "Liste senden",
+				"sent": "Die Liste ist gesendet. Die andere Seite kann sie bestätigen.",
+				"confirm": "Diese Tage bestätigen",
+				"confirmed": "Beide Seiten sind sich über die gearbeiteten Tage einig.",
+				"propose": "Andere Liste senden",
+				"change": "Liste ändern",
+				"assistantNote": "Der Inhaber oder eine Fachkraft der Praxis gibt die Tage an und bestätigt sie.",
+				"closed": "Die andere Seite hat ihr Konto geschlossen: Diese Liste ändert sich nicht mehr."
+			},
+			"creditNote": {
+				"needed": "Die Korrektur ändert, was Ihnen zusteht. Die Honorarnote {number}, ausgestellt am {date}, bleibt unverändert: Eine Gutschrift hebt sie vollständig auf. Danach können Sie eine neue Honorarnote ausstellen, falls Ihnen noch etwas zusteht.",
+				"accountant": "Apercura kann nicht sagen, welche Form für Ihre Buchhaltung gilt: Klären Sie mit Ihrer Buchhaltung, ob eine Gutschrift für diese Korrektur richtig ist.",
+				"issue": "Honorarnote {number} mit einer Gutschrift aufheben",
+				"assistantNote": "Der Inhaber oder eine Fachkraft der Praxis stellt die Gutschrift aus.",
+				"dialog": {
+					"title": "Diese Gutschrift ausstellen?",
+					"body": "Sie hebt die Honorarnote {number} vollständig auf und erhält die nächste Nummer Ihrer Reihe. Nach dem Ausstellen ändert sie sich nicht mehr.",
+					"confirm": "Gutschrift ausstellen",
+					"cancel": "Nicht jetzt"
+				},
+				"covering": "Die Honorarnote {number}, ausgestellt am {date}, gilt weiter: Die Korrektur ändert den geschuldeten Betrag nicht.",
+				"superseded": "Eine korrigierte Abrechnung hat diese ersetzt. Hat sich der Betrag geändert, hebt die Seite, die diese Honorarnote ausgestellt hat, sie auf der Seite der Korrektur mit einer Gutschrift auf.",
+				"cancelled": "Aufgehoben durch die Gutschrift {number}, ausgestellt am {date}.",
+				"download": "Gutschrift herunterladen (PDF, auf Französisch)",
+				"others": "Weitere Dokumente zu diesem Zeitraum",
+				"noteItem": "Honorarnote {number}, ausgestellt am {date} (PDF)",
+				"creditItem": "Gutschrift {number}, ausgestellt am {date}, hebt die Honorarnote {about} auf (PDF)"
+			},
+			"year": {
+				"heading": "Im Jahr {year} ausgestellte Honorarnoten und Gutschriften",
+				"intro": "Honorarnoten abzüglich der Gutschriften, nach dem Tag der Ausstellung. Eine Gutschrift zählt in dem Jahr, in dem sie ausgestellt wurde, auch wenn die aufgehobene Note aus dem Vorjahr stammt.",
+				"mine": "Von Ihnen berechnet, netto",
+				"theirs": "Ihnen berechnet, netto",
+				"note": "Honorarnote {number}",
+				"credit": "Gutschrift {number}",
+				"cancels": "Hebt {number} auf",
+				"replaces": "Hebt {number} auf und ersetzt sie",
+				"columns": {
+					"document": "Dokument",
+					"issuedOn": "Ausgestellt am",
+					"issuer": "Ausgestellt von",
+					"amount": "Betrag"
+				},
+				"export": "Honorarnoten und Gutschriften herunterladen (CSV, auf Französisch)"
+			},
+			"errors": {
+				"WORKED_DAYS_REQUIRED": "Beide Seiten müssen sich zuerst über die vor der Absage gearbeiteten Tage einigen.",
+				"DAY_SETTLED": "Eine angenommene Abrechnung regelt einen dieser Tage bereits: Er muss unverändert in der Liste bleiben.",
+				"UNKNOWN_DAY": "Einer dieser Tage war nicht geplant oder liegt nach der Absage.",
+				"CREDIT_NOTE_FIRST": "Heben Sie zuerst die frühere Honorarnote mit einer Gutschrift auf.",
+				"NOTHING_TO_CREDIT": "Es gibt keine Honorarnote aufzuheben: Sie ist bereits aufgehoben, oder ihr Betrag stimmt noch.",
+				"BILLING_REQUIRED": "Ihre Rechnungsdaten fehlen. Füllen Sie sie aus und versuchen Sie es erneut."
+			}
+		},
 		"statements": {
 			"noPatientData": "Nur Beträge: niemals ein Patientenname, eine Behandlung oder andere Patientendaten, auch nicht in der Notiz.",
 			"due": "{from} schuldet {to} {amount}.",
@@ -7427,6 +7494,22 @@
 			"locum_fee_note_issued": {
 				"title": "Eine Honorarnote ist ausgestellt",
 				"body": "Die Honorarnote für die Vertretung, die am {date} begonnen hat, steht zum Herunterladen bereit."
+			},
+			"locum_statement_corrected": {
+				"title": "Eine korrigierte Abrechnung zu prüfen",
+				"body": "Die Honorarabrechnung der Vertretung, die am {date} begonnen hat, wurde korrigiert und wartet auf Ihre Antwort."
+			},
+			"locum_credit_note_issued": {
+				"title": "Eine Honorarnote ist aufgehoben",
+				"body": "Eine Gutschrift hebt eine Honorarnote für die Vertretung auf, die am {date} begonnen hat. Sie steht zum Herunterladen bereit."
+			},
+			"locum_worked_days_proposed": {
+				"title": "Gearbeitete Tage zu bestätigen",
+				"body": "Die Vertretung, die am {date} begonnen hat, wurde nach ihrem Beginn abgesagt. Die andere Seite gibt die gearbeiteten Tage an und wartet auf Ihre Antwort."
+			},
+			"locum_worked_days_agreed": {
+				"title": "Die gearbeiteten Tage sind bestätigt",
+				"body": "Die andere Seite bestätigt die gearbeiteten Tage der Vertretung, die am {date} begonnen hat. Sie können jetzt abgerechnet werden."
 			},
 			"locum_message": {
 				"title": "Neue Nachricht",

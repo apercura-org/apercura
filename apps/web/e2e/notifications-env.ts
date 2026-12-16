@@ -32,5 +32,7 @@ export const E2E_NOTIFICATIONS_ENV = {
 	FEATURE_WAITLIST: "true",
 	FEATURE_PATIENT_MESSAGES: "true",
 	FEATURE_STRUCTURES: "true",
+	// locum-corrections.spec.ts, which reads the first server to see the feature off.
+	FEATURE_LOCUM_CORRECTIONS: "true",
 	...vapidKeys(),
 };
