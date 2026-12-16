@@ -4311,7 +4311,7 @@
 		},
 		"presentation": {
 			"title": "Presentation",
-			"lead": "Factual information only: no testimonials, no comparisons (R.4127-19-1).",
+			"lead": "Factual information only: no testimonials, no comparisons (for doctors: article R.4127-19-1 of the public health code).",
 			"headline": "Headline",
 			"headlineHint": "One line under your profession, {max} characters at most.",
 			"bio": "Presentation",
