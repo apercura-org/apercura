@@ -12,7 +12,14 @@
 /** The modules with a public page of their own: an address that answers 404 while they are off. */
 export const TOOL_MODULES = ["contracts", "openings"] as const;
 
-/** Every module a public page speaks of, in the order the segment names them. */
+/**
+ * Every module a public page speaks of, in the order the segment names them. A name holds no
+ * hyphen, which separates them; and all of them together stay under 255 bytes, the longest name
+ * of a folder, since the page cache writes a copy in one.
+ *
+ * A new name adds no page to the build: it renders one copy per page and locale, and a deployment,
+ * which has one set of modules on, adds at most its own on the first request.
+ */
 export const PUBLIC_MODULES = [
 	...TOOL_MODULES,
 	"locum",
@@ -24,6 +31,33 @@ export const PUBLIC_MODULES = [
 	"notifications",
 	/** Notifications on a device: the part of them that a browser's push service relays. */
 	"push",
+	/** Messages about an appointment, between a practice and a patient. */
+	"patientmessages",
+	/** Reminders by text message. */
+	"sms",
+	/** The phone assistant. */
+	"voice",
+	/** Consultations by video. */
+	"video",
+	/** Rounds of home visits. */
+	"rounds",
+	/** Alerts when a practitioner near a place takes new patients. */
+	"alerts",
+	/** Calendar accounts, each where its credentials are configured. */
+	"google",
+	"microsoft",
+	/** Days worked before a cancellation, and credit notes: part of `locum`. */
+	"corrections",
+	/** Agendas an establishment runs: part of `structures`. */
+	"agendas",
+	/** Claiming a page by a letter. */
+	"letters",
+	"billing",
+	"territories",
+	"opendata",
+	/** The professional API, and the page where its keys are asked for. */
+	"api",
+	"apipage",
 ] as const;
 export type PublicModule = (typeof PUBLIC_MODULES)[number];
 

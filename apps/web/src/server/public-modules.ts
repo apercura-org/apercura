@@ -11,14 +11,25 @@ import {
 	TOOL_MODULES,
 } from "~/lib/public-modules";
 import { FEE_SPLIT_PATH } from "~/lib/retrocession-path";
+import { billingEnabled } from "./billing/config";
+import { accountProviders } from "./booking/calendar-sync/accounts/config";
 import { calendarSyncEnabled } from "./booking/calendar-sync/config";
-import { waitlistEnabled } from "./booking/config";
-import { contractsEnabled, locumEnabled } from "./locum/config";
+import { homeRoundsEnabled, patientMessagesEnabled, waitlistEnabled } from "./booking/config";
+import { claimLettersEnabled } from "./claims/letters/config";
+import { contractsEnabled, correctionsEnabled, locumEnabled } from "./locum/config";
 import { messagingEnabled } from "./messaging/config";
+import { newPatientAlertsEnabled } from "./new-patient-alerts/config";
 import { notificationsEnabled, vapidKeys } from "./notifications/config";
+import { openDataEnabled } from "./open-data/config";
 import { openingsEnabled } from "./openings/config";
 import { practiceSitesEnabled } from "./practice-site/config";
+import { proApiEnabled, proApiPageEnabled } from "./pro-api/config";
+import { smsEnabled } from "./sms/config";
+import { structureAgendasEnabled } from "./structures/agendas/config";
 import { structuresEnabled } from "./structures/config";
+import { teleconsultationEnabled } from "./teleconsultation/config";
+import { territoriesEnabled } from "./territories/config";
+import { voiceAssistantEnabled } from "./voice/enabled";
 
 const SWITCHED_ON: Readonly<Record<PublicModule, () => boolean>> = {
 	contracts: () => contractsEnabled(),
@@ -31,6 +42,22 @@ const SWITCHED_ON: Readonly<Record<PublicModule, () => boolean>> = {
 	messaging: () => messagingEnabled(),
 	notifications: () => notificationsEnabled(),
 	push: () => notificationsEnabled() && vapidKeys() !== null,
+	patientmessages: () => patientMessagesEnabled(),
+	sms: () => smsEnabled(),
+	voice: () => voiceAssistantEnabled(),
+	video: () => teleconsultationEnabled(),
+	rounds: () => homeRoundsEnabled(),
+	alerts: () => newPatientAlertsEnabled(),
+	google: () => accountProviders().includes("google"),
+	microsoft: () => accountProviders().includes("microsoft"),
+	corrections: () => correctionsEnabled(),
+	agendas: () => structureAgendasEnabled(),
+	letters: () => claimLettersEnabled(),
+	billing: () => billingEnabled(),
+	territories: () => territoriesEnabled(),
+	opendata: () => openDataEnabled(),
+	api: () => proApiEnabled(),
+	apipage: () => proApiPageEnabled(),
 };
 
 /** The modules switched on. Read for each request, never by a static page. */

@@ -52,8 +52,26 @@ repository, to open as an issue.
   - `FEATURE_CALENDAR_SYNC`: `privacy.calendar` and `privacy.transfers.calendar`;
   - `FEATURE_WAITLIST`: `privacy.waitlist`; `FEATURE_STRUCTURES`: `privacy.structures`;
     `FEATURE_PRACTICE_SITES`: `privacy.sites`;
-  - always printed: `privacy.owner`, `privacy.figures` and `terms.account` (everything is free, how
-    an account is closed, when the publisher blocks one).
+  - `FEATURE_BILLING`: `terms.account.paid` (everything is free but two options billed on use,
+    renewal, no refund of the fixed part, spending cap) and `privacy.billing`,
+    `privacy.transfers.billing`;
+  - `FEATURE_VOICE_ASSISTANT`: `terms.voice` (the practice stays responsible, no medical advice, not
+    for emergencies), `privacy.voice` and `privacy.transfers.voice` (provider of the language
+    model);
+  - `FEATURE_SMS`: `terms.sms` and `privacy.sms`; `FEATURE_TELECONSULTATION`: `terms.video` and
+    `privacy.video`; `FEATURE_PATIENT_MESSAGES`: `privacy.patientMessages`; `FEATURE_HOME_ROUNDS`:
+    `privacy.rounds`;
+  - the `CALENDAR_GOOGLE_*` or `CALENDAR_MICROSOFT_*` credentials: `privacy.calendar.google`,
+    `privacy.calendar.microsoft` and their `privacy.transfers`;
+  - `FEATURE_STRUCTURES` with `FEATURE_BOOKING`: `privacy.structures.agendas` (the structure is the
+    controller for its patients); `FEATURE_LOCUM_CORRECTIONS`: `privacy.locum.corrections`;
+  - `FEATURE_NEW_PATIENT_ALERTS`: `privacy.alerts`; `FEATURE_CLAIM_BY_POST`: `privacy.letters`;
+    `FEATURE_TERRITORIES`: `privacy.territories`; `FEATURE_OPEN_DATA`: `privacy.openData`;
+  - `FEATURE_PRO_API` and `FEATURE_PRO_API_PAGE`: `privacy.api` and `privacy.optout`;
+  - what these texts leave open, module by module
+    ([list](legal/records-of-processing.md#what-these-texts-leave-to-confirm));
+  - always printed: `privacy.owner`, `privacy.figures` and `terms.account` (what is free, how an
+    account is closed, when the publisher blocks one).
 - [ ] **[review]** The guide to the replacements, for what it says of each Ordre's rules
       (`apps/web/content/guides/remplacement-entre-professionnels.md`, listed while `FEATURE_LOCUM`
       is on).

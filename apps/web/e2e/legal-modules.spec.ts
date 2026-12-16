@@ -6,8 +6,9 @@ import { axeViolations } from "./axe";
 
 /*
  * What France's privacy notice, terms and guides say of the modules of the practitioner space:
- * on the test server, with the replacements, their contracts, the openings and the messages on, then on a server
- * of the same build with other modules, which shares its page cache.
+ * on the test server, with the replacements, their contracts, the openings, the messages, the
+ * pages of territories, the open data and the professional API on, then on a server of the same
+ * build with other modules, which shares its page cache.
  */
 
 const PRIVACY = "/fr/confidentialite";
@@ -35,6 +36,17 @@ async function moduleSections(page: Page, address: string): Promise<string[]> {
 			"messages-entre-professionnels",
 			"structures",
 			"sites-de-cabinet",
+			"messages-des-patients",
+			"rappels-par-sms",
+			"assistant-telephonique",
+			"consultations-video",
+			"tournees-a-domicile",
+			"alertes-nouveaux-patients",
+			"services-payants",
+			"territoires",
+			"donnees-ouvertes",
+			"api-professionnelle",
+			"demarchage-commercial",
 		].includes(id),
 	);
 }
@@ -71,8 +83,19 @@ test("the notice and the terms speak of the modules on, in each language", async
 		"collaborations",
 		"messages-entre-professionnels",
 	];
-	for (const path of [PRIVACY, TERMS, "/fr-en/privacy", "/fr-de/nutzungsbedingungen"]) {
+	for (const path of [TERMS, "/fr-de/nutzungsbedingungen"]) {
 		expect(await moduleSections(page, path), path).toEqual(own);
+	}
+	// The terms say nothing of these: they commit nobody who reads the site.
+	const notice = [
+		...own,
+		"territoires",
+		"donnees-ouvertes",
+		"api-professionnelle",
+		"demarchage-commercial",
+	];
+	for (const path of [PRIVACY, "/fr-en/privacy"]) {
+		expect(await moduleSections(page, path), path).toEqual(notice);
 	}
 	// Another market's notice is its own.
 	expect(await moduleSections(page, "/be-fr/confidentialite")).toEqual([]);
@@ -84,6 +107,8 @@ test("the notice and the terms speak of the modules on, in each language", async
 	await expect(page.locator("#remplacements")).toContainText(
 		"ni partie au remplacement, ni employeur, ni mandataire",
 	);
+	// No paid service there.
+	await expect(page.locator("#compte-et-gratuite")).toContainText("aucun abonnement");
 });
 
 test("both come from the page cache once rendered, at no other address", async ({ request }) => {
@@ -135,6 +160,10 @@ test.describe("with the replacements off and the notifications on", () => {
 				FEATURE_MESSAGING: "false",
 				FEATURE_STRUCTURES: "false",
 				FEATURE_PRACTICE_SITES: "false",
+				FEATURE_TERRITORIES: "false",
+				FEATURE_OPEN_DATA: "false",
+				FEATURE_PRO_API: "false",
+				FEATURE_PRO_API_PAGE: "false",
 				FEATURE_NOTIFICATIONS: "true",
 				FEATURE_CALENDAR_SYNC: "true",
 				// No push key pair: nothing is sent to a device.

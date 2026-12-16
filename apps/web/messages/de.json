@@ -21051,6 +21051,67 @@
 					"Warteliste, wenn eine Praxis sie anbietet: Eine Person ohne Konto gibt ihre E-Mail-Adresse, den Terminanlass, das späteste passende Datum und die passenden Tage an, um benachrichtigt zu werden, wenn früher ein Termin frei wird. Die Adresse wird wie die eines Termins verschlüsselt; die Praxis sieht nur, wie viele Personen warten. Alles wird innerhalb von 24 Stunden gelöscht, sobald die Person einen Termin bucht, die Liste verlässt, fünf Nachrichten erhalten hat oder ihr Datum vorbei ist; es bleibt nur eine Anzahl."
 				]
 			},
+			"patientMessages": {
+				"heading": "Nachrichten zwischen Praxis und Patientin oder Patient",
+				"body": [
+					"Daten: der Text der Nachrichten zu einem Termin, der die Gesundheit betreffen kann, wer sie geschrieben hat, ihr Datum und wie weit jede Seite gelesen hat. Patientinnen und Patienten schreiben über den Link ihres Termins, ohne Konto. Nichts wird automatisch sortiert, ausgewertet oder beantwortet.",
+					"Wer sie sieht: die Patientin oder der Patient und die Personen, die den Termin im Terminkalender der Praxis sehen, auch eine Vertretung für die Tage, auf die sie Zugriff hat. Die Nachrichten werden mit dem Schlüssel der Praxis verschlüsselt, und jedes Lesen wird protokolliert. Die E-Mail, die eine Nachricht ankündigt, enthält ihren Text nicht.",
+					"Zweck: einer Praxis und ihrer Patientin oder ihrem Patienten ermöglichen, sich zu einem Termin zu schreiben. Verantwortlich ist die Gesundheitsfachkraft; Rechtsgrundlage: die gewünschte Behandlung (Artikel 6 Abs. 1 lit. b und Artikel 9 Abs. 2 lit. h).",
+					"Speicherdauer: Die Nachrichten werden mit den Patientendaten des Termins gelöscht, standardmäßig 90 Tage nach dessen Datum (30 bis 365 Tage, je nach Einstellung der Gesundheitsfachkraft), oder wenn die Praxis schließt."
+				]
+			},
+			"sms": {
+				"heading": "Erinnerungen per SMS",
+				"body": [
+					"Daten: die Mobilnummer, Datum und Uhrzeit des Termins, der Name der Praxis und der Link zum Termin; die Einwilligung, ihr Datum und das Datum ihres Widerrufs; für jede Nachricht ihre Größe, ihr Versand und ihre Zustellung. Die Nachricht nennt weder den Anlass noch das Fachgebiet noch den Namen der Patientin oder des Patienten. Die Praxis sieht nur, wie viele Nachrichten verschickt wurden.",
+					"Zweck: mit einer einzigen Nachricht an einen Termin erinnern, wenn die Praxis es anbietet. Verantwortlich ist die Gesundheitsfachkraft. Rechtsgrundlage: die Einwilligung der Patientin oder des Patienten (Artikel 6 Abs. 1 lit. a und Artikel 9 Abs. 2 lit. a), erteilt durch ein Kästchen, das nie vorab angekreuzt ist.",
+					"Wer keine Erinnerung möchte, lässt das Kästchen leer. Wer es sich anders überlegt, nutzt den Link des Termins, solange die Nachricht nicht verschickt ist. An den E-Mails zum Termin ändert sich nichts.",
+					"Speicherdauer: Die Einwilligung wird mit den Patientendaten des Termins gelöscht. Der Eintrag zu einer Nachricht, ohne Nummer und Text, wird gelöscht, sobald der Termin vorbei ist und seit der Vorbereitung der Nachricht 62 Tage vergangen sind. Beides wird gelöscht, wenn die Praxis schließt."
+				]
+			},
+			"voice": {
+				"heading": "Telefonassistent",
+				"body": [
+					"Eine Praxis kann ihre Anrufe von einem automatischen Assistenten beantworten lassen. Er sagt das gleich mit den ersten Worten und weist dann auch darauf hin, wenn das Gespräch mitgeschrieben und aufbewahrt wird.",
+					"Daten: die Nummer des Anrufs, das Gesagte, das die Gesundheit betreffen kann, sowie Datum, Dauer und Ergebnis des Anrufs; für einen Termin oder eine Nachricht der Name, die Rückrufnummer, die Nachricht und, bei einem Hausbesuch, die Adresse. Für die Praxis: ihre Einstellungen und was ihre Mitglieder schreiben, wenn sie den Assistenten ausprobieren.",
+					"Wer sie erhält: das Team der Praxis, aber keine Vertretung. Ein Sprachmodell, also eine künstliche Intelligenz, formuliert einen Teil der Antworten: Sein Anbieter erhält das im Anruf Gesagte und die öffentlichen Angaben der Praxis. Die Nummer des Anrufs wird ihm nicht übermittelt.",
+					"Zweck: die Anrufe der Praxis beantworten, Termine buchen und absagen und Nachrichten weitergeben. Verantwortlich ist die Gesundheitsfachkraft, an sie wenden sich Anrufende wegen ihrer Daten; Rechtsgrundlage: das Anliegen der anrufenden Person und die Behandlung (Artikel 6 Abs. 1 lit. b und Artikel 9 Abs. 2 lit. h).",
+					"Speicherdauer: Nummer und Gespräch werden am Ende des Anrufs gelöscht, oder etwa eine Stunde nach seinem Beginn, wenn die Leitung unterbrochen wurde. Eine Mitschrift wird nur aufbewahrt, wenn die Praxis es so wählt, für 1 bis 30 Tage. Eine Nachricht wird 30 Tage nach ihrer Erledigung gelöscht, in jedem Fall nach 90 Tagen; Datum, Dauer und Ergebnis eines Anrufs nach 180 Tagen. Ein telefonisch gebuchter Termin wird wie die anderen gelöscht. Schließt die Praxis, wird alles gelöscht."
+				]
+			},
+			"video": {
+				"heading": "Videosprechstunden",
+				"body": [
+					"Daten: der Ton, das Bild und der Bildschirm, den die Gesundheitsfachkraft teilt; sie laufen über einen vom Herausgeber betriebenen Server und werden nicht aufgezeichnet; die IP-Adressen, die dieser Server sieht; dass der Termin per Video stattfindet, Beginn und Ende des Anrufs und ob beide Seiten gekommen sind.",
+					"Wer teilnehmen kann: die Patientin oder der Patient über den Link des Termins und die Gesundheitsfachkräfte der Praxis oder eine Vertretung für die Tage, auf die sie Zugriff hat. Eine Assistenz sieht nur, dass jemand wartet. Die Gesundheitsfachkraft lässt die Patientin oder den Patienten eintreten. Der Anruf ist zwischen jedem Browser und dem Server verschlüsselt, nicht von Ende zu Ende.",
+					"Zweck: einen gebuchten Termin per Video abhalten. Verantwortlich ist die Gesundheitsfachkraft; Rechtsgrundlage: die gewünschte Behandlung (Artikel 6 Abs. 1 lit. b und Artikel 9 Abs. 2 lit. h). Patientinnen und Patienten können ihre Kamera ausgeschaltet lassen, jederzeit gehen oder einen Termin in der Praxis verlangen.",
+					"Speicherdauer: Weder Ton noch Bild werden aufbewahrt. Was nur dem Anruf diente, wird mit dessen Ende gelöscht, oder etwa zwei Stunden nach dem geplanten Ende. Der Rest wird mit den Patientendaten des Termins gelöscht, das Protokoll der Zugänge nach einem Jahr."
+				]
+			},
+			"rounds": {
+				"heading": "Hausbesuchstouren",
+				"body": [
+					"Daten: für jeden Hausbesuch der Wohnort der Patientin oder des Patienten in verschlüsselter Form und ob sich die Uhrzeit verschieben darf. Die Tour eines Tages wird aus den Terminen gelesen, mit Name, Adresse und Telefonnummer; sie wird nicht gespeichert.",
+					"Zweck: genug Fahrzeit zwischen zwei Besuchen lassen und die Tour eines Tages vorbereiten. Nichts verschiebt sich, bevor die Praxis es bestätigt. Verantwortlich ist die Gesundheitsfachkraft; Rechtsgrundlagen: der gewünschte Besuch (Artikel 6 Abs. 1 lit. b) oder die Organisation der Praxis (Artikel 6 Abs. 1 lit. f) und die Behandlung (Artikel 9 Abs. 2 lit. h).",
+					"Wer sie sieht: die Mitglieder der Praxis mit Zugriff auf den Terminkalender; jedes Lesen wird protokolliert. Die Wege werden zwischen den Ortsmitten berechnet, dafür wird keine Adresse übermittelt. Öffnet die Gesundheitsfachkraft eine Adresse in der Karten-App ihres Geräts, erhält diese App Straße und Ort, nicht den Namen.",
+					"Speicherdauer: Diese Daten werden mit den Patientendaten des Termins gelöscht. Gedruckte Touren bewahrt die Praxis selbst auf und vernichtet sie selbst."
+				]
+			},
+			"alerts": {
+				"heading": "Hinweise auf Praxen, die neue Patientinnen und Patienten aufnehmen",
+				"body": [
+					"Daten: eine E-Mail-Adresse, verschlüsselt, der gesuchte Beruf und Ort, die Entfernung, die Sprache, die Daten der Anfrage, ihrer Bestätigung und der letzten Nachricht sowie die bereits gemeldeten Seiten. Es wird kein Konto angelegt und kein Name verlangt.",
+					"Zweck: eine Person per E-Mail benachrichtigen, wenn eine Gesundheitsfachkraft in der Nähe eines Ortes angibt, neue Patientinnen und Patienten aufzunehmen. Verantwortlich ist der Herausgeber. Rechtsgrundlage: die Einwilligung der Person (Artikel 6 Abs. 1 lit. a und, da der gesuchte Beruf etwas über ihre Gesundheit aussagen kann, Artikel 9 Abs. 2 lit. a). Sie erteilt sie, indem sie ihre Anfrage über die erhaltene E-Mail bestätigt, und widerruft sie über den Link in jeder Nachricht.",
+					"Keine Gesundheitsfachkraft sieht die Adresse. Haben in der Nähe mindestens 5 Personen angefragt, sehen Gesundheitsfachkräfte deren abgerundete Zahl.",
+					"Speicherdauer: Eine nicht bestätigte Adresse wird nach 24 Stunden gelöscht. Ein Hinweis wird gelöscht, sobald die Person ihn beendet, spätestens 180 Tage nach seiner letzten Bestätigung; die Adresse wird mit dem letzten Hinweis gelöscht. Die gemeldeten Seiten werden nach 60 Tagen gelöscht."
+				]
+			},
+			"letters": {
+				"body": [
+					"Beanspruchung per Brief: Ein Code geht mit der Post an die Adresse, die das Register für die Seite angibt, um zu prüfen, dass die Person die Post der Praxis erhält. Daten: Name und Adresse des Empfängers, der auf dem Brief gedruckte Name der Person, die die Seite beansprucht, der Code, verschlüsselt, die Zahl der falschen Codes und die Daten der Schritte. Eine Administratorin oder ein Administrator druckt den Brief und gibt ihn zur Post. Wer ihn öffnet, liest den Namen der Person, die die Seite beansprucht.",
+					"Der Code gilt 30 Tage ab dem Versand des Briefs und wird gelöscht, sobald er benutzt wurde oder nicht mehr gilt. Der Rest wird 12 Monate danach gelöscht, weil die Zahl der Briefe pro Jahr begrenzt ist, oder mit der Beanspruchung oder dem Konto, wenn diese früher wegfallen."
+				]
+			},
 			"notifications": {
 				"heading": "Benachrichtigungen der Gesundheitsfachkräfte",
 				"body": [
@@ -21070,7 +21131,17 @@
 					"Eine Gesundheitsfachkraft kann den Kalender, den sie bereits benutzt, mit Apercura verknüpfen. Daten: die Adresse dieses Kalenders und, falls nötig, Server, Benutzername und Passwort, verschlüsselt und nie wieder angezeigt; für belegte Zeiten nur Beginn und Ende, nie Titel, Ort oder Teilnehmende.",
 					"Zweck: keine bereits belegte Zeit online anbieten und, wenn die Gesundheitsfachkraft es wünscht, ihre bestätigten Termine in ihren Kalender schreiben. Eingetragen werden die Uhrzeit und das Wort „Termin“, der Anlass nur, wenn die Gesundheitsfachkraft es so wählt, nie der Name der Patientin oder des Patienten. Rechtsgrundlage gegenüber der Gesundheitsfachkraft: die Erfüllung der Nutzungsbedingungen (Artikel 6 Abs. 1 lit. b). Für die Termine der Patientinnen und Patienten ist die Gesundheitsfachkraft verantwortlich.",
 					"Speicherdauer: Eine belegte Zeit wird gelöscht, sobald sie vorbei ist. Entfernt die Gesundheitsfachkraft die Verknüpfung, werden die Adresse, die Zugangsdaten und alle belegten Zeiten gelöscht."
-				]
+				],
+				"google": {
+					"body": [
+						"Google-Konto: Statt eine Adresse anzugeben, kann die Gesundheitsfachkraft auf der Seite von Google den Zugriff auf ihre Kalender erlauben. Wir fragen nur die Zeiten der Ereignisse ab und ob sie diese Zeiten belegen, sowie die Namen der Kalender, die während der Auswahl angezeigt und nicht gespeichert werden. Wir schreiben in einen Kalender, den wir anlegen, und in keinen anderen. Wird die Verknüpfung entfernt, geben wir den Zugriff an Google zurück; antwortet Google nicht, löschen wir ihn nach etwa fünf Stunden."
+					]
+				},
+				"microsoft": {
+					"body": [
+						"Microsoft-Konto: Statt eine Adresse anzugeben, kann die Gesundheitsfachkraft auf der Seite von Microsoft den Zugriff auf ihre Kalender erlauben. Microsoft sendet uns die Ereignisse mit Titel, Ort und Teilnehmenden: Wir behalten nur die Zeiten. Um Termine einzutragen, umfasst der von Microsoft angebotene Zugriff alle Kalender des Kontos, wir schreiben aber nur in den, den wir anlegen. Wird die Verknüpfung entfernt, löschen wir den Zugriff; die Erlaubnis selbst wird im Microsoft-Konto entfernt, wie die Einstellungen es erklären."
+					]
+				}
 			},
 			"locum": {
 				"heading": "Vertretungen zwischen Gesundheitsfachkräften",
@@ -21095,6 +21166,11 @@
 					"heading": "Abrechnungen und Honorarnoten",
 					"body": [
 						"Daten: die Summen der Honorare und Vergütungen pro Tag, nie pro Patientin oder Patient, der Anteil jeder Seite, ein Buchungsvermerk oder der Grund einer Unstimmigkeit und, für eine Honorarnote, Name, Adresse und SIREN-Nummer. Nur die beiden Seiten haben Zugriff darauf. Eine angenommene Abrechnung kann nicht mehr geändert werden."
+					]
+				},
+				"corrections": {
+					"body": [
+						"Wird eine Vertretung nach ihrem Beginn abgesagt, kommt die Liste der gearbeiteten Tage hinzu, die jede Seite angibt. Ändert sich ein bereits abgerechneter Betrag, kommen Gutschriften mit denselben Angaben wie eine Honorarnote hinzu. All das wird mit der Vertretung gelöscht."
 					]
 				},
 				"handover": {
@@ -21145,11 +21221,17 @@
 			},
 			"structures": {
 				"heading": "Von einer Einrichtung verwaltete Seiten",
-				"body": [
-					"Daten: das Dokument, das die für die Einrichtung verantwortliche Person oder ihre Vollmacht nennt, das Ergebnis der Prüfung, die Teammitglieder und, für jede eingeladene Gesundheitsfachkraft, ihre Antwort und deren Datum.",
-					"Zweck: einem Gesundheitszentrum oder einer Maison de santé ermöglichen, ihre Seite zu pflegen und dort ihre Fachkräfte vorzustellen. Rechtsgrundlagen: die Erfüllung der Nutzungsbedingungen (Artikel 6 Abs. 1 lit. b) und, für die vorgestellte Gesundheitsfachkraft, ihre Einwilligung (Artikel 6 Abs. 1 lit. a), die sie jederzeit in ihrem Bereich widerruft. Die Öffentlichkeit sieht nur die Fachkräfte, die zugestimmt haben; die Einrichtung hat keinen Zugriff auf deren Seite, Terminkalender oder Zahlen.",
-					"Speicherdauer: Das Dokument wird 30 Tage nach der Entscheidung gelöscht; eine unbeantwortete, abgelehnte oder beendete Einladung nach 90 Tagen."
-				]
+				"data": "Daten: das Dokument, das die für die Einrichtung verantwortliche Person oder ihre Vollmacht nennt, das Ergebnis der Prüfung, die Teammitglieder und, für jede eingeladene Gesundheitsfachkraft, ihre Antwort und deren Datum.",
+				"purpose": "Zweck: einem Gesundheitszentrum oder einer Maison de santé ermöglichen, ihre Seite zu pflegen und dort ihre Fachkräfte vorzustellen. Rechtsgrundlagen: die Erfüllung der Nutzungsbedingungen (Artikel 6 Abs. 1 lit. b) und, für die vorgestellte Gesundheitsfachkraft, ihre Einwilligung (Artikel 6 Abs. 1 lit. a), die sie jederzeit in ihrem Bereich widerruft. Die Öffentlichkeit sieht nur die Fachkräfte, die zugestimmt haben; die Einrichtung hat keinen Zugriff auf deren Seite, Terminkalender oder Zahlen.",
+				"purposeWithAgendas": "Zweck: einem Gesundheitszentrum oder einer Maison de santé ermöglichen, ihre Seite zu pflegen und dort ihre Fachkräfte vorzustellen. Rechtsgrundlagen: die Erfüllung der Nutzungsbedingungen (Artikel 6 Abs. 1 lit. b) und, für die vorgestellte Gesundheitsfachkraft, ihre Einwilligung (Artikel 6 Abs. 1 lit. a), die sie jederzeit in ihrem Bereich widerruft. Die Öffentlichkeit sieht nur die Fachkräfte, die zugestimmt haben; die Einrichtung hat keinen Zugriff auf deren Seite, auf den Terminkalender ihrer Praxis oder auf ihre Zahlen.",
+				"retention": "Speicherdauer: Das Dokument wird 30 Tage nach der Entscheidung gelöscht; eine unbeantwortete, abgelehnte oder beendete Einladung nach 90 Tagen.",
+				"agendas": {
+					"body": [
+						"Von der Einrichtung geführter Terminkalender: Ist die Gesundheitsfachkraft einverstanden, führt das Team der Einrichtung den Terminkalender, den sie dort hat. Es liest die dort gebuchten Termine und antwortet den Patientinnen und Patienten. Für diese ist die Einrichtung anstelle der Gesundheitsfachkraft verantwortlich, die diesen Terminkalender ebenfalls liest. Jedes Lesen wird protokolliert.",
+						"Daten: wer angefragt hat, die Antwort, die Daten der Schritte, der nächste freie Termin, der öffentlich ist, und ob bereits gebuchte Termine übergehen. Diese gehen mit allem über, was dazugehört, neu verschlüsselt mit dem Schlüssel der Seite, die sie erhält. Rechtsgrundlagen: die Erfüllung der Nutzungsbedingungen (Artikel 6 Abs. 1 lit. b) und die Einwilligung der Gesundheitsfachkraft (Artikel 6 Abs. 1 lit. a).",
+						"Speicherdauer: Eine unbeantwortete oder abgelehnte Anfrage wird nach 90 Tagen gelöscht; eine Vereinbarung, sobald eine Seite sie beendet hat und die letzten erwarteten Patientinnen und Patienten gekommen sind. Beide Seiten können sie jederzeit beenden."
+					]
+				}
 			},
 			"sites": {
 				"heading": "Websites der Praxen",
@@ -21157,6 +21239,55 @@
 					"Daten: die Adresse der Website, ihr Aussehen, ihre Rubriken und ihr Begrüßungstext sowie Name, Adresse und, falls angegeben, die SIRET-Nummer, die für das Impressum dieser Website angegeben werden.",
 					"Zweck: eine Website aus der Seite der Gesundheitsfachkraft veröffentlichen. Rechtsgrundlage: die Erfüllung der Nutzungsbedingungen (Artikel 6 Abs. 1 lit. b). Die Website ist öffentlich, solange sie online ist; sie setzt keine Cookies und ruft keinen Dienst Dritter auf.",
 					"Speicherdauer: bis zur Löschung des Kontos, zur Schließung der Praxis oder zur Entfernung der Seite. Eine zurückgezogene Website bleibt ein Entwurf, den nur ihre Inhaberin oder ihr Inhaber sieht."
+				]
+			},
+			"billing": {
+				"heading": "Kostenpflichtige Dienste",
+				"body": [
+					"Daten, die wir aufbewahren: die Kennungen der Praxis und ihres Abonnements bei Stripe, der Tarif, seine Daten, die Ausgabenobergrenze und die Nutzung der Dienste als Anzahl und Uhrzeit. Wir halten dort nie fest, wer angerufen hat oder wem geschrieben wurde. Auf den Seiten von Stripe gibt die Käuferin oder der Käufer Name, E-Mail-Adresse, Rechnungsadresse und Karte ein; Stripe bewahrt auch die Rechnungen und Zahlungen auf. Wir speichern weder die Karte noch die Adresse noch die Rechnungen.",
+					"Zweck: die nach Nutzung bezahlten Dienste den Praxen berechnen, die sie abonnieren, und ihre Ausgabenobergrenze einhalten. Rechtsgrundlagen: die Erfüllung der Nutzungsbedingungen (Artikel 6 Abs. 1 lit. b) und, für Rechnungen und Buchhaltung, die gesetzlichen Pflichten des Herausgebers (Artikel 6 Abs. 1 lit. c).",
+					"Speicherdauer: Die Meldungen von Stripe an uns werden nach 30 Tagen gelöscht, die Nutzung nach 13 Monaten. Kennungen, Tarif und Ausgabenobergrenze werden gelöscht, sobald die Praxis geschlossen oder übergeben ist und Stripe das Ende des Abonnements bestätigt hat. Stripe bewahrt die Rechnungen 10 Jahre auf, wie es die Buchführungsregeln verlangen. Die Inhaberin oder der Inhaber findet sie auf der Seite von Stripe und kann dort auch die eigenen Angaben berichtigen."
+				]
+			},
+			"territories": {
+				"heading": "Seiten der Gebiete",
+				"body": [
+					"Ein Département, ein Gemeindeverband oder ein örtlicher Zusammenschluss von Gesundheitsfachkräften (CPTS) kann sein Gebiet auf einer Seite vorstellen. Daten: die Konten der Personen, die diese Seite schreiben, ihr Text und der angegebene Kontakt: ein Name oder eine Funktion, eine E-Mail-Adresse, eine Telefonnummer.",
+					"Wer sie sieht: die Öffentlichkeit, beim Text und beim Kontakt, sobald eine Administratorin oder ein Administrator sie freigegeben hat. Die Seite zählt auch die Gesundheitsfachkräfte, die Anzeigen und die Vertretungen des Gebiets, und die Personen, die sie schreiben, lesen die Zahl der beanspruchten Seiten. Es sind Zahlen ohne Namen. Bei Vertretungen, beanspruchten Seiten und Gesundheitsfachkräften, die neue Patientinnen und Patienten aufnehmen, wird eine Zahl unter 5 nicht genau angegeben.",
+					"Zweck: die von der öffentlichen Stelle beauftragte Seite veröffentlichen. Rechtsgrundlage: das berechtigte Interesse des Herausgebers (Artikel 6 Abs. 1 lit. f). Die als Kontakt genannte Person kann ihre Angaben berichtigen oder entfernen lassen; dazu schreibt sie an die unter „Ihre Rechte“ genannte Adresse.",
+					"Speicherdauer: Der Zugang einer Person, die die Seite schreibt, gilt bis zu seinem Entzug oder bis zur Löschung ihres Kontos; Text und Kontakt werden so lange aufbewahrt wie die Seite."
+				]
+			},
+			"openData": {
+				"heading": "Offene Dateien der Einrichtungen",
+				"body": [
+					"Jeden Monat werden die Einrichtungen des Verzeichnisses in Dateien veröffentlicht, die alle herunterladen und unter der Licence Ouverte 2.0 weiterverwenden können. Daten: die FINESS-Nummer, Name, Art, Adresse und Koordinaten der Einrichtung, die Angebote eines Gesundheitszentrums und die Adresse ihrer Seite. Die Dateien enthalten keine Gesundheitsfachkraft, keine Telefonnummer und keine E-Mail-Adresse, der Name einer Einrichtung kann aber der einer Person sein.",
+					"Zweck: öffentliche Daten zur Weiterverwendung bereitstellen. Rechtsgrundlage: das berechtigte Interesse des Herausgebers (Artikel 6 Abs. 1 lit. f).",
+					"Widerspruchsrecht: Diese Person kann ohne Begründung widersprechen, wie bei der Seite (siehe „Widerspruch gegen eine Verzeichnisseite“). Die Dateien werden zurückgezogen, sobald die Seite ausgeblendet ist, und dann ohne die Einrichtung neu erstellt. Eine bereits heruntergeladene Kopie können wir nicht zurückholen: Jede Ausgabe bittet darum, die früheren zu löschen.",
+					"Speicherdauer: Nur die letzte Ausgabe wird aufbewahrt."
+				]
+			},
+			"api": {
+				"heading": "Verzeichnisdaten in Fachsoftware",
+				"given": {
+					"body": [
+						"Organisationen, denen wir einen Schlüssel geben, lesen das Verzeichnis in ihrer eigenen Software. Daten: was die öffentlichen Register über eine Gesundheitsfachkraft (Name, RPPS-Nummer, Beruf, Fachgebiet, Conventionnement, Praxisorte und deren Telefonnummern) oder eine Einrichtung veröffentlichen. Was eine Gesundheitsfachkraft auf ihrer Seite ergänzt, Patientinnen und Patienten, Termine und Konten gehören nie dazu.",
+						"Zweck: Fachsoftware ermöglichen, eine Gesundheitsfachkraft oder eine Einrichtung zu finden. Rechtsgrundlage: das berechtigte Interesse des Herausgebers (Artikel 6 Abs. 1 lit. f). Eine auf Wunsch der Person ausgeblendete oder entfernte Seite wird ab diesem Moment nicht mehr übermittelt.",
+						"Für jeden Schlüssel bewahren wir den Namen der Organisation und eine Zahl der Anfragen pro Tag auf, nicht, was abgefragt wurde."
+					]
+				},
+				"requests": {
+					"body": [
+						"Anfragen nach einem Zugang: die Organisation, die Funktion der schreibenden Person, ihr Bedarf, die erwartete Menge, ihre berufliche E-Mail-Adresse und ihre Sprache, verschlüsselt. Nur die Administratoren lesen sie, um zu antworten. Rechtsgrundlage: Schritte auf Anfrage der Person vor einem Vertrag (Artikel 6 Abs. 1 lit. b). Eine Anfrage wird 12 Monate nach ihrem Versand gelöscht."
+					]
+				}
+			},
+			"optout": {
+				"heading": "Widerspruch gegen Werbung",
+				"body": [
+					"Jede Person kann widersprechen, wegen unserer Dienste kontaktiert zu werden, mit oder ohne Konto. Daten: eine E-Mail-Adresse oder Telefonnummer, von der wir nur einen codierten Fingerabdruck aufbewahren, der sich nicht zurücklesen lässt, oder die Registernummer einer Seite; der Tag und ob der Widerspruch von der Person kam oder von der Administration eingetragen wurde.",
+					"Zweck: Personen, die widersprechen, vor jeder Kontaktaufnahme aus jeder Liste nehmen. Rechtsgrundlage: die gesetzliche Pflicht, dieses Recht zu achten (Artikel 6 Abs. 1 lit. c und Artikel 21). Nur die Administratoren nutzen diese Liste.",
+					"Speicherdauer: unbegrenzt, damit der Widerspruch beachtet bleibt."
 				]
 			},
 			"figures": {
@@ -21191,6 +21322,47 @@
 					"body": [
 						"Der Anbieter des Kalenders, den eine Gesundheitsfachkraft verknüpft, erhält unsere Leseanfragen und, wenn die Gesundheitsfachkraft es wünscht, die Zeiten ihrer Termine. Diesen Anbieter wählt die Gesundheitsfachkraft."
 					]
+				},
+				"agendas": {
+					"body": [
+						"Bei einem von einer Einrichtung geführten Terminkalender kommt deren Team hinzu."
+					]
+				},
+				"google": {
+					"body": ["Bei einem verknüpften Google-Konto ist dieser Anbieter Google."]
+				},
+				"microsoft": {
+					"body": ["Bei einem verknüpften Microsoft-Konto ist dieser Anbieter Microsoft."]
+				},
+				"letters": {
+					"body": [
+						"Bei einer Beanspruchung per Brief kommt die Post hinzu, die Name und Adresse auf dem Umschlag liest."
+					]
+				},
+				"sms": {
+					"body": [
+						"Bei Erinnerungen per SMS kommen der Dienstleister, der sie verschickt, und die Mobilfunkbetreiber hinzu, die sie übertragen: Sie erhalten Nummer und Text im Klartext."
+					]
+				},
+				"voice": {
+					"body": [
+						"Beim Telefonassistenten kommt der Anbieter des Sprachmodells hinzu, das einen Teil der Antworten formuliert: Er erhält das im Anruf Gesagte."
+					]
+				},
+				"billing": {
+					"body": [
+						"Bei kostenpflichtigen Diensten kommen der Zahlungsdienstleister Stripe und die Banken hinzu, mit denen er arbeitet."
+					]
+				},
+				"openData": {
+					"body": [
+						"Bei den offenen Dateien kommen alle hinzu, die sie herunterladen, für jede Nutzung, die die Lizenz erlaubt."
+					]
+				},
+				"api": {
+					"body": [
+						"Bei den Verzeichnisdaten in Fachsoftware kommen die Organisationen hinzu, die einen Schlüssel haben."
+					]
 				}
 			},
 			"transfers": {
@@ -21198,16 +21370,48 @@
 				"hostingHds": "Die Daten werden im Europäischen Wirtschaftsraum gehostet, die Gesundheitsdaten in Frankreich. Nur die unten beschriebenen Übermittlungen verlassen ihn, auf Wunsch der Gesundheitsfachkraft.",
 				"push": "Benachrichtigungen auf einem Gerät: Google, Mozilla, Apple und Microsoft sind US-amerikanische Unternehmen, die die Zustelladresse des Geräts sowie Uhrzeit und Größe der Nachricht außerhalb der Europäischen Union verarbeiten können. Der Inhalt ist verschlüsselt, sie können ihn nicht lesen. Wer diese Benachrichtigungen nicht einschaltet, ist nicht betroffen.",
 				"calendar": "Verknüpfter persönlicher Kalender: Hat die Gesundheitsfachkraft einen Anbieter außerhalb der Europäischen Union gewählt, werden die Zeiten, die wir auf ihren Wunsch dort eintragen, an ihn gesendet, ohne den Namen der Patientin oder des Patienten.",
+				"google": "Verknüpftes Google-Konto: Google ist ein US-amerikanisches Unternehmen, das unsere Leseanfragen und die Zeiten der Termine, die wir dort eintragen, außerhalb der Europäischen Union verarbeiten kann, ohne den Namen der Patientin oder des Patienten.",
+				"microsoft": "Verknüpftes Microsoft-Konto: Microsoft ist ein US-amerikanisches Unternehmen, das unsere Leseanfragen und die Zeiten der Termine, die wir dort eintragen, außerhalb der Europäischen Union verarbeiten kann, ohne den Namen der Patientin oder des Patienten.",
+				"voice": "Telefonassistent: Das im Anruf Gesagte, das die Gesundheit betreffen kann, wird an den Anbieter des Sprachmodells gesendet, der es außerhalb der Europäischen Union verarbeiten kann. Anrufe bei einer Praxis, die den Assistenten nicht eingeschaltet hat, sind nicht betroffen.",
+				"billing": "Kostenpflichtige Dienste: Stripe gehört zu einer US-amerikanischen Gruppe, die die auf ihren Seiten eingegebenen Angaben und die berechneten Mengen außerhalb der Europäischen Union verarbeiten kann. Eine Praxis ohne Abonnement ist nicht betroffen.",
 				"changes": "Jeder Wechsel eines Auftragsverarbeiters wird hier angekündigt, bevor er wirksam wird."
 			}
 		},
 		"terms": {
 			"account": {
 				"heading": "Konto der Gesundheitsfachkraft: kostenlos, und wie es geschlossen wird",
+				"free": [
+					"Alles, was Apercura Gesundheitsfachkräften anbietet, ist kostenlos: kein Abonnement, keine Provision, und niemand kann für einen besseren Platz bezahlen."
+				],
+				"paid": [
+					"Alles, was Apercura Gesundheitsfachkräften anbietet, ist kostenlos, mit Ausnahme von zwei Optionen, die nach Nutzung bezahlt werden, wenn die Website sie anbietet: der Telefonassistent, pro Minute, und Erinnerungen per SMS, pro SMS-Teil (eine lange Nachricht zählt als mehrere). Es gibt keine Provision, und niemand kann für einen besseren Platz bezahlen.",
+					"Die Preise und gegebenenfalls der feste Anteil des Abonnements werden vor dem Abschluss angezeigt. Die Inhaberin oder der Inhaber schließt das Abonnement auf der Seite von Stripe ab und bezahlt dort. Es gibt keine Mindestlaufzeit über den laufenden Abrechnungszeitraum hinaus: Das Abonnement verlängert sich, bis die Inhaberin oder der Inhaber es auf der Seite von Stripe beendet. Schließt die Praxis oder wird sie übergeben, endet es sofort, mit einer letzten Rechnung für die Nutzung; der bereits bezahlte feste Anteil wird nicht erstattet.",
+					"Die Inhaberin oder der Inhaber kann für jeden Abrechnungszeitraum eine Ausgabenobergrenze festlegen, ohne den festen Anteil. Ist sie erreicht, pausiert der Dienst bis zum nächsten Zeitraum oder bis zu einer höheren Obergrenze, und die Inhaberin oder der Inhaber erfährt es per E-Mail; was im Abonnement enthalten ist, läuft weiter. Ohne Obergrenze sind die Kosten der Nutzung durch nichts beschränkt."
+				],
 				"body": [
-					"Alles, was Apercura Gesundheitsfachkräften anbietet, ist kostenlos: kein Abonnement, keine Provision, und niemand kann für einen besseren Platz bezahlen.",
 					"Die Inhaberin oder der Inhaber schließt das Konto selbst, im eigenen Bereich. Die Seite zeigt dann wieder nur die Angaben des Registers. Bevorstehende Termine werden abgesagt und die Patientinnen und Patienten benachrichtigt, außer wenn die Praxis einem anderen Teammitglied übergeben wird. Der Export der eigenen Daten ist vorher herunterzuladen.",
 					"Der Herausgeber sperrt ein Konto, wenn nach einer Anfechtung eine Administratorin oder ein Administrator feststellt, dass die beanspruchte Seite einer anderen Gesundheitsfachkraft gehört."
+				]
+			},
+			"voice": {
+				"heading": "Telefonassistent",
+				"body": [
+					"Die Praxis entscheidet, ob sie den Assistenten einschaltet und was er tun darf. Sie bleibt dafür verantwortlich, wie ihre Anrufe beantwortet werden, prüft die Angaben, die der Assistent ihrer Seite entnimmt, und liest die Nachrichten und Anfragen, die er weitergibt.",
+					"Der Assistent arbeitet automatisch und kann sich irren. Er gibt keinen medizinischen Rat und ist kein Notdienst: Bei Anzeichen eines Notfalls sagt er, dass die 15 oder 112 anzurufen ist, erkennt aber möglicherweise nicht jeden Notfall."
+				]
+			},
+			"sms": {
+				"heading": "Erinnerungen per SMS",
+				"body": [
+					"Die Praxis entscheidet, ob sie Erinnerungen anbietet, und nur wer eine möchte, erhält sie. Die Zahl der Nachrichten pro Monat ist begrenzt: Darüber hinaus wird bis zum nächsten Monat keine mehr verschickt.",
+					"Eine Nachricht kann verspätet oder gar nicht ankommen. Der Termin gilt trotzdem, und an den E-Mails dazu ändert sich nichts."
+				]
+			},
+			"video": {
+				"heading": "Videosprechstunden",
+				"body": [
+					"Eine Videosprechstunde findet unter der Verantwortung der Gesundheitsfachkraft statt. Sie beurteilt, ob sie zur Situation der Patientin oder des Patienten passt, und hält die Regeln ihres Berufs zur Behandlung aus der Ferne ein, auch bei Honoraren und Verordnungen.",
+					"Apercura stellt nur den Anruf bereit: Zahlung und Verordnung laufen nicht darüber, und nichts wird aufgezeichnet. Für Notfälle ist er nicht geeignet: Rufen Sie die 15 oder 112 an."
 				]
 			},
 			"locum": {

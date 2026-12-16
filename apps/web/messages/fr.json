@@ -21049,6 +21049,67 @@
 					"Liste d’attente, quand un cabinet la propose : une personne sans compte donne son adresse e-mail, le motif, la dernière date utile et les jours qui lui conviennent, pour être prévenue quand un horaire se libère plus tôt. L’adresse est chiffrée comme celle d’un rendez-vous ; le cabinet voit seulement combien de personnes attendent. Tout est effacé dans les 24 heures dès que la personne prend rendez-vous, quitte la liste, a reçu cinq messages ou que sa date est passée ; il ne reste qu’un nombre."
 				]
 			},
+			"patientMessages": {
+				"heading": "Messages entre un cabinet et un patient",
+				"body": [
+					"Données : le texte des messages au sujet d’un rendez-vous, qui peut porter sur la santé, leur auteur, leur date et ce que chacun a lu. Le patient écrit depuis le lien de son rendez-vous, sans compte. Aucun message n’est trié, interprété ou traité par une réponse automatique.",
+					"Qui les voit : le patient, et les personnes qui voient le rendez-vous dans l’agenda du cabinet, y compris un remplaçant pour les jours auxquels il a accès. Les messages sont chiffrés avec la clé du cabinet et chaque lecture est enregistrée. L’e-mail qui annonce un message n’en contient pas le texte.",
+					"Finalité : permettre à un cabinet et à son patient de s’écrire au sujet d’un rendez-vous. Le professionnel est responsable de traitement ; base légale : les soins demandés par le patient (articles 6.1.b et 9.2.h).",
+					"Durées : les messages sont effacés avec les données du patient pour ce rendez-vous, 90 jours après sa date par défaut (de 30 à 365 jours selon le réglage du professionnel), ou à la fermeture du cabinet."
+				]
+			},
+			"sms": {
+				"heading": "Rappels par SMS",
+				"body": [
+					"Données : le numéro de mobile, la date et l’heure du rendez-vous, le nom du cabinet et le lien du rendez-vous ; l’accord du patient, sa date et celle de son retrait ; pour chaque message, sa taille, son envoi et sa remise. Le message ne donne ni le motif, ni la spécialité, ni le nom du patient. Le cabinet voit seulement combien de messages sont partis.",
+					"Finalité : rappeler un rendez-vous au patient par un seul message, quand le cabinet le propose. Le professionnel est responsable de traitement. Base légale : le consentement du patient (articles 6.1.a et 9.2.a), donné en cochant une case qui n’est jamais cochée d’avance.",
+					"Pour refuser, il suffit de ne pas cocher la case. Pour changer d’avis, utilisez le lien du rendez-vous, tant que le message n’est pas parti. Les e-mails du rendez-vous ne changent pas.",
+					"Durées : l’accord est effacé avec les données du patient pour ce rendez-vous. La trace d’un message, sans le numéro ni le texte, est effacée une fois le rendez-vous passé et 62 jours après la préparation du message. Les deux sont effacés à la fermeture du cabinet."
+				]
+			},
+			"voice": {
+				"heading": "Assistant téléphonique",
+				"body": [
+					"Un cabinet peut faire répondre à ses appels par un assistant automatique. Celui-ci le dit à l’appelant dès ses premiers mots, et précise alors si l’échange est transcrit et gardé.",
+					"Données : le numéro de l’appel, ce qui est dit, qui peut porter sur la santé, et la date, la durée et l’issue de l’appel ; pour un rendez-vous ou un message, le nom, le numéro à rappeler, le message et, pour une visite à domicile, l’adresse. Pour le cabinet : ses réglages, et ce que ses membres écrivent quand ils essaient l’assistant.",
+					"Qui les reçoit : l’équipe du cabinet, mais pas un remplaçant. Un modèle de langage, c’est-à-dire une intelligence artificielle, rédige une partie des réponses : son fournisseur reçoit ce qui est dit pendant l’appel et les informations publiques du cabinet. Le numéro de l’appel ne lui est pas transmis.",
+					"Finalité : répondre aux appels du cabinet, prendre et annuler des rendez-vous et transmettre des messages. Le professionnel est responsable de traitement, et c’est à lui que l’appelant s’adresse pour ses données ; base légale : la demande de l’appelant et les soins (articles 6.1.b et 9.2.h).",
+					"Durées : le numéro et l’échange sont effacés à la fin de l’appel, ou environ une heure après son début si la ligne a été coupée. La transcription n’est gardée que si le cabinet le choisit, de 1 à 30 jours. Un message est effacé 30 jours après avoir été traité, et au bout de 90 jours dans tous les cas ; la date, la durée et l’issue d’un appel, au bout de 180 jours. Un rendez-vous pris par téléphone est effacé comme les autres. Tout est effacé à la fermeture du cabinet."
+				]
+			},
+			"video": {
+				"heading": "Consultations vidéo",
+				"body": [
+					"Données : le son, l’image et l’écran que le professionnel partage, qui passent par un serveur géré par l’éditeur et ne sont pas enregistrés ; les adresses IP que voit ce serveur ; le fait que le rendez-vous se tient en vidéo, l’heure de début et de fin de l’appel, et la présence de chacun.",
+					"Qui peut entrer : le patient, depuis le lien de son rendez-vous, et les professionnels du cabinet ou un remplaçant pour les jours auxquels il a accès. Un assistant voit seulement que le patient attend. C’est le professionnel qui fait entrer le patient. L’appel est chiffré entre chaque navigateur et le serveur, mais pas de bout en bout.",
+					"Finalité : tenir en vidéo une consultation réservée par le patient. Le professionnel est responsable de traitement ; base légale : les soins demandés par le patient (articles 6.1.b et 9.2.h). Le patient peut laisser sa caméra éteinte, quitter l’appel à tout moment ou demander un rendez-vous au cabinet.",
+					"Durées : ni le son ni l’image ne sont gardés. Ce qui ne sert qu’à l’appel est effacé quand il se termine, ou environ deux heures après la fin prévue. Le reste est effacé avec les données du patient pour ce rendez-vous, et le journal des entrées au bout d’un an."
+				]
+			},
+			"rounds": {
+				"heading": "Tournées à domicile",
+				"body": [
+					"Données : pour chaque visite à domicile, la commune du patient sous une forme codée, et si l’heure de la visite peut changer. La tournée d’une journée est lue dans les rendez-vous, avec le nom, l’adresse et le téléphone de chaque patient ; elle n’est pas enregistrée.",
+					"Finalité : garder assez de temps de trajet entre deux visites et préparer la tournée d’une journée. Rien ne bouge tant que le cabinet ne l’a pas confirmé. Le professionnel est responsable de traitement ; bases légales : la visite demandée par le patient (article 6.1.b) ou l’organisation du cabinet (article 6.1.f), et les soins (article 9.2.h).",
+					"Qui la voit : les membres du cabinet qui ont accès à l’agenda ; chaque lecture est enregistrée. Les trajets sont calculés entre les centres des communes, et aucune adresse de patient n’est transmise pour cela. Si le professionnel ouvre une adresse dans l’application de cartes de son appareil, cette application reçoit la rue et la commune, pas le nom.",
+					"Durées : ces données sont effacées avec les données du patient pour ce rendez-vous. Le cabinet conserve et détruit lui-même les tournées qu’il imprime."
+				]
+			},
+			"alerts": {
+				"heading": "Alertes sur les nouveaux patients",
+				"body": [
+					"Données : une adresse e-mail, chiffrée, le type de professionnel et la ville recherchés, la distance, la langue, les dates de la demande, de sa confirmation et du dernier message, et les pages déjà annoncées. Aucun compte n’est créé et aucun nom n’est demandé.",
+					"Finalité : prévenir une personne par e-mail quand un professionnel proche d’une ville indique qu’il accepte de nouveaux patients. L’éditeur est responsable de traitement. Base légale : le consentement de la personne (article 6.1.a et, comme le type de professionnel recherché peut dire quelque chose de sa santé, article 9.2.a). Elle le donne en confirmant sa demande depuis l’e-mail reçu, et le retire depuis le lien de chaque message.",
+					"Aucun professionnel ne voit l’adresse. Quand au moins 5 personnes ont fait une demande à proximité, les professionnels lisent leur nombre, arrondi vers le bas.",
+					"Durées : une adresse non confirmée est effacée au bout de 24 heures. Une alerte est effacée dès que la personne l’arrête, et au plus tard 180 jours après sa dernière confirmation ; l’adresse l’est avec la dernière alerte. Les pages annoncées sont effacées au bout de 60 jours."
+				]
+			},
+			"letters": {
+				"body": [
+					"Revendication par courrier : un code est envoyé par la poste à l’adresse que le registre indique pour la page, afin de vérifier que la personne reçoit le courrier du cabinet. Données : le nom et l’adresse du destinataire, le nom de la personne qui revendique la page, imprimé sur la lettre, le code, chiffré, le nombre de codes erronés et les dates. Un administrateur imprime et poste la lettre. Qui l’ouvre y lit le nom de la personne qui revendique la page.",
+					"Le code fonctionne pendant 30 jours après l’envoi de la lettre, et il est effacé dès qu’il a servi ou ne fonctionne plus. Le reste est effacé 12 mois plus tard, car le nombre de lettres par an est limité, ou avec la revendication ou le compte s’ils disparaissent avant."
+				]
+			},
 			"notifications": {
 				"heading": "Notifications des professionnels",
 				"body": [
@@ -21068,7 +21129,17 @@
 					"Un professionnel peut relier à Apercura l’agenda qu’il utilise déjà. Données : l’adresse de cet agenda et, si besoin, le serveur, l’identifiant et le mot de passe, chiffrés et jamais réaffichés ; pour les moments occupés, le début et la fin seulement, jamais le titre, le lieu ni les participants.",
 					"Finalité : ne pas proposer en ligne un horaire déjà pris et, si le professionnel le demande, écrire ses rendez-vous confirmés dans son agenda. Ce qui y est écrit est l’horaire et le mot « Rendez-vous », avec le motif seulement si le professionnel le choisit, jamais le nom du patient. Base légale pour le professionnel : l’exécution des conditions d’utilisation (article 6.1.b). Pour les rendez-vous des patients, le professionnel est responsable de traitement.",
 					"Durées : un moment occupé est effacé une fois passé. Quand le professionnel retire le lien, l’adresse, les identifiants et tous les moments occupés sont effacés."
-				]
+				],
+				"google": {
+					"body": [
+						"Compte Google : au lieu de donner une adresse, le professionnel peut autoriser l’accès à ses agendas sur la page de Google. Nous ne demandons que les horaires des événements et s’ils bloquent ces horaires, ainsi que les noms des agendas, affichés pendant que le professionnel choisit et jamais enregistrés. Nous écrivons dans un agenda que nous créons, et dans aucun autre. Quand le lien est retiré, l’accès est rendu à Google ; si Google ne répond pas, nous l’oublions au bout de cinq heures environ."
+					]
+				},
+				"microsoft": {
+					"body": [
+						"Compte Microsoft : au lieu de donner une adresse, le professionnel peut autoriser l’accès à ses agendas sur la page de Microsoft. Microsoft nous envoie les événements avec leur titre, leur lieu et leurs participants : nous n’en gardons que les horaires. Pour écrire les rendez-vous, l’accès que propose Microsoft porte sur tous les agendas du compte, mais nous n’écrivons que dans celui que nous créons. Quand le lien est retiré, nous effaçons l’accès ; l’autorisation elle-même se retire dans le compte Microsoft, comme l’expliquent les réglages."
+					]
+				}
 			},
 			"locum": {
 				"heading": "Remplacements entre professionnels",
@@ -21093,6 +21164,11 @@
 					"heading": "Relevés et notes d’honoraires",
 					"body": [
 						"Données : les totaux d’honoraires et d’indemnités par jour, jamais par patient, la part de chacun, une note comptable ou la raison d’un désaccord et, pour une note d’honoraires, le nom, l’adresse et le numéro SIREN. Seules les deux parties y ont accès. Un relevé accepté ne peut plus être modifié."
+					]
+				},
+				"corrections": {
+					"body": [
+						"Quand un remplacement est annulé après avoir commencé, la liste des jours travaillés que donne chaque partie s’ajoute à ces données. Quand un montant déjà facturé change, s’y ajoutent des avoirs, avec les mêmes informations qu’une note d’honoraires. Tout est effacé avec le remplacement."
 					]
 				},
 				"handover": {
@@ -21143,11 +21219,17 @@
 			},
 			"structures": {
 				"heading": "Pages gérées par un établissement",
-				"body": [
-					"Données : le document qui nomme la personne responsable de l’établissement ou son mandat, le résultat de la vérification, les membres de l’équipe et, pour chaque professionnel invité, sa réponse et sa date.",
-					"Finalité : permettre à un centre ou à une maison de santé de tenir sa page et d’y présenter ses professionnels. Bases légales : l’exécution des conditions d’utilisation (article 6.1.b) et, pour le professionnel présenté, son accord (article 6.1.a), qu’il retire à tout moment depuis son espace. Le public ne voit que les professionnels qui ont accepté ; l’établissement n’a accès ni à leur page, ni à leur agenda, ni à leurs chiffres.",
-					"Durées : le document est effacé 30 jours après la décision ; une invitation sans réponse, refusée ou quittée, au bout de 90 jours."
-				]
+				"data": "Données : le document qui nomme la personne responsable de l’établissement ou son mandat, le résultat de la vérification, les membres de l’équipe et, pour chaque professionnel invité, sa réponse et sa date.",
+				"purpose": "Finalité : permettre à un centre ou à une maison de santé de tenir sa page et d’y présenter ses professionnels. Bases légales : l’exécution des conditions d’utilisation (article 6.1.b) et, pour le professionnel présenté, son accord (article 6.1.a), qu’il retire à tout moment depuis son espace. Le public ne voit que les professionnels qui ont accepté ; l’établissement n’a accès ni à leur page, ni à leur agenda, ni à leurs chiffres.",
+				"purposeWithAgendas": "Finalité : permettre à un centre ou à une maison de santé de tenir sa page et d’y présenter ses professionnels. Bases légales : l’exécution des conditions d’utilisation (article 6.1.b) et, pour le professionnel présenté, son accord (article 6.1.a), qu’il retire à tout moment depuis son espace. Le public ne voit que les professionnels qui ont accepté ; l’établissement n’a accès ni à leur page, ni à l’agenda de leur cabinet, ni à leurs chiffres.",
+				"retention": "Durées : le document est effacé 30 jours après la décision ; une invitation sans réponse, refusée ou quittée, au bout de 90 jours.",
+				"agendas": {
+					"body": [
+						"Agenda tenu par l’établissement : si le professionnel est d’accord, l’équipe de l’établissement tient l’agenda qu’il y a. Elle lit les rendez-vous qui y sont pris et répond aux patients. Pour ces patients, l’établissement est responsable de traitement à la place du professionnel, qui lit aussi cet agenda. Chaque lecture est enregistrée.",
+						"Données : l’auteur de la demande, la réponse, les dates, le prochain horaire libre, qui est public, et si les rendez-vous déjà pris changent de main. Ceux qui en changent sont transmis avec tout ce qui les accompagne, chiffrés de nouveau avec la clé de qui les reçoit. Bases légales : l’exécution des conditions d’utilisation (article 6.1.b) et l’accord du professionnel (article 6.1.a).",
+						"Durées : une demande sans réponse ou refusée est effacée au bout de 90 jours ; un accord, une fois que l’une des parties y a mis fin et que le dernier patient attendu est venu. Chacun peut y mettre fin à tout moment."
+					]
+				}
 			},
 			"sites": {
 				"heading": "Sites des cabinets",
@@ -21155,6 +21237,55 @@
 					"Données : l’adresse du site, son apparence, ses rubriques et son texte d’accueil, ainsi que le nom, l’adresse et, s’il est indiqué, le numéro SIRET que le titulaire donne pour les mentions légales de son site.",
 					"Finalité : publier un site à partir de la page du professionnel. Base légale : l’exécution des conditions d’utilisation (article 6.1.b). Le site est public tant qu’il est en ligne ; il ne dépose aucun cookie et n’appelle aucun service tiers.",
 					"Durée : jusqu’à la suppression du compte, la fermeture du cabinet ou le retrait de la page. Un site dépublié reste un brouillon que seul son titulaire voit."
+				]
+			},
+			"billing": {
+				"heading": "Services payants",
+				"body": [
+					"Données que nous gardons : les identifiants du cabinet et de son abonnement chez Stripe, la formule, ses dates, le plafond de dépense et l’utilisation des services, sous la forme d’un nombre et d’une heure. Nous n’y enregistrons jamais qui a appelé ni à qui il a été écrit. Sur les pages de Stripe, l’acheteur saisit son nom, son adresse e-mail, son adresse de facturation et sa carte ; Stripe garde aussi les factures et les paiements. Nous n’enregistrons ni la carte, ni l’adresse, ni les factures.",
+					"Finalité : facturer les services payés à l’usage aux cabinets qui s’y abonnent, et respecter leur plafond de dépense. Bases légales : l’exécution des conditions d’utilisation (article 6.1.b) et, pour les factures et la comptabilité, les obligations légales de l’éditeur (article 6.1.c).",
+					"Durées : les messages que Stripe nous envoie sont effacés au bout de 30 jours, l’utilisation au bout de 13 mois. Les identifiants, la formule et le plafond sont effacés une fois que le cabinet a fermé ou changé de titulaire et que Stripe a confirmé la fin de l’abonnement. Stripe garde les factures 10 ans, comme l’exigent les règles comptables. Le titulaire les retrouve sur la page de Stripe, où il peut aussi corriger ses coordonnées."
+				]
+			},
+			"territories": {
+				"heading": "Pages des territoires",
+				"body": [
+					"Un département, une intercommunalité ou une communauté professionnelle territoriale de santé (CPTS) peut présenter son territoire sur une page. Données : les comptes des personnes qui rédigent cette page, son texte, et le contact qu’elle donne : un nom ou une fonction, une adresse e-mail, un téléphone.",
+					"Qui les voit : le public, pour le texte et le contact, une fois approuvés par un administrateur. La page compte aussi les professionnels, les annonces et les remplacements du territoire, et les personnes qui la rédigent lisent le nombre de pages revendiquées. Ce sont des nombres, sans aucun nom. Pour les remplacements, les pages revendiquées et les professionnels qui acceptent de nouveaux patients, un nombre inférieur à 5 n’est pas donné exactement.",
+					"Finalité : publier la page commandée par l’organisme public. Base légale : l’intérêt légitime de l’éditeur (article 6.1.f). La personne citée comme contact peut faire corriger ou retirer ses coordonnées en écrivant à l’adresse indiquée sous « Vos droits ».",
+					"Durées : l’accès d’une personne qui rédige la page dure jusqu’à son retrait ou à la suppression de son compte ; le texte et le contact sont gardés aussi longtemps que la page."
+				]
+			},
+			"openData": {
+				"heading": "Fichiers ouverts des établissements",
+				"body": [
+					"Chaque mois, les établissements de l’annuaire sont publiés dans des fichiers que chacun peut télécharger et réutiliser sous la Licence Ouverte 2.0. Données : le numéro FINESS, le nom, le type, l’adresse et les coordonnées géographiques de l’établissement, les soins proposés par un centre de santé et l’adresse de sa page. Les fichiers ne contiennent aucun professionnel, aucun téléphone ni aucune adresse e-mail, mais le nom d’un établissement peut être celui d’une personne.",
+					"Finalité : rendre des données publiques à qui veut les réutiliser. Base légale : l’intérêt légitime de l’éditeur (article 6.1.f).",
+					"Droit d’opposition : cette personne peut s’opposer sans avoir à se justifier, comme pour la page (voir « S’opposer à une page de l’annuaire »). Les fichiers sont retirés dès que la page est masquée, puis établis de nouveau sans l’établissement. Nous ne pouvons pas reprendre une copie déjà téléchargée : chaque édition demande de supprimer les précédentes.",
+					"Durée : seule la dernière édition est gardée."
+				]
+			},
+			"api": {
+				"heading": "Données de l’annuaire dans les logiciels professionnels",
+				"given": {
+					"body": [
+						"Des organismes à qui nous donnons une clé lisent l’annuaire dans leur propre logiciel. Données : ce que les registres publics publient sur un professionnel (nom, numéro RPPS, profession, spécialité, conventionnement, lieux d’exercice et leurs téléphones) ou sur un établissement. Ce qu’un professionnel ajoute à sa page, les patients, les rendez-vous et les comptes n’en font jamais partie.",
+						"Finalité : permettre à un logiciel professionnel de trouver un professionnel ou un établissement. Base légale : l’intérêt légitime de l’éditeur (article 6.1.f). Une page masquée ou retirée à la demande de la personne n’est plus transmise dès ce moment.",
+						"Pour chaque clé, nous gardons le nom de l’organisme et un nombre de requêtes par jour, pas ce qui a été demandé."
+					]
+				},
+				"requests": {
+					"body": [
+						"Demandes d’accès : l’organisme, la fonction de la personne qui écrit, son besoin, le volume prévu, son adresse e-mail professionnelle et sa langue, chiffrés. Seuls les administrateurs les lisent, pour répondre. Base légale : les démarches faites à la demande de la personne avant un contrat (article 6.1.b). Une demande est effacée 12 mois après son envoi."
+					]
+				}
+			},
+			"optout": {
+				"heading": "Opposition au démarchage",
+				"body": [
+					"Chacun peut s’opposer à être contacté au sujet de nos services, avec ou sans compte. Données : une adresse e-mail ou un téléphone, dont nous ne gardons qu’une empreinte codée, impossible à relire, ou le numéro d’une page au registre ; le jour, et si l’opposition vient de la personne ou a été saisie par un administrateur.",
+					"Finalité : retirer de toute liste les personnes qui s’opposent, avant tout contact. Base légale : l’obligation légale de respecter ce droit (articles 6.1.c et 21). Seuls les administrateurs utilisent cette liste.",
+					"Durée : sans limite, pour que l’opposition reste respectée."
 				]
 			},
 			"figures": {
@@ -21187,6 +21318,45 @@
 					"body": [
 						"Le fournisseur de l’agenda qu’un professionnel relie reçoit nos demandes de lecture et, si le professionnel le demande, les horaires de ses rendez-vous. C’est le professionnel qui choisit ce fournisseur."
 					]
+				},
+				"agendas": {
+					"body": ["Pour un agenda tenu par un établissement s’ajoute son équipe."]
+				},
+				"google": {
+					"body": ["Pour un compte Google relié, ce fournisseur est Google."]
+				},
+				"microsoft": {
+					"body": ["Pour un compte Microsoft relié, ce fournisseur est Microsoft."]
+				},
+				"letters": {
+					"body": [
+						"Pour une revendication par courrier s’ajoute le service postal, qui lit le nom et l’adresse sur l’enveloppe."
+					]
+				},
+				"sms": {
+					"body": [
+						"Pour les rappels par SMS s’ajoutent le prestataire qui les envoie et les opérateurs mobiles qui les acheminent : ils reçoivent le numéro et le texte en clair."
+					]
+				},
+				"voice": {
+					"body": [
+						"Pour l’assistant téléphonique s’ajoute le fournisseur du modèle de langage qui rédige une partie des réponses : il reçoit ce qui est dit pendant l’appel."
+					]
+				},
+				"billing": {
+					"body": [
+						"Pour les services payants s’ajoutent Stripe, le prestataire de paiement, et les banques avec lesquelles il travaille."
+					]
+				},
+				"openData": {
+					"body": [
+						"Pour les fichiers ouverts s’ajoute toute personne qui les télécharge, pour tout usage que permet la licence."
+					]
+				},
+				"api": {
+					"body": [
+						"Pour les données de l’annuaire dans les logiciels professionnels s’ajoutent les organismes qui ont une clé."
+					]
 				}
 			},
 			"transfers": {
@@ -21194,16 +21364,48 @@
 				"hostingHds": "Les données sont hébergées dans l’Espace économique européen, et les données de santé en France. Seuls en sortent les échanges décrits ci-dessous, à la demande du professionnel.",
 				"push": "Notifications sur un appareil : Google, Mozilla, Apple et Microsoft sont des entreprises américaines, qui peuvent traiter hors de l’Union européenne l’adresse d’envoi de l’appareil, l’heure et la taille du message. Le contenu est chiffré et elles ne peuvent pas le lire. Qui n’active pas ces notifications n’est pas concerné.",
 				"calendar": "Agenda personnel relié : si le professionnel a choisi un fournisseur établi hors de l’Union européenne, les horaires qu’il demande d’y écrire y sont envoyés, sans le nom du patient.",
+				"google": "Compte Google relié : Google est une entreprise américaine, qui peut traiter hors de l’Union européenne nos demandes de lecture des agendas et les horaires des rendez-vous que nous y écrivons, sans le nom du patient.",
+				"microsoft": "Compte Microsoft relié : Microsoft est une entreprise américaine, qui peut traiter hors de l’Union européenne nos demandes de lecture des agendas et les horaires des rendez-vous que nous y écrivons, sans le nom du patient.",
+				"voice": "Assistant téléphonique : ce qui est dit pendant l’appel, qui peut porter sur la santé, est envoyé au fournisseur du modèle de langage, qui peut le traiter hors de l’Union européenne. Les appels à un cabinet qui n’a pas activé l’assistant ne sont pas concernés.",
+				"billing": "Services payants : Stripe appartient à un groupe américain, qui peut traiter hors de l’Union européenne ce que l’acheteur saisit sur ses pages et les quantités facturées. Un cabinet qui ne s’abonne pas n’est pas concerné.",
 				"changes": "Tout changement de sous-traitant sera annoncé ici avant de prendre effet."
 			}
 		},
 		"terms": {
 			"account": {
 				"heading": "Compte professionnel : gratuité et fermeture",
+				"free": [
+					"Tout ce qu’Apercura propose aux professionnels est gratuit : aucun abonnement, aucune commission, et personne ne peut payer pour être mieux placé."
+				],
+				"paid": [
+					"Tout ce qu’Apercura propose aux professionnels est gratuit, sauf deux options payées à l’usage, quand le site les propose : l’assistant téléphonique, à la minute, et les rappels par SMS, au segment (un message long en compte plusieurs). Il n’y a aucune commission, et personne ne peut payer pour être mieux placé.",
+					"Les prix, et la part fixe de l’abonnement s’il y en a une, sont affichés avant de s’abonner. Le titulaire s’abonne et paie sur la page de Stripe. Il n’y a aucun engagement au-delà de la période de facturation en cours : l’abonnement est renouvelé jusqu’à ce que le titulaire y mette fin, sur la page de Stripe. Si le cabinet ferme ou change de titulaire, il se termine aussitôt, avec une dernière facture pour ce qui a été utilisé ; la part fixe déjà payée n’est pas remboursée.",
+					"Le titulaire peut fixer un plafond de dépense pour chaque période de facturation, sans la part fixe. Une fois le plafond atteint, le service s’arrête jusqu’à la période suivante ou à un plafond plus élevé, et le titulaire est prévenu par e-mail ; ce que l’abonnement comprend continue. Sans plafond, rien ne limite le coût de l’utilisation."
+				],
 				"body": [
-					"Tout ce qu’Apercura propose aux professionnels est gratuit : aucun abonnement, aucune commission, et personne ne peut payer pour être mieux placé.",
 					"Le titulaire ferme son compte lui-même, depuis son espace. Sa page revient alors aux informations du registre. Les rendez-vous à venir sont annulés et les patients prévenus, sauf si le cabinet est confié à un autre membre de l’équipe. L’export de ses données est à télécharger avant.",
 					"L’éditeur bloque un compte quand, après une contestation, un administrateur établit que la page revendiquée est celle d’un autre professionnel."
+				]
+			},
+			"voice": {
+				"heading": "Assistant téléphonique",
+				"body": [
+					"Le cabinet décide d’activer l’assistant et de ce qu’il peut faire. Il reste responsable de la réponse donnée à ses appels, vérifie les informations que l’assistant prend sur sa page, et lit les messages et les demandes qu’il transmet.",
+					"L’assistant est automatique et peut se tromper. Il ne donne aucun avis médical et n’est pas un service d’urgence : au moindre signe d’urgence, il dit d’appeler le 15 ou le 112, mais il peut ne pas reconnaître toutes les urgences."
+				]
+			},
+			"sms": {
+				"heading": "Rappels par SMS",
+				"body": [
+					"Le cabinet décide de proposer les rappels, et seuls les patients qui en demandent un le reçoivent. Le nombre de messages par mois est limité : au-delà, plus aucun ne part jusqu’au mois suivant.",
+					"Un message peut arriver en retard ou ne pas arriver. Le rendez-vous est maintenu malgré tout, et les e-mails qui le concernent ne changent pas."
+				]
+			},
+			"video": {
+				"heading": "Consultations vidéo",
+				"body": [
+					"Une consultation vidéo se tient sous la responsabilité du professionnel. Il juge si elle convient à la situation du patient et applique les règles de sa profession sur les soins à distance, y compris pour les honoraires et les ordonnances.",
+					"Apercura ne fournit que l’appel : il ne gère ni le paiement ni l’ordonnance, et n’enregistre rien. Il ne convient pas aux urgences : appelez le 15 ou le 112."
 				]
 			},
 			"locum": {

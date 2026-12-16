@@ -21049,6 +21049,67 @@
 					"Lista d’attesa, quando uno studio la propone: una persona senza account indica il proprio indirizzo e-mail, il motivo, l’ultima data utile e i giorni che le vanno bene, per ricevere un avviso quando si libera prima un orario. L’indirizzo è cifrato come quello di un appuntamento; lo studio vede solo quante persone attendono. Tutto viene cancellato entro 24 ore quando la persona prenota, esce dalla lista, ha ricevuto cinque messaggi o la sua data è passata; resta solo un numero."
 				]
 			},
+			"patientMessages": {
+				"heading": "Messaggi tra uno studio e un paziente",
+				"body": [
+					"Dati: il testo dei messaggi su un appuntamento, che può riguardare la salute, chi li ha scritti, la loro data e fin dove ciascuno ha letto. Il paziente scrive dal link del suo appuntamento, senza account. Nulla viene smistato, interpretato o riceve una risposta in modo automatico.",
+					"Chi li vede: il paziente e le persone che vedono l’appuntamento nell’agenda dello studio, compreso un sostituto per i giorni a cui ha accesso. I messaggi sono cifrati con la chiave dello studio e ogni lettura è registrata. L’e-mail che annuncia un messaggio non ne contiene il testo.",
+					"Finalità: permettere a uno studio e al suo paziente di scriversi su un appuntamento. Il professionista è titolare del trattamento; base giuridica: le cure chieste dal paziente (articoli 6.1.b e 9.2.h).",
+					"Durate: i messaggi sono cancellati con i dati del paziente per quell’appuntamento, 90 giorni dopo la sua data in modo predefinito (da 30 a 365 giorni, secondo la scelta del professionista), o alla chiusura dello studio."
+				]
+			},
+			"sms": {
+				"heading": "Promemoria per SMS",
+				"body": [
+					"Dati: il numero di cellulare, la data e l’ora dell’appuntamento, il nome dello studio e il link dell’appuntamento; il consenso del paziente, la sua data e quella della revoca; per ogni messaggio, la dimensione, l’invio e la consegna. Il messaggio non indica né il motivo, né la specialità, né il nome del paziente. Lo studio vede solo quanti messaggi sono partiti.",
+					"Finalità: ricordare al paziente un appuntamento con un solo messaggio, quando lo studio lo propone. Il professionista è titolare del trattamento. Base giuridica: il consenso del paziente (articoli 6.1.a e 9.2.a), dato spuntando una casella che non è mai spuntata in anticipo.",
+					"Per rifiutare, basta non spuntare la casella. Per cambiare idea, usi il link dell’appuntamento, finché il messaggio non è partito. Le e-mail sull’appuntamento non cambiano.",
+					"Durate: il consenso è cancellato con i dati del paziente per quell’appuntamento. La traccia di un messaggio, senza il numero né il testo, è cancellata una volta passato l’appuntamento e 62 giorni dopo la preparazione del messaggio. Entrambi sono cancellati alla chiusura dello studio."
+				]
+			},
+			"voice": {
+				"heading": "Assistente telefonico",
+				"body": [
+					"Uno studio può far rispondere alle sue chiamate un assistente automatico. L’assistente lo dice fin dalle prime parole, e precisa allora se ciò che viene detto è trascritto e conservato.",
+					"Dati: il numero della chiamata, ciò che viene detto, che può riguardare la salute, e la data, la durata e l’esito della chiamata; per un appuntamento o un messaggio, il nome, il numero da richiamare, il messaggio e, per una visita a domicilio, l’indirizzo. Per lo studio: le sue impostazioni, e ciò che i suoi membri scrivono quando provano l’assistente.",
+					"Chi li riceve: il team dello studio, ma non un sostituto. Un modello linguistico, cioè un’intelligenza artificiale, scrive una parte delle risposte: il suo fornitore riceve ciò che viene detto nella chiamata e le informazioni pubbliche dello studio. Il numero della chiamata non gli viene trasmesso.",
+					"Finalità: rispondere alle chiamate dello studio, prenotare e annullare appuntamenti e trasmettere messaggi. Il professionista è titolare del trattamento, ed è a lui che chi chiama si rivolge per i propri dati; base giuridica: la richiesta di chi chiama e le cure (articoli 6.1.b e 9.2.h).",
+					"Durate: il numero e la conversazione sono cancellati alla fine della chiamata, o circa un’ora dopo il suo inizio se la linea è caduta. La trascrizione è conservata solo se lo studio lo sceglie, da 1 a 30 giorni. Un messaggio è cancellato 30 giorni dopo essere stato gestito, e in ogni caso dopo 90 giorni; la data, la durata e l’esito di una chiamata, dopo 180 giorni. Un appuntamento preso per telefono è cancellato come gli altri. Tutto è cancellato alla chiusura dello studio."
+				]
+			},
+			"video": {
+				"heading": "Visite in video",
+				"body": [
+					"Dati: l’audio, l’immagine e lo schermo che il professionista condivide, che passano per un server gestito dall’editore e non sono registrati; gli indirizzi IP che quel server vede; il fatto che l’appuntamento si tiene in video, l’ora di inizio e di fine della chiamata, e se ciascuno si è presentato.",
+					"Chi può entrare: il paziente, dal link del suo appuntamento, e i professionisti dello studio o un sostituto per i giorni a cui ha accesso. Un assistente vede solo che il paziente attende. È il professionista a far entrare il paziente. La chiamata è cifrata tra ogni browser e il server, non da un capo all’altro.",
+					"Finalità: tenere in video una visita prenotata dal paziente. Il professionista è titolare del trattamento; base giuridica: le cure chieste dal paziente (articoli 6.1.b e 9.2.h). Il paziente può lasciare spenta la videocamera, uscire in qualsiasi momento o chiedere un appuntamento in studio.",
+					"Durate: non si conservano né l’audio né l’immagine. Ciò che serviva solo alla chiamata è cancellato quando finisce, o circa due ore dopo la fine prevista. Il resto è cancellato con i dati del paziente per quell’appuntamento, e il registro degli ingressi dopo un anno."
+				]
+			},
+			"rounds": {
+				"heading": "Giri di visite a domicilio",
+				"body": [
+					"Dati: per ogni visita a domicilio, il comune del paziente in forma codificata e se l’ora della visita può cambiare. Il giro di una giornata è letto dagli appuntamenti, con il nome, l’indirizzo e il telefono di ogni paziente; non è memorizzato.",
+					"Finalità: lasciare abbastanza tempo di tragitto tra due visite e preparare il giro di una giornata. Nulla si sposta finché lo studio non lo conferma. Il professionista è titolare del trattamento; basi giuridiche: la visita chiesta dal paziente (articolo 6.1.b) o l’organizzazione dello studio (articolo 6.1.f), e le cure (articolo 9.2.h).",
+					"Chi lo vede: i membri dello studio che hanno accesso all’agenda; ogni lettura è registrata. I tragitti sono calcolati tra i centri dei comuni, e per questo non viene trasmesso l’indirizzo di nessun paziente. Se il professionista apre un indirizzo nell’applicazione di mappe del suo dispositivo, questa riceve la via e il comune, non il nome.",
+					"Durate: questi dati sono cancellati con i dati del paziente per quell’appuntamento. Lo studio conserva e distrugge da sé i giri che stampa."
+				]
+			},
+			"alerts": {
+				"heading": "Avvisi sui nuovi pazienti",
+				"body": [
+					"Dati: un indirizzo e-mail, cifrato, il tipo di professionista e la città cercati, la distanza, la lingua, le date della richiesta, della sua conferma e dell’ultimo messaggio, e le pagine già annunciate. Non si crea alcun account e non si chiede alcun nome.",
+					"Finalità: avvisare una persona per e-mail quando un professionista vicino a una città indica che accetta nuovi pazienti. L’editore è titolare del trattamento. Base giuridica: il consenso della persona (articolo 6.1.a e, poiché il tipo di professionista cercato può dire qualcosa della sua salute, articolo 9.2.a). Lo dà confermando la richiesta dall’e-mail ricevuta, e lo revoca dal link di ogni messaggio.",
+					"Nessun professionista vede l’indirizzo. Quando almeno 5 persone hanno fatto richiesta nelle vicinanze, i professionisti ne leggono il numero, arrotondato per difetto.",
+					"Durate: un indirizzo non confermato è cancellato dopo 24 ore. Un avviso è cancellato appena la persona lo ferma, e al più tardi 180 giorni dopo la sua ultima conferma; l’indirizzo è cancellato con l’ultimo avviso. Le pagine annunciate sono cancellate dopo 60 giorni."
+				]
+			},
+			"letters": {
+				"body": [
+					"Rivendicazione per lettera: un codice è spedito per posta all’indirizzo che il registro indica per la pagina, per verificare che la persona riceva la posta dello studio. Dati: il nome e l’indirizzo del destinatario, il nome della persona che rivendica la pagina, stampato sulla lettera, il codice, cifrato, il numero di codici errati e le date. Un amministratore stampa e spedisce la lettera. Chi la apre legge il nome della persona che rivendica la pagina.",
+					"Il codice vale 30 giorni dalla spedizione della lettera, ed è cancellato appena è stato usato o non vale più. Il resto è cancellato 12 mesi dopo, perché il numero di lettere all’anno è limitato, o con la rivendicazione o l’account se spariscono prima."
+				]
+			},
 			"notifications": {
 				"heading": "Notifiche dei professionisti",
 				"body": [
@@ -21068,7 +21129,17 @@
 					"Un professionista può collegare ad Apercura il calendario che già usa. Dati: l’indirizzo di quel calendario e, se serve, il server, il nome utente e la password, cifrati e mai più mostrati; per i momenti occupati, solo l’inizio e la fine, mai il titolo, il luogo o i partecipanti.",
 					"Finalità: non proporre online un orario già occupato e, se il professionista lo chiede, scrivere i suoi appuntamenti confermati nel suo calendario. Vi si scrivono l’orario e la parola «Appuntamento», con il motivo solo se il professionista lo sceglie, mai il nome del paziente. Base giuridica per il professionista: l’esecuzione delle condizioni d’uso (articolo 6.1.b). Per gli appuntamenti dei pazienti, il professionista è titolare del trattamento.",
 					"Durate: un momento occupato è cancellato una volta passato. Quando il professionista toglie il collegamento, sono cancellati l’indirizzo, le credenziali e tutti i momenti occupati."
-				]
+				],
+				"google": {
+					"body": [
+						"Account Google: invece di dare un indirizzo, il professionista può autorizzare l’accesso ai suoi calendari sulla pagina di Google. Chiediamo solo gli orari degli eventi e se li occupano, e i nomi dei calendari, mostrati mentre il professionista sceglie e non memorizzati. Scriviamo in un calendario che creiamo noi, e in nessun altro. Quando il collegamento è tolto, l’accesso è restituito a Google; se Google non risponde, lo dimentichiamo dopo circa cinque ore."
+					]
+				},
+				"microsoft": {
+					"body": [
+						"Account Microsoft: invece di dare un indirizzo, il professionista può autorizzare l’accesso ai suoi calendari sulla pagina di Microsoft. Microsoft ci invia gli eventi con il titolo, il luogo e i partecipanti: ne conserviamo solo gli orari. Per scrivere gli appuntamenti, l’accesso che Microsoft offre riguarda tutti i calendari dell’account, ma scriviamo solo in quello che creiamo noi. Quando il collegamento è tolto, cancelliamo l’accesso; l’autorizzazione stessa si toglie nell’account Microsoft, come spiegano le impostazioni."
+					]
+				}
 			},
 			"locum": {
 				"heading": "Sostituzioni tra professionisti",
@@ -21093,6 +21164,11 @@
 					"heading": "Rendiconti e note di onorario",
 					"body": [
 						"Dati: i totali di onorari e indennità per giorno, mai per paziente, la quota di ciascuno, una nota contabile o il motivo di un disaccordo e, per una nota di onorario, il nome, l’indirizzo e il numero SIREN. Solo le due parti vi hanno accesso. Un rendiconto accettato non può più essere modificato."
+					]
+				},
+				"corrections": {
+					"body": [
+						"Quando una sostituzione è annullata dopo il suo inizio, si aggiunge a questi dati l’elenco dei giorni lavorati che ciascuna parte indica. Quando cambia un importo già fatturato, si aggiungono note di credito, con le stesse informazioni di una nota di onorari. Tutto è cancellato con la sostituzione."
 					]
 				},
 				"handover": {
@@ -21143,11 +21219,17 @@
 			},
 			"structures": {
 				"heading": "Pagine gestite da una struttura",
-				"body": [
-					"Dati: il documento che nomina la persona responsabile della struttura o la sua delega, l’esito della verifica, i membri del team e, per ogni professionista invitato, la sua risposta e la data.",
-					"Finalità: permettere a un centro di salute o a una maison de santé di curare la propria pagina e di presentarvi i propri professionisti. Basi giuridiche: l’esecuzione delle condizioni d’uso (articolo 6.1.b) e, per il professionista presentato, il suo consenso (articolo 6.1.a), che revoca in qualsiasi momento dal proprio spazio. Il pubblico vede solo i professionisti che hanno accettato; la struttura non ha accesso alla loro pagina, alla loro agenda né ai loro dati statistici.",
-					"Durate: il documento è cancellato 30 giorni dopo la decisione; un invito senza risposta, rifiutato o lasciato, dopo 90 giorni."
-				]
+				"data": "Dati: il documento che nomina la persona responsabile della struttura o la sua delega, l’esito della verifica, i membri del team e, per ogni professionista invitato, la sua risposta e la data.",
+				"purpose": "Finalità: permettere a un centro di salute o a una maison de santé di curare la propria pagina e di presentarvi i propri professionisti. Basi giuridiche: l’esecuzione delle condizioni d’uso (articolo 6.1.b) e, per il professionista presentato, il suo consenso (articolo 6.1.a), che revoca in qualsiasi momento dal proprio spazio. Il pubblico vede solo i professionisti che hanno accettato; la struttura non ha accesso alla loro pagina, alla loro agenda né ai loro dati statistici.",
+				"purposeWithAgendas": "Finalità: permettere a un centro di salute o a una maison de santé di curare la propria pagina e di presentarvi i propri professionisti. Basi giuridiche: l’esecuzione delle condizioni d’uso (articolo 6.1.b) e, per il professionista presentato, il suo consenso (articolo 6.1.a), che revoca in qualsiasi momento dal proprio spazio. Il pubblico vede solo i professionisti che hanno accettato; la struttura non ha accesso alla loro pagina, all’agenda del loro studio né ai loro dati statistici.",
+				"retention": "Durate: il documento è cancellato 30 giorni dopo la decisione; un invito senza risposta, rifiutato o lasciato, dopo 90 giorni.",
+				"agendas": {
+					"body": [
+						"Agenda gestita dalla struttura: se il professionista è d’accordo, il team della struttura gestisce l’agenda che ha lì. Legge gli appuntamenti presi in quell’agenda e risponde ai pazienti. Per questi pazienti, la struttura è titolare del trattamento al posto del professionista, che legge anch’egli quell’agenda. Ogni lettura è registrata.",
+						"Dati: chi ha fatto la richiesta, la risposta, le date, il prossimo orario libero, che è pubblico, e se gli appuntamenti già presi cambiano di mano. Quelli che cambiano sono trasmessi con tutto ciò che li accompagna, cifrati di nuovo con la chiave di chi li riceve. Basi giuridiche: l’esecuzione delle condizioni d’uso (articolo 6.1.b) e il consenso del professionista (articolo 6.1.a).",
+						"Durate: una richiesta senza risposta o rifiutata è cancellata dopo 90 giorni; un accordo, una volta che una delle parti vi ha messo fine e che è venuto l’ultimo paziente atteso. Ciascuno può mettervi fine in qualsiasi momento."
+					]
+				}
 			},
 			"sites": {
 				"heading": "Siti degli studi",
@@ -21155,6 +21237,55 @@
 					"Dati: l’indirizzo del sito, il suo aspetto, le sue sezioni e il suo testo di benvenuto, nonché il nome, l’indirizzo e, se indicato, il numero SIRET che il titolare fornisce per le note legali del proprio sito.",
 					"Finalità: pubblicare un sito a partire dalla pagina del professionista. Base giuridica: l’esecuzione delle condizioni d’uso (articolo 6.1.b). Il sito è pubblico finché è online; non installa alcun cookie e non chiama alcun servizio di terzi.",
 					"Durata: fino alla cancellazione dell’account, alla chiusura dello studio o alla rimozione della pagina. Un sito messo offline resta una bozza che solo il titolare vede."
+				]
+			},
+			"billing": {
+				"heading": "Servizi a pagamento",
+				"body": [
+					"Dati che conserviamo: gli identificativi dello studio e del suo abbonamento presso Stripe, il piano, le sue date, il limite di spesa e l’uso dei servizi, sotto forma di un numero e di un’ora. Non vi registriamo mai chi ha chiamato né a chi è stato scritto. Sulle pagine di Stripe, chi acquista inserisce il proprio nome, l’indirizzo e-mail, l’indirizzo di fatturazione e la carta; Stripe conserva anche le fatture e i pagamenti. Non memorizziamo né la carta, né l’indirizzo, né le fatture.",
+					"Finalità: fatturare i servizi pagati a consumo agli studi che si abbonano, e rispettare il loro limite di spesa. Basi giuridiche: l’esecuzione delle condizioni d’uso (articolo 6.1.b) e, per le fatture e la contabilità, gli obblighi legali dell’editore (articolo 6.1.c).",
+					"Durate: i messaggi che Stripe ci invia sono cancellati dopo 30 giorni, l’uso dopo 13 mesi. Gli identificativi, il piano e il limite sono cancellati una volta che lo studio ha chiuso o cambiato titolare e Stripe ha confermato la fine dell’abbonamento. Stripe conserva le fatture per 10 anni, come richiedono le regole contabili. Il titolare le trova sulla pagina di Stripe, dove può anche correggere i propri dati."
+				]
+			},
+			"territories": {
+				"heading": "Pagine dei territori",
+				"body": [
+					"Un dipartimento, un’unione di comuni o un’associazione locale di professionisti sanitari (CPTS) può presentare il proprio territorio su una pagina. Dati: gli account delle persone che scrivono quella pagina, il suo testo e il contatto che indica: un nome o una funzione, un indirizzo e-mail, un telefono.",
+					"Chi li vede: il pubblico, per il testo e il contatto, una volta approvati da un amministratore. La pagina conta anche i professionisti, gli annunci e le sostituzioni del territorio, e chi la scrive legge il numero di pagine rivendicate. Sono numeri, senza alcun nome. Per le sostituzioni, le pagine rivendicate e i professionisti che accettano nuovi pazienti, un numero inferiore a 5 non è indicato con esattezza.",
+					"Finalità: pubblicare la pagina commissionata dall’ente pubblico. Base giuridica: l’interesse legittimo dell’editore (articolo 6.1.f). La persona indicata come contatto può far correggere o togliere i propri dati scrivendo all’indirizzo indicato in «I suoi diritti».",
+					"Durate: l’accesso di chi scrive la pagina dura finché non gli viene tolto o il suo account non è eliminato; il testo e il contatto sono conservati quanto la pagina."
+				]
+			},
+			"openData": {
+				"heading": "File aperti delle strutture",
+				"body": [
+					"Ogni mese, le strutture dell’elenco sono pubblicate in file che chiunque può scaricare e riutilizzare con la Licence Ouverte 2.0. Dati: il numero FINESS, il nome, il tipo, l’indirizzo e le coordinate della struttura, le cure offerte da un centro di salute e l’indirizzo della sua pagina. I file non contengono alcun professionista, telefono o indirizzo e-mail, ma il nome di una struttura può essere quello di una persona.",
+					"Finalità: mettere dati pubblici a disposizione di chi vuole riutilizzarli. Base giuridica: l’interesse legittimo dell’editore (articolo 6.1.f).",
+					"Diritto di opposizione: quella persona può opporsi senza dare un motivo, come per la pagina (veda «Opporsi a una pagina dell’elenco»). I file sono ritirati appena la pagina è nascosta, poi preparati di nuovo senza la struttura. Non possiamo riprendere una copia già scaricata: ogni edizione chiede di cancellare le precedenti.",
+					"Durata: si conserva solo l’ultima edizione."
+				]
+			},
+			"api": {
+				"heading": "Dati dell’elenco nei software professionali",
+				"given": {
+					"body": [
+						"Enti a cui diamo una chiave leggono l’elenco nel proprio software. Dati: ciò che i registri pubblici pubblicano su un professionista (nome, numero RPPS, professione, specialità, conventionnement, luoghi di esercizio e relativi telefoni) o su una struttura. Ciò che un professionista aggiunge alla sua pagina, i pazienti, gli appuntamenti e gli account non ne fanno mai parte.",
+						"Finalità: permettere a un software professionale di trovare un professionista o una struttura. Base giuridica: l’interesse legittimo dell’editore (articolo 6.1.f). Una pagina nascosta o rimossa su richiesta della persona non è più trasmessa da quel momento.",
+						"Per ogni chiave conserviamo il nome dell’ente e un numero di richieste al giorno, non ciò che è stato consultato."
+					]
+				},
+				"requests": {
+					"body": [
+						"Richieste di accesso: l’ente, la funzione della persona che scrive, ciò di cui ha bisogno, il volume previsto, il suo indirizzo e-mail di lavoro e la sua lingua, cifrati. Solo gli amministratori le leggono, per rispondere. Base giuridica: i passi compiuti su richiesta della persona prima di un contratto (articolo 6.1.b). Una richiesta è cancellata 12 mesi dopo l’invio."
+					]
+				}
+			},
+			"optout": {
+				"heading": "Opposizione ai contatti commerciali",
+				"body": [
+					"Chiunque può opporsi a essere contattato per i nostri servizi, con o senza account. Dati: un indirizzo e-mail o un telefono, di cui conserviamo solo un’impronta codificata che non si può rileggere, o il numero di registro di una pagina; il giorno, e se l’opposizione viene dalla persona o è stata annotata da un amministratore.",
+					"Finalità: togliere da qualsiasi lista le persone che si oppongono, prima di ogni contatto. Base giuridica: l’obbligo legale di rispettare questo diritto (articoli 6.1.c e 21). Solo gli amministratori usano questa lista.",
+					"Durata: senza limite, perché l’opposizione resti rispettata."
 				]
 			},
 			"figures": {
@@ -21187,6 +21318,45 @@
 					"body": [
 						"Il fornitore del calendario che un professionista collega riceve le nostre richieste di lettura e, se il professionista lo chiede, gli orari dei suoi appuntamenti. È il professionista a scegliere quel fornitore."
 					]
+				},
+				"agendas": {
+					"body": ["Per un’agenda gestita da una struttura si aggiunge il suo team."]
+				},
+				"google": {
+					"body": ["Per un account Google collegato, quel fornitore è Google."]
+				},
+				"microsoft": {
+					"body": ["Per un account Microsoft collegato, quel fornitore è Microsoft."]
+				},
+				"letters": {
+					"body": [
+						"Per una rivendicazione per lettera si aggiunge il servizio postale, che legge il nome e l’indirizzo sulla busta."
+					]
+				},
+				"sms": {
+					"body": [
+						"Per i promemoria per SMS si aggiungono il fornitore che li invia e gli operatori mobili che li trasportano: ricevono il numero e il testo in chiaro."
+					]
+				},
+				"voice": {
+					"body": [
+						"Per l’assistente telefonico si aggiunge il fornitore del modello linguistico che scrive una parte delle risposte: riceve ciò che viene detto nella chiamata."
+					]
+				},
+				"billing": {
+					"body": [
+						"Per i servizi a pagamento si aggiungono Stripe, il fornitore dei pagamenti, e le banche con cui lavora."
+					]
+				},
+				"openData": {
+					"body": [
+						"Per i file aperti si aggiunge chiunque li scarichi, per ogni uso che la licenza permette."
+					]
+				},
+				"api": {
+					"body": [
+						"Per i dati dell’elenco nei software professionali si aggiungono gli enti che hanno una chiave."
+					]
 				}
 			},
 			"transfers": {
@@ -21194,16 +21364,48 @@
 				"hostingHds": "I dati sono ospitati nello Spazio economico europeo, e i dati sanitari in Francia. Ne escono solo gli scambi descritti di seguito, su richiesta del professionista.",
 				"push": "Notifiche su un dispositivo: Google, Mozilla, Apple e Microsoft sono aziende statunitensi, che possono trattare fuori dall’Unione europea l’indirizzo di invio del dispositivo, l’ora e la dimensione del messaggio. Il contenuto è cifrato e non possono leggerlo. Chi non attiva queste notifiche non è interessato.",
 				"calendar": "Calendario personale collegato: se il professionista ha scelto un fornitore stabilito fuori dall’Unione europea, gli vengono inviati gli orari che ci chiede di scrivervi, senza il nome del paziente.",
+				"google": "Account Google collegato: Google è un’azienda statunitense, che può trattare fuori dall’Unione europea le nostre richieste di lettura dei calendari e gli orari degli appuntamenti che vi scriviamo, senza il nome del paziente.",
+				"microsoft": "Account Microsoft collegato: Microsoft è un’azienda statunitense, che può trattare fuori dall’Unione europea le nostre richieste di lettura dei calendari e gli orari degli appuntamenti che vi scriviamo, senza il nome del paziente.",
+				"voice": "Assistente telefonico: ciò che viene detto nella chiamata, che può riguardare la salute, è inviato al fornitore del modello linguistico, che può trattarlo fuori dall’Unione europea. Le chiamate a uno studio che non ha attivato l’assistente non sono interessate.",
+				"billing": "Servizi a pagamento: Stripe appartiene a un gruppo statunitense, che può trattare fuori dall’Unione europea ciò che chi acquista inserisce sulle sue pagine e le quantità fatturate. Uno studio che non si abbona non è interessato.",
 				"changes": "Qualsiasi cambio di responsabile del trattamento sarà annunciato qui prima di entrare in vigore."
 			}
 		},
 		"terms": {
 			"account": {
 				"heading": "Account professionale: gratuità e chiusura",
+				"free": [
+					"Tutto ciò che Apercura offre ai professionisti è gratuito: nessun abbonamento, nessuna commissione, e nessuno può pagare per avere una posizione migliore."
+				],
+				"paid": [
+					"Tutto ciò che Apercura offre ai professionisti è gratuito, tranne due opzioni pagate a consumo, quando il sito le propone: l’assistente telefonico, al minuto, e i promemoria per SMS, a segmento (un messaggio lungo ne conta più di uno). Non c’è alcuna commissione, e nessuno può pagare per avere una posizione migliore.",
+					"I prezzi, e la parte fissa dell’abbonamento se c’è, sono mostrati prima di abbonarsi. Il titolare si abbona e paga sulla pagina di Stripe. Non c’è alcun vincolo oltre il periodo di fatturazione in corso: l’abbonamento si rinnova finché il titolare non vi mette fine, sulla pagina di Stripe. Se lo studio chiude o cambia titolare, finisce subito, con un’ultima fattura per ciò che è stato usato; la parte fissa già pagata non è rimborsata.",
+					"Il titolare può fissare un limite di spesa per ogni periodo di fatturazione, senza la parte fissa. Una volta raggiunto, il servizio si ferma fino al periodo successivo o a un limite più alto, e il titolare è avvisato per e-mail; ciò che l’abbonamento comprende continua. Senza un limite, nulla contiene il costo dell’uso."
+				],
 				"body": [
-					"Tutto ciò che Apercura offre ai professionisti è gratuito: nessun abbonamento, nessuna commissione, e nessuno può pagare per avere una posizione migliore.",
 					"Il titolare chiude da sé il proprio account, dal proprio spazio. La sua pagina torna allora alle informazioni del registro. Gli appuntamenti futuri sono annullati e i pazienti avvisati, salvo se lo studio è affidato a un altro membro del team. L’esportazione dei propri dati va scaricata prima.",
 					"L’editore blocca un account quando, dopo una contestazione, un amministratore accerta che la pagina rivendicata è quella di un altro professionista."
+				]
+			},
+			"voice": {
+				"heading": "Assistente telefonico",
+				"body": [
+					"Lo studio decide se attivare l’assistente e che cosa può fare. Resta responsabile di come si risponde alle sue chiamate, verifica le informazioni che l’assistente prende dalla sua pagina, e legge i messaggi e le richieste che trasmette.",
+					"L’assistente è automatico e può sbagliare. Non dà alcun consiglio medico e non è un servizio di emergenza: a un segno di emergenza dice di chiamare il 15 o il 112, ma può non riconoscere tutte le emergenze."
+				]
+			},
+			"sms": {
+				"heading": "Promemoria per SMS",
+				"body": [
+					"Lo studio decide se proporre i promemoria, e lo ricevono solo i pazienti che lo chiedono. Il numero di messaggi al mese è limitato: oltre quel numero, non ne parte più nessuno fino al mese successivo.",
+					"Un messaggio può arrivare in ritardo o non arrivare. L’appuntamento resta comunque valido, e le e-mail che lo riguardano non cambiano."
+				]
+			},
+			"video": {
+				"heading": "Visite in video",
+				"body": [
+					"Una visita in video si tiene sotto la responsabilità del professionista. È lui a valutare se è adatta alla situazione del paziente e ad applicare le regole della sua professione sulle cure a distanza, anche per gli onorari e le ricette.",
+					"Apercura fornisce solo la chiamata: non gestisce né il pagamento né la ricetta, e non registra nulla. Non è adatta alle emergenze: chiami il 15 o il 112."
 				]
 			},
 			"locum": {
