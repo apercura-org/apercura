@@ -308,18 +308,26 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
     somebody else's get the same `NOT_FOUND`. A draft and another practice's applications are never
     returned, nor one applicant to another.
   - _Eligibility_: the verified claim, the page, its owner and the account (not frozen) are read on
-    every call and again in the transaction that accepts an application. A person who loses a page
+    every call and again in the transaction that accepts an application or a proposal. A person who loses a page
     to its rightful owner loses their profile and their engagements that are not over.
   - _Contact details_: account e-mails and the locum's phone are read only for the two sides of an
     engagement, until 30 days after its end, and not once it is cancelled. A locum's software and
     presentation reach a practice only with an application it received.
+  - _Being found_: off until the person ticks it. A practice then reads, only from one of its open
+    missions and within the person's own radius, their name, page, base town, distance, software and
+    number of days that fit: never the calendar, the phone or the e-mail. An unknown id, a hidden
+    profile and an ineligible one are skipped alike, and only counted. Favourites are read by their
+    own side alone.
+  - _Notifications_: they hold a first day or a count, never a name, a place or a practice; the page
+    they open checks the reader again.
   - _Concurrency_: decisions lock the mission, the profile, then the application, and name the
     revision they were taken on; a partial unique index and an exclusion constraint on half-days
     hold whatever the code does. A conflict names dates, never the other practice.
   - _Data_: practitioners' data only, in a schema of its own that the import, read-only and jobs
     roles cannot use. Free texts are bounded, printed as text, and say that patient data is not
     allowed; nothing checks their content. Kept `LOCUM_RETENTION_MONTHS` (24) after the last day.
-  - _Abuse_: 10 publications a day per practice, 30 applications a day per person.
+  - _Abuse_: 10 publications and 20 direct proposals a day per practice, counted under a lock; 30
+    applications a day per person; one digest of new missions an hour at most per person.
 - **Minimisation of removed practitioners (issue #116, GDPR art. 5(1)(c))**:
   - _What stays_: the `directory.suppressions` row only (country, id scheme, national id,
     reason `objection` or `owner`, who recorded it, when). On a confirmed objection

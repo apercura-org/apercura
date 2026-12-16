@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { locumEnabled } from "~/server/locum/config";
 
 /**
  * What the practitioner space can be notified of. A module adds a kind here, its messages under
@@ -19,6 +20,9 @@ const publicName = z.string().min(1).max(200);
 /** An appointment's start (epoch milliseconds) in the practice's time zone. */
 const slot = { startsAt: z.number().int(), timeZone: z.string().min(1).max(64) };
 
+/** First day of a replacement, as a civil date: no name, no place, no practice. */
+const replacement = { startsOn: z.iso.date() };
+
 const define = <Params extends z.ZodObject>(kind: { topic: NotificationTopic; params: Params }) =>
 	kind;
 
@@ -37,6 +41,29 @@ export const NOTIFICATION_KINDS = {
 	booking_confirmed: define({ topic: "bookings", params: z.strictObject(slot) }),
 	/** A patient asks for a time the practice must accept. */
 	booking_request: define({ topic: "bookings", params: z.strictObject(slot) }),
+	/** New replacements suit a locum: one for all of them, once an hour at most. */
+	locum_missions: define({
+		topic: "locum",
+		params: z.strictObject({ count: z.number().int().positive() }),
+	}),
+	/** One that starts within 48 hours suits them. */
+	locum_mission_urgent: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To the practice: someone applied to one of its missions. */
+	locum_application_received: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To the locum: the practice said yes, the replacement is confirmed. */
+	locum_application_accepted: define({ topic: "locum", params: z.strictObject(replacement) }),
+	locum_application_declined: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To those who applied or were asked: someone else has it. */
+	locum_mission_filled: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To the same people: the practice no longer offers it. */
+	locum_mission_withdrawn: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To the side that did not cancel. */
+	locum_engagement_cancelled: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To the locum: a practice asks them directly. */
+	locum_proposal_received: define({ topic: "locum", params: z.strictObject(replacement) }),
+	/** To the practice: the locum it asked said yes, the replacement is confirmed. */
+	locum_proposal_accepted: define({ topic: "locum", params: z.strictObject(replacement) }),
+	locum_proposal_declined: define({ topic: "locum", params: z.strictObject(replacement) }),
 } as const;
 
 export type NotificationKind = keyof typeof NOTIFICATION_KINDS;
@@ -48,10 +75,10 @@ export function isNotificationKind(value: string): value is NotificationKind {
 	return Object.hasOwn(NOTIFICATION_KINDS, value);
 }
 
-/** Topics some kind belongs to: the settings never offer one nothing is sent about. */
-export const USED_TOPICS: readonly NotificationTopic[] = NOTIFICATION_TOPICS.filter((topic) =>
-	Object.values(NOTIFICATION_KINDS).some((kind) => kind.topic === topic),
-);
+/** Topics the settings offer: none that a module switched off would never send about. */
+export function offeredTopics(): NotificationTopic[] {
+	return NOTIFICATION_TOPICS.filter((topic) => topic !== "locum" || locumEnabled());
+}
 
 export interface Channels {
 	email: boolean;

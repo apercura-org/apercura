@@ -1,10 +1,13 @@
 import "server-only";
 import {
+	applicationRefusal,
 	contactsVisible,
 	type EngagementStatus,
 	engagementStatusOn,
 	type LocumDay,
 	missionStatusOn,
+	type ProposalStatus,
+	proposalStatusAt,
 } from "@apercura/core/locum";
 import type { Database } from "@apercura/db";
 import {
@@ -12,28 +15,45 @@ import {
 	locumEngagementDays,
 	locumEngagements,
 	locumMissions,
+	locumProposals,
 } from "@apercura/db/schema";
 import { and, asc, eq, type SQL, sql } from "drizzle-orm";
 import { isExclusionViolation } from "~/server/booking/errors";
 import type { Executor, Transaction } from "~/server/db-executor";
-import { lockProfile } from "./applications";
+import { lockProfile, matchAgain } from "./applications";
 import { todayIn } from "./clock";
+import { closeProposals } from "./closing";
 import { LOCUM_LIMITS } from "./config";
 import { locumStanding, missionSites, requireReplacedPractitioner } from "./eligibility";
 import { LocumError } from "./errors";
+import { isFavourite } from "./favourites";
 import { cursorAfter, type DateCursor, missionDays } from "./missions";
-import { ownProfileId } from "./profile";
+import {
+	engagementPath,
+	missionPath,
+	notice,
+	tellLocums,
+	tellOtherSide,
+	tellPractice,
+} from "./notices";
+import { ownProfileId, requireLocum } from "./profile";
 
 /*
- * Engagements: the two sides agreed. Accepting is one transaction under the mission's and the
- * locum's locks; the database refuses a half-day given twice (`engagement_days_no_overlap`)
- * whatever happens here.
+ * Engagements: the two sides agreed. Whoever says yes last, the practice to an application or the
+ * locum to a proposal, the same transaction runs under the mission's and the locum's locks; the
+ * database refuses a half-day given twice (`engagement_days_no_overlap`) whatever happens here.
  */
 
 type AcceptResult =
 	| { status: "confirmed"; engagementId: string }
 	/** The locum is already engaged on these dates, elsewhere: nothing more is said about it. */
 	| { status: "unavailable"; dates: string[] };
+
+/** The mission and the locum an acceptance is about. */
+interface Pair {
+	missionId: string;
+	profileId: string;
+}
 
 /**
  * The practice accepts an application. The mission must be open at the revision the practice saw,
@@ -43,19 +63,7 @@ export async function acceptApplication(
 	db: Database,
 	input: { organizationId: string; applicationId: string; revision: number; nowMs: number },
 ): Promise<AcceptResult> {
-	try {
-		return await db.transaction((tx) => accept(tx, input));
-	} catch (error) {
-		if (!isExclusionViolation(error)) throw error;
-		return { status: "unavailable", dates: await takenDates(db, input.applicationId) };
-	}
-}
-
-async function accept(
-	tx: Transaction,
-	input: { organizationId: string; applicationId: string; revision: number; nowMs: number },
-): Promise<AcceptResult> {
-	const [target] = await tx
+	const [target] = await db
 		.select({ missionId: locumApplications.missionId, profileId: locumApplications.profileId })
 		.from(locumApplications)
 		.innerJoin(locumMissions, eq(locumMissions.id, locumApplications.missionId))
@@ -66,11 +74,86 @@ async function accept(
 			),
 		);
 	if (!target) throw new LocumError("NOT_FOUND");
+	return engage(db, {
+		...target,
+		side: "practice",
+		nowMs: input.nowMs,
+		async checkOffer(tx, mission) {
+			if (mission.revision !== input.revision) throw new LocumError("STALE_REVISION");
+			const [application] = await tx
+				.select()
+				.from(locumApplications)
+				.where(eq(locumApplications.id, input.applicationId))
+				.for("update");
+			if (application?.status !== "pending") throw new LocumError("APPLICATION_CLOSED");
+			if (application.termsRevision !== mission.termsRevision) {
+				throw new LocumError("TERMS_CHANGED");
+			}
+		},
+	});
+}
 
+/**
+ * The locum accepts a proposal: the practice agreed by sending it. The first to accept has the
+ * mission, at the terms they were shown.
+ */
+export async function acceptProposal(
+	db: Database,
+	input: { userId: string; proposalId: string; revision: number; nowMs: number },
+): Promise<AcceptResult> {
+	const { profile } = await requireLocum(db, input.userId);
+	const [target] = await db
+		.select({ missionId: locumProposals.missionId, profileId: locumProposals.profileId })
+		.from(locumProposals)
+		.where(and(eq(locumProposals.id, input.proposalId), eq(locumProposals.profileId, profile.id)));
+	if (!target) throw new LocumError("NOT_FOUND");
+	return engage(db, {
+		...target,
+		side: "locum",
+		nowMs: input.nowMs,
+		async checkOffer(tx, mission) {
+			const [proposal] = await tx
+				.select()
+				.from(locumProposals)
+				.where(eq(locumProposals.id, input.proposalId))
+				.for("update");
+			const status = proposal
+				? proposalStatusAt(
+						{
+							status: proposal.status as ProposalStatus,
+							expiresAt: proposal.expiresAt.getTime(),
+						},
+						input.nowMs,
+					)
+				: "closed";
+			if (status !== "pending") throw new LocumError("PROPOSAL_CLOSED");
+			if (input.revision < mission.termsRevision) throw new LocumError("STALE_REVISION");
+		},
+	});
+}
+
+interface Acceptance extends Pair {
+	/** Who says yes: the other side is the one to tell. */
+	side: "practice" | "locum";
+	nowMs: number;
+	/** Under the locks, whether what is accepted still stands; throws when it does not. */
+	checkOffer: (tx: Transaction, mission: typeof locumMissions.$inferSelect) => Promise<void>;
+}
+
+async function engage(db: Database, input: Acceptance): Promise<AcceptResult> {
+	try {
+		return await db.transaction((tx) => accept(tx, input));
+	} catch (error) {
+		if (!isExclusionViolation(error)) throw error;
+		return { status: "unavailable", dates: await takenDates(db, input) };
+	}
+}
+
+async function accept(tx: Transaction, input: Acceptance): Promise<AcceptResult> {
 	const [mission] = await tx
 		.select()
 		.from(locumMissions)
-		.where(eq(locumMissions.id, target.missionId))
+		.where(eq(locumMissions.id, input.missionId))
 		.for("update");
 	if (!mission) throw new LocumError("NOT_FOUND");
 	const status = missionStatusOn(
@@ -79,25 +162,18 @@ async function accept(
 	);
 	if (status === "expired") throw new LocumError("MISSION_EXPIRED");
 	if (status !== "open") throw new LocumError("MISSION_NOT_OPEN");
-	if (mission.revision !== input.revision) throw new LocumError("STALE_REVISION");
 
-	const profile = await lockProfile(tx, target.profileId);
-	const [application] = await tx
-		.select()
-		.from(locumApplications)
-		.where(eq(locumApplications.id, input.applicationId))
-		.for("update");
-	if (application?.status !== "pending") throw new LocumError("APPLICATION_CLOSED");
-	if (application.termsRevision !== mission.termsRevision) throw new LocumError("TERMS_CHANGED");
+	const profile = await lockProfile(tx, input.profileId);
+	await input.checkOffer(tx, mission);
 
-	const practitioner = await requireReplacedPractitioner(tx, input.organizationId);
+	const practitioner = await requireReplacedPractitioner(tx, mission.organizationId);
 	if (practitioner.id !== mission.practitionerId) throw new LocumError("PRACTICE_NOT_ELIGIBLE");
 	const site = (await missionSites(tx, practitioner.id)).find((row) => row.id === mission.siteId);
 	if (!site) throw new LocumError("UNKNOWN_SITE");
 	const locum = profile?.active
 		? await locumStanding(tx, profile.userId, profile.practitionerId)
 		: null;
-	if (!profile || !locum || locum.professionCode !== mission.professionCode) {
+	if (!profile || !locum || applicationRefusal(locum, mission)) {
 		throw new LocumError("LOCUM_NOT_ELIGIBLE");
 	}
 
@@ -105,7 +181,7 @@ async function accept(
 		.insert(locumEngagements)
 		.values({
 			missionId: mission.id,
-			organizationId: input.organizationId,
+			organizationId: mission.organizationId,
 			profileId: profile.id,
 			locumName: locum.name,
 			replacedName: practitioner.name,
@@ -137,33 +213,99 @@ async function accept(
 		.insert(locumEngagementDays)
 		.values(days.map((day) => ({ engagementId: engagement.id, profileId: profile.id, ...day })));
 
-	const decidedAt = new Date(input.nowMs);
-	await tx
-		.update(locumApplications)
-		.set({ status: "accepted", decidedAt })
-		.where(eq(locumApplications.id, application.id));
-	await tx
-		.update(locumApplications)
-		.set({ status: "rejected", reason: "filled", decidedAt })
-		.where(
-			and(eq(locumApplications.missionId, mission.id), eq(locumApplications.status, "pending")),
-		);
+	const applicants = await closeAnswers(tx, mission, profile.id, input.nowMs);
 	await tx
 		.update(locumMissions)
 		.set({ status: "filled", revision: mission.revision + 1 })
 		.where(eq(locumMissions.id, mission.id));
+	await matchAgain(tx, profile.id);
+
+	const path = engagementPath(engagement.id);
+	if (input.side === "practice") {
+		await tellLocums(
+			tx,
+			[profile.id],
+			notice(
+				"locum_application_accepted",
+				mission,
+				{ path, dedupeKey: `locum-engagement:${engagement.id}:confirmed` },
+				input.nowMs,
+			),
+		);
+	} else {
+		await tellPractice(
+			tx,
+			mission.organizationId,
+			notice(
+				"locum_proposal_accepted",
+				mission,
+				{ path, dedupeKey: `locum-engagement:${engagement.id}:confirmed` },
+				input.nowMs,
+			),
+		);
+	}
+	await tellLocums(
+		tx,
+		applicants,
+		notice(
+			"locum_mission_filled",
+			mission,
+			{
+				path: missionPath(mission.id),
+				dedupeKey: `locum-mission:${mission.id}:${mission.revision}:filled`,
+			},
+			input.nowMs,
+		),
+	);
 	return { status: "confirmed", engagementId: engagement.id };
 }
 
-/** The mission's dates on which the applicant is already engaged. */
-async function takenDates(db: Executor, applicationId: string): Promise<string[]> {
+/**
+ * Settles what was waiting for an answer on a mission that found its locum: their application and
+ * their proposal are both accepted, the others' are closed. Returns the profiles of the others.
+ */
+async function closeAnswers(
+	tx: Transaction,
+	mission: { id: string; termsRevision: number },
+	profileId: string,
+	nowMs: number,
+): Promise<string[]> {
+	const decidedAt = new Date(nowMs);
+	const pendingApplication = and(
+		eq(locumApplications.missionId, mission.id),
+		eq(locumApplications.status, "pending"),
+	);
+	await tx
+		.update(locumApplications)
+		.set({ status: "accepted", decidedAt, termsRevision: mission.termsRevision })
+		.where(and(pendingApplication, eq(locumApplications.profileId, profileId)));
+	await tx
+		.update(locumProposals)
+		.set({ status: "accepted", decidedAt })
+		.where(
+			and(
+				eq(locumProposals.missionId, mission.id),
+				eq(locumProposals.status, "pending"),
+				eq(locumProposals.profileId, profileId),
+			),
+		);
+	const applicants = await tx
+		.update(locumApplications)
+		.set({ status: "rejected", reason: "filled", decidedAt })
+		.where(pendingApplication)
+		.returning({ profileId: locumApplications.profileId });
+	const asked = await closeProposals(tx, [mission.id], "filled", nowMs);
+	return [...applicants.map((row) => row.profileId), ...asked];
+}
+
+/** The mission's dates on which the locum is already engaged. */
+async function takenDates(db: Executor, { missionId, profileId }: Pair): Promise<string[]> {
 	const rows = await db.execute<{ date: string }>(sql`
 		select distinct d.date::text as date
-		from locum.applications a
-		join locum.mission_days d on d.mission_id = a.mission_id
-		join locum.engagement_days g on g.profile_id = a.profile_id and g.live and g.date = d.date
-			and (g.part = d.part or 'full' in (g.part, d.part))
-		where a.id = ${applicationId}::uuid
+		from locum.mission_days d
+		join locum.engagement_days g on g.profile_id = ${profileId}::uuid and g.live
+			and g.date = d.date and (g.part = d.part or 'full' in (g.part, d.part))
+		where d.mission_id = ${missionId}::uuid
 		order by 1
 	`);
 	return [...rows].map((row) => row.date);
@@ -194,7 +336,10 @@ export async function cancelEngagement(
 			await partyCondition(tx, input.party),
 		);
 		const [found] = await tx
-			.select({ missionId: locumEngagements.missionId })
+			.select({
+				missionId: locumEngagements.missionId,
+				profileId: locumEngagements.profileId,
+			})
 			.from(locumEngagements)
 			.where(mine);
 		if (!found) throw new LocumError("NOT_FOUND");
@@ -205,6 +350,8 @@ export async function cancelEngagement(
 				.where(eq(locumMissions.id, found.missionId))
 				.for("update");
 		}
+		// The days it frees may suit other missions.
+		if (found.profileId) await matchAgain(tx, found.profileId);
 		const [engagement] = await tx.select().from(locumEngagements).where(mine).for("update");
 		if (!engagement) throw new LocumError("NOT_FOUND");
 		const status = engagementStatusOn(
@@ -227,6 +374,7 @@ export async function cancelEngagement(
 			.update(locumEngagementDays)
 			.set({ live: false })
 			.where(eq(locumEngagementDays.engagementId, engagement.id));
+		await tellOtherSide(tx, engagement, input.party.side, input.nowMs);
 		if (!engagement.missionId) return;
 		await tx
 			.update(locumApplications)
@@ -239,6 +387,15 @@ export async function cancelEngagement(
 				and(
 					eq(locumApplications.missionId, engagement.missionId),
 					eq(locumApplications.status, "accepted"),
+				),
+			);
+		await tx
+			.update(locumProposals)
+			.set({ status: "closed", reason: "engagement_cancelled", decidedAt: now })
+			.where(
+				and(
+					eq(locumProposals.missionId, engagement.missionId),
+					eq(locumProposals.status, "accepted"),
 				),
 			);
 		await tx
@@ -266,11 +423,22 @@ export async function engagement(
 	const dates = { status: row.status as EngagementStatus, endsOn: row.endsOn };
 	const today = todayIn(row.timeZone, input.nowMs);
 	const visible = contactsVisible(dates, today);
+	const other = input.party.side === "practice" ? row.profileId : row.organizationId;
 	return {
 		id: row.id,
 		side: input.party.side,
 		status: engagementStatusOn(dates, today),
 		missionId: row.missionId,
+		/** The other side, for the caller's favourites; null once it left. */
+		other: other
+			? {
+					id: other,
+					favourite: await isFavourite(db, input.party.side, {
+						organizationId: row.organizationId,
+						profileId: row.profileId,
+					}),
+				}
+			: null,
 		locumName: row.locumName,
 		replacedName: row.replacedName,
 		organizationName: row.organizationName,

@@ -401,7 +401,8 @@ export function pageViewsJob(db: Database, nowMs: number) {
 
 /**
  * Replacements: open missions past their first day expire, engagements past their last one are
- * completed, and both are deleted past their retention. Runs whatever FEATURE_LOCUM says.
+ * completed, and both are deleted past their retention, whatever FEATURE_LOCUM says. With the
+ * feature on, the missions and the locums are matched, and the people concerned told.
  */
 export function locumJob(db: Database, nowMs: number) {
 	return withAdvisoryLock(db, "jobs:locum", () => runLocumJob(db, nowMs));
@@ -451,6 +452,8 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 	const outbox = await withAdvisoryLock(db, "jobs:outbox", () =>
 		drainOutbox(db, now(), options.transport),
 	);
+	// Before the notifications: what the matching has to tell leaves in the same tick.
+	const locum = await locumJob(db, now());
 	const notifications = await notificationsJob(db, {
 		now,
 		...(options.transport ? { transport: options.transport } : {}),
@@ -468,7 +471,6 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 	const landingCounts = await landingCountsJob(db);
 	const requests = await requestsJob(db, now());
 	const pageViews = await pageViewsJob(db, now());
-	const locum = await locumJob(db, now());
 	const adminAlerts = await adminAlertsJob(db, now());
 	const rateLimits = await rateLimitsJob(db, now());
 	const auditLog = await auditLogJob(options.auditDb ?? db);

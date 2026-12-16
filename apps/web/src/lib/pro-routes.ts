@@ -24,6 +24,7 @@ export const PRO_ROUTES = {
 	notificationsUnsubscribe: "/pro/notifications/desabonnement",
 	locum: "/pro/remplacements",
 	locumProfile: "/pro/remplacements/profil",
+	locumAvailability: "/pro/remplacements/disponibilites",
 	locumNewMission: "/pro/remplacements/missions/nouvelle",
 	adminClaims: "/pro/admin/revendications",
 	adminReports: "/pro/admin/signalements",

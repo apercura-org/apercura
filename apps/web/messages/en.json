@@ -5256,7 +5256,7 @@
 			"owner": "Everything: the page, the team, the booking settings, the access log.",
 			"practitioner": "The agenda and the public page. Not the team, the booking settings or the access log.",
 			"assistant": "The agenda only: the day, the week, requests, appointments and blocks. Not the page, the team, the booking settings or the access log.",
-			"locum": "Replacements: the assistant can prepare and publish missions, read the applications and decline them. Accepting an application or cancelling a replacement is for the owner and the practitioners."
+			"locum": "Replacements: the assistant can prepare and publish missions, read the applications and decline them. Accepting an application, proposing a mission to a locum or cancelling a replacement is for the owner and the practitioners."
 		},
 		"invite": {
 			"heading": "Invite someone",
@@ -5332,27 +5332,30 @@
 			},
 			"practice": {
 				"heading": "Our missions",
-				"intro": "What your practice offers, and the answers it has received. Apercura sends no e-mail about replacements yet: come back here to follow them.",
+				"intro": "What your practice offers, and the answers it has received.",
 				"offer": "Offer a replacement"
 			},
 			"locum": {
 				"heading": "You, as a locum",
-				"intro": "Missions of your profession, at the distance and dates you choose. Apercura sends no e-mail about replacements yet: come back here to follow your applications.",
+				"intro": "Missions of your profession, at the distance and dates you choose, and what became of your answers.",
 				"inactive": "Your locum profile is not active. With it, you see the missions offered and can apply to them.",
 				"editProfile": "Edit your locum profile",
-				"activate": "Activate your locum profile"
+				"activate": "Activate your locum profile",
+				"availability": "Mark the days you can work"
 			},
 			"tabsLabel": "Replacements",
 			"tabs": {
 				"missions": "All missions",
 				"applications": "My applications",
-				"engagements": "My replacements"
+				"engagements": "My replacements",
+				"forYou": "For you",
+				"proposals": "Direct requests"
 			}
 		},
 		"profilePage": {
 			"metaTitle": "Locum profile",
 			"title": "Your locum profile",
-			"lead": "It is not published. A practice sees your base town, your software and your presentation only if you apply to one of its missions: with your application, and afterwards too, even once it is closed or withdrawn. Nobody else sees them.",
+			"lead": "It is not published. A practice sees your base town, your software and your presentation if you apply to one of its missions: with your application, and afterwards too, even once it is closed or withdrawn. If you let practices find you, those with a mission within your distance see your base town and your software. Nobody else sees them.",
 			"fromPage": "Your name and your occupation come from your Apercura page.",
 			"back": "Back to replacements"
 		},
@@ -5398,7 +5401,11 @@
 			"DECLINED": "The practice has declined your application to this mission.",
 			"APPLICATION_CLOSED": "This application has already been answered or withdrawn.",
 			"TERMS_CHANGED": "The days, the rate or the place changed after this application. The person has to confirm before you can accept.",
-			"TOO_MANY_REQUESTS": "You have reached today’s limit. Try again tomorrow."
+			"TOO_MANY_REQUESTS": "You have reached today’s limit. Try again tomorrow.",
+			"INVALID_DAYS": "These days cannot be marked: choose a period within the next 12 months.",
+			"PROPOSAL_CLOSED": "This request is over: it has been answered, or the time to answer has passed.",
+			"PROPOSAL_LIMIT": "Your practice can send 20 direct requests a day, and this would go over. Choose fewer people, or try again tomorrow.",
+			"FAVOURITES_FULL": "Your list is full. Remove someone, then try again."
 		},
 		"common": {
 			"generatedTitle": "{occupation}, {town}",
@@ -5439,7 +5446,20 @@
 				"engagement_cancelled": "The replacement was cancelled."
 			},
 			"loadFailed": "This could not be loaded. Check your connection and try again.",
-			"more": "Show more"
+			"more": "Show more",
+			"proposalStatus": {
+				"pending": "Waiting for an answer",
+				"accepted": "Accepted",
+				"declined": "Declined",
+				"closed": "Over"
+			},
+			"proposalReason": {
+				"expired": "The time to answer has passed.",
+				"filled": "Someone else has this mission.",
+				"mission_cancelled": "The practice withdrew the mission.",
+				"engagement_cancelled": "The replacement was cancelled."
+			},
+			"answerBefore": "To answer before {date}"
 		},
 		"profile": {
 			"town": "Your base town",
@@ -5461,7 +5481,9 @@
 			"save": "Save",
 			"activate": "Activate my profile",
 			"saving": "Saving",
-			"saved": "Your locum profile is saved."
+			"saved": "Your locum profile is saved.",
+			"findable": "Practices may find me",
+			"findableHint": "Off until you tick it. A practice with an open mission within your distance then sees your name, your page, your base town, your software and how many of its days suit you, and can ask you directly. Never your phone or your e-mail."
 		},
 		"form": {
 			"who": {
@@ -5592,7 +5614,7 @@
 		},
 		"engagements": {
 			"caption": "My replacements",
-			"none": "You have no replacement yet. One appears here when a practice accepts your application.",
+			"none": "You have no replacement yet. One appears here when a practice accepts your application, or when you accept a direct request.",
 			"upcoming": "In progress and upcoming",
 			"past": "Past and cancelled",
 			"columns": {
@@ -5637,7 +5659,7 @@
 			"cancelling": "Withdrawing",
 			"cancelDialog": {
 				"title": "Withdraw this mission?",
-				"body": "Nobody can apply any more, and the applications waiting for an answer are closed. This cannot be undone, but you can duplicate the mission.",
+				"body": "Nobody can apply any more, and the applications and direct requests waiting for an answer are closed. This cannot be undone, but you can duplicate the mission.",
 				"confirm": "Withdraw the mission"
 			},
 			"cancelled": "The mission is withdrawn."
@@ -5660,7 +5682,7 @@
 			"declined": "{name}’s application is declined.",
 			"acceptDialog": {
 				"title": "Confirm the replacement by {name}?",
-				"body": "You will see each other’s contact details. The other applications are closed. Apercura sends no e-mail: get in touch with each other.",
+				"body": "You will see each other’s contact details. The other applications are closed. Get in touch with each other to settle the rest.",
 				"confirm": "Confirm the replacement"
 			},
 			"declineDialog": {
@@ -5701,7 +5723,7 @@
 			"shared": "The practice sees your name, your page, your base town, your software, your presentation and your message. It sees your e-mail and your phone only if it accepts you.",
 			"submit": "Send my application",
 			"sending": "Sending",
-			"sent": "Your application is sent. The answer will appear here: Apercura sends no e-mail about it."
+			"sent": "Your application is sent. The answer will appear here."
 		},
 		"engagement": {
 			"stateLabel": "State of the replacement",
@@ -5732,12 +5754,142 @@
 			"cancelledNow": "The replacement is cancelled.",
 			"cancelDialog": {
 				"title": "Cancel this replacement?",
-				"body": "The other side sees your reason. The days are free again and the contact details are no longer shown. Apercura sends no e-mail: warn the other side directly.",
+				"body": "The other side sees your reason. The days are free again, and the contact details are no longer shown. Tell the other side directly as well.",
 				"reason": "Reason",
 				"reasonHint": "One sentence, read by the other side. Never any patient data.",
 				"reasonInvalid": "Give a reason, in plain text.",
 				"confirm": "Cancel the replacement"
 			}
+		},
+		"forYou": {
+			"intro": "Missions within your distance, on days you have not given away: the earliest first, then the nearest. Nobody can pay to come first.",
+			"none": "No open mission suits your profile at the moment. Each new one is compared with it, and appears here if it fits.",
+			"noTown": "Give a base town in your locum profile: without one, no mission can be measured from where you are.",
+			"caption": "Missions for you",
+			"why": "Why it suits you",
+			"reason": "{km} km away, {fit} of {days, plural, one {# day fits} other {# days fit}}",
+			"reasonDistance": "{km} km away",
+			"unmarked": "You have not marked any day: missions are chosen on distance alone.",
+			"asked": "Asked directly"
+		},
+		"proposals": {
+			"caption": "Direct requests",
+			"none": "No practice has asked you directly yet.",
+			"hidden": "Practices cannot find you for now. You can change it in your locum profile."
+		},
+		"answer": {
+			"heading": "A direct request",
+			"body": "The practice asks you to take this mission. It has already agreed: if you accept, the replacement is confirmed at once.",
+			"others": "Other people may have been asked: the first to accept has it.",
+			"until": "You can answer until {date}.",
+			"accept": "Accept the replacement",
+			"decline": "Decline",
+			"acceptDialog": {
+				"title": "Accept this replacement?",
+				"body": "It is confirmed at once, on the days and at the rate shown on this page. You will see each other’s contact details.",
+				"confirm": "Accept and confirm"
+			},
+			"declineDialog": {
+				"title": "Decline this request?",
+				"body": "The practice sees that you declined, and cannot ask you again for this mission.",
+				"confirm": "Decline the request"
+			},
+			"declined": "Your answer is sent.",
+			"unavailable": "You are already engaged on these dates: {dates}. Nothing has been confirmed.",
+			"state": {
+				"accepted": "You accepted this request.",
+				"declined": "You declined this request."
+			}
+		},
+		"find": {
+			"heading": "Ask a locum directly",
+			"lead": "Practitioners of the same profession who agreed to be found, and who travel as far as your practice. Those with the most days that fit come first, then the nearest: nobody can pay to come first. Their contact details are shown once the replacement is confirmed.",
+			"none": "Nobody who agreed to be found suits this mission for now. Practitioners can still apply to it.",
+			"choose": "Choose {name}",
+			"fit": "Available on {fit} of {days, plural, one {# day} other {# days}}",
+			"fitUnknown": "Availability not given",
+			"software": "Software known: {names}",
+			"refusal": {
+				"applied": "Has applied: answer the application.",
+				"asked": "Already asked",
+				"declined": "Declined this mission"
+			},
+			"chosen": "{count, plural, =0 {Nobody chosen} one {# person chosen} other {# people chosen}}",
+			"propose": "Propose the mission",
+			"nobody": "Choose at least one person.",
+			"tooMany": "Choose {count} people at most.",
+			"assistantNote": "The owner or a practitioner of the practice proposes a mission.",
+			"dialog": {
+				"title": "{count, plural, one {Propose this mission to # person?} other {Propose this mission to # people?}}",
+				"body": "You agree by asking: the first to accept has the mission at once, on the days and at the rate published. The others are told that it is filled.",
+				"delay": "Time to answer",
+				"delayHint": "The request ends at the latest when the first day starts.",
+				"hours": "{hours} hours",
+				"week": "7 days",
+				"confirm": "Send the request"
+			},
+			"sent": "{count, plural, =0 {No request sent.} one {# request sent.} other {# requests sent.}}",
+			"skipped": "{count, plural, one {# person no longer suits this mission, or has been asked already.} other {# people no longer suit this mission, or have been asked already.}}",
+			"sentHeading": "Requests sent"
+		},
+		"favourites": {
+			"keep": "Keep in my list",
+			"keepLabel": "Keep in my list: {name}",
+			"remove": "Remove from my list",
+			"removeLabel": "Remove from my list: {name}",
+			"kept": "{name} is in your list.",
+			"removed": "{name} is no longer in your list.",
+			"locums": {
+				"heading": "Locums we keep in mind",
+				"lead": "This list is private to your practice: the people in it are not told.",
+				"none": "Nobody yet. Add someone from a mission, an application or a replacement."
+			},
+			"practices": {
+				"heading": "Practices I keep in mind",
+				"lead": "This list is private to you: the practices are not told.",
+				"none": "None yet. Add a practice from one of its missions or a replacement."
+			},
+			"last": "Last replacement together: {period}"
+		},
+		"availabilityPage": {
+			"metaTitle": "Your availability",
+			"title": "Your availability",
+			"lead": "Mark the days you can work as a locum. A day you leave blank is unknown, never a refusal. A practice never sees this calendar: only how many days of its own mission suit you, if you let practices find you.",
+			"noProfile": "Activate your locum profile first, then mark your days."
+		},
+		"availability": {
+			"monthHeading": "Day by day",
+			"brush": "Mark the days you press as",
+			"clear": "Not marked",
+			"hint": "Press a day, or use the arrow keys to move and the Space bar to mark. Press it again to take the mark away. Page Up and Page Down change the month.",
+			"previous": "Previous month",
+			"next": "Next month",
+			"state": {
+				"full": "available all day",
+				"morning": "available in the morning",
+				"afternoon": "available in the afternoon",
+				"unknown": "not marked"
+			},
+			"taken": {
+				"full": "taken by a replacement",
+				"morning": "morning taken by a replacement",
+				"afternoon": "afternoon taken by a replacement"
+			},
+			"legend": {
+				"label": "Key",
+				"available": "Available",
+				"taken": "Taken by a replacement",
+				"halves": "Left half: morning. Right half: afternoon."
+			},
+			"set": "{day}: {state}.",
+			"periodHeading": "Several days at once",
+			"periodPart": "These days are",
+			"fill": "Mark these days",
+			"noWeekday": "Choose at least one weekday.",
+			"filled": "{count, plural, =0 {No day saved.} one {# day saved.} other {# days saved.}}",
+			"skipped": "{count, plural, one {# day was already taken by a replacement: it stays as it is.} other {# days were already taken by a replacement: they stay as they are.}}",
+			"saving": "Saving",
+			"saved": "Your days are saved."
 		}
 	},
 	"LocumRules": {
@@ -5846,6 +5998,50 @@
 			"booking_request": {
 				"title": "New request to answer",
 				"body": "A request for an appointment on {date} at {time} awaits your answer."
+			},
+			"locum_missions": {
+				"title": "New replacements for you",
+				"body": "{count, plural, one {# new replacement suits your profile.} other {# new replacements suit your profile.}}"
+			},
+			"locum_mission_urgent": {
+				"title": "A replacement starts soon",
+				"body": "A replacement that suits your profile starts on {date}."
+			},
+			"locum_application_received": {
+				"title": "New application",
+				"body": "Someone applied to your replacement of {date}."
+			},
+			"locum_application_accepted": {
+				"title": "Your application is accepted",
+				"body": "The replacement that starts on {date} is confirmed."
+			},
+			"locum_application_declined": {
+				"title": "Your application is declined",
+				"body": "The practice declined it for the replacement that starts on {date}."
+			},
+			"locum_mission_filled": {
+				"title": "A replacement is filled",
+				"body": "Someone else has the replacement that starts on {date}."
+			},
+			"locum_mission_withdrawn": {
+				"title": "A replacement is withdrawn",
+				"body": "The practice no longer offers the replacement that was to start on {date}."
+			},
+			"locum_engagement_cancelled": {
+				"title": "A replacement is cancelled",
+				"body": "The replacement that was to start on {date} will not take place as agreed."
+			},
+			"locum_proposal_received": {
+				"title": "A practice asks you directly",
+				"body": "A practice offers you a replacement that starts on {date}."
+			},
+			"locum_proposal_accepted": {
+				"title": "Your request is accepted",
+				"body": "The replacement that starts on {date} is confirmed."
+			},
+			"locum_proposal_declined": {
+				"title": "Your request is declined",
+				"body": "A locum declined the replacement that starts on {date}."
 			},
 			"unknown": {
 				"title": "New notification",

@@ -5256,7 +5256,7 @@
 			"owner": "Todo: la página, el equipo, los ajustes de reserva, el registro de accesos.",
 			"practitioner": "La agenda y la página pública. No el equipo, los ajustes de reserva ni el registro de accesos.",
 			"assistant": "Solo la agenda: el día, la semana, las solicitudes, las citas y los bloqueos. No la página, el equipo, los ajustes de reserva ni el registro de accesos.",
-			"locum": "Sustituciones: el asistente puede preparar y publicar ofertas, leer las candidaturas y rechazarlas. Aceptar una candidatura o cancelar una sustitución corresponde al titular y a los profesionales sanitarios."
+			"locum": "Sustituciones: el asistente puede preparar y publicar ofertas, leer las candidaturas y rechazarlas. Aceptar una candidatura, proponer una oferta a un sustituto o cancelar una sustitución corresponde al titular y a los profesionales sanitarios."
 		},
 		"invite": {
 			"heading": "Invitar a alguien",
@@ -5332,27 +5332,30 @@
 			},
 			"practice": {
 				"heading": "Nuestras ofertas",
-				"intro": "Lo que ofrece su consulta y las respuestas recibidas. Apercura todavía no envía correos sobre las sustituciones: vuelva aquí para seguirlas.",
+				"intro": "Lo que ofrece su consulta y las respuestas recibidas.",
 				"offer": "Ofrecer una sustitución"
 			},
 			"locum": {
 				"heading": "Usted, como sustituto",
-				"intro": "Ofertas de su profesión, a la distancia y en las fechas que elija. Apercura todavía no envía correos sobre las sustituciones: vuelva aquí para seguir sus candidaturas.",
+				"intro": "Ofertas de su profesión, a la distancia y en las fechas que elija, y lo que ha sido de sus respuestas.",
 				"inactive": "Su perfil de sustituto no está activo. Con él puede ver las ofertas y presentar su candidatura.",
 				"editProfile": "Modificar su perfil de sustituto",
-				"activate": "Activar su perfil de sustituto"
+				"activate": "Activar su perfil de sustituto",
+				"availability": "Indicar su disponibilidad"
 			},
 			"tabsLabel": "Sustituciones",
 			"tabs": {
 				"missions": "Todas las ofertas",
 				"applications": "Mis candidaturas",
-				"engagements": "Mis sustituciones"
+				"engagements": "Mis sustituciones",
+				"forYou": "Para usted",
+				"proposals": "Solicitudes directas"
 			}
 		},
 		"profilePage": {
 			"metaTitle": "Perfil de sustituto",
 			"title": "Su perfil de sustituto",
-			"lead": "No se publica. Una consulta ve su ciudad de base, sus programas y su presentación solo si usted presenta su candidatura a una de sus ofertas: con su candidatura, y también después, aunque esté cerrada o retirada. Nadie más los ve.",
+			"lead": "No se publica. Una consulta ve su ciudad de base, sus programas y su presentación si usted presenta su candidatura a una de sus ofertas: con su candidatura, y también después, aunque esté cerrada o retirada. Si permite que las consultas le encuentren, las que tienen una oferta a su alcance ven su ciudad de base y sus programas. Nadie más los ve.",
 			"fromPage": "Su nombre y su profesión proceden de su página de Apercura.",
 			"back": "Volver a las sustituciones"
 		},
@@ -5398,7 +5401,11 @@
 			"DECLINED": "La consulta ha rechazado su candidatura a esta oferta.",
 			"APPLICATION_CLOSED": "Esta candidatura ya ha recibido respuesta o se ha retirado.",
 			"TERMS_CHANGED": "Los días, la remuneración o el lugar han cambiado después de esta candidatura. La persona debe confirmar antes de que usted pueda aceptar.",
-			"TOO_MANY_REQUESTS": "Ha alcanzado el límite de hoy. Inténtelo de nuevo mañana."
+			"TOO_MANY_REQUESTS": "Ha alcanzado el límite de hoy. Inténtelo de nuevo mañana.",
+			"INVALID_DAYS": "Estos días no se pueden indicar: elija un periodo dentro de los próximos 12 meses.",
+			"PROPOSAL_CLOSED": "Esta solicitud ha terminado: ya tiene respuesta o el plazo ha vencido.",
+			"PROPOSAL_LIMIT": "Su consulta puede enviar 20 solicitudes directas al día, y con estas se superaría. Elija a menos personas o inténtelo de nuevo mañana.",
+			"FAVOURITES_FULL": "Su lista está llena. Quite a alguien e inténtelo de nuevo."
 		},
 		"common": {
 			"generatedTitle": "{occupation}, {town}",
@@ -5439,7 +5446,20 @@
 				"engagement_cancelled": "La sustitución se ha cancelado."
 			},
 			"loadFailed": "No se ha podido cargar. Compruebe su conexión e inténtelo de nuevo.",
-			"more": "Mostrar más"
+			"more": "Mostrar más",
+			"proposalStatus": {
+				"pending": "Pendiente de respuesta",
+				"accepted": "Aceptada",
+				"declined": "Rechazada",
+				"closed": "Terminada"
+			},
+			"proposalReason": {
+				"expired": "El plazo de respuesta ha vencido.",
+				"filled": "Otra persona se encarga de esta oferta.",
+				"mission_cancelled": "La consulta ha retirado la oferta.",
+				"engagement_cancelled": "La sustitución se ha cancelado."
+			},
+			"answerBefore": "Por responder antes del {date}"
 		},
 		"profile": {
 			"town": "Su ciudad de base",
@@ -5461,7 +5481,9 @@
 			"save": "Guardar",
 			"activate": "Activar mi perfil",
 			"saving": "Guardando",
-			"saved": "Su perfil de sustituto se ha guardado."
+			"saved": "Su perfil de sustituto se ha guardado.",
+			"findable": "Las consultas pueden encontrarme",
+			"findableHint": "Desactivado hasta que usted lo marque. Una consulta con una oferta a su alcance ve entonces su nombre, su página, su ciudad de base, sus programas y cuántos de sus días le convienen, y puede dirigirse a usted directamente. Nunca su teléfono ni su correo."
 		},
 		"form": {
 			"who": {
@@ -5592,7 +5614,7 @@
 		},
 		"engagements": {
 			"caption": "Mis sustituciones",
-			"none": "Todavía no tiene ninguna sustitución. Aparece aquí cuando una consulta acepta su candidatura.",
+			"none": "Todavía no tiene ninguna sustitución. Aparece aquí cuando una consulta acepta su candidatura o cuando usted acepta una solicitud directa.",
 			"upcoming": "En curso y próximas",
 			"past": "Pasadas y canceladas",
 			"columns": {
@@ -5637,7 +5659,7 @@
 			"cancelling": "Retirando",
 			"cancelDialog": {
 				"title": "¿Retirar esta oferta?",
-				"body": "Nadie más puede presentar su candidatura y las que están pendientes se cierran. No se puede deshacer, pero puede duplicar la oferta.",
+				"body": "Nadie más puede presentar su candidatura, y las candidaturas y solicitudes directas pendientes se cierran. No se puede deshacer, pero puede duplicar la oferta.",
 				"confirm": "Retirar la oferta"
 			},
 			"cancelled": "La oferta se ha retirado."
@@ -5660,7 +5682,7 @@
 			"declined": "La candidatura de {name} se ha rechazado.",
 			"acceptDialog": {
 				"title": "¿Confirmar la sustitución a cargo de {name}?",
-				"body": "Cada parte verá los datos de contacto de la otra. Las demás candidaturas se cierran. Apercura no envía ningún correo: pónganse en contacto directamente.",
+				"body": "Cada parte verá los datos de contacto de la otra. Las demás candidaturas se cierran. Pónganse en contacto para acordar el resto.",
 				"confirm": "Confirmar la sustitución"
 			},
 			"declineDialog": {
@@ -5701,7 +5723,7 @@
 			"shared": "La consulta ve su nombre, su página, su ciudad de base, sus programas, su presentación y su mensaje. Solo ve su correo y su teléfono si le acepta.",
 			"submit": "Enviar mi candidatura",
 			"sending": "Enviando",
-			"sent": "Su candidatura se ha enviado. La respuesta aparecerá aquí: Apercura no envía ningún correo al respecto."
+			"sent": "Su candidatura se ha enviado. La respuesta aparecerá aquí."
 		},
 		"engagement": {
 			"stateLabel": "Estado de la sustitución",
@@ -5732,12 +5754,142 @@
 			"cancelledNow": "La sustitución se ha cancelado.",
 			"cancelDialog": {
 				"title": "¿Cancelar esta sustitución?",
-				"body": "La otra parte ve su motivo. Los días quedan libres y los datos de contacto dejan de mostrarse. Apercura no envía ningún correo: avise directamente a la otra parte.",
+				"body": "La otra parte ve su motivo. Los días quedan libres y los datos de contacto dejan de mostrarse. Avise también directamente a la otra parte.",
 				"reason": "Motivo",
 				"reasonHint": "Una frase, que leerá la otra parte. Nunca datos de pacientes.",
 				"reasonInvalid": "Indique un motivo, en texto sin formato.",
 				"confirm": "Cancelar la sustitución"
 			}
+		},
+		"forYou": {
+			"intro": "Ofertas a su alcance, en días que aún no ha comprometido: primero las más próximas en el tiempo, después las más cercanas. Nadie puede pagar por salir antes.",
+			"none": "Ninguna oferta abierta encaja con su perfil en este momento. Cada nueva oferta se compara con él y aparece aquí si encaja.",
+			"noTown": "Indique una ciudad de base en su perfil de sustituto: sin ella no se puede medir ninguna distancia.",
+			"caption": "Ofertas para usted",
+			"why": "Por qué encaja",
+			"reason": "A {km} km, {fit} de {days, plural, one {# día le conviene} many {# días le convienen} other {# días le convienen}}",
+			"reasonDistance": "A {km} km",
+			"unmarked": "No ha indicado ningún día: las ofertas se eligen solo por la distancia.",
+			"asked": "Solicitud directa"
+		},
+		"proposals": {
+			"caption": "Solicitudes directas",
+			"none": "Ninguna consulta se ha dirigido todavía a usted directamente.",
+			"hidden": "Por ahora las consultas no pueden encontrarle. Puede cambiarlo en su perfil de sustituto."
+		},
+		"answer": {
+			"heading": "Una solicitud directa",
+			"body": "La consulta le propone esta oferta. Ya ha dado su acuerdo: si usted acepta, la sustitución queda confirmada de inmediato.",
+			"others": "Es posible que otras personas hayan recibido la misma solicitud: se encarga la primera que acepte.",
+			"until": "Puede responder hasta el {date}.",
+			"accept": "Aceptar la sustitución",
+			"decline": "Rechazar",
+			"acceptDialog": {
+				"title": "¿Aceptar esta sustitución?",
+				"body": "Queda confirmada de inmediato, en los días y con la remuneración que muestra esta página. Cada parte verá los datos de contacto de la otra.",
+				"confirm": "Aceptar y confirmar"
+			},
+			"declineDialog": {
+				"title": "¿Rechazar esta solicitud?",
+				"body": "La consulta ve que la ha rechazado y no puede volver a proponerle esta oferta.",
+				"confirm": "Rechazar la solicitud"
+			},
+			"declined": "Su respuesta se ha enviado.",
+			"unavailable": "Ya está comprometido en estas fechas: {dates}. No se ha confirmado nada.",
+			"state": {
+				"accepted": "Ha aceptado esta solicitud.",
+				"declined": "Ha rechazado esta solicitud."
+			}
+		},
+		"find": {
+			"heading": "Dirigirse directamente a un sustituto",
+			"lead": "Profesionales de la misma profesión que aceptan que se les encuentre y que se desplazan hasta su consulta. Primero aquellos a quienes convienen más días, después los más cercanos: nadie puede pagar por salir antes. Sus datos de contacto aparecen una vez confirmada la sustitución.",
+			"none": "Por ahora nadie que acepte ser encontrado encaja con esta oferta. Los profesionales pueden seguir presentando su candidatura.",
+			"choose": "Elegir a {name}",
+			"fit": "Disponible {fit} de {days, plural, one {# día} many {# días} other {# días}}",
+			"fitUnknown": "Disponibilidad no indicada",
+			"software": "Programas que conoce: {names}",
+			"refusal": {
+				"applied": "Ha presentado su candidatura: respóndala.",
+				"asked": "Solicitud ya enviada",
+				"declined": "Ha rechazado esta oferta"
+			},
+			"chosen": "{count, plural, =0 {Nadie elegido} one {# persona elegida} many {# personas elegidas} other {# personas elegidas}}",
+			"propose": "Proponer la oferta",
+			"nobody": "Elija al menos a una persona.",
+			"tooMany": "Elija a {count} personas como máximo.",
+			"assistantNote": "Quien propone una oferta es el titular o un profesional sanitario de la consulta.",
+			"dialog": {
+				"title": "{count, plural, one {¿Proponer esta oferta a # persona?} many {¿Proponer esta oferta a # personas?} other {¿Proponer esta oferta a # personas?}}",
+				"body": "Al enviar la solicitud da su acuerdo: la primera persona que acepte se encarga de inmediato, en los días y con la remuneración publicados. A las demás se les informa de que ya está cubierta.",
+				"delay": "Plazo de respuesta",
+				"delayHint": "La solicitud termina como muy tarde al empezar el primer día.",
+				"hours": "{hours} horas",
+				"week": "7 días",
+				"confirm": "Enviar la solicitud"
+			},
+			"sent": "{count, plural, =0 {Ninguna solicitud enviada.} one {# solicitud enviada.} many {# solicitudes enviadas.} other {# solicitudes enviadas.}}",
+			"skipped": "{count, plural, one {# persona ya no encaja con esta oferta o ya recibió una solicitud.} many {# personas ya no encajan con esta oferta o ya recibieron una solicitud.} other {# personas ya no encajan con esta oferta o ya recibieron una solicitud.}}",
+			"sentHeading": "Solicitudes enviadas"
+		},
+		"favourites": {
+			"keep": "Guardar en mi lista",
+			"keepLabel": "Guardar en mi lista: {name}",
+			"remove": "Quitar de mi lista",
+			"removeLabel": "Quitar de mi lista: {name}",
+			"kept": "{name} está en su lista.",
+			"removed": "{name} ya no está en su lista.",
+			"locums": {
+				"heading": "Sustitutos que recordamos",
+				"lead": "Esta lista es privada de su consulta: las personas que figuran en ella no lo saben.",
+				"none": "Nadie por ahora. Añada a alguien desde una oferta, una candidatura o una sustitución."
+			},
+			"practices": {
+				"heading": "Consultas que recuerdo",
+				"lead": "Esta lista es solo suya: las consultas no lo saben.",
+				"none": "Ninguna por ahora. Añada una consulta desde una de sus ofertas o una sustitución."
+			},
+			"last": "Última sustitución juntos: {period}"
+		},
+		"availabilityPage": {
+			"metaTitle": "Su disponibilidad",
+			"title": "Su disponibilidad",
+			"lead": "Indique los días en que puede hacer sustituciones. Un día en blanco es desconocido, nunca un rechazo. Una consulta nunca ve este calendario: solo cuántos días de su propia oferta le convienen, si permite que las consultas le encuentren.",
+			"noProfile": "Active antes su perfil de sustituto y después indique sus días."
+		},
+		"availability": {
+			"monthHeading": "Día por día",
+			"brush": "Los días que pulse quedan como",
+			"clear": "Sin indicar",
+			"hint": "Pulse un día, o muévase con las flechas y marque con la barra espaciadora. Púlselo de nuevo para quitar la marca. Re Pág y Av Pág cambian de mes.",
+			"previous": "Mes anterior",
+			"next": "Mes siguiente",
+			"state": {
+				"full": "disponible todo el día",
+				"morning": "disponible por la mañana",
+				"afternoon": "disponible por la tarde",
+				"unknown": "sin indicar"
+			},
+			"taken": {
+				"full": "ocupado por una sustitución",
+				"morning": "mañana ocupada por una sustitución",
+				"afternoon": "tarde ocupada por una sustitución"
+			},
+			"legend": {
+				"label": "Leyenda",
+				"available": "Disponible",
+				"taken": "Ocupado por una sustitución",
+				"halves": "Mitad izquierda: mañana. Mitad derecha: tarde."
+			},
+			"set": "{day}: {state}.",
+			"periodHeading": "Varios días a la vez",
+			"periodPart": "Estos días son",
+			"fill": "Indicar estos días",
+			"noWeekday": "Elija al menos un día de la semana.",
+			"filled": "{count, plural, =0 {Ningún día guardado.} one {# día guardado.} many {# días guardados.} other {# días guardados.}}",
+			"skipped": "{count, plural, one {# día ya estaba ocupado por una sustitución: no cambia.} many {# días ya estaban ocupados por una sustitución: no cambian.} other {# días ya estaban ocupados por una sustitución: no cambian.}}",
+			"saving": "Guardando",
+			"saved": "Sus días están guardados."
 		}
 	},
 	"LocumRules": {
@@ -5846,6 +5998,50 @@
 			"booking_request": {
 				"title": "Nueva solicitud por responder",
 				"body": "Una solicitud de cita para el {date} a las {time} espera su respuesta."
+			},
+			"locum_missions": {
+				"title": "Nuevas sustituciones para usted",
+				"body": "{count, plural, one {# nueva sustitución encaja con su perfil.} many {# nuevas sustituciones encajan con su perfil.} other {# nuevas sustituciones encajan con su perfil.}}"
+			},
+			"locum_mission_urgent": {
+				"title": "Una sustitución empieza pronto",
+				"body": "Una sustitución que encaja con su perfil empieza el {date}."
+			},
+			"locum_application_received": {
+				"title": "Nueva candidatura",
+				"body": "Alguien ha presentado su candidatura a su sustitución del {date}."
+			},
+			"locum_application_accepted": {
+				"title": "Su candidatura ha sido aceptada",
+				"body": "La sustitución que empieza el {date} está confirmada."
+			},
+			"locum_application_declined": {
+				"title": "Su candidatura ha sido rechazada",
+				"body": "La consulta la ha rechazado para la sustitución que empieza el {date}."
+			},
+			"locum_mission_filled": {
+				"title": "Una sustitución ya está cubierta",
+				"body": "Otra persona hará la sustitución que empieza el {date}."
+			},
+			"locum_mission_withdrawn": {
+				"title": "Una sustitución se ha retirado",
+				"body": "La consulta ya no ofrece la sustitución que debía empezar el {date}."
+			},
+			"locum_engagement_cancelled": {
+				"title": "Una sustitución se ha cancelado",
+				"body": "La sustitución que debía empezar el {date} no tendrá lugar como se acordó."
+			},
+			"locum_proposal_received": {
+				"title": "Una consulta se dirige a usted",
+				"body": "Una consulta le ofrece una sustitución que empieza el {date}."
+			},
+			"locum_proposal_accepted": {
+				"title": "Su solicitud ha sido aceptada",
+				"body": "La sustitución que empieza el {date} está confirmada."
+			},
+			"locum_proposal_declined": {
+				"title": "Su solicitud ha sido rechazada",
+				"body": "Un sustituto ha rechazado la sustitución que empieza el {date}."
 			},
 			"unknown": {
 				"title": "Nueva notificación",

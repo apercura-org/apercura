@@ -265,6 +265,11 @@
 	);
 }
 
+/* Half a day already taken: ink lines close enough to read in a mark a few pixels high. */
+@utility taken-hatch {
+	background-image: repeating-linear-gradient(135deg, var(--color-ink) 0 1px, transparent 1px 4px);
+}
+
 /* Times, fees, counts and numbers that line up: Allo's tabular figures. */
 @utility tabular {
 	font-variant-numeric: tabular-nums lining-nums;

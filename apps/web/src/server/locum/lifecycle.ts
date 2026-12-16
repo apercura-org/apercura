@@ -6,6 +6,10 @@ import { at } from "~/server/booking/sql-time";
 import type { Executor, Transaction } from "~/server/db-executor";
 import { LOCUM_RETENTION, retentionMonths } from "~/server/retention-config";
 import { todaySql } from "./clock";
+import { closeProposals } from "./closing";
+import { locumEnabled } from "./config";
+import { alertLocums, matchLocums } from "./matching";
+import { tellOtherSide } from "./notices";
 
 /*
  * What happens to replacements when a person or a practice leaves, and with time. None of it
@@ -22,13 +26,28 @@ async function cancelLiveEngagements(
 	},
 	nowMs: number,
 ) {
-	const cancelled = await tx.execute<{ id: string }>(sql`
+	// Their days are free again: the profiles first, which keeps the module's lock order.
+	await tx.execute(sql`
+		update locum.profiles set revision = revision + 1
+		where id in (
+			select e.profile_id from locum.engagements e
+			where ${scope} and e.status = 'confirmed'
+				and e.ends_on >= ${todaySql(sql.raw("e.time_zone"), nowMs)}
+		)
+	`);
+	const cancelled = await tx.execute<{
+		id: string;
+		organization_id: string | null;
+		profile_id: string | null;
+		starts_on: string;
+		time_zone: string;
+	}>(sql`
 		update locum.engagements e
 		set status = 'cancelled', cancelled_at = ${at(nowMs)}, cancelled_by = ${by.side},
 			cancel_cause = ${by.cause}, updated_at = now()
 		where ${scope} and e.status = 'confirmed'
 			and e.ends_on >= ${todaySql(sql.raw("e.time_zone"), nowMs)}
-		returning e.id
+		returning e.id, e.organization_id, e.profile_id, e.starts_on::text, e.time_zone
 	`);
 	const ids = [...cancelled].map((row) => row.id);
 	if (ids.length > 0) {
@@ -40,13 +59,28 @@ async function cancelLiveEngagements(
 			)})
 		`);
 	}
+	for (const row of cancelled) {
+		await tellOtherSide(
+			tx,
+			{
+				id: row.id,
+				organizationId: row.organization_id,
+				profileId: row.profile_id,
+				startsOn: row.starts_on,
+				timeZone: row.time_zone,
+			},
+			by.side,
+			nowMs,
+		);
+	}
 	return ids.length;
 }
 
 /**
- * A practice closes: its missions are withdrawn, the applications it received are closed and its
- * confirmed engagements that are not over are cancelled. The organization's own deletion then
- * removes the missions; past engagements keep the names they copied until their retention.
+ * A practice closes: its missions are withdrawn, the applications it received and the proposals it
+ * sent are closed, and its confirmed engagements that are not over are cancelled. Neither side
+ * keeps the other in mind any more. The organization's own deletion then removes the missions;
+ * past engagements keep the names they copied until their retention.
  */
 export async function closeLocumPractice(
 	tx: Transaction,
@@ -69,6 +103,12 @@ export async function closeLocumPractice(
 		{ side: "practice", cause: "practice_closed" },
 		nowMs,
 	);
+	await tx.execute(sql`
+		delete from locum.favourite_locums where organization_id = ${organizationId}
+	`);
+	await tx.execute(sql`
+		delete from locum.favourite_practices where organization_id = ${organizationId}
+	`);
 	if (missions.length === 0) return { missions: 0, engagements };
 	const ids = missions.map((mission) => mission.id);
 	const decidedAt = new Date(nowMs);
@@ -76,6 +116,7 @@ export async function closeLocumPractice(
 		.update(locumApplications)
 		.set({ status: "rejected", reason: "mission_cancelled", decidedAt })
 		.where(and(inArray(locumApplications.missionId, ids), eq(locumApplications.status, "pending")));
+	await closeProposals(tx, ids, "mission_cancelled", nowMs);
 	const withdrawn = await tx.execute(sql`
 		update locum.missions m
 		set status = 'cancelled', revision = m.revision + 1, updated_at = now()
@@ -92,12 +133,21 @@ export async function closeLocumPractice(
 		where m.id = a.mission_id and m.organization_id = ${organizationId}
 			and m.status = 'cancelled' and a.status = 'accepted'
 	`);
+	await tx.execute(sql`
+		update locum.proposals q
+		set status = 'closed', reason = 'engagement_cancelled', decided_at = ${at(nowMs)},
+			updated_at = now()
+		from locum.missions m
+		where m.id = q.mission_id and m.organization_id = ${organizationId}
+			and m.status = 'cancelled' and q.status = 'accepted'
+	`);
 	return { missions: withdrawn.count ?? 0, engagements };
 }
 
 /**
  * A person leaves, or loses their page to its rightful owner: their confirmed engagements that
- * are not over are cancelled, then their profile is erased with their applications.
+ * are not over are cancelled, then their profile is erased with their applications, the days they
+ * marked, the proposals they received and the favourites on both sides.
  */
 export async function eraseLocumProfile(
 	tx: Transaction,
@@ -120,9 +170,12 @@ export async function eraseLocumProfile(
 }
 
 /**
- * The `locum` job: writes down what reads already derive (expired missions, completed
- * engagements), then deletes what is older than LOCUM_RETENTION_MONTHS after its last day. The
- * applications go with their mission, the days with their engagement.
+ * The `locum` job: writes down what reads already derive (expired missions and proposals,
+ * completed engagements), then deletes what is older than LOCUM_RETENTION_MONTHS after its last
+ * day, and at once what no longer serves: the days gone by, the matches of missions that are not
+ * open, the memory of alerts about missions that are over. The applications and the proposals go
+ * with their mission, the days with their engagement. With the feature on, it then matches what
+ * changed and tells the people concerned (matching.ts).
  */
 export async function runLocumJob(db: Database, nowMs: number) {
 	const expired = await db.transaction(async (tx) => {
@@ -152,21 +205,47 @@ export async function runLocumJob(db: Database, nowMs: number) {
 		update locum.engagements e set status = 'completed', updated_at = now()
 		where e.status = 'confirmed' and e.ends_on < ${todaySql(sql.raw("e.time_zone"), nowMs)}
 	`);
+	const lapsed = await db.execute(sql`
+		update locum.proposals
+		set status = 'closed', reason = 'expired', decided_at = expires_at, updated_at = now()
+		where status = 'pending' and expires_at <= ${at(nowMs)}
+	`);
+	// The earliest civil day anywhere: a day marked in Martinique is kept until it is over there.
+	await db.execute(sql`
+		delete from locum.availability where date < (${at(nowMs)} at time zone 'UTC')::date - 1
+	`);
+	await db.execute(sql`
+		delete from locum.mission_matches where mission_id in (
+			select id from locum.missions where status <> 'open'
+		)
+	`);
+	await db.execute(sql`
+		delete from locum.mission_alerts where mission_id in (
+			select id from locum.missions
+			where status in ('cancelled', 'expired')
+				or starts_on < (${at(nowMs)} at time zone 'UTC')::date - 1
+		)
+	`);
 	const limit = sql`(${at(nowMs)} - make_interval(months => ${retentionMonths(LOCUM_RETENTION)}))::date`;
 	const engagements = await db.execute(sql`delete from locum.engagements where ends_on < ${limit}`);
 	const missions = await db.execute(sql`delete from locum.missions where ends_on < ${limit}`);
 	return {
 		expired,
 		completed: completed.count ?? 0,
+		lapsed: lapsed.count ?? 0,
 		engagements: engagements.count ?? 0,
 		missions: missions.count ?? 0,
+		...(locumEnabled()
+			? { matched: await matchLocums(db, nowMs), alerted: await alertLocums(db, nowMs) }
+			: {}),
 	};
 }
 
 /**
  * The account's replacements for its data export (GDPR art. 15 and 20), on both sides: the
- * person's profile, applications and engagements, then the missions and engagements of the
- * practices they own. The people who applied to those are other people: they are only counted.
+ * person's profile, the days they marked, their matches, applications, proposals, favourites and
+ * engagements, then the missions and engagements of the practices they own. The people who
+ * applied to those, were asked or are kept in mind are other people: they are only counted.
  */
 export async function exportLocum(
 	db: Executor,
@@ -178,7 +257,7 @@ export async function exportLocum(
 	)`;
 	const [profile] = await db.execute<Record<string, unknown>>(sql`
 		select p.name as "baseTown", x.travel_radius_km as "travelRadiusKm", x.software, x.phone,
-			x.presentation, x.active, x.created_at as "createdAt", x.updated_at as "updatedAt"
+			x.presentation, x.active, x.findable, x.created_at as "createdAt", x.updated_at as "updatedAt"
 		from locum.profiles x left join directory.places p on p.id = x.base_place_id
 		where x.user_id = ${input.userId}
 	`);
@@ -186,6 +265,30 @@ export async function exportLocum(
 		select x.mission_id as "missionId", x.message, x.status, x.reason,
 			x.created_at as "createdAt", x.decided_at as "decidedAt"
 		from locum.applications x join locum.profiles f on f.id = x.profile_id
+		where f.user_id = ${input.userId} order by x.created_at
+	`);
+	const availability = await db.execute<Record<string, unknown>>(sql`
+		select x.date, x.part from locum.availability x join locum.profiles f on f.id = x.profile_id
+		where f.user_id = ${input.userId} order by x.date
+	`);
+	const matches = await db.execute<Record<string, unknown>>(sql`
+		select x.mission_id as "missionId", x.meters as "distanceMeters",
+			x.fitting_days as "fittingDays", x.created_at as "createdAt",
+			(select t.alerted_at from locum.mission_alerts t
+				where t.mission_id = x.mission_id and t.profile_id = x.profile_id) as "toldAt"
+		from locum.mission_matches x join locum.profiles f on f.id = x.profile_id
+		where f.user_id = ${input.userId} order by x.created_at, x.mission_id
+	`);
+	const proposals = await db.execute<Record<string, unknown>>(sql`
+		select x.mission_id as "missionId", x.status, x.reason, x.expires_at as "expiresAt",
+			x.created_at as "createdAt", x.decided_at as "decidedAt"
+		from locum.proposals x join locum.profiles f on f.id = x.profile_id
+		where f.user_id = ${input.userId} order by x.created_at
+	`);
+	const favourites = await db.execute<Record<string, unknown>>(sql`
+		select o.name as "practice", x.created_at as "createdAt"
+		from locum.favourite_practices x join locum.profiles f on f.id = x.profile_id
+		join directory.organization o on o.id = x.organization_id
 		where f.user_id = ${input.userId} order by x.created_at
 	`);
 	const owned = sql`x.organization_id = any (array[${sql.join(
@@ -215,13 +318,26 @@ export async function exportLocum(
 			x.housing, x.on_call as "onCall", ${days("mission")} as days, x.status,
 			x.published_at as "publishedAt", x.created_at as "createdAt",
 			(select count(*)::int from locum.applications a where a.mission_id = x.id)
-				as "applicationsReceived"
+				as "applicationsReceived",
+			(select count(*)::int from locum.proposals q where q.mission_id = x.id)
+				as "proposalsSent"
 		from locum.missions x where ${owned} order by x.starts_on, x.id
+	`);
+	const [kept] = await db.execute<{ count: number }>(sql`
+		select count(*)::int as count from locum.favourite_locums x where ${owned}
 	`);
 	return {
 		profile: profile ?? null,
+		availability: [...availability],
+		matches: [...matches],
 		applications: [...applications],
+		proposals: [...proposals],
+		favourites: [...favourites],
 		engagements: [...asLocum],
-		practices: { missions: [...missions], engagements: [...asPractice] },
+		practices: {
+			missions: [...missions],
+			engagements: [...asPractice],
+			favouriteLocums: kept?.count ?? 0,
+		},
 	};
 }

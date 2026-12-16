@@ -16,6 +16,7 @@ import type { Executor, Transaction } from "~/server/db-executor";
 import { todayIn } from "./clock";
 import { LOCUM_LIMITS } from "./config";
 import { LocumError, type LocumErrorCode } from "./errors";
+import { missionPath, notice, tellLocums, tellPractice } from "./notices";
 import { ownProfileId, requireLocum } from "./profile";
 import { isOffered, toKm } from "./search";
 
@@ -39,6 +40,17 @@ export async function lockProfile(tx: Transaction, profileId: string) {
 		.where(eq(locumProfiles.id, profileId))
 		.for("no key update");
 	return profile ?? null;
+}
+
+/**
+ * Makes the job compare the profile with the open missions again: the days it can give changed.
+ * Takes the profile's lock, like `lockProfile`.
+ */
+export async function matchAgain(tx: Transaction, profileId: string) {
+	await tx
+		.update(locumProfiles)
+		.set({ revision: sql`${locumProfiles.revision} + 1` })
+		.where(eq(locumProfiles.id, profileId));
 }
 
 /** Answers an open mission, once. The terms the person read are named by their revision. */
@@ -97,6 +109,19 @@ export async function applyToMission(
 				})
 				.returning({ id: locumApplications.id });
 			if (!created) throw new Error("Application not inserted");
+			await tellPractice(
+				tx,
+				mission.organizationId,
+				notice(
+					"locum_application_received",
+					mission,
+					{
+						path: missionPath(mission.id),
+						dedupeKey: `locum-application:${created.id}:received`,
+					},
+					input.nowMs,
+				),
+			);
 			return created;
 		});
 	} catch (error) {
@@ -167,15 +192,35 @@ export async function declineApplication(
 	db: Database,
 	input: { organizationId: string; applicationId: string; nowMs: number },
 ) {
-	const updated = await db.execute(sql`
-		update locum.applications a
-		set status = 'rejected', reason = 'declined', decided_at = now(), updated_at = now()
-		from locum.missions m
-		where a.id = ${input.applicationId}::uuid and a.status = 'pending'
-			and m.id = a.mission_id and m.organization_id = ${input.organizationId}
-		returning a.id
-	`);
-	if (updated.length === 0) throw new LocumError("APPLICATION_CLOSED");
+	await db.transaction(async (tx) => {
+		const [declined] = await tx.execute<{
+			profile_id: string;
+			mission_id: string;
+			starts_on: string;
+			time_zone: string;
+		}>(sql`
+			update locum.applications a
+			set status = 'rejected', reason = 'declined', decided_at = now(), updated_at = now()
+			from locum.missions m
+			where a.id = ${input.applicationId}::uuid and a.status = 'pending'
+				and m.id = a.mission_id and m.organization_id = ${input.organizationId}
+			returning a.profile_id, m.id as mission_id, m.starts_on::text, m.time_zone
+		`);
+		if (!declined) throw new LocumError("APPLICATION_CLOSED");
+		await tellLocums(
+			tx,
+			[declined.profile_id],
+			notice(
+				"locum_application_declined",
+				{ startsOn: declined.starts_on, timeZone: declined.time_zone },
+				{
+					path: missionPath(declined.mission_id),
+					dedupeKey: `locum-application:${input.applicationId}:declined`,
+				},
+				input.nowMs,
+			),
+		);
+	});
 }
 
 /**
@@ -190,6 +235,8 @@ export async function missionApplications(
 ) {
 	const rows = await db.execute<{
 		id: string;
+		profile_id: string;
+		favourite: boolean;
 		status: ApplicationStatus;
 		reason: string | null;
 		message: string | null;
@@ -205,7 +252,12 @@ export async function missionApplications(
 		terms_current: boolean;
 		created_at: string;
 	}>(sql`
-		select a.id, a.status, a.reason, a.message, lp.first_name || ' ' || lp.last_name as name,
+		select a.id, f.id as profile_id,
+			exists (
+				select 1 from locum.favourite_locums k
+				where k.organization_id = m.organization_id and k.profile_id = f.id
+			) as favourite,
+			a.status, a.reason, a.message, lp.first_name || ' ' || lp.last_name as name,
 			lp.slug, lp.listing_slug, lp.civility_code, base.name as town,
 			round(st_distance(coalesce(s.location, pl.centroid), base.centroid))::int as meters,
 			f.software, m.software as mission_software, f.presentation,
@@ -223,6 +275,9 @@ export async function missionApplications(
 	`);
 	return [...rows].map((row) => ({
 		id: row.id,
+		/** For the practice's own list of favourites. */
+		profileId: row.profile_id,
+		favourite: row.favourite,
 		status: row.status,
 		reason: row.reason,
 		message: row.message,
@@ -243,8 +298,8 @@ export async function missionApplications(
 	}));
 }
 
-/** Days the profile already gave, from a date on. */
-async function engagedDays(db: Executor, profileId: string): Promise<LocumDay[]> {
+/** The half-days the profile has given, its replacements not being cancelled. */
+export async function engagedDays(db: Executor, profileId: string): Promise<LocumDay[]> {
 	const rows = await db.execute<{ date: string; part: LocumDay["part"] }>(sql`
 		select date::text, part from locum.engagement_days
 		where profile_id = ${profileId}::uuid and live

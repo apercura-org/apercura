@@ -104,7 +104,14 @@ export function RadioGroup({
 		(child): child is ReactElement<RadioProps> => isValidElement(child) && child.type === Radio,
 	);
 	return (
-		<div className={cn("flex flex-col", className)}>
+		<div
+			className={cn(
+				"flex flex-col",
+				// On a phone, the options that do not fit go to the next line whole.
+				orientation === "horizontal" && "[&_[role=radiogroup]]:flex-wrap",
+				className,
+			)}
+		>
 			<AstryxIntl>
 				<RadioList
 					ref={group}

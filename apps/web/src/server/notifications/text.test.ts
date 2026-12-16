@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { isNotificationPath, NOTIFICATION_KINDS } from "./kinds";
+import { isNotificationPath, NOTIFICATION_KINDS, type NotificationKind } from "./kinds";
 import { messageLocale, notificationText } from "./text";
 
+const replacement = { startsOn: "2027-01-12" };
 const slot = { startsAt: Date.parse("2027-01-12T09:00:00Z"), timeZone: "Europe/Paris" };
 
 describe("the sentences of a notification", () => {
@@ -15,6 +16,18 @@ describe("the sentences of a notification", () => {
 		);
 	});
 
+	it("writes the first day of a replacement, and one mission or several", () => {
+		expect(notificationText("en", "locum_proposal_received", replacement).body).toBe(
+			"A practice offers you a replacement that starts on 12 January.",
+		);
+		expect(notificationText("fr", "locum_missions", { count: 1 }).body).toBe(
+			"1 nouveau remplacement correspond à votre profil.",
+		);
+		expect(notificationText("fr", "locum_missions", { count: 4 }).body).toBe(
+			"4 nouveaux remplacements correspondent à votre profil.",
+		);
+	});
+
 	it("names the practitioner of a claim", () => {
 		expect(notificationText("de", "claim_approved", { practitioner: "Camille Exemple" }).body).toBe(
 			"Sie verwalten jetzt die Seite von Camille Exemple.",
@@ -23,10 +36,13 @@ describe("the sentences of a notification", () => {
 
 	it.each(["fr", "en", "de", "es", "it"] as const)("has every kind in %s", (locale) => {
 		for (const kind of Object.keys(NOTIFICATION_KINDS)) {
-			const params = kind.startsWith("claim") ? { practitioner: "Camille Exemple" } : slot;
+			const params = [{ practitioner: "Camille Exemple" }, slot, { count: 3 }, replacement].find(
+				(candidate) =>
+					NOTIFICATION_KINDS[kind as NotificationKind].params.safeParse(candidate).success,
+			);
 			const { title, body } = notificationText(locale, kind, params);
 			expect(title, kind).not.toMatch(/Notifications\.|\{/);
-			expect(body, kind).toMatch(/Camille Exemple|10:00/);
+			expect(body, kind).toMatch(/Camille Exemple|10:00|\b3\b|\b12\b/);
 		}
 	});
 
@@ -49,6 +65,13 @@ describe("what a kind may carry", () => {
 		const { params } = NOTIFICATION_KINDS.booking_confirmed;
 		expect(params.safeParse(slot).success).toBe(true);
 		expect(params.safeParse({ ...slot, patient: "Camille Exemple" }).success).toBe(false);
+	});
+
+	it("never carries a name, a place or a reason about a replacement", () => {
+		const { params } = NOTIFICATION_KINDS.locum_engagement_cancelled;
+		expect(params.safeParse(replacement).success).toBe(true);
+		expect(params.safeParse({ ...replacement, reason: "ill" }).success).toBe(false);
+		expect(params.safeParse({ ...replacement, practice: "Cabinet Exemple" }).success).toBe(false);
 	});
 
 	it("only opens pages of the practitioner space", () => {

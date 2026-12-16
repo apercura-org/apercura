@@ -120,7 +120,7 @@ test, reflow at 390 px and a Lighthouse CI score of 100. What is left is manual:
    at a time.
 4. **Pages managed by their structure**: health centres, multi-professional practices (MSP) and
    clinics edit their own establishment page and the agendas they host.
-5. **Locum marketplace**: its first slice is built, off by default (`FEATURE_LOCUM`). What it does
+5. **Locum marketplace**: its first two slices are built, off by default (`FEATURE_LOCUM`). What it does
    and what remains are in its own section below.
 6. **Two-way calendar sync** with Google and Microsoft calendars. The private `.ics` feed exists
    today; this adds the other direction.
@@ -834,30 +834,31 @@ module can be rebuilt without it.
 
 ### Where it stands
 
-The first slice is built, for France and five professions (doctors, dentists, midwives, nurses and
+The first two slices are built, for France and five professions (doctors, dentists, midwives, nurses and
 physiotherapists), behind `FEATURE_LOCUM`, off by default. How it works: [docs/locum.md](docs/locum.md).
 
 - **Done**: the locum profile, missions with precise days, the list of open missions with its
   filters, applications, engagements with a copy of the agreed terms, cancellation by either side,
   contact details once confirmed, the history of both sides, and the steps each profession's code of
-  conduct asks for, with their articles.
-- **Remaining**: the matching job with its alerts, notifications by e-mail and in the app, the
-  availability calendar, the search for locums, direct booking, messaging, favourites, licences of
-  students allowed to replace, contracts and fee statements. Countries other than France.
+  conduct asks for, with their articles. Then the matching job and its "For you" list, the alerts (in
+  the app, by e-mail and on devices), the availability calendar, the search for locums who agreed to
+  be found, direct proposals and private favourites.
+- **Remaining**: messaging, licences of students allowed to replace, contracts and fee statements.
+  Countries other than France.
 
 ### Scope
 
-| Feature             | What it does                                                                                                                                                                                                                                                                                                          |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Missions**        | A practice posts a replacement need: title, specialty, dates, daily rate, place, description. Status `open`, `filled`, `cancelled` or `expired`. A mission that starts within 48 hours is flagged urgent automatically.                                                                                               |
-| **Applications**    | A locum applies with a message; the practice accepts or declines. Status `pending`, `accepted` or `rejected`. Accepting one application fills the mission.                                                                                                                                                            |
-| **Alerts**          | A locum sets criteria (specialties, a home location with a radius in km, default 50, between 1 and 500, a minimum daily rate) and channels (e-mail, in-app). A new mission that matches notifies them; an urgent mission says so. Locums without criteria are matched on their profile (specialty and travel radius). |
-| **Availability**    | A per-day calendar: the locum marks days as available or not, with an optional note. One row per locum and day.                                                                                                                                                                                                       |
-| **Direct booking**  | A practice asks a locum for given dates, with or without a mission; the locum confirms or declines. Status `pending`, `confirmed`, `rejected` or `cancelled`, with a cancellation deadline.                                                                                                                           |
-| **Messaging**       | One conversation per practice and locum pair.                                                                                                                                                                                                                                                                         |
-| **Favourites**      | A practice keeps a list of locums it has worked with.                                                                                                                                                                                                                                                                 |
-| **History**         | Past missions for both sides.                                                                                                                                                                                                                                                                                         |
-| **Marketplace hub** | Three tabs for the locum: "For you" (matching their alerts), "All missions", "My applications".                                                                                                                                                                                                                       |
+| Feature             | What it does                                                                                                                                                                                                                                                                                                                                    |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Missions**        | A practice posts a replacement need: title, specialty, dates, daily rate, place, description. Status `open`, `filled`, `cancelled` or `expired`. A mission that starts within 48 hours is flagged urgent automatically.                                                                                                                         |
+| **Applications**    | A locum applies with a message; the practice accepts or declines. Status `pending`, `accepted` or `rejected`. Accepting one application fills the mission.                                                                                                                                                                                      |
+| **Alerts**          | A new mission that suits a locum notifies them: same profession and specialty, within their own radius (default 50 km, between 1 and 500), with at least one day that fits if they marked any. One digest an hour at most; an urgent mission at once. Channels: in the app, by e-mail, on devices. No criteria of their own beside the profile. |
+| **Availability**    | A per-day calendar: the locum marks the days, mornings or afternoons they can work. No mark means unknown. One row per locum and day.                                                                                                                                                                                                           |
+| **Direct booking**  | A practice proposes one of its missions to one or several locums who agreed to be found; the first to accept has it. Status `pending`, `accepted`, `declined` or `closed`, with a time to answer that the practice chooses.                                                                                                                     |
+| **Messaging**       | One conversation per practice and locum pair.                                                                                                                                                                                                                                                                                                   |
+| **Favourites**      | A private list on each side, never shown to the other: no note, no rating.                                                                                                                                                                                                                                                                      |
+| **History**         | Past missions for both sides.                                                                                                                                                                                                                                                                                                                   |
+| **Marketplace hub** | Tabs for the locum: "For you" (the matches), "All missions", "Direct requests", "My applications", "My replacements".                                                                                                                                                                                                                           |
 
 ### How it fits Apercura
 

@@ -6,8 +6,7 @@
  * is unset.
  */
 import { randomUUID } from "node:crypto";
-import { addDays, type LocumDay } from "@apercura/core/locum";
-import { instantToLocalDate } from "@apercura/core/time";
+import type { LocumDay } from "@apercura/core/locum";
 import { createDb, type Database } from "@apercura/db";
 import {
 	claimChecks,
@@ -18,31 +17,14 @@ import {
 	locumMissions,
 	locumProfiles,
 	member,
-	organization,
-	user,
 } from "@apercura/db/schema";
-import { TRPCError } from "@trpc/server";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { isolatedDatabase } from "~/test/isolated-database";
-import { type Context, createCallerFactory, type SessionContext } from "~/trpc/init";
-import { locumRouter } from "~/trpc/routers/locum";
+import { locumWorld, type MissionInput } from "~/test/locum-world";
 
 const url = process.env.DATABASE_URL_TEST;
 process.env.FEATURE_LOCUM = "true";
-
-const PARIS = "Europe/Paris";
-const createCaller = createCallerFactory(locumRouter);
-
-type MissionInput = Parameters<ReturnType<typeof createCaller>["missions"]["create"]>[0]["data"];
-
-interface Person {
-	userId: string;
-	orgId: string;
-	practitionerId: number;
-	siteId: number;
-	placeId: number;
-}
 
 describe.skipIf(!url)("replacements (database)", { timeout: 60_000 }, async () => {
 	const { deleteAccount, exportAccount } = await import("~/server/account/service");
@@ -52,14 +34,23 @@ describe.skipIf(!url)("replacements (database)", { timeout: 60_000 }, async () =
 
 	const database = isolatedDatabase("locum");
 	let db: Database;
-	const clock = { now: Date.now() };
-	const today = instantToLocalDate(clock.now, PARIS).toString();
-	const day = (offset: number, part: LocumDay["part"] = "full"): LocumDay => ({
-		date: addDays(today, offset),
-		part,
-	});
-	let allowed = true;
-	const limited: string[] = [];
+	const {
+		clock,
+		limits,
+		day,
+		as,
+		codeOf,
+		addUser,
+		practitioner,
+		locum,
+		east,
+		missionInput,
+		published,
+		apply,
+		accept,
+		missionRow,
+		engaged,
+	} = locumWorld(() => db);
 
 	beforeAll(async () => {
 		db = createDb({ url: await database.create(), max: 8 });
@@ -70,189 +61,9 @@ describe.skipIf(!url)("replacements (database)", { timeout: 60_000 }, async () =
 	});
 	afterEach(() => {
 		process.env.FEATURE_LOCUM = "true";
-		allowed = true;
-		limited.length = 0;
+		limits.allowed = true;
+		limits.keys.length = 0;
 	});
-
-	function as(userId: string) {
-		const current: SessionContext = {
-			session: {
-				id: `session-${userId}`,
-				userId,
-				expiresAt: new Date(Date.now() + 3_600_000),
-				mfaVerifiedAt: new Date(),
-			},
-			user: { id: userId, email: `${userId}@example.test`, name: userId, emailVerified: true },
-		};
-		const ctx: Context = {
-			headers: new Headers(),
-			db: () => db,
-			getSession: async () => current,
-			rateLimit: async (key) => {
-				if (!key.startsWith("locum-")) return true;
-				limited.push(key);
-				return allowed;
-			},
-			now: () => clock.now,
-		};
-		return createCaller(ctx);
-	}
-
-	async function codeOf(promise: Promise<unknown>) {
-		try {
-			await promise;
-			return "OK";
-		} catch (error) {
-			if (error instanceof TRPCError) return error.message;
-			throw error;
-		}
-	}
-
-	const addUser = async (label: string) => {
-		const userId = `${label}-${randomUUID().slice(0, 8)}`;
-		await db
-			.insert(user)
-			.values({ id: userId, name: userId, email: `${userId}@example.test`, emailVerified: true });
-		return userId;
-	};
-
-	let nationalId = 0;
-
-	/** A practitioner with a verified claim, a practice of their own and one office. */
-	async function practitioner(
-		label: string,
-		options: {
-			profession?: string;
-			listing?: string;
-			/** Position of the site: null for none. */
-			site?: { lon: number; lat: number } | null;
-			/** Centre of the town: null for none. */
-			town?: { lon: number; lat: number } | null;
-		} = {},
-	): Promise<Person> {
-		const sqlc = db.$client;
-		const userId = await addUser(label);
-		const orgId = `org-${userId}`;
-		const { profession = "10", listing = "medecin-generaliste" } = options;
-		const town = options.town === undefined ? { lon: 2.35, lat: 48.85 } : options.town;
-		const site = options.site === undefined ? { lon: 2.36, lat: 48.86 } : options.site;
-		const point = (at: { lon: number; lat: number } | null) =>
-			at ? `SRID=4326;POINT(${at.lon} ${at.lat})` : null;
-		nationalId += 1;
-		await db.insert(organization).values({ id: orgId, name: `Cabinet ${label}`, slug: orgId });
-		await db
-			.insert(member)
-			.values({ id: `member-${userId}`, organizationId: orgId, userId, role: "owner" });
-		const [place] = await sqlc<{ id: number }[]>`
-			INSERT INTO directory.places (kind, code, name, slug, department_code, centroid, postcodes)
-			VALUES ('commune', ${`T${nationalId}`}, ${`Ville-${label}`}, ${`ville-${userId}`}, '75',
-				${point(town)}::geography, ARRAY['75011'])
-			RETURNING id
-		`;
-		const [person] = await sqlc<{ id: number }[]>`
-			INSERT INTO directory.practitioners (national_id, first_name, last_name, first_name_source,
-				last_name_source, profession_code, listing_slug, slug, claim_status, owner_org_id)
-			VALUES (${`TEST${nationalId}`}, 'Camille', ${`Exemple-${label}`}, 'CAMILLE', 'EXEMPLE',
-				${profession}, ${listing}, ${`camille-${userId}`}, 'claimed', ${orgId})
-			RETURNING id
-		`;
-		const [office] = await sqlc<{ id: number }[]>`
-			INSERT INTO directory.sites (source, source_key, kind, name, address_line, postcode,
-				commune_label, place_id, location)
-			VALUES ('owner', ${`site-${userId}`}, 'office', ${`Cabinet ${label}`}, '1 rue de l’Exemple',
-				'75011', 'Paris', ${place?.id ?? 0}, ${point(site)}::geography)
-			RETURNING id
-		`;
-		await sqlc`
-			INSERT INTO directory.activities (practitioner_id, site_id, source, source_key, practice_kind)
-			VALUES (${person?.id ?? 0}, ${office?.id ?? 0}, 'owner', ${`act-${userId}`}, 'office')
-		`;
-		await db.insert(claims).values({
-			id: `claim-${userId}`,
-			practitionerId: person?.id ?? 0,
-			userId,
-			status: "verified",
-			verifiedAt: new Date(),
-		});
-		return {
-			userId,
-			orgId,
-			practitionerId: person?.id ?? 0,
-			siteId: office?.id ?? 0,
-			placeId: place?.id ?? 0,
-		};
-	}
-
-	async function locum(label: string, options: Parameters<typeof practitioner>[1] = {}) {
-		const person = await practitioner(label, options);
-		await as(person.userId).profile.save({
-			basePlaceId: person.placeId,
-			travelRadiusKm: 50,
-			software: ["Logiciel Exemple"],
-			phone: "01 99 00 00 01",
-			presentation: "Dix ans de remplacements fictifs.",
-			active: true,
-		});
-		return person;
-	}
-
-	const missionInput = (practice: Person, over: Partial<MissionInput> = {}): MissionInput => ({
-		siteId: practice.siteId,
-		title: null,
-		description: "Consultations sur rendez-vous.",
-		retrocessionPercent: 79.99,
-		dailyMinimumCents: null,
-		software: null,
-		patientsPerDay: 25,
-		homeVisits: false,
-		secretariat: true,
-		housing: null,
-		onCall: null,
-		days: [day(10), day(11, "morning")],
-		...over,
-	});
-
-	async function published(practice: Person, over: Partial<MissionInput> = {}) {
-		const caller = as(practice.userId);
-		const draft = await caller.missions.create({
-			organizationId: practice.orgId,
-			data: missionInput(practice, over),
-		});
-		return caller.missions.open({
-			organizationId: practice.orgId,
-			missionId: draft.id,
-			revision: draft.revision,
-			event: "publish",
-		});
-	}
-
-	const apply = (person: Person, mission: { id: string; revision: number }) =>
-		as(person.userId).applications.send({
-			missionId: mission.id,
-			revision: mission.revision,
-			message: "Disponible sur ces dates.",
-		});
-
-	const accept = (practice: Person, applicationId: string, revision: number) =>
-		as(practice.userId).applications.accept({
-			organizationId: practice.orgId,
-			applicationId,
-			revision,
-		});
-
-	const missionRow = async (missionId: string) => {
-		const [row] = await db.select().from(locumMissions).where(eq(locumMissions.id, missionId));
-		return row;
-	};
-
-	/** A confirmed replacement, from the mission to the acceptance. */
-	async function engaged(practice: Person, person: Person, over: Partial<MissionInput> = {}) {
-		const mission = await published(practice, over);
-		const application = await apply(person, mission);
-		const result = await accept(practice, application.id, mission.revision);
-		if (result.status !== "confirmed") throw new Error(result.status);
-		return { missionId: mission.id, engagementId: result.engagementId };
-	}
 
 	it("answers NOT_FOUND to everything while the feature is off", async () => {
 		const practice = await practitioner("off");
@@ -494,6 +305,7 @@ describe.skipIf(!url)("replacements (database)", { timeout: 60_000 }, async () =
 			phone: null,
 			presentation: null,
 			active: true,
+			findable: false,
 		});
 		expect(await codeOf(apply(practice, mission))).toBe("OWN_PRACTICE");
 		await db.insert(member).values({
@@ -737,6 +549,7 @@ describe.skipIf(!url)("replacements (database)", { timeout: 60_000 }, async () =
 			phone: null,
 			presentation: null,
 			active: false,
+			findable: false,
 		});
 		expect(await tryAccept()).toBe("LOCUM_NOT_ELIGIBLE");
 		await db
@@ -775,8 +588,11 @@ describe.skipIf(!url)("replacements (database)", { timeout: 60_000 }, async () =
 		const person = await locum("limited-locum");
 		const mission = await published(practice);
 		await apply(person, mission);
-		expect(limited).toEqual([`locum-publish:${practice.orgId}`, `locum-apply:${person.userId}`]);
-		allowed = false;
+		expect(limits.keys).toEqual([
+			`locum-publish:${practice.orgId}`,
+			`locum-apply:${person.userId}`,
+		]);
+		limits.allowed = false;
 		expect(await codeOf(published(practice))).toBe("TOO_MANY_REQUESTS");
 		expect(await codeOf(apply(person, mission))).toBe("TOO_MANY_REQUESTS");
 	});
@@ -785,26 +601,21 @@ describe.skipIf(!url)("replacements (database)", { timeout: 60_000 }, async () =
 		// Physiotherapists, so the other tests' missions stay out of these lists.
 		const profession = { profession: "70", listing: "masseur-kinesitherapeute" };
 		const base = { lon: 3.06, lat: 50.63 };
-		/** The point `meters` east of the base, as PostGIS measures them. */
-		const east = async (meters: number) => {
-			const [row] = await db.$client<{ lon: number; lat: number }[]>`
-				SELECT ST_X(p::geometry) AS lon, ST_Y(p::geometry) AS lat FROM (
-					SELECT ST_Project(ST_MakePoint(${base.lon}, ${base.lat})::geography, ${meters}::float8,
-						radians(90)::float8) AS p
-				) x
-			`;
-			if (!row) throw new Error("No point");
-			return row;
-		};
 
 		it("cuts at the radius, falls back to the town, and keeps what has no position last", async () => {
 			const person = await locum("walker", { ...profession, town: base });
-			const inside = await practitioner("inside", { ...profession, site: await east(49_990) });
-			const outside = await practitioner("outside", { ...profession, site: await east(50_010) });
+			const inside = await practitioner("inside", {
+				...profession,
+				site: await east(base, 49_990),
+			});
+			const outside = await practitioner("outside", {
+				...profession,
+				site: await east(base, 50_010),
+			});
 			const byTown = await practitioner("by-town", {
 				...profession,
 				site: null,
-				town: await east(20_000),
+				town: await east(base, 20_000),
 			});
 			const nowhere = await practitioner("nowhere", { ...profession, site: null, town: null });
 			const ids = new Map<string, string>();
@@ -900,6 +711,7 @@ describe.skipIf(!url)("replacements (database)", { timeout: 60_000 }, async () =
 						phone: null,
 						presentation: null,
 						active: true,
+						findable: false,
 					}),
 				),
 			).toBe("UNKNOWN_PLACE");

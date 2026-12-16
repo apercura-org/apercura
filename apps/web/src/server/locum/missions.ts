@@ -8,6 +8,7 @@ import {
 	type MissionStatus,
 	missionAfter,
 	missionStatusOn,
+	proposalDeadline,
 	sortDays,
 } from "@apercura/core/locum";
 import { timeZoneForDepartment } from "@apercura/core/time";
@@ -17,14 +18,18 @@ import {
 	locumEngagements,
 	locumMissionDays,
 	locumMissions,
+	locumProposals,
 } from "@apercura/db/schema";
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import type { MissionData } from "~/lib/locum-schema";
+import { at } from "~/server/booking/sql-time";
 import type { Executor, Transaction } from "~/server/db-executor";
 import { todayIn } from "./clock";
+import { closeProposals } from "./closing";
 import { LOCUM_LIMITS } from "./config";
 import { type MissionSite, missionSites, requireReplacedPractitioner } from "./eligibility";
 import { LocumError } from "./errors";
+import { missionPath, notice, tellLocums } from "./notices";
 
 /*
  * A practice's missions. Every function takes the organization the membership middleware checked
@@ -46,7 +51,7 @@ export async function missionDays(db: Executor, missionId: string): Promise<Locu
 }
 
 /** The organization's mission under its row lock, at the revision the caller saw. */
-async function lockMission(
+export async function lockMission(
 	tx: Transaction,
 	input: { organizationId: string; missionId: string; revision: number },
 ): Promise<MissionRow> {
@@ -174,11 +179,34 @@ export async function updateMission(
 			dayKeys(await missionDays(tx, mission.id)) !== dayKeys(days);
 		await tx
 			.update(locumMissions)
-			.set({ ...values, revision, ...(termsChanged ? { termsRevision: revision } : {}) })
+			.set({
+				...values,
+				revision,
+				matchedAt: null,
+				...(termsChanged ? { termsRevision: revision } : {}),
+			})
 			.where(eq(locumMissions.id, mission.id));
-		if (termsChanged) await writeDays(tx, mission.id, days);
+		if (termsChanged) {
+			await writeDays(tx, mission.id, days);
+			await shortenProposals(tx, { id: mission.id, timeZone: values.timeZone }, days, input.nowMs);
+		}
 		return { id: mission.id, revision };
 	});
+}
+
+/** A proposal never outlives the start of the first day, also when that day comes forward. */
+async function shortenProposals(
+	tx: Transaction,
+	mission: { id: string; timeZone: string },
+	[firstDay]: readonly LocumDay[],
+	nowMs: number,
+) {
+	if (!firstDay) return;
+	const deadline = proposalDeadline(firstDay, mission.timeZone, nowMs);
+	await tx
+		.update(locumProposals)
+		.set({ expiresAt: sql`least(${locumProposals.expiresAt}, ${at(deadline)})` })
+		.where(and(eq(locumProposals.missionId, mission.id), eq(locumProposals.status, "pending")));
 }
 
 /** Opens a draft, or a filled mission whose engagement was cancelled, to applications. */
@@ -207,13 +235,13 @@ export async function openMission(
 		const revision = mission.revision + 1;
 		await tx
 			.update(locumMissions)
-			.set({ status, revision, publishedAt: new Date(input.nowMs) })
+			.set({ status, revision, publishedAt: new Date(input.nowMs), matchedAt: null })
 			.where(eq(locumMissions.id, mission.id));
 		return { id: mission.id, revision };
 	});
 }
 
-/** Withdraws a mission; its pending applications are closed with the reason. */
+/** Withdraws a mission; its pending applications and proposals are closed, and their people told. */
 export async function cancelMission(
 	db: Database,
 	input: { organizationId: string; missionId: string; revision: number; nowMs: number },
@@ -228,7 +256,7 @@ export async function cancelMission(
 			.update(locumMissions)
 			.set({ status, revision })
 			.where(eq(locumMissions.id, mission.id));
-		await tx
+		const applicants = await tx
 			.update(locumApplications)
 			.set({
 				status: "rejected",
@@ -237,7 +265,22 @@ export async function cancelMission(
 			})
 			.where(
 				and(eq(locumApplications.missionId, mission.id), eq(locumApplications.status, "pending")),
-			);
+			)
+			.returning({ profileId: locumApplications.profileId });
+		const asked = await closeProposals(tx, [mission.id], "mission_cancelled", input.nowMs);
+		await tellLocums(
+			tx,
+			[...applicants.map((row) => row.profileId), ...asked],
+			notice(
+				"locum_mission_withdrawn",
+				mission,
+				{
+					path: missionPath(mission.id),
+					dedupeKey: `locum-mission:${mission.id}:${revision}:withdrawn`,
+				},
+				input.nowMs,
+			),
+		);
 		return { id: mission.id, revision };
 	});
 }

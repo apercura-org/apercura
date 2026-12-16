@@ -9,6 +9,8 @@ import {
 	daysProblem,
 	daysSpan,
 	engagementStatusOn,
+	fittingDays,
+	freePart,
 	halfDaySlot,
 	isUrgent,
 	LOCUM_PROFESSIONS,
@@ -22,6 +24,8 @@ import {
 	namesSoftware,
 	overlappingDates,
 	periodLength,
+	proposalExpiresAt,
+	proposalStatusAt,
 	startOfDay,
 } from ".";
 
@@ -261,5 +265,74 @@ describe("rules", () => {
 			}
 		}
 		expect(new Set(keys).size).toBe(keys.length);
+	});
+});
+
+describe("the days a locum can work", () => {
+	it("keeps of a day what no replacement has taken", () => {
+		expect(freePart("full", [])).toBe("full");
+		expect(freePart("full", ["morning"])).toBe("afternoon");
+		expect(freePart("full", ["morning", "afternoon"])).toBeNull();
+		expect(freePart("afternoon", ["morning"])).toBe("afternoon");
+		expect(freePart("morning", ["full"])).toBeNull();
+	});
+
+	it("never offers a half-day that is taken", () => {
+		const part = fc.constantFrom(...DAY_PARTS);
+		fc.assert(
+			fc.property(part, fc.array(part, { maxLength: 2 }), (wanted, taken) => {
+				const left = freePart(wanted, taken);
+				if (left === null) return;
+				const date = "2027-01-04";
+				for (const gone of taken) {
+					expect(overlappingDates([{ date, part: left }], [{ date, part: gone }])).toEqual([]);
+				}
+			}),
+		);
+	});
+
+	it("counts a day only when the whole part asked for is available", () => {
+		const mission: LocumDay[] = [
+			{ date: "2027-01-04", part: "full" },
+			{ date: "2027-01-05", part: "morning" },
+			{ date: "2027-01-06", part: "afternoon" },
+			{ date: "2027-01-07", part: "full" },
+		];
+		const available: LocumDay[] = [
+			{ date: "2027-01-04", part: "morning" },
+			{ date: "2027-01-05", part: "full" },
+			{ date: "2027-01-06", part: "afternoon" },
+		];
+		expect(fittingDays(mission, available)).toEqual(["2027-01-05", "2027-01-06"]);
+		expect(fittingDays(mission, [])).toEqual([]);
+	});
+});
+
+describe("a direct proposal", () => {
+	const at = (iso: string) => Date.parse(iso);
+	const now = at("2027-01-04T08:00:00Z");
+
+	it("ends after the delay chosen, and at the latest when the first day starts", () => {
+		expect(proposalExpiresAt({ date: "2027-02-01", part: "full" }, PARIS, 48, now)).toBe(
+			at("2027-01-06T08:00:00Z"),
+		);
+		expect(proposalExpiresAt({ date: "2027-01-05", part: "full" }, PARIS, 48, now)).toBe(
+			at("2027-01-04T23:00:00Z"),
+		);
+		expect(proposalExpiresAt({ date: "2027-01-05", part: "afternoon" }, PARIS, 48, now)).toBe(
+			at("2027-01-05T11:00:00Z"),
+		);
+	});
+
+	it("can still be accepted the same day when the first day has begun", () => {
+		expect(proposalExpiresAt({ date: "2027-01-04", part: "full" }, PARIS, 48, now)).toBe(
+			at("2027-01-04T23:00:00Z"),
+		);
+	});
+
+	it("is closed once its time is over, an answered one keeping its answer", () => {
+		expect(proposalStatusAt({ status: "pending", expiresAt: now + 1 }, now)).toBe("pending");
+		expect(proposalStatusAt({ status: "pending", expiresAt: now }, now)).toBe("closed");
+		expect(proposalStatusAt({ status: "accepted", expiresAt: now }, now)).toBe("accepted");
 	});
 });

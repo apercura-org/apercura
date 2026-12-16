@@ -30,7 +30,12 @@ export type LocumErrorCode =
 	| "DECLINED"
 	| "APPLICATION_CLOSED"
 	/** The days, the rate or the place changed since the locum applied. */
-	| "TERMS_CHANGED";
+	| "TERMS_CHANGED"
+	/** Answered, closed, or its time is over. */
+	| "PROPOSAL_CLOSED"
+	/** The practice has proposed enough for one day. */
+	| "PROPOSAL_LIMIT"
+	| "FAVOURITES_FULL";
 
 const TRPC_CODES: Record<LocumErrorCode, TRPCError["code"]> = {
 	NOT_FOUND: "NOT_FOUND",
@@ -54,6 +59,9 @@ const TRPC_CODES: Record<LocumErrorCode, TRPCError["code"]> = {
 	DECLINED: "CONFLICT",
 	APPLICATION_CLOSED: "CONFLICT",
 	TERMS_CHANGED: "CONFLICT",
+	PROPOSAL_CLOSED: "CONFLICT",
+	PROPOSAL_LIMIT: "TOO_MANY_REQUESTS",
+	FAVOURITES_FULL: "CONFLICT",
 };
 
 export class LocumError extends Error {

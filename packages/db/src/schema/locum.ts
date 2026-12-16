@@ -97,11 +97,22 @@ export const locumProfiles = locum.table(
 		/** Plain text. Never patient data. */
 		presentation: text(),
 		active: boolean().notNull().default(true),
+		/** Practices may find this person from one of their missions. Off until they turn it on. */
+		findable: boolean().notNull().default(false),
+		/** Bumped by what changes the missions that suit them: the profile, their days, a cancellation. */
+		revision: integer().notNull().default(1),
+		/** The revision the job last matched with the open missions; null before the first time. */
+		matchedRevision: integer(),
+		/** When they were last told of new missions: once an hour at most. */
+		digestedAt: timestamp({ withTimezone: true }),
 		createdAt: createdAt(),
 		updatedAt: updatedAt(),
 	},
 	(table) => [
 		uniqueIndex("profiles_user_uq").on(table.userId),
+		index("profiles_unmatched_idx")
+			.on(table.id)
+			.where(sql`${table.matchedRevision} is distinct from ${table.revision}`),
 		index("profiles_practitioner_idx").on(table.practitionerId),
 		index("profiles_base_place_idx").on(table.basePlaceId),
 		check("profiles_radius_check", sql`${table.travelRadiusKm} between 1 and 500`),
@@ -132,6 +143,8 @@ export const locumMissions = locum.table(
 		 * accepted.
 		 */
 		termsRevision: integer().notNull().default(1),
+		/** When the job last matched it with the locum profiles; null once something changed. */
+		matchedAt: timestamp({ withTimezone: true }),
 		publishedAt: timestamp({ withTimezone: true }),
 		createdAt: createdAt(),
 		updatedAt: updatedAt(),
@@ -142,6 +155,9 @@ export const locumMissions = locum.table(
 		index("missions_site_idx").on(table.siteId),
 		index("missions_open_idx")
 			.on(table.professionCode, table.startsOn, table.id)
+			.where(sql`${table.status} = 'open'`),
+		index("missions_matched_at_idx")
+			.on(table.matchedAt.asc().nullsFirst())
 			.where(sql`${table.status} = 'open'`),
 		index("missions_ends_on_idx").on(table.endsOn),
 		check(
@@ -301,5 +317,157 @@ export const locumEngagementDays = locum.table(
 		primaryKey({ name: "engagement_days_pk", columns: [table.engagementId, table.date] }),
 		index("engagement_days_profile_idx").on(table.profileId),
 		check("engagement_days_part_check", sql`${table.part} in ('full', 'morning', 'afternoon')`),
+	],
+);
+
+/**
+ * A civil day a locum says they can work, whole or half. A day without a row is unknown, never
+ * "busy". Past days are deleted by the job.
+ */
+export const locumAvailability = locum.table(
+	"availability",
+	{
+		profileId: uuid()
+			.notNull()
+			.references(() => locumProfiles.id, { onDelete: "cascade" }),
+		date: date().notNull(),
+		part: text().notNull(),
+	},
+	(table) => [
+		primaryKey({ name: "availability_pk", columns: [table.profileId, table.date] }),
+		index("availability_date_idx").on(table.date),
+		check("availability_part_check", sql`${table.part} in ('full', 'morning', 'afternoon')`),
+	],
+);
+
+/**
+ * The open missions that suit a locum, computed by the job for the mission's latest revision and
+ * deleted once it is no longer open. Never an order of merit: the distance and the days that fit
+ * are all there is.
+ */
+export const locumMissionMatches = locum.table(
+	"mission_matches",
+	{
+		missionId: uuid()
+			.notNull()
+			.references(() => locumMissions.id, { onDelete: "cascade" }),
+		profileId: uuid()
+			.notNull()
+			.references(() => locumProfiles.id, { onDelete: "cascade" }),
+		/** `missions.revision` it was computed for. */
+		revision: integer().notNull(),
+		/** From the locum's base town to the place, as the crow flies. */
+		meters: integer().notNull(),
+		/** Days of the mission the locum marked as available; null when they marked none at all. */
+		fittingDays: smallint(),
+		createdAt: createdAt(),
+	},
+	(table) => [
+		primaryKey({ name: "mission_matches_pk", columns: [table.missionId, table.profileId] }),
+		index("mission_matches_profile_idx").on(table.profileId),
+	],
+);
+
+/**
+ * What a locum was already told of, so that nobody hears twice of an unchanged mission: the
+ * matches above are computed again whenever something moves, this is not.
+ */
+export const locumMissionAlerts = locum.table(
+	"mission_alerts",
+	{
+		missionId: uuid()
+			.notNull()
+			.references(() => locumMissions.id, { onDelete: "cascade" }),
+		profileId: uuid()
+			.notNull()
+			.references(() => locumProfiles.id, { onDelete: "cascade" }),
+		/** `missions.terms_revision` they were told of. */
+		termsRevision: integer().notNull(),
+		alertedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+	},
+	(table) => [
+		primaryKey({ name: "mission_alerts_pk", columns: [table.missionId, table.profileId] }),
+		index("mission_alerts_profile_idx").on(table.profileId),
+	],
+);
+
+/** A practice asks one locum to take a mission; accepting it makes the engagement. */
+export const locumProposals = locum.table(
+	"proposals",
+	{
+		id: uuid().primaryKey().defaultRandom(),
+		missionId: uuid()
+			.notNull()
+			.references(() => locumMissions.id, { onDelete: "cascade" }),
+		profileId: uuid()
+			.notNull()
+			.references(() => locumProfiles.id, { onDelete: "cascade" }),
+		/** `pending`, `accepted`, `declined` (by the locum) or `closed`. */
+		status: text().notNull().default("pending"),
+		/** Why it closed: `expired`, `filled`, `mission_cancelled` or `engagement_cancelled`. */
+		reason: text(),
+		/** After the delay the practice chose, at the latest when the mission's first day starts. */
+		expiresAt: timestamp({ withTimezone: true }).notNull(),
+		decidedAt: timestamp({ withTimezone: true }),
+		createdAt: createdAt(),
+		updatedAt: updatedAt(),
+	},
+	(table) => [
+		uniqueIndex("proposals_one_live_uq")
+			.on(table.profileId, table.missionId)
+			.where(sql`${table.status} in ('pending', 'accepted')`),
+		index("proposals_mission_idx").on(table.missionId, table.createdAt),
+		index("proposals_expires_at_idx").on(table.expiresAt).where(sql`${table.status} = 'pending'`),
+		check(
+			"proposals_status_check",
+			sql`${table.status} in ('pending', 'accepted', 'declined', 'closed')`,
+		),
+		check(
+			"proposals_reason_check",
+			sql`${table.reason} in ('expired', 'filled', 'mission_cancelled', 'engagement_cancelled')`,
+		),
+		check(
+			"proposals_closed_check",
+			sql`(${table.status} = 'closed') = (${table.reason} is not null)`,
+		),
+	],
+);
+
+/** The locums a practice keeps in mind. Private to the practice: the locum is never told. */
+export const locumFavouriteLocums = locum.table(
+	"favourite_locums",
+	{
+		organizationId: text()
+			.notNull()
+			.references(() => organization.id, { onDelete: "cascade" }),
+		profileId: uuid()
+			.notNull()
+			.references(() => locumProfiles.id, { onDelete: "cascade" }),
+		createdAt: createdAt(),
+	},
+	(table) => [
+		primaryKey({ name: "favourite_locums_pk", columns: [table.organizationId, table.profileId] }),
+		index("favourite_locums_profile_idx").on(table.profileId),
+	],
+);
+
+/** The practices a locum keeps in mind. Private to the locum: the practice is never told. */
+export const locumFavouritePractices = locum.table(
+	"favourite_practices",
+	{
+		profileId: uuid()
+			.notNull()
+			.references(() => locumProfiles.id, { onDelete: "cascade" }),
+		organizationId: text()
+			.notNull()
+			.references(() => organization.id, { onDelete: "cascade" }),
+		createdAt: createdAt(),
+	},
+	(table) => [
+		primaryKey({
+			name: "favourite_practices_pk",
+			columns: [table.profileId, table.organizationId],
+		}),
+		index("favourite_practices_organization_idx").on(table.organizationId),
 	],
 );

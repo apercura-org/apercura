@@ -5256,7 +5256,7 @@
 			"owner": "Tout : la page, l’équipe, les réglages de prise de rendez-vous, le journal des accès.",
 			"practitioner": "L’agenda et la page publique. Ni l’équipe, ni les réglages de prise de rendez-vous, ni le journal des accès.",
 			"assistant": "L’agenda seulement : la journée, la semaine, les demandes, les rendez-vous et les plages bloquées. Ni la page, ni l’équipe, ni les réglages, ni le journal des accès.",
-			"locum": "Remplacements : la secrétaire ou le secrétaire peut préparer et publier des missions, lire les candidatures et les décliner. Accepter une candidature ou annuler un remplacement revient au titulaire et aux praticiens."
+			"locum": "Remplacements : la secrétaire ou le secrétaire peut préparer et publier des missions, lire les candidatures et les décliner. Accepter une candidature, proposer une mission à un remplaçant ou annuler un remplacement revient au titulaire et aux praticiens."
 		},
 		"invite": {
 			"heading": "Inviter une personne",
@@ -5332,27 +5332,30 @@
 			},
 			"practice": {
 				"heading": "Nos missions",
-				"intro": "Ce que votre cabinet propose, et les réponses reçues. Apercura n’envoie pas encore d’e-mail pour les remplacements : revenez ici pour les suivre.",
+				"intro": "Ce que votre cabinet propose, et les réponses reçues.",
 				"offer": "Proposer un remplacement"
 			},
 			"locum": {
 				"heading": "Vous, comme remplaçant",
-				"intro": "Les missions de votre profession, à la distance et aux dates de votre choix. Apercura n’envoie pas encore d’e-mail pour les remplacements : revenez ici pour suivre vos candidatures.",
+				"intro": "Les missions de votre profession, à la distance et aux dates de votre choix, et la suite donnée à vos réponses.",
 				"inactive": "Votre profil de remplaçant n’est pas actif. Il vous permet de voir les missions proposées et d’y postuler.",
 				"editProfile": "Modifier votre profil de remplaçant",
-				"activate": "Activer votre profil de remplaçant"
+				"activate": "Activer votre profil de remplaçant",
+				"availability": "Indiquer vos disponibilités"
 			},
 			"tabsLabel": "Remplacements",
 			"tabs": {
 				"missions": "Toutes les missions",
 				"applications": "Mes candidatures",
-				"engagements": "Mes remplacements"
+				"engagements": "Mes remplacements",
+				"forYou": "Pour vous",
+				"proposals": "Demandes directes"
 			}
 		},
 		"profilePage": {
 			"metaTitle": "Profil de remplaçant",
 			"title": "Votre profil de remplaçant",
-			"lead": "Il n’est pas publié. Un cabinet voit votre ville de base, vos logiciels et votre présentation seulement si vous postulez à l’une de ses missions : avec votre candidature, et encore après, même close ou retirée. Personne d’autre ne les voit.",
+			"lead": "Il n’est pas publié. Un cabinet voit votre ville de base, vos logiciels et votre présentation si vous postulez à l’une de ses missions : avec votre candidature, et encore après, même close ou retirée. Si vous laissez les cabinets vous trouver, ceux dont une mission est à votre portée voient votre ville de base et vos logiciels. Personne d’autre ne les voit.",
 			"fromPage": "Votre nom et votre profession viennent de votre page Apercura.",
 			"back": "Retour aux remplacements"
 		},
@@ -5398,7 +5401,11 @@
 			"DECLINED": "Le cabinet a décliné votre candidature à cette mission.",
 			"APPLICATION_CLOSED": "Cette candidature a déjà reçu une réponse ou a été retirée.",
 			"TERMS_CHANGED": "Les jours, le tarif ou le lieu ont changé après cette candidature. La personne doit confirmer avant que vous puissiez accepter.",
-			"TOO_MANY_REQUESTS": "Vous avez atteint la limite du jour. Réessayez demain."
+			"TOO_MANY_REQUESTS": "Vous avez atteint la limite du jour. Réessayez demain.",
+			"INVALID_DAYS": "Ces jours ne peuvent pas être indiqués : choisissez une période dans les 12 prochains mois.",
+			"PROPOSAL_CLOSED": "Cette demande est terminée : elle a reçu une réponse, ou le délai est passé.",
+			"PROPOSAL_LIMIT": "Votre cabinet peut envoyer 20 demandes directes par jour, et celle-ci dépasserait ce nombre. Choisissez moins de personnes, ou réessayez demain.",
+			"FAVOURITES_FULL": "Votre liste est pleine. Retirez quelqu’un, puis réessayez."
 		},
 		"common": {
 			"generatedTitle": "{occupation}, {town}",
@@ -5439,7 +5446,20 @@
 				"engagement_cancelled": "Le remplacement a été annulé."
 			},
 			"loadFailed": "Le chargement a échoué. Vérifiez votre connexion, puis réessayez.",
-			"more": "Afficher la suite"
+			"more": "Afficher la suite",
+			"proposalStatus": {
+				"pending": "En attente de réponse",
+				"accepted": "Acceptée",
+				"declined": "Déclinée",
+				"closed": "Terminée"
+			},
+			"proposalReason": {
+				"expired": "Le délai de réponse est passé.",
+				"filled": "Quelqu’un d’autre assure cette mission.",
+				"mission_cancelled": "Le cabinet a retiré la mission.",
+				"engagement_cancelled": "Le remplacement a été annulé."
+			},
+			"answerBefore": "À répondre avant le {date}"
 		},
 		"profile": {
 			"town": "Votre ville de base",
@@ -5461,7 +5481,9 @@
 			"save": "Enregistrer",
 			"activate": "Activer mon profil",
 			"saving": "Enregistrement",
-			"saved": "Votre profil de remplaçant est enregistré."
+			"saved": "Votre profil de remplaçant est enregistré.",
+			"findable": "Les cabinets peuvent me trouver",
+			"findableHint": "Décoché tant que vous ne le choisissez pas. Un cabinet dont une mission est à votre portée voit alors votre nom, votre page, votre ville de base, vos logiciels et le nombre de ses jours qui vous conviennent, et peut s’adresser à vous directement. Jamais votre téléphone ni votre e-mail."
 		},
 		"form": {
 			"who": {
@@ -5592,7 +5614,7 @@
 		},
 		"engagements": {
 			"caption": "Mes remplacements",
-			"none": "Vous n’avez pas encore de remplacement. Il apparaît ici quand un cabinet accepte votre candidature.",
+			"none": "Vous n’avez pas encore de remplacement. Il apparaît ici quand un cabinet accepte votre candidature, ou quand vous acceptez une demande directe.",
 			"upcoming": "En cours et à venir",
 			"past": "Passés et annulés",
 			"columns": {
@@ -5637,7 +5659,7 @@
 			"cancelling": "Retrait",
 			"cancelDialog": {
 				"title": "Retirer cette mission ?",
-				"body": "Plus personne ne peut postuler, et les candidatures en attente sont closes. Le retrait est définitif, mais vous pouvez dupliquer la mission.",
+				"body": "Plus personne ne peut postuler, et les candidatures et demandes directes en attente sont closes. Le retrait est définitif, mais vous pouvez dupliquer la mission.",
 				"confirm": "Retirer la mission"
 			},
 			"cancelled": "La mission est retirée."
@@ -5660,7 +5682,7 @@
 			"declined": "La candidature de {name} est déclinée.",
 			"acceptDialog": {
 				"title": "Confirmer le remplacement par {name} ?",
-				"body": "Vous verrez les coordonnées l’un de l’autre. Les autres candidatures sont closes. Apercura n’envoie pas d’e-mail : prenez contact directement.",
+				"body": "Vous verrez les coordonnées l’un de l’autre. Les autres candidatures sont closes. Prenez contact pour régler le reste.",
 				"confirm": "Confirmer le remplacement"
 			},
 			"declineDialog": {
@@ -5701,7 +5723,7 @@
 			"shared": "Le cabinet voit votre nom, votre page, votre ville de base, vos logiciels, votre présentation et votre message. Il ne voit votre e-mail et votre téléphone que s’il vous accepte.",
 			"submit": "Envoyer ma candidature",
 			"sending": "Envoi",
-			"sent": "Votre candidature est envoyée. La réponse apparaîtra ici : Apercura n’envoie pas d’e-mail à ce sujet."
+			"sent": "Votre candidature est envoyée. La réponse apparaîtra ici."
 		},
 		"engagement": {
 			"stateLabel": "État du remplacement",
@@ -5732,12 +5754,142 @@
 			"cancelledNow": "Le remplacement est annulé.",
 			"cancelDialog": {
 				"title": "Annuler ce remplacement ?",
-				"body": "L’autre partie voit votre motif. Les jours redeviennent libres et les coordonnées ne sont plus affichées. Apercura n’envoie pas d’e-mail : prévenez l’autre partie directement.",
+				"body": "L’autre partie voit votre motif. Les jours redeviennent libres et les coordonnées ne sont plus affichées. Prévenez aussi l’autre partie directement.",
 				"reason": "Motif",
 				"reasonHint": "Une phrase, lue par l’autre partie. Jamais de donnée de patient.",
 				"reasonInvalid": "Indiquez un motif, en texte simple.",
 				"confirm": "Annuler le remplacement"
 			}
+		},
+		"forYou": {
+			"intro": "Les missions à votre portée, sur des jours que vous n’avez pas déjà pris : les plus proches dans le temps d’abord, puis les plus proches de chez vous. Personne ne peut payer pour passer devant.",
+			"none": "Aucune mission ouverte ne correspond à votre profil en ce moment. Chaque nouvelle mission lui est comparée, et apparaît ici si elle convient.",
+			"noTown": "Indiquez une ville de base dans votre profil de remplaçant : sans elle, aucune distance ne peut être mesurée.",
+			"caption": "Missions pour vous",
+			"why": "Pourquoi elle vous convient",
+			"reason": "À {km} km, {fit, plural, one {# jour sur {days} convient} many {# jours sur {days} conviennent} other {# jours sur {days} conviennent}}",
+			"reasonDistance": "À {km} km",
+			"unmarked": "Vous n’avez indiqué aucun jour : les missions sont choisies sur la distance seule.",
+			"asked": "Demande directe"
+		},
+		"proposals": {
+			"caption": "Demandes directes",
+			"none": "Aucun cabinet ne s’est encore adressé à vous directement.",
+			"hidden": "Les cabinets ne peuvent pas vous trouver pour le moment. Vous pouvez le changer dans votre profil de remplaçant."
+		},
+		"answer": {
+			"heading": "Une demande directe",
+			"body": "Le cabinet vous propose cette mission. Il a déjà donné son accord : si vous acceptez, le remplacement est confirmé aussitôt.",
+			"others": "D’autres personnes ont pu recevoir la même demande : la première qui accepte assure la mission.",
+			"until": "Vous pouvez répondre jusqu’au {date}.",
+			"accept": "Accepter le remplacement",
+			"decline": "Décliner",
+			"acceptDialog": {
+				"title": "Accepter ce remplacement ?",
+				"body": "Il est confirmé aussitôt, aux jours et au tarif affichés sur cette page. Vous verrez les coordonnées l’un de l’autre.",
+				"confirm": "Accepter et confirmer"
+			},
+			"declineDialog": {
+				"title": "Décliner cette demande ?",
+				"body": "Le cabinet voit que vous avez décliné, et ne peut plus vous proposer cette mission.",
+				"confirm": "Décliner la demande"
+			},
+			"declined": "Votre réponse est envoyée.",
+			"unavailable": "Vous êtes déjà engagé à ces dates : {dates}. Rien n’a été confirmé.",
+			"state": {
+				"accepted": "Vous avez accepté cette demande.",
+				"declined": "Vous avez décliné cette demande."
+			}
+		},
+		"find": {
+			"heading": "S’adresser directement à un remplaçant",
+			"lead": "Les praticiens de la même profession qui acceptent d’être trouvés et qui se déplacent jusqu’à votre cabinet. D’abord ceux dont le plus de jours conviennent, puis les plus proches : personne ne peut payer pour passer devant. Leurs coordonnées s’affichent une fois le remplacement confirmé.",
+			"none": "Aucun praticien qui accepte d’être trouvé ne correspond à cette mission pour le moment. Les praticiens peuvent toujours y postuler.",
+			"choose": "Choisir {name}",
+			"fit": "Disponible {fit, plural, one {# jour} many {# jours} other {# jours}} sur {days}",
+			"fitUnknown": "Disponibilités non indiquées",
+			"software": "Logiciels connus : {names}",
+			"refusal": {
+				"applied": "A postulé : répondez à sa candidature.",
+				"asked": "Demande déjà envoyée",
+				"declined": "A décliné cette mission"
+			},
+			"chosen": "{count, plural, =0 {Personne de choisi} one {# personne choisie} many {# personnes choisies} other {# personnes choisies}}",
+			"propose": "Proposer la mission",
+			"nobody": "Choisissez au moins une personne.",
+			"tooMany": "Choisissez {count} personnes au plus.",
+			"assistantNote": "Le titulaire ou un praticien du cabinet propose une mission.",
+			"dialog": {
+				"title": "{count, plural, one {Proposer cette mission à # personne ?} many {Proposer cette mission à # personnes ?} other {Proposer cette mission à # personnes ?}}",
+				"body": "En envoyant la demande, vous donnez votre accord : la première personne qui accepte assure la mission aussitôt, aux jours et au tarif publiés. Les autres sont informées qu’elle est pourvue.",
+				"delay": "Délai de réponse",
+				"delayHint": "La demande prend fin au plus tard au début du premier jour.",
+				"hours": "{hours} heures",
+				"week": "7 jours",
+				"confirm": "Envoyer la demande"
+			},
+			"sent": "{count, plural, =0 {Aucune demande envoyée.} one {# demande envoyée.} many {# demandes envoyées.} other {# demandes envoyées.}}",
+			"skipped": "{count, plural, one {# personne ne correspond plus à cette mission, ou a déjà reçu une demande.} many {# personnes ne correspondent plus à cette mission, ou ont déjà reçu une demande.} other {# personnes ne correspondent plus à cette mission, ou ont déjà reçu une demande.}}",
+			"sentHeading": "Demandes envoyées"
+		},
+		"favourites": {
+			"keep": "Garder dans ma liste",
+			"keepLabel": "Garder dans ma liste : {name}",
+			"remove": "Retirer de ma liste",
+			"removeLabel": "Retirer de ma liste : {name}",
+			"kept": "{name} est dans votre liste.",
+			"removed": "{name} n’est plus dans votre liste.",
+			"locums": {
+				"heading": "Les remplaçants que nous gardons en tête",
+				"lead": "Cette liste est réservée à votre cabinet : les personnes qui y figurent n’en sont pas informées.",
+				"none": "Personne pour le moment. Ajoutez quelqu’un depuis une mission, une candidature ou un remplacement."
+			},
+			"practices": {
+				"heading": "Les cabinets que je garde en tête",
+				"lead": "Cette liste vous est réservée : les cabinets n’en sont pas informés.",
+				"none": "Aucun pour le moment. Ajoutez un cabinet depuis l’une de ses missions ou un remplacement."
+			},
+			"last": "Dernier remplacement ensemble : {period}"
+		},
+		"availabilityPage": {
+			"metaTitle": "Vos disponibilités",
+			"title": "Vos disponibilités",
+			"lead": "Indiquez les jours où vous pouvez remplacer. Un jour laissé vide est inconnu, jamais un refus. Un cabinet ne voit jamais ce calendrier : seulement combien de jours de sa propre mission vous conviennent, si vous laissez les cabinets vous trouver.",
+			"noProfile": "Activez d’abord votre profil de remplaçant, puis indiquez vos jours."
+		},
+		"availability": {
+			"monthHeading": "Jour par jour",
+			"brush": "Les jours que vous touchez deviennent",
+			"clear": "Non indiqué",
+			"hint": "Touchez un jour, ou déplacez-vous avec les flèches et validez avec la barre d’espace. Touchez-le à nouveau pour enlever la marque. Page précédente et Page suivante changent de mois.",
+			"previous": "Mois précédent",
+			"next": "Mois suivant",
+			"state": {
+				"full": "disponible toute la journée",
+				"morning": "disponible le matin",
+				"afternoon": "disponible l’après-midi",
+				"unknown": "non indiqué"
+			},
+			"taken": {
+				"full": "pris par un remplacement",
+				"morning": "matin pris par un remplacement",
+				"afternoon": "après-midi pris par un remplacement"
+			},
+			"legend": {
+				"label": "Légende",
+				"available": "Disponible",
+				"taken": "Pris par un remplacement",
+				"halves": "Moitié gauche : matin. Moitié droite : après-midi."
+			},
+			"set": "{day} : {state}.",
+			"periodHeading": "Plusieurs jours à la fois",
+			"periodPart": "Ces jours sont",
+			"fill": "Indiquer ces jours",
+			"noWeekday": "Choisissez au moins un jour de la semaine.",
+			"filled": "{count, plural, =0 {Aucun jour enregistré.} one {# jour enregistré.} many {# jours enregistrés.} other {# jours enregistrés.}}",
+			"skipped": "{count, plural, one {# jour était déjà pris par un remplacement : il ne change pas.} many {# jours étaient déjà pris par un remplacement : ils ne changent pas.} other {# jours étaient déjà pris par un remplacement : ils ne changent pas.}}",
+			"saving": "Enregistrement",
+			"saved": "Vos jours sont enregistrés."
 		}
 	},
 	"LocumRules": {
@@ -5846,6 +5998,50 @@
 			"booking_request": {
 				"title": "Nouvelle demande à traiter",
 				"body": "Une demande de rendez-vous pour le {date} à {time} attend votre réponse."
+			},
+			"locum_missions": {
+				"title": "De nouveaux remplacements pour vous",
+				"body": "{count, plural, one {# nouveau remplacement correspond à votre profil.} many {# nouveaux remplacements correspondent à votre profil.} other {# nouveaux remplacements correspondent à votre profil.}}"
+			},
+			"locum_mission_urgent": {
+				"title": "Un remplacement commence bientôt",
+				"body": "Un remplacement qui correspond à votre profil commence le {date}."
+			},
+			"locum_application_received": {
+				"title": "Nouvelle candidature",
+				"body": "Quelqu’un postule à votre remplacement du {date}."
+			},
+			"locum_application_accepted": {
+				"title": "Votre candidature est acceptée",
+				"body": "Le remplacement qui commence le {date} est confirmé."
+			},
+			"locum_application_declined": {
+				"title": "Votre candidature est déclinée",
+				"body": "Le cabinet l’a déclinée pour le remplacement qui commence le {date}."
+			},
+			"locum_mission_filled": {
+				"title": "Un remplacement est pourvu",
+				"body": "Quelqu’un d’autre assure le remplacement qui commence le {date}."
+			},
+			"locum_mission_withdrawn": {
+				"title": "Un remplacement est retiré",
+				"body": "Le cabinet ne propose plus le remplacement qui devait commencer le {date}."
+			},
+			"locum_engagement_cancelled": {
+				"title": "Un remplacement est annulé",
+				"body": "Le remplacement qui devait commencer le {date} n’aura pas lieu comme convenu."
+			},
+			"locum_proposal_received": {
+				"title": "Un cabinet s’adresse à vous",
+				"body": "Un cabinet vous propose un remplacement qui commence le {date}."
+			},
+			"locum_proposal_accepted": {
+				"title": "Votre demande est acceptée",
+				"body": "Le remplacement qui commence le {date} est confirmé."
+			},
+			"locum_proposal_declined": {
+				"title": "Votre demande est déclinée",
+				"body": "Un remplaçant a décliné le remplacement qui commence le {date}."
 			},
 			"unknown": {
 				"title": "Nouvelle notification",
