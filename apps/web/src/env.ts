@@ -1,5 +1,6 @@
 import { parsePracticeSiteDomain } from "@apercura/core/practice-site";
 import { z } from "zod";
+import { parseBillingPlans } from "./server/billing/plans";
 import { smtpUrlProblem } from "./server/mail/smtp-options";
 import { isPushHostPattern } from "./server/notifications/push-endpoint";
 import {
@@ -274,6 +275,39 @@ const serverFields = z.object({
 		.default("false")
 		.transform((value) => value === "true" || value === "1"),
 	/**
+	 * Paid services of a practice in France, billed on Stripe's own pages (docs/billing.md). Off by
+	 * default: everything this instance runs is free, the page answers 404 and no usage is kept.
+	 */
+	FEATURE_BILLING: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/** A restricted key is enough (docs/billing.md lists its permissions). */
+	STRIPE_SECRET_KEY: z
+		.string()
+		.regex(/^(?:sk|rk)_(?:test|live)_/, "STRIPE_SECRET_KEY must be a secret or restricted key")
+		.optional(),
+	STRIPE_WEBHOOK_SECRET: z
+		.string()
+		.startsWith("whsec_", "STRIPE_WEBHOOK_SECRET must start with whsec_")
+		.optional(),
+	/** What can be subscribed to: `key:price_…+price_…:sms+phone_assistant`, separated by commas. */
+	BILLING_PLANS: z
+		.string()
+		.refine(
+			(value) => parseBillingPlans(value) !== null,
+			"BILLING_PLANS cannot be read (docs/billing.md)",
+		)
+		.optional(),
+	/** Event names of the Stripe meters that count the usage. */
+	STRIPE_METER_VOICE_MINUTE: z.string().min(1).max(100).default("apercura_voice_minute"),
+	STRIPE_METER_SMS: z.string().min(1).max(100).default("apercura_sms"),
+	/** Stripe Tax works out the VAT at checkout. Off by default. */
+	STRIPE_AUTOMATIC_TAX: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
 	 * Waiting list of online booking, a switch of each calendar (docs/self-hosting.md). Off by
 	 * default: nothing is offered nor sent; the clean-up of existing entries runs either way.
 	 */
@@ -518,6 +552,7 @@ const SMS_REQUIRED = {
 		"SMS_OVH_SENDER",
 	],
 } as const;
+const BILLING_REQUIRED = ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "BILLING_PLANS"] as const;
 const VAPID = ["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT"] as const;
 
 /** What the legal notice and the privacy policy cannot do without (LCEN art. 6 III, GDPR art. 13). */
@@ -592,6 +627,15 @@ export const serverSchema = serverFields.superRefine((env, context) => {
 			message:
 				"SMS_GATEWAY_URL must use https:// in production: it carries patients' numbers (SMS_GATEWAY_ALLOW_INSECURE=true for a gateway on the server's own network)",
 		});
+	}
+	for (const name of BILLING_REQUIRED) {
+		if (env.FEATURE_BILLING && !env[name]) {
+			context.addIssue({
+				code: "custom",
+				path: [name],
+				message: `${name} is required when FEATURE_BILLING is on (docs/billing.md)`,
+			});
+		}
 	}
 	const siteDomain = parsePracticeSiteDomain(env.PRACTICE_SITE_DOMAIN);
 	const appHost = env.APP_URL ? new URL(env.APP_URL).hostname : null;

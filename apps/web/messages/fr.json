@@ -4001,6 +4001,16 @@
 				"Le détail est dans la file d’attente de l’espace praticien, derrière votre second facteur."
 			],
 			"action": "Ouvrir les licences"
+		},
+		"billingCapReached": {
+			"subject": "Votre plafond de dépense est atteint",
+			"title": "Votre plafond de dépense est atteint",
+			"body": [
+				"Bonjour {name},",
+				"La consommation des services payants de votre cabinet a atteint le plafond que vous avez fixé pour cette période de facturation. Le service est arrêté : rien n’est facturé au-delà du plafond.",
+				"Il reprendra à la prochaine période. Pour le reprendre dès maintenant, relevez le plafond."
+			],
+			"action": "Voir ma consommation"
 		}
 	},
 	"Profile": {
@@ -7671,6 +7681,10 @@
 			"locum_licence_ended": {
 				"title": "Une licence d’étudiant ne couvre plus un remplacement",
 				"body": "Le remplacement qui commence le {date} n’est pas annulé : convenez de la suite avec l’autre partie."
+			},
+			"billing_cap_reached": {
+				"title": "Votre plafond de dépense est atteint",
+				"body": "Un service payant est arrêté jusqu’à la prochaine période. Relevez le plafond pour le reprendre."
 			}
 		},
 		"email": {
@@ -19410,6 +19424,132 @@
 			"open": "Votre page est déjà vérifiée : ouvrir les annonces"
 		}
 	},
+	"Billing": {
+		"nav": "Services payants",
+		"metaTitle": "Services payants",
+		"title": "Services payants",
+		"lead": "Seuls les services qui coûtent à chaque utilisation sont payants. Tout le reste est gratuit sur Apercura.",
+		"ownerOnly": {
+			"title": "Seul le titulaire de la page gère les services payants",
+			"body": "Demandez au titulaire de la page de s’abonner, de fixer un plafond ou d’ouvrir les factures."
+		},
+		"back": {
+			"active": "Votre abonnement est actif.",
+			"waiting": "Stripe n’a pas encore confirmé l’abonnement. Rechargez cette page dans un instant : si vous avez payé, vous n’avez rien d’autre à faire."
+		},
+		"features": {
+			"phone_assistant": "L’assistant téléphonique répond aux appels de votre cabinet.",
+			"sms": "Des SMS sont envoyés à vos patients."
+		},
+		"offers": {
+			"title": "S’abonner",
+			"lead": "Vous payez sur la page de Stripe. Votre carte ne passe jamais par Apercura.",
+			"elsewhere": "Les services payants ne sont vendus qu’aux cabinets situés en France.",
+			"unavailable": "Les prix ne peuvent pas être lus chez Stripe pour le moment. Réessayez dans quelques minutes.",
+			"none": "Aucun service payant n’est proposé pour le moment.",
+			"subscribe": "S’abonner sur Stripe"
+		},
+		"plan": {
+			"title": "Votre abonnement",
+			"halted": {
+				"title": "Votre abonnement est arrêté",
+				"body": "Les services qu’il ouvre ne fonctionnent plus. Vérifiez le paiement et les factures sur la page de Stripe."
+			},
+			"pastDue": {
+				"title": "Le dernier paiement a échoué",
+				"body": "Vos services fonctionnent encore pendant que Stripe réessaie. Vérifiez votre carte sur la page de Stripe."
+			},
+			"unread": "Le détail de cet abonnement ne peut pas être affiché pour le moment. Il figure sur la page de Stripe.",
+			"ends": "Il se termine le {date} et ne sera pas renouvelé.",
+			"renews": "Il se renouvelle le {date}."
+		},
+		"usage": {
+			"title": "Consommation de la période",
+			"since": "Depuis le {date}, premier jour de la période de facturation en cours.",
+			"stopped": {
+				"title": "Votre plafond de dépense est atteint",
+				"body": "Le service est arrêté et reprendra à la prochaine période. Relevez le plafond pour le reprendre dès maintenant."
+			},
+			"kinds": {
+				"voice_minute": {
+					"label": "Assistant téléphonique",
+					"count": "{count, plural, one {# minute} many {# minutes} other {# minutes}}"
+				},
+				"sms": {
+					"label": "SMS",
+					"count": "{count, plural, one {# segment} many {# segments} other {# segments}}"
+				}
+			},
+			"line": "{quantity}, {amount}",
+			"total": "Total de la consommation",
+			"cap": "Votre plafond",
+			"noCap": "Aucun plafond",
+			"note": "Montants calculés sur la même base que les prix ci-dessus, sans la part fixe de l’abonnement. La facture de Stripe fait foi."
+		},
+		"cap": {
+			"title": "Plafond de dépense",
+			"lead": "Il limite le coût de la consommation sur une période de facturation, sans la part fixe de l’abonnement. Au plafond, le service s’arrête et nous vous prévenons par e-mail.",
+			"label": "Limite de la consommation",
+			"none": "Aucune limite",
+			"capped": "Arrêter à un montant",
+			"amount": "Montant maximal par période, en euros",
+			"amountHint": "Sur la même base que les prix : s’ils sont hors taxes, le plafond l’est aussi.",
+			"invalid": "Saisissez un montant entre 0 et 10 000 euros.",
+			"save": "Enregistrer le plafond",
+			"saved": "Le plafond est enregistré.",
+			"failed": "Le plafond n’a pas été enregistré. Réessayez."
+		},
+		"portal": {
+			"title": "Carte, factures et fin de l’abonnement",
+			"lead": "Sur la page de Stripe, vous changez de carte, téléchargez vos factures et mettez fin à l’abonnement.",
+			"open": "Ouvrir mon espace sur Stripe"
+		},
+		"leave": {
+			"pending": "Ouverture de la page de Stripe",
+			"errors": {
+				"ALREADY_SUBSCRIBED": "Votre cabinet a déjà un abonnement. Rechargez la page pour le voir.",
+				"NOT_IN_FRANCE": "Les services payants ne sont vendus qu’aux cabinets situés en France.",
+				"TOO_MANY_REQUESTS": "Trop de tentatives. Réessayez dans une heure.",
+				"UNKNOWN": "La page de Stripe n’a pas pu être ouverte et rien n’a été débité. Réessayez dans quelques minutes."
+			}
+		},
+		"prices": {
+			"tax": {
+				"inclusive": "{text}, TVA comprise",
+				"exclusive": "{text}, hors taxes"
+			},
+			"included": "inclus",
+			"each": "{amount} l’unité",
+			"flat": "{amount} pour le palier",
+			"beyond": "Au-delà de {count, number}",
+			"range": "De {from, number} à {to, number}",
+			"step": "{range} : {price}",
+			"every": {
+				"day": "{count, plural, one {{amount} par jour} many {{amount} tous les # jours} other {{amount} tous les # jours}}",
+				"week": "{count, plural, one {{amount} par semaine} many {{amount} toutes les # semaines} other {{amount} toutes les # semaines}}",
+				"month": "{count, plural, one {{amount} par mois} many {{amount} tous les # mois} other {{amount} tous les # mois}}",
+				"year": "{count, plural, one {{amount} par an} many {{amount} tous les # ans} other {{amount} tous les # ans}}"
+			},
+			"usage": {
+				"voice_minute": "Minutes de l’assistant téléphonique",
+				"sms": "SMS envoyés, par segment"
+			},
+			"volume": "Le prix du palier atteint s’applique à toutes les unités de la période."
+		},
+		"free": {
+			"title": "Ce qui reste gratuit",
+			"lead": "Avec ou sans abonnement, pour tous les cabinets.",
+			"items": {
+				"page": "Votre page, sa vérification et ses mises à jour",
+				"search": "Votre place dans l’annuaire et dans la recherche",
+				"booking": "La réservation en ligne, sans commission sur les rendez-vous",
+				"reminders": "Les confirmations et les rappels par e-mail",
+				"agenda": "Votre agenda et l’accès de votre équipe",
+				"data": "L’export et la suppression de vos données"
+			},
+			"ranking": "Apercura ne vend ni place dans les résultats, ni publicité, ni visibilité. Un abonnement ne change rien à l’ordre de la recherche."
+		}
+	},
 	"ProApi": {
 		"noScript": "Ce formulaire a besoin de JavaScript : il vérifie dans votre navigateur que vous n’êtes pas un robot, sans passer par un tiers. Activez-le, ou écrivez-nous à l’adresse des mentions légales.",
 		"errors": {
@@ -19659,7 +19799,7 @@
 			"capInvalid": "Indiquez un nombre entier entre 1 et {max}.",
 			"save": "Enregistrer",
 			"saved": "Vos modifications sont enregistrées.",
-			"notIncluded": "Les rappels par SMS ne sont pas inclus pour votre cabinet.",
+			"notIncluded": "Aucun SMS ne part : votre cabinet n’a pas d’abonnement qui les comprend, ou son plafond de dépense est atteint. Voyez la page Services payants.",
 			"month": "Ce mois-ci",
 			"sent": "Messages envoyés",
 			"segments": "Segments décomptés",

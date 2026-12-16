@@ -35,6 +35,7 @@ export const PRO_ROUTES = {
 	openingsNew: "/pro/collaborations/nouvelle",
 	messages: "/pro/messagerie",
 	messagesNew: "/pro/messagerie/nouveau",
+	billing: "/pro/facturation",
 	adminClaims: "/pro/admin/revendications",
 	adminLicences: "/pro/admin/licences",
 	adminReports: "/pro/admin/signalements",

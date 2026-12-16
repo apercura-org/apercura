@@ -390,7 +390,7 @@ jobs:
                   WHERE extname IN ('postgis', 'pg_trgm', 'unaccent', 'btree_gist')) <> 4 THEN
                 RAISE EXCEPTION 'missing extensions';
               END IF;
-              IF (SELECT count(*) FROM pg_namespace WHERE nspname IN ('directory', 'care', 'locum', 'messaging')) <> 4 THEN
+              IF (SELECT count(*) FROM pg_namespace WHERE nspname IN ('directory', 'care', 'locum', 'messaging', 'billing')) <> 5 THEN
                 RAISE EXCEPTION 'missing schemas';
               END IF;
               IF NOT EXISTS (SELECT 1 FROM pg_constraint
@@ -415,6 +415,11 @@ jobs:
                   OR has_schema_privilege('apercura_readonly', 'messaging', 'USAGE')
                   OR has_schema_privilege('apercura_jobs', 'messaging', 'USAGE') THEN
                 RAISE EXCEPTION 'messaging grants are too wide';
+              END IF;
+              IF has_schema_privilege('apercura_etl', 'billing', 'USAGE')
+                  OR has_schema_privilege('apercura_readonly', 'billing', 'USAGE')
+                  OR has_schema_privilege('apercura_jobs', 'billing', 'USAGE') THEN
+                RAISE EXCEPTION 'billing grants are too wide';
               END IF;
             END
             \$\$;"

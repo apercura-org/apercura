@@ -31,6 +31,7 @@ const PAGE_WRITE = member({ page: ["update"] });
 const LOCUM_READ = member({ locum: ["read"] });
 const LOCUM_WRITE = member({ locum: ["write"] });
 const LOCUM_ENGAGE = member({ locum: ["engage"] });
+const BILLING = member({ billing: ["manage"] });
 const ORGANIZATION = member({ organization: ["update"] });
 
 const EXPECTED: Record<string, ProcedureMeta> = {
@@ -198,6 +199,13 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 
 	// Aggregated counts and the checklist, for those who may read the page (not assistants).
 	"stats.page": PAGE_READ,
+
+	// Paid services: the owner of the practice alone.
+	"billing.overview": BILLING,
+	"billing.refresh": BILLING,
+	"billing.setCap": BILLING,
+	"billing.checkout": BILLING,
+	"billing.portal": BILLING,
 
 	// Replacements: the person as a locum (their own profile), then the practice's side.
 	"locum.profile.get": MFA,

@@ -15,6 +15,7 @@ const cases: Array<[Permissions, { owner: boolean; practitioner: boolean; assist
 	[{ locum: ["write"] }, { owner: true, practitioner: true, assistant: true }],
 	[{ locum: ["engage"] }, { owner: true, practitioner: true, assistant: false }],
 	[{ audit: ["read"] }, { owner: true, practitioner: false, assistant: false }],
+	[{ billing: ["manage"] }, { owner: true, practitioner: false, assistant: false }],
 	[{ organization: ["delete"] }, { owner: true, practitioner: false, assistant: false }],
 	[
 		{ agenda: ["write"], page: ["update"] },
@@ -56,6 +57,7 @@ describe("organization roles", () => {
 				{ member: ["update"] },
 				{ invitation: ["create"] },
 				{ audit: ["read"] },
+				{ billing: ["manage"] },
 				{ security: ["read"] },
 				{ agenda: ["read"], locum: ["read"] },
 				{},

@@ -108,6 +108,9 @@ async function segmentsUsed(db: Executor, organizationId: string, month: string)
 	return row?.used ?? 0;
 }
 
+/** Nobody would pay for the message: no subscription opens it, or its spending cap is reached. */
+const BILLING_REFUSED = "BILLING_REFUSED";
+
 /** What becomes of a claimed row, before anything is sent. */
 type Decision =
 	| { kind: "send"; to: string; text: string; segments: number }
@@ -164,8 +167,10 @@ async function decide(
 	const { appointment, timeZone } = subject;
 	if (appointment.status !== "confirmed") return { kind: "skip", reason: "NOT_CONFIRMED" };
 	if (subject.withdrawnAt) return { kind: "skip", reason: "CONSENT_WITHDRAWN" };
-	if (!subject.enabled || !(await smsBilling.allowed(db, row.organization_id))) {
-		return { kind: "skip", reason: "TURNED_OFF" };
+	if (!subject.enabled) return { kind: "skip", reason: "TURNED_OFF" };
+	// Before the number is read: no need to open it for a message that cannot leave.
+	if (!(await smsBilling.allowed(db, row.organization_id, nowMs))) {
+		return { kind: "skip", reason: BILLING_REFUSED };
 	}
 	const startMs = appointment.startsAt.getTime();
 	if (startMs - nowMs <= SMS_LIMITS.minLeadMs) return { kind: "skip", reason: "TOO_LATE" };
@@ -206,13 +211,14 @@ async function decide(
  * The last check before a message leaves, in one short transaction: the appointment is as it was
  * when the text was written and the patient still agrees (the shared lock waits for a cancellation
  * or a withdrawal being written), then its parts are counted against the practice's cap, one
- * message at a time (the lock on its settings).
+ * message at a time (the lock on its settings), and recorded where the practice pays for them. A
+ * refusal commits: the notice that the spending cap was reached is in the transaction.
  */
 async function reserve(
 	db: Database,
 	row: ClaimedSms,
 	input: { leaseToken: string; revision: number; segments: number; nowMs: number },
-): Promise<"reserved" | "changed" | "capped"> {
+): Promise<"reserved" | "changed" | "capped" | "unpaid"> {
 	return db.transaction(async (tx) => {
 		const [current] = await tx
 			.select({ revision: appointments.revision, status: appointments.status })
@@ -240,12 +246,18 @@ async function reserve(
 		const month = smsMonth(input.nowMs);
 		const used = await segmentsUsed(tx, row.organization_id, month);
 		if (used + input.segments > Math.min(settings.monthlyCap, serverMonthlyCap())) return "capped";
-		const held = await tx
-			.update(smsOutbox)
-			.set({ segments: input.segments, month })
-			.where(and(eq(smsOutbox.id, row.id), eq(smsOutbox.leaseToken, input.leaseToken)))
-			.returning({ id: smsOutbox.id });
-		return held.length > 0 ? "reserved" : "changed";
+		const mine = and(eq(smsOutbox.id, row.id), eq(smsOutbox.leaseToken, input.leaseToken));
+		const held = await tx.select({ id: smsOutbox.id }).from(smsOutbox).where(mine).for("update");
+		if (held.length === 0) return "changed";
+		const isPaid = await smsBilling.reserve(tx, {
+			organizationId: row.organization_id,
+			messageId: row.id,
+			segments: input.segments,
+			nowMs: input.nowMs,
+		});
+		if (!isPaid) return "unpaid";
+		await tx.update(smsOutbox).set({ segments: input.segments, month }).where(mine);
+		return "reserved";
 	});
 }
 
@@ -310,24 +322,28 @@ export async function sendDueSms(db: Database, options: SendSmsOptions): Promise
 		if (!row) break;
 
 		const mine = and(eq(smsOutbox.id, row.id), eq(smsOutbox.leaseToken, leaseToken));
-		const finish = (set: Partial<typeof smsOutbox.$inferInsert>) =>
-			db
+		const finish = (set: Partial<typeof smsOutbox.$inferInsert>, executor: Executor = db) =>
+			executor
 				.update(smsOutbox)
 				.set({ leaseToken: null, leaseUntil: null, ...set })
 				.where(mine);
+		/** The end of one counted that certainly did not leave: its parts are given back with it. */
+		const giveBack = (set: Partial<typeof smsOutbox.$inferInsert>) =>
+			db.transaction(async (tx) => {
+				await finish({ ...set, segments: null, month: null }, tx);
+				await smsBilling.release(tx, { organizationId: row.organization_id, messageId: row.id });
+			});
 		const skip = async (reason: string) => {
-			await finish({ status: "skipped", lastError: reason, segments: null, month: null });
+			await finish({ status: "skipped", lastError: reason });
 			result.skipped += 1;
 		};
-		const wait = async (untilMs: number, lastError: string | null) => {
+		const wait = async (untilMs: number) => {
 			await finish({
 				status: "pending",
 				nextAttemptAt: new Date(untilMs),
-				lastError,
-				segments: null,
-				month: null,
+				lastError: null,
 				// Only a request to the provider counts as an attempt.
-				...(lastError === null ? { attempts: row.attempts - 1 } : {}),
+				attempts: row.attempts - 1,
 			});
 			result.waiting += 1;
 		};
@@ -340,7 +356,7 @@ export async function sendDueSms(db: Database, options: SendSmsOptions): Promise
 			// Nothing left. A number that cannot be read (a missing key) is the operator's to repair:
 			// the message is tried again until it is too late for it. Its name only: no personal data.
 			console.error(`[sms] message ${row.id} not prepared: ${errorName(error)}`);
-			await wait(nowMs + (retryDelay(1, options.random) ?? 0), null);
+			await wait(nowMs + (retryDelay(1, options.random) ?? 0));
 			continue;
 		}
 		if (decision.kind === "skip") {
@@ -348,7 +364,7 @@ export async function sendDueSms(db: Database, options: SendSmsOptions): Promise
 			continue;
 		}
 		if (decision.kind === "wait") {
-			await wait(decision.untilMs, null);
+			await wait(decision.untilMs);
 			continue;
 		}
 		if (decision.kind === "forget") {
@@ -367,9 +383,13 @@ export async function sendDueSms(db: Database, options: SendSmsOptions): Promise
 			await skip("CAP_REACHED");
 			continue;
 		}
+		if (reservation === "unpaid") {
+			await skip(BILLING_REFUSED);
+			continue;
+		}
 		if (reservation === "changed") {
 			// Decided again at once, on what the appointment has become.
-			await wait(nowMs, null);
+			await wait(nowMs);
 			continue;
 		}
 
@@ -380,25 +400,12 @@ export async function sendDueSms(db: Database, options: SendSmsOptions): Promise
 				text: decision.text,
 				reference: row.id,
 			});
-			const { segments } = decision;
-			await db.transaction(async (tx) => {
-				await tx
-					.update(smsOutbox)
-					.set({
-						status: "sent",
-						sentAt: new Date(options.now()),
-						provider: name,
-						providerMessageId,
-						lastError: null,
-						leaseToken: null,
-						leaseUntil: null,
-					})
-					.where(mine);
-				await smsBilling.record(tx, {
-					organizationId: row.organization_id,
-					quantity: segments,
-					key: `sms:${row.id}`,
-				});
+			await finish({
+				status: "sent",
+				sentAt: new Date(options.now()),
+				provider: name,
+				providerMessageId,
+				lastError: null,
 			});
 			result.sent += 1;
 		} catch (error) {
@@ -411,16 +418,17 @@ export async function sendDueSms(db: Database, options: SendSmsOptions): Promise
 			}
 			const delay = error.failure === "retry" ? retryDelay(row.attempts, options.random) : null;
 			if (delay !== null) {
-				await wait(nowMs + delay, error.code);
+				await giveBack({
+					status: "pending",
+					nextAttemptAt: new Date(nowMs + delay),
+					lastError: error.code,
+				});
+				result.waiting += 1;
 				continue;
 			}
-			await finish({
-				status: "failed",
-				provider: name,
-				lastError: error.code,
-				// One that may have left stays counted: the provider may bill it.
-				...(error.failure === "unknown" ? {} : { segments: null, month: null }),
-			});
+			const failed = { status: "failed", provider: name, lastError: error.code } as const;
+			// One that may have left stays counted, and paid for: the provider may bill it.
+			await (error.failure === "unknown" ? finish(failed) : giveBack(failed));
 			result.failed += 1;
 		}
 	}

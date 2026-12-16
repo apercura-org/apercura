@@ -49,6 +49,13 @@ export const GLOBAL_MAINTENANCE = [
 	"runOpeningsJob",
 	"runMessagingJob",
 	"purgeApiRequests",
+	// ~/server/billing: every practice's usage, closed subscriptions and caps.
+	"billingJob",
+	"runBillingJob",
+	"endClosedCustomers",
+	"purgeBilling",
+	"refreshStale",
+	"tellReachedCaps",
 	"runWaitlist",
 	"sweepWaitlist",
 	"purgeConversations",

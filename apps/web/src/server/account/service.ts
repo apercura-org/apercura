@@ -21,6 +21,7 @@ import {
 } from "@apercura/db/schema";
 import { and, eq, inArray, ne, sql } from "drizzle-orm";
 import { recordAudit } from "../audit";
+import { closeBilling, exportBilling } from "../billing/lifecycle";
 import { closeOrganization, finalizeClosures } from "../booking/closure";
 import { revokeOrganizationFeeds } from "../booking/feeds";
 import { messagesWrittenBy } from "../booking/patient-messages";
@@ -42,7 +43,8 @@ import { handOverStructure } from "../structures/service";
  * agendas and their busy times (never their address or password), what its practices chose for the
  * reminders by text message, its replacements on both sides (as a locum and as a practice), its
  * messages to colleagues, the messages it wrote to patients in its practices (never theirs, nor who
- * they are), and its notifications, their channels and devices (never a device's address or keys).
+ * they are), the paid services of its practices and their usage, and its notifications, their
+ * channels and devices (never a device's address or keys).
  */
 export async function exportAccount(db: Database, userId: string, headers?: Headers) {
 	const [person] = await db
@@ -259,6 +261,9 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 	for (const { organizationId } of memberships) {
 		messagesToPatients.push(...(await messagesWrittenBy(db, organizationId, userId)));
 	}
+	const billing = await exportBilling(db, {
+		ownedOrganizationIds: ownedOrgs.map((item) => item.organizationId),
+	});
 	await recordAudit(db, {
 		actor: userId,
 		action: "account.export",
@@ -288,6 +293,7 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 		locum,
 		openings,
 		messaging,
+		billing,
 	};
 }
 
@@ -371,6 +377,8 @@ export async function deletionPlan(db: Database, userId: string) {
  *   whichever side it wrote for; the other side still reads its own;
  * - its answers to openings of other practices are deleted with the account; a closed practice's
  *   openings are withdrawn;
+ * - the paid services of its practices end, closed or handed over: their subscriptions are
+ *   cancelled by the jobs (`billing/lifecycle.ts`);
  * - claims, student licences and their documents are deleted with the account;
  * - the last platform administrator cannot delete their account.
  * The platform audit log keeps the pseudonymous account id, and the access
@@ -438,6 +446,8 @@ export async function deleteAccount(
 				if (promoted.length === 0) throw new AccountError("NO_SUCH_MEMBER");
 				// The leaving owner's feed links must not outlive their account.
 				await revokeOrganizationFeeds(tx, practice.organizationId);
+				// Nor may their card go on paying: the new owner subscribes in their own name.
+				await closeBilling(tx, { organizationId: practice.organizationId, nowMs });
 			} else if (!closed.has(practice.organizationId)) {
 				closed.add(practice.organizationId);
 				await closeOrganization(tx, {

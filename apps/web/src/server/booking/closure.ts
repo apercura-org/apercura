@@ -11,6 +11,7 @@ import {
 } from "@apercura/db/schema";
 import { and, eq, gt, inArray, sql } from "drizzle-orm";
 import { recordAudit } from "~/server/audit";
+import { closeBilling } from "~/server/billing/lifecycle";
 import type { Transaction } from "~/server/db-executor";
 import { closeLocumPractice } from "~/server/locum/lifecycle";
 import { withdrawOpenings } from "~/server/openings/openings";
@@ -29,7 +30,8 @@ import { closeWaitlist } from "./waitlist/lifecycle";
  *    request is cancelled by the practice, its patient told by email under the rule of
  *    `agenda.cancel` (only to an address the patient proved); its waiting lists are emptied,
  *    without an email; its web site is deleted; its replacements are withdrawn or cancelled
- *    (`locum/lifecycle.ts`); the team loses access (memberships and invitations deleted).
+ *    (`locum/lifecycle.ts`); its subscription is handed to the jobs to cancel
+ *    (`billing/lifecycle.ts`); the team loses access (memberships and invitations deleted).
  * 2. Then (`finalizeClosures`, by `jobs:tick` and right after the account deletion): once no
  *    email of the practice is waiting in the outbox, or at the latest `CLOSURE_PURGE_DEADLINE_MS`
  *    after the closure, every booking row is deleted (appointments and their patient data,
@@ -152,6 +154,7 @@ export async function closeOrganization(
 	await closeWaitlist(tx, { organizationId }, nowMs);
 	await closeLocumPractice(tx, { organizationId, nowMs });
 	await withdrawOpenings(tx, organizationId, nowMs);
+	await closeBilling(tx, { organizationId, nowMs });
 	// The practice's web site goes down with it, not with its last email.
 	await tx.delete(practiceSites).where(eq(practiceSites.organizationId, organizationId));
 	await tx.delete(invitation).where(eq(invitation.organizationId, organizationId));

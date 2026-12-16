@@ -900,6 +900,16 @@ last message. It is not a secure health messaging service, and its pages say so.
 off hides it at once and deletes nothing: the scheduler goes on deleting what reaches the end of its
 retention.
 
+## Paid services
+
+Off by default, and nothing on a self-hosted instance is paid for without it. Set
+`FEATURE_BILLING=true`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` and `BILLING_PLANS`, then
+recreate the app and the scheduler (`apercura-compose up -d`), to let practices in France pay for the
+phone assistant and the text messages on Stripe's pages. Stripe must be set up first, and your legal
+pages completed: follow [billing.md](./billing.md#setting-it-up-in-stripe). Stripe must reach
+`/api/billing/webhook` from the internet. Turning the feature off does not end the subscriptions:
+cancel them in Stripe first, and keep the key set.
+
 ## Pages managed by their structure
 
 Set `FEATURE_STRUCTURES=true` and recreate the app: the person in charge of a French health centre

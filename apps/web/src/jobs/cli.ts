@@ -4,14 +4,14 @@
  *   bun run jobs:tick            expirations, waiting list, reminders, outbox, notifications,
  *                                closed practices, absences, new patients, external calendars,
  *                                next free slots, purges, queued listing counts, retention,
- *                                replacements, openings, messages, admin alerts and expired
- *                                rate-limit counters
+ *                                replacements, openings, messages, paid services, admin alerts
+ *                                and expired rate-limit counters
  *   bun run jobs:tick outbox     one sub-job only (expire | waitlist | reminders | outbox |
  *                                notifications | closures | absences | new-patients |
  *                                calendar-sync | next-free | purge | claim-documents |
  *                                landing-counts | requests | page-views | locum |
- *                                openings | messaging | pro-api | admin-alerts | rate-limits |
- *                                audit-log)
+ *                                openings | messaging | pro-api | billing | admin-alerts |
+ *                                rate-limits | audit-log)
  *   bun run jobs:tick sms        reminders by text message (FEATURE_SMS), part of every tick
  *   bun run jobs:tick rotate-keys after a master key rotation, never scheduled: moves every
  *                                key and platform ciphertext to ENCRYPTION_ACTIVE_KEY
@@ -47,6 +47,7 @@ const SUB_JOBS = [
 	"openings",
 	"messaging",
 	"pro-api",
+	"billing",
 	"admin-alerts",
 	"rate-limits",
 	"audit-log",
@@ -104,6 +105,7 @@ async function main() {
 			openings: () => jobs.openingsJob(db, now()),
 			messaging: () => jobs.messagingJob(db, now()),
 			"pro-api": () => jobs.proApiJob(db, now()),
+			billing: () => jobs.billingJob(db, now()),
 			"admin-alerts": () => jobs.adminAlertsJob(db, now()),
 			"rate-limits": () => jobs.rateLimitsJob(db, now()),
 			"audit-log": () => jobs.auditLogJob(auditDb),

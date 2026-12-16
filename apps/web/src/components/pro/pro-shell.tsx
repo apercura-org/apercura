@@ -8,6 +8,7 @@ import { Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { getServerSession } from "~/server/auth/session";
+import { BILLING_COUNTRY, billingOffered } from "~/server/billing/config";
 import { patientMessagesOffered } from "~/server/booking/config";
 import { getDb } from "~/server/db";
 import { locumEnabled } from "~/server/locum/config";
@@ -63,6 +64,7 @@ export async function ProShell({
 	children,
 }: ProShellProps) {
 	const t = await getTranslations({ locale, namespace: "auth" });
+	const tBilling = await getTranslations({ locale, namespace: "Billing" });
 	const session = showNav ? await getServerSession() : null;
 	const userId = session?.session.mfaVerifiedAt ? session.user.id : null;
 	const [context, unread, licence, colleague] = userId
@@ -105,6 +107,11 @@ export async function ProShell({
 				]
 			: []),
 		...(context?.practice?.isOwner ? [{ href: PRO_ROUTES.team, label: t("app.nav.team") }] : []),
+		...(billingOffered(locale) &&
+		context?.practice?.isOwner &&
+		context.practice.country === BILLING_COUNTRY
+			? [{ href: PRO_ROUTES.billing, label: tBilling("nav") }]
+			: []),
 		...(structuresOffered(locale) && context && hasStructures(context)
 			? [{ href: PRO_ROUTES.structures, label: t("app.nav.structures") }]
 			: []),

@@ -324,3 +324,20 @@ describe("the pages of establishments managed by their structure", () => {
 		expect(await at(`/be-fr${page}`)).toBe(true);
 	});
 });
+
+describe("the page of the paid services", () => {
+	afterEach(() => vi.unstubAllEnvs());
+
+	it("exists in France with the feature on, and nowhere else", async () => {
+		const missing = async (pathname: string) =>
+			rewritten(await ask("apercura.example.org", pathname))?.endsWith("/-") ?? false;
+		expect(await missing("/fr/pro/facturation")).toBe(true);
+		vi.stubEnv("FEATURE_BILLING", "true");
+		expect(await missing("/fr/pro/facturation")).toBe(false);
+		expect(await missing("/be-fr/pro/facturation")).toBe(true);
+		// The fee notes of the replacements have a page of the same name, under their own feature.
+		vi.stubEnv("FEATURE_BILLING", "false");
+		vi.stubEnv("FEATURE_LOCUM", "true");
+		expect(await missing("/fr/pro/remplacements/facturation")).toBe(false);
+	});
+});

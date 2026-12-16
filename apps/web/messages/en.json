@@ -4001,6 +4001,16 @@
 				"The detail is in the queue of the practitioner space, behind your second factor."
 			],
 			"action": "Open the licences"
+		},
+		"billingCapReached": {
+			"subject": "Your spending cap is reached",
+			"title": "Your spending cap is reached",
+			"body": [
+				"Hello {name},",
+				"The usage of your practice’s paid services has reached the cap you set for this billing period. The service has stopped: nothing more is charged beyond the cap.",
+				"It starts again with the next period. To start it again now, raise the cap."
+			],
+			"action": "See my usage"
 		}
 	},
 	"Profile": {
@@ -7671,6 +7681,10 @@
 			"locum_licence_ended": {
 				"title": "A student’s licence no longer covers a replacement",
 				"body": "The replacement starting on {date} is not cancelled: agree with the other side on what happens next."
+			},
+			"billing_cap_reached": {
+				"title": "Your spending cap is reached",
+				"body": "A paid service has stopped until the next period. Raise the cap to start it again."
 			}
 		},
 		"email": {
@@ -19408,6 +19422,132 @@
 			"open": "Your page is already verified: open the openings"
 		}
 	},
+	"Billing": {
+		"nav": "Paid services",
+		"metaTitle": "Paid services",
+		"title": "Paid services",
+		"lead": "Only the services that cost something at each use are paid for. Everything else on Apercura is free.",
+		"ownerOnly": {
+			"title": "Only the page’s owner manages the paid services",
+			"body": "Ask the page’s owner to subscribe, set a spending cap or open the invoices."
+		},
+		"back": {
+			"active": "Your subscription is active.",
+			"waiting": "Stripe has not confirmed the subscription yet. Reload this page in a moment: if you paid, you have nothing else to do."
+		},
+		"features": {
+			"phone_assistant": "The phone assistant answers your practice’s calls.",
+			"sms": "Text messages are sent to your patients."
+		},
+		"offers": {
+			"title": "Subscribe",
+			"lead": "You pay on Stripe’s page. Your card never goes through Apercura.",
+			"elsewhere": "Paid services are only sold to practices in France.",
+			"unavailable": "The prices cannot be read from Stripe at the moment. Try again in a few minutes.",
+			"none": "No paid service is offered at the moment.",
+			"subscribe": "Subscribe on Stripe"
+		},
+		"plan": {
+			"title": "Your subscription",
+			"halted": {
+				"title": "Your subscription is stopped",
+				"body": "The services it opens no longer work. Check the payment and the invoices on Stripe’s page."
+			},
+			"pastDue": {
+				"title": "The last payment failed",
+				"body": "Your services still work while Stripe tries again. Check your card on Stripe’s page."
+			},
+			"unread": "The details of this subscription cannot be shown at the moment. They are on Stripe’s page.",
+			"ends": "It ends on {date} and will not renew.",
+			"renews": "It renews on {date}."
+		},
+		"usage": {
+			"title": "Usage of the period",
+			"since": "Since {date}, the first day of the current billing period.",
+			"stopped": {
+				"title": "Your spending cap is reached",
+				"body": "The service has stopped and starts again with the next period. Raise the cap to start it again now."
+			},
+			"kinds": {
+				"voice_minute": {
+					"label": "Phone assistant",
+					"count": "{count, plural, one {# minute} other {# minutes}}"
+				},
+				"sms": {
+					"label": "Text messages",
+					"count": "{count, plural, one {# message part} other {# message parts}}"
+				}
+			},
+			"line": "{quantity}, {amount}",
+			"total": "Total of the usage",
+			"cap": "Your cap",
+			"noCap": "No cap",
+			"note": "Amounts on the same basis as the prices above, without the fixed part of the subscription. Stripe’s invoice is the reference."
+		},
+		"cap": {
+			"title": "Spending cap",
+			"lead": "It limits what the usage may cost in a billing period, without the fixed part of the subscription. At the cap the service stops, and we tell you by email.",
+			"label": "Limit of the usage",
+			"none": "No limit",
+			"capped": "Stop at an amount",
+			"amount": "Highest amount per period, in euros",
+			"amountHint": "On the same basis as the prices: when they exclude VAT, so does the cap.",
+			"invalid": "Enter an amount between 0 and 10,000 euros.",
+			"save": "Save the cap",
+			"saved": "The cap is saved.",
+			"failed": "The cap was not saved. Try again."
+		},
+		"portal": {
+			"title": "Card, invoices and end of the subscription",
+			"lead": "On Stripe’s page you change your card, download your invoices and end the subscription.",
+			"open": "Open my space on Stripe"
+		},
+		"leave": {
+			"pending": "Opening Stripe’s page",
+			"errors": {
+				"ALREADY_SUBSCRIBED": "Your practice already has a subscription. Reload the page to see it.",
+				"NOT_IN_FRANCE": "Paid services are only sold to practices in France.",
+				"TOO_MANY_REQUESTS": "Too many attempts. Try again in an hour.",
+				"UNKNOWN": "Stripe’s page could not be opened, and nothing was charged. Try again in a few minutes."
+			}
+		},
+		"prices": {
+			"tax": {
+				"inclusive": "{text}, VAT included",
+				"exclusive": "{text}, excluding VAT"
+			},
+			"included": "included",
+			"each": "{amount} each",
+			"flat": "{amount} for the step",
+			"beyond": "Beyond {count, number}",
+			"range": "From {from, number} to {to, number}",
+			"step": "{range}: {price}",
+			"every": {
+				"day": "{count, plural, one {{amount} per day} other {{amount} every # days}}",
+				"week": "{count, plural, one {{amount} per week} other {{amount} every # weeks}}",
+				"month": "{count, plural, one {{amount} per month} other {{amount} every # months}}",
+				"year": "{count, plural, one {{amount} per year} other {{amount} every # years}}"
+			},
+			"usage": {
+				"voice_minute": "Minutes of the phone assistant",
+				"sms": "Text messages sent, by message part"
+			},
+			"volume": "The price of the step reached applies to all the units of the period."
+		},
+		"free": {
+			"title": "What stays free",
+			"lead": "With or without a subscription, for every practice.",
+			"items": {
+				"page": "Your page, its verification and its updates",
+				"search": "Your place in the directory and in the search",
+				"booking": "Online booking, with no commission on appointments",
+				"reminders": "Confirmations and reminders by email",
+				"agenda": "Your agenda and your team’s access",
+				"data": "The export and the deletion of your data"
+			},
+			"ranking": "Apercura sells no place in the results, no advertising and no visibility. A subscription changes nothing in the order of the search."
+		}
+	},
 	"ProApi": {
 		"noScript": "This form needs JavaScript: it checks in your browser that you are not a robot, without any third party. Turn it on, or write to us at the address in the legal notice.",
 		"errors": {
@@ -19657,7 +19797,7 @@
 			"capInvalid": "Enter a whole number between 1 and {max}.",
 			"save": "Save",
 			"saved": "Your changes are saved.",
-			"notIncluded": "Reminders by text message are not included for your practice.",
+			"notIncluded": "No text message leaves: your practice has no subscription that includes them, or its spending cap is reached. See the Paid services page.",
 			"month": "This month",
 			"sent": "Messages sent",
 			"segments": "Message parts counted",

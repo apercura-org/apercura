@@ -167,6 +167,9 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	// Messages between professionals: open to the pages claimed in France.
 	Messaging: ["FR"],
 	"auth.app.nav.messages": ["FR"],
+	// Paid services are sold to practices in France only (`billingOffered`).
+	Billing: ["FR"],
+	"emails.billingCapReached": ["FR"],
 	// The replacement a practitioner's page names, which only an engagement enters.
 	"Schedule.replaced": ["FR"],
 	"Schedule.replacedDay": ["FR"],

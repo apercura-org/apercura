@@ -110,6 +110,14 @@ x-app-env: &app-env
   FEATURE_LOCUM: ${FEATURE_LOCUM:-false}
   FEATURE_OPENINGS: ${FEATURE_OPENINGS:-false}
   FEATURE_MESSAGING: ${FEATURE_MESSAGING:-false}
+  # Paid services on Stripe's pages (docs/billing.md): the app and the scheduler both need them.
+  FEATURE_BILLING: ${FEATURE_BILLING:-false}
+  STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+  STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+  BILLING_PLANS: ${BILLING_PLANS:-}
+  STRIPE_METER_VOICE_MINUTE: ${STRIPE_METER_VOICE_MINUTE:-apercura_voice_minute}
+  STRIPE_METER_SMS: ${STRIPE_METER_SMS:-apercura_sms}
+  STRIPE_AUTOMATIC_TAX: ${STRIPE_AUTOMATIC_TAX:-false}
   FEATURE_WAITLIST: ${FEATURE_WAITLIST:-false}
   # Health data: only on hosting certified for it (docs/patient-messages.md).
   FEATURE_PATIENT_MESSAGES: ${FEATURE_PATIENT_MESSAGES:-false}
