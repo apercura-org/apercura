@@ -4,6 +4,7 @@ import {
 	absenceMessage,
 	civilDateText,
 	isWholeDay,
+	pageAbsence,
 	rangeText,
 	weekdayLabel,
 } from "./schedule-text";
@@ -32,6 +33,25 @@ describe("an absence in words", () => {
 		const day = { startsOn: "2027-08-02", endsOn: "2027-08-02" };
 		expect(absenceMessage(day, "en", false).key).toBe("awayDay");
 		expect(absenceMessage(day, "en", true).key).toBe("closedDay");
+	});
+
+	it("names the place it is about, which closes, only when the page has several", () => {
+		const places = [
+			{ siteId: 1, name: "Cabinet A" },
+			{ siteId: 2, name: "Cabinet B" },
+		];
+		const page = { places, closes: false, locale: "en" };
+		expect(pageAbsence({ ...august, siteId: 2 }, page)).toMatchObject({
+			key: "closedDates",
+			place: "Cabinet B",
+		});
+		expect(pageAbsence({ ...august, siteId: null }, page)).toMatchObject({
+			key: "away",
+			place: undefined,
+		});
+		expect(
+			pageAbsence({ ...august, siteId: 1 }, { ...page, places: places.slice(0, 1) }),
+		).toMatchObject({ key: "away", place: undefined });
 	});
 
 	it("gives the year once, unless the dates have two, or the only date needs it", () => {

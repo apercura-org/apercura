@@ -5316,10 +5316,30 @@
 				"footFind": "Dirección, teléfono e información práctica de la consulta."
 			}
 		},
+		"site": {
+			"heading": "En su sitio web",
+			"lead": "Un botón o una pequeña tarjeta para pegar en su sitio web. Ambos llevan a su página en Apercura. Gratis, sin script, sin cookies y sin seguimiento de los visitantes.",
+			"unpublished": "Publique primero su página: el botón y la tarjeta muestran una página publicada.",
+			"buttonHeading": "El botón",
+			"buttonLead": "Un enlace a su página. Su texto forma parte del código: vuelva a copiar el código si la vista previa cambia.",
+			"buttonCode": "Código HTML del botón",
+			"cardHeading": "La tarjeta",
+			"cardLead": "Su nombre, su dirección, el horario del día, sus ausencias y, cuando la reserva en línea está abierta, su próxima hora libre. Se actualiza sola.",
+			"cardCode": "Código HTML de la tarjeta",
+			"theme": "Colores de la tarjeta",
+			"themeAuto": "Como en el dispositivo del visitante",
+			"hint": "Péguelo en la página de su sitio web donde deba aparecer.",
+			"pageLabel": "Ver la página de mi consulta"
+		},
 		"badge": {
 			"lead": "Encuéntreme en",
 			"brand": "Apercura"
 		}
+	},
+	"Widget": {
+		"title": "{name} en Apercura",
+		"seePage": "Ver la página en Apercura",
+		"missing": "Esta página no está disponible."
 	},
 	"Guides": {
 		"metaTitle": "Guías prácticas sobre la atención sanitaria en Francia · Apercura",

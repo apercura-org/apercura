@@ -7,7 +7,12 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { INDEXABLE_LOCALES, LOCALE_PREFIXES, LOCALE_SEGMENTS } from "./src/i18n/locales";
 import { routing } from "./src/i18n/routing";
-import { API_CONTENT_SECURITY_POLICY, baseSecurityHeaders } from "./src/lib/security-headers";
+import {
+	API_CONTENT_SECURITY_POLICY,
+	baseSecurityHeaders,
+	FRAME_DENIED,
+	unframedSource,
+} from "./src/lib/security-headers";
 import { OG_FONT_FILES } from "./src/server/og/font-files";
 
 const nextConfig: NextConfig = {
@@ -51,7 +56,7 @@ const nextConfig: NextConfig = {
 		return [{ source: "/favicon.ico", destination: "/icon/48", permanent: true }];
 	},
 	async headers() {
-		// Every response: nosniff, referrer, framing, permissions, opener isolation and, in an
+		// Every response: nosniff, referrer, permissions, opener isolation and, in an
 		// HTTPS production build, HSTS (with `preload` when HSTS_PRELOAD is set at build time).
 		// Pages get their Content-Security-Policy from the proxy.
 		const security = baseSecurityHeaders({
@@ -97,6 +102,8 @@ const nextConfig: NextConfig = {
 		] as const;
 		return [
 			{ source: "/:path*", headers: security },
+			// No site may frame a page, the card a practitioner embeds on theirs excepted.
+			{ source: unframedSource(LOCALE_SEGMENTS), headers: [FRAME_DENIED] },
 			{ source: "/api/:path((?!admin/claim-documents/).*)", headers: api },
 			{ source: "/mcp", headers: mcp },
 			{ source: `/${notIndexed}`, headers: noindex },
@@ -107,6 +114,8 @@ const nextConfig: NextConfig = {
 				headers: noindex,
 			})),
 			{ source: `/${anyPrefix}/pro/:path+`, headers: noindexNofollow },
+			// The embedded card repeats a page that is indexed itself.
+			{ source: `/${anyPrefix}/widget/:path+`, headers: noindex },
 			...routing.locales.flatMap((locale) =>
 				forms.map((form) => ({
 					source: `${LOCALE_PREFIXES[locale]}${routing.pathnames[form][locale].replace("[slug]", ":slug")}`,

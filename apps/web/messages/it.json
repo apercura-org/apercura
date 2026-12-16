@@ -5316,10 +5316,30 @@
 				"footFind": "Indirizzo, telefono e informazioni pratiche dello studio."
 			}
 		},
+		"site": {
+			"heading": "Sul suo sito",
+			"lead": "Un pulsante o una piccola scheda da incollare sul suo sito. Entrambi portano alla sua pagina su Apercura. Gratis, senza script, senza cookie, senza tracciamento dei visitatori.",
+			"unpublished": "Pubblichi prima la sua pagina: il pulsante e la scheda mostrano una pagina pubblicata.",
+			"buttonHeading": "Il pulsante",
+			"buttonLead": "Un link alla sua pagina. Il testo fa parte del codice: copi di nuovo il codice se l’anteprima cambia.",
+			"buttonCode": "Codice HTML del pulsante",
+			"cardHeading": "La scheda",
+			"cardLead": "Il suo nome, il suo indirizzo, gli orari del giorno, le sue assenze e, quando la prenotazione online è aperta, il suo prossimo orario libero. Si aggiorna da sola.",
+			"cardCode": "Codice HTML della scheda",
+			"theme": "Colori della scheda",
+			"themeAuto": "Come sul dispositivo del visitatore",
+			"hint": "Lo incolli nella pagina del suo sito dove deve comparire.",
+			"pageLabel": "Vedere la pagina del mio studio"
+		},
 		"badge": {
 			"lead": "Mi trovi su",
 			"brand": "Apercura"
 		}
+	},
+	"Widget": {
+		"title": "{name} su Apercura",
+		"seePage": "Vedere la pagina su Apercura",
+		"missing": "Questa pagina non è disponibile."
 	},
 	"Guides": {
 		"metaTitle": "Guide pratiche sull’assistenza sanitaria in Francia · Apercura",

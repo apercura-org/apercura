@@ -2509,9 +2509,29 @@
 				"footFind": "Adres, numer telefonu i informacje praktyczne placówki."
 			}
 		},
+		"site": {
+			"heading": "Na Twojej witrynie",
+			"lead": "Przycisk lub mała karta do wklejenia na Twojej witrynie. Oba prowadzą do Twojej strony w Apercura. Bezpłatnie, bez skryptów, bez plików cookie, bez śledzenia odwiedzających.",
+			"unpublished": "Najpierw opublikuj swoją stronę: przycisk i karta pokazują opublikowaną stronę.",
+			"buttonHeading": "Przycisk",
+			"buttonLead": "Link do Twojej strony. Jego tekst jest częścią kodu: jeśli podgląd się zmieni, skopiuj kod ponownie.",
+			"buttonCode": "Kod HTML przycisku",
+			"cardHeading": "Karta",
+			"cardLead": "Twoja nazwa, adres, godziny otwarcia w danym dniu, nieobecności oraz, gdy rezerwacja online jest otwarta, najbliższy wolny termin. Aktualizuje się sama.",
+			"cardCode": "Kod HTML karty",
+			"theme": "Kolory karty",
+			"themeAuto": "Jak na urządzeniu odwiedzającego",
+			"hint": "Wklej go na tej stronie swojej witryny, na której ma się to pojawić.",
+			"pageLabel": "Zobacz naszą stronę"
+		},
 		"badge": {
 			"lead": "Znajdziesz mnie w"
 		}
+	},
+	"Widget": {
+		"title": "{name} w Apercura",
+		"seePage": "Zobacz stronę w Apercura",
+		"missing": "Ta strona jest niedostępna."
 	},
 	"Editorial": {
 		"title": "Aktualności i poradniki zdrowotne",

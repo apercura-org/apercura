@@ -783,6 +783,10 @@ Smaller additions to the pro area, most of them inherited from Medic Remplacemen
 - ~~**Share kit**: the page link and a printable QR code for the waiting room or the door plate.~~
   Done (#92): `/pro/partager`, with the QR code as SVG and PNG, an A4 or A5 poster to print and
   a "Find me on Apercura" badge without script or cookie.
+- ~~**Booking button and card for the practitioner's own site**: two pieces of HTML to paste, free
+  and the same for everyone.~~ Done: on `/pro/partager`, a button to the booking panel and an
+  embedded card (address, hours, absence, next free time) without script or cookie. Booking itself
+  never happens in a frame ([docs](docs/public-site.md#button-and-card-for-other-sites)).
 - ~~**"I am this practitioner" contact path and admin alerts**~~. Done (#92): a public form for
   those who cannot claim online, stored encrypted for the admin queue, and batched email alerts
   of new claims and requests.

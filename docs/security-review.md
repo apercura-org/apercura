@@ -122,8 +122,9 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
 - **Headers and CSP** (`apps/web/src/lib/security-headers.ts`, `proxy.ts`,
   `next.config.ts`). Every response: `X-Content-Type-Options: nosniff`,
   `Referrer-Policy: strict-origin-when-cross-origin` (`no-referrer` on
-  `/rdv`), `X-Frame-Options: DENY`, a `Permissions-Policy` that turns off
-  every powerful feature but geolocation on our origin and passkeys,
+  `/rdv`), `X-Frame-Options: DENY` (except on the one path below), a
+  `Permissions-Policy` that turns off every powerful feature but geolocation
+  on our origin and passkeys,
   `Cross-Origin-Opener-Policy: same-origin`, and HSTS (two years, subdomains)
   in an HTTPS production build. API answers: `default-src 'none'` and
   `Cross-Origin-Resource-Policy: same-origin`. Pages, from the proxy:
@@ -139,7 +140,20 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
   - both: no `eval` outside development, `object-src`, `base-uri`,
     `frame-src` and `frame-ancestors` `'none'`, `form-action 'self'`,
     `worker-src 'self' blob:` (MapLibre's worker file, ALTCHA's blob worker),
-    and the map style's origin in `connect-src` and `img-src`.
+    and the map style's origin in `connect-src` and `img-src`;
+  - the practitioner space alone has `frame-src 'self'`, for the share kit's preview of the card
+    below. Other sites still cannot frame it.
+
+  **One exception to the refusal of framing**: `/{prefix}/widget/praticien/{slug}`, the card
+  practitioners embed on their own site, has no `X-Frame-Options` and `frame-ancestors *`. Both
+  headers follow one pattern (`WIDGET_PATH`), anchored at both ends: a market's prefix, then the path
+  with a well-formed slug and nothing below it. Clickjacking has nothing to take there: the document
+  has no form, no session, no cookie and no script (`default-src 'none'` with its inline style only),
+  it repeats public facts of a claimed and published page, and its one link opens a new tab. Booking
+  asks for health information and stays on the pages nobody may frame, where the patient sees the
+  address. `security-headers.test.ts` matches the rules as Next.js does on neighbouring paths, and
+  `e2e/widget.spec.ts` has another site frame the card, then fail to frame the public page, the
+  appointment page, the practitioner space and the home.
 
   The sign-up and registry-email pages now answer per request
   (`PerRequest`), so the whole practitioner space carries a nonce. An e2e
@@ -245,6 +259,11 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
     or image of its own, served with `Cross-Origin-Resource-Policy: cross-origin`, a sandboxed
     `default-src 'none'` policy and no cookie; the snippet is a plain link and image with
     `referrerpolicy="no-referrer"`, its attributes escaped.
+  - _Button and card for other sites_: a link with an inline style, and an `<iframe>` without a
+    referrer, a permission (`allow`) or a tracking parameter. Values are escaped in the snippets
+    and in the card. The card shows nothing the public page does not, for claimed and published
+    pages only; any other page answers one 404 that names nobody. It leaves with the page, on the
+    same cache tags. Nothing is counted or logged beyond an ordinary request.
   - _Opt-out_: the "Is this you?" block and the claim page link to the GDPR art. 21 objection
     for every page; a claimed page sends its owner to the editor's removal. Both end in a
     `directory.suppressions` row (`FR`, `RPPS`) that every import honours (ETL integration

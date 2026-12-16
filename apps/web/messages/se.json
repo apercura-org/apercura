@@ -2366,9 +2366,29 @@
 				"footFind": "Verksamhetens adress, telefonnummer och praktiska information."
 			}
 		},
+		"site": {
+			"heading": "På er webbplats",
+			"lead": "En knapp eller ett litet kort att klistra in på er webbplats. Båda leder till er sida på Apercura. Gratis, utan skript, utan kakor, utan spårning av besökare.",
+			"unpublished": "Publicera först er sida: knappen och kortet visar en publicerad sida.",
+			"buttonHeading": "Knappen",
+			"buttonLead": "En länk till er sida. Texten är en del av koden: kopiera koden igen om förhandsvisningen ändras.",
+			"buttonCode": "Knappens HTML-kod",
+			"cardHeading": "Kortet",
+			"cardLead": "Ert namn, er adress, dagens öppettider, er frånvaro och, när onlinebokningen är öppen, er nästa lediga tid. Det uppdateras av sig självt.",
+			"cardCode": "Kortets HTML-kod",
+			"theme": "Kortets färger",
+			"themeAuto": "Som på besökarens enhet",
+			"hint": "Klistra in den på den sida på er webbplats där det ska visas.",
+			"pageLabel": "Se vår sida"
+		},
 		"badge": {
 			"lead": "Hitta oss på"
 		}
+	},
+	"Widget": {
+		"title": "{name} på Apercura",
+		"seePage": "Se sidan på Apercura",
+		"missing": "Den här sidan är inte tillgänglig."
 	},
 	"Editorial": {
 		"title": "Hälsonyheter och guider",

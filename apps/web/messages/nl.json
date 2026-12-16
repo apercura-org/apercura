@@ -1801,9 +1801,29 @@
 				"footFind": "Adres, telefoonnummer en praktische informatie van de zorglocatie."
 			}
 		},
+		"site": {
+			"heading": "Op uw website",
+			"lead": "Een knop of een kleine kaart om op uw website te plakken. Beide leiden naar uw pagina op Apercura. Gratis, zonder script, zonder cookie, zonder volgen van bezoekers.",
+			"unpublished": "Publiceer eerst uw pagina: de knop en de kaart tonen een gepubliceerde pagina.",
+			"buttonHeading": "De knop",
+			"buttonLead": "Een link naar uw pagina. De tekst maakt deel uit van de code: kopieer de code opnieuw als het voorbeeld verandert.",
+			"buttonCode": "HTML-code van de knop",
+			"cardHeading": "De kaart",
+			"cardLead": "Uw naam, uw adres, de openingstijden van de dag, uw afwezigheid en, als online afspraken maken open is, uw eerstvolgende vrije tijd. De kaart blijft vanzelf actueel.",
+			"cardCode": "HTML-code van de kaart",
+			"theme": "Kleuren van de kaart",
+			"themeAuto": "Zoals op het apparaat van de bezoeker",
+			"hint": "Plak de code op de pagina van uw website waar dit moet verschijnen.",
+			"pageLabel": "Onze pagina bekijken"
+		},
 		"badge": {
 			"lead": "Vind ons op"
 		}
+	},
+	"Widget": {
+		"title": "{name} op Apercura",
+		"seePage": "Pagina op Apercura bekijken",
+		"missing": "Deze pagina is niet beschikbaar."
 	},
 	"Astryx": {
 		"button": {

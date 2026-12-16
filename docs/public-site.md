@@ -27,6 +27,7 @@ market: its pages live under `/fr`, their interface translations under
 | `/fr/a-propos`, `/fr/donnees`, …               | `/fr-en/about`, `/fr-en/data` | yes                                                         |
 | `/fr/guides`, `/fr/guides/{slug}`              | `/fr-en/guides/…`             | yes (fr); the articles are French only                      |
 | `/fr/remplacement/calcul-retrocession`         | `/fr-en/locum/…`              | yes (fr); France only, see below                            |
+| `/fr/widget/praticien/{slug}` (embedded card)  | same path, `/fr-en/widget/…`  | [never](#button-and-card-for-other-sites) (`noindex`)       |
 | `/mcp` (MCP server for AI assistants)          | n/a, not localized            | never (`X-Robots-Tag: noindex`); see [mcp.md](mcp.md)       |
 
 ### Pharmacies on duty
@@ -672,8 +673,8 @@ Next.js separates them with `Vary: rsc, …` and a `?_rsc=` parameter.
   `/fr-en/pro/agenda`…); `noindex` pages stay crawlable, among them the claim,
   sign-in and sign-up pages every practitioner page links to.
 - `X-Robots-Tag` (next.config.ts) repeats the robots meta for every page outside French
-  (`/fr-en`, `/fr-de`…), search, the practitioner space and the report and removal
-  forms. The international home has none: it is indexed.
+  (`/fr-en`, `/fr-de`…), search, the practitioner space, the report and removal
+  forms and the card for other sites. The international home has none: it is indexed.
 - The import blocks a run (`integrity.orphans`, approvable) when an indexable
   practitioner is listed on no listing page.
 
@@ -826,15 +827,45 @@ traitant). It is a dated fact, free and the same for everyone: it never changes 
   JavaScript, and combines with the kind of care, the place, the postcode and "near me". It keeps
   those whose statement is "yes" at the place searched, and shows that place. The same line says
   how many practitioners of the search have stated anything, and an empty answer says that the
-  others may take new patients too. The link is not shown while nobody in the results has. Without the filter nobody is hidden or moved. A search with it
-  stays at `/recherche` (never indexed) where it would otherwise lead to a hub or a listing page;
-  listing pages link to it (`nofollow`).
+  others may take new patients too. The link is not shown while nobody in the results has stated it.
+  Without the filter nobody is hidden or moved. A search with it stays at `/recherche` (never
+  indexed) where it would otherwise lead to a hub or a listing page; listing pages link to it
+  (`nofollow`).
 
 Cached as the hours are, apart from the page's read model, and never longer than the statement has
 left. `jobs:tick new-patients` writes to the owner once, 14 days before the 90 are over, one e-mail
 for every place due: its button opens the editor, and opening it confirms nothing, so a mail
 scanner cannot. Then it expires the pages of the statements that lapsed (`reminded_at`,
 `lapsed_at`: a run repeats nothing, and what failed is tried again).
+
+## Button and card for other sites
+
+`/pro/partager` gives the owner of a published page two pieces of HTML for their own site, each with
+its preview (`src/lib/widget.ts`, `src/server/widget.ts`). Both are the same for everyone and free,
+and neither has a script, an image, a cookie or a tracking parameter:
+
+- **The button**: a link whose style is inline and `!important`, so that the other site's
+  stylesheet cannot undo it (the spacing of the text aside, which a visitor may widen: WCAG 1.4.12).
+  It reads "Book an appointment" and opens the booking panel of the page (`?rdv=1`) when online
+  booking is open, else "See my practice page".
+- **The card**: an `<iframe>` of `/{prefix}/widget/praticien/{slug}?theme=light|dark|auto` (`auto`,
+  the default, follows the visitor's device), lazy, without a referrer, 480 px wide at most and of a
+  fixed height, since a frame cannot size itself without a script. It shows the name, the
+  profession, the main place's address, the absence running there or the day's opening hours, the
+  next free time when booking is open, and one link to the page in a new tab. Booking never happens
+  in the frame: no page it leads to may be framed ([security review](security-review.md)).
+
+The card is a route handler that answers one HTML document with its own inline style: no React, font,
+stylesheet or JavaScript to load on somebody else's page. Its language is its prefix's. It names the
+weekday of the hours rather than saying "today", as a shared cache may serve it past midnight.
+
+It reads the page's own cached queries, with the same tags and the same Cache-Control, so whatever
+changes, hides or removes the page does the same to the card. Only a claimed and published page has
+one: any other (unknown, unclaimed, unpublished, withheld, removed) answers the same 404, a small
+frame that says the page is not available and names nobody. A former name answers 308.
+
+Its visits are not counted: without a script nor a cookie one visitor is not told from another, and
+a shared cache hides them.
 
 ## Client JavaScript
 

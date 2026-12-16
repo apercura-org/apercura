@@ -2409,9 +2409,29 @@
 				"footFind": "Įstaigos adresas, telefono numeris ir praktinė informacija."
 			}
 		},
+		"site": {
+			"heading": "Jūsų svetainėje",
+			"lead": "Mygtukas arba nedidelė kortelė, kuriuos įklijuosite savo svetainėje. Abu veda į jūsų puslapį „Apercura“. Nemokamai, be skriptų, be slapukų, be lankytojų sekimo.",
+			"unpublished": "Pirmiausia paskelbkite savo puslapį: mygtukas ir kortelė rodo paskelbtą puslapį.",
+			"buttonHeading": "Mygtukas",
+			"buttonLead": "Nuoroda į jūsų puslapį. Jos tekstas yra kodo dalis: jei peržiūra pasikeičia, nukopijuokite kodą iš naujo.",
+			"buttonCode": "Mygtuko HTML kodas",
+			"cardHeading": "Kortelė",
+			"cardLead": "Jūsų pavadinimas, adresas, tos dienos darbo laikas, nebuvimo laikotarpiai ir, kai registracija internetu atvira, artimiausias laisvas laikas. Ji atsinaujina pati.",
+			"cardCode": "Kortelės HTML kodas",
+			"theme": "Kortelės spalvos",
+			"themeAuto": "Kaip lankytojo įrenginyje",
+			"hint": "Įklijuokite jį tame savo svetainės puslapyje, kuriame tai turi būti rodoma.",
+			"pageLabel": "Žiūrėti mūsų puslapį"
+		},
 		"badge": {
 			"lead": "Raskite mane"
 		}
+	},
+	"Widget": {
+		"title": "{name} – Apercura",
+		"seePage": "Žiūrėti puslapį „Apercura“",
+		"missing": "Šis puslapis nepasiekiamas."
 	},
 	"Editorial": {
 		"title": "Sveikatos naujienos ir vadovai",

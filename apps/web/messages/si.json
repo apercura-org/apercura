@@ -2431,9 +2431,29 @@
 				"footFind": "Naslov, telefonska številka in praktični podatki ambulante."
 			}
 		},
+		"site": {
+			"heading": "Na vašem spletnem mestu",
+			"lead": "Gumb ali majhna kartica, ki ju prilepite na svoje spletno mesto. Oba vodita na vašo stran na Apercuri. Brezplačno, brez skripte, brez piškotka, brez sledenja obiskovalcem.",
+			"unpublished": "Najprej objavite svojo stran: gumb in kartica prikazujeta objavljeno stran.",
+			"buttonHeading": "Gumb",
+			"buttonLead": "Povezava do vaše strani. Njeno besedilo je del kode: če se predogled spremeni, kodo znova kopirajte.",
+			"buttonCode": "Koda HTML gumba",
+			"cardHeading": "Kartica",
+			"cardLead": "Vaše ime, naslov, ordinacijski čas tega dne, vaše odsotnosti in, ko je spletno naročanje odprto, vaš prvi prosti termin. Posodablja se sama.",
+			"cardCode": "Koda HTML kartice",
+			"theme": "Barve kartice",
+			"themeAuto": "Kot na napravi obiskovalca",
+			"hint": "Prilepite jo na tisto stran svojega spletnega mesta, kjer naj se to prikaže.",
+			"pageLabel": "Oglejte si našo stran"
+		},
 		"badge": {
 			"lead": "Najdete me na"
 		}
+	},
+	"Widget": {
+		"title": "{name} na Apercuri",
+		"seePage": "Oglejte si stran na Apercuri",
+		"missing": "Ta stran ni na voljo."
 	},
 	"Editorial": {
 		"title": "Zdravstvene novice in vodniki",

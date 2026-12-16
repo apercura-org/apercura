@@ -1,9 +1,9 @@
 "use client";
 
-import { Button, TextAreaField, TextField } from "@apercura/ui";
+import { Button } from "@apercura/ui";
 import { useTranslations } from "next-intl";
-import { useRef, useState } from "react";
 import { escapeXml, QR_MARGIN, qrPath, qrSvgDocument } from "~/lib/qr";
+import { CopyField } from "./copy-field";
 import { QrCode } from "./qr-code";
 
 /** Saves a blob under a file name, through a temporary link (no server round trip). */
@@ -33,57 +33,6 @@ function pngOf(value: string): Promise<Blob | null> {
 	context.fillStyle = "#000000";
 	context.fill(new Path2D(d));
 	return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-}
-
-/** A read-only value with a copy button whose result is announced. */
-function CopyField({
-	label,
-	description,
-	value,
-	multiline = false,
-}: {
-	label: string;
-	description?: string;
-	value: string;
-	multiline?: boolean;
-}) {
-	const t = useTranslations("Share");
-	const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
-	const timer = useRef<number | undefined>(undefined);
-	const copy = async () => {
-		try {
-			await navigator.clipboard.writeText(value);
-			setStatus("copied");
-		} catch {
-			setStatus("failed");
-		}
-		window.clearTimeout(timer.current);
-		timer.current = window.setTimeout(() => setStatus("idle"), 4_000);
-	};
-	return (
-		<div className="flex flex-col gap-2">
-			{multiline ? (
-				<TextAreaField
-					label={label}
-					description={description}
-					value={value}
-					isReadOnly
-					rows={4}
-					className="font-mono"
-				/>
-			) : (
-				<TextField label={label} description={description} value={value} isReadOnly />
-			)}
-			<div className="flex flex-wrap items-center gap-3">
-				<Button intent="ink" onPress={copy}>
-					{t("copy")}
-				</Button>
-				<span role="status" className="text-meta text-ink">
-					{status === "copied" ? t("copied") : status === "failed" ? t("copyFailed") : ""}
-				</span>
-			</div>
-		</div>
-	);
 }
 
 /** The page link, its QR code (SVG and PNG files) and the badge snippet, all made in the browser. */

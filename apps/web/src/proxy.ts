@@ -16,6 +16,8 @@ import {
 	newNonce,
 	noncePathPattern,
 	originOf,
+	WIDGET_CONTENT_SECURITY_POLICY,
+	widgetPathPattern,
 } from "./lib/security-headers";
 import { type DutyRouteAnswer, dutyNotFoundPath, dutyRouteAnswer } from "./server/duty-route";
 import { hiddenNotificationsPage } from "./server/notifications/config";
@@ -50,6 +52,7 @@ function intlFor(pathname: string) {
 }
 
 const NONCE_PATHS = noncePathPattern(LOCALE_SEGMENTS);
+const WIDGET_PATHS = widgetPathPattern(LOCALE_SEGMENTS);
 
 function cspOptions() {
 	const production = process.env.NODE_ENV === "production";
@@ -66,9 +69,13 @@ let staticPolicy: string | undefined;
 /**
  * The page's Content-Security-Policy (see ~/lib/security-headers): with a
  * fresh nonce for the practitioner space and the appointment page, rendered
- * per request; the static policy for cached public pages and redirects.
+ * per request; the card's own, which lets other sites frame it; the static policy for cached
+ * public pages and redirects.
  */
 function pagePolicy(request: NextRequest): { csp: string; nonce?: string } {
+	if (WIDGET_PATHS.test(request.nextUrl.pathname)) {
+		return { csp: WIDGET_CONTENT_SECURITY_POLICY };
+	}
 	const perRequest =
 		(request.method === "GET" || request.method === "HEAD") &&
 		NONCE_PATHS.test(request.nextUrl.pathname);
@@ -77,7 +84,9 @@ function pagePolicy(request: NextRequest): { csp: string; nonce?: string } {
 		return { csp: staticPolicy };
 	}
 	const nonce = newNonce();
-	return { csp: contentSecurityPolicy({ ...cspOptions(), nonce }), nonce };
+	// The appointment page frames nothing.
+	const ownFrames = request.nextUrl.pathname.includes("/pro/");
+	return { csp: contentSecurityPolicy({ ...cspOptions(), nonce, ownFrames }), nonce };
 }
 
 /**

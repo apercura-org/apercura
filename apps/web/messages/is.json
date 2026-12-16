@@ -1771,9 +1771,29 @@
 			"printHint": "Veljið pappírsstærð veggspjaldsins og 100 % kvarða í prentglugganum, án síðuhauss og síðufótar.",
 			"sheetLabel": "Forskoðun veggspjaldsins"
 		},
+		"site": {
+			"heading": "Á vefsíðunni ykkar",
+			"lead": "Hnappur eða lítið spjald til að setja inn á vefsíðuna ykkar. Hvort tveggja leiðir á síðuna ykkar á Apercura. Ókeypis, engin skrifta, engar vafrakökur, engin rakning gesta.",
+			"unpublished": "Birtið síðuna ykkar fyrst: hnappurinn og spjaldið sýna birta síðu.",
+			"buttonHeading": "Hnappurinn",
+			"buttonLead": "Hlekkur á síðuna ykkar. Textinn er hluti af kóðanum: afritið kóðann aftur ef forskoðunin breytist.",
+			"buttonCode": "HTML-kóði hnappsins",
+			"cardHeading": "Spjaldið",
+			"cardLead": "Nafnið ykkar, heimilisfangið, opnunartími dagsins, fjarvistir og, þegar tímabókun á netinu er opin, næsti lausi tími. Það uppfærist sjálfkrafa.",
+			"cardCode": "HTML-kóði spjaldsins",
+			"theme": "Litir spjaldsins",
+			"themeAuto": "Eins og í tæki gestsins",
+			"hint": "Setjið hann inn á þá síðu á vefnum ykkar þar sem þetta á að birtast.",
+			"pageLabel": "Skoða síðuna okkar"
+		},
 		"badge": {
 			"lead": "Finnið okkur á"
 		}
+	},
+	"Widget": {
+		"title": "{name} á Apercura",
+		"seePage": "Skoða síðuna á Apercura",
+		"missing": "Þessi síða er ekki tiltæk."
 	},
 	"Astryx": {
 		"button": {

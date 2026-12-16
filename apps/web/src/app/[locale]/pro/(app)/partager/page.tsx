@@ -7,6 +7,7 @@ import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
 import { ShareKit } from "~/components/pro/share-kit";
+import { SiteEmbedKit } from "~/components/pro/site-embed";
 import { Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { BADGE_HEIGHT, BADGE_WIDTH, badgeFile } from "~/lib/badge";
@@ -16,6 +17,7 @@ import { publicPageUrl } from "~/lib/share";
 import { siteOrigin } from "~/lib/site-url";
 import { requireProAccess } from "~/server/auth/guard";
 import { ownedPage } from "~/server/owned-page";
+import { readSiteEmbed } from "~/server/widget";
 
 export const instant = false;
 
@@ -53,7 +55,8 @@ async function Share({ locale }: { locale: Locale }) {
 			</ProShell>
 		);
 	}
-	const url = publicPageUrl(page.data.practitioner.slug);
+	const url = publicPageUrl(page.data.practitioner);
+	const embed = await readSiteEmbed(page.data.practitioner, locale);
 	return (
 		<ProShell
 			locale={locale}
@@ -84,6 +87,15 @@ async function Share({ locale }: { locale: Locale }) {
 				badgeHeight={BADGE_HEIGHT}
 				fileStem={`apercura-${slugify(page.identity.name) || page.identity.rpps}`}
 			/>
+			<section aria-labelledby="share-site" className="flex max-w-2xl flex-col gap-8">
+				<div className="flex flex-col gap-4">
+					<h2 id="share-site" className="type-title text-ink">
+						{t("site.heading")}
+					</h2>
+					<p className="text-body text-ink">{t(embed ? "site.lead" : "site.unpublished")}</p>
+				</div>
+				{embed ? <SiteEmbedKit embed={embed} /> : null}
+			</section>
 			<section aria-labelledby="share-poster" className="flex max-w-2xl flex-col gap-4">
 				<h2 id="share-poster" className="type-title text-ink">
 					{t("posterHeading")}

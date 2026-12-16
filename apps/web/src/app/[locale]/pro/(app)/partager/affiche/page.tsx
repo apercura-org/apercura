@@ -40,7 +40,7 @@ async function Poster({ locale, format }: { locale: Locale; format: Format }) {
 	if (!page) return redirect({ href: PRO_ROUTES.share, locale });
 	const stats = await caller.stats.page({ organizationId: page.organizationId });
 	const bookingOpen = stats.completion.items.some((item) => item.key === "booking" && item.done);
-	const url = publicPageUrl(page.data.practitioner.slug);
+	const url = publicPageUrl(page.data.practitioner);
 	const shown = url.replace(/^https?:\/\//, "");
 	const identity = await ownedPage(access.session.user.id, "fr");
 

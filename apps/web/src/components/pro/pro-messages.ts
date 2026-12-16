@@ -19,7 +19,7 @@ export const PRO_MESSAGES = {
 	onboarding: ["Onboarding"],
 	pageEditor: ["Editor", "Profile", "Practitioner", "PractitionerPage", "Site", "taxonomy"],
 	schedule: ["ScheduleEditor", "Schedule", "Editor"],
-	share: ["Share"],
+	share: ["Share", "Site.theme"],
 	today: ["Agenda.common", "Agenda.today", "Agenda.add", "Agenda.entry"],
 	agenda: ["Agenda.common", "Agenda.week", "Agenda.add", "Agenda.entry"],
 	agendaSettings: ["Agenda.common", "Agenda.settings"],
