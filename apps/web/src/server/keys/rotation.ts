@@ -1,6 +1,7 @@
 import "server-only";
 import type { Database } from "@apercura/db";
 import {
+	calendarRevocations,
 	claimDocuments,
 	locumContracts,
 	locumMessages,
@@ -39,7 +40,7 @@ export interface RotationResult {
  * 1. organization data keys are re-wrapped (patient data itself is encrypted
  *    with them and does not change);
  * 2. the platform-key texts of reports, removal requests, contact requests and messages of
- *    practitioners are re-encrypted;
+ *    practitioners, and the calendar accesses waiting to be given back, are re-encrypted;
  * 3. claim documents, student licences and replacement contracts held in object storage are
  *    re-encrypted.
  *
@@ -116,6 +117,17 @@ export async function rotateKeys(
 			.update(locumOpeningAnswers)
 			.set({ messageEnc: message })
 			.where(and(eq(locumOpeningAnswers.id, row.id), isNotNull(locumOpeningAnswers.messageEnc)));
+		texts += 1;
+	}
+	for (const row of await db
+		.select({ id: calendarRevocations.id, tokenEnc: calendarRevocations.tokenEnc })
+		.from(calendarRevocations)) {
+		const token = resealText(row.tokenEnc, "calendar_revocations", "token_enc", row.id);
+		if (!token) continue;
+		await db
+			.update(calendarRevocations)
+			.set({ tokenEnc: token })
+			.where(eq(calendarRevocations.id, row.id));
 		texts += 1;
 	}
 

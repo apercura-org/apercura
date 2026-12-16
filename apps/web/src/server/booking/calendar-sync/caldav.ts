@@ -12,6 +12,7 @@ import { busyTimes } from "./busy-times";
 import { SYNC_LIMITS } from "./config";
 import { CALDAV, childOf, childrenOf, DAV, type DavResource, hrefOf, multistatus } from "./dav-xml";
 import { CalendarSyncError, OtherAddressError } from "./errors";
+import { eventFile } from "./event";
 import type { CalendarSecret, ExternalCalendar } from "./provider";
 import { type Credentials, parseAddress, type SafeResponse, safeRequest } from "./safe-request";
 
@@ -195,7 +196,7 @@ export function caldavCalendar(secret: CaldavSecret): ExternalCalendar {
 			}
 			return { tag, busy: busyTimes(files, window, await ownEvents()) };
 		},
-		put: write ? (appointmentId, ics) => send(appointmentId, ics) : null,
+		put: write ? (event) => send(event.appointmentId, eventFile(event)) : null,
 		remove: write ? (appointmentId) => send(appointmentId, null) : null,
 	};
 }

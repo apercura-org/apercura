@@ -12,18 +12,16 @@ import { BookingError } from "../errors";
 import { practitionerTransaction } from "../locks";
 import { refreshNextFreeFor } from "../next-free";
 import { type BookingRuntime, limit } from "../runtime";
+import { calendarsOfAccount, chooseAccountCalendars } from "./accounts/choice";
+import type { AccountProvider } from "./accounts/config";
+import { isAccount } from "./accounts/link-tokens";
+import { processRevocations, releaseLinks } from "./accounts/revocations";
 import { discoverCalendars, type RemoteCalendar } from "./caldav";
 import { calendarSyncEnabled, SYNC_LIMITS } from "./config";
-import { OtherAddressError, type SyncErrorCode } from "./errors";
-import { type CalendarSecret, readDeadline } from "./provider";
-import {
-	type CalendarLink,
-	openSecret,
-	readExternal,
-	readState,
-	storeBusy,
-	syncDueCalendars,
-} from "./reader";
+import { CalendarSyncError, OtherAddressError, type SyncErrorCode } from "./errors";
+import { type CalendarLink, openSecret } from "./link-secret";
+import { type CalendarSecret, externalCalendar, readDeadline } from "./provider";
+import { readExternal, readState, storeBusy, syncDueCalendars } from "./reader";
 import { parseAddress } from "./safe-request";
 import { processCalendarWrites } from "./writer";
 import { enqueueUpcoming, retryDeadWrites } from "./writes";
@@ -36,8 +34,10 @@ export interface LinkTarget {
 }
 
 export interface LinkStatus {
-	provider: "ics" | "caldav";
-	/** CalDAV: how many calendars of the account are read; none until they are chosen. */
+	provider: "ics" | "caldav" | AccountProvider;
+	/** Google, Microsoft: whether the person also allowed writing. */
+	canWrite: boolean;
+	/** Not for an iCalendar address: calendars of the account read; none until they are chosen. */
 	calendarsRead: number;
 	writes: { enabled: boolean; withReason: boolean; failed: number };
 	lastSyncedAt: Date | null;
@@ -49,12 +49,15 @@ export interface LinkStatus {
 	busyTimes: number;
 }
 
-async function ownCalendar(rt: BookingRuntime, target: LinkTarget): Promise<CalendarRow> {
+export async function ownCalendar(rt: BookingRuntime, target: LinkTarget): Promise<CalendarRow> {
 	if (!calendarSyncEnabled()) throw new BookingError("NOT_FOUND");
 	return findCalendar(rt.db, target.calendarId, { organizationId: target.organizationId });
 }
 
-async function findLink(rt: BookingRuntime, target: LinkTarget): Promise<CalendarLink | null> {
+export async function findLink(
+	rt: BookingRuntime,
+	target: LinkTarget,
+): Promise<CalendarLink | null> {
 	const calendar = await ownCalendar(rt, target);
 	const [link] = await rt.db
 		.select()
@@ -85,7 +88,8 @@ export async function linkStatus(
 	]);
 	return {
 		provider: secret.provider,
-		calendarsRead: secret.provider === "caldav" ? secret.read.length : 1,
+		canWrite: isAccount(secret) ? secret.canWrite : secret.provider === "caldav",
+		calendarsRead: secret.provider === "ics" ? 1 : secret.read.length,
 		writes: { enabled: link.writeEnabled, withReason: link.writeReason, failed: dead?.n ?? 0 },
 		lastSyncedAt: link.lastSyncedAt,
 		failure:
@@ -98,17 +102,18 @@ export async function linkStatus(
 }
 
 /** Replaces whatever the calendar was linked to: nothing of the former link stays. */
-async function replaceLink(
+export async function replaceLink(
 	rt: BookingRuntime,
 	calendar: CalendarRow,
 	secret: CalendarSecret,
 	read: Awaited<ReturnType<typeof readExternal>> | null,
-) {
+	account: { accountHash?: string | null; writeEnabled?: boolean } = {},
+): Promise<void> {
 	const id = randomUUID();
 	const nowMs = rt.nowMs();
 	await ensureOrganizationKey(rt.db, calendar.organizationId);
 	await practitionerTransaction(rt.db, calendar.practitionerId, async (tx) => {
-		await tx.delete(calendarLinks).where(eq(calendarLinks.calendarId, calendar.id));
+		await releaseLinks(tx, eq(calendarLinks.calendarId, calendar.id));
 		await tx.insert(calendarLinks).values({
 			id,
 			organizationId: calendar.organizationId,
@@ -117,25 +122,39 @@ async function replaceLink(
 			provider: secret.provider,
 			secretEnc: await sealCalendarSecret(tx, calendar.organizationId, id, JSON.stringify(secret)),
 			createdAt: new Date(nowMs),
+			nextSyncAt: new Date(nowMs),
+			...account,
 			...(read ? readState(read.result, read.window, nowMs) : {}),
 		});
 		if (read) {
 			await storeBusy(tx, { id, practitionerId: calendar.practitionerId }, read.result);
 		}
+		if (account.writeEnabled) await enqueueUpcoming(tx, id, new Date(nowMs));
 	});
+	giveBack(rt);
 	await refreshNextFreeFor(rt, calendar.practitionerId);
+}
+
+/** Sends what {@link releaseLinks} left to revoke, once the page has its answer. */
+function giveBack(rt: BookingRuntime) {
+	rt.defer(() =>
+		processRevocations(rt.db, {
+			nowMs: rt.nowMs(),
+			untilMs: Date.now() + SYNC_LIMITS.readTimeoutMs,
+		}),
+	);
 }
 
 /** Links a private iCalendar address, once it was read: a wrong one is refused, not stored. */
 export async function linkIcs(rt: BookingRuntime, target: LinkTarget, address: string) {
 	const calendar = await ownCalendar(rt, target);
 	await limit(rt, `calendar-link:${target.userId}`, SYNC_LIMITS.linksPerUser);
-	const secret: CalendarSecret = { provider: "ics", url: parseAddress(address).href };
+	const secret = { provider: "ics", url: parseAddress(address).href } as const;
 	await replaceLink(
 		rt,
 		calendar,
 		secret,
-		await readExternal(rt.db, calendar, secret, rt.nowMs(), null),
+		await readExternal(rt.db, calendar, externalCalendar(secret), rt.nowMs(), null),
 	);
 }
 
@@ -174,6 +193,26 @@ export async function linkCaldav(
 	return { status: "linked" };
 }
 
+/** A calendar of the linked account, as the settings offer it. */
+export interface CalendarOption {
+	id: string;
+	name: string;
+	/** False for the one this application created to write to. */
+	readable: boolean;
+	writable: boolean;
+	read: boolean;
+	written: boolean;
+}
+
+/** The link when it is to a Google or Microsoft account, null for the other kinds. */
+async function accountLink(rt: BookingRuntime, target: LinkTarget) {
+	const link = await requireLink(rt, target);
+	const secret = await openSecret(rt.db, link);
+	if (!isAccount(secret)) return null;
+	await limit(rt, `calendar-link:${target.userId}`, SYNC_LIMITS.linksPerUser);
+	return { link, secret };
+}
+
 /** What a browser calls a remote calendar: its address may name the account. */
 const remoteId = (calendar: RemoteCalendar) =>
 	createHash("sha256").update(calendar.url).digest("base64url").slice(0, 22);
@@ -188,11 +227,17 @@ async function accountCalendars(rt: BookingRuntime, target: LinkTarget) {
 }
 
 /** The calendars of the linked account, asked again each time: their names are not kept. */
-export async function remoteCalendars(rt: BookingRuntime, target: LinkTarget) {
+export async function remoteCalendars(
+	rt: BookingRuntime,
+	target: LinkTarget,
+): Promise<CalendarOption[]> {
+	const account = await accountLink(rt, target);
+	if (account) return calendarsOfAccount(rt, account.link, account.secret);
 	const { secret, remote } = await accountCalendars(rt, target);
 	return remote.map((calendar) => ({
 		id: remoteId(calendar),
 		name: calendar.name,
+		readable: true,
 		writable: calendar.writable,
 		read: secret.read.includes(calendar.url),
 		written: secret.write === calendar.url,
@@ -205,6 +250,12 @@ export async function chooseCalendars(
 	target: LinkTarget,
 	choice: { read: readonly string[]; writeTo: string | null; withReason: boolean },
 ) {
+	const account = await accountLink(rt, target);
+	if (account) {
+		await chooseAccountCalendars(rt, account.link, account.secret, choice);
+		await syncNow(rt, account.link);
+		return;
+	}
 	const { link, secret, remote } = await accountCalendars(rt, target);
 	const byId = new Map(remote.map((calendar) => [remoteId(calendar), calendar]));
 	const read = choice.read.map((id) => byId.get(id)?.url);
@@ -256,6 +307,7 @@ export async function refreshLink(
 ): Promise<{ failed: boolean }> {
 	const link = await requireLink(rt, target);
 	await limit(rt, `calendar-refresh:${link.calendarId}`, SYNC_LIMITS.refreshesPerCalendar);
+	if (link.lastError === "SYNC_RECONNECT") throw new CalendarSyncError("SYNC_RECONNECT");
 	const now = new Date(rt.nowMs());
 	await rt.db.update(calendarLinks).set({ nextSyncAt: now }).where(eq(calendarLinks.id, link.id));
 	await retryDeadWrites(rt.db, link.id, now);
@@ -263,7 +315,7 @@ export async function refreshLink(
 	return { failed: failed > 0 };
 }
 
-async function syncNow(rt: BookingRuntime, link: CalendarLink) {
+export async function syncNow(rt: BookingRuntime, link: CalendarLink) {
 	const options = {
 		nowMs: rt.nowMs(),
 		untilMs: Date.now() + SYNC_LIMITS.tickBudgetMs,
@@ -275,11 +327,15 @@ async function syncNow(rt: BookingRuntime, link: CalendarLink) {
 	return total;
 }
 
-/** Forgets the calendar at once: address, credentials, busy times and what was left to write. */
+/**
+ * Forgets the calendar at once: address, credentials, busy times and what was left to write. The
+ * access to a Google account is given back to Google.
+ */
 export async function unlink(rt: BookingRuntime, target: LinkTarget) {
 	const link = await requireLink(rt, target);
 	await practitionerTransaction(rt.db, link.practitionerId, (tx) =>
-		tx.delete(calendarLinks).where(eq(calendarLinks.id, link.id)),
+		releaseLinks(tx, eq(calendarLinks.id, link.id)),
 	);
+	giveBack(rt);
 	await refreshNextFreeFor(rt, link.practitionerId);
 }

@@ -106,6 +106,7 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"calendarSync.status": AGENDA_OWNER,
 	"calendarSync.linkIcs": AGENDA_OWNER,
 	"calendarSync.linkCaldav": AGENDA_OWNER,
+	"calendarSync.startAccount": AGENDA_OWNER,
 	"calendarSync.remoteCalendars": AGENDA_OWNER,
 	"calendarSync.choose": AGENDA_OWNER,
 	"calendarSync.refresh": AGENDA_OWNER,

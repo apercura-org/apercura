@@ -623,7 +623,10 @@ leaves (A-11).
 The link to the practitioner's own calendar (`booking/calendar-sync`, `FEATURE_CALENDAR_SYNC`, off
 by default) stores the start and end of busy times only. Appointments leave the hosting perimeter
 only if the practitioner chooses a calendar to write them to: a time and the word "Appointment",
-never the patient; the appointment type, which can be health data, only if they turn it on.
+never the patient; the appointment type, which can be health data, only if they turn it on. The
+practitioner may connect a Google or a Microsoft account for this, where the instance offers it
+(`docs/calendar-accounts.md`): those events then go to a calendar hosted by that company, outside the
+hosting perimeter and possibly outside the European Union (**to confirm** before it is offered).
 
 #### 3.6.3 Retention and backups
 

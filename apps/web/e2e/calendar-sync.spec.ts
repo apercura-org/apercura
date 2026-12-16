@@ -21,7 +21,9 @@ import {
  * its own that may reach this machine's private network, where a synthetic CalDAV account answers
  * over TLS. The owner of a fictitious practitioner links it, chooses what is read and written, sees
  * the overlap in the agenda, then removes it. The other servers run without the feature: nothing
- * of it shows there. axe at 390 px and on the desktop, light and dark.
+ * of it shows there. That server also has a synthetic client at Google, whose pages are answered by
+ * the browser's own routes: nobody is ever asked anything. axe at 390 px and on the desktop, light
+ * and dark.
  */
 
 const PRACTITIONER = { rpps: "19999992928", name: "Agenda Fictif" };
@@ -198,6 +200,11 @@ test.beforeAll(async ({ browser, request, baseURL }) => {
 			FEATURE_CALENDAR_SYNC: "true",
 			CALENDAR_SYNC_ALLOW_PRIVATE_HOSTS: "true",
 			NODE_EXTRA_CA_CERTS: authority,
+			// One provider configured, the other not.
+			CALENDAR_GOOGLE_CLIENT_ID: "e2e-synthetic-client",
+			CALENDAR_GOOGLE_CLIENT_SECRET: "e2e-synthetic-secret",
+			CALENDAR_MICROSOFT_CLIENT_ID: "",
+			CALENDAR_MICROSOFT_CLIENT_SECRET: "",
 		},
 		stdio: "ignore",
 		detached: true,
@@ -238,6 +245,62 @@ test("an address that cannot be used is refused, next to its field", async () =>
 		await expectFieldError(address, REFUSED);
 		await expect(address).toBeFocused();
 	}
+});
+
+test("the owner is sent to Google for what they asked, and comes back to a plain answer", async () => {
+	test.setTimeout(90_000);
+	const asked: URL[] = [];
+	await page().route("https://accounts.google.com/**", async (route) => {
+		asked.push(new URL(route.request().url()));
+		await route.fulfill({
+			contentType: "text/html",
+			body: "<!doctype html><html lang=en><title>Synthetic consent</title><h1>Synthetic consent</h1>",
+		});
+	});
+	await page().goto(`${origin}${SETTINGS}`);
+	// Only the provider this server has a client for.
+	await expect(section().getByRole("radio", { name: "Un compte Google" })).toBeVisible();
+	await expect(section().getByRole("radio", { name: /Microsoft/ })).toHaveCount(0);
+	const choose = () => section().getByText("Un compte Google", { exact: true }).click();
+	const leave = async () => {
+		await section().getByRole("button", { name: "Continuer avec Google" }).click();
+		await expect(page().getByRole("heading", { name: "Synthetic consent" })).toBeVisible();
+		const url = asked.at(-1);
+		if (!url) throw new Error("Google was not asked");
+		return url.searchParams;
+	};
+	const comeBack = (query: Record<string, string>) =>
+		page().goto(`${origin}/api/pro/calendar-account/google?${new URLSearchParams(query)}`);
+
+	await choose();
+	await expect(section().getByText(/Les titres de vos événements ne sont jamais/)).toBeVisible();
+	await review("calendar-account-google");
+	const reading = await leave();
+	expect(reading.get("redirect_uri")).toBe(`${origin}/api/pro/calendar-account/google`);
+	expect(reading.get("code_challenge_method")).toBe("S256");
+	expect(reading.get("scope")).not.toContain("calendar.app.created");
+
+	// "Back" finds the button working again; writing is one more permission, asked only then.
+	await page().goBack();
+	await choose();
+	await section().getByText("Écrire aussi mes rendez-vous dans un agenda séparé").click();
+	const writing = await leave();
+	expect(writing.get("scope")).toContain("calendar.app.created");
+
+	// Refused on Google's page.
+	await comeBack({ state: writing.get("state") ?? "", error: "access_denied" });
+	await expect(section().getByText(/^Vous n’avez pas autorisé l’accès/)).toBeVisible();
+	await expect(page()).toHaveURL(/\/fr\/pro\/agenda\/reglages#settings-sync$/);
+	await review("calendar-account-denied");
+
+	// The same return a second time, or one nobody asked for.
+	for (const state of [writing.get("state") ?? "", "made-up"]) {
+		await comeBack({ state, code: "synthetic" });
+		await expect(section().getByText(/^Cette demande a pris trop de temps/)).toBeVisible();
+	}
+	const other = await page().request.get(`${origin}/api/pro/calendar-account/microsoft`);
+	expect(other.status()).toBe(404);
+	await page().unroute("https://accounts.google.com/**");
 });
 
 test("the owner links a CalDAV account, chooses its calendars and sees the overlap", async () => {

@@ -463,6 +463,19 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
   - _Booking_: busy times enter the slots through one query and are checked again in the transaction
     of the hold, under the practitioner's lock that a reading takes too.
   - _Abuse_: 20 links or account readings an hour per person, 5 refreshes per 10 minutes per calendar.
+  - _Google and Microsoft accounts (docs/calendar-accounts.md)_: authorization code with PKCE. The
+    state works once, for ten minutes, for the session and the account that left, and the role is
+    checked again on return; the database keeps its hash, and the verifier is derived from it with a
+    server key. No account is created, linked or signed in. The return page drops the code and the
+    provider's message, and never forwards them. Requests go to four fixed origins, follow no
+    redirect, and an address found in an answer is only used on Microsoft Graph's own.
+  - _Their tokens_: encrypted like the passwords, never in an error nor a log. They are
+    renewed one request at a time for a link (advisory lock), and a new access given meanwhile wins. A removed link, a closed practice or a
+    page that changes hands queues the revocation at Google in the same transaction, under the
+    platform key, until it succeeds or five hours pass; Microsoft has no such request, which the
+    settings say.
+  - _Their permissions_: free/busy and a calendar of our own at Google. Microsoft cannot limit writing
+    to one calendar: the application only ever names the one it created.
 - **Minimisation of removed practitioners (issue #116, GDPR art. 5(1)(c))**:
   - _What stays_: the `directory.suppressions` row only (country, id scheme, national id,
     reason `objection` or `owner`, who recorded it, when). On a confirmed objection

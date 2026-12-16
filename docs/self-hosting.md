@@ -949,13 +949,16 @@ own downloads the site and hosts the files elsewhere: the app serves none.
 Set `FEATURE_CALENDAR_SYNC=true` and recreate the app and the scheduler (`apercura-compose up -d`)
 to let practitioners link, for each place of their agenda, the calendar they already use: a private
 iCalendar address (Google Calendar, Outlook, any `.ics` link) or a CalDAV account (iCloud,
-Nextcloud, Fastmail…) with an app password. It needs the encryption keys. Calendars that only open
-with a Google or Microsoft sign-in are not supported beyond their private iCalendar address.
+Nextcloud, Fastmail…) with an app password. It needs the encryption keys. To let them connect a
+Google or a Microsoft account instead, register this server with each provider:
+[calendar-accounts.md](./calendar-accounts.md).
 
 - **Read**, every 15 minutes: the start and end of busy times, over the booking period. Nothing else
-  of an event is stored, not even an identifier. Patients can no longer book those times; an
+  of an event is stored: not even an identifier, or a hashed one, encrypted, for a Google or
+  Microsoft account. Patients can no longer book those times; an
   appointment already taken stays, and the agenda says that both overlap.
-- **Written**, only to a CalDAV calendar the practitioner chooses: each confirmed appointment as
+- **Written**, only to a CalDAV calendar the practitioner chooses, or to the separate calendar made in
+  their Google or Microsoft account: each confirmed appointment as
   "Appointment", with its type if they ask for it, never the patient's name.
 - **Failures**: after 24 hours without an answer the practitioner is notified once
   (`FEATURE_NOTIFICATIONS`), and the settings show why. The last busy times known still block.

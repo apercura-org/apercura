@@ -203,6 +203,29 @@ describe("environment validation messages", () => {
 		).toEqual(["UMAMI_WEBSITE_ID"]);
 	});
 
+	it("takes a calendar client's identifier and secret together, or neither", () => {
+		const google = {
+			CALENDAR_GOOGLE_CLIENT_ID: "synthetic-client",
+			CALENDAR_GOOGLE_CLIENT_SECRET: "synthetic-secret",
+		};
+		expect(issuesOf(serverSchema, { ...VALID, ...google })).toEqual([]);
+		expect(
+			issuesOf(serverSchema, { ...VALID, CALENDAR_GOOGLE_CLIENT_ID: "synthetic-client" }),
+		).toEqual([
+			"CALENDAR_GOOGLE_CLIENT_SECRET is required with CALENDAR_GOOGLE_CLIENT_ID (docs/calendar-accounts.md)",
+		]);
+		expect(
+			issuesOf(serverSchema, { ...VALID, CALENDAR_MICROSOFT_CLIENT_SECRET: "synthetic-secret" }),
+		).toEqual([
+			"CALENDAR_MICROSOFT_CLIENT_ID is required with CALENDAR_MICROSOFT_CLIENT_SECRET (docs/calendar-accounts.md)",
+		]);
+		const tenant = (CALENDAR_MICROSOFT_TENANT: string) =>
+			issuesOf(serverSchema, { ...VALID, CALENDAR_MICROSOFT_TENANT });
+		expect(tenant("organizations")).toEqual([]);
+		expect(tenant("8d1f3c52-0000-4000-8000-000000000000")).toEqual([]);
+		expect(tenant("common/../other")).toHaveLength(1);
+	});
+
 	it("lets structures manage their page only when asked", () => {
 		expect(serverSchema.parse(VALID).FEATURE_STRUCTURES).toBe(false);
 		expect(serverSchema.parse({ ...VALID, FEATURE_STRUCTURES: "true" }).FEATURE_STRUCTURES).toBe(

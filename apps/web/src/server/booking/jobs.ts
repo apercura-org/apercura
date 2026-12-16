@@ -17,6 +17,8 @@ import { purgeAuditLogs, purgeClosedRequests, purgePageViews } from "../retentio
 import { refreshAbsences } from "../schedule/job";
 import { refreshNewPatients } from "../schedule/new-patients-job";
 import { getStorage, type StorageDriver, storageConfigured } from "../storage";
+import { purgeAccountRequests } from "./calendar-sync/accounts/connect";
+import { processRevocations } from "./calendar-sync/accounts/revocations";
 import { calendarSyncEnabled, SYNC_LIMITS } from "./calendar-sync/config";
 import { purgePastBusy, syncDueCalendars } from "./calendar-sync/reader";
 import { processCalendarWrites } from "./calendar-sync/writer";
@@ -369,18 +371,23 @@ export function closuresJob(db: Database, nowMs: number) {
 /**
  * The practitioners' own calendars (FEATURE_CALENDAR_SYNC): the ones due are read, and the
  * appointments waiting for one are written to it. Bounded in time: what is left waits for the next
- * run.
+ * run. The accesses of removed links are given back first, with the feature on or off.
  */
 export function calendarSyncJob(db: Database, nowMs: number) {
 	return withAdvisoryLock(db, "jobs:calendar-sync", async () => {
 		const purged = await purgePastBusy(db, nowMs);
-		if (!calendarSyncEnabled()) return { purged, reads: null, writes: null };
+		await purgeAccountRequests(db, nowMs);
+		const revocations = await processRevocations(db, {
+			nowMs,
+			untilMs: Date.now() + SYNC_LIMITS.requestTimeoutMs,
+		});
+		if (!calendarSyncEnabled()) return { purged, revocations, reads: null, writes: null };
 		const options = { nowMs, untilMs: Date.now() + SYNC_LIMITS.tickBudgetMs };
 		const [reads, writes] = await Promise.all([
 			syncDueCalendars(db, options),
 			processCalendarWrites(db, options),
 		]);
-		return { purged, reads, writes };
+		return { purged, revocations, reads, writes };
 	});
 }
 

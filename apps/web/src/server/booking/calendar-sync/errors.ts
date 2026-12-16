@@ -11,12 +11,18 @@ export const SYNC_ERROR_CODES = [
 	/** An answer that is not a calendar, or an account without one. */
 	"SYNC_NOT_A_CALENDAR",
 	"SYNC_TOO_LARGE",
+	/** The access given on a Google or Microsoft account is over: only the person can renew it. */
+	"SYNC_RECONNECT",
 ] as const;
 export type SyncErrorCode = (typeof SYNC_ERROR_CODES)[number];
 
 /** Carries a code only: the address and the server's own words never reach a log or a row. */
 export class CalendarSyncError extends Error {
-	constructor(readonly code: SyncErrorCode) {
+	constructor(
+		readonly code: SyncErrorCode,
+		/** Delay the server asked for before any other request. */
+		readonly retryAfterMs: number = 0,
+	) {
 		super(code);
 		this.name = "CalendarSyncError";
 	}

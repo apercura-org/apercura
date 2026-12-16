@@ -27,6 +27,7 @@ export const APP_SEGMENTS = [
 	"brand",
 	"c-est-moi",
 	"cabinets-a-reprendre",
+	"calendar-account",
 	"calcul-retrocession",
 	"chiffres",
 	"claim-documents",

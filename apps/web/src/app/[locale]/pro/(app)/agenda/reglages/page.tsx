@@ -12,6 +12,8 @@ import type { Locale } from "~/i18n/routing";
 import { NO_INDEX, resolveLocale } from "~/lib/locale";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { requireProAccess } from "~/server/auth/guard";
+import { accountProviders } from "~/server/booking/calendar-sync/accounts/config";
+import { ACCOUNT_OUTCOMES } from "~/server/booking/calendar-sync/accounts/connect";
 import { calendarSyncEnabled } from "~/server/booking/calendar-sync/config";
 import { getProContext } from "~/server/pro-context";
 
@@ -25,7 +27,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	return { title: t("metaTitle"), robots: NO_INDEX };
 }
 
-async function Settings({ locale }: { locale: Locale }) {
+/** What the return from a Google or Microsoft account left in the address (one word, one id). */
+function readReturn({ account, calendar }: Awaited<Props["searchParams"]>) {
+	const outcome = ACCOUNT_OUTCOMES.find((known) => known === account);
+	return outcome ? { outcome, calendarId: typeof calendar === "string" ? calendar : null } : null;
+}
+
+async function Settings({
+	locale,
+	searchParams,
+}: {
+	locale: Locale;
+	searchParams: Props["searchParams"];
+}) {
 	const access = await requireProAccess(locale, ["ready"]);
 	const t = await getTranslations({ locale, namespace: "Agenda.settings" });
 	const { practice } = await getProContext(access.session.user.id);
@@ -42,7 +56,11 @@ async function Settings({ locale }: { locale: Locale }) {
 			) : practice.isOwner ? (
 				<AgendaSettings
 					organizationId={practice.organizationId}
-					calendarSync={calendarSyncEnabled()}
+					calendarSync={
+						calendarSyncEnabled()
+							? { providers: accountProviders(), accountReturn: readReturn(await searchParams) }
+							: null
+					}
 				/>
 			) : (
 				<EmptyState
@@ -59,12 +77,12 @@ async function Settings({ locale }: { locale: Locale }) {
 	);
 }
 
-export default async function AgendaSettingsPage({ params }: Props) {
+export default async function AgendaSettingsPage({ params, searchParams }: Props) {
 	const locale = resolveLocale((await params).locale);
 	setRequestLocale(locale);
 	return (
 		<Suspense fallback={<ProShellFallback locale={locale} />}>
-			<Settings locale={locale} />
+			<Settings locale={locale} searchParams={searchParams} />
 		</Suspense>
 	);
 }

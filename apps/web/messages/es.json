@@ -5521,7 +5521,60 @@
 					"SYNC_AUTH_FAILED": "El servidor ha denegado el acceso. Compruebe la dirección, el nombre de usuario y la contraseña de aplicación.",
 					"SYNC_NOT_A_CALENDAR": "No se ha encontrado ningún calendario en esta dirección.",
 					"SYNC_TOO_LARGE": "Este calendario es demasiado grande para leerlo.",
+					"SYNC_RECONNECT": "El acceso a su cuenta ha terminado. Vuelva a conectarla para continuar.",
 					"RATE_LIMITED": "Demasiados intentos seguidos. Inténtelo de nuevo en unos minutos."
+				}
+			},
+			"syncAccount": {
+				"kinds": {
+					"google": "Una cuenta de Google",
+					"microsoft": "Una cuenta de Microsoft: Outlook.com o Microsoft 365"
+				},
+				"reads": {
+					"google": "Google le pedirá que autorice dos cosas: ver sus momentos ocupados y ver los nombres de sus calendarios para que elija cuáles cuentan. Los títulos de sus eventos nunca se envían aquí. Su forma de iniciar sesión en Apercura no cambia.",
+					"microsoft": "Microsoft le pedirá que autorice la lectura de sus eventos. Envía su título junto con sus horarios: solo se guardan los horarios, el resto se descarta de inmediato. Su forma de iniciar sesión en Apercura no cambia."
+				},
+				"withWriting": "Escribir también mis citas en un calendario aparte",
+				"writes": {
+					"google": "Se añade a su cuenta un calendario creado para ello. El permiso solo cubre ese calendario: sus propios eventos no se pueden leer en detalle ni modificar.",
+					"microsoft": "Se añade a su cuenta un calendario creado para ello y nunca se escribe nada en otro lugar. Microsoft no tiene un permiso más limitado: el que muestra cubre todos sus calendarios."
+				},
+				"continue": {
+					"google": "Continuar con Google",
+					"microsoft": "Continuar con Microsoft"
+				},
+				"allowWriting": {
+					"google": "Autorizar la escritura con Google",
+					"microsoft": "Autorizar la escritura con Microsoft"
+				},
+				"notAllowed": "Sus citas también pueden escribirse en su cuenta, si lo autoriza.",
+				"connectAgain": "Volver a conectar",
+				"separateCalendar": "Citas (Apercura)",
+				"toWriteHint": "Cada cita confirmada aparece como «Cita» en un calendario aparte y sigue sus cambios y su cancelación. Nunca el nombre del paciente.",
+				"linked": {
+					"google": "{count, plural, =0 {Su cuenta de Google está vinculada. Todavía no se lee ningún calendario.} one {Vinculado a su cuenta de Google, # calendario leído.} many {Vinculado a su cuenta de Google, # de calendarios leídos.} other {Vinculado a su cuenta de Google, # calendarios leídos.}}",
+					"microsoft": "{count, plural, =0 {Su cuenta de Microsoft está vinculada. Todavía no se lee ningún calendario.} one {Vinculado a su cuenta de Microsoft, # calendario leído.} many {Vinculado a su cuenta de Microsoft, # de calendarios leídos.} other {Vinculado a su cuenta de Microsoft, # calendarios leídos.}}"
+				},
+				"removed": {
+					"google": "Cuenta retirada: sus momentos ocupados se han eliminado y el acceso se está devolviendo a Google.",
+					"microsoft": "Cuenta retirada: su acceso y sus momentos ocupados se han eliminado aquí. Para retirar también el permiso, quite Apercura de las aplicaciones de su cuenta de Microsoft."
+				},
+				"removeHint": {
+					"google": "Al retirarla se eliminan de inmediato sus momentos ocupados y se devuelve el acceso a Google. El calendario aparte permanece en su cuenta: elimínelo allí si ya no lo quiere.",
+					"microsoft": "Al retirarla se eliminan aquí de inmediato su acceso y sus momentos ocupados. El permiso también sigue apareciendo en su cuenta de Microsoft, entre las aplicaciones con acceso, hasta que lo retire allí. El calendario aparte también permanece."
+				},
+				"outcomes": {
+					"linked": "Cuenta vinculada. Se lee su calendario principal: elija otros si lo necesita.",
+					"read_only": "Cuenta vinculada. No se autorizó la escritura: solo se leen sus momentos ocupados.",
+					"denied": "No autorizó el acceso: no se ha vinculado nada.",
+					"incomplete": "No se concedió uno de los permisos solicitados: no se ha vinculado nada. Empiece de nuevo y déjelos todos marcados.",
+					"expired": "Esta solicitud tardó demasiado o se inició en otro navegador. Empiece de nuevo desde aquí.",
+					"failed": "No se pudo vincular la cuenta. Inténtelo de nuevo en unos minutos."
+				},
+				"errors": {
+					"SYNC_UNREACHABLE": "El servicio no responde correctamente. Inténtelo más tarde.",
+					"SYNC_AUTH_FAILED": "El servicio denegó el acceso a este calendario. Retire la cuenta y vuelva a vincularla.",
+					"SYNC_NOT_A_CALENDAR": "Uno de los calendarios elegidos ya no está en esta cuenta. Vuelva a elegir los calendarios."
 				}
 			},
 			"logLink": "Ver quién ha accedido a los datos de pacientes",
@@ -7514,6 +7567,10 @@
 			"calendar_sync_failed": {
 				"title": "Su calendario ya no responde",
 				"body": "No se ha podido leer desde hace un día. Los momentos ocupados ya conocidos siguen bloqueando las reservas."
+			},
+			"calendar_sync_reconnect": {
+				"title": "Vuelva a conectar su calendario",
+				"body": "El acceso a su cuenta de Google o Microsoft ha terminado. Los momentos ocupados ya conocidos siguen bloqueando las reservas."
 			},
 			"locum_contract_proposed": {
 				"title": "Contrato por leer y firmar",

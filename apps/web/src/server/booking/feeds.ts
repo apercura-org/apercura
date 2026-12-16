@@ -1,6 +1,7 @@
 import { calendarLinks, calendars } from "@apercura/db/schema";
 import { eq } from "drizzle-orm";
 import type { Executor } from "~/server/db-executor";
+import { releaseLinks } from "./calendar-sync/accounts/revocations";
 
 /**
  * Revokes every private calendar feed of a practice (`/api/ics/{token}`). The
@@ -8,10 +9,11 @@ import type { Executor } from "~/server/db-executor";
  * practice changes hands (a contested claim, an owner who leaves), the
  * previous owner must stop reading the patients' names and appointments.
  * The new owner issues a new link from the booking settings. The external calendars go too: they
- * are the previous owner's own, with their address and password.
+ * are the previous owner's own, with their address and password, or the access to their Google or
+ * Microsoft account, which is given back.
  */
 export async function revokeOrganizationFeeds(db: Executor, organizationId: string) {
-	await db.delete(calendarLinks).where(eq(calendarLinks.organizationId, organizationId));
+	await releaseLinks(db, eq(calendarLinks.organizationId, organizationId));
 	const revoked = await db
 		.update(calendars)
 		.set({ icsTokenHash: null, icsTokenCreatedAt: null })

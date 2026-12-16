@@ -309,6 +309,23 @@ const serverFields = z.object({
 		.default("false")
 		.transform((value) => value === "true" || value === "1"),
 	/**
+	 * Clients of this server at Google and Microsoft, to read and write a practitioner's calendar
+	 * with an access they give (docs/calendar-accounts.md). Each provider is offered with
+	 * FEATURE_CALENDAR_SYNC once its two variables are set. Unrelated to signing in.
+	 */
+	CALENDAR_GOOGLE_CLIENT_ID: optionalString,
+	CALENDAR_GOOGLE_CLIENT_SECRET: optionalString,
+	CALENDAR_MICROSOFT_CLIENT_ID: optionalString,
+	CALENDAR_MICROSOFT_CLIENT_SECRET: optionalString,
+	/**
+	 * Which Microsoft accounts may be connected: `common` (the default: work, school and personal),
+	 * `organizations`, `consumers`, or the identifier of one tenant.
+	 */
+	CALENDAR_MICROSOFT_TENANT: optionalString.refine(
+		(value) => value === undefined || /^[A-Za-z0-9][A-Za-z0-9.-]*$/.test(value),
+		"must be common, organizations, consumers, or a tenant's identifier or domain",
+	),
+	/**
 	 * Contracts of those replacements: prepared, signed and followed up in the practitioner space,
 	 * and the public generator `/remplacement/contrat`. Off by default, nothing without
 	 * FEATURE_LOCUM. Signing needs S3 storage and the encryption keys.
@@ -435,6 +452,11 @@ const SECRETS = [
 	"JOBS_SECRET",
 ] as const;
 const MIN_SECRET_LENGTH = 32;
+/** A calendar client is an identifier and its secret, or nothing. */
+const CALENDAR_CLIENTS = [
+	["CALENDAR_GOOGLE_CLIENT_ID", "CALENDAR_GOOGLE_CLIENT_SECRET"],
+	["CALENDAR_MICROSOFT_CLIENT_ID", "CALENDAR_MICROSOFT_CLIENT_SECRET"],
+] as const;
 const VAPID = ["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT"] as const;
 
 /** What the legal notice and the privacy policy cannot do without (LCEN art. 6 III, GDPR art. 13). */
@@ -467,6 +489,16 @@ export const serverSchema = serverFields.superRefine((env, context) => {
 			path: [missing],
 			message: `${missing} is required with ${missing === "UMAMI_URL" ? "UMAMI_WEBSITE_ID" : "UMAMI_URL"} (audience measurement, docs/monitoring.md)`,
 		});
+	}
+	for (const pair of CALENDAR_CLIENTS) {
+		const missing = pair.find((name) => !env[name]);
+		if (missing && pair.some((name) => env[name])) {
+			context.addIssue({
+				code: "custom",
+				path: [missing],
+				message: `${missing} is required with ${pair.find((name) => name !== missing)} (docs/calendar-accounts.md)`,
+			});
+		}
 	}
 	const vapidMissing = VAPID.filter((name) => !env[name]);
 	if (vapidMissing.length < VAPID.length) {
