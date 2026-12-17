@@ -1,0 +1,39 @@
+{
+  "locale": "pl-PL",
+  "kind": "news",
+  "slug": "mojeikp-mapa-sor-czas-oczekiwania",
+  "title": "W mojeIKP sprawdzisz szacowany czas oczekiwania na SOR",
+  "description": "Od 15 grudnia mapa w mojeIKP pokazuje, ile osób czeka na pierwszy kontakt z lekarzem na SOR i jak długo mogą czekać poszczególne grupy pacjentów.",
+  "publishedAt": "2026-12-17",
+  "updatedAt": "2026-12-17",
+  "sources": [
+    {
+      "title": "Nowe funkcje mojeIKP",
+      "publisher": "Centrum e-Zdrowia",
+      "url": "https://pacjent.gov.pl/aktualnosc/nowe-funkcje-mojeikp",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Gdzie znaleźć mapę oddziałów",
+      "paragraphs": [
+        "Od 15 grudnia 2026 r. w aplikacji mojeIKP możesz sprawdzić sytuację na szpitalnych oddziałach ratunkowych (SOR). W zakładce „Zdrowie” wybierz „Mapy placówek”. Znajdziesz tam najbliższy oddział, sprawdzisz jego dane kontaktowe i wyznaczysz trasę dojazdu."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Jak odczytać liczby na mapie",
+      "paragraphs": [
+        "Aplikacja pokazuje zarówno liczbę wszystkich pacjentów na oddziale, jak i liczbę osób, które nadal czekają na pierwszy kontakt z lekarzem. Szacowany czas oczekiwania zależy od priorytetu przyznanego podczas triażu.",
+        "O kolejności przyjęć decyduje stan zdrowia. Podany czas może się zmienić, gdy na oddział trafi ktoś wymagający natychmiastowej pomocy. W razie bezpośredniego zagrożenia życia lub zdrowia nie zwlekaj z uzyskaniem pomocy ze względu na kolejkę widoczną w aplikacji."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ],
+  "eventDate": "2026-12-15"
+}

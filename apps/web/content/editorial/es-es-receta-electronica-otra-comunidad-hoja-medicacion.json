@@ -1,0 +1,38 @@
+{
+  "locale": "es-ES",
+  "kind": "guide",
+  "slug": "receta-electronica-otra-comunidad-hoja-medicacion",
+  "title": "¿Hace falta la hoja de medicación para usar la receta electrónica en otra comunidad?",
+  "description": "Para retirar medicamentos en otra comunidad, lleve la tarjeta sanitaria e indique dónde se hizo la receta. La hoja de medicación es opcional.",
+  "publishedAt": "2026-12-17",
+  "updatedAt": "2026-12-17",
+  "sources": [
+    {
+      "title": "Preguntas más frecuentes sobre la interoperabilidad de la receta electrónica del SNS",
+      "publisher": "Ministerio de Sanidad",
+      "url": "https://www.sanidad.gob.es/areas/saludDigital/recetaElectronicaSNS/faq/faq.htm",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Qué presentar en la farmacia",
+      "paragraphs": [
+        "Para usar la receta electrónica interoperable del SNS en otra comunidad autónoma, presente su tarjeta sanitaria individual, física o virtual. Indique también en qué comunidad le hicieron la receta para que el farmacéutico pueda consultar el tratamiento."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "¿Basta con llevar la hoja de medicación?",
+      "paragraphs": [
+        "No. Sin la tarjeta sanitaria, la farmacia no puede dispensar los medicamentos por esta vía. La hoja de medicación activa no sustituye a la tarjeta.",
+        "Si tiene la tarjeta, no necesita presentar la hoja. El Ministerio de Sanidad recomienda llevarla de viaje por si quiere consultar el tratamiento o aclarar dudas sobre los medicamentos."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
