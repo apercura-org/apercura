@@ -1,0 +1,47 @@
+{
+  "locale": "fr",
+  "kind": "guide",
+  "slug": "procuration-accueil-assurance-maladie",
+  "title": "Comment donner procuration à un proche au guichet de l’Assurance Maladie ?",
+  "description": "Vous pouvez mandater une personne majeure en ligne ou sur papier. Les justificatifs à présenter au guichet dépendent de la formule choisie.",
+  "publishedAt": "2026-12-17",
+  "updatedAt": "2026-12-17",
+  "sources": [
+    {
+      "title": "La procuration : pour se faire représenter par un proche",
+      "publisher": "Assurance Maladie",
+      "url": "https://www.ameli.fr/assure/droits-demarches/principes/procuration",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Depuis votre compte ameli",
+      "paragraphs": [
+        "Vous pouvez confier votre démarche à une personne majeure. Dans « Démarches », choisissez « Faire ou révoquer une procuration en ligne ». Renseignez son identité et validez. La procuration prend effet immédiatement, sans envoi de courrier.",
+        "Elle reste valable un mois. Vous pouvez la révoquer à tout moment depuis votre compte."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Ce que votre proche doit apporter après la validation en ligne",
+      "paragraphs": [
+        "Votre proche doit présenter sa propre pièce d’identité et indiquer votre numéro de sécurité sociale. Pensez aussi à lui remettre les justificatifs nécessaires à la démarche."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Si vous préférez rédiger la procuration sur papier",
+      "paragraphs": [
+        "Précisez dans le document l’identité de la personne qui vous représentera, puis datez et signez. Elle devra apporter ce document, sa propre pièce d’identité et une copie de votre carte nationale d’identité ou de votre passeport."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
