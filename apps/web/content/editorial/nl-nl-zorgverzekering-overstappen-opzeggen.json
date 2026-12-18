@@ -1,0 +1,46 @@
+{
+  "locale": "nl-NL",
+  "kind": "guide",
+  "slug": "zorgverzekering-overstappen-opzeggen",
+  "title": "Overstappen van zorgverzekeraar rond de jaarwisseling",
+  "description": "Wanneer zegt de nieuwe verzekeraar uw polis op en wanneer moet u dat zelf doen? Controleer ook het contract met uw zorgverlener.",
+  "publishedAt": "2026-12-18",
+  "updatedAt": "2026-12-18",
+  "sources": [
+    {
+      "title": "Waar moet ik aan denken als ik wil overstappen naar een andere zorgverzekeraar?",
+      "publisher": "Rijksoverheid",
+      "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/eerstelijnszorg/vraag-en-antwoord/zorgverzekering/overstappen-zorgverzekeraar",
+      "checkedAt": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Wie zegt uw oude verzekering op?",
+      "paragraphs": [
+        "Sluit u uiterlijk 31 december een zorgverzekering bij een andere verzekeraar af? Dan zegt de nieuwe verzekeraar uw oude verzekering automatisch op. Wilt u bij uw huidige verzekeraar een andere polis kiezen, regel dat dan ook uiterlijk 31 december."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Wat als u zelf opzegt?",
+      "paragraphs": [
+        "Zeg uw huidige zorgverzekering uiterlijk 31 december op. U hebt dan nog de hele maand januari om een nieuwe af te sluiten. Sluit u die vóór 1 februari af, dan bent u met terugwerkende kracht vanaf 1 januari verzekerd."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kunt u bij uw zorgverlener blijven?",
+      "paragraphs": [
+        "Controleer bij een naturapolis of de verzekeraar een contract heeft met uw zorgverlener. Vraag ook of er een maximum geldt voor het aantal behandelingen. Als dit zorgplafond is bereikt, kunt u er mogelijk aan het eind van het jaar niet meer terecht of moet u zelf betalen."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

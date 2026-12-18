@@ -1,0 +1,46 @@
+{
+  "locale": "nb-NO",
+  "kind": "guide",
+  "slug": "bytte-behandlingssted-venteliste",
+  "title": "Hvordan bytter du behandlingssted når du står på venteliste?",
+  "description": "Du kan be om å få henvisningen sendt videre. Se hvem du skal kontakte, og hva du bør sjekke hvis du velger et privat behandlingssted.",
+  "publishedAt": "2026-12-18",
+  "updatedAt": "2026-12-18",
+  "sources": [
+    {
+      "title": "Velg behandlingssted: Fra henvisning til behandling",
+      "publisher": "Helsedirektoratet – Helsenorge",
+      "url": "https://www.helsenorge.no/velg-behandlingssted/slik-velger-du-steg-for-steg/",
+      "checkedAt": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Kontakt stedet der du venter",
+      "paragraphs": [
+        "Står du på venteliste i spesialisthelsetjenesten, kan du kontakte behandlingsstedet der du står på listen. Be dem sende henvisningen videre til stedet du ønsker. Hvis legen ennå ikke har sendt henvisningen, kan legen sende den direkte dit."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Sjekk avtalen hvis du velger privat",
+      "paragraphs": [
+        "Du kan velge mellom alle offentlige og flere private behandlingssteder i Norge. For å få dekket utgiftene hos et privat behandlingssted må stedet ha en avtale med den offentlige spesialisthelsetjenesten."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Hva kan du velge underveis?",
+      "paragraphs": [
+        "Du kan for eksempel bli vurdert ett sted og få rehabilitering et annet sted. Et bytte gir deg ikke rett til mer spesialisert behandling enn du har fått tilbud om. Trenger du hjelp til å velge, kan du ringe en pasientrådgiver på 24 24 05 00."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

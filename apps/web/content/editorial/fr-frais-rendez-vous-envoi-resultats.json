@@ -1,0 +1,47 @@
+{
+  "locale": "fr",
+  "kind": "news",
+  "slug": "frais-rendez-vous-envoi-resultats",
+  "title": "Le point de l’Assurance Maladie sur les frais de rendez-vous et d’envoi de résultats",
+  "description": "Dans son rappel du 16 décembre, l’Assurance Maladie distingue les frais déjà inclus dans la consultation des suppléments exceptionnels.",
+  "publishedAt": "2026-12-18",
+  "updatedAt": "2026-12-18",
+  "eventDate": "2026-12-16",
+  "sources": [
+    {
+      "title": "Quels frais un médecin peut-il facturer en plus d’une consultation ou d’un acte ?",
+      "publisher": "Assurance Maladie",
+      "url": "https://www.ameli.fr/assure/actualites/quels-frais-un-medecin-peut-il-facturer-en-plus-d-une-consultation-ou-d-un-acte",
+      "checkedAt": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Quels frais sont déjà compris dans le tarif ?",
+      "paragraphs": [
+        "Un médecin ne peut pas facturer séparément la prise ou l’annulation d’un rendez-vous. Dans son rappel du 16 décembre 2026, l’Assurance Maladie précise que le tarif inclut aussi l’organisation de la consultation ou de l’acte."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Que vérifier sur la facture ?",
+      "paragraphs": [
+        "L’envoi du compte rendu ou des résultats, les frais de poste et l’archivage du dossier font partie des frais inclus. Cette règle laisse place aux dépassements d’honoraires autorisés."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Et si vous demandez un horaire particulier ?",
+      "paragraphs": [
+        "Si vous demandez un rendez-vous en dehors des horaires habituels, le médecin peut exceptionnellement appliquer une majoration. Il doit en fixer le montant avec tact et mesure et vous en informer avant les soins."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

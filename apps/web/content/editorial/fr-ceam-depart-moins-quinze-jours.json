@@ -1,0 +1,47 @@
+{
+  "locale": "fr",
+  "kind": "guide",
+  "slug": "ceam-depart-moins-quinze-jours",
+  "title": "Départ dans moins de 15 jours sans carte européenne d’assurance maladie",
+  "description": "Pour des vacances en Europe, découvrez quel justificatif demander à votre caisse si le départ approche et comment le présenter sur place.",
+  "publishedAt": "2026-12-18",
+  "updatedAt": "2026-12-18",
+  "sources": [
+    {
+      "title": "Vacances à l’étranger : votre prise en charge",
+      "publisher": "Assurance Maladie",
+      "url": "https://www.ameli.fr/assure/droits-demarches/europe-international/protection-sociale-etranger/vacances-etranger",
+      "checkedAt": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Quel document demander avant de partir ?",
+      "paragraphs": [
+        "Si vous partez en vacances dans moins de 15 jours sans carte européenne d’assurance maladie (CEAM), demandez à votre caisse un certificat provisoire de remplacement. Valable trois mois, il s’utilise comme la carte dans l’Union européenne, l’Espace économique européen, en Suisse et au Royaume-Uni."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Comment faire la demande pour la famille ?",
+      "paragraphs": [
+        "Prévoyez une carte par personne, même pour les enfants de moins de 16 ans. L’Assurance Maladie recommande de demander la CEAM au moins 15 jours avant le départ.",
+        "Pour commander la carte, ouvrez la rubrique « Démarches » de votre compte ameli, appelez le 36 46 ou rendez-vous dans un accueil de votre caisse. Aucun justificatif n’est demandé pour la commande."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Que présenter sur place ?",
+      "paragraphs": [
+        "Présentez le certificat ou la carte pour attester de vos droits si des soins deviennent nécessaires pendant le séjour. Les règles et les formalités du pays de séjour s’appliquent."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

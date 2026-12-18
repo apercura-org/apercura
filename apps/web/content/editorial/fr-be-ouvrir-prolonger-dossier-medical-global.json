@@ -1,0 +1,46 @@
+{
+  "locale": "fr-BE",
+  "kind": "guide",
+  "slug": "ouvrir-prolonger-dossier-medical-global",
+  "title": "Comment ouvrir ou prolonger un dossier médical global en Belgique ?",
+  "description": "À qui demander un dossier médical global, comment le faire reprendre par un autre généraliste et quand votre mutualité le prolonge-t-elle ?",
+  "publishedAt": "2026-12-18",
+  "updatedAt": "2026-12-18",
+  "sources": [
+    {
+      "title": "Un dossier médical global (DMG) permet de diminuer le prix de votre consultation chez le médecin généraliste",
+      "publisher": "INAMI",
+      "url": "https://www.inami.fgov.be/fr/themes/soins-de-sante-cout-et-remboursement/facilites-financieres/dossier-medical-global",
+      "checkedAt": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Que demander au généraliste ?",
+      "paragraphs": [
+        "Lors de votre prochaine consultation, demandez à votre généraliste d’ouvrir et de compléter votre dossier médical global (DMG). Vous payez la consultation comme d’habitude. Le médecin règle les frais de gestion du dossier directement avec votre mutualité."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Que faire si vous changez de médecin ?",
+      "paragraphs": [
+        "Demandez au nouveau généraliste de reprendre la gestion de votre DMG lors d’une consultation ou d’une visite à domicile. Le partage électronique de vos données de santé avec les autres professionnels qui vous soignent nécessite votre consentement."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Quand le dossier est-il prolongé ?",
+      "paragraphs": [
+        "Votre mutualité prolonge automatiquement le DMG si vous consultez votre généraliste habituel au moins une fois tous les deux ans. Le meilleur remboursement lié au dossier reste valable jusqu’à la fin de la deuxième année civile qui suit son ouverture ou sa prolongation."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
