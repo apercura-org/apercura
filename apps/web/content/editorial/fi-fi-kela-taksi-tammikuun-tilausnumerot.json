@@ -1,0 +1,48 @@
+{
+  "locale": "fi-FI",
+  "kind": "news",
+  "slug": "kela-taksi-tammikuun-tilausnumerot",
+  "title": "Tammikuun Kela-taksin voi tilata uudesta numerosta jo 21. joulukuuta",
+  "description": "Matkapäivä ratkaisee, mitä numeroa käytät vuodenvaihteessa. Tarkista myös, milloin uudet tilausnumerot vastaavat joulukuussa.",
+  "publishedAt": "2026-12-18",
+  "updatedAt": "2026-12-18",
+  "eventDate": "2026-12-17",
+  "sources": [
+    {
+      "title": "Kela-taksin uudet tilausnumerot – materiaalit terveydenhuollon käyttöön",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/ajankohtaista/kela-taksin-uudet-tilausnumerot-materiaalit-terveydenhuollon-kayttoon",
+      "checkedAt": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Valitse numero matkapäivän mukaan",
+      "paragraphs": [
+        "Jos matkustat Kela-taksilla tammikuussa 2027, voit tilata matkan oman alueesi uudesta numerosta 21.12.2026 alkaen. Joulukuun 2026 matkoihin käytät edelleen nykyistä numeroa. Kela julkaisi ohjeet 17.12.2026."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Milloin uusiin numeroihin voi soittaa?",
+      "paragraphs": [
+        "Uudet numerot palvelevat 21.–30.12.2026 klo 8–16. Joulukuun viimeisenä päivänä palvelu alkaa klo 8 ja jatkuu siitä lähtien ympäri vuorokauden."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kuka tilaa matkan?",
+      "paragraphs": [
+        "Kun tilaat kyydin itse tai läheisesi tilaa sen puolestasi, käytä Kelan ohjeesta löytyvää asiakkaiden vuoden 2027 numeroluetteloa. Terveydenhuollon henkilöstöllä on omat numeronsa.",
+        "Tallenna oman alueesi uudet numerot puhelimeen ja välitä ne myös läheiselle, joka hoitaa tilaukset puolestasi."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
