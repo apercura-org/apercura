@@ -7,6 +7,7 @@ import { cacheTags } from "~/server/cache-tags";
 import { writeAudit } from "~/server/phi";
 import { purgeExpiredRateLimits } from "~/server/rate-limit";
 import { sendAdminAlerts } from "../admin-alerts";
+import { refreshAnnouncements } from "../announcements/job";
 import { runBillingJob } from "../billing/job";
 import { runClaimLetters } from "../claims/letters/job";
 import { purgeClaimDocuments } from "../claims/service";
@@ -460,6 +461,20 @@ export function absencesJob(
 }
 
 /**
+ * The pages of practitioners whose announcement starts today, or ended yesterday, are expired in
+ * the app (`sendRevalidation`); announcements long over are deleted.
+ */
+export function announcementsJob(
+	db: Database,
+	nowMs: number,
+	revalidate: (tags: readonly string[]) => Promise<number> = sendRevalidation,
+) {
+	return withAdvisoryLock(db, "jobs:announcements", () =>
+		refreshAnnouncements(db, nowMs, revalidate),
+	);
+}
+
+/**
  * Owners are told two weeks ahead that their statement about new patients needs a confirmation;
  * the pages that print one not confirmed for 90 days are expired in the app (`sendRevalidation`).
  */
@@ -604,10 +619,10 @@ export function auditLogJob(db: Database) {
 
 /**
  * One `jobs:tick`: expirations, waiting list, reminders, outbox, text messages, notifications,
- * closed practices, absences, statements about new patients and their alerts, external calendars,
- * travel times, next free slots, video calls left open, purges, queued listing counts, retention,
- * replacements, openings, messages, the phone assistant's data, paid services, expired rate-limit
- * counters and open data.
+ * closed practices, absences, announcements, statements about new patients and their alerts,
+ * external calendars, travel times, next free slots, video calls left open, purges, queued listing
+ * counts, retention, replacements, openings, messages, the phone assistant's data, paid services,
+ * expired rate-limit counters and open data.
  */
 export async function runTick(db: Database, options: TickOptions = {}) {
 	const now = options.nowMs ?? Date.now;
@@ -634,6 +649,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 	const closures = await closuresJob(db, now());
 	const billing = await billingJob(db, now());
 	const absences = await absencesJob(db, now());
+	const announcements = await announcementsJob(db, now());
 	const newPatients = await newPatientsJob(db, now());
 	const newPatientAlerts = await newPatientAlertsJob(db, now(), options.transport);
 	// Before the next free slots, which its busy times change.
@@ -669,6 +685,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 			appointments: closures.appointments,
 		},
 		absences,
+		announcements,
 		newPatients,
 		newPatientAlerts,
 		calendarSync,

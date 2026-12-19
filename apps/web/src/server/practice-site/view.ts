@@ -1,5 +1,10 @@
 import "server-only";
 import {
+	type AnnouncementParagraph,
+	announcementDates,
+	parseAnnouncementBody,
+} from "@apercura/core/announcements";
+import {
 	type PracticeSiteSectionKind,
 	parsePracticeSiteSections,
 } from "@apercura/core/practice-site";
@@ -13,7 +18,13 @@ import { ownerContentOf } from "~/lib/owner-content";
 import { pageSites, professionKindSlugOf } from "~/lib/practitioner-page-facts";
 import { localityOf, marketLabel, PLACES_SHOWN } from "~/lib/practitioner-view";
 import { openingHoursInput } from "~/lib/schedule-structured-data";
-import { absenceMessage, isWholeDay, rangeText, weekdayLabel } from "~/lib/schedule-text";
+import {
+	absenceMessage,
+	civilDateText,
+	isWholeDay,
+	rangeText,
+	weekdayLabel,
+} from "~/lib/schedule-text";
 import { CONTENT_LANGUAGES } from "~/lib/seo";
 import { absoluteUrl, siteOrigin } from "~/lib/site-url";
 import {
@@ -22,6 +33,7 @@ import {
 	practitionerSubjectId,
 	webPageNode,
 } from "~/lib/structured-data";
+import type { ShownAnnouncement } from "../announcements/read";
 import type { PractitionerPage } from "../queries/practitioner";
 import type { PractitionerSchedule } from "../schedule/read";
 import { PRACTICE_SITE_COUNTRY, PRACTICE_SITE_LOCALE } from "./config";
@@ -37,6 +49,13 @@ export interface PracticeSiteSettings {
 }
 
 type Fact = { label: string; value: string | readonly string[] };
+
+/** An announcement in words: its links absolute, as a site lives on another host. */
+export type SiteAnnouncement = {
+	title: string;
+	dates: string | null;
+	body: AnnouncementParagraph[];
+};
 export type Phone = { e164: string; display: string };
 
 /**
@@ -53,6 +72,14 @@ export interface PracticeSiteView {
 	phone: Phone | null;
 	welcome: string | null;
 	absences: { text: string; note: string | null }[];
+	/** What the page announces today: the urgent ones as a banner, the others in a section. */
+	announcements: {
+		urgent: SiteAnnouncement[];
+		others: SiteAnnouncement[];
+		heading: string;
+		byOwner: string;
+		report: { text: string; href: string };
+	} | null;
 	emergency: string;
 	/** Visible sections, in order, those without content left out. */
 	order: PracticeSiteSectionKind[];
@@ -84,13 +111,15 @@ export async function practiceSiteView(
 	site: PracticeSiteSettings,
 	page: PractitionerPage,
 	schedule: PractitionerSchedule | null,
+	announcements: readonly ShownAnnouncement[] = [],
 ): Promise<PracticeSiteView> {
 	const locale = PRACTICE_SITE_LOCALE;
-	const [labels, tProfile, tPage, tSchedule] = await Promise.all([
+	const [labels, tProfile, tPage, tSchedule, tAnnouncements] = await Promise.all([
 		getTaxonomyLabels(locale),
 		getTranslations({ locale, namespace: "Profile" }),
 		getTranslations({ locale, namespace: "PractitionerPage" }),
 		getTranslations({ locale, namespace: "Schedule" }),
+		getTranslations({ locale, namespace: "Announcements.public" }),
 	]);
 	const { payload } = page;
 	const content = ownerContentOf(payload, (key) => key);
@@ -108,6 +137,39 @@ export async function practiceSiteView(
 		locale,
 	);
 	const bookingUrl = page.booking.open ? `${profileUrl}?rdv=1` : null;
+
+	const siteAnnouncement = (announcement: ShownAnnouncement): SiteAnnouncement => {
+		const dates = announcementDates(announcement);
+		const end = civilDateText(announcement.endsOn, locale);
+		return {
+			title: announcement.title,
+			dates:
+				dates === "until"
+					? tAnnouncements("until", { end })
+					: dates !== "period"
+						? null
+						: announcement.startsOn === announcement.endsOn
+							? tAnnouncements("day", { day: end })
+							: tAnnouncements("period", {
+									start: civilDateText(
+										announcement.startsOn,
+										locale,
+										announcement.startsOn.slice(0, 4) !== announcement.endsOn.slice(0, 4),
+									),
+									end,
+								}),
+			// A path of Apercura's, on the site's own host, would lead nowhere.
+			body: parseAnnouncementBody(announcement.body).map((paragraph) =>
+				paragraph.map((line) =>
+					line.map((piece) =>
+						piece.type === "link" && piece.href.startsWith("/")
+							? { ...piece, href: `${siteOrigin()}${piece.href}` }
+							: piece,
+					),
+				),
+			),
+		};
+	};
 
 	const hours = places.flatMap((place) => {
 		const stated = schedule?.hours.find((entry) => entry.siteId === place.site.id);
@@ -242,6 +304,22 @@ export async function practiceSiteView(
 				note: absence.note,
 			};
 		}),
+		announcements:
+			announcements.length > 0
+				? {
+						urgent: announcements.filter((item) => item.kind === "urgent").map(siteAnnouncement),
+						others: announcements.filter((item) => item.kind !== "urgent").map(siteAnnouncement),
+						heading: tAnnouncements("heading"),
+						byOwner: tAnnouncements("byOwner"),
+						report: {
+							text: tAnnouncements("report"),
+							href: absoluteUrl(
+								{ pathname: "/praticien/[slug]/signaler", params: { slug: page.slug } },
+								locale,
+							),
+						},
+					}
+				: null,
 		emergency: tSchedule("emergency", {
 			numbers: emergencyNumbersText(PRACTICE_SITE_COUNTRY, locale),
 		}),

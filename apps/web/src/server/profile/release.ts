@@ -1,6 +1,7 @@
 import {
 	practiceSites,
 	practitionerAbsences,
+	practitionerAnnouncements,
 	practitionerNewPatients,
 	practitionerOpeningHours,
 	practitionerProfiles,
@@ -12,8 +13,8 @@ import { deleteStructureLinks } from "../structures/lifecycle";
 
 /**
  * A page goes back to its register's facts: unclaimed, with everything its owner stated deleted
- * (content, opening hours, statements about new patients, absences, web site, links between a
- * structure and its professionals). Returns the storage key of its photo, for the caller to delete
+ * (content, opening hours, statements about new patients, absences, announcements, web site,
+ * links between a structure and its professionals). Returns the storage key of its photo, for the caller to delete
  * once the transaction is done.
  */
 export async function releasePage(tx: Transaction, practitionerId: number): Promise<string | null> {
@@ -26,6 +27,7 @@ export async function releasePage(tx: Transaction, practitionerId: number): Prom
 		practitionerOpeningHours,
 		practitionerNewPatients,
 		practitionerAbsences,
+		practitionerAnnouncements,
 		practiceSites,
 	]) {
 		await tx.delete(content).where(eq(content.practitionerId, practitionerId));

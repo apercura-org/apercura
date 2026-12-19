@@ -252,6 +252,7 @@ export async function resetPractitioner(rpps: string) {
 			await tx`DELETE FROM directory.practitioner_profiles WHERE practitioner_id = ${row.id}`;
 			await tx`DELETE FROM directory.practitioner_opening_hours WHERE practitioner_id = ${row.id}`;
 			await tx`DELETE FROM directory.practitioner_absences WHERE practitioner_id = ${row.id}`;
+			await tx`DELETE FROM directory.practitioner_announcements WHERE practitioner_id = ${row.id}`;
 			await tx`DELETE FROM directory.practitioner_new_patients WHERE practitioner_id = ${row.id}`;
 			await tx`DELETE FROM directory.practice_sites WHERE practitioner_id = ${row.id}`;
 			await tx`

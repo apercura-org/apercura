@@ -37,6 +37,7 @@ describe("cache tags", () => {
 		expect(revalidationProfile(cacheTags.duty("CY", 12))).toEqual({ expire: 0 });
 		expect(revalidationProfile(cacheTags.coarse.duty)).toEqual({ expire: 0 });
 		expect(revalidationProfile(cacheTags.schedule(12))).toEqual({ expire: 0 });
+		expect(revalidationProfile(cacheTags.announcements(12))).toEqual({ expire: 0 });
 		for (const tag of [
 			...Object.values(cacheTags.coarse).filter((tag) => tag !== cacheTags.coarse.duty),
 			cacheTags.practitioner(12),

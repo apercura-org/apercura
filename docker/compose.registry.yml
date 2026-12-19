@@ -97,6 +97,7 @@ x-app-env: &app-env
   # Health data: only on hosting certified for it (docs/patient-messages.md).
   FEATURE_PATIENT_MESSAGES: ${FEATURE_PATIENT_MESSAGES:-false}
   FEATURE_NEW_PATIENT_ALERTS: ${FEATURE_NEW_PATIENT_ALERTS:-false}
+  FEATURE_ANNOUNCEMENTS: ${FEATURE_ANNOUNCEMENTS:-false}
   FEATURE_CALENDAR_SYNC: ${FEATURE_CALENDAR_SYNC:-false}
   CALENDAR_SYNC_ALLOW_PRIVATE_HOSTS: ${CALENDAR_SYNC_ALLOW_PRIVATE_HOSTS:-false}
   # Google and Microsoft accounts of the calendars (docs/calendar-accounts.md), each with its pair.

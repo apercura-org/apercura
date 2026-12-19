@@ -318,6 +318,16 @@ const serverFields = z.object({
 		.default("false")
 		.transform((value) => value === "true" || value === "1"),
 	/**
+	 * Announcements: short practical notices the owner of a claimed page in France posts for
+	 * patients, on the page and its practice site (docs/public-site.md#announcements). Off by
+	 * default: no editor, nothing printed, the procedures NOT_FOUND. Those already written stay
+	 * until the job deletes them after their last day.
+	 */
+	FEATURE_ANNOUNCEMENTS: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
 	 * Pages of territories (France, docs/territories.md): a department, an intercommunal body or a
 	 * CPTS pays for the page of its area. Off by default: the pages answer 404 and the procedures
 	 * NOT_FOUND.

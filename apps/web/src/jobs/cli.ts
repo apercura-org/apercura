@@ -2,19 +2,19 @@
  * Scheduled jobs, run by the host's scheduler (same image as the app):
  *
  *   bun run jobs:tick            expirations, waiting list, reminders, outbox, notifications,
- *                                closed practices, absences, new patients and their alerts,
- *                                external calendars, travel times, next free slots, video calls
- *                                left open, purges, queued listing counts, retention,
- *                                replacements, openings, messages, phone assistant, paid services,
- *                                admin alerts, expired rate-limit counters and the monthly open
- *                                data files
+ *                                closed practices, absences, announcements, new patients and
+ *                                their alerts, external calendars, travel times, next free
+ *                                slots, video calls left open, purges, queued listing counts,
+ *                                retention, replacements, openings, messages, phone assistant,
+ *                                paid services, admin alerts, expired rate-limit counters and the
+ *                                monthly open data files
  *   bun run jobs:tick outbox     one sub-job only (expire | waitlist | reminders | outbox |
- *                                notifications | closures | absences | new-patients |
- *                                new-patient-alerts | calendar-sync | travel-times | next-free |
- *                                video-calls | purge | claim-documents | claim-letters |
- *                                landing-counts | requests | page-views | locum | openings |
- *                                messaging | voice | pro-api | billing | admin-alerts |
- *                                rate-limits | audit-log | open-data)
+ *                                notifications | closures | absences | announcements |
+ *                                new-patients | new-patient-alerts | calendar-sync |
+ *                                travel-times | next-free | video-calls | purge |
+ *                                claim-documents | claim-letters | landing-counts | requests |
+ *                                page-views | locum | openings | messaging | voice | pro-api |
+ *                                billing | admin-alerts | rate-limits | audit-log | open-data)
  *   bun run jobs:tick sms        reminders by text message (FEATURE_SMS), part of every tick
  *   bun run jobs:tick rotate-keys after a master key rotation, never scheduled: moves every
  *                                key and platform ciphertext to ENCRYPTION_ACTIVE_KEY
@@ -37,6 +37,7 @@ const SUB_JOBS = [
 	"sms",
 	"notifications",
 	"absences",
+	"announcements",
 	"new-patients",
 	"new-patient-alerts",
 	"calendar-sync",
@@ -100,6 +101,7 @@ async function main() {
 			sms: () => jobs.smsJob(db, now),
 			notifications: () => jobs.notificationsJob(db, { now }),
 			absences: () => jobs.absencesJob(db, now()),
+			announcements: () => jobs.announcementsJob(db, now()),
 			"new-patients": () => jobs.newPatientsJob(db, now()),
 			"new-patient-alerts": () => jobs.newPatientAlertsJob(db, now()),
 			"calendar-sync": () => jobs.calendarSyncJob(db, now()),

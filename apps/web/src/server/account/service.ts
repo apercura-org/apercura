@@ -158,6 +158,13 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 							'updatedAt', x.updated_at) ORDER BY x.starts_on, x.id), '[]'::jsonb)
 						FROM directory.practitioner_absences x
 						WHERE x.practitioner_id = ${practitioners.id})`,
+					announcements: sql<unknown[]>`(
+						SELECT coalesce(jsonb_agg(jsonb_build_object('kind', x.kind, 'title', x.title,
+							'body', x.body, 'startsOn', x.starts_on, 'endsOn', x.ends_on, 'pinned', x.pinned,
+							'createdAt', x.created_at, 'updatedAt', x.updated_at)
+							ORDER BY x.starts_on, x.id), '[]'::jsonb)
+						FROM directory.practitioner_announcements x
+						WHERE x.practitioner_id = ${practitioners.id})`,
 					structureLinks: sql<unknown[]>`(
 						SELECT coalesce(jsonb_agg(jsonb_build_object(
 							'structure', st.last_name, 'finess', st.national_id,

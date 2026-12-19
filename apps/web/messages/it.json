@@ -4665,6 +4665,84 @@
 		"replacedSome": "Sostituzione affidata a <who>{name}</who> in alcuni giorni, dal {from} al {until}.",
 		"replacedByStudent": "{name} studia {profession, select, 10 {medicina} 40 {odontoiatria} other {ostetricia}}."
 	},
+	"Announcements": {
+		"public": {
+			"heading": "Informazioni dello studio",
+			"urgentLabel": "Informazioni urgenti dello studio",
+			"byOwner": "Pubblicate dallo studio, sotto la sua responsabilità.",
+			"report": "Segnala queste informazioni",
+			"external": "apre un altro sito",
+			"until": "Fino al {end}",
+			"period": "Dal {start} al {end}",
+			"day": "Il {day}"
+		},
+		"editor": {
+			"heading": "Informazioni per i pazienti",
+			"lead": "Brevi avvisi pratici mostrati sulla sua pagina e sul sito del suo studio, dal primo all’ultimo giorno: un trasloco, come lasciare un messaggio, una chiusura. Al massimo {max} alla volta.",
+			"rules": "Solo informazioni pratiche: niente pubblicità, nessun consiglio medico. Lei è responsabile di ciò che pubblica, e i pazienti possono segnalare un avviso.",
+			"empty": "Nessuna informazione mostrata o prevista.",
+			"add": "Aggiungi un’informazione",
+			"edit": "Modifica",
+			"editTitle": "Modifica l’informazione",
+			"delete": "Elimina",
+			"save": "Salva l’informazione",
+			"saved": "Informazione salvata. La sua pagina pubblica è aggiornata.",
+			"deleted": "Informazione eliminata.",
+			"limitReached": "Al massimo {max} alla volta: ne elimini una per aggiungerne un’altra.",
+			"template": "Parti da un modello",
+			"templateHint": "Compila il modulo: può modificare tutto.",
+			"templateNone": "Nessun modello",
+			"kind": "Tipo",
+			"kinds": {
+				"info": "Informazione",
+				"closure": "Chiusura",
+				"urgent": "Urgente: un banner in cima alla pagina"
+			},
+			"title": "Titolo",
+			"body": "Testo",
+			"bodyHint": "**testo in grassetto**, [un link](https://…). Nessun’altra formattazione.",
+			"from": "Primo giorno di pubblicazione",
+			"until": "Ultimo giorno di pubblicazione",
+			"untilHint": "Al massimo sei mesi dopo il primo giorno.",
+			"pinned": "Mostra prima delle altre",
+			"preview": "Anteprima",
+			"previewHint": "Come la vedranno i pazienti sulla sua pagina.",
+			"previewEmpty": "Compili il titolo e il testo per vedere l’anteprima.",
+			"order": "L’ultimo giorno non può precedere il primo.",
+			"tooLong": "Un’informazione resta visibile al massimo sei mesi.",
+			"past": "L’ultimo giorno è già passato.",
+			"tooMany": "Ci sono già {max} informazioni mostrate o previste. Ne elimini prima una.",
+			"link": "Un link deve iniziare con https:// o portare a una pagina di questo sito.",
+			"markup": "Niente HTML: solo **testo in grassetto** e link tra parentesi quadre.",
+			"status": {
+				"shown": "Mostrata sulla sua pagina",
+				"scheduled": "Mostrata dal {date}",
+				"pinned": "Mostrata per prima"
+			}
+		},
+		"templates": {
+			"moving": {
+				"label": "Lo studio si trasferisce",
+				"title": "Lo studio si trasferisce",
+				"body": "Dal [data], lo studio si trasferisce al **2° piano** dello stesso edificio. L’ingresso e il numero di telefono non cambiano."
+			},
+			"messages": {
+				"label": "Lasciare un messaggio",
+				"title": "Per lasciare un messaggio",
+				"body": "Se non possiamo rispondere, lasci un messaggio con il suo **nome**, la sua **data di nascita** e un **numero di telefono** per richiamarla."
+			},
+			"heatwave": {
+				"label": "Ondata di calore",
+				"title": "Ondata di calore",
+				"body": "Durante l’ondata di calore, beva acqua regolarmente, resti in un luogo fresco e si informi sulle persone fragili o che vivono sole.\n\nIn caso di emergenza vitale, chiami il **15**."
+			},
+			"emergency": {
+				"label": "Emergenze",
+				"title": "In caso di emergenza",
+				"body": "In caso di emergenza vitale, chiami il **15** (SAMU) o il **112**. Persone sorde o con problemi di udito: il **114**, via SMS.\n\nLo studio non può gestire le emergenze per telefono né per messaggio."
+			}
+		}
+	},
 	"PracticeSite": {
 		"skip": "Vai al contenuto",
 		"preview": "Anteprima: solo lei può vedere questa pagina.",

@@ -161,3 +161,62 @@ export const practitionerAbsences = directory.table(
 		),
 	],
 );
+
+/**
+ * A short practical notice for patients ("the practice moves to the second floor on 3 March"),
+ * written by the page's owner or their team and printed on the page and its practice site from its
+ * first day to its last, both included, in the place's own time zone. Five at most current or to
+ * come per page (`@apercura/core/announcements`); deleted 90 days after their last day.
+ */
+export const practitionerAnnouncements = directory.table(
+	"practitioner_announcements",
+	{
+		id: integer().primaryKey().generatedAlwaysAsIdentity(),
+		practitionerId: integer()
+			.notNull()
+			.references(() => practitioners.id, { onDelete: "cascade" }),
+		/** `info`, `closure` or `urgent` (a banner at the top of the page). */
+		kind: text().notNull(),
+		/** Plain text, 80 characters at most. */
+		title: text().notNull(),
+		/** 600 characters at most, with the little Markdown `@apercura/core/announcements` reads. */
+		body: text().notNull(),
+		startsOn: date().notNull(),
+		endsOn: date().notNull(),
+		/** Printed before the others. */
+		pinned: boolean().notNull().default(false),
+		/** Accounts that wrote and last changed it; null once that account is deleted. */
+		createdBy: text().references(() => user.id, { onDelete: "set null" }),
+		updatedBy: text().references(() => user.id, { onDelete: "set null" }),
+		/**
+		 * What the cached pages were last told (`announcementPhase`): the `announcements` job compares
+		 * it with today's phase, so a page changes once on its first day and once after its last.
+		 */
+		displayedPhase: text().notNull().default("scheduled"),
+		createdAt: createdAt(),
+		updatedAt: updatedAt(),
+	},
+	(table) => [
+		index("practitioner_announcements_practitioner_idx").on(table.practitionerId, table.endsOn),
+		check(
+			"practitioner_announcements_kind_check",
+			sql`${table.kind} in ('info', 'closure', 'urgent')`,
+		),
+		check(
+			"practitioner_announcements_title_check",
+			sql`char_length(${table.title}) between 1 and 80`,
+		),
+		check(
+			"practitioner_announcements_body_check",
+			sql`char_length(${table.body}) between 1 and 600`,
+		),
+		check(
+			"practitioner_announcements_period_check",
+			sql`${table.endsOn} >= ${table.startsOn} and ${table.endsOn} <= (${table.startsOn} + interval '6 months')::date`,
+		),
+		check(
+			"practitioner_announcements_displayed_phase_check",
+			sql`${table.displayedPhase} in ('scheduled', 'shown', 'ended')`,
+		),
+	],
+);

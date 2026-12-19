@@ -1,7 +1,9 @@
 import "server-only";
 import type { PracticeSiteTheme } from "@apercura/core/practice-site";
 import type { Sql } from "@apercura/db";
+import type { ShownAnnouncement } from "../announcements/read";
 import { getSql } from "../db";
+import { getPractitionerAnnouncements } from "../queries/announcements";
 import { getPractitionerPage, type PractitionerPage } from "../queries/practitioner";
 import { getPractitionerSchedule } from "../queries/schedule";
 import type { PractitionerSchedule } from "../schedule/read";
@@ -17,6 +19,8 @@ export interface LoadedPracticeSite {
 	};
 	page: PractitionerPage;
 	schedule: PractitionerSchedule | null;
+	/** What the page announces today (FEATURE_ANNOUNCEMENTS). */
+	announcements: ShownAnnouncement[];
 }
 
 type SiteRow = LoadedPracticeSite["settings"] & {
@@ -79,5 +83,9 @@ async function load(row: SiteRow | null): Promise<LoadedPracticeSite | null> {
 	if (!row?.live) return null;
 	const page = await getPractitionerPage(row);
 	if (!page || page.payload.withheld || page.payload.claimStatus !== "claimed") return null;
-	return { settings: row, page, schedule: await getPractitionerSchedule(page.payload) };
+	const [schedule, announcements] = await Promise.all([
+		getPractitionerSchedule(page.payload),
+		getPractitionerAnnouncements(page.payload),
+	]);
+	return { settings: row, page, schedule, announcements };
 }

@@ -927,6 +927,44 @@ With `FEATURE_NEW_PATIENT_ALERTS`, a town's listing, an empty search and the pag
 nobody also link to a form that asks to be told who starts to take new patients nearby:
 [new-patient-alerts.md](./new-patient-alerts.md).
 
+## Announcements
+
+With `FEATURE_ANNOUNCEMENTS`, the owner of a claimed page in France, or a member of their team
+with the permission `page: update`, posts short practical notices at `/pro/horaires`: a move, how
+to leave a message, a heat wave, when to call 15. They are stored in
+`directory.practitioner_announcements`; the rules are in `@apercura/core/announcements`.
+
+- **What one holds.** A kind (`info`, `closure` or `urgent`), a title of 80 characters, a text of
+  600 and two dates: the first and last day it shows, at most six months apart. The text knows
+  only paragraphs, line breaks, `**bold**` and links `[label](target)` whose target is an `https`
+  address or a path on the same site; anything else is refused (HTML, entities, other links), and
+  a link the renderer still finds unsafe stays plain text. It is parsed into a small tree and
+  printed by React or the practice site's escaping template, never as HTML.
+- **At most five active** (not yet ended) per practitioner, counted on the server under the
+  practitioner's lock, so two editors cannot post a sixth at once. Edits are rate-limited per
+  organization (30 an hour) and written to the audit log (`announcement.create`, `.update`,
+  `.delete`, with the practitioner's id only).
+- **The editor** offers four templates in the market's language, a live preview, and recalls that
+  this space is for practical information only: no advertising, no medical advice. Only the
+  practice's own page has them, not a structure's.
+- **On the page**, once it is published, the urgent ones come first as a banner, under an absence
+  notice; the others form the section "Information from the practice" at the top of the main
+  column. Pinned ones come first, then the most recent start. Dates are printed only when useful:
+  a closure says from when to when, a notice shorter than a month says until when, a longer one
+  says nothing. The block ends with a link to the report form (`/signaler`) and says the owner
+  wrote it; links in the text are `ugc nofollow`.
+- **On the practice site**, the same banner above everything else and a section after the welcome
+  text, with relative links made absolute (`src/server/practice-site/view.ts`, `document.ts`).
+- **Not elsewhere, for now:** search results, the button and card for other sites, the MCP server,
+  sitemaps and the structured data ignore them.
+
+Cached as the hours are, apart from the page's read model, under the tag `announcements:{id}`
+(`src/server/queries/announcements.ts`): an edit expires it at once with `practitioner:{id}`; then
+`jobs:tick announcements` sends it through `/api/revalidate` on the day one starts or ends in its
+place's time zone (`displayed_phase`, as for absences), and deletes them 90 days after their last
+day. An entry that holds one that changes with the day lives an hour only. Releasing or erasing a
+page deletes them; the account export includes them.
+
 ## Button and card for other sites
 
 `/pro/partager` gives the owner of a published page two pieces of HTML for their own site, each with

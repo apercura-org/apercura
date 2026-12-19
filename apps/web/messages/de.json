@@ -4667,6 +4667,84 @@
 		"replacedSome": "Vertretung durch <who>{name}</who> an einigen Tagen, vom {from} bis {until}.",
 		"replacedByStudent": "{name} studiert {profession, select, 10 {Medizin} 40 {Zahnmedizin} other {Hebammenkunde}}."
 	},
+	"Announcements": {
+		"public": {
+			"heading": "Informationen der Praxis",
+			"urgentLabel": "Dringende Informationen der Praxis",
+			"byOwner": "Von der Praxis veröffentlicht, die dafür verantwortlich ist.",
+			"report": "Diese Informationen melden",
+			"external": "öffnet eine andere Website",
+			"until": "Bis {end}",
+			"period": "Vom {start} bis {end}",
+			"day": "Am {day}"
+		},
+		"editor": {
+			"heading": "Informationen für Patienten",
+			"lead": "Kurze praktische Hinweise auf Ihrer Seite und auf der Website Ihrer Praxis, vom ersten bis zum letzten Tag: ein Umzug, wie man eine Nachricht hinterlässt, eine Schließung. Höchstens {max} gleichzeitig.",
+			"rules": "Nur praktische Informationen: keine Werbung, keine medizinische Beratung. Sie sind für Ihre Veröffentlichungen verantwortlich, und Patienten können einen Hinweis melden.",
+			"empty": "Keine Information angezeigt oder geplant.",
+			"add": "Information hinzufügen",
+			"edit": "Bearbeiten",
+			"editTitle": "Information bearbeiten",
+			"delete": "Löschen",
+			"save": "Information speichern",
+			"saved": "Information gespeichert. Ihre öffentliche Seite ist aktuell.",
+			"deleted": "Information gelöscht.",
+			"limitReached": "Höchstens {max} gleichzeitig: Löschen Sie eine, um eine weitere hinzuzufügen.",
+			"template": "Mit einer Vorlage beginnen",
+			"templateHint": "Füllt das Formular aus: Sie können alles ändern.",
+			"templateNone": "Keine Vorlage",
+			"kind": "Art",
+			"kinds": {
+				"info": "Information",
+				"closure": "Schließung",
+				"urgent": "Dringend: ein Banner oben auf der Seite"
+			},
+			"title": "Titel",
+			"body": "Text",
+			"bodyHint": "**fetter Text**, [ein Link](https://…). Keine andere Formatierung.",
+			"from": "Erster Anzeigetag",
+			"until": "Letzter Anzeigetag",
+			"untilHint": "Höchstens sechs Monate nach dem ersten Tag.",
+			"pinned": "Vor den anderen anzeigen",
+			"preview": "Vorschau",
+			"previewHint": "So sehen Patienten sie auf Ihrer Seite.",
+			"previewEmpty": "Füllen Sie Titel und Text aus, um die Vorschau zu sehen.",
+			"order": "Der letzte Tag kann nicht vor dem ersten liegen.",
+			"tooLong": "Eine Information wird höchstens sechs Monate angezeigt.",
+			"past": "Der letzte Tag ist bereits vorbei.",
+			"tooMany": "Es sind bereits {max} Informationen angezeigt oder geplant. Löschen Sie zuerst eine.",
+			"link": "Ein Link muss mit https:// beginnen oder zu einer Seite dieser Website führen.",
+			"markup": "Kein HTML: nur **fetter Text** und Links in Klammern.",
+			"status": {
+				"shown": "Auf Ihrer Seite angezeigt",
+				"scheduled": "Angezeigt ab {date}",
+				"pinned": "Zuerst angezeigt"
+			}
+		},
+		"templates": {
+			"moving": {
+				"label": "Die Praxis zieht um",
+				"title": "Die Praxis zieht um",
+				"body": "Ab [Datum] befindet sich die Praxis im **2. Stock** desselben Gebäudes. Eingang und Telefonnummer bleiben gleich."
+			},
+			"messages": {
+				"label": "Eine Nachricht hinterlassen",
+				"title": "Eine Nachricht hinterlassen",
+				"body": "Wenn wir nicht antworten können, hinterlassen Sie eine Nachricht mit Ihrem **Namen**, Ihrem **Geburtsdatum** und einer **Telefonnummer** für den Rückruf."
+			},
+			"heatwave": {
+				"label": "Hitzewelle",
+				"title": "Hitzewelle",
+				"body": "Trinken Sie während der Hitzewelle regelmäßig Wasser, halten Sie sich an kühlen Orten auf und erkundigen Sie sich nach gebrechlichen oder alleinlebenden Menschen.\n\nIm lebensbedrohlichen Notfall rufen Sie die **15** an."
+			},
+			"emergency": {
+				"label": "Notfälle",
+				"title": "Im Notfall",
+				"body": "Im lebensbedrohlichen Notfall rufen Sie die **15** (SAMU) oder die **112** an. Gehörlose und schwerhörige Menschen: die **114**, per SMS.\n\nDie Praxis kann Notfälle weder telefonisch noch per Nachricht behandeln."
+			}
+		}
+	},
 	"PracticeSite": {
 		"skip": "Zum Inhalt",
 		"preview": "Vorschau: Nur Sie können diese Seite sehen.",

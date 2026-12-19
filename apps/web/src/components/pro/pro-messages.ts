@@ -18,7 +18,14 @@ export const PRO_MESSAGES = {
 	invitation: ["Invitation"],
 	onboarding: ["Onboarding"],
 	pageEditor: ["Editor", "Profile", "Practitioner", "PractitionerPage", "Site", "taxonomy"],
-	schedule: ["ScheduleEditor", "Schedule", "Editor", "NewPatientAlerts.pro"],
+	schedule: [
+		"ScheduleEditor",
+		"Schedule",
+		"Editor",
+		"NewPatientAlerts.pro",
+		"Announcements.editor",
+		"Announcements.public",
+	],
 	practiceSite: ["PracticeSiteEditor", "Editor"],
 	share: ["Share", "Site.theme"],
 	today: [
