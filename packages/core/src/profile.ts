@@ -34,6 +34,47 @@ export const PROFILE_LANGUAGES = [
 ] as const;
 export type ProfileLanguage = (typeof PROFILE_LANGUAGES)[number];
 
+/**
+ * The specialties a claimed practitioner may declare on their page, a closed list per
+ * profession (France's codes): never free text, always printed in the reader's language
+ * (`Profile.expertise.*`). Stored in `practitioner_profiles.expertises`.
+ */
+export const DECLARED_SPECIALTIES = {
+	// Psychologists.
+	"93": ["neuropsychology", "clinical", "childAdolescent", "cbt", "perinatal", "work"],
+	// Osteopaths.
+	"71": ["paediatric", "sports", "perinatal"],
+} as const satisfies Readonly<Record<string, readonly string[]>>;
+
+export type DeclaredSpecialty =
+	(typeof DECLARED_SPECIALTIES)[keyof typeof DECLARED_SPECIALTIES][number];
+
+/** Every declared specialty code, of any profession. */
+export const DECLARED_SPECIALTY_CODES = [
+	...new Set(Object.values(DECLARED_SPECIALTIES).flat()),
+] as readonly DeclaredSpecialty[];
+
+/** The specialties a practitioner of this profession may declare (none for most). */
+export function declaredSpecialtiesOf(professionCode: string): readonly DeclaredSpecialty[] {
+	return (
+		(DECLARED_SPECIALTIES as Readonly<Record<string, readonly DeclaredSpecialty[]>>)[
+			professionCode
+		] ?? []
+	);
+}
+
+/**
+ * The stored codes a page may print for this profession, in the list's order: unknown codes,
+ * codes of another profession and duplicates are dropped.
+ */
+export function declaredSpecialties(
+	professionCode: string,
+	codes: readonly string[] | null | undefined,
+): DeclaredSpecialty[] {
+	const chosen = new Set(codes ?? []);
+	return declaredSpecialtiesOf(professionCode).filter((code) => chosen.has(code));
+}
+
 /** Owner fields that can be hidden from the public page one by one. */
 export const HIDEABLE_FIELDS = [
 	"photo",

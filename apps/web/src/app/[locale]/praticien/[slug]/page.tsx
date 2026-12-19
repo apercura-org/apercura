@@ -29,7 +29,13 @@ import { euphonic } from "~/lib/euphony";
 import { relatedGuides } from "~/lib/guides/catalog";
 import { genderOf, getTaxonomyLabels, inSentence } from "~/lib/labels";
 import { sourcesCheckedAt } from "~/lib/legal/checked";
-import { professionFees, professionSlugOf, showsBillingFacts } from "~/lib/market";
+import {
+	professionFees,
+	professionFeesWord,
+	professionSlugOf,
+	showsAgreementFacts,
+	showsBillingFacts,
+} from "~/lib/market";
 import { listsPractices } from "~/lib/markets";
 import { ownerContentOf } from "~/lib/owner-content";
 import { pageShowsPhone, phoneArg } from "~/lib/phone-reach";
@@ -170,7 +176,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 		name,
 		occupation,
 		...placeText(place ?? "", locale),
-		fees: professionFees(locale, payload.professionCode) ? "sector" : "other",
+		// No agreement facts for an osteopath or a dietitian: the description names none.
+		fees: professionFeesWord(locale, payload.professionCode),
 		// The description names a phone only when the page shows one.
 		phone: phoneArg(pageShowsPhone(payload)),
 	};
@@ -339,7 +346,7 @@ export default async function PractitionerPage({ params }: Props) {
 	// phone it prints is, the registry having none for that place (#290).
 	const factSources = factSourcesOf({
 		sources,
-		billing: showsBillingFacts(locale)
+		billing: showsAgreementFacts(locale, payload.professionCode)
 			? content.billing.source === "owner"
 				? t("fees.sourceOwner")
 				: t("fees.source")
@@ -599,6 +606,7 @@ export default async function PractitionerPage({ params }: Props) {
 								headingId="fees-heading"
 								externalLabel={tSite("externalLink")}
 								sectors={professionFees(locale, payload.professionCode)}
+								agreement={showsAgreementFacts(locale, payload.professionCode)}
 							/>
 						) : null}
 						{/*

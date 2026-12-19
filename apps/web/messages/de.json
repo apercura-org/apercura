@@ -113,7 +113,7 @@
 	},
 	"HomePage": {
 		"title": "Finden Sie eine Gesundheitsfachkraft in Frankreich",
-		"hook": "Alle Ärzte, Zahnärzte und Hebammen sowie alle freiberuflichen Pflegekräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten, die das Register einem Behandlungsort zuordnet, haben bereits eine eigene Seite, ebenso jede Apotheke, jedes Pflegeheim, Labor, Gesundheitszentrum, jede Klinik und jedes Krankenhaus des Einrichtungsverzeichnisses.",
+		"hook": "Alle Ärzte, Zahnärzte und Hebammen, alle freiberuflichen Pflegekräfte, Physiotherapeuten, Podologen, Logopäden, Orthoptisten, Ergotherapeuten, Diätassistenten, Psychomotoriker und Orthopädieschuhmacher sowie alle freiberuflichen Psychologen, Osteopathen, Psychotherapeuten und Chiropraktiker, die das Register einem Tätigkeitsort zuordnet, haben bereits eine eigene Seite, ebenso jede Apotheke, jedes Pflegeheim, Labor, Gesundheitszentrum, jede Klinik und jedes Krankenhaus des Einrichtungsverzeichnisses.",
 		"figure": "{count, plural, one {# Eintrag, kostenlos für alle.} other {# Einträge, kostenlos für alle.}}",
 		"quickAccess": "Schnellzugriff",
 		"specimen": {
@@ -175,6 +175,14 @@
 			"chiropodists": "Freiberufliche Podologen",
 			"speechTherapists": "Freiberufliche Logopäden",
 			"orthoptists": "Freiberufliche Orthoptisten",
+			"footOrthotists": "Freiberufliche Orthopädieschuhmacher",
+			"occupationalTherapists": "Freiberufliche Ergotherapeuten",
+			"dietitians": "Freiberufliche Diätassistenten",
+			"psychomotorTherapists": "Freiberufliche Psychomotoriker",
+			"psychologists": "Freiberufliche Psychologen",
+			"osteopaths": "Freiberufliche Osteopathen",
+			"psychotherapists": "Freiberufliche Psychotherapeuten",
+			"chiropractors": "Freiberufliche Chiropraktiker",
 			"total": "Seiten insgesamt",
 			"withAddress": "Davon mit öffentlicher Praxisadresse",
 			"count": "{count, number}",
@@ -187,7 +195,7 @@
 			"body": "Ihre Seite existiert bereits. Die Beanspruchung ist kostenlos.",
 			"cta": "Meine Seite finden"
 		},
-		"tagline": "Das offene Verzeichnis und das kostenlose Buchungstool für Ärzte, Zahnärzte und Hebammen sowie freiberufliche Pflegekräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten in Frankreich.",
+		"tagline": "Das offene Verzeichnis und das kostenlose Buchungstool für Ärzte, Zahnärzte und Hebammen, freiberufliche Gesundheitsfachberufe sowie freiberufliche Psychologen, Osteopathen, Psychotherapeuten und Chiropraktiker in Frankreich.",
 		"status": "In Arbeit.",
 		"market": {
 			"listingsHeading": "Nach Fachgebiet",
@@ -226,7 +234,7 @@
 	},
 	"ProPage": {
 		"title": "Ihre Seite existiert bereits.",
-		"lead": "Apercura veröffentlicht sachliche Seiten für alle Ärzte, Zahnärzte und Hebammen sowie alle freiberuflichen Pflegekräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten, die das nationale Register einem Behandlungsort in Frankreich zuordnet, erstellt aus öffentlichen Daten. Finden Sie Ihre Seite, beanspruchen Sie sie kostenlos und vervollständigen Sie sie.",
+		"lead": "Apercura veröffentlicht sachliche Seiten für alle Ärzte, Zahnärzte und Hebammen, alle freiberuflichen Pflegekräfte, Physiotherapeuten, Podologen, Logopäden, Orthoptisten, Ergotherapeuten, Diätassistenten, Psychomotoriker und Orthopädieschuhmacher sowie alle freiberuflichen Psychologen, Osteopathen, Psychotherapeuten und Chiropraktiker, die das nationale Register einem Tätigkeitsort in Frankreich zuordnet, erstellt aus öffentlichen Daten. Finden Sie Ihre Seite, beanspruchen Sie sie kostenlos und vervollständigen Sie sie.",
 		"search": {
 			"label": "Ihre Seite finden",
 			"field": "Name oder RPPS-Nummer",
@@ -385,7 +393,7 @@
 		"unknownPlaceSuggest": "Meinten Sie einen dieser Orte?",
 		"unknownPlaceBody": "Schreibweise prüfen oder eine Postleitzahl eingeben.",
 		"unlistedTitle": "„{who}“ ist noch nicht im Verzeichnis",
-		"unlistedBody": "Für Frankreich enthält das Verzeichnis vorerst Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte, Hebammen, selbstständige Pflegefachkräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten sowie Apotheken, Pflegeheime, Labore, Gesundheitszentren, Kliniken und Krankenhäuser. Suchen Sie stattdessen nach einem Namen oder durchsuchen Sie das Verzeichnis.",
+		"unlistedBody": "Für Frankreich enthält das Verzeichnis vorerst Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte, Hebammen, selbstständige Pflegefachkräfte, Physiotherapeuten, Podologen, Logopäden, Orthoptisten, Ergotherapeuten, Diätassistenten, Psychomotoriker und Orthopädieschuhmacher, selbstständige Psychologen, Osteopathen, Psychotherapeuten und Chiropraktiker sowie Apotheken, Pflegeheime, Labore, Gesundheitszentren, Kliniken und Krankenhäuser. Suchen Sie stattdessen nach einem Namen oder durchsuchen Sie das Verzeichnis.",
 		"regionalGapTitle": "{area}: noch nicht abgedeckt",
 		"regionalGapBody": "{listing}: Die offenen Listen, aus denen das Verzeichnis entsteht, decken vorerst nur {areas} ab. Suchen Sie einen Ort dort, oder sehen Sie sich alle abgedeckten Gebiete an.",
 		"regionalGapBodyMany": "{listing}: Die offenen Listen, aus denen das Verzeichnis entsteht, decken vorerst nur einen Teil der Gebiete ab (insgesamt {count}), dieses noch nicht. Sehen Sie sich alle abgedeckten Gebiete an.",
@@ -526,7 +534,8 @@
 			"midwife": "Hebamme",
 			"physio": "Physiotherapeut"
 		},
-		"specimen": "Beispiel, keine echte Gesundheitsfachkraft"
+		"specimen": "Beispiel, keine echte Gesundheitsfachkraft",
+		"protectedTitle": "{kind, select, psychologist {Geschützter Titel. Kein Gesundheitsberuf im Sinne des französischen Gesetzbuchs über die öffentliche Gesundheit; die Sitzungen werden von der Assurance Maladie nicht erstattet, außer im Programm Mon soutien psy.} other {Geschützter Titel. Kein Gesundheitsberuf im Sinne des französischen Gesetzbuchs über die öffentliche Gesundheit; die Sitzungen werden von der Assurance Maladie nicht erstattet.}}"
 	},
 	"Map": {
 		"map": "Karte",
@@ -743,8 +752,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation} {placeAt} · Apercura",
-		"metaDescription": "{name}, {occupation}: Adresse, Kontaktdaten und {fees, select, sector {Tarifsektor} other {Kassenvertrag}}, aus dem nationalen Register.",
-		"metaDescriptionPlace": "{name}, {occupation} {placeAt}: Adresse, Kontaktdaten und {fees, select, sector {Tarifsektor} other {Kassenvertrag}}, aus dem nationalen Register.",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {Adresse, Kontaktdaten und Tarifsektor} none {Adresse und Kontaktdaten} other {Adresse, Kontaktdaten und Kassenvertrag}}, aus dem nationalen Register.",
+		"metaDescriptionPlace": "{name}, {occupation} {placeAt}: {fees, select, sector {Adresse, Kontaktdaten und Tarifsektor} none {Adresse und Kontaktdaten} other {Adresse, Kontaktdaten und Kassenvertrag}}, aus dem nationalen Register.",
 		"unknownProfession": "Gesundheitsfachkraft",
 		"professionHeading": "Beruf und Qualifikationen",
 		"otherQualifications": "Weitere Qualifikationen",
@@ -798,7 +807,9 @@
 			"regulatoryNoticeAgreement": "Der Kassenvertrag bestimmt, wie Honorare berechnet und erstattet werden: Prüfen Sie Honorare und Erstattung vor Ihrem Termin auf",
 			"ameliLink": "ameli.fr, das Verzeichnis der Assurance Maladie",
 			"source": "Annuaire santé, Assurance Maladie",
-			"sourceOwner": "Die Gesundheitsfachkraft"
+			"sourceOwner": "Die Gesundheitsfachkraft",
+			"headingOwn": "Honorare",
+			"fromOwnerFees": "Diese Honorare gibt die Fachperson selbst an."
 		},
 		"addressSource": "Adresse: Gesundheitsverzeichnis der Assurance Maladie, da das Register keine nennt; die Fachperson kann sie berichtigen, indem sie diese Seite beansprucht, oder die Entfernung der Seite beantragen",
 		"phoneSource": "Telefon: Gesundheitsverzeichnis der Assurance Maladie, da das Register keine Nummer nennt",
@@ -817,8 +828,8 @@
 		},
 		"photoAlt": "Foto von {name}",
 		"metaTitleName": "{name} · Apercura",
-		"metaDescriptionBookable": "{name}, {occupation}: Online-Terminbuchung, Adresse, Kontaktdaten und {fees, select, sector {Tarifsektor} other {Kassenvertrag}}.",
-		"metaDescriptionBookablePlace": "{name}, {occupation} {placeAt}: Online-Terminbuchung, Adresse, Kontaktdaten und {fees, select, sector {Tarifsektor} other {Kassenvertrag}}.",
+		"metaDescriptionBookable": "{name}, {occupation}: Online-Terminbuchung, {fees, select, sector {Adresse, Kontaktdaten und Tarifsektor} none {Adresse und Kontaktdaten} other {Adresse, Kontaktdaten und Kassenvertrag}}.",
+		"metaDescriptionBookablePlace": "{name}, {occupation} {placeAt}: Online-Terminbuchung, {fees, select, sector {Adresse, Kontaktdaten und Tarifsektor} none {Adresse und Kontaktdaten} other {Adresse, Kontaktdaten und Kassenvertrag}}.",
 		"germanFacts": {
 			"fields": "Fachrichtung",
 			"departments": "Fachabteilungen",
@@ -965,7 +976,9 @@
 			"ttskPharmacyNote": "The pharmacy’s number in the Trnava region’s register of human pharmacy (eVÚC), as of December 2024.",
 			"ttskFacilityNote": "The facility’s number in the Trnava region’s register of health facilities (eVÚC), as of August 2023."
 		},
-		"structures": "Vorgestellt von:"
+		"structures": "Vorgestellt von:",
+		"declaredSpecialties": "Angegebene Schwerpunkte",
+		"declaredSpecialtiesNote": "Von der Fachperson aus einer festen Liste angegeben; keine von einem Register geprüfte Qualifikation."
 	},
 	"Institutional": {
 		"toBeCompleted": "Noch zu ergänzen",
@@ -1029,12 +1042,12 @@
 		"metaTitle": "Über uns · Apercura",
 		"metaDescription": "Kostenlose, sachliche Seiten für Ärzte, Zahnärzte, Hebammen und freiberufliche Gesundheitsfachberufe in Frankreich, aus offenen Daten.",
 		"title": "Über Apercura",
-		"lead": "Ein offenes Verzeichnis der Ärzte, Zahnärzte und Hebammen, der freiberuflichen Pflegefachkräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten sowie der Apotheken, Pflegeheime, Labore, Gesundheitszentren und Krankenhäuser in Frankreich und ein kostenloses Buchungstool für alle, die eines möchten.",
+		"lead": "Ein offenes Verzeichnis der Ärzte, Zahnärzte und Hebammen, der freiberuflichen Gesundheitsfachberufe, der freiberuflichen Psychologen, Osteopathen, Psychotherapeuten und Chiropraktiker sowie der Apotheken, Pflegeheime, Labore, Gesundheitszentren und Krankenhäuser in Frankreich und ein kostenloses Buchungstool für alle, die eines möchten.",
 		"sections": {
 			"what": {
 				"heading": "Was Apercura macht",
 				"body": [
-					"Apercura veröffentlicht eine Seite für alle Ärzte, Zahnärzte und Hebammen sowie alle freiberuflichen Pflegefachkräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten, die das nationale Register der Gesundheitsberufe einer Praxis, einem Gesundheitszentrum oder einem Krankenhaus zuordnet, erstellt aus diesem Register und weiteren öffentlichen offenen Daten. Auch jede Einrichtung, die Patienten aufsuchen oder anrufen (Apotheke, Pflegeheim, Labor, Gesundheitszentrum, psychiatrisches Versorgungszentrum, Klinik, Krankenhaus…), hat eine Seite, aus dem nationalen Einrichtungsverzeichnis FINESS+. Die Datenseite nennt, wer keine Seite hat.",
+					"Apercura veröffentlicht eine Seite für alle Ärzte, Zahnärzte und Hebammen, alle freiberuflichen Pflegefachkräfte, Physiotherapeuten, Podologen, Logopäden, Orthoptisten, Ergotherapeuten, Diätassistenten, Psychomotoriker und Orthopädieschuhmacher sowie alle freiberuflichen Psychologen, Osteopathen, Psychotherapeuten und Chiropraktiker (geschützte Titel, keine Gesundheitsberufe, wie ihre Seiten angeben), die das nationale Register einer Praxis, einem Gesundheitszentrum oder einem Krankenhaus zuordnet, erstellt aus diesem Register und weiteren öffentlichen offenen Daten. Auch jede Einrichtung, die Patienten aufsuchen oder anrufen (Apotheke, Pflegeheim, Labor, Gesundheitszentrum, psychiatrisches Versorgungszentrum, Klinik, Krankenhaus…), hat eine Seite, aus dem nationalen Einrichtungsverzeichnis FINESS+. Die Datenseite nennt, wer keine Seite hat.",
 					"Patienten finden jede Gesundheitsfachkraft, nicht nur diejenigen, die eine Plattform bezahlen. Gesundheitsfachkräfte können ihre Seite kostenlos beanspruchen, prüfen und vervollständigen. Die kostenlose Online-Terminbuchung ohne Patientenkonto wird später geöffnet."
 				]
 			},
@@ -1987,7 +2000,7 @@
 		"count": "{count, plural, one {# Gesundheitsfachkraft} other {# Gesundheitsfachkräfte}}",
 		"metaTitle": "{count, plural, one {{listing} {placeAt}: # Gesundheitsfachkraft · Apercura} other {{listing} {placeAt}: # Gesundheitsfachkräfte · Apercura}}",
 		"metaTitlePage": "{listing} {placeAt}, Seite {page} · Apercura",
-		"metaDescription": "{count, plural, one {# als {occupation} {placeAt} im nationalen Register geführte Gesundheitsfachkraft: Adressen, Kontaktdaten, {fees, select, sector {Tarifsektoren} other {Kassenverträge}}.} other {# als {occupation} {placeAt} im nationalen Register geführte Gesundheitsfachkräfte: Adressen, Kontaktdaten, {fees, select, sector {Tarifsektoren} other {Kassenverträge}}.}}",
+		"metaDescription": "{count, plural, one {# als {occupation} {placeAt} im nationalen Register geführte Gesundheitsfachkraft: {fees, select, sector {Adressen, Kontaktdaten, Tarifsektoren} none {Adressen und Kontaktdaten} other {Adressen, Kontaktdaten, Kassenverträge}}.} other {# als {occupation} {placeAt} im nationalen Register geführte Gesundheitsfachkräfte: {fees, select, sector {Adressen, Kontaktdaten, Tarifsektoren} none {Adressen und Kontaktdaten} other {Adressen, Kontaktdaten, Kassenverträge}}.}}",
 		"title": "{listing} {placeAt}",
 		"lead": "{count, plural, one {Das nationale Register führt unter dieser Rubrik # Gesundheitsfachkraft mit einem Praxisort {placeAt}.} other {Das nationale Register führt unter dieser Rubrik # Gesundheitsfachkräfte mit einem Praxisort {placeAt}.}}",
 		"practitionersHeading": "{count, plural, one {Die Gesundheitsfachkraft} other {Die # Gesundheitsfachkräfte}}",
@@ -2023,7 +2036,7 @@
 		"establishmentsIntro": "Krankenhäuser, Kliniken und Gesundheitszentren, in denen als {occupation} geführte Gesundheitsfachkräfte arbeiten.",
 		"allSpecialties": "Alle Fachgebiete {placeAt}",
 		"hubMetaTitle": "{count, plural, one {{listing} in Frankreich: # Gesundheitsfachkraft · Apercura} other {{listing} in Frankreich: # Gesundheitsfachkräfte · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# als {occupation} im nationalen Register geführte Gesundheitsfachkraft, nach Département: Adressen, Kontaktdaten, {fees, select, sector {Tarifsektoren} other {Kassenverträge}}.} other {# als {occupation} im nationalen Register geführte Gesundheitsfachkräfte, nach Département: Adressen, Kontaktdaten, {fees, select, sector {Tarifsektoren} other {Kassenverträge}}.}}",
+		"hubMetaDescription": "{count, plural, one {# als {occupation} im nationalen Register geführte Gesundheitsfachkraft, nach Département: {fees, select, sector {Adressen, Kontaktdaten, Tarifsektoren} none {Adressen und Kontaktdaten} other {Adressen, Kontaktdaten, Kassenverträge}}.} other {# als {occupation} im nationalen Register geführte Gesundheitsfachkräfte, nach Département: {fees, select, sector {Adressen, Kontaktdaten, Tarifsektoren} none {Adressen und Kontaktdaten} other {Adressen, Kontaktdaten, Kassenverträge}}.}}",
 		"hubTitle": "{listing} in Frankreich",
 		"hubLead": "{count, plural, one {Das nationale Register führt unter dieser Rubrik # Gesundheitsfachkraft mit einem Praxisort in Frankreich.} other {Das nationale Register führt unter dieser Rubrik # Gesundheitsfachkräfte mit einem Praxisort in Frankreich.}}",
 		"departmentsHeading": "{listing} nach Département",
@@ -4113,6 +4126,16 @@
 		"fees": {
 			"range": "{min} bis {max}",
 			"fromOwner": "Die Gesundheitsfachkraft gibt den Tarifsektor und die Honorare an."
+		},
+		"expertise": {
+			"neuropsychology": "Neuropsychologie",
+			"clinical": "Klinische Psychologie",
+			"childAdolescent": "Kinder und Jugendliche",
+			"cbt": "Kognitive Verhaltenstherapie",
+			"perinatal": "Rund um die Geburt",
+			"work": "Arbeits- und Organisationspsychologie",
+			"paediatric": "Säuglinge und Kinder",
+			"sports": "Sport"
 		}
 	},
 	"Claim": {
@@ -4568,6 +4591,10 @@
 			"website": "Diese Adresse ist keine Website (https://…).",
 			"postcode": "Eine französische Postleitzahl hat 5 Ziffern.",
 			"invalid": "Dieser Wert ist ungültig."
+		},
+		"specialties": {
+			"title": "Schwerpunkte",
+			"lead": "Kreuzen Sie die Schwerpunkte Ihrer Praxis an. Ihre Seite zeigt sie als Ihre Angabe."
 		}
 	},
 	"ScheduleEditor": {

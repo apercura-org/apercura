@@ -5,6 +5,8 @@
  */
 import {
 	BILLING_SECTORS,
+	DECLARED_SPECIALTY_CODES,
+	type DeclaredSpecialty,
 	HIDEABLE_FIELDS,
 	hasMarkup,
 	LIMITS,
@@ -75,6 +77,16 @@ export const profileInputSchema = z.object({
 		}),
 	showPhone: z.boolean(),
 	hiddenFields: z.array(z.enum(HIDEABLE_FIELDS)),
+	/**
+	 * The specialties the practitioner declares, codes of `DECLARED_SPECIALTIES`; the server keeps
+	 * only those of their profession. Absent: left as they are.
+	 */
+	expertises: z
+		.array(
+			z.enum(DECLARED_SPECIALTY_CODES as unknown as [DeclaredSpecialty, ...DeclaredSpecialty[]]),
+		)
+		.max(DECLARED_SPECIALTY_CODES.length)
+		.optional(),
 });
 
 export type ProfileInput = z.input<typeof profileInputSchema>;

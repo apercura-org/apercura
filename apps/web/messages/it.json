@@ -113,7 +113,7 @@
 	},
 	"HomePage": {
 		"title": "Trovi un professionista sanitario in Francia",
-		"hook": "Ogni medico, dentista e ostetrica, e ogni infermiere, fisioterapista, podologo, logopedista e ortottista libero professionista che il registro collega a un luogo di cura ha già la sua pagina, come ogni farmacia, residenza per anziani, laboratorio, centro di salute, clinica e ospedale del registro delle strutture.",
+		"hook": "Ogni medico, dentista e ostetrica, ogni infermiere, fisioterapista, podologo, logopedista, ortottista, terapista occupazionale, dietista, psicomotricista e podotecnico libero professionista, e ogni psicologo, osteopata, psicoterapeuta e chiropratico libero professionista che il registro collega a un luogo di esercizio ha già la sua pagina, come ogni farmacia, residenza per anziani, laboratorio, centro di salute, clinica e ospedale del registro delle strutture.",
 		"figure": "{count, plural, one {# scheda, gratuita per tutti.} many {# di schede, gratuite per tutti.} other {# schede, gratuite per tutti.}}",
 		"quickAccess": "Accesso rapido",
 		"specimen": {
@@ -175,6 +175,14 @@
 			"chiropodists": "Podologi liberi professionisti",
 			"speechTherapists": "Logopedisti liberi professionisti",
 			"orthoptists": "Ortottisti liberi professionisti",
+			"footOrthotists": "Podotecnici liberi professionisti",
+			"occupationalTherapists": "Terapisti occupazionali liberi professionisti",
+			"dietitians": "Dietisti liberi professionisti",
+			"psychomotorTherapists": "Psicomotricisti liberi professionisti",
+			"psychologists": "Psicologi liberi professionisti",
+			"osteopaths": "Osteopati liberi professionisti",
+			"psychotherapists": "Psicoterapeuti liberi professionisti",
+			"chiropractors": "Chiropratici liberi professionisti",
 			"total": "Schede in totale",
 			"withAddress": "Di cui con un indirizzo pubblico dello studio",
 			"count": "{count, number}",
@@ -187,7 +195,7 @@
 			"body": "La sua pagina esiste già. Rivendicarla è gratuito.",
 			"cta": "Trovare la mia pagina"
 		},
-		"tagline": "L’elenco aperto e lo strumento di prenotazione gratuito per medici, dentisti e ostetriche, e per infermieri, fisioterapisti, podologi, logopedisti e ortottisti liberi professionisti in Francia.",
+		"tagline": "L’elenco aperto e lo strumento di prenotazione gratuito per medici, dentisti e ostetriche, per i paramedici liberi professionisti e per psicologi, osteopati, psicoterapeuti e chiropratici liberi professionisti in Francia.",
 		"status": "Lavori in corso.",
 		"market": {
 			"listingsHeading": "Per specialità",
@@ -226,7 +234,7 @@
 	},
 	"ProPage": {
 		"title": "La sua pagina esiste già.",
-		"lead": "Apercura pubblica una pagina oggettiva per ogni medico, dentista e ostetrica, e per ogni infermiere, fisioterapista, podologo, logopedista e ortottista libero professionista, che il registro nazionale collega a un luogo di cura in Francia, creata a partire da dati pubblici. Trovi la sua, la rivendichi gratuitamente e la completi.",
+		"lead": "Apercura pubblica una pagina oggettiva per ogni medico, dentista e ostetrica, per ogni infermiere, fisioterapista, podologo, logopedista, ortottista, terapista occupazionale, dietista, psicomotricista e podotecnico libero professionista, e per ogni psicologo, osteopata, psicoterapeuta e chiropratico libero professionista, che il registro nazionale collega a un luogo di esercizio in Francia, creata a partire da dati pubblici. Trovi la sua, la rivendichi gratuitamente e la completi.",
 		"search": {
 			"label": "Trovare la sua pagina",
 			"field": "Nome o numero RPPS",
@@ -385,7 +393,7 @@
 		"unknownPlaceSuggest": "Intendeva uno di questi luoghi?",
 		"unknownPlaceBody": "Verifichi l’ortografia o digiti un codice postale.",
 		"unlistedTitle": "«{who}» non è ancora nell’elenco",
-		"unlistedBody": "In Francia, l’elenco comprende per ora medici, dentisti e ostetriche, infermieri, fisioterapisti, podologi, logopedisti e ortottisti liberi professionisti, e farmacie, residenze per anziani, laboratori, centri di salute, cliniche e ospedali. Cerchi un nome oppure sfogli l’elenco.",
+		"unlistedBody": "In Francia, l’elenco comprende per ora medici, dentisti e ostetriche, infermieri, fisioterapisti, podologi, logopedisti, ortottisti, terapisti occupazionali, dietisti, psicomotricisti e podotecnici liberi professionisti, psicologi, osteopati, psicoterapeuti e chiropratici liberi professionisti, e farmacie, residenze per anziani, laboratori, centri di salute, cliniche e ospedali. Cerchi un nome oppure sfogli l’elenco.",
 		"regionalGapTitle": "{area}: zona non ancora coperta",
 		"regionalGapBody": "{listing}: le liste aperte da cui nasce l’elenco coprono per ora solo {areas}. Cerchi un luogo in quelle zone oppure veda tutte le zone coperte.",
 		"regionalGapBodyMany": "{listing}: le liste aperte da cui nasce l’elenco coprono per ora solo alcune zone ({count} in tutto), non ancora questa. Veda tutte le zone coperte.",
@@ -526,7 +534,8 @@
 			"midwife": "Ostetrica",
 			"physio": "Fisioterapista"
 		},
-		"specimen": "Esempio, non un professionista reale"
+		"specimen": "Esempio, non un professionista reale",
+		"protectedTitle": "{kind, select, psychologist {Titolo protetto. Non è una professione sanitaria ai sensi del codice francese della sanità pubblica; le sedute non sono rimborsate dall’Assurance Maladie, salvo nel programma Mon soutien psy.} other {Titolo protetto. Non è una professione sanitaria ai sensi del codice francese della sanità pubblica; le sedute non sono rimborsate dall’Assurance Maladie.}}"
 	},
 	"Map": {
 		"map": "Mappa",
@@ -743,8 +752,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation} {placeAt} · Apercura",
-		"metaDescription": "{name}, {occupation}: indirizzo, recapiti e {fees, select, sector {settore tariffario} other {convenzione tariffaria}}, dal registro nazionale.",
-		"metaDescriptionPlace": "{name}, {occupation} {placeAt}: indirizzo, recapiti e {fees, select, sector {settore tariffario} other {convenzione tariffaria}}, dal registro nazionale.",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {indirizzo, recapiti e settore tariffario} none {indirizzo e recapiti} other {indirizzo, recapiti e convenzione tariffaria}}, dal registro nazionale.",
+		"metaDescriptionPlace": "{name}, {occupation} {placeAt}: {fees, select, sector {indirizzo, recapiti e settore tariffario} none {indirizzo e recapiti} other {indirizzo, recapiti e convenzione tariffaria}}, dal registro nazionale.",
 		"unknownProfession": "Professionista sanitario",
 		"professionHeading": "Professione e qualifiche",
 		"otherQualifications": "Altre qualifiche",
@@ -798,7 +807,9 @@
 			"regulatoryNoticeAgreement": "La convenzione tariffaria determina come vengono applicati e rimborsati gli onorari: verifichi onorari e rimborso prima dell’appuntamento su",
 			"ameliLink": "ameli.fr, l’elenco dell’Assurance Maladie",
 			"source": "Annuaire santé, Assurance Maladie",
-			"sourceOwner": "Il professionista"
+			"sourceOwner": "Il professionista",
+			"headingOwn": "Onorari",
+			"fromOwnerFees": "Questi onorari sono indicati dal professionista."
 		},
 		"addressSource": "Indirizzo: elenco sanitario dell’Assurance Maladie, in mancanza di un indirizzo nel registro; il professionista può correggerlo rivendicando questa pagina, o chiederne la rimozione",
 		"phoneSource": "Telefono: elenco sanitario dell’Assurance Maladie, in mancanza di un numero nel registro",
@@ -817,8 +828,8 @@
 		},
 		"photoAlt": "Foto di {name}",
 		"metaTitleName": "{name} · Apercura",
-		"metaDescriptionBookable": "{name}, {occupation}: prenotazione online, indirizzo, recapiti e {fees, select, sector {settore tariffario} other {convenzione tariffaria}}.",
-		"metaDescriptionBookablePlace": "{name}, {occupation} {placeAt}: prenotazione online, indirizzo, recapiti e {fees, select, sector {settore tariffario} other {convenzione tariffaria}}.",
+		"metaDescriptionBookable": "{name}, {occupation}: prenotazione online, {fees, select, sector {indirizzo, recapiti e settore tariffario} none {indirizzo e recapiti} other {indirizzo, recapiti e convenzione tariffaria}}.",
+		"metaDescriptionBookablePlace": "{name}, {occupation} {placeAt}: prenotazione online, {fees, select, sector {indirizzo, recapiti e settore tariffario} none {indirizzo e recapiti} other {indirizzo, recapiti e convenzione tariffaria}}.",
 		"germanFacts": {
 			"fields": "Specialità",
 			"departments": "Reparti",
@@ -965,7 +976,9 @@
 			"ttskPharmacyNote": "The pharmacy’s number in the Trnava region’s register of human pharmacy (eVÚC), as of December 2024.",
 			"ttskFacilityNote": "The facility’s number in the Trnava region’s register of health facilities (eVÚC), as of August 2023."
 		},
-		"structures": "Presentato da:"
+		"structures": "Presentato da:",
+		"declaredSpecialties": "Specialità dichiarate",
+		"declaredSpecialtiesNote": "Dichiarate dal professionista da un elenco chiuso; non sono qualifiche verificate da un registro."
 	},
 	"Institutional": {
 		"toBeCompleted": "Da completare",
@@ -1029,12 +1042,12 @@
 		"metaTitle": "Informazioni · Apercura",
 		"metaDescription": "Pagine gratuite e oggettive per ogni medico, dentista, ostetrica e professionista sanitario libero collegato a un luogo di cura in Francia, da open data.",
 		"title": "Informazioni su Apercura",
-		"lead": "Un elenco aperto dei medici, dentisti e ostetriche, degli infermieri, fisioterapisti, podologi, logopedisti e ortottisti liberi professionisti, e delle farmacie, residenze per anziani, laboratori, centri di salute e ospedali in Francia, e uno strumento di prenotazione gratuito per chi lo desidera.",
+		"lead": "Un elenco aperto dei medici, dentisti e ostetriche, dei paramedici liberi professionisti, degli psicologi, osteopati, psicoterapeuti e chiropratici liberi professionisti, e delle farmacie, residenze per anziani, laboratori, centri di salute e ospedali in Francia, e uno strumento di prenotazione gratuito per chi lo desidera.",
 		"sections": {
 			"what": {
 				"heading": "Che cosa fa Apercura",
 				"body": [
-					"Apercura pubblica una pagina per ogni medico, dentista e ostetrica, e per ogni infermiere, fisioterapista, podologo, logopedista e ortottista libero professionista, che il registro nazionale dei professionisti sanitari collega a uno studio, un centro sanitario o un ospedale, creata a partire da quel registro e da altri open data pubblici. Anche ogni struttura che i pazienti frequentano o chiamano (farmacia, residenza per anziani, laboratorio, centro di salute, centro di salute mentale, clinica, ospedale…) ha la sua pagina, dal registro nazionale delle strutture FINESS+. La pagina dei dati indica chi non ne ha una.",
+					"Apercura pubblica una pagina per ogni medico, dentista e ostetrica, per ogni infermiere, fisioterapista, podologo, logopedista, ortottista, terapista occupazionale, dietista, psicomotricista e podotecnico libero professionista, e per ogni psicologo, osteopata, psicoterapeuta e chiropratico libero professionista (titoli protetti, non professioni sanitarie, come indicano le loro pagine), che il registro nazionale collega a uno studio, un centro sanitario o un ospedale, creata a partire da quel registro e da altri open data pubblici. Anche ogni struttura che i pazienti frequentano o chiamano (farmacia, residenza per anziani, laboratorio, centro di salute, centro di salute mentale, clinica, ospedale…) ha la sua pagina, dal registro nazionale delle strutture FINESS+. La pagina dei dati indica chi non ne ha una.",
 					"I pazienti trovano qualsiasi professionista, non solo quelli che pagano una piattaforma. I professionisti possono rivendicare gratuitamente la propria pagina, verificarla e completarla. La prenotazione online gratuita, senza account paziente, aprirà più avanti."
 				]
 			},
@@ -1985,7 +1998,7 @@
 		"count": "{count, plural, one {# professionista} many {# di professionisti} other {# professionisti}}",
 		"metaTitle": "{count, plural, one {{listing} {placeAt}: # professionista · Apercura} many {{listing} {placeAt}: # di professionisti · Apercura} other {{listing} {placeAt}: # professionisti · Apercura}}",
 		"metaTitlePage": "{listing} {placeAt}, pagina {page} · Apercura",
-		"metaDescription": "{count, plural, one {# professionista registrato come {occupation} {placeAt} nel registro nazionale: indirizzi, recapiti, {fees, select, sector {settori tariffari} other {convenzioni tariffarie}}.} many {# di professionisti registrati come {occupation} {placeAt} nel registro nazionale: indirizzi, recapiti, {fees, select, sector {settori tariffari} other {convenzioni tariffarie}}.} other {# professionisti registrati come {occupation} {placeAt} nel registro nazionale: indirizzi, recapiti, {fees, select, sector {settori tariffari} other {convenzioni tariffarie}}.}}",
+		"metaDescription": "{count, plural, one {# professionista registrato come {occupation} {placeAt} nel registro nazionale: {fees, select, sector {indirizzi, recapiti, settori tariffari} none {indirizzi e recapiti} other {indirizzi, recapiti, convenzioni tariffarie}}.} many {# di professionisti registrati come {occupation} {placeAt} nel registro nazionale: {fees, select, sector {indirizzi, recapiti, settori tariffari} none {indirizzi e recapiti} other {indirizzi, recapiti, convenzioni tariffarie}}.} other {# professionisti registrati come {occupation} {placeAt} nel registro nazionale: {fees, select, sector {indirizzi, recapiti, settori tariffari} none {indirizzi e recapiti} other {indirizzi, recapiti, convenzioni tariffarie}}.}}",
 		"title": "{listing} {placeAt}",
 		"lead": "{count, plural, one {Il registro nazionale elenca # professionista sotto questa voce con una sede di esercizio {placeAt}.} many {Il registro nazionale elenca # di professionisti sotto questa voce con una sede di esercizio {placeAt}.} other {Il registro nazionale elenca # professionisti sotto questa voce con una sede di esercizio {placeAt}.}}",
 		"practitionersHeading": "{count, plural, one {Il professionista} many {I # di professionisti} other {I # professionisti}}",
@@ -2021,7 +2034,7 @@
 		"establishmentsIntro": "Ospedali, cliniche e centri sanitari in cui lavorano i professionisti elencati come {occupation}.",
 		"allSpecialties": "Tutte le specializzazioni {placeAt}",
 		"hubMetaTitle": "{count, plural, one {{listing} in Francia: # professionista · Apercura} many {{listing} in Francia: # di professionisti · Apercura} other {{listing} in Francia: # professionisti · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# professionista registrato come {occupation} nel registro nazionale, per dipartimento: indirizzi, recapiti, {fees, select, sector {settori tariffari} other {convenzioni tariffarie}}.} many {# di professionisti registrati come {occupation} nel registro nazionale, per dipartimento: indirizzi, recapiti, {fees, select, sector {settori tariffari} other {convenzioni tariffarie}}.} other {# professionisti registrati come {occupation} nel registro nazionale, per dipartimento: indirizzi, recapiti, {fees, select, sector {settori tariffari} other {convenzioni tariffarie}}.}}",
+		"hubMetaDescription": "{count, plural, one {# professionista registrato come {occupation} nel registro nazionale, per dipartimento: {fees, select, sector {indirizzi, recapiti, settori tariffari} none {indirizzi e recapiti} other {indirizzi, recapiti, convenzioni tariffarie}}.} many {# di professionisti registrati come {occupation} nel registro nazionale, per dipartimento: {fees, select, sector {indirizzi, recapiti, settori tariffari} none {indirizzi e recapiti} other {indirizzi, recapiti, convenzioni tariffarie}}.} other {# professionisti registrati come {occupation} nel registro nazionale, per dipartimento: {fees, select, sector {indirizzi, recapiti, settori tariffari} none {indirizzi e recapiti} other {indirizzi, recapiti, convenzioni tariffarie}}.}}",
 		"hubTitle": "{listing} in Francia",
 		"hubLead": "{count, plural, one {Il registro nazionale elenca # professionista sotto questa voce con una sede di esercizio in Francia.} many {Il registro nazionale elenca # di professionisti sotto questa voce con una sede di esercizio in Francia.} other {Il registro nazionale elenca # professionisti sotto questa voce con una sede di esercizio in Francia.}}",
 		"departmentsHeading": "{listing} per dipartimento",
@@ -4111,6 +4124,16 @@
 		"fees": {
 			"range": "Da {min} a {max}",
 			"fromOwner": "Il professionista indica il settore tariffario e gli onorari."
+		},
+		"expertise": {
+			"neuropsychology": "Neuropsicologia",
+			"clinical": "Psicologia clinica",
+			"childAdolescent": "Bambini e adolescenti",
+			"cbt": "Terapia cognitivo-comportamentale",
+			"perinatal": "Perinatalità",
+			"work": "Psicologia del lavoro e delle organizzazioni",
+			"paediatric": "Neonati e bambini",
+			"sports": "Sport"
 		}
 	},
 	"Claim": {
@@ -4566,6 +4589,10 @@
 			"website": "Questo indirizzo non è un sito web (https://…).",
 			"postcode": "Un codice postale francese ha 5 cifre.",
 			"invalid": "Questo valore non è valido."
+		},
+		"specialties": {
+			"title": "Specialità",
+			"lead": "Selezioni gli ambiti della sua pratica. La sua pagina li mostra come dichiarati da lei."
 		}
 	},
 	"ScheduleEditor": {

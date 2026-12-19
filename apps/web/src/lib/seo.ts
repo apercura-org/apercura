@@ -1,3 +1,4 @@
+import { professionFor } from "@apercura/core/taxonomy";
 import { paletteDarkHex, paletteHex } from "@apercura/ui/tokens";
 import type { Metadata, Viewport } from "next";
 import { getTranslations } from "next-intl/server";
@@ -82,9 +83,10 @@ export function ogImageOf(professionCode: string): OgImage {
 	if (professionCode === "40") return "chirurgien-dentiste";
 	if (professionCode === "50") return "sage-femme";
 	if (professionCode === "60" || professionCode === "69") return "infirmier";
-	// Physiotherapists, chiropodists, speech therapists and orthoptists (#290): the directory's
-	// image, never a doctor's.
-	if (["70", "80", "91", "92"].includes(professionCode)) return "annuaire";
+	// Every other French profession (physiotherapists, chiropodists, speech therapists and
+	// orthoptists since #290, then the protected titles, occupational therapists, dietitians,
+	// psychomotor therapists and foot orthotists): the directory's image, never a doctor's.
+	if (professionCode !== "10" && professionFor(professionCode)) return "annuaire";
 	return "medecin";
 }
 

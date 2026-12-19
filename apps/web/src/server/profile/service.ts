@@ -1,6 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import {
+	declaredSpecialties,
 	type Fees,
 	normalizeBePostcode,
 	normalizeChPostcode,
@@ -26,6 +27,7 @@ import {
 	normalizeSkPostcode,
 } from "@apercura/core";
 import { countryAdapter, mtLocalityOfName } from "@apercura/core/country";
+import { hasAgreementFacts } from "@apercura/core/taxonomy";
 import type { Database } from "@apercura/db";
 import {
 	activities,
@@ -150,6 +152,11 @@ export async function editorData(db: Database, practitionerId: number) {
 			website: profile?.website ?? null,
 			showPhone: profile?.showPhone ?? true,
 			hiddenFields: profile?.hiddenFields ?? [],
+			// The specialties of the profession's closed list it declared (France only).
+			expertises:
+				practitioner.country === "FR"
+					? declaredSpecialties(practitioner.professionCode, profile?.expertises)
+					: [],
 		},
 		photo: profile?.photoKey ? { key: profile.photoKey, url: photoUrl(profile.photoKey) } : null,
 		publishedAt: profile?.publishedAt ?? null,
@@ -179,13 +186,30 @@ export async function saveProfile(
 	practitionerId: number,
 	data: ProfileData & { phone?: string | null },
 ) {
+	const [practitioner] = await db
+		.select({ professionCode: practitioners.professionCode, country: practitioners.country })
+		.from(practitioners)
+		.where(eq(practitioners.id, practitionerId));
+	const professionCode = practitioner?.professionCode ?? "";
+	// A French profession without agreement facts (osteopaths, dietitians…) states none: its page
+	// would not print them.
+	const agreement = practitioner?.country !== "FR" || hasAgreementFacts(professionCode);
 	const values = {
 		headline: data.headline,
 		bio: data.bio,
 		languages: data.languages,
-		billingSector: data.billingSector,
-		optam: data.optam,
-		carteVitale: data.carteVitale,
+		billingSector: agreement ? data.billingSector : null,
+		optam: agreement ? data.optam : null,
+		carteVitale: agreement ? data.carteVitale : null,
+		// Only the codes of the profession's closed list; absent, left as they are.
+		...(data.expertises === undefined
+			? {}
+			: {
+					expertises:
+						practitioner?.country === "FR"
+							? declaredSpecialties(professionCode, data.expertises)
+							: [],
+				}),
 		fees: data.fees,
 		paymentMethods: data.paymentMethods,
 		accessibility: data.accessibility,

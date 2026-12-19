@@ -52,6 +52,7 @@ import {
 	FI_PROFESSIONS,
 	GB_PROFESSIONS,
 	HR_PROFESSIONS,
+	hasAgreementFacts,
 	hasBillingSectors,
 	IE_PROFESSIONS,
 	IS_PROFESSIONS,
@@ -59,12 +60,15 @@ import {
 	LT_PROFESSIONS,
 	LV_GP_PRACTICE,
 	LV_PROFESSIONS,
+	listingHasAgreementFacts,
 	listingHasBillingSectors,
+	listingIsProtectedTitle,
 	MT_PROFESSIONS,
 	NL_PROFESSIONS,
 	NO_PROFESSIONS,
 	PL_PROFESSIONS,
 	professionFor,
+	professionOfListingSlug,
 	SE_HEALTH_CENTRE,
 	SE_PROFESSIONS,
 	SI_PROFESSIONS,
@@ -89,12 +93,53 @@ export function showsBillingFacts(locale: Locale): boolean {
 	return marketOf(locale) === "FR";
 }
 
-/** Fees of a listing are stated as sectors (France, physicians), or as agreements, or not at all. */
-export function listingFees(locale: Locale, listingSlug: string): "sector" | "other" {
+/**
+ * True when a practitioner's page prints the Assurance Maladie's agreement facts (agreement or
+ * sector, Carte Vitale): France's pages, except for the professions no Ameli code matches
+ * (osteopaths, psychologists, dietitians…), which print only the fees their owner states.
+ */
+export function showsAgreementFacts(locale: Locale, professionCode: string): boolean {
+	return showsBillingFacts(locale) && hasAgreementFacts(professionCode);
+}
+
+/** Same as {@link showsAgreementFacts}, for a listing's facts and results. */
+export function listingShowsAgreementFacts(locale: Locale, listingSlug: string): boolean {
+	return showsBillingFacts(locale) && listingHasAgreementFacts(listingSlug);
+}
+
+/**
+ * The protected-title notice a French listing of osteopaths, psychotherapists, chiropractors or
+ * psychologists prints under its lead (`Practitioner.protectedTitle`, its `kind`), or null:
+ * those are titles protected by law, not health professions of the public health code.
+ */
+export function protectedTitleNoticeOf(
+	locale: Locale,
+	listingSlug: string,
+): { kind: "psychologist" | "other" } | null {
+	if (marketOf(locale) !== "FR" || !listingIsProtectedTitle(listingSlug)) return null;
+	return { kind: professionOfListingSlug(listingSlug) === "93" ? "psychologist" : "other" };
+}
+
+/**
+ * Fees of a listing are stated as sectors (France, physicians), or as agreements, or not at all
+ * (`none`: France's professions without agreement facts; `other` elsewhere, which the
+ * descriptions word without fees).
+ */
+export function listingFees(locale: Locale, listingSlug: string): "sector" | "other" | "none" {
+	if (showsBillingFacts(locale) && !listingHasAgreementFacts(listingSlug)) return "none";
 	return showsBillingFacts(locale) && listingHasBillingSectors(listingSlug) ? "sector" : "other";
 }
 
-/** Same as {@link listingFees}, for one practitioner's profession. */
+/** Same as {@link listingFees}, for one practitioner's profession, as the descriptions word it. */
+export function professionFeesWord(
+	locale: Locale,
+	professionCode: string,
+): "sector" | "other" | "none" {
+	if (showsBillingFacts(locale) && !hasAgreementFacts(professionCode)) return "none";
+	return professionFees(locale, professionCode) ? "sector" : "other";
+}
+
+/** True when one practitioner's profession states its fees as sectors (France, physicians). */
 export function professionFees(locale: Locale, professionCode: string): boolean {
 	return showsBillingFacts(locale) && hasBillingSectors(professionCode);
 }

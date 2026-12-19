@@ -148,19 +148,25 @@ export function useFeeAmount() {
  * regulatory pointer to ameli.fr. R.4127-53 II: a practitioner who presents
  * their activity online states their fees and the payment methods accepted.
  * Professions without sectors (`hasBillingSectors`: dentists, midwives,
- * nurses) print whether they are contracted, and no OPTAM.
+ * nurses) print whether they are contracted, and no OPTAM. Professions without
+ * agreement facts (`hasAgreementFacts`: osteopaths, psychologists, dietitians…)
+ * print only the fees and payment methods their owner states, and nothing about
+ * the Assurance Maladie.
  */
 export function FeesSection({
 	content,
 	headingId,
 	externalLabel,
 	sectors = true,
+	agreement = true,
 }: {
 	content: Pick<OwnerContent, "billing" | "fees" | "paymentMethods">;
 	headingId: string;
 	externalLabel: string;
 	/** The profession's fees come in sectors (physicians). */
 	sectors?: boolean;
+	/** The profession has agreement facts (agreement or sector, Carte Vitale). */
+	agreement?: boolean;
 }) {
 	const t = useTranslations("PractitionerPage");
 	const tProfile = useTranslations("Profile");
@@ -181,6 +187,43 @@ export function FeesSection({
 			? t("fees.optamNo")
 			: null;
 	const fees = feesStated(content.fees) ? content.fees : null;
+	const feeFacts = (
+		<>
+			{fees ? (
+				fees.items.map((item) => (
+					<Fact
+						key={`${item.label}-${item.amount}`}
+						label={item.label}
+						value={<span className="tabular">{amount(item)}</span>}
+					/>
+				))
+			) : (
+				<Fact label={tProfile("fields.fees")} />
+			)}
+			<Fact
+				label={tProfile("fields.paymentMethods")}
+				value={
+					content.paymentMethods.length > 0
+						? content.paymentMethods
+								.map((method) => tProfile(`paymentMethods.${method}` as never))
+								.join(", ")
+						: null
+				}
+			/>
+		</>
+	);
+	if (!agreement) {
+		return (
+			<section aria-labelledby={headingId} className="flex flex-col gap-4">
+				<h2 id={headingId} className={sectionHeading}>
+					{t("fees.headingOwn")}
+				</h2>
+				<FactList missing={missing}>{feeFacts}</FactList>
+				{fees?.note ? <p className="max-w-[65ch] text-meta text-ink">{fees.note}</p> : null}
+				{fees ? <p className="max-w-[65ch] text-body text-ink">{t("fees.fromOwnerFees")}</p> : null}
+			</section>
+		);
+	}
 	return (
 		<section aria-labelledby={headingId} className="flex flex-col gap-4">
 			<h2 id={headingId} className={sectionHeading}>
@@ -199,27 +242,7 @@ export function FeesSection({
 								: null
 					}
 				/>
-				{fees ? (
-					fees.items.map((item) => (
-						<Fact
-							key={`${item.label}-${item.amount}`}
-							label={item.label}
-							value={<span className="tabular">{amount(item)}</span>}
-						/>
-					))
-				) : (
-					<Fact label={tProfile("fields.fees")} />
-				)}
-				<Fact
-					label={tProfile("fields.paymentMethods")}
-					value={
-						content.paymentMethods.length > 0
-							? content.paymentMethods
-									.map((method) => tProfile(`paymentMethods.${method}` as never))
-									.join(", ")
-							: null
-					}
-				/>
+				{feeFacts}
 			</FactList>
 			{fees?.note ? <p className="max-w-[65ch] text-meta text-ink">{fees.note}</p> : null}
 			<p className="max-w-[65ch] text-body text-ink">

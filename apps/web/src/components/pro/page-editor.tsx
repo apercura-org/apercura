@@ -1,7 +1,7 @@
 "use client";
 
-import { type HideableField, LIMITS } from "@apercura/core";
-import { hasBillingSectors } from "@apercura/core/taxonomy";
+import { type DeclaredSpecialty, type HideableField, LIMITS } from "@apercura/core";
+import { hasAgreementFacts, hasBillingSectors } from "@apercura/core/taxonomy";
 import { Checkbox, Form, Notice, Switch, TextAreaField, TextField } from "@apercura/ui";
 import { useMutation } from "@tanstack/react-query";
 import type { inferRouterOutputs } from "@trpc/server";
@@ -21,6 +21,7 @@ import { EditorRemove } from "./editor/editor-remove";
 import { EditorSaveBar } from "./editor/editor-save-bar";
 import { EditorSection, issueKey, toNumber } from "./editor/editor-section";
 import { EditorSites } from "./editor/editor-sites";
+import { EditorSpecialties } from "./editor/editor-specialties";
 import type { PreviewIdentity } from "./page-preview";
 
 type EditorData = inferRouterOutputs<AppRouter>["profile"]["get"];
@@ -55,6 +56,9 @@ export function PageEditor({
 	const initial = data.profile;
 	// Physicians state a sector and OPTAM; the other professions only whether they are contracted.
 	const sectors = hasBillingSectors(data.practitioner.professionCode);
+	// A French profession no Ameli code matches (osteopaths, dietitians…) states no agreement.
+	const agreement =
+		data.practitioner.country !== "FR" || hasAgreementFacts(data.practitioner.professionCode);
 	const [headline, setHeadline] = useState(initial.headline ?? "");
 	const [bio, setBio] = useState(initial.bio ?? "");
 	const [languages, setLanguages] = useState<string[]>(initial.languages);
@@ -77,6 +81,7 @@ export function PageEditor({
 	const [website, setWebsite] = useState(initial.website ?? "");
 	const [showPhone, setShowPhone] = useState(initial.showPhone);
 	const [hiddenFields, setHiddenFields] = useState<string[]>(initial.hiddenFields);
+	const [expertises, setExpertises] = useState<DeclaredSpecialty[]>(initial.expertises);
 	const [photoUrl, setPhotoUrl] = useState<string | null>(data.photo?.url ?? null);
 	const [sites, setSites] = useState(data.sites);
 	const [issues, setIssues] = useState<Record<string, string>>({});
@@ -106,6 +111,7 @@ export function PageEditor({
 			website: website || null,
 			showPhone,
 			hiddenFields: hiddenFields as ProfileInput["hiddenFields"],
+			expertises,
 		}),
 		[
 			headline,
@@ -121,6 +127,7 @@ export function PageEditor({
 			website,
 			showPhone,
 			hiddenFields,
+			expertises,
 		],
 	);
 
@@ -291,6 +298,14 @@ export function PageEditor({
 						</div>
 					</EditorSection>
 
+					<EditorSpecialties
+						professionCode={
+							data.practitioner.country === "FR" ? data.practitioner.professionCode : ""
+						}
+						expertises={expertises}
+						onExpertises={setExpertises}
+					/>
+
 					<EditorLanguages
 						languages={languages}
 						onLanguages={setLanguages}
@@ -299,6 +314,7 @@ export function PageEditor({
 
 					<EditorFees
 						sectors={sectors}
+						agreement={agreement}
 						ameli={Boolean(data.ameli)}
 						bookingMissing={bookingMissing.length > 0}
 						billingSector={billingSector}

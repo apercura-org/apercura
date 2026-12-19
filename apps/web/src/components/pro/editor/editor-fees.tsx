@@ -25,11 +25,13 @@ export type FeeRow = { key: number; label: string; amount: string; maxAmount: st
 
 /**
  * Fees and billing: the sector (or the agreement, for the professions without sectors), OPTAM,
- * the Carte Vitale, the fees one row each, a note and the payment methods. Online booking needs
+ * the Carte Vitale (none of them for the professions without agreement facts), the fees one row
+ * each, a note and the payment methods. Online booking needs
  * fees and payment methods; the badge and the hint say so while they are missing.
  */
 export function EditorFees({
 	sectors,
+	agreement = true,
 	ameli,
 	bookingMissing,
 	billingSector,
@@ -48,6 +50,8 @@ export function EditorFees({
 	issue,
 }: {
 	sectors: boolean;
+	/** The profession has agreement facts: a French osteopath or dietitian states none. */
+	agreement?: boolean;
 	ameli: boolean;
 	bookingMissing: boolean;
 	billingSector: string | null;
@@ -78,40 +82,46 @@ export function EditorFees({
 			lead={t("fees.lead")}
 			aside={bookingMissing ? <Badge>{t("fees.requiredBadge")}</Badge> : null}
 		>
-			{ameli ? <p className="text-meta text-ink-muted">{t("fees.ameliPrefill")}</p> : null}
-			<Select
-				label={sectors ? t("fees.sector") : t("fees.agreement")}
-				selectedKey={billingSector ?? "none"}
-				onSelectionChange={(key) => onBillingSector(key === "none" ? null : String(key))}
-			>
-				<ListBoxItem id="none">{t("fees.notStated")}</ListBoxItem>
-				{sectors
-					? BILLING_SECTORS.map((code) => (
-							<ListBoxItem key={code} id={code}>
-								{tTaxonomy(`billingSector.${code}`)}
-							</ListBoxItem>
-						))
-					: BILLING_AGREEMENTS.map((code) => (
-							<ListBoxItem key={code} id={code}>
-								{tTaxonomy(`billingAgreement.${code}`)}
-							</ListBoxItem>
-						))}
-			</Select>
-			{sectors ? (
-				<RadioGroup label={t("fees.optam")} value={optam} onChange={onOptam}>
-					<Radio value="none">{t("fees.optamNone")}</Radio>
-					{OPTAM_VALUES.map((code) => (
-						<Radio key={code} value={code}>
-							{tTaxonomy(`optam.${code}`)}
-						</Radio>
-					))}
-				</RadioGroup>
+			{ameli && agreement ? (
+				<p className="text-meta text-ink-muted">{t("fees.ameliPrefill")}</p>
 			) : null}
-			<RadioGroup label={t("fees.carteVitale")} value={carteVitale} onChange={onCarteVitale}>
-				<Radio value="yes">{t("fees.carteVitaleYes")}</Radio>
-				<Radio value="no">{t("fees.carteVitaleNo")}</Radio>
-				<Radio value="unknown">{t("fees.notStated")}</Radio>
-			</RadioGroup>
+			{agreement ? (
+				<>
+					<Select
+						label={sectors ? t("fees.sector") : t("fees.agreement")}
+						selectedKey={billingSector ?? "none"}
+						onSelectionChange={(key) => onBillingSector(key === "none" ? null : String(key))}
+					>
+						<ListBoxItem id="none">{t("fees.notStated")}</ListBoxItem>
+						{sectors
+							? BILLING_SECTORS.map((code) => (
+									<ListBoxItem key={code} id={code}>
+										{tTaxonomy(`billingSector.${code}`)}
+									</ListBoxItem>
+								))
+							: BILLING_AGREEMENTS.map((code) => (
+									<ListBoxItem key={code} id={code}>
+										{tTaxonomy(`billingAgreement.${code}`)}
+									</ListBoxItem>
+								))}
+					</Select>
+					{sectors ? (
+						<RadioGroup label={t("fees.optam")} value={optam} onChange={onOptam}>
+							<Radio value="none">{t("fees.optamNone")}</Radio>
+							{OPTAM_VALUES.map((code) => (
+								<Radio key={code} value={code}>
+									{tTaxonomy(`optam.${code}`)}
+								</Radio>
+							))}
+						</RadioGroup>
+					) : null}
+					<RadioGroup label={t("fees.carteVitale")} value={carteVitale} onChange={onCarteVitale}>
+						<Radio value="yes">{t("fees.carteVitaleYes")}</Radio>
+						<Radio value="no">{t("fees.carteVitaleNo")}</Radio>
+						<Radio value="unknown">{t("fees.notStated")}</Radio>
+					</RadioGroup>
+				</>
+			) : null}
 
 			<fieldset className="flex flex-col gap-6">
 				<legend className="mb-2 type-subtitle text-ink">{t("fees.itemsTitle")}</legend>

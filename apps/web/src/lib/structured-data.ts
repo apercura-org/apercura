@@ -5,6 +5,7 @@ import {
 	HR_FAMILY_DOCTOR,
 	HR_GYNAECOLOGIST,
 	HR_PAEDIATRICIAN,
+	isProtectedTitle,
 	SI_CHILDREN_DOCTOR,
 	SI_DENTIST,
 	SI_FAMILY_DOCTOR,
@@ -20,6 +21,7 @@ import type {
 	Hospital,
 	IndividualPhysician,
 	ItemList,
+	LocalBusiness,
 	MedicalBusiness,
 	MedicalClinic,
 	MedicalOrganization,
@@ -145,6 +147,18 @@ const ISCO_CATEGORIES: Readonly<Record<string, string>> = {
 	"80": "2269",
 	"91": "2266",
 	"92": "2267",
+	// Osteopaths, chiropractors, occupational therapists and psychomotor therapists: ISCO-08 2269
+	// names them among its "not elsewhere classified" unit group; psychologists and
+	// psychotherapists 2634 (psychologists); dietitians 2265 (dieticians and nutritionists); foot
+	// orthotists 3214 (medical and dental prosthetic technicians, orthotic ones included).
+	"71": "2269",
+	"72": "2634",
+	"73": "2269",
+	"82": "3214",
+	"93": "2634",
+	"94": "2269",
+	"95": "2265",
+	"96": "2269",
 };
 
 /** The ISCO-08 unit group of a profession as a `CategoryCode` naming its code set. */
@@ -657,7 +671,8 @@ const PLACE_TYPES = {
 /**
  * schema.org type of a place of practice. A private office is a `PhysiciansOffice` for a
  * doctor only (it is "a doctor's office"): a dentist's, midwife's or nurse's office is a
- * `MedicalBusiness`, the generic medical local business.
+ * `MedicalBusiness`, the generic medical local business, and a French protected title's
+ * (osteopath, psychotherapist, chiropractor, psychologist) a plain `LocalBusiness`.
  */
 /** Profession codes of doctors: France's `10`, Austria's `ARZT`. */
 const DOCTOR_PROFESSIONS = new Set(["10", "ARZT"]);
@@ -864,6 +879,9 @@ function practiceTypeOf(professionCode: string): PracticeType | null {
 function placeTypeOf(practiceKind: string, professionCode: string) {
 	const practice = practiceTypeOf(professionCode);
 	if (practice) return practice;
+	// A French protected title (an osteopath's, a psychologist's practice) is no medical business:
+	// the generic local business.
+	if (practiceKind === "office" && isProtectedTitle(professionCode)) return "LocalBusiness";
 	if (practiceKind === "office" && !DOCTOR_PROFESSIONS.has(professionCode))
 		return "MedicalBusiness";
 	return PLACE_TYPES[practiceKind as keyof typeof PLACE_TYPES] ?? "MedicalClinic";
@@ -901,7 +919,14 @@ function placeNode(practitionerUrl: string, professionCode: string, place: Pract
 		telephone: e164(place.phone),
 		openingHoursSpecification: openingHoursOf(place.openingHours),
 	};
-	return node as PhysiciansOffice | MedicalBusiness | MedicalClinic | Hospital | Dentist | Pharmacy;
+	return node as
+		| PhysiciansOffice
+		| MedicalBusiness
+		| LocalBusiness
+		| MedicalClinic
+		| Hospital
+		| Dentist
+		| Pharmacy;
 }
 
 function reserveAction(bookingUrl: string): ReserveAction {
@@ -1044,8 +1069,8 @@ export function practitionerNodes(input: PractitionerInput): Thing[] {
 			hasOccupation: {
 				"@type": "Occupation",
 				name: input.occupation,
-				// ISCO-08 2222: midwifery professionals; 2221: nursing professionals; 2264, 2269, 2266,
-				// 2267: the paramedical professions (`ISCO_CATEGORIES`).
+				// ISCO-08 2222: midwifery professionals; 2221: nursing professionals; the paramedical
+				// professions and the protected titles (`ISCO_CATEGORIES`).
 				occupationalCategory: iscoCategory(input.professionCode),
 			},
 			address: localBusiness.address,

@@ -28,13 +28,26 @@ export type ProfessionEntry = {
 	/** Imported by default (v1 scope). Other professions are mapped but opt-in. */
 	enabled: boolean;
 	/**
-	 * Only self-employed activities (TRE_R23 mode `L`) are imported: nurses and the
+	 * Only self-employed activities (TRE_R23 mode `L`) are imported: nurses, the
 	 * other paramedical professions (physiotherapists, chiropodists, speech
-	 * therapists, orthoptists), whose salaried activities (hospitals, care homes,
-	 * health centers) patients do not book. A person with no self-employed activity
-	 * is not imported at all.
+	 * therapists, orthoptists, occupational therapists, dietitians, psychomotor
+	 * therapists, foot orthotists) and the protected titles, whose salaried
+	 * activities (hospitals, care homes, health centers) patients do not book. A
+	 * person with no self-employed activity is not imported at all.
 	 */
 	liberalOnly?: boolean;
+	/**
+	 * A title protected by law, not a health profession of the public health code
+	 * (osteopaths, psychotherapists, chiropractors, psychologists): their pages say so, never
+	 * call them health professionals, and describe them with no medical schema.org type.
+	 */
+	protectedTitle?: boolean;
+	/**
+	 * No Ameli specialty code matches the profession, so the directory has no agreement facts
+	 * for it: its pages print no agreement, Carte Vitale or reimbursement facts, only what the
+	 * practitioner states about their fees.
+	 */
+	notContracted?: boolean;
 };
 
 export type SpecialtyEntry = {

@@ -183,21 +183,27 @@ durations, peak RSS).
 
 `ETL_PROFESSIONS` (or `--professions`) lists the TRE_G15 profession codes to
 import; unset or empty, the default applies. The default, `FR_DEFAULT_PROFESSIONS`
-in `@apercura/core/taxonomy`, is `10,40,50,60,70,80,91,92`: physicians, dental
-surgeons, midwives, nurses, and since #290 physiotherapists
+in `@apercura/core/taxonomy`, is `10,40,50,60,70,71,72,73,80,82,91,92,93,94,95,96`:
+physicians, dental surgeons, midwives, nurses; since #290 physiotherapists
 (masseurs-kinésithérapeutes), chiropodists (pédicures-podologues), speech
-therapists (orthophonistes) and orthoptists. Every other registered profession
-is mapped (slug and labels) but opt-in; `99` is never imported.
+therapists (orthophonistes) and orthoptists; and since the paramedical import
+psychologists (`93`), osteopaths (`71`), psychotherapists (`72`), chiropractors
+(`73`), occupational therapists (`94`, ergothérapeutes), dietitians (`95`),
+psychomotor therapists (`96`) and foot orthotists (`82`, podo-orthésistes).
+Every other registered profession is mapped (slug and labels) but opt-in; `99`
+is never imported.
 
-`ETL_PROFESSIONS=10,40,50,60`, the default before #290 that the environment
-templates wrote out and deployments copied, reads as the default too
-(`parseProfessionEnv`): such a deployment imports the four added professions
-without anyone editing its variables. To import exactly those four, pass the
-flag, which is taken as written: `ETL_SCHEDULE_ARGS="--professions 10,40,50,60"`.
+`ETL_PROFESSIONS=10,40,50,60` (the default before #290 that the environment
+templates wrote out and deployments copied) and
+`ETL_PROFESSIONS=10,40,50,60,70,80,91,92` (the default from #290 until the
+paramedical import) read as the default too (`parseProfessionEnv`): such a
+deployment imports the added professions without anyone editing its variables.
+To import exactly an older list, pass the flag, which is taken as written:
+`ETL_SCHEDULE_ARGS="--professions 10,40,50,60,70,80,91,92"`.
 
-- **Nurses (`60`), physiotherapists (`70`), chiropodists (`80`), speech
-  therapists (`91`) and orthoptists (`92`) are imported for their
-  self-employed practice only**: a `Personne_activite` line of theirs is kept
+- **Every profession but physicians, dental surgeons and midwives is imported
+  for its self-employed practice only** (nurses `60`, the #290 professions
+  `70`, `80`, `91`, `92`, and all eight professions of the paramedical import): a `Personne_activite` line of theirs is kept
   only when its practice mode is `L` (libéral). Hospital, rehabilitation
   centre, care home or health center employees are left out (patients do not
   book them), so one without any self-employed activity is not imported at
@@ -224,15 +230,66 @@ the same fields as nurses, and claimable the same ways (Pro Santé Connect and
 the e-CPS cover them, and the registry's email and phone are theirs). Measured
 in the extract of 29/11/2026, self-employed with a structure: 89,195
 physiotherapists (Ameli lists 89,063), 14,253 chiropodists, 24,641 speech
-therapists and 4,003 orthoptists. The professions left out, and why:
+therapists and 4,003 orthoptists.
+
+**The paramedical import (owner decision of 2026-12-19).** Psychologists,
+osteopaths, psychotherapists, chiropractors, occupational therapists,
+dietitians, psychomotor therapists and foot orthotists are imported for their
+self-employed activity only, like physiotherapists: their self-employed
+practitioners are the directory's intended paying users, and patients book
+them directly. Self-employed with a structure in the extract of 29/11/2026:
+
+| Code | Profession                | Self-employed with a structure | How it is presented                                                                         |
+| ---- | ------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------- |
+| `93` | Psychologists             | 40,118                         | Protected title (law 85-772), with the notice below; no fees facts.                         |
+| `71` | Osteopaths                | 34,116                         | Protected title (law 2002-303, art. 75), with the notice below; no fees facts.              |
+| `72` | Psychotherapists          | 11,404                         | Protected title (law 2004-806, art. 52), with the notice below; no fees facts.              |
+| `73` | Chiropractors             | 1,747                          | Protected title (law 2002-303, art. 75), with the notice below; no fees facts.              |
+| `94` | Occupational therapists   | 4,368                          | Labelled as their profession; no fees facts.                                                |
+| `95` | Dietitians                | 8,485                          | Labelled as their profession; no fees facts.                                                |
+| `96` | Psychomotor therapists    | 7,577                          | Labelled as their profession; no fees facts.                                                |
+| `82` | Foot orthotists           | not measured separately        | Labelled as their profession; no fees facts. Part of the 1,340 of codes `81` to `85` below. |
+
+- **Protected titles (`protectedTitle` on the entry: `71`, `72`, `73`, `93`).**
+  These titles are protected by law but are not health professions of the
+  public health code. Their practitioner pages and listing pages carry a short
+  factual notice (`Practitioner.protectedTitle`): a protected title, not a
+  health profession, sessions not reimbursed by the Assurance Maladie (for
+  psychologists: except within Mon soutien psy, without saying the practitioner
+  takes part in it). Generic copy no longer calls every listed practitioner a
+  health professional. Their place of practice is a schema.org `LocalBusiness`,
+  never a medical type; the person stays a `Person`.
+- **No agreement facts (`notContracted` on the entry: all eight).** No Ameli
+  list matches them, so their pages print no sector, OPTAM or Carte Vitale facts
+  and no Ameli notice: only the fees and payment methods the claimed
+  practitioner writes. The listing pages drop the fees facts the same way.
+- **Declared specialties.** A claimed psychologist or osteopath can pick
+  specialties from a closed, translated list (`DECLARED_SPECIALTIES` in
+  `@apercura/core/profile`), stored in `practitioner_profiles.expertises`:
+  psychologists neuropsychology, clinical, child and adolescent, CBT,
+  perinatal, work and organisational; osteopaths paediatric, sports, perinatal.
+  No free text is accepted.
+- **One profession per person.** A person registered under two professions is
+  listed under one (`mergePractitioners`): a health profession always comes
+  before a protected title (a physiotherapist who is also an osteopath stays a
+  physiotherapist), then the lowest code. Such a person's page gains the
+  activities of the other profession.
+
+**First run with the new list.** The volume guards compare a run only with the
+last success of the same profession list, so the first run recalibrates them:
+it is not blocked by the volume it adds, and the next runs compare with it. The
+circuit breakers count existing pages only. They are not measured yet for this
+change: existing pages whose person also holds an added profession gain its
+self-employed activities, which could trip the 10% breaker. A dry run on real
+files measures it before the first scheduled run; a release task approving the
+measured share is added only from that measurement.
+
+The professions left out, and why:
 
 | Code                                    | Profession                                            | Self-employed with a structure | Why not imported                                                                                                                                                                                                                       |
 | --------------------------------------- | ----------------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `21`                                    | Pharmacists                                           | 27,134                         | A pharmacy is a place, not a practitioner's practice: the pharmacies have pages of their own since #323 ([FINESS establishments](#finess-establishments-323)), as in the other markets.                                                |
-| `93`                                    | Psychologists                                         | 40,118                         | Not a health profession of the public health code (a title protected by law 85-772); not contracted with the Assurance Maladie outside Mon soutien psy, so no Ameli list to match; 39,549 of its register lines have no practice mode. |
-| `71`, `72`, `73`                        | Osteopaths, psychotherapists, chiropractors           | 34,116, 11,404, 1,747          | Protected titles, not health professions: listing them would present them as such; 5% of their self-employed lines have a phone.                                                                                                       |
-| `94`, `95`, `96`                        | Occupational therapists, dieticians, psychomotricians | 4,368, 8,485, 7,577            | Mostly salaried, not contracted with the Assurance Maladie (no Ameli list to match), so no fees facts; candidates for a later step.                                                                                                    |
-| `26`, `28`, `81`–`85`                   | Hearing aid specialists, opticians, orthotists…       | 2,256, 9,703, 1,340            | Shops and fitters of medical devices, listed as businesses by Ameli; out of the directory's scope.                                                                                                                                     |
+| `26`, `28`, `81`, `83`–`85`             | Hearing aid specialists, opticians, orthotists…       | 2,256, 9,703, 1,340 (`81`–`85`, `82` included) | Shops and fitters of medical devices, listed as businesses by Ameli; out of the directory's scope.                                                                                                                                     |
 | `31`, `32`, `35`–`39`, `41`, `86`, `98` | Assistants, technicians, social workers               | under 400 each                 | Salaried support roles patients do not book.                                                                                                                                                                                           |
 
 `stats.taxonomy.outOfScopeLines` counts the skipped lines of mapped

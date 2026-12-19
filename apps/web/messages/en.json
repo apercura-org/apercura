@@ -113,7 +113,7 @@
 	},
 	"HomePage": {
 		"title": "Find a health practitioner in France",
-		"hook": "Every doctor, dentist and midwife, and every self-employed nurse, physiotherapist, podiatrist, speech therapist and orthoptist the register attaches to a place of care already has a page, as does every pharmacy, nursing home, laboratory, health centre, clinic and hospital of the register of establishments.",
+		"hook": "Every doctor, dentist and midwife, every self-employed nurse, physiotherapist, podiatrist, speech therapist, orthoptist, occupational therapist, dietitian, psychomotor therapist and foot orthotist, and every self-employed psychologist, osteopath, psychotherapist and chiropractor the register attaches to a place of practice already has a page, as does every pharmacy, nursing home, laboratory, health centre, clinic and hospital of the register of establishments.",
 		"figure": "{count, plural, one {# page, free for everyone.} other {# pages, free for everyone.}}",
 		"quickAccess": "Quick access",
 		"specimen": {
@@ -175,6 +175,14 @@
 			"chiropodists": "Self-employed podiatrists",
 			"speechTherapists": "Self-employed speech therapists",
 			"orthoptists": "Self-employed orthoptists",
+			"footOrthotists": "Self-employed foot orthotists",
+			"occupationalTherapists": "Self-employed occupational therapists",
+			"dietitians": "Self-employed dietitians",
+			"psychomotorTherapists": "Self-employed psychomotor therapists",
+			"psychologists": "Self-employed psychologists",
+			"osteopaths": "Self-employed osteopaths",
+			"psychotherapists": "Self-employed psychotherapists",
+			"chiropractors": "Self-employed chiropractors",
 			"total": "All pages",
 			"withAddress": "Of which with a public practice address",
 			"count": "{count, number}",
@@ -187,7 +195,7 @@
 			"body": "Your page already exists. Claiming it is free.",
 			"cta": "Find my page"
 		},
-		"tagline": "The open directory and free booking tool for the doctors, dentists and midwives, and the self-employed nurses, physiotherapists, podiatrists, speech therapists and orthoptists of France.",
+		"tagline": "The open directory and free booking tool for the doctors, dentists and midwives, the self-employed allied health professionals, and the self-employed psychologists, osteopaths, psychotherapists and chiropractors of France.",
 		"status": "Work in progress.",
 		"market": {
 			"listingsHeading": "By specialty",
@@ -226,7 +234,7 @@
 	},
 	"ProPage": {
 		"title": "Your page already exists.",
-		"lead": "Apercura publishes a factual page for every doctor, dentist and midwife, and every self-employed nurse, physiotherapist, podiatrist, speech therapist and orthoptist, the national register attaches to a place of care in France, built from public data. Find yours, claim it for free and complete it.",
+		"lead": "Apercura publishes a factual page for every doctor, dentist and midwife, every self-employed nurse, physiotherapist, podiatrist, speech therapist, orthoptist, occupational therapist, dietitian, psychomotor therapist and foot orthotist, and every self-employed psychologist, osteopath, psychotherapist and chiropractor the national register attaches to a place of practice in France, built from public data. Find yours, claim it for free and complete it.",
 		"search": {
 			"label": "Find your page",
 			"field": "Name or RPPS number",
@@ -385,7 +393,7 @@
 		"unknownPlaceSuggest": "Did you mean one of these places?",
 		"unknownPlaceBody": "Check the spelling, or type a postcode.",
 		"unlistedTitle": "“{who}” is not in the directory yet",
-		"unlistedBody": "In France, the directory lists doctors, dentists and midwives, self-employed nurses, physiotherapists, podiatrists, speech therapists and orthoptists, and pharmacies, nursing homes, laboratories, health centres, clinics and hospitals for now. Search for a name instead, or browse the directory.",
+		"unlistedBody": "In France, the directory lists doctors, dentists and midwives, self-employed nurses, physiotherapists, podiatrists, speech therapists, orthoptists, occupational therapists, dietitians, psychomotor therapists and foot orthotists, self-employed psychologists, osteopaths, psychotherapists and chiropractors, and pharmacies, nursing homes, laboratories, health centres, clinics and hospitals for now. Search for a name instead, or browse the directory.",
 		"regionalGapTitle": "{area}: not covered yet",
 		"regionalGapBody": "{listing}: the open lists this directory is built from cover only {areas} for now. Search a place there, or see every area covered.",
 		"regionalGapBodyMany": "{listing}: the open lists this directory is built from cover only some areas for now ({count} in all), not this one yet. See every area covered.",
@@ -526,7 +534,8 @@
 			"midwife": "Midwife",
 			"physio": "Physiotherapist"
 		},
-		"specimen": "Sample, not a real practitioner"
+		"specimen": "Sample, not a real practitioner",
+		"protectedTitle": "{kind, select, psychologist {Protected title. Not a health profession under the French public health code; sessions are not reimbursed by the Assurance Maladie, except within its Mon soutien psy scheme.} other {Protected title. Not a health profession under the French public health code; sessions are not reimbursed by the Assurance Maladie.}}"
 	},
 	"Map": {
 		"map": "Map",
@@ -743,8 +752,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation} {placeAt} · Apercura",
-		"metaDescription": "{name}, {occupation}: address, contact details and {fees, select, sector {agreement sector} other {fee agreement}}, from the national register.",
-		"metaDescriptionPlace": "{name}, {occupation} {placeAt}: address, contact details and {fees, select, sector {agreement sector} other {fee agreement}}, from the national register.",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {address, contact details and agreement sector} none {address and contact details} other {address, contact details and fee agreement}}, from the national register.",
+		"metaDescriptionPlace": "{name}, {occupation} {placeAt}: {fees, select, sector {address, contact details and agreement sector} none {address and contact details} other {address, contact details and fee agreement}}, from the national register.",
 		"unknownProfession": "Health professional",
 		"professionHeading": "Profession and qualifications",
 		"otherQualifications": "Other qualifications",
@@ -798,7 +807,9 @@
 			"regulatoryNoticeAgreement": "The fee agreement sets how fees are charged and reimbursed: check fees and reimbursement before your appointment on",
 			"ameliLink": "ameli.fr, the Assurance Maladie directory",
 			"source": "Annuaire santé, Assurance Maladie",
-			"sourceOwner": "The practitioner"
+			"sourceOwner": "The practitioner",
+			"headingOwn": "Fees",
+			"fromOwnerFees": "The practitioner states these fees."
 		},
 		"addressSource": "Address: the Assurance Maladie's health directory, where the register has none; the practitioner can correct it by claiming this page, or ask for the page to be removed",
 		"phoneSource": "Phone: the Assurance Maladie's health directory, where the register has no number",
@@ -817,8 +828,8 @@
 		},
 		"photoAlt": "Photo of {name}",
 		"metaTitleName": "{name} · Apercura",
-		"metaDescriptionBookable": "{name}, {occupation}: online booking, address, contact details and {fees, select, sector {agreement sector} other {fee agreement}}.",
-		"metaDescriptionBookablePlace": "{name}, {occupation} {placeAt}: online booking, address, contact details and {fees, select, sector {agreement sector} other {fee agreement}}.",
+		"metaDescriptionBookable": "{name}, {occupation}: online booking, {fees, select, sector {address, contact details and agreement sector} none {address and contact details} other {address, contact details and fee agreement}}.",
+		"metaDescriptionBookablePlace": "{name}, {occupation} {placeAt}: online booking, {fees, select, sector {address, contact details and agreement sector} none {address and contact details} other {address, contact details and fee agreement}}.",
 		"germanFacts": {
 			"fields": "Field",
 			"departments": "Departments",
@@ -965,7 +976,9 @@
 			"ttskPharmacyNote": "The pharmacy’s number in the Trnava region’s register of human pharmacy (eVÚC), as of December 2024.",
 			"ttskFacilityNote": "The facility’s number in the Trnava region’s register of health facilities (eVÚC), as of August 2023."
 		},
-		"structures": "Shown by:"
+		"structures": "Shown by:",
+		"declaredSpecialties": "Declared specialties",
+		"declaredSpecialtiesNote": "Declared by the practitioner from a fixed list; not a qualification a register checks."
 	},
 	"Institutional": {
 		"toBeCompleted": "To be completed",
@@ -1029,12 +1042,12 @@
 		"metaTitle": "About · Apercura",
 		"metaDescription": "A free, factual page for every doctor, dentist, midwife and self-employed allied health professional at a place of care in France, from public open data.",
 		"title": "About Apercura",
-		"lead": "An open directory of the doctors, dentists and midwives, the self-employed nurses, physiotherapists, podiatrists, speech therapists and orthoptists, and the pharmacies, nursing homes, laboratories, health centres and hospitals of France, and a free booking tool for those who want one.",
+		"lead": "An open directory of the doctors, dentists and midwives, the self-employed allied health professionals, the self-employed psychologists, osteopaths, psychotherapists and chiropractors, and the pharmacies, nursing homes, laboratories, health centres and hospitals of France, and a free booking tool for those who want one.",
 		"sections": {
 			"what": {
 				"heading": "What Apercura does",
 				"body": [
-					"Apercura publishes a page for every doctor, dentist and midwife, and every self-employed nurse, physiotherapist, podiatrist, speech therapist and orthoptist, the national register of health professionals attaches to a practice, a health centre or a hospital, built from that register and other public open data. Every establishment patients visit or call (a pharmacy, a nursing home, a laboratory, a health centre, a mental health centre, a clinic, a hospital…) has a page too, from the national register of establishments FINESS+. The data page says who has none.",
+					"Apercura publishes a page for every doctor, dentist and midwife, every self-employed nurse, physiotherapist, podiatrist, speech therapist, orthoptist, occupational therapist, dietitian, psychomotor therapist and foot orthotist, and every self-employed psychologist, osteopath, psychotherapist and chiropractor (protected titles, not health professions, as their pages say) the national register attaches to a practice, a health centre or a hospital, built from that register and other public open data. Every establishment patients visit or call (a pharmacy, a nursing home, a laboratory, a health centre, a mental health centre, a clinic, a hospital…) has a page too, from the national register of establishments FINESS+. The data page says who has none.",
 					"Patients find any practitioner, not only those who pay a platform. Practitioners can claim their page for free, check it and complete it. Free online booking, without a patient account, will open later."
 				]
 			},
@@ -1985,7 +1998,7 @@
 		"count": "{count, plural, one {# practitioner} other {# practitioners}}",
 		"metaTitle": "{count, plural, one {{listing} {placeAt}: # practitioner · Apercura} other {{listing} {placeAt}: # practitioners · Apercura}}",
 		"metaTitlePage": "{listing} {placeAt}, page {page} · Apercura",
-		"metaDescription": "{count, plural, one {# practitioner listed as {occupation} {placeAt} in the national register: addresses, contact details, {fees, select, sector {agreement sectors} other {fee agreements}}.} other {# practitioners listed as {occupation} {placeAt} in the national register: addresses, contact details, {fees, select, sector {agreement sectors} other {fee agreements}}.}}",
+		"metaDescription": "{count, plural, one {# practitioner listed as {occupation} {placeAt} in the national register: {fees, select, sector {addresses, contact details, agreement sectors} none {addresses and contact details} other {addresses, contact details, fee agreements}}.} other {# practitioners listed as {occupation} {placeAt} in the national register: {fees, select, sector {addresses, contact details, agreement sectors} none {addresses and contact details} other {addresses, contact details, fee agreements}}.}}",
 		"title": "{listing} {placeAt}",
 		"lead": "{count, plural, one {The national register lists # practitioner under this heading with a place of practice {placeAt}.} other {The national register lists # practitioners under this heading with a place of practice {placeAt}.}}",
 		"practitionersHeading": "{count, plural, one {The practitioner} other {The # practitioners}}",
@@ -2021,7 +2034,7 @@
 		"establishmentsIntro": "Hospitals, clinics and health centres where practitioners listed as {occupation} work.",
 		"allSpecialties": "Every specialty {placeAt}",
 		"hubMetaTitle": "{count, plural, one {{listing} in France: # practitioner · Apercura} other {{listing} in France: # practitioners · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# practitioner listed as {occupation} in the national register, by department: addresses, contact details, {fees, select, sector {agreement sectors} other {fee agreements}}.} other {# practitioners listed as {occupation} in the national register, by department: addresses, contact details, {fees, select, sector {agreement sectors} other {fee agreements}}.}}",
+		"hubMetaDescription": "{count, plural, one {# practitioner listed as {occupation} in the national register, by department: {fees, select, sector {addresses, contact details, agreement sectors} none {addresses and contact details} other {addresses, contact details, fee agreements}}.} other {# practitioners listed as {occupation} in the national register, by department: {fees, select, sector {addresses, contact details, agreement sectors} none {addresses and contact details} other {addresses, contact details, fee agreements}}.}}",
 		"hubTitle": "{listing} in France",
 		"hubLead": "{count, plural, one {The national register lists # practitioner under this heading with a place of practice in France.} other {The national register lists # practitioners under this heading with a place of practice in France.}}",
 		"departmentsHeading": "{listing} by department",
@@ -4111,6 +4124,16 @@
 		"fees": {
 			"range": "{min} to {max}",
 			"fromOwner": "The practitioner states the agreement sector and fees."
+		},
+		"expertise": {
+			"neuropsychology": "Neuropsychology",
+			"clinical": "Clinical psychology",
+			"childAdolescent": "Children and adolescents",
+			"cbt": "Cognitive behavioural therapy (CBT)",
+			"perinatal": "Perinatal",
+			"work": "Work and organisational psychology",
+			"paediatric": "Babies and children",
+			"sports": "Sports"
 		}
 	},
 	"Claim": {
@@ -4566,6 +4589,10 @@
 			"website": "This address is not a website (https://…).",
 			"postcode": "A French postcode has 5 digits.",
 			"invalid": "This value is not valid."
+		},
+		"specialties": {
+			"title": "Specialties",
+			"lead": "Tick what your practice focuses on. Your page shows them as declared by you."
 		}
 	},
 	"ScheduleEditor": {

@@ -1,10 +1,12 @@
 import type { SearchAliasTable } from "./types";
 
 /**
- * France: everyday words for the listings of physicians, dental surgeons, midwives and nurses,
- * for the kinds of establishments FINESS+ lists (pharmacies, EHPAD, laboratories…, #323), and
- * for the professions the registry publishes but the directory does not import yet
- * (`FR_PROFESSIONS` with `enabled: false`), which read as "not listed here yet". The official
+ * France: everyday words for the listings of the professions the directory imports (physicians,
+ * dental surgeons, midwives, nurses, the paramedical professions and the protected titles), for
+ * the kinds of establishments FINESS+ lists (pharmacies, EHPAD, laboratories…, #323), and for
+ * the professions the registry publishes but the directory does not import yet
+ * (`FR_PROFESSIONS` with `enabled: false`: pharmacists, opticians, hearing aid specialists…),
+ * which read as "not listed here yet". The official
  * labels (`taxonomy.listing.*` of the fr, en, de, es and it catalogs) already match and are not
  * repeated.
  */
@@ -158,7 +160,7 @@ export const FR_SEARCH_ALIASES = {
 			rhumatologue: ["rhumato", "rhumatologie"],
 			urgentiste: ["médecin urgentiste", "médecine d'urgence"],
 			urologue: ["uro", "urologie"],
-			// Imported since #290: physiotherapists, speech therapists, orthoptists, chiropodists. The others are not imported yet: "not listed here yet".
+			// Pharmacists, opticians, hearing aid specialists and ambulance staff are not imported: "not listed here yet". The others are.
 			pharmacien: ["pharmacienne"],
 			// The establishments of FINESS+ (#323), listed by kind.
 			pharmacie: ["pharmacie de garde", "officine", "pharmacie d'officine"],
@@ -249,6 +251,7 @@ export const FR_SEARCH_ALIASES = {
 			dieteticien: ["diététique", "nutritionniste"],
 			ergotherapeute: ["ergothérapie", "ergo"],
 			psychomotricien: ["psychomotricité", "psychomot"],
+			"podo-orthesiste": ["podo-orthésie", "podo orthésiste"],
 			ambulancier: ["ambulance"],
 		},
 	},
@@ -311,7 +314,7 @@ export const FR_SEARCH_ALIASES = {
 			"centre-d-addictologie": ["addiction centre", "addiction treatment", "drug treatment centre"],
 			"centre-de-sante-sexuelle": ["sexual health clinic", "family planning", "STI testing"],
 			"soins-non-programmes": ["walk-in clinic", "urgent care", "urgent care centre"],
-			// Imported since #290: physiotherapists, speech therapists, orthoptists, chiropodists. The others are not imported yet: "not listed here yet".
+			// Pharmacists, opticians and hearing aid specialists are not imported: "not listed here yet". The others are.
 			pharmacien: ["pharmacist"],
 			"masseur-kinesitherapeute": [
 				"physio",
@@ -354,7 +357,7 @@ export const FR_SEARCH_ALIASES = {
 			"sage-femme": ["Hebamme"],
 			infirmier: ["Krankenschwester", "Krankenpfleger", "Pflegekraft"],
 			orthodontiste: ["Kieferorthopäde", "Kieferorthopädin"],
-			// Imported since #290: physiotherapists, speech therapists, orthoptists, chiropodists. The others are not imported yet: "not listed here yet".
+			// Pharmacists are not imported: "not listed here yet". The others are.
 			pharmacien: ["Apotheker", "Apothekerin"],
 			"masseur-kinesitherapeute": ["Physiotherapeut", "Physiotherapeutin", "Physiotherapie"],
 			psychologue: ["Psychologe", "Psychologin"],
@@ -380,7 +383,7 @@ export const FR_SEARCH_ALIASES = {
 			orl: ["otorrino", "otorrinolaringólogo"],
 			"sage-femme": ["matrona", "comadrona"],
 			infirmier: ["enfermero", "enfermera"],
-			// Imported since #290: physiotherapists, speech therapists, orthoptists, chiropodists. The others are not imported yet: "not listed here yet".
+			// Pharmacists are not imported: "not listed here yet". The others are.
 			pharmacien: ["farmacéutico", "farmacéutica"],
 			"masseur-kinesitherapeute": ["fisioterapeuta", "fisioterapia"],
 			psychologue: ["psicólogo", "psicóloga"],
@@ -406,7 +409,7 @@ export const FR_SEARCH_ALIASES = {
 			orl: ["otorino", "otorinolaringoiatra"],
 			"sage-femme": ["ostetrica"],
 			infirmier: ["infermiere", "infermiera"],
-			// Imported since #290: physiotherapists, speech therapists, orthoptists, chiropodists. The others are not imported yet: "not listed here yet".
+			// Pharmacists are not imported: "not listed here yet". The others are.
 			pharmacien: ["farmacista"],
 			"masseur-kinesitherapeute": ["fisioterapista", "fisioterapia"],
 			psychologue: ["psicologo", "psicologa"],

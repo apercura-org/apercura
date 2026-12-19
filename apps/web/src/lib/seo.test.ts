@@ -45,6 +45,10 @@ describe("Open Graph images", () => {
 		expect(ogImageOf("60")).toBe("infirmier");
 		// A physiotherapist, chiropodist, speech therapist or orthoptist: the directory's (#290).
 		for (const code of ["70", "80", "91", "92"]) expect(ogImageOf(code), code).toBe("annuaire");
+		// The protected titles and the other paramedical professions: never a doctor's image.
+		for (const code of ["71", "72", "73", "82", "93", "94", "95", "96"]) {
+			expect(ogImageOf(code), code).toBe("annuaire");
+		}
 		// A UK practice, a Czech facility, a Spanish centre or an Italian place: the directory's image.
 		expect(ogImageOf("GB_GP")).toBe("annuaire");
 		expect(ogImageOf("ES_DENTAL")).toBe("annuaire");

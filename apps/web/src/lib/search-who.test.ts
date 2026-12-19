@@ -14,9 +14,8 @@ describe("whoFilter", () => {
 	});
 
 	it("never falls back to names for care the market does not list (#209)", () => {
-		// "psychologue" is mapped but not imported in France: not a name search.
-		expect(resolveSearchTerm("psychologue", "FR")).toEqual({ kind: "unlisted" });
-		expect(whoFilter("psychologue", resolveSearchTerm("psychologue", "FR"))).toBeNull();
+		// "opticien" is mapped but not imported in France: not a name search.
+		expect(resolveSearchTerm("opticien", "FR")).toEqual({ kind: "unlisted" });
 		expect(whoFilter("opticien", resolveSearchTerm("opticien", "FR"))).toBeNull();
 		// France lists its pharmacies since #323: a listing, not a name.
 		expect(whoFilter("pharmacie", resolveSearchTerm("pharmacie", "FR"))).toEqual({
@@ -35,7 +34,7 @@ describe("suggestsNames", () => {
 		expect(suggestsNames("F", null)).toBe(false);
 		expect(suggestsNames("Fi", resolveSearchTerm("Fi", "FR"))).toBe(true);
 		expect(suggestsNames("kine", resolveSearchTerm("kine", "FR"))).toBe(false);
-		expect(suggestsNames("psychologue", resolveSearchTerm("psychologue", "FR"))).toBe(false);
+		expect(suggestsNames("opticien", resolveSearchTerm("opticien", "FR"))).toBe(false);
 		expect(suggestsNames("dentiste", resolveSearchTerm("dentiste", "FR"))).toBe(false);
 	});
 });

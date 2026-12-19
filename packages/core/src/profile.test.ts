@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
 	bookingReadiness,
+	DECLARED_SPECIALTY_CODES,
+	declaredSpecialties,
+	declaredSpecialtiesOf,
 	feesStated,
 	hasMarkup,
 	normalizePlainText,
@@ -89,5 +92,33 @@ describe("booking readiness (R.4127-53 II)", () => {
 				now,
 			}),
 		).toEqual({ ready: true, blockers: [] });
+	});
+});
+
+describe("declared specialties", () => {
+	it("offers a closed list to psychologists and osteopaths only", () => {
+		expect(declaredSpecialtiesOf("93")).toEqual([
+			"neuropsychology",
+			"clinical",
+			"childAdolescent",
+			"cbt",
+			"perinatal",
+			"work",
+		]);
+		expect(declaredSpecialtiesOf("71")).toEqual(["paediatric", "sports", "perinatal"]);
+		for (const code of ["10", "60", "70", "72", "73", "94", "99"]) {
+			expect(declaredSpecialtiesOf(code), code).toEqual([]);
+		}
+		expect(new Set(DECLARED_SPECIALTY_CODES).size).toBe(DECLARED_SPECIALTY_CODES.length);
+	});
+
+	it("keeps only the profession's own codes, in the list's order, once each", () => {
+		expect(declaredSpecialties("93", ["work", "cbt", "cbt", "sports", "free text"])).toEqual([
+			"cbt",
+			"work",
+		]);
+		expect(declaredSpecialties("71", ["perinatal", "neuropsychology"])).toEqual(["perinatal"]);
+		expect(declaredSpecialties("10", ["cbt"])).toEqual([]);
+		expect(declaredSpecialties("93", null)).toEqual([]);
 	});
 });

@@ -1,10 +1,16 @@
-import { type BeIdScheme, beDisplayId, isHrDerivedScheme } from "@apercura/core";
+import {
+	type BeIdScheme,
+	beDisplayId,
+	declaredSpecialties,
+	isHrDerivedScheme,
+} from "@apercura/core";
 import { deOsmObject, IE_HSE_ATLAS_DATE } from "@apercura/core/country";
 import {
 	CZ_SPECIALIST,
 	ES_MEDICAL_PRACTICE,
 	ES_OTHER_PRACTICE,
 	isHrFacilityProfession,
+	isProtectedTitle,
 	PL_SPECIALIST,
 } from "@apercura/core/taxonomy";
 import { Fact, FactList } from "@apercura/ui";
@@ -52,6 +58,15 @@ export async function ProfessionSection({
 	const tP = await getTranslations({ locale, namespace: "Practitioner" });
 	const tSite = await getTranslations({ locale, namespace: "Site" });
 	const { payload } = page;
+	const tProfile = await getTranslations({ locale, namespace: "Profile" });
+	// France's protected titles (osteopaths, psychologists…): the profession says it is not a
+	// health profession of the public health code, and what the Assurance Maladie does not pay.
+	const protectedTitle = payload.country === "FR" && isProtectedTitle(payload.professionCode);
+	// The specialties a claimed practitioner declared, from the closed list of their profession.
+	const declared =
+		payload.country === "FR"
+			? declaredSpecialties(payload.professionCode, payload.profile?.expertises)
+			: [];
 	const austrian = payload.country === "AT";
 	// Czechia lists facilities: no person, but a specialist's practice has its field and every
 	// facility the fields of care the register gives it ("obory péče").
@@ -327,7 +342,20 @@ export async function ProfessionSection({
 			<FactList missing={(fields) => tP("notProvidedList", { fields })}>
 				<Fact
 					label={croatianInstitution ? t("croatianFacts.kind") : tP("fields.profession")}
-					value={professionLabel}
+					value={
+						protectedTitle ? (
+							<>
+								{professionLabel}
+								<span data-protected-title className="mt-1 block text-meta text-ink-muted">
+									{tP("protectedTitle", {
+										kind: payload.professionCode === "93" ? "psychologist" : "other",
+									})}
+								</span>
+							</>
+						) : (
+							professionLabel
+						)
+					}
 				/>
 				{payload.idScheme === "MT-OSM" ? (
 					<Fact
@@ -924,6 +952,19 @@ export async function ProfessionSection({
 								) : null
 							}
 						/>
+						{declared.length > 0 ? (
+							<Fact
+								label={t("declaredSpecialties")}
+								value={
+									<>
+										{declared.map((code) => tProfile(`expertise.${code}`)).join(", ")}
+										<span className="mt-1 block text-meta text-ink-muted">
+											{t("declaredSpecialtiesNote")}
+										</span>
+									</>
+								}
+							/>
+						) : null}
 					</>
 				)}
 				{hoursWithPlaces ? null : <Fact label={tP("fields.hours")} />}

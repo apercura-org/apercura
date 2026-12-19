@@ -26,6 +26,7 @@ import {
 	FR_AMELI_SOURCE,
 	FR_AMELI_SPECIALTY_SLUGS,
 	FR_PROFESSIONS,
+	FR_PROTECTED_TITLE_PROFESSIONS,
 	FR_SPECIALTIES,
 	fiListingSlugFor,
 	GB_PROFESSIONS,
@@ -485,6 +486,12 @@ export async function mergeSites(tx: TransactionSql) {
 	return { ids: rows.map((row) => row.id), ...split(rows) };
 }
 
+/**
+ * Writes the practitioners of the run. A person registered under several professions is listed
+ * under one: a health profession before a protected title (a speech therapist who is also a
+ * psychotherapist stays a speech therapist, and an existing page never moves to a protected
+ * title's listing when that title is imported), then the lowest profession code.
+ */
 export async function mergePractitioners(tx: TransactionSql) {
 	await tx`
 		CREATE TEMP TABLE run_people ON COMMIT DROP AS
@@ -494,7 +501,8 @@ export async function mergePractitioners(tx: TransactionSql) {
 				a.first_name_source, a.last_name_source, a.profession_code, a.category_code, a.slug
 			FROM directory.stg_ans_activities a
 			JOIN run_scope USING (rpps)
-			ORDER BY a.rpps, a.profession_code, a.line_no
+			ORDER BY a.rpps, a.profession_code = ANY (${[...FR_PROTECTED_TITLE_PROFESSIONS]}::text[]),
+				a.profession_code, a.line_no
 		),
 		activity_specialty AS (
 			SELECT DISTINCT ON (a.rpps) a.rpps, a.skill_code

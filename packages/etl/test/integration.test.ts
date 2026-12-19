@@ -237,8 +237,8 @@ describe.skipIf(!url)("etl:fr on synthetic fixtures", () => {
 		// Two nurses and one physiotherapist (#290).
 		expect((outcome.stats.readModels as { pages: { inserted: number } }).pages.inserted).toBe(3);
 		expect(outcome.stats.taxonomy).toMatchObject({
-			// A psychologist is mapped but not imported.
-			outOfScopeLines: { "93": 1 },
+			// A pharmacist is mapped but not imported (pharmacies have pages of their own).
+			outOfScopeLines: { "21": 1 },
 			// A salaried nurse's two lines and a salaried physiotherapist's.
 			notLiberalLines: { "60": 2, "70": 1 },
 		});
