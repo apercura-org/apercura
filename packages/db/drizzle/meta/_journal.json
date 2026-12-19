@@ -631,6 +631,13 @@
       "when": 1798062690000,
       "tag": "0089_practitioner_announcements",
       "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1797685209219,
+      "tag": "0090_hours_by_date",
+      "breakpoints": true
     }
   ]
 }

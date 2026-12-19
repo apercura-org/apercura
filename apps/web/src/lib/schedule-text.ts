@@ -21,19 +21,20 @@ export function weekdayLabel(weekday: IsoWeekday, locale: string): string {
 	return name.charAt(0).toLocaleUpperCase(tag) + name.slice(1);
 }
 
-/** "09:00–12:30"; a range that ends with the day reads "18:00–00:00". */
-export function rangeText({ start, end }: OpeningRange, locale: string): string {
-	const format = new Intl.DateTimeFormat(localeTag(locale), {
+/** "09:00"; `24:00`, which ends a day, reads "00:00". */
+export function timeText(value: string, locale: string): string {
+	const [hours, minutes] = value.split(":").map(Number);
+	return new Intl.DateTimeFormat(localeTag(locale), {
 		timeZone: "UTC",
 		hour: "2-digit",
 		minute: "2-digit",
 		hourCycle: "h23",
-	});
-	const time = (value: string) => {
-		const [hours, minutes] = value.split(":").map(Number);
-		return format.format(MONDAY + ((hours ?? 0) * 60 + (minutes ?? 0)) * 60_000);
-	};
-	return `${time(start)}–${time(end)}`;
+	}).format(MONDAY + ((hours ?? 0) * 60 + (minutes ?? 0)) * 60_000);
+}
+
+/** "09:00–12:30"; a range that ends with the day reads "18:00–00:00". */
+export function rangeText({ start, end }: OpeningRange, locale: string): string {
+	return `${timeText(start, locale)}–${timeText(end, locale)}`;
 }
 
 export const isWholeDay = (ranges: readonly OpeningRange[]): boolean =>
@@ -50,6 +51,24 @@ export function civilDateText(date: string, locale: string, withYear = true): st
 		day: "numeric",
 		month: "long",
 		...(withYear ? { year: "numeric" } : {}),
+	}).formatToParts(Date.parse(`${date}T12:00:00Z`));
+	const french = new Intl.Locale(tag).language === "fr";
+	return parts
+		.map(({ type, value }) => (french && type === "day" && value === "1" ? "1er" : value))
+		.join("");
+}
+
+/**
+ * A civil day with its weekday, as a list of days names it: "lun. 21 déc." (`short`), or in full
+ * for a screen reader, "lundi 21 décembre" (`long`). French writes the first of a month "1er".
+ */
+export function dayText(date: string, locale: string, style: "short" | "long"): string {
+	const tag = localeTag(locale);
+	const parts = new Intl.DateTimeFormat(tag, {
+		timeZone: "UTC",
+		weekday: style,
+		day: "numeric",
+		month: style,
 	}).formatToParts(Date.parse(`${date}T12:00:00Z`));
 	const french = new Intl.Locale(tag).language === "fr";
 	return parts

@@ -152,8 +152,16 @@ export async function practiceSiteArchive(
 		getTranslations({ locale: PRACTICE_SITE_LOCALE, namespace: "PracticeSite.readme" }),
 	]);
 	const document = {
-		// Without its file, the photo would be a broken image.
-		view: image ? view : { ...view, photoKey: null },
+		// Without its file, the photo would be a broken image; the days ahead by date would be
+		// wrong from tomorrow in files nobody refreshes.
+		view: {
+			...view,
+			photoKey: image ? view.photoKey : null,
+			content: {
+				...view.content,
+				hours: view.content.hours?.map((place) => ({ ...place, upcoming: null })) ?? null,
+			},
+		},
 		links: {
 			home: "index.html",
 			legal: "mentions-legales.html",

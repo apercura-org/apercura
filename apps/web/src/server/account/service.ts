@@ -141,8 +141,15 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 					profile: practitionerProfiles,
 					openingHours: sql<unknown[]>`(
 						SELECT coalesce(jsonb_agg(jsonb_build_object('siteId', h.site_id, 'hours', h.hours,
-							'byAppointmentOnly', h.by_appointment_only, 'note', h.note,
-							'updatedAt', h.updated_at) ORDER BY h.site_id), '[]'::jsonb)
+							'byAppointmentOnly', h.by_appointment_only,
+							'closesOnHolidays', h.closes_on_holidays, 'note', h.note,
+							'updatedAt', h.updated_at,
+							'exceptions', (SELECT coalesce(jsonb_agg(jsonb_build_object('day', e.day,
+									'ranges', e.ranges, 'note', e.note, 'createdAt', e.created_at,
+									'updatedAt', e.updated_at) ORDER BY e.day), '[]'::jsonb)
+								FROM directory.practitioner_hours_exceptions e
+								WHERE e.practitioner_id = h.practitioner_id AND e.site_id = h.site_id))
+							ORDER BY h.site_id), '[]'::jsonb)
 						FROM directory.practitioner_opening_hours h
 						WHERE h.practitioner_id = ${practitioners.id})`,
 					newPatients: sql<unknown[]>`(

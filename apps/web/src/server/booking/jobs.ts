@@ -20,7 +20,7 @@ import { runOpenData } from "../open-data/job";
 import { runOpeningsJob } from "../openings/lifecycle";
 import { purgeApiRequests } from "../pro-api/requests";
 import { purgeAuditLogs, purgeClosedRequests, purgePageViews } from "../retention";
-import { refreshAbsences } from "../schedule/job";
+import { refreshAbsences, refreshDatedHours } from "../schedule/job";
 import { refreshNewPatients } from "../schedule/new-patients-job";
 import { runSms } from "../sms/job";
 import type { SmsProvider } from "../sms/provider";
@@ -449,15 +449,19 @@ export function landingCountsJob(
 }
 
 /**
- * The pages of practitioners whose absence is announced, starts or ends today are expired in the
- * app (`sendRevalidation`); absences long over are deleted.
+ * The pages of practitioners whose absence is announced, starts or ends today, and those that
+ * print hours by date at a place where a new day began, are expired in the app
+ * (`sendRevalidation`); absences and dated exceptions long over are deleted.
  */
 export function absencesJob(
 	db: Database,
 	nowMs: number,
 	revalidate: (tags: readonly string[]) => Promise<number> = sendRevalidation,
 ) {
-	return withAdvisoryLock(db, "jobs:absences", () => refreshAbsences(db, nowMs, revalidate));
+	return withAdvisoryLock(db, "jobs:absences", async () => ({
+		...(await refreshAbsences(db, nowMs, revalidate)),
+		hours: await refreshDatedHours(db, nowMs, revalidate),
+	}));
 }
 
 /**

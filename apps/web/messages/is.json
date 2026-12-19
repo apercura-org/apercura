@@ -1532,7 +1532,29 @@
 			"save": "Vista tímana",
 			"order": "Hver lokunartími verður að vera á eftir opnunartíma.",
 			"overlap": "Þessir tímar skarast.",
-			"missing": "Skrifið bæði opnunartíma og lokunartíma."
+			"missing": "Skrifið bæði opnunartíma og lokunartíma.",
+			"kind": "tegund",
+			"closesOnHolidays": "Lokað á almennum frídögum",
+			"closesOnHolidaysHint": "Síðan þín sýnir almenna frídaga sem lokaða. Taktu hakið af ef þú ert með opið eins og venjulega."
+		},
+		"exceptions": {
+			"heading": "Sérstakur opnunartími",
+			"lead": "Dagur með öðrum tímum en venjulega, eða lokað: lokun í undantekningartilviki, frídagur þegar þú ert með opið. Síðan þín sýnir þá næstu 14 daga í stað tíma vikunnar.",
+			"empty": "Enginn sérstakur opnunartími fyrirhugaður.",
+			"add": "Bæta við sérstökum opnunartíma",
+			"editTitle": "Breyta sérstökum opnunartíma",
+			"edit": "Breyta",
+			"delete": "Eyða",
+			"place": "Staður",
+			"day": "Dagur",
+			"closed": "Lokað allan daginn",
+			"save": "Vista sérstakan opnunartíma",
+			"saved": "Sérstakur opnunartími vistaður.",
+			"deleted": "Sérstökum opnunartíma eytt.",
+			"past": "Þessi dagur er liðinn.",
+			"tooFar": "Veldu dag innan næsta árs.",
+			"overlap": "Þessi staður er þegar með sérstakan opnunartíma þann dag.",
+			"tooMany": "Sérstakir opnunartímar eru of margir. Eyddu einum fyrst."
 		},
 		"newPatients": {
 			"heading": "Nýir sjúklingar",
@@ -1588,6 +1610,24 @@
 			"waitingList": "Biðlisti fyrir nýja sjúklinga",
 			"closed": "Tekur ekki við nýjum sjúklingum",
 			"statedOn": "Tilgreint {date}"
+		},
+		"nextDays": "Næstu dagar",
+		"moreDays": "Vikan á eftir",
+		"rangeSpoken": "frá {start} til {end}",
+		"day": {
+			"absent": "Fjarvera",
+			"holiday": "Frídagur, lokað",
+			"holidayOpen": "Frídagur",
+			"exceptionClosed": "Lokað í undantekningartilviki",
+			"exceptionOpen": "Sérstakur opnunartími",
+			"locum": "Afleysing: <who>{name}</who>",
+			"locumName": "Afleysing: {name}"
+		},
+		"kind": {
+			"appointment": "Eftir tímapöntun á stofu",
+			"walk_in": "Án tímapöntunar",
+			"home_visit": "Heimavitjanir",
+			"video": "Myndfundur"
 		}
 	},
 	"Gdpr": {

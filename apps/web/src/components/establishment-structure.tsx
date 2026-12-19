@@ -2,6 +2,7 @@ import { hasOpeningHours } from "@apercura/core/schedule";
 import { getTranslations } from "next-intl/server";
 import { CALENDAR_PARAM, PANEL_PARAM } from "~/components/booking/preselection";
 import { PracticalSection, PresentationSection } from "~/components/owner-sections";
+import { NextDays } from "~/components/practitioner/next-days";
 import { OpeningHours } from "~/components/practitioner/opening-hours";
 import { TextLink } from "~/components/text-link";
 import { getPathname, Link } from "~/i18n/navigation";
@@ -36,6 +37,7 @@ export async function StructureSection({
 	const t = await getTranslations({ locale, namespace: "Establishment.structure" });
 	const tSite = await getTranslations({ locale, namespace: "Site" });
 	const tP = await getTranslations({ locale, namespace: "Practitioner" });
+	const tSchedule = await getTranslations({ locale, namespace: "Schedule" });
 	return (
 		<div className={rhythm.blocks}>
 			<PresentationSection bio={bio} headingId="structure-presentation" />
@@ -47,6 +49,12 @@ export async function StructureSection({
 					<div className="max-w-md text-body text-ink">
 						<OpeningHours hours={hours} locale={locale} />
 					</div>
+					{hasOpeningHours(hours.week) ? (
+						<div className="flex max-w-md flex-col gap-2 text-body text-ink">
+							<h3 className="type-subtitle text-ink">{tSchedule("nextDays")}</h3>
+							<NextDays hours={hours} closes locale={locale} />
+						</div>
+					) : null}
 				</section>
 			) : null}
 			<PracticalSection

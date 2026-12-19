@@ -1652,7 +1652,29 @@
 			"save": "Salvesta ajad",
 			"order": "Sulgemisaeg peab olema pärast avamisaega.",
 			"overlap": "Need ajad kattuvad.",
-			"missing": "Sisestage nii avamis- kui ka sulgemisaeg."
+			"missing": "Sisestage nii avamis- kui ka sulgemisaeg.",
+			"kind": "liik",
+			"closesOnHolidays": "Riigipühadel suletud",
+			"closesOnHolidaysHint": "Teie leht näitab riigipühi suletuna. Eemaldage märge, kui olete avatud nagu tavaliselt."
+		},
+		"exceptions": {
+			"heading": "Erandlikud ajad",
+			"lead": "Päev, mil ajad on tavapärasest erinevad või on suletud: erandlik sulgemine, riigipüha, mil olete avatud. Teie leht näitab neid järgmise 14 päeva jooksul nädala aegade asemel.",
+			"empty": "Erandlikke aegu pole plaanitud.",
+			"add": "Lisa erandlik aeg",
+			"editTitle": "Muuda erandlikku aega",
+			"edit": "Muuda",
+			"delete": "Kustuta",
+			"place": "Koht",
+			"day": "Päev",
+			"closed": "Terve päev suletud",
+			"save": "Salvesta erandlik aeg",
+			"saved": "Erandlik aeg salvestatud.",
+			"deleted": "Erandlik aeg kustutatud.",
+			"past": "See päev on juba möödas.",
+			"tooFar": "Valige päev järgmise aasta jooksul.",
+			"overlap": "Sellel kohal on sel päeval juba erandlik aeg.",
+			"tooMany": "Erandlikke aegu on liiga palju. Kustutage kõigepealt üks."
 		},
 		"newPatients": {
 			"heading": "Uued patsiendid",
@@ -1708,6 +1730,24 @@
 			"waitingList": "Uute patsientide ootejärjekord",
 			"closed": "Ei võta vastu uusi patsiente",
 			"statedOn": "Teatatud {date}"
+		},
+		"nextDays": "Lähipäevad",
+		"moreDays": "Järgmine nädal",
+		"rangeSpoken": "{start}–{end}",
+		"day": {
+			"absent": "Ära",
+			"holiday": "Riigipüha, suletud",
+			"holidayOpen": "Riigipüha",
+			"exceptionClosed": "Erandkorras suletud",
+			"exceptionOpen": "Erandlik aeg",
+			"locum": "Asendaja: <who>{name}</who>",
+			"locumName": "Asendaja: {name}"
+		},
+		"kind": {
+			"appointment": "Vastuvõtt kokkuleppel",
+			"walk_in": "Ilma registreerimiseta",
+			"home_visit": "Koduvisiidid",
+			"video": "Videokonsultatsioon"
 		}
 	},
 	"Admin": {

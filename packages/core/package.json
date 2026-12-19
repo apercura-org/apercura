@@ -27,6 +27,7 @@
 		"./profile": "./src/profile.ts",
 		"./retrocession": "./src/retrocession.ts",
 		"./revalidation": "./src/revalidation.ts",
+		"./holidays": "./src/holidays.ts",
 		"./schedule": "./src/schedule.ts",
 		"./sms": "./src/sms/index.ts",
 		"./sms/mobile": "./src/sms/mobile.ts",

@@ -20,6 +20,8 @@ export interface ShownReplacement {
 	endsOn: string;
 	/** Every day between the two is replaced. */
 	everyDay: boolean;
+	/** The replaced days themselves, in order. */
+	dates: string[];
 }
 
 /** The engagement `e` of an absence `x` may be named, by the locum whose profile is `f`. */
@@ -53,11 +55,12 @@ export const replacementOfAbsence = (sql: Sql) =>
 				'practitionerId', lp.id,
 				'slug', CASE WHEN lp.status = 'active' AND lp.withheld_at IS NULL THEN lp.slug END,
 				'startsOn', days.first, 'endsOn', days.last,
-				'everyDay', days.last - days.first + 1 = days.count)
+				'everyDay', days.last - days.first + 1 = days.count, 'dates', to_jsonb(days.dates))
 			FROM ${namedEngagement(sql)}
 			LEFT JOIN directory.practitioners lp ON lp.id = f.practitioner_id
 			CROSS JOIN LATERAL (
-				SELECT min(d.date) AS first, max(d.date) AS last, count(*) AS count
+				SELECT min(d.date) AS first, max(d.date) AS last, count(*) AS count,
+					array_agg(d.date::text ORDER BY d.date) AS dates
 				FROM locum.engagement_days d WHERE ${replacedDay(sql)}
 			) days
 			WHERE e.id = x.engagement_id AND days.count > 0

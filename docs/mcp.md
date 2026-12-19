@@ -84,8 +84,10 @@ The public facts of one page: practitioner, facility or establishment.
 | `market` and `slug` | string | Instead of `url`: the market and the page's slug (as in search results) |
 
 Returns the name, profession and specialty, places of practice with addresses and public phones,
-the opening hours and absences an owner states, whether each place takes new patients (with the day
-it was stated), languages, website, accessibility, fees where the market shows them, whether the
+the opening hours and absences an owner states (the usual week, each range with its kind, then the
+next 14 days by date, `nextDays`: each day's status `open`, `closed`, `absent`, `holiday` or
+`exception`, its ranges, the public holiday, the note of special hours and the locum named on the
+page), whether each place takes new patients (with the day it was stated), languages, website, accessibility, fees where the market shows them, whether the
 practitioner takes online bookings (with the next free time and the page's booking link), the
 sources and their dates, and when the page was last updated. For an establishment, its kind,
 address, phone and the practitioners listed on its page.

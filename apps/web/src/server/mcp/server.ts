@@ -59,7 +59,7 @@ export function createMcpServer(ctx: McpContext): McpServer {
 		{
 			title: "Read a directory page",
 			description:
-				"The public facts of one practitioner's, facility's or establishment's page on apercura.org: name, profession, places with addresses and public phones, the opening hours, the absences and whether new patients are taken, as an owner states them, languages, fees where the market shows them, online booking, sources and last update. Only what the page itself shows.",
+				"The public facts of one practitioner's, facility's or establishment's page on apercura.org: name, profession, places with addresses and public phones, the opening hours (the usual week, then the next 14 days by date with public holidays, special hours and locums), the absences and whether new patients are taken, as an owner states them, languages, fees where the market shows them, online booking, sources and last update. Only what the page itself shows.",
 			inputSchema: getPageInput,
 			annotations: { ...READ_ONLY, title: "Read a directory page" },
 		},

@@ -1,8 +1,9 @@
 import { hasOpeningHours, ISO_WEEKDAYS } from "@apercura/core/schedule";
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "~/i18n/routing";
-import { isWholeDay, rangeText, weekdayLabel } from "~/lib/schedule-text";
+import { weekdayLabel } from "~/lib/schedule-text";
 import type { PlaceHours } from "~/server/schedule/read";
+import { labelsKinds, Ranges } from "./next-days";
 
 /**
  * The hours the owner states for one place: the seven days, those without hours closed, then
@@ -11,6 +12,7 @@ import type { PlaceHours } from "~/server/schedule/read";
  */
 export async function OpeningHours({ hours, locale }: { hours: PlaceHours; locale: Locale }) {
 	const t = await getTranslations({ locale, namespace: "Schedule" });
+	const labelled = labelsKinds(hours);
 	return (
 		<>
 			{hasOpeningHours(hours.week) ? (
@@ -22,14 +24,8 @@ export async function OpeningHours({ hours, locale }: { hours: PlaceHours; local
 								<span>{weekdayLabel(weekday, locale)}</span>
 								{ranges.length === 0 ? (
 									<span className="text-ink-muted">{t("closed")}</span>
-								) : isWholeDay(ranges) ? (
-									<span>{t("allDay")}</span>
 								) : (
-									<span className="flex flex-col tabular">
-										{ranges.map((range) => (
-											<span key={range.start}>{rangeText(range, locale)}</span>
-										))}
-									</span>
+									<Ranges ranges={ranges} labelled={labelled} locale={locale} t={t} />
 								)}
 							</li>
 						);

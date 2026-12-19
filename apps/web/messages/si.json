@@ -1554,7 +1554,29 @@
 			"save": "Shrani ure",
 			"order": "Vsako zaprtje mora biti po odprtju.",
 			"overlap": "Te ure se prekrivajo.",
-			"missing": "Vpišite uro odprtja in uro zaprtja."
+			"missing": "Vpišite uro odprtja in uro zaprtja.",
+			"kind": "vrsta",
+			"closesOnHolidays": "Ob praznikih zaprto",
+			"closesOnHolidaysHint": "Vaša stran prikazuje praznike kot zaprte. Počistite oznako, če delate kot običajno."
+		},
+		"exceptions": {
+			"heading": "Posebne ure",
+			"lead": "Dan z drugačnimi urami kot običajno ali zaprto: izjemno zaprtje, praznik, ko delate. Vaša stran jih prikazuje naslednjih 14 dni namesto tedenskih ur.",
+			"empty": "Posebne ure niso načrtovane.",
+			"add": "Dodaj posebne ure",
+			"editTitle": "Uredi posebne ure",
+			"edit": "Uredi",
+			"delete": "Izbriši",
+			"place": "Lokacija",
+			"day": "Dan",
+			"closed": "Zaprto ves dan",
+			"save": "Shrani posebne ure",
+			"saved": "Posebne ure shranjene.",
+			"deleted": "Posebne ure izbrisane.",
+			"past": "Ta dan je že minil.",
+			"tooFar": "Izberite dan v naslednjem letu.",
+			"overlap": "Ta lokacija ima ta dan že posebne ure.",
+			"tooMany": "Posebnih ur je preveč. Najprej izbrišite ene."
 		},
 		"newPatients": {
 			"heading": "Novi pacienti",
@@ -1610,6 +1632,24 @@
 			"waitingList": "Čakalni seznam za nove paciente",
 			"closed": "Ne sprejema novih pacientov",
 			"statedOn": "Navedeno {date}"
+		},
+		"nextDays": "Naslednji dnevi",
+		"moreDays": "Naslednji teden",
+		"rangeSpoken": "od {start} do {end}",
+		"day": {
+			"absent": "Odsotnost",
+			"holiday": "Praznik, zaprto",
+			"holidayOpen": "Praznik",
+			"exceptionClosed": "Izjemoma zaprto",
+			"exceptionOpen": "Posebne ure",
+			"locum": "Nadomeščanje: <who>{name}</who>",
+			"locumName": "Nadomeščanje: {name}"
+		},
+		"kind": {
+			"appointment": "Po dogovoru v ambulanti",
+			"walk_in": "Brez dogovora",
+			"home_visit": "Hišni obiski",
+			"video": "Videoposvet"
 		}
 	},
 	"Admin": {

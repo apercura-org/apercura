@@ -1,4 +1,5 @@
 import "server-only";
+import { knowsPublicHolidays } from "@apercura/core/holidays";
 import {
 	type NewPatientsStatus,
 	newPatientsShownUntil,
@@ -9,8 +10,12 @@ import {
 	type AbsencePhase,
 	absencePhase,
 	absencesConflict,
+	checkDayRanges,
 	checkOpeningWeek,
+	exceptionDateProblem,
 	hasOpeningHours,
+	type OpeningRange,
+	type OpeningWeek,
 	SCHEDULE_LIMITS,
 } from "@apercura/core/schedule";
 import { FR_FINESS_SCHEME } from "@apercura/core/taxonomy";
@@ -18,17 +23,23 @@ import { instantToLocalDate } from "@apercura/core/time";
 import type { Database } from "@apercura/db";
 import {
 	practitionerAbsences,
+	practitionerHoursExceptions,
 	practitionerNewPatients,
 	practitionerOpeningHours,
 } from "@apercura/db/schema";
 import { and, eq } from "drizzle-orm";
-import type { AbsenceData, NewPatientsData, OpeningHoursData } from "~/lib/schedule-schema";
+import type {
+	AbsenceData,
+	HoursExceptionData,
+	NewPatientsData,
+	OpeningHoursData,
+} from "~/lib/schedule-schema";
 import { bookingEnabled } from "../booking/config";
 import { practitionerTransaction } from "../booking/locks";
 import { cacheTags } from "../cache-tags";
 import { peopleAskingNear } from "../new-patient-alerts/counts";
 import { expireTag, type Revalidate } from "../refresh";
-import { type PlaceHours, SCHEDULE_PRACTICE_KINDS } from "./read";
+import { SCHEDULE_PRACTICE_KINDS } from "./read";
 import { scheduleTimeZone } from "./time-zone";
 
 /*
@@ -37,7 +48,9 @@ import { scheduleTimeZone } from "./time-zone";
  */
 
 export class ScheduleError extends Error {
-	constructor(readonly code: "NOT_FOUND" | "NOT_APPLICABLE" | "OVERLAP" | "PAST" | "TOO_MANY") {
+	constructor(
+		readonly code: "NOT_FOUND" | "NOT_APPLICABLE" | "OVERLAP" | "PAST" | "TOO_FAR" | "TOO_MANY",
+	) {
 		super(code);
 		this.name = "ScheduleError";
 	}
@@ -93,11 +106,28 @@ export async function scheduleEditorData(
 ) {
 	const { organizationId, practitionerId, nowMs } = input;
 	const now = new Date(nowMs).toISOString();
-	const [places, hours, statements, agendas, absences, [page]] = await Promise.all([
+	// A civil day is over at the latest half a day after it is in UTC: one day of margin.
+	const yesterday = new Date(nowMs - 86_400_000).toISOString().slice(0, 10);
+	const [places, hours, exceptions, statements, agendas, absences, [page]] = await Promise.all([
 		placesOf(db, practitionerId),
-		db.$client<PlaceHours[]>`
-			SELECT site_id AS "siteId", hours AS week, by_appointment_only AS "byAppointmentOnly", note
+		db.$client<
+			{
+				siteId: number;
+				week: unknown;
+				byAppointmentOnly: boolean;
+				closesOnHolidays: boolean;
+				note: string | null;
+			}[]
+		>`
+			SELECT site_id AS "siteId", hours AS week, by_appointment_only AS "byAppointmentOnly",
+				closes_on_holidays AS "closesOnHolidays", note
 			FROM directory.practitioner_opening_hours WHERE practitioner_id = ${practitionerId}
+		`,
+		db.$client<{ id: number; siteId: number; day: string; ranges: unknown; note: string | null }[]>`
+			SELECT id, site_id AS "siteId", day::text AS day, ranges, note
+			FROM directory.practitioner_hours_exceptions
+			WHERE practitioner_id = ${practitionerId} AND day >= ${yesterday}::date
+			ORDER BY day, site_id
 		`,
 		db
 			.select({
@@ -184,17 +214,32 @@ export async function scheduleEditorData(
 			statesFamilyDoctor(place.country, place.listingSlug),
 		),
 		places: places.map(
-			({ country: _, listingSlug: __, regionCode: ___, isStructure: ____, ...place }) => {
+			({ country, listingSlug: __, regionCode: ___, isStructure: ____, ...place }) => {
 				const stated = hours.find((item) => item.siteId === place.siteId);
 				const statement = statements.find((item) => item.siteId === place.siteId);
 				const agenda = agendas.find((item) => item.siteId === place.siteId);
 				const until = statement ? newPatientsShownUntil(statement.confirmedAt.getTime()) : null;
 				const zone = zoneOf(places, place.siteId);
+				const today = todayIn(zone, nowMs);
 				return {
 					...place,
-					week: checkOpeningWeek(stated?.week).week,
+					week: checkOpeningWeek(stated?.week).week as OpeningWeek,
 					byAppointmentOnly: stated?.byAppointmentOnly ?? false,
+					closesOnHolidays: stated?.closesOnHolidays ?? true,
+					/** The market's public holidays are known: the owner says whether they close. */
+					knowsHolidays: knowsPublicHolidays(country),
 					note: stated?.note ?? null,
+					/** Today at the place: the first day an exception may be entered for. */
+					today,
+					/** Special hours to come, soonest first. */
+					exceptions: exceptions
+						.filter((item) => item.siteId === place.siteId && item.day >= today)
+						.map(({ id, day, ranges, note }) => ({
+							id,
+							day,
+							ranges: (checkDayRanges(ranges).ranges ?? []) as OpeningRange[],
+							note,
+						})),
 					newPatients:
 						statement && until !== null
 							? {
@@ -226,7 +271,10 @@ export async function scheduleEditorData(
 
 export type ScheduleEditorData = Awaited<ReturnType<typeof scheduleEditorData>>;
 
-/** Saves the hours of one place; nothing stated deletes them. */
+/**
+ * Saves the hours of one place; nothing stated deletes them, unless the place holds dated
+ * exceptions, which hang on them.
+ */
 export async function saveOpeningHours(
 	db: Database,
 	practitionerId: number,
@@ -234,20 +282,30 @@ export async function saveOpeningHours(
 ) {
 	const places = await placesOf(db, practitionerId);
 	if (!places.some((place) => place.siteId === input.siteId)) throw new ScheduleError("NOT_FOUND");
+	const ofPlace = and(
+		eq(practitionerOpeningHours.practitionerId, practitionerId),
+		eq(practitionerOpeningHours.siteId, input.siteId),
+	);
 	if (!hasOpeningHours(input.week) && !input.byAppointmentOnly && !input.note) {
-		await db
-			.delete(practitionerOpeningHours)
+		const [exception] = await db
+			.select({ id: practitionerHoursExceptions.id })
+			.from(practitionerHoursExceptions)
 			.where(
 				and(
-					eq(practitionerOpeningHours.practitionerId, practitionerId),
-					eq(practitionerOpeningHours.siteId, input.siteId),
+					eq(practitionerHoursExceptions.practitionerId, practitionerId),
+					eq(practitionerHoursExceptions.siteId, input.siteId),
 				),
-			);
-		return;
+			)
+			.limit(1);
+		if (!exception) {
+			await db.delete(practitionerOpeningHours).where(ofPlace);
+			return;
+		}
 	}
 	const values = {
 		hours: input.week,
 		byAppointmentOnly: input.byAppointmentOnly,
+		closesOnHolidays: input.closesOnHolidays,
 		note: input.note,
 		updatedAt: new Date(),
 	};
@@ -354,6 +412,73 @@ export async function saveAbsence(
 		if (!row) throw new ScheduleError("NOT_FOUND");
 		return row;
 	});
+}
+
+/**
+ * Adds or changes the special hours of one day at one place. The place's opening hours are
+ * created empty if it had none: the exception hangs on them. Under the practitioner's lock, as an
+ * absence.
+ */
+export async function saveHoursException(
+	db: Database,
+	input: { practitionerId: number; nowMs: number; exception: HoursExceptionData },
+): Promise<{ id: number }> {
+	const { practitionerId, nowMs } = input;
+	const { id, siteId, day, ranges, note } = input.exception;
+	const places = await placesOf(db, practitionerId);
+	if (!places.some((place) => place.siteId === siteId)) throw new ScheduleError("NOT_FOUND");
+	const problem = exceptionDateProblem(day, todayIn(zoneOf(places, siteId), nowMs));
+	if (problem === "too_far") throw new ScheduleError("TOO_FAR");
+	if (problem) throw new ScheduleError("PAST");
+	return practitionerTransaction(db, practitionerId, async (tx) => {
+		const existing = await tx
+			.select({
+				id: practitionerHoursExceptions.id,
+				siteId: practitionerHoursExceptions.siteId,
+				day: practitionerHoursExceptions.day,
+			})
+			.from(practitionerHoursExceptions)
+			.where(eq(practitionerHoursExceptions.practitionerId, practitionerId));
+		if (id !== null && !existing.some((row) => row.id === id)) throw new ScheduleError("NOT_FOUND");
+		const others = existing.filter((row) => row.id !== id);
+		if (others.some((row) => row.siteId === siteId && row.day === day)) {
+			throw new ScheduleError("OVERLAP");
+		}
+		await tx
+			.insert(practitionerOpeningHours)
+			.values({ practitionerId, siteId })
+			.onConflictDoNothing({
+				target: [practitionerOpeningHours.practitionerId, practitionerOpeningHours.siteId],
+			});
+		const values = { siteId, day, ranges, note, updatedAt: new Date(nowMs) };
+		if (id !== null) {
+			await tx
+				.update(practitionerHoursExceptions)
+				.set(values)
+				.where(eq(practitionerHoursExceptions.id, id));
+			return { id };
+		}
+		if (others.length >= SCHEDULE_LIMITS.exceptions) throw new ScheduleError("TOO_MANY");
+		const [row] = await tx
+			.insert(practitionerHoursExceptions)
+			.values({ ...values, practitionerId })
+			.returning({ id: practitionerHoursExceptions.id });
+		if (!row) throw new ScheduleError("NOT_FOUND");
+		return row;
+	});
+}
+
+export async function deleteHoursException(db: Database, practitionerId: number, id: number) {
+	const deleted = await db
+		.delete(practitionerHoursExceptions)
+		.where(
+			and(
+				eq(practitionerHoursExceptions.id, id),
+				eq(practitionerHoursExceptions.practitionerId, practitionerId),
+			),
+		)
+		.returning({ id: practitionerHoursExceptions.id });
+	if (deleted.length === 0) throw new ScheduleError("NOT_FOUND");
 }
 
 export async function deleteAbsence(db: Database, practitionerId: number, id: number) {

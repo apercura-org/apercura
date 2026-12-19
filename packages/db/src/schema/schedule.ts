@@ -13,12 +13,14 @@ import {
 	boolean,
 	check,
 	date,
+	foreignKey,
 	index,
 	integer,
 	jsonb,
 	primaryKey,
 	text,
 	timestamp,
+	uniqueIndex,
 	uuid,
 } from "drizzle-orm/pg-core";
 import { user } from "./auth";
@@ -41,13 +43,21 @@ export const practitionerOpeningHours = directory.table(
 			.references(() => sites.id, { onDelete: "cascade" }),
 		/**
 		 * `{ "1": [{ start: "09:00", end: "12:30" }], … }`: ISO weekday, then its ranges in local
-		 * time (`24:00` ends a day). Written and read through `@apercura/core/schedule`. `{}` when
-		 * only the note or `by_appointment_only` is stated.
+		 * time (`24:00` ends a day), each with an optional `kind` (`walk_in`, `home_visit`, `video`;
+		 * none: by appointment at the place). Written and read through `@apercura/core/schedule`.
+		 * `{}` when only the note, `by_appointment_only` or dated exceptions are stated.
 		 */
 		hours: jsonb().notNull().default(sql`'{}'::jsonb`),
 		byAppointmentOnly: boolean().notNull().default(false),
+		/** Shown closed on the public holidays of the place's market (`@apercura/core/holidays`). */
+		closesOnHolidays: boolean().notNull().default(true),
 		/** Plain text, 200 characters at most. */
 		note: text(),
+		/**
+		 * The civil day, at the place, the cached pages last printed their dated view from: the
+		 * `absences` job expires them when the place's day changes, then writes it.
+		 */
+		displayedOn: date(),
 		createdAt: createdAt(),
 		updatedAt: updatedAt(),
 	},
@@ -217,6 +227,47 @@ export const practitionerAnnouncements = directory.table(
 		check(
 			"practitioner_announcements_displayed_phase_check",
 			sql`${table.displayedPhase} in ('scheduled', 'shown', 'ended')`,
+		),
+	],
+);
+
+/**
+ * Special hours of one practitioner at one place on one civil day: its ranges (as a day of
+ * `practitioner_opening_hours.hours`) replace the week's; `[]` closes the day, which online
+ * booking then offers nothing on. Lives with the place's opening hours: deleting those (a page
+ * released, a practitioner purged) deletes these.
+ */
+export const practitionerHoursExceptions = directory.table(
+	"practitioner_hours_exceptions",
+	{
+		id: integer().primaryKey().generatedAlwaysAsIdentity(),
+		practitionerId: integer().notNull(),
+		siteId: integer().notNull(),
+		day: date().notNull(),
+		ranges: jsonb().notNull().default(sql`'[]'::jsonb`),
+		/** Plain text, 200 characters at most, printed with the day. */
+		note: text(),
+		createdAt: createdAt(),
+		updatedAt: updatedAt(),
+	},
+	(table) => [
+		foreignKey({
+			columns: [table.practitionerId, table.siteId],
+			foreignColumns: [practitionerOpeningHours.practitionerId, practitionerOpeningHours.siteId],
+			name: "practitioner_hours_exceptions_opening_hours_fk",
+		}).onDelete("cascade"),
+		uniqueIndex("practitioner_hours_exceptions_day_uq").on(
+			table.practitionerId,
+			table.siteId,
+			table.day,
+		),
+		check(
+			"practitioner_hours_exceptions_ranges_check",
+			sql`jsonb_typeof(${table.ranges}) = 'array'`,
+		),
+		check(
+			"practitioner_hours_exceptions_note_check",
+			sql`char_length(${table.note}) between 1 and 200`,
 		),
 	],
 );

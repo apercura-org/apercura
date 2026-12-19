@@ -1,11 +1,27 @@
 import { describe, expect, it } from "vitest";
+import type { PlaceDay } from "~/server/schedule/read";
 import { openingHoursInput } from "./schedule-structured-data";
 
-const hours = (siteId: number, week: object) => ({
+const hours = (siteId: number, week: object, days: PlaceDay[] = []) => ({
 	siteId,
 	week,
 	byAppointmentOnly: false,
+	closesOnHolidays: true,
 	note: null,
+	days,
+});
+const day = (
+	date: string,
+	status: PlaceDay["status"],
+	ranges: PlaceDay["ranges"] = [],
+): PlaceDay => ({
+	date,
+	weekday: 1,
+	status,
+	ranges,
+	holiday: null,
+	note: null,
+	locum: null,
 });
 const absence = (id: number, siteId: number | null) => ({
 	id,
@@ -45,5 +61,37 @@ describe("openingHoursInput", () => {
 		};
 		expect(openingHoursInput(schedule, 1)).toEqual([closure, closure]);
 		expect(openingHoursInput(schedule, 9)).toEqual([closure]);
+	});
+
+	it("writes the holidays and exceptions of the days ahead, dated, and nothing for the others", () => {
+		const schedule = {
+			hours: [
+				hours(1, {}, [
+					day("2026-12-24", "open", [{ start: "09:00", end: "12:00" }]),
+					day("2026-12-25", "holiday"),
+					day("2026-12-26", "exception", [
+						{ start: "10:00", end: "12:00" },
+						{ start: "20:00", end: "24:00", kind: "home_visit" },
+					]),
+					day("2026-12-28", "exception"),
+					day("2026-12-29", "absent"),
+					day("2026-12-30", "closed"),
+				]),
+			],
+			absences: [],
+		};
+		const dated = (date: string, opens: string, closes: string) => ({
+			days: [],
+			opens,
+			closes,
+			validFrom: date,
+			validThrough: date,
+		});
+		expect(openingHoursInput(schedule, 1)).toEqual([
+			dated("2026-12-25", "00:00", "00:00"),
+			dated("2026-12-26", "10:00", "12:00"),
+			dated("2026-12-26", "20:00", "23:59"),
+			dated("2026-12-28", "00:00", "00:00"),
+		]);
 	});
 });

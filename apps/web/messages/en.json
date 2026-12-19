@@ -4617,7 +4617,29 @@
 			"save": "Save the hours",
 			"order": "Each closing time must come after its opening time.",
 			"overlap": "These hours overlap.",
-			"missing": "Enter the opening and the closing time."
+			"missing": "Enter the opening and the closing time.",
+			"kind": "type",
+			"closesOnHolidays": "Closed on public holidays",
+			"closesOnHolidaysHint": "Your page shows public holidays as closed. Untick it if you open as usual."
+		},
+		"exceptions": {
+			"heading": "Special hours",
+			"lead": "A day with other hours than usual, or closed: an exceptional closure, a public holiday you open. Your page shows them over the next 14 days, in place of the week’s hours.",
+			"empty": "No special hours planned.",
+			"add": "Add special hours",
+			"editTitle": "Edit the special hours",
+			"edit": "Edit",
+			"delete": "Delete",
+			"place": "Place",
+			"day": "Day",
+			"closed": "Closed all day",
+			"save": "Save the special hours",
+			"saved": "Special hours saved.",
+			"deleted": "Special hours deleted.",
+			"past": "This day is already past.",
+			"tooFar": "Choose a day within the coming year.",
+			"overlap": "This place already has special hours on that day.",
+			"tooMany": "There are too many special hours. Delete one first."
 		},
 		"newPatients": {
 			"heading": "New patients",
@@ -4663,7 +4685,9 @@
 			"link": "Open the agenda",
 			"newPatientsRefused": "Your online booking refuses new patients at this place.",
 			"newPatientsAccepted": "Your online booking still accepts new patients at this place.",
-			"newPatientsLink": "Open the agenda settings"
+			"newPatientsLink": "Open the agenda settings",
+			"exceptionsNote": "A day closed here offers no online booking; special hours do not change the times your agenda offers.",
+			"exceptionClosed": "Online booking offers no time on this day."
 		}
 	},
 	"Schedule": {
@@ -4690,7 +4714,25 @@
 		"replacedDay": "Replaced by <who>{name}</who> on {from}.",
 		"replacedDates": "Replaced by <who>{name}</who> from {from} to {until}.",
 		"replacedSome": "Replaced by <who>{name}</who> on some days, from {from} to {until}.",
-		"replacedByStudent": "{name} is {profession, select, 10 {a medical} 40 {a dental} other {a midwifery}} student."
+		"replacedByStudent": "{name} is {profession, select, 10 {a medical} 40 {a dental} other {a midwifery}} student.",
+		"nextDays": "Next days",
+		"moreDays": "The week after",
+		"rangeSpoken": "from {start} to {end}",
+		"day": {
+			"absent": "Away",
+			"holiday": "Public holiday, closed",
+			"holidayOpen": "Public holiday",
+			"exceptionClosed": "Exceptionally closed",
+			"exceptionOpen": "Special hours",
+			"locum": "Locum: <who>{name}</who>",
+			"locumName": "Locum: {name}"
+		},
+		"kind": {
+			"appointment": "By appointment at the practice",
+			"walk_in": "Walk-in, no appointment",
+			"home_visit": "Home visits",
+			"video": "Video consultation"
+		}
 	},
 	"Announcements": {
 		"public": {

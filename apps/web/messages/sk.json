@@ -1599,7 +1599,29 @@
 			"save": "Uložiť hodiny",
 			"order": "Čas zatvorenia musí byť vždy po čase otvorenia.",
 			"overlap": "Tieto hodiny sa prekrývajú.",
-			"missing": "Zadajte čas otvorenia aj zatvorenia."
+			"missing": "Zadajte čas otvorenia aj zatvorenia.",
+			"kind": "druh",
+			"closesOnHolidays": "Počas sviatkov zatvorené",
+			"closesOnHolidaysHint": "Vaša stránka ukazuje sviatky ako zatvorené. Zrušte označenie, ak máte otvorené ako obvykle."
+		},
+		"exceptions": {
+			"heading": "Mimoriadne hodiny",
+			"lead": "Deň s inými hodinami ako zvyčajne alebo zatvorené: mimoriadne zatvorenie, sviatok, keď máte otvorené. Vaša stránka ich ukazuje na najbližších 14 dní namiesto týždenných hodín.",
+			"empty": "Nie sú naplánované žiadne mimoriadne hodiny.",
+			"add": "Pridať mimoriadne hodiny",
+			"editTitle": "Upraviť mimoriadne hodiny",
+			"edit": "Upraviť",
+			"delete": "Vymazať",
+			"place": "Miesto",
+			"day": "Deň",
+			"closed": "Celý deň zatvorené",
+			"save": "Uložiť mimoriadne hodiny",
+			"saved": "Mimoriadne hodiny uložené.",
+			"deleted": "Mimoriadne hodiny vymazané.",
+			"past": "Tento deň už uplynul.",
+			"tooFar": "Vyberte deň v priebehu nasledujúceho roka.",
+			"overlap": "Toto miesto už má v ten deň mimoriadne hodiny.",
+			"tooMany": "Mimoriadnych hodín je priveľa. Najprv niektoré vymažte."
 		},
 		"newPatients": {
 			"heading": "Noví pacienti",
@@ -1655,6 +1677,24 @@
 			"waitingList": "Poradovník pre nových pacientov",
 			"closed": "Neprijíma nových pacientov",
 			"statedOn": "Uvedené {date}"
+		},
+		"nextDays": "Najbližšie dni",
+		"moreDays": "Ďalší týždeň",
+		"rangeSpoken": "od {start} do {end}",
+		"day": {
+			"absent": "Neprítomnosť",
+			"holiday": "Sviatok, zatvorené",
+			"holidayOpen": "Sviatok",
+			"exceptionClosed": "Mimoriadne zatvorené",
+			"exceptionOpen": "Mimoriadne hodiny",
+			"locum": "Zástup: <who>{name}</who>",
+			"locumName": "Zástup: {name}"
+		},
+		"kind": {
+			"appointment": "Na objednanie v ambulancii",
+			"walk_in": "Bez objednania",
+			"home_visit": "Návštevy doma",
+			"video": "Videokonzultácia"
 		}
 	},
 	"Admin": {

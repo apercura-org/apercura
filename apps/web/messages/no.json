@@ -1147,7 +1147,29 @@
 			"save": "Lagre tidene",
 			"order": "Hver stengetid må komme etter åpningstiden.",
 			"overlap": "Disse tidene overlapper.",
-			"missing": "Skriv inn både åpningstid og stengetid."
+			"missing": "Skriv inn både åpningstid og stengetid.",
+			"kind": "type",
+			"closesOnHolidays": "Stengt på helligdager",
+			"closesOnHolidaysHint": "Siden din viser helligdager som stengt. Fjern haken hvis du har åpent som vanlig."
+		},
+		"exceptions": {
+			"heading": "Spesielle åpningstider",
+			"lead": "En dag med andre tider enn vanlig, eller stengt: en ekstraordinær stenging, en helligdag du har åpent. Siden din viser dem de neste 14 dagene i stedet for ukens tider.",
+			"empty": "Ingen spesielle åpningstider planlagt.",
+			"add": "Legg til spesielle åpningstider",
+			"editTitle": "Endre de spesielle åpningstidene",
+			"edit": "Endre",
+			"delete": "Slett",
+			"place": "Sted",
+			"day": "Dag",
+			"closed": "Stengt hele dagen",
+			"save": "Lagre de spesielle åpningstidene",
+			"saved": "Spesielle åpningstider lagret.",
+			"deleted": "Spesielle åpningstider slettet.",
+			"past": "Denne dagen er allerede passert.",
+			"tooFar": "Velg en dag innen det kommende året.",
+			"overlap": "Dette stedet har allerede spesielle åpningstider den dagen.",
+			"tooMany": "Det er for mange spesielle åpningstider. Slett en først."
 		},
 		"newPatients": {
 			"heading": "Nye pasienter",
@@ -1203,6 +1225,24 @@
 			"waitingList": "Venteliste for nye pasienter",
 			"closed": "Tar ikke imot nye pasienter",
 			"statedOn": "Oppgitt {date}"
+		},
+		"nextDays": "De neste dagene",
+		"moreDays": "Uken etter",
+		"rangeSpoken": "fra {start} til {end}",
+		"day": {
+			"absent": "Borte",
+			"holiday": "Helligdag, stengt",
+			"holidayOpen": "Helligdag",
+			"exceptionClosed": "Unntaksvis stengt",
+			"exceptionOpen": "Spesielle åpningstider",
+			"locum": "Vikar: <who>{name}</who>",
+			"locumName": "Vikar: {name}"
+		},
+		"kind": {
+			"appointment": "Etter avtale på kontoret",
+			"walk_in": "Uten avtale",
+			"home_visit": "Hjemmebesøk",
+			"video": "Videokonsultasjon"
 		}
 	},
 	"Gdpr": {

@@ -19,13 +19,16 @@ const closing = (end: string) => (end === "24:00" ? "23:59" : end);
 /**
  * One place's hours and closures for the structured data: each range once, with the days that
  * share it, then every absence the page announces as a day open from 00:00 to 00:00 between its
- * dates, which is how a closure is written.
+ * dates, which is how a closure is written, then the days of its dated view that differ from the
+ * week: a public holiday it closes on or a day it closes the same way, and special hours as
+ * ranges valid that day only.
  */
 export function openingHoursInput(
 	schedule: Pick<PractitionerSchedule, "hours" | "absences">,
 	siteId: number,
 ): OpeningHoursInput[] {
-	const week = schedule.hours.find((hours) => hours.siteId === siteId)?.week ?? {};
+	const place = schedule.hours.find((hours) => hours.siteId === siteId);
+	const week = place?.week ?? {};
 	const byRange = new Map<string, OpeningRange & { days: string[] }>();
 	for (const weekday of ISO_WEEKDAYS) {
 		for (const range of week[weekday] ?? []) {
@@ -50,5 +53,12 @@ export function openingHoursInput(
 				validFrom: startsOn,
 				validThrough: endsOn,
 			})),
+		...(place?.days ?? []).flatMap(({ date, status, ranges }): OpeningHoursInput[] => {
+			if (status !== "holiday" && status !== "exception") return [];
+			const dated = { days: [], validFrom: date, validThrough: date };
+			return ranges.length === 0
+				? [{ ...dated, opens: "00:00", closes: "00:00" }]
+				: ranges.map(({ start, end }) => ({ ...dated, opens: start, closes: closing(end) }));
+		}),
 	];
 }

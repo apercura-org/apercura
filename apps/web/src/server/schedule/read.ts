@@ -7,10 +7,16 @@ import {
 	type AbsencePhase,
 	absencePhase,
 	awayUntil,
+	checkDayRanges,
 	checkOpeningWeek,
+	DATED_VIEW_DAYS,
+	type DayView,
+	type HoursException,
 	type OpeningWeek,
+	type ViewAbsence,
+	weekView,
 } from "@apercura/core/schedule";
-import { instantToLocalDate } from "@apercura/core/time";
+import { instantToLocalDate, localToInstant } from "@apercura/core/time";
 import type { Sql } from "@apercura/db";
 import { replacementOfAbsence, type ShownReplacement } from "../locum/handover/public-name";
 import { scheduleTimeZone } from "./time-zone";
@@ -27,11 +33,27 @@ export const SCHEDULE_PRACTICE_KINDS = ["office", "health_center", "hospital"] a
 export const statesHours = (practiceKind: string): boolean =>
 	(SCHEDULE_PRACTICE_KINDS as readonly string[]).includes(practiceKind);
 
+/** Who receives the patients on a day of the dated view, as the page names them. */
+export type DayLocum = {
+	name: string;
+	/** Their page while it is online, else null: the name is printed without a link. */
+	slug: string | null;
+	/** Profession code a student without a page is studying for, else null. */
+	student: string | null;
+};
+
+/** One day of a place's dated view (`weekView`). */
+export type PlaceDay = DayView<DayLocum>;
+
 export type PlaceHours = {
 	siteId: number;
 	week: OpeningWeek;
 	byAppointmentOnly: boolean;
 	note: string | null;
+	/** Shown closed on public holidays. */
+	closesOnHolidays: boolean;
+	/** The next {@link DATED_VIEW_DAYS} days from today at the place, each with its hours. */
+	days: PlaceDay[];
 };
 
 /** Whether a place takes new patients, while the statement is shown. */
@@ -72,13 +94,23 @@ export type PractitionerSchedule = {
 	changesWithDay: boolean;
 	/** The instant the first of `newPatients` goes unless it is confirmed again, else null. */
 	newPatientsUntil: number | null;
+	/**
+	 * The next local midnight at one of the places with hours, when their dated view moves on a
+	 * day; null without hours.
+	 */
+	daysUntil: number | null;
+};
+
+/** A place's stated hours as the query reads them: the exceptions of the days the view prints. */
+type StoredHours = Omit<PlaceHours, "days"> & {
+	exceptions: { day: string; ranges: unknown; note: string | null }[];
 };
 
 type ScheduleRow = {
 	id: number;
 	country: string;
 	places: { siteId: number; regionCode: string | null }[];
-	hours: PlaceHours[];
+	hours: StoredHours[];
 	newPatients: (Omit<PlaceNewPatients, "statedOn"> & { confirmedMs: number })[];
 	absences: {
 		id: number;
@@ -136,7 +168,14 @@ export async function readSchedules(
 						'regionCode', sh.department_code) ORDER BY sh.is_primary DESC, sh.activity_id)
 					FROM shown sh WHERE sh.practitioner_id = p.id) AS places,
 				coalesce((SELECT jsonb_agg(jsonb_build_object('siteId', h.site_id, 'week', h.hours,
-						'byAppointmentOnly', h.by_appointment_only, 'note', h.note) ORDER BY h.site_id)
+						'byAppointmentOnly', h.by_appointment_only, 'note', h.note,
+						'closesOnHolidays', h.closes_on_holidays,
+						'exceptions', coalesce((SELECT jsonb_agg(jsonb_build_object('day', e.day,
+								'ranges', e.ranges, 'note', e.note) ORDER BY e.day)
+							FROM directory.practitioner_hours_exceptions e
+							WHERE e.practitioner_id = h.practitioner_id AND e.site_id = h.site_id
+								AND e.day BETWEEN ${ended}::date AND ${ended}::date + ${DATED_VIEW_DAYS + 2}::integer),
+							'[]'::jsonb)) ORDER BY h.site_id)
 					FROM directory.practitioner_opening_hours h
 					JOIN shown sh ON sh.practitioner_id = h.practitioner_id AND sh.site_id = h.site_id
 					WHERE h.practitioner_id = p.id), '[]'::jsonb) AS hours,
@@ -168,11 +207,10 @@ export async function readSchedules(
 }
 
 function scheduleOf(row: ScheduleRow, nowMs: number): PractitionerSchedule {
+	const placeOf = (siteId: number | null) =>
+		row.places.find((place) => place.siteId === siteId) ?? row.places[0];
 	const zoneOf = (siteId: number | null) =>
-		scheduleTimeZone(
-			row.country,
-			(row.places.find((place) => place.siteId === siteId) ?? row.places[0])?.regionCode ?? null,
-		);
+		scheduleTimeZone(row.country, placeOf(siteId)?.regionCode ?? null);
 	const absences = row.absences.map((absence) => {
 		const today = instantToLocalDate(nowMs, zoneOf(absence.siteId)).toString();
 		const { replacement } = absence;
@@ -180,6 +218,51 @@ function scheduleOf(row: ScheduleRow, nowMs: number): PractitionerSchedule {
 			...absence,
 			phase: absencePhase(absence, today),
 			replacement: replacement && replacement.endsOn >= today ? replacement : null,
+		};
+	});
+	// The dated view reads every absence not over, announced or not (it prints 14 days, inside the
+	// 30 an absence is announced), and its replacement's own days.
+	const viewAbsences: ViewAbsence<DayLocum>[] = absences.map((absence) => ({
+		siteId: absence.siteId,
+		startsOn: absence.startsOn,
+		endsOn: absence.endsOn,
+		note: absence.note,
+		locum: absence.replacement
+			? {
+					who: {
+						name: absence.replacement.name,
+						slug: absence.replacement.slug,
+						student: absence.replacement.student,
+					},
+					dates: absence.replacement.dates ?? [],
+				}
+			: null,
+	}));
+	const midnights: number[] = [];
+	const hours = row.hours.map(({ exceptions, ...stored }): PlaceHours => {
+		const week = checkOpeningWeek(stored.week).week;
+		const zone = zoneOf(stored.siteId);
+		const today = instantToLocalDate(nowMs, zone);
+		midnights.push(localToInstant(today.add({ days: 1 }), 0, zone));
+		return {
+			...stored,
+			week,
+			days: weekView({
+				practitioner: { absences: viewAbsences },
+				place: {
+					siteId: stored.siteId,
+					country: row.country,
+					regionCode: placeOf(stored.siteId)?.regionCode ?? null,
+					week,
+					closesOnHolidays: stored.closesOnHolidays,
+					exceptions: exceptions.flatMap((exception): HoursException[] => {
+						const { ranges } = checkDayRanges(exception.ranges);
+						return ranges ? [{ date: exception.day, ranges, note: exception.note }] : [];
+					}),
+				},
+				from: today.toString(),
+				days: DATED_VIEW_DAYS,
+			}),
 		};
 	});
 	const confirmed = row.newPatients.map((statement) => statement.confirmedMs);
@@ -190,7 +273,8 @@ function scheduleOf(row: ScheduleRow, nowMs: number): PractitionerSchedule {
 			statedOn: instantToLocalDate(confirmedMs, zoneOf(statement.siteId)).toString(),
 		})),
 		newPatientsUntil: confirmed.length > 0 ? newPatientsShownUntil(Math.min(...confirmed)) : null,
-		hours: row.hours.map((hours) => ({ ...hours, week: checkOpeningWeek(hours.week).week })),
+		hours,
+		daysUntil: midnights.length > 0 ? Math.min(...midnights) : null,
 		absences: absences.filter(
 			(absence): absence is ShownAbsence =>
 				absence.phase === "announced" || absence.phase === "running",

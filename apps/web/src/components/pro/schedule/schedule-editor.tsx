@@ -8,11 +8,15 @@ import { Link } from "~/i18n/navigation";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { EditorSection } from "../editor/editor-section";
 import { AbsencesEditor } from "./absences-editor";
+import { ExceptionsEditor } from "./exceptions-editor";
 import { HoursEditor } from "./hours-editor";
 import { NewPatientsEditor } from "./new-patients-editor";
 import type { ScheduleData } from "./schedule-shared";
 
-/** `/pro/horaires`: the usual week at each place, whether it takes new patients, then the absences. */
+/**
+ * `/pro/horaires`: the usual week at each place, its special hours on given days, whether it takes
+ * new patients, then the absences.
+ */
 export function ScheduleEditor({
 	organizationId,
 	data,
@@ -52,6 +56,20 @@ export function ScheduleEditor({
 							/>
 						))}
 					</div>
+				</EditorSection>
+			) : null}
+			{data.places.length > 0 ? (
+				<EditorSection
+					id="special-hours"
+					title={t("exceptions.heading")}
+					lead={
+						<>
+							{t("exceptions.lead")}
+							{data.hasAgenda ? ` ${t("agenda.exceptionsNote")}` : null}
+						</>
+					}
+				>
+					<ExceptionsEditor organizationId={organizationId} data={data} />
 				</EditorSection>
 			) : null}
 			{data.statesNewPatients ? (

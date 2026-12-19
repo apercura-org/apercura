@@ -1,4 +1,9 @@
-import { ISO_WEEKDAYS, type OpeningWeek } from "@apercura/core/schedule";
+import {
+	ISO_WEEKDAYS,
+	type OpeningRange,
+	type OpeningWeek,
+	type RangeKind,
+} from "@apercura/core/schedule";
 import type { IsoWeekday } from "@apercura/core/time";
 import { parseTime, Time } from "@internationalized/date";
 
@@ -11,6 +16,7 @@ export interface EditedRange {
 	key: string;
 	opens: Time | null;
 	closes: Time | null;
+	kind: RangeKind;
 }
 export type EditedWeek = Record<IsoWeekday, EditedRange[]>;
 
@@ -23,20 +29,29 @@ const isMidnight = (time: Time) => time.hour === 0 && time.minute === 0;
 const textOf = (time: Time | null) => time?.toString().slice(0, 5) ?? "";
 const closingTextOf = (time: Time | null) => (time && isMidnight(time) ? DAY_END : textOf(time));
 
-export const rangeOf = ({ opens, closes }: EditedRange) => ({
+/** The range to save: the default kind left out. */
+export const rangeOf = ({ opens, closes, kind }: EditedRange): OpeningRange => ({
 	start: textOf(opens),
 	end: closingTextOf(closes),
+	...(kind === "appointment" ? {} : { kind }),
 });
+
+/**
+ * Stored ranges as the editor holds them, keyed from `prefix`: rendered on the server too, the
+ * first keys must be the same on both sides.
+ */
+export const editedRanges = (ranges: readonly OpeningRange[], prefix: string): EditedRange[] =>
+	ranges.map(({ start, end, kind }, index) => ({
+		key: `${prefix}-${index}`,
+		opens: parseTime(start),
+		closes: end === DAY_END ? new Time(0, 0) : parseTime(end),
+		kind: kind ?? "appointment",
+	}));
 
 export function editedWeek(week: OpeningWeek): EditedWeek {
 	const days = ISO_WEEKDAYS.map((weekday) => [
 		weekday,
-		(week[weekday] ?? []).map(({ start, end }, index) => ({
-			// Rendered on the server too: the first keys must be the same on both sides.
-			key: `${weekday}-${index}`,
-			opens: parseTime(start),
-			closes: end === DAY_END ? new Time(0, 0) : parseTime(end),
-		})),
+		editedRanges(week[weekday] ?? [], String(weekday)),
 	]);
 	return Object.fromEntries(days) as EditedWeek;
 }
@@ -48,12 +63,14 @@ export function weekOf(edited: EditedWeek): OpeningWeek {
 	) as OpeningWeek;
 }
 
-/** A range to add to a day: the afternoon after a morning, else a morning. */
+/** A range to add to a day: the afternoon after a morning, else a morning; of the last one's kind. */
 export function suggestedRange(existing: readonly EditedRange[]): EditedRange {
-	const last = existing.at(-1)?.closes;
-	if (!last) return { key: newKey(), opens: new Time(9, 0), closes: new Time(12, 0) };
+	const previous = existing.at(-1);
+	const last = previous?.closes;
+	const kind = previous?.kind ?? "appointment";
+	if (!last) return { key: newKey(), opens: new Time(9, 0), closes: new Time(12, 0), kind };
 	const opens = last.hour >= 13 || isMidnight(last) ? null : new Time(14, 0);
-	return { key: newKey(), opens, closes: opens ? new Time(18, 0) : null };
+	return { key: newKey(), opens, closes: opens ? new Time(18, 0) : null, kind };
 }
 
 export interface RangeFault {

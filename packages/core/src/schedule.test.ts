@@ -4,8 +4,13 @@ import {
 	absencePhase,
 	absencesConflict,
 	awayUntil,
+	checkDayRanges,
 	checkOpeningWeek,
+	exceptionDateProblem,
 	hasOpeningHours,
+	type ViewAbsence,
+	type WeekViewInput,
+	weekView,
 } from "./schedule";
 
 const range = (start: string, end: string) => ({ start, end });
@@ -152,5 +157,214 @@ describe("awayUntil", () => {
 		expect(awayUntil([running, absence(1, "2027-07-12", "2027-08-15", "scheduled")], [1])).toBe(
 			"2027-07-10",
 		);
+	});
+});
+
+describe("range kinds", () => {
+	it("keeps a kind other than the default, and leaves the default out", () => {
+		const { week, problems } = checkOpeningWeek({
+			1: [
+				{ start: "14:00", end: "18:00", kind: "walk_in" },
+				{ start: "09:00", end: "12:00", kind: "appointment" },
+			],
+			2: [{ start: "09:00", end: "12:00", kind: "home_visit" }, range("14:00", "15:00")],
+		});
+		expect(problems).toEqual([]);
+		expect(week).toEqual({
+			1: [range("09:00", "12:00"), { start: "14:00", end: "18:00", kind: "walk_in" }],
+			2: [{ start: "09:00", end: "12:00", kind: "home_visit" }, range("14:00", "15:00")],
+		});
+	});
+
+	it("refuses a kind it does not know, and reads a week stored without kinds as before", () => {
+		expect(checkOpeningWeek({ 3: [{ start: "09:00", end: "12:00", kind: "drive" }] })).toEqual({
+			week: {},
+			problems: [{ weekday: 3, reason: "kind" }],
+		});
+		expect(checkDayRanges([{ start: "09:00", end: "12:00", kind: null }])).toEqual({
+			ranges: [range("09:00", "12:00")],
+			problem: null,
+		});
+		expect(checkDayRanges("09:00")).toEqual({ ranges: null, problem: "time" });
+		expect(checkDayRanges([])).toEqual({ ranges: [], problem: null });
+	});
+});
+
+describe("exceptionDateProblem", () => {
+	it("takes a day from today to a year ahead", () => {
+		expect(exceptionDateProblem("2026-12-19", "2026-12-19")).toBeNull();
+		expect(exceptionDateProblem("2027-12-20", "2026-12-19")).toBeNull();
+		expect(exceptionDateProblem("2027-12-21", "2026-12-19")).toBe("too_far");
+		expect(exceptionDateProblem("2026-12-18", "2026-12-19")).toBe("past");
+		expect(exceptionDateProblem("2026-02-30", "2026-01-01")).toBe("date");
+	});
+});
+
+describe("weekView", () => {
+	const week = {
+		1: [range("09:00", "12:00"), range("14:00", "18:00")],
+		2: [range("09:00", "12:00")],
+		3: [range("09:00", "12:00")],
+		4: [range("09:00", "12:00")],
+		5: [{ start: "09:00", end: "12:00", kind: "walk_in" as const }],
+	};
+	const view = (
+		input: Partial<WeekViewInput<string>["place"]> & {
+			absences?: ViewAbsence<string>[];
+			from?: string;
+			days?: number;
+		} = {},
+	) => {
+		const { absences = [], from = "2026-12-21", days = 7, ...place } = input;
+		return weekView<string>({
+			practitioner: { absences },
+			place: {
+				siteId: 1,
+				country: "FR",
+				regionCode: "75",
+				week,
+				closesOnHolidays: true,
+				exceptions: [],
+				...place,
+			},
+			from,
+			days,
+		});
+	};
+	const statuses = (days: ReturnType<typeof view>) =>
+		days.map(({ date, status }) => `${date} ${status}`);
+
+	it("prints the week by date, a holiday closed, from the day given", () => {
+		const days = view();
+		expect(statuses(days)).toEqual([
+			"2026-12-21 open",
+			"2026-12-22 open",
+			"2026-12-23 open",
+			"2026-12-24 open",
+			"2026-12-25 holiday",
+			"2026-12-26 closed",
+			"2026-12-27 closed",
+		]);
+		expect(days[0]).toEqual({
+			date: "2026-12-21",
+			weekday: 1,
+			status: "open",
+			ranges: week[1],
+			holiday: null,
+			note: null,
+			locum: null,
+		});
+		expect(days[4]).toMatchObject({ holiday: "christmas", ranges: [] });
+	});
+
+	it("keeps a holiday's hours when the place opens on holidays, and still names it", () => {
+		const days = view({ closesOnHolidays: false });
+		expect(days[4]).toMatchObject({ status: "open", holiday: "christmas", ranges: week[5] });
+	});
+
+	it("reads the holidays of the place's department", () => {
+		expect(view({ regionCode: "67" })[5]).toMatchObject({
+			status: "holiday",
+			holiday: "st_stephen",
+		});
+		expect(view({ country: "BE", regionCode: null })[4]).toMatchObject({
+			status: "open",
+			holiday: null,
+		});
+	});
+
+	it("crosses the year", () => {
+		const days = view({ from: "2026-12-28", days: 14 });
+		expect(days.map((day) => day.date).slice(3, 6)).toEqual([
+			"2026-12-31",
+			"2027-01-01",
+			"2027-01-02",
+		]);
+		expect(days[4]).toMatchObject({ status: "holiday", holiday: "new_year", weekday: 5 });
+		expect(days.at(-1)?.date).toBe("2027-01-10");
+	});
+
+	it("lets an exception win over a holiday and the week", () => {
+		const days = view({
+			exceptions: [
+				{ date: "2026-12-25", ranges: [range("10:00", "12:00")], note: "Garde" },
+				{ date: "2026-12-22", ranges: [], note: "Formation" },
+			],
+		});
+		expect(days[4]).toMatchObject({
+			status: "exception",
+			holiday: "christmas",
+			ranges: [range("10:00", "12:00")],
+			note: "Garde",
+		});
+		expect(days[1]).toMatchObject({ status: "exception", ranges: [], note: "Formation" });
+	});
+
+	it("lets an absence win over an exception, at this place or every place", () => {
+		const absence = (siteId: number | null): ViewAbsence<string> => ({
+			siteId,
+			startsOn: "2026-12-22",
+			endsOn: "2026-12-23",
+			note: "Congés",
+			locum: null,
+		});
+		const exceptions = [{ date: "2026-12-22", ranges: [range("10:00", "11:00")], note: null }];
+		for (const siteId of [1, null]) {
+			const days = view({ absences: [absence(siteId)], exceptions });
+			expect(statuses(days).slice(0, 4)).toEqual([
+				"2026-12-21 open",
+				"2026-12-22 absent",
+				"2026-12-23 absent",
+				"2026-12-24 open",
+			]);
+			expect(days[1]).toMatchObject({ ranges: [], note: "Congés", locum: null });
+		}
+		// Another place's absence leaves this one open.
+		expect(view({ absences: [absence(2)] })[1]?.status).toBe("open");
+	});
+
+	it("names the locum on the days they replace, when the place is open", () => {
+		const days = view({
+			absences: [
+				{
+					siteId: null,
+					startsOn: "2026-12-21",
+					endsOn: "2026-12-27",
+					note: null,
+					locum: {
+						who: "Dr Remplaçante",
+						dates: ["2026-12-21", "2026-12-22", "2026-12-25", "2026-12-26"],
+					},
+				},
+			],
+		});
+		expect(days.map(({ status, locum }) => `${status} ${locum ?? "-"}`)).toEqual([
+			"open Dr Remplaçante",
+			"open Dr Remplaçante",
+			"absent -",
+			"absent -",
+			"holiday -",
+			"closed -",
+			"absent -",
+		]);
+	});
+
+	it("counts civil days across a change of clocks", () => {
+		// Clocks go forward on 28 March 2027 and back on 31 October 2027 in Paris.
+		for (const from of ["2027-03-25", "2027-10-28"]) {
+			const days = view({ from, days: 7 });
+			expect(days.map((day) => day.weekday)).toEqual([4, 5, 6, 7, 1, 2, 3]);
+			expect(new Set(days.map((day) => day.date)).size).toBe(7);
+		}
+		// Easter Monday 2027 is the Monday after the change.
+		expect(view({ from: "2027-03-25" })[4]).toMatchObject({
+			date: "2027-03-29",
+			status: "holiday",
+			holiday: "easter_monday",
+		});
+		expect(view({ from: "2027-10-28" })[4]).toMatchObject({
+			date: "2027-11-01",
+			status: "holiday",
+		});
 	});
 });

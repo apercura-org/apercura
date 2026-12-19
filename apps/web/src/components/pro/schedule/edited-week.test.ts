@@ -2,7 +2,12 @@ import { Time } from "@internationalized/date";
 import { describe, expect, it } from "vitest";
 import { dayFault, editedWeek, suggestedRange, weekOf } from "./edited-week";
 
-const range = (key: string, opens: Time | null, closes: Time | null) => ({ key, opens, closes });
+const range = (key: string, opens: Time | null, closes: Time | null) => ({
+	key,
+	opens,
+	closes,
+	kind: "appointment" as const,
+});
 
 describe("the edited week", () => {
 	it("gives back the week it was given, the end of a day included", () => {
@@ -52,5 +57,18 @@ describe("the edited week", () => {
 		expect(shown([range("a", new Time(8), new Time(12))])).toEqual(["14:00", "18:00"]);
 		expect(shown([range("a", new Time(14), new Time(18))])).toEqual([null, null]);
 		expect(shown([range("a", new Time(14), new Time(0))])).toEqual([null, null]);
+	});
+
+	it("keeps the kind of each range, and saves the default as nothing", () => {
+		const week = {
+			2: [
+				{ start: "09:00", end: "12:00", kind: "walk_in" as const },
+				{ start: "14:00", end: "16:00" },
+			],
+		};
+		const edited = editedWeek(week);
+		expect(edited[2].map((item) => item.kind)).toEqual(["walk_in", "appointment"]);
+		expect(weekOf(edited)[2]).toEqual(week[2]);
+		expect(suggestedRange(edited[2].slice(0, 1)).kind).toBe("walk_in");
 	});
 });

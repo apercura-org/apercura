@@ -248,12 +248,16 @@ test("the owner enters the week of a place, with the keyboard, and the page show
 
 	await page.goto(PUBLIC);
 	const places = page.getByRole("main");
-	await expect(places.getByText("09:00–12:00")).toHaveCount(4);
-	await expect(places.getByText("14:00–18:30")).toHaveCount(4);
+	// The usual week, apart from the days by date under it.
+	const week = places.getByRole("list").filter({ has: page.getByText("Lundi", { exact: true }) });
+	await expect(week.getByText("09:00–12:00")).toHaveCount(4);
+	await expect(week.getByText("14:00–18:30")).toHaveCount(4);
+	await expect(places.getByText("Prochains jours")).toBeVisible();
 	await expect(places.getByText("Sur rendez-vous uniquement")).toBeVisible();
 	await expect(places.getByText("Deuxième étage, sonner deux fois.")).toBeVisible();
 	await expect(places.getByText(/^Non renseigné :.*Horaires/)).toHaveCount(0);
-	expect(await hoursInJsonLd()).toEqual([
+	// The week; a public holiday in the next 14 days adds a dated closure after it.
+	expect((await hoursInJsonLd()).filter((spec) => !spec.validFrom)).toEqual([
 		{
 			"@type": "OpeningHoursSpecification",
 			dayOfWeek: ["Monday", "Tuesday", "Thursday", "Friday"].map(
@@ -271,6 +275,95 @@ test("the owner enters the week of a place, with the keyboard, and the page show
 			closes: "18:30",
 		},
 	]);
+});
+
+test("special hours on a day show by date on the page, and a closed one leaves booking", async () => {
+	test.setTimeout(150_000);
+	const closed = day(2);
+	const special = day(3);
+	// The free times offered on a day, in the booking panel's first week.
+	const firstSlotOn = async (date: ReturnType<typeof day>) => {
+		await page.goto(`${PUBLIC}?rdv=1`);
+		await expect(firstFreeCell(panel(page))).toBeVisible();
+		return (
+			panel(page)
+				// The grid writes the first of a month without the ordinal.
+				.locator(
+					`[role="gridcell"][aria-label*=" ${date.short.replace(/^1er /, "1 ")}"]:not([aria-disabled])`,
+				)
+				.count()
+		);
+	};
+	expect(await firstSlotOn(closed)).toBeGreaterThan(0);
+
+	await page.goto("/fr/pro/horaires");
+	await expect(page.getByText("Aucun horaire exceptionnel prévu.")).toBeVisible();
+	const add = page.getByRole("button", { name: "Ajouter des horaires exceptionnels" });
+	await add.press("Enter");
+	let dialog = page.getByRole("dialog", { name: "Ajouter des horaires exceptionnels" });
+	await typeDate(dialog.getByLabel("Jour", { exact: true }), closed.iso);
+	await dialog.getByRole("checkbox", { name: "Fermé toute la journée" }).press("Space");
+	await dialog.getByLabel("Note pour les patients (facultatif)").fill("Inventaire.");
+	await checkBothWidths();
+	await dialog
+		.getByRole("button", { name: "Enregistrer les horaires exceptionnels" })
+		.press("Enter");
+	await expect(dialog).toBeHidden();
+	await expect(page.getByText("Horaires exceptionnels enregistrés.")).toBeVisible();
+
+	// Another day: special hours without an appointment.
+	await add.click();
+	dialog = page.getByRole("dialog", { name: "Ajouter des horaires exceptionnels" });
+	await typeDate(dialog.getByLabel("Jour", { exact: true }), special.iso);
+	await dialog.getByRole("combobox", { name: "Horaires, type" }).click();
+	await page.getByRole("option", { name: "Sans RDV", exact: true }).click();
+	await dialog.getByRole("button", { name: "Enregistrer les horaires exceptionnels" }).click();
+	await expect(dialog).toBeHidden();
+	await expect(page.getByRole("listitem").filter({ hasText: special.full })).toContainText(
+		"09:00–12:00 (Sans RDV)",
+	);
+	await expectNoAxeViolations(page);
+	await shoot("editor-special-hours");
+
+	await page.goto(PUBLIC);
+	const upcoming = page
+		.getByRole("main")
+		.getByRole("definition")
+		.filter({ has: page.getByText("Fermeture exceptionnelle") });
+	await expect(upcoming.first()).toContainText("Inventaire.");
+	await expect(page.getByText("Horaires exceptionnels").first()).toBeVisible();
+	await expect(page.getByText("· Sans RDV").first()).toBeVisible();
+	// Every range then says what it is for, the week's included.
+	await expect(page.getByText("· Sur RDV au cabinet").first()).toBeVisible();
+	// The second week behind a disclosure that works without a script.
+	await page.getByText("La semaine suivante").click();
+	await checkBothWidths();
+	await shoot("public-next-days");
+	const dated = (await hoursInJsonLd()).filter((spec) => spec.validFrom);
+	expect(dated).toContainEqual({
+		"@type": "OpeningHoursSpecification",
+		opens: "00:00",
+		closes: "00:00",
+		validFrom: closed.iso,
+		validThrough: closed.iso,
+	});
+	expect(dated).toContainEqual({
+		"@type": "OpeningHoursSpecification",
+		opens: "09:00",
+		closes: "12:00",
+		validFrom: special.iso,
+		validThrough: special.iso,
+	});
+	expect(await firstSlotOn(closed)).toBe(0);
+
+	// Taken off: the day is back to the week, and to booking.
+	await page.goto("/fr/pro/horaires");
+	for (const date of [closed, special]) {
+		await page.getByRole("button", { name: `Supprimer, ${date.full}` }).click();
+		await expect(page.getByText("Horaires exceptionnels supprimés.")).toBeVisible();
+	}
+	await expect(page.getByText("Aucun horaire exceptionnel prévu.")).toBeVisible();
+	expect(await firstSlotOn(closed)).toBeGreaterThan(0);
 });
 
 test("an absence shows on the public pages and closes its days to booking until it is deleted", async () => {

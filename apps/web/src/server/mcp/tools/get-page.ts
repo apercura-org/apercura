@@ -7,6 +7,7 @@ import {
 	withoutTrunkZero,
 } from "@apercura/core";
 import { isDutyPharmacy } from "@apercura/core/duty";
+import { hasOpeningHours } from "@apercura/core/schedule";
 import { isProtectedTitle } from "@apercura/core/taxonomy";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
@@ -82,11 +83,41 @@ function phoneOf(stored: string | null | undefined) {
 	return stored ? { display: formatPhone(stored), e164: withoutTrunkZero(stored) } : null;
 }
 
-/** The hours the page's owner states for a place, by ISO weekday (a day left out is closed). */
-function hoursOf(schedule: PractitionerSchedule | null, siteId: number) {
+/**
+ * The hours the page's owner states for a place, by ISO weekday (a day left out is closed; a
+ * range's `kind` left out is by appointment at the place), then the next 14 days by date as the
+ * page prints them: each day's status, its ranges, the public holiday, the note of special hours
+ * and the locum, whose page is linked while it is online.
+ */
+function hoursOf(schedule: PractitionerSchedule | null, siteId: number, locale: Locale) {
 	const hours = schedule?.hours.find((item) => item.siteId === siteId);
 	return hours
-		? { week: hours.week, byAppointmentOnly: hours.byAppointmentOnly, note: hours.note }
+		? {
+				week: hours.week,
+				byAppointmentOnly: hours.byAppointmentOnly,
+				closesOnHolidays: hours.closesOnHolidays,
+				note: hours.note,
+				nextDays: hasOpeningHours(hours.week)
+					? hours.days.map((day) => ({
+							date: day.date,
+							status: day.status,
+							ranges: day.ranges,
+							publicHoliday: day.holiday,
+							note: day.status === "exception" ? day.note : null,
+							locum: day.locum
+								? {
+										name: day.locum.name,
+										url: day.locum.slug
+											? absoluteUrl(
+													{ pathname: "/praticien/[slug]", params: { slug: day.locum.slug } },
+													locale,
+												)
+											: null,
+									}
+								: null,
+						}))
+					: [],
+			}
 		: null;
 }
 
@@ -213,7 +244,7 @@ export async function describePractitioner(
 						locale,
 					)
 				: null,
-			openingHours: hoursOf(schedule, site.site.id),
+			openingHours: hoursOf(schedule, site.site.id, locale),
 			newPatients: newPatientsOf(schedule, site.site.id),
 		})),
 		// Running or starting within 30 days, as the page announces them.

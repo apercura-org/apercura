@@ -22,6 +22,7 @@ import {
 	availabilityRules,
 	calendars,
 	practitionerAbsences,
+	practitionerHoursExceptions,
 } from "@apercura/db/schema";
 import { and, eq, gt, inArray, isNull, lt, ne, or, sql } from "drizzle-orm";
 import type { Executor } from "~/server/db-executor";
@@ -116,15 +117,17 @@ async function loadRules(db: Executor, calendar: CalendarRow): Promise<Availabil
 }
 
 /**
- * The calendar's own exceptions, and the absences its practitioner declared for this place or
- * every place (`directory.practitioner_absences`) as closed days: what the engine offers and what
- * it accepts leave the same days out.
+ * The calendar's own exceptions, and as closed days the absences its practitioner declared for
+ * this place or every place (`directory.practitioner_absences`) and the days their opening hours
+ * say this place is closed (`directory.practitioner_hours_exceptions` without a range): what the
+ * engine offers and what it accepts leave the same days out. An exception's special ranges change
+ * nothing here: the agenda's own rules say when booking offers times, never the opening hours.
  */
 async function loadExceptions(
 	db: Executor,
 	calendar: CalendarRow,
 ): Promise<AvailabilityException[]> {
-	const [rows, absences] = await Promise.all([
+	const [rows, absences, closedDays] = await Promise.all([
 		db
 			.select()
 			.from(availabilityExceptions)
@@ -142,6 +145,16 @@ async function loadExceptions(
 					or(isNull(practitionerAbsences.siteId), eq(practitionerAbsences.siteId, calendar.siteId)),
 				),
 			),
+		db
+			.select({ day: practitionerHoursExceptions.day })
+			.from(practitionerHoursExceptions)
+			.where(
+				and(
+					eq(practitionerHoursExceptions.practitionerId, calendar.practitionerId),
+					eq(practitionerHoursExceptions.siteId, calendar.siteId),
+					sql`jsonb_array_length(${practitionerHoursExceptions.ranges}) = 0`,
+				),
+			),
 	]);
 	const exceptions = rows.map((row): AvailabilityException => {
 		const base = { kind: row.kind as "closed" | "open", typeIds: row.typeIds };
@@ -152,6 +165,12 @@ async function loadExceptions(
 	return [
 		...exceptions,
 		...absences.map((days) => ({ kind: "closed" as const, span: "days" as const, ...days })),
+		...closedDays.map(({ day }) => ({
+			kind: "closed" as const,
+			span: "days" as const,
+			fromDate: day,
+			untilDate: day,
+		})),
 	];
 }
 

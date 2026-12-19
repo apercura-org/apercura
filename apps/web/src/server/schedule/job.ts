@@ -2,7 +2,7 @@ import { type AbsencePhase, absencePhase } from "@apercura/core/schedule";
 import { instantToLocalDate } from "@apercura/core/time";
 import type { Database } from "@apercura/db";
 import { cacheTags } from "../cache-tags";
-import { SCHEDULE_PRACTICE_KINDS } from "./read";
+import { SCHEDULE_PRACTICE_KINDS, shownPlaces } from "./read";
 import { scheduleTimeZone } from "./time-zone";
 
 /** Absences are deleted this long after their last day: nothing shows them any more. */
@@ -67,6 +67,59 @@ export async function refreshAbsences(
 	const last = new Date(nowMs - ABSENCE_RETENTION_DAYS * 86_400_000).toISOString().slice(0, 10);
 	const deleted = await sql`
 		DELETE FROM directory.practitioner_absences WHERE ends_on < ${last}::date
+	`;
+	return { changed: changed.length, revalidated, deleted: deleted.count };
+}
+
+type HoursRow = {
+	practitionerId: number;
+	siteId: number;
+	displayedOn: string | null;
+	country: string;
+	regionCode: string | null;
+};
+
+/**
+ * Expires the cached pages that print a place's hours by date when the civil day changes there,
+ * so "today" moves on at midnight without a visit. What the pages were last told is kept on the
+ * hours (`displayed_on`), written once the app took every tag, as for absences.
+ *
+ * Then deletes the dated exceptions whose day is {@link ABSENCE_RETENTION_DAYS} days old.
+ */
+export async function refreshDatedHours(
+	db: Database,
+	nowMs: number,
+	revalidate: (tags: readonly string[]) => Promise<number>,
+) {
+	const sql = db.$client;
+	const rows = await sql<HoursRow[]>`
+		SELECT DISTINCT ON (h.practitioner_id, h.site_id) h.practitioner_id AS "practitionerId",
+			h.site_id AS "siteId", h.displayed_on::text AS "displayedOn", p.country,
+			pl.department_code AS "regionCode"
+		FROM ${shownPlaces(sql)}
+		JOIN directory.practitioner_opening_hours h
+			ON h.practitioner_id = p.id AND h.site_id = a.site_id
+		LEFT JOIN directory.places pl ON pl.id = s.place_id
+		ORDER BY h.practitioner_id, h.site_id
+	`;
+	const changed = rows.flatMap((row) => {
+		const today = instantToLocalDate(nowMs, scheduleTimeZone(row.country, row.regionCode));
+		const day = today.toString();
+		return row.displayedOn === day ? [] : [{ ...row, day }];
+	});
+	const tags = [...new Set(changed.map((row) => cacheTags.schedule(row.practitionerId)))];
+	const revalidated = tags.length > 0 ? await revalidate(tags) : 0;
+	if (revalidated === tags.length) {
+		for (const { practitionerId, siteId, day } of changed) {
+			await sql`
+				UPDATE directory.practitioner_opening_hours SET displayed_on = ${day}::date
+				WHERE practitioner_id = ${practitionerId} AND site_id = ${siteId}
+			`;
+		}
+	}
+	const last = new Date(nowMs - ABSENCE_RETENTION_DAYS * 86_400_000).toISOString().slice(0, 10);
+	const deleted = await sql`
+		DELETE FROM directory.practitioner_hours_exceptions WHERE day < ${last}::date
 	`;
 	return { changed: changed.length, revalidated, deleted: deleted.count };
 }
