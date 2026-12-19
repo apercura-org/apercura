@@ -9,7 +9,7 @@ import {
 	parsePracticeSiteSections,
 } from "@apercura/core/practice-site";
 import { feesStated } from "@apercura/core/profile";
-import { hasOpeningHours, ISO_WEEKDAYS } from "@apercura/core/schedule";
+import { hasOpeningHours, ISO_WEEKDAYS, showsRangeKinds } from "@apercura/core/schedule";
 import { getTranslations } from "next-intl/server";
 import { emergencyNumbersText } from "~/lib/emergency-numbers";
 import { genderOf, getTaxonomyLabels } from "~/lib/labels";
@@ -21,8 +21,10 @@ import { openingHoursInput } from "~/lib/schedule-structured-data";
 import {
 	absenceMessage,
 	civilDateText,
+	dayText,
 	isWholeDay,
 	rangeText,
+	timeText,
 	weekdayLabel,
 } from "~/lib/schedule-text";
 import { CONTENT_LANGUAGES } from "~/lib/seo";
@@ -91,6 +93,17 @@ export interface PracticeSiteView {
 					place: string;
 					days: { day: string; ranges: string[] }[];
 					notes: string[];
+					/** The days ahead by date; left out of the export, which nobody refreshes. */
+					upcoming: {
+						heading: string;
+						days: {
+							date: string;
+							/** "lun. 21 déc.", and in full for a screen reader. */
+							label: string;
+							spoken: string;
+							lines: { text: string; spoken?: string }[];
+						}[];
+					} | null;
 			  }[]
 			| null;
 		fees: { facts: Fact[]; note: string | null; source: string; notice: string } | null;
@@ -174,7 +187,58 @@ export async function practiceSiteView(
 	const hours = places.flatMap((place) => {
 		const stated = schedule?.hours.find((entry) => entry.siteId === place.site.id);
 		if (!stated) return [];
+		const labelled = showsRangeKinds([
+			...Object.values(stated.week).flat(),
+			...stated.days.flatMap((day) => day.ranges),
+		]);
+		const rangeLines = (ranges: (typeof stated.days)[number]["ranges"]) =>
+			ranges.map((range) => ({
+				text: `${rangeText(range, locale)}${
+					labelled ? ` · ${tSchedule(`kind.${range.kind ?? "appointment"}`)}` : ""
+				}`,
+				spoken: `${tSchedule("rangeSpoken", {
+					start: timeText(range.start, locale),
+					end: timeText(range.end, locale),
+				})}${labelled ? `, ${tSchedule(`kind.${range.kind ?? "appointment"}`)}` : ""}`,
+			}));
+		const statusOf = (day: (typeof stated.days)[number]) =>
+			day.status === "absent"
+				? tSchedule("day.absent")
+				: day.status === "holiday"
+					? tSchedule("day.holiday")
+					: day.status === "closed"
+						? tSchedule("closed")
+						: day.status === "exception"
+							? tSchedule(day.ranges.length === 0 ? "day.exceptionClosed" : "day.exceptionOpen")
+							: day.holiday
+								? tSchedule("day.holidayOpen")
+								: null;
 		return {
+			upcoming: hasOpeningHours(stated.week)
+				? {
+						heading: tSchedule("nextDays"),
+						days: stated.days.map((day) => {
+							const status = statusOf(day);
+							return {
+								date: day.date,
+								label: dayText(day.date, locale, "short"),
+								spoken: dayText(day.date, locale, "long"),
+								lines: [
+									...(status ? [{ text: status }] : []),
+									...rangeLines(day.ranges),
+									...(day.status === "exception" && day.note ? [{ text: day.note }] : []),
+									...(day.locum
+										? [
+												{
+													text: tSchedule("day.locumName", { name: day.locum.name }),
+												},
+											]
+										: []),
+								],
+							};
+						}),
+					}
+				: null,
 			place: placeName(place),
 			days: hasOpeningHours(stated.week)
 				? ISO_WEEKDAYS.map((weekday) => {

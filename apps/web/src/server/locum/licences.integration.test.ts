@@ -1034,6 +1034,7 @@ describe.skipIf(!url)("student licences (database)", { timeout: 60_000 }, async 
 					startsOn: day(10).date,
 					endsOn: day(11).date,
 					everyDay: true,
+					dates: [day(10).date, day(11).date],
 				},
 			]);
 			const { calendars: open } = await app(userId).booking.options({

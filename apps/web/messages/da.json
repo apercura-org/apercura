@@ -1526,7 +1526,29 @@
 			"save": "Gem tiderne",
 			"order": "Hver lukketid skal ligge efter åbningstiden.",
 			"overlap": "Disse tider overlapper.",
-			"missing": "Angiv både åbningstid og lukketid."
+			"missing": "Angiv både åbningstid og lukketid.",
+			"kind": "type",
+			"closesOnHolidays": "Lukket på helligdage",
+			"closesOnHolidaysHint": "Din side viser helligdage som lukket. Fjern fluebenet, hvis du har åbent som normalt."
+		},
+		"exceptions": {
+			"heading": "Særlige åbningstider",
+			"lead": "En dag med andre tider end normalt, eller lukket: en ekstraordinær lukning, en helligdag, hvor du har åbent. Din side viser dem de næste 14 dage i stedet for ugens tider.",
+			"empty": "Ingen særlige åbningstider planlagt.",
+			"add": "Tilføj særlige åbningstider",
+			"editTitle": "Redigér de særlige åbningstider",
+			"edit": "Redigér",
+			"delete": "Slet",
+			"place": "Sted",
+			"day": "Dag",
+			"closed": "Lukket hele dagen",
+			"save": "Gem de særlige åbningstider",
+			"saved": "Særlige åbningstider gemt.",
+			"deleted": "Særlige åbningstider slettet.",
+			"past": "Denne dag er allerede gået.",
+			"tooFar": "Vælg en dag inden for det kommende år.",
+			"overlap": "Dette sted har allerede særlige åbningstider den dag.",
+			"tooMany": "Der er for mange særlige åbningstider. Slet en først."
 		},
 		"newPatients": {
 			"heading": "Nye patienter",
@@ -1582,6 +1604,24 @@
 			"waitingList": "Venteliste for nye patienter",
 			"closed": "Tager ikke nye patienter",
 			"statedOn": "Oplyst den {date}"
+		},
+		"nextDays": "De næste dage",
+		"moreDays": "Ugen efter",
+		"rangeSpoken": "fra {start} til {end}",
+		"day": {
+			"absent": "Fraværende",
+			"holiday": "Helligdag, lukket",
+			"holidayOpen": "Helligdag",
+			"exceptionClosed": "Undtagelsesvis lukket",
+			"exceptionOpen": "Særlige åbningstider",
+			"locum": "Vikar: <who>{name}</who>",
+			"locumName": "Vikar: {name}"
+		},
+		"kind": {
+			"appointment": "Efter aftale i klinikken",
+			"walk_in": "Uden aftale",
+			"home_visit": "Hjemmebesøg",
+			"video": "Videokonsultation"
 		}
 	},
 	"Gdpr": {

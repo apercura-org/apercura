@@ -193,6 +193,8 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"schedule.saveNewPatients": PAGE_WRITE,
 	"schedule.saveAbsence": anyTeam({ page: ["update"] }),
 	"schedule.deleteAbsence": anyTeam({ page: ["update"] }),
+	"schedule.saveException": anyTeam({ page: ["update"] }),
+	"schedule.deleteException": anyTeam({ page: ["update"] }),
 
 	// A practice's page alone, as the statement about new patients (FEATURE_ANNOUNCEMENTS).
 	"announcements.get": PAGE_READ,

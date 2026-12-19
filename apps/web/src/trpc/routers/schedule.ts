@@ -1,13 +1,20 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { absenceSchema, newPatientsSchema, openingHoursSchema } from "~/lib/schedule-schema";
+import {
+	absenceSchema,
+	hoursExceptionSchema,
+	newPatientsSchema,
+	openingHoursSchema,
+} from "~/lib/schedule-schema";
 import { refreshNextFree } from "~/server/booking/next-free";
 import { practitionerOfOrganization } from "~/server/profile/service";
 import {
 	deleteAbsence,
+	deleteHoursException,
 	expireSchedulePages,
 	type ScheduleError,
 	saveAbsence,
+	saveHoursException,
 	saveNewPatients,
 	saveOpeningHours,
 	scheduleEditorData,
@@ -25,6 +32,7 @@ const CODE_FOR: Record<ScheduleError["code"], TRPCError["code"]> = {
 	NOT_APPLICABLE: "BAD_REQUEST",
 	OVERLAP: "CONFLICT",
 	PAST: "BAD_REQUEST",
+	TOO_FAR: "BAD_REQUEST",
 	TOO_MANY: "BAD_REQUEST",
 };
 
@@ -97,6 +105,34 @@ export const scheduleRouter = createTRPCRouter({
 			return saved;
 		}),
 	),
+
+	// A day closed by an exception offers no online booking: the next free time moves with it.
+	saveException: editPage.input(hoursExceptionSchema).mutation(({ ctx, input }) =>
+		scheduleCall(async () => {
+			const practitioner = await practitionerOfOrganization(ctx.db(), ctx.organizationId);
+			const nowMs = (ctx.now ?? Date.now)();
+			const saved = await saveHoursException(ctx.db(), {
+				practitionerId: practitioner.id,
+				nowMs,
+				exception: input,
+			});
+			await refreshNextFree(ctx.db(), practitioner.id, nowMs);
+			expireSchedulePages(practitioner.id);
+			return saved;
+		}),
+	),
+
+	deleteException: editPage
+		.input(z.object({ id: z.number().int().positive() }))
+		.mutation(({ ctx, input }) =>
+			scheduleCall(async () => {
+				const practitioner = await practitionerOfOrganization(ctx.db(), ctx.organizationId);
+				await deleteHoursException(ctx.db(), practitioner.id, input.id);
+				await refreshNextFree(ctx.db(), practitioner.id, (ctx.now ?? Date.now)());
+				expireSchedulePages(practitioner.id);
+				return { ok: true as const };
+			}),
+		),
 
 	deleteAbsence: editPage
 		.input(z.object({ id: z.number().int().positive() }))

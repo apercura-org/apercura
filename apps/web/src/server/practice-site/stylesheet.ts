@@ -33,6 +33,7 @@ address{font-style:normal}
 h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.375rem);line-height:1.15;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
 h2{font-size:1.625rem;line-height:1.35;font-weight:600;text-wrap:balance}
 h3{font-size:1.125rem;line-height:1.5;font-weight:600}
+h4{margin:1.5rem 0 .5rem;font-size:1rem;line-height:1.5;font-weight:600}
 a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:.25rem}
@@ -72,6 +73,7 @@ th,td{padding:.5rem 0;border-top:1px solid var(--rule);font-weight:400;text-alig
 tr:first-child>*{border-top:0}
 th{width:45%;padding-right:1rem}
 td span{display:block}
+td span span{display:inline}
 h3+table,h3+address,h3+p{margin-top:.5rem}
 table+p{margin-top:.75rem}
 .hidden{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

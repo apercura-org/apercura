@@ -1613,7 +1613,29 @@
 			"save": "Uložit hodiny",
 			"order": "Čas zavření musí být vždy po čase otevření.",
 			"overlap": "Tyto hodiny se překrývají.",
-			"missing": "Zadejte čas otevření i zavření."
+			"missing": "Zadejte čas otevření i zavření.",
+			"kind": "druh",
+			"closesOnHolidays": "O svátcích zavřeno",
+			"closesOnHolidaysHint": "Vaše stránka ukazuje svátky jako zavřené. Zrušte zaškrtnutí, pokud máte otevřeno jako obvykle."
+		},
+		"exceptions": {
+			"heading": "Mimořádné hodiny",
+			"lead": "Den s jinými hodinami než obvykle nebo zavřeno: mimořádné uzavření, svátek, kdy máte otevřeno. Vaše stránka je ukazuje na příštích 14 dní místo týdenních hodin.",
+			"empty": "Žádné mimořádné hodiny nejsou naplánovány.",
+			"add": "Přidat mimořádné hodiny",
+			"editTitle": "Upravit mimořádné hodiny",
+			"edit": "Upravit",
+			"delete": "Smazat",
+			"place": "Místo",
+			"day": "Den",
+			"closed": "Celý den zavřeno",
+			"save": "Uložit mimořádné hodiny",
+			"saved": "Mimořádné hodiny uloženy.",
+			"deleted": "Mimořádné hodiny smazány.",
+			"past": "Tento den už uplynul.",
+			"tooFar": "Vyberte den v příštím roce.",
+			"overlap": "Toto místo už má v ten den mimořádné hodiny.",
+			"tooMany": "Mimořádných hodin je příliš mnoho. Nejprve některé smažte."
 		},
 		"newPatients": {
 			"heading": "Noví pacienti",
@@ -1669,6 +1691,24 @@
 			"waitingList": "Pořadník pro nové pacienty",
 			"closed": "Nepřijímá nové pacienty",
 			"statedOn": "Uvedeno {date}"
+		},
+		"nextDays": "Nejbližší dny",
+		"moreDays": "Další týden",
+		"rangeSpoken": "od {start} do {end}",
+		"day": {
+			"absent": "Nepřítomnost",
+			"holiday": "Svátek, zavřeno",
+			"holidayOpen": "Svátek",
+			"exceptionClosed": "Mimořádně zavřeno",
+			"exceptionOpen": "Mimořádné hodiny",
+			"locum": "Zástup: <who>{name}</who>",
+			"locumName": "Zástup: {name}"
+		},
+		"kind": {
+			"appointment": "Na objednání v ordinaci",
+			"walk_in": "Bez objednání",
+			"home_visit": "Návštěvy doma",
+			"video": "Videokonzultace"
 		}
 	},
 	"Admin": {

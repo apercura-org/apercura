@@ -543,6 +543,7 @@ export default async function PractitionerPage({ params }: Props) {
 											? (schedule?.hours.find((item) => item.siteId === site.site.id) ?? null)
 											: undefined
 									}
+									closes={listsPractices(payload.country) || institution}
 									newPatients={schedule?.newPatients.find((item) => item.siteId === site.site.id)}
 									listingSlug={payload.listingSlug}
 									slovenian={

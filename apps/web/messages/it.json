@@ -4617,7 +4617,29 @@
 			"save": "Salvare gli orari",
 			"order": "Ogni ora di chiusura deve essere successiva alla sua ora di apertura.",
 			"overlap": "Questi orari si sovrappongono.",
-			"missing": "Indichi l’ora di apertura e quella di chiusura."
+			"missing": "Indichi l’ora di apertura e quella di chiusura.",
+			"kind": "tipo",
+			"closesOnHolidays": "Chiuso nei giorni festivi",
+			"closesOnHolidaysHint": "La sua pagina mostra i giorni festivi come chiusi. Tolga la spunta se apre come al solito."
+		},
+		"exceptions": {
+			"heading": "Orari straordinari",
+			"lead": "Un giorno con orari diversi dal solito, o chiuso: una chiusura straordinaria, un festivo in cui apre. La sua pagina li mostra nei prossimi 14 giorni, al posto degli orari della settimana.",
+			"empty": "Nessun orario straordinario previsto.",
+			"add": "Aggiungi orari straordinari",
+			"editTitle": "Modifica gli orari straordinari",
+			"edit": "Modificare",
+			"delete": "Eliminare",
+			"place": "Sede",
+			"day": "Giorno",
+			"closed": "Chiuso tutto il giorno",
+			"save": "Salva gli orari straordinari",
+			"saved": "Orari straordinari salvati.",
+			"deleted": "Orari straordinari eliminati.",
+			"past": "Questo giorno è già passato.",
+			"tooFar": "Scelga un giorno entro il prossimo anno.",
+			"overlap": "Questa sede ha già orari straordinari quel giorno.",
+			"tooMany": "Ci sono troppi orari straordinari. Ne elimini prima uno."
 		},
 		"newPatients": {
 			"heading": "Nuovi pazienti",
@@ -4663,7 +4685,9 @@
 			"link": "Aprire l’agenda",
 			"newPatientsRefused": "La sua prenotazione online rifiuta i nuovi pazienti in questo luogo.",
 			"newPatientsAccepted": "La sua prenotazione online accetta ancora nuovi pazienti in questo luogo.",
-			"newPatientsLink": "Aprire le impostazioni dell’agenda"
+			"newPatientsLink": "Aprire le impostazioni dell’agenda",
+			"exceptionsNote": "Un giorno chiuso qui non offre appuntamenti online; gli orari straordinari non cambiano gli orari offerti dalla sua agenda.",
+			"exceptionClosed": "La prenotazione online non offre alcun orario quel giorno."
 		}
 	},
 	"Schedule": {
@@ -4690,7 +4714,25 @@
 		"replacedDay": "Sostituzione affidata a <who>{name}</who> il {from}.",
 		"replacedDates": "Sostituzione affidata a <who>{name}</who> dal {from} al {until}.",
 		"replacedSome": "Sostituzione affidata a <who>{name}</who> in alcuni giorni, dal {from} al {until}.",
-		"replacedByStudent": "{name} studia {profession, select, 10 {medicina} 40 {odontoiatria} other {ostetricia}}."
+		"replacedByStudent": "{name} studia {profession, select, 10 {medicina} 40 {odontoiatria} other {ostetricia}}.",
+		"nextDays": "Prossimi giorni",
+		"moreDays": "La settimana successiva",
+		"rangeSpoken": "dalle {start} alle {end}",
+		"day": {
+			"absent": "Assenza",
+			"holiday": "Festivo, chiuso",
+			"holidayOpen": "Giorno festivo",
+			"exceptionClosed": "Chiusura straordinaria",
+			"exceptionOpen": "Orari straordinari",
+			"locum": "Sostituto/a: <who>{name}</who>",
+			"locumName": "Sostituto/a: {name}"
+		},
+		"kind": {
+			"appointment": "Su appuntamento in studio",
+			"walk_in": "Senza appuntamento",
+			"home_visit": "Visite a domicilio",
+			"video": "Televisita"
+		}
 	},
 	"Announcements": {
 		"public": {

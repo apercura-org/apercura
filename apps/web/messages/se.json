@@ -941,7 +941,29 @@
 			"save": "Spara tiderna",
 			"order": "Varje stängningstid måste komma efter öppningstiden.",
 			"overlap": "Tiderna överlappar varandra.",
-			"missing": "Ange både öppningstid och stängningstid."
+			"missing": "Ange både öppningstid och stängningstid.",
+			"kind": "typ",
+			"closesOnHolidays": "Stängt på helgdagar",
+			"closesOnHolidaysHint": "Din sida visar helgdagar som stängda. Avmarkera om du har öppet som vanligt."
+		},
+		"exceptions": {
+			"heading": "Särskilda tider",
+			"lead": "En dag med andra tider än vanligt, eller stängt: en tillfällig stängning, en helgdag då du har öppet. Din sida visar dem de närmaste 14 dagarna i stället för veckans tider.",
+			"empty": "Inga särskilda tider planerade.",
+			"add": "Lägg till särskilda tider",
+			"editTitle": "Ändra de särskilda tiderna",
+			"edit": "Ändra",
+			"delete": "Radera",
+			"place": "Plats",
+			"day": "Dag",
+			"closed": "Stängt hela dagen",
+			"save": "Spara de särskilda tiderna",
+			"saved": "Särskilda tider sparade.",
+			"deleted": "Särskilda tider raderade.",
+			"past": "Den här dagen har redan passerat.",
+			"tooFar": "Välj en dag inom det kommande året.",
+			"overlap": "Den här platsen har redan särskilda tider den dagen.",
+			"tooMany": "Det finns för många särskilda tider. Radera någon först."
 		},
 		"newPatients": {
 			"heading": "Nya patienter",
@@ -997,6 +1019,24 @@
 			"waitingList": "Väntelista för nya patienter",
 			"closed": "Tar inte emot nya patienter",
 			"statedOn": "Uppgett den {date}"
+		},
+		"nextDays": "De närmaste dagarna",
+		"moreDays": "Veckan därpå",
+		"rangeSpoken": "från {start} till {end}",
+		"day": {
+			"absent": "Borta",
+			"holiday": "Helgdag, stängt",
+			"holidayOpen": "Helgdag",
+			"exceptionClosed": "Undantagsvis stängt",
+			"exceptionOpen": "Särskilda tider",
+			"locum": "Vikarie: <who>{name}</who>",
+			"locumName": "Vikarie: {name}"
+		},
+		"kind": {
+			"appointment": "Tidsbokning på mottagningen",
+			"walk_in": "Utan tidsbokning",
+			"home_visit": "Hembesök",
+			"video": "Videobesök"
 		}
 	},
 	"Claim": {

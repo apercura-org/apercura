@@ -12,10 +12,11 @@ import type { PractitionerPayload } from "./types";
  * and what is shown here changes with the day.
  *
  * On time without a visit: `jobs:tick absences` expires the `schedule` tag on the day an absence
- * is announced, starts or ends, `jobs:tick new-patients` when a statement about new patients was
- * not confirmed in time. An entry that holds an absence also lives for an hour only, and none
- * outlives the statements it holds, for an installation whose jobs cannot reach the app (no
- * REVALIDATE_SECRET).
+ * is announced, starts or ends, and each day at midnight at a place whose hours the page prints by
+ * date; `jobs:tick new-patients` when a statement about new patients was not confirmed in time. An
+ * entry that holds an absence also lives for an hour only, a page's none past the next midnight
+ * of its places, and none outlives the statements it holds, for an installation whose jobs cannot
+ * reach the app (no REVALIDATE_SECRET).
  */
 
 const HOUR = 3_600;
@@ -23,18 +24,27 @@ const DAY = 24 * HOUR;
 
 /**
  * The cache life of an entry holding `schedules`; `otherwise` when nothing in it changes by
- * itself. Called in the cached function, whose entry it is about.
+ * itself. Called in the cached function, whose entry it is about. `dated`: the entry prints the
+ * places' days by date, which move on at their midnight.
  */
-function cacheUntilChange(schedules: readonly PractitionerSchedule[], otherwise: "max" | "weeks") {
+function cacheUntilChange(
+	schedules: readonly PractitionerSchedule[],
+	otherwise: "max" | "weeks",
+	dated = false,
+) {
 	const changesWithDay = schedules.some((schedule) => schedule.changesWithDay);
-	const lapses = schedules.flatMap(({ newPatientsUntil }) => newPatientsUntil ?? []);
+	const lapses = schedules.flatMap(({ newPatientsUntil, daysUntil }) => [
+		...(newPatientsUntil === null ? [] : [newPatientsUntil]),
+		...(dated && daysUntil !== null ? [daysUntil] : []),
+	]);
 	if (lapses.length === 0) {
 		if (changesWithDay) cacheLife("hours");
 		else if (otherwise === "max") cacheLife("max");
 		else cacheLife("weeks");
 		return;
 	}
-	// Gone an hour after its statement at the latest: Next.js keeps no shorter entry in a page.
+	// Gone an hour after its statement, or its places' midnight, at the latest: Next.js keeps no
+	// shorter entry in a page.
 	const left = Math.max(Math.floor((Math.min(...lapses) - Date.now()) / 1000), HOUR);
 	cacheLife({
 		stale: 300,
@@ -70,7 +80,7 @@ export async function getPageSchedule(
 		replacement?.practitionerId ? [cacheTags.practitioner(replacement.practitionerId)] : [],
 	);
 	if (locums.length > 0) cacheTag(...locums);
-	cacheUntilChange(schedule ? [schedule] : [], "max");
+	cacheUntilChange(schedule ? [schedule] : [], "max", true);
 	return schedule ?? null;
 }
 

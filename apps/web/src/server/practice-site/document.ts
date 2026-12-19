@@ -167,7 +167,19 @@ const SECTIONS: Record<
 									html`<tr><th scope="row">${day}</th><td>${ranges.map((range) => html`<span>${range}</span>`)}</td></tr>`,
 							)}</tbody></table>`
 						: null
-				}${place.notes.map((note) => html`<p>${note}</p>`)}</div>`,
+				}${place.notes.map((note) => html`<p>${note}</p>`)}${
+					place.upcoming
+						? html`<h4>${place.upcoming.heading}</h4><table><caption class="hidden">${place.upcoming.heading}, ${place.place}</caption><tbody>${place.upcoming.days.map(
+								({ date, label, spoken, lines }) =>
+									html`<tr><th scope="row"><time datetime="${date}"><span aria-hidden="true">${label}</span><span class="hidden">${spoken}</span></time></th><td>${lines.map(
+										(line) =>
+											line.spoken
+												? html`<span><span aria-hidden="true">${line.text}</span><span class="hidden">${line.spoken}</span></span>`
+												: html`<span>${line.text}</span>`,
+									)}</td></tr>`,
+							)}</tbody></table>`
+						: null
+				}</div>`,
 		)}</div>`,
 	fees: (_t, { content }) =>
 		content.fees

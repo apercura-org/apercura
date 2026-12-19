@@ -3,9 +3,11 @@ import { emergencyNumbersOf, emergencyNumbersText } from "./emergency-numbers";
 import {
 	absenceMessage,
 	civilDateText,
+	dayText,
 	isWholeDay,
 	pageAbsence,
 	rangeText,
+	timeText,
 	weekdayLabel,
 } from "./schedule-text";
 
@@ -85,6 +87,22 @@ describe("an absence in words", () => {
 		expect(civilDateText("2027-01-21", "fr")).toBe("21 janvier 2027");
 		expect(civilDateText("2027-01-01", "en")).toBe("1 January 2027");
 		expect(civilDateText("2027-01-01", "de")).toBe("1. Januar 2027");
+	});
+});
+
+describe("a day of the dated view in words", () => {
+	it("names its weekday, short for the eye and in full for a screen reader", () => {
+		expect(dayText("2026-12-21", "fr", "short")).toBe("lun. 21 déc.");
+		expect(dayText("2026-12-21", "fr", "long")).toBe("lundi 21 décembre");
+		expect(dayText("2027-01-01", "fr", "short")).toBe("ven. 1er janv.");
+		expect(dayText("2027-01-01", "fr", "long")).toBe("vendredi 1er janvier");
+		expect(dayText("2027-01-01", "en", "long")).toBe("Friday 1 January");
+		expect(dayText("2027-01-01", "de", "long")).not.toContain("1er");
+	});
+
+	it("writes one time on 24 hours, the end of a day as midnight", () => {
+		expect(timeText("09:05", "fr")).toBe("09:05");
+		expect(timeText("24:00", "fr")).toBe("00:00");
 	});
 });
 

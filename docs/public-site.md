@@ -853,8 +853,10 @@ Next.js separates them with `Vary: rsc, …` and a `?_rsc=` parameter.
   tag, weekly).
 - Opening hours: `openingHoursSpecification`, only from what the owner states
   ([below](#opening-hours-and-absences)): one specification per range with the days that share it
-  (a day that ends at midnight closes at 23:59), and one per announced absence, closed from 00:00
-  to 00:00 between `validFrom` and `validThrough`. Not on a place with an establishment page (one
+  (a day that ends at midnight closes at 23:59), one per announced absence, closed from 00:00
+  to 00:00 between `validFrom` and `validThrough`, and, for the next 14 days, one per public
+  holiday the place closes on and per day it closes by exception (the same dated closure), and one
+  per range of special hours, valid that day only. Not on a place with an establishment page (one
   practitioner's hours there are not the establishment's) nor on a `MedicalOrganization`, which
   schema.org gives none.
 
@@ -866,21 +868,46 @@ show once the page is published:
 - **Opening hours**, per place (`directory.practitioner_opening_hours`): at most four ranges a
   day, "by appointment only" and a note of 200 characters. The page prints the seven days in the
   place's facts, a day without hours as closed, and a place without any among what is not provided.
+  Each range may say what it is for (`kind` in the week's JSON): by appointment at the place (the
+  default, never stored, so a week saved before kinds existed reads as before), walk-in, home
+  visits or video. Once one range of a place is not the default, every range of the place says
+  its kind.
+- **Public holidays**: `closes_on_holidays` (default: yes) shows the place closed on them. They
+  are computed in `@apercura/core/holidays`, with no list to keep and no network: France's eleven
+  days (Easter Monday, Ascension and Whit Monday from Easter), Good Friday and 26 December in
+  Alsace-Moselle (departments 57, 67, 68), and the abolition of slavery in each overseas
+  department on its own day (971 27 May, 972 22 May, 973 10 June, 974 20 December, 976 27 April).
+  Other markets have none yet, and their owners are not asked.
+- **Special hours** (`directory.practitioner_hours_exceptions`): one day at one place, from today
+  to a year ahead, with its own ranges (and kinds) or closed, and a note. Each hangs on the place's
+  opening hours (on delete cascade), so releasing a page or purging a practitioner takes them too.
+- **The next days, by date**: under the week, the page prints the next 7 days, then 7 more behind
+  a disclosure (`<details>`, no script), as a description list: "lun. 21 déc." (in full for a
+  screen reader) and the day's status in words, its ranges (also spoken as "from 09:00 to 12:30")
+  and, on a day a published replacement covers, the locum's name, linked to their page while it
+  is online. One function decides each day, `weekView` in `@apercura/core/schedule`, first rule
+  wins: an absence (unless a locum replaces that day: the place keeps its hours), an exception, a
+  public holiday the place closes on, then the week. The reader (`src/server/schedule/read.ts`)
+  computes the 14 days in the place's time zone; the practitioner page, a structure's page, the
+  practice site (not its export, which nobody refreshes), the structured data and the MCP server
+  read them.
 - **Absences** (`directory.practitioner_absences`): whole days, at one place or every place, with a
   note. The page announces one 30 days before its first day, above everything else: its dates, the
   note, and the market's emergency numbers (`src/lib/emergency-numbers.ts`). Result cards say
   "Away until {date}" while every place is covered. The MCP server's `get_page` gives the same.
 
 Nothing shows for an unclaimed or unpublished page, nor of a place the owner hid; and the page
-never says whether a place is open now, since it is cached and the reader's clock is not the
-place's. The rules are in `@apercura/core/schedule`; one reader (`src/server/schedule/read.ts`)
+never says whether a place is open now, nor which of its days is today, since it is cached and the
+reader's clock is not the place's. The rules are in `@apercura/core/schedule`; one reader (`src/server/schedule/read.ts`)
 serves every surface.
 
 They are never derived from the booking agenda: its weekly windows (`care.availability_rules`) are
 when patients may book online, for some appointment types, between two dates, not when the practice
 is open. The other way round, an absence closes its days to online booking unless the owner unticks
 it: `src/server/booking/availability.ts` reads it as a closed exception, for the times offered and
-for the one a request asks for. Appointments already taken stay; the editor counts them and links
+for the one a request asks for. A day the opening hours close by exception does the same, always;
+special hours on a day change nothing in booking, whose own rules say when it offers times, and
+public holidays neither: an agenda closes on them through its own exceptions. Appointments already taken stay; the editor counts them and links
 to the agenda.
 
 **Cached apart from the page's read model.** The import's circuit breakers count the pages whose
@@ -889,8 +916,11 @@ payload changes, and an absence changes what shows with the day, so neither tabl
 `schedule:{id}`. An edit expires it at once, with `practitioner:{id}`; then `jobs:tick absences`
 sends it through `/api/revalidate` on the day an absence is announced, starts or ends in its
 place's time zone, and writes what the pages were told (`displayed_phase`) only once the app took
-every tag, so a run repeats nothing and a failed one is made again. An entry that holds an absence
-also lives an hour only, for an installation without `REVALIDATE_SECRET`.
+every tag, so a run repeats nothing and a failed one is made again. The same job expires, at
+midnight in each place's time zone, the pages that print its days by date (`displayed_on` on the
+opening hours, written the same way). An entry that holds an absence also lives an hour only, and
+a page's none past the next midnight of its places, for an installation without
+`REVALIDATE_SECRET`.
 
 ## New patients
 

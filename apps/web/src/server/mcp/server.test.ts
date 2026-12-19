@@ -258,7 +258,28 @@ describe("get_page", () => {
 					siteId: 1,
 					week: { 1: [{ start: "09:00", end: "12:30" }] },
 					byAppointmentOnly: true,
+					closesOnHolidays: true,
 					note: null,
+					days: [
+						{
+							date: "2026-12-21",
+							weekday: 1,
+							status: "open",
+							ranges: [{ start: "09:00", end: "12:30" }],
+							holiday: null,
+							note: null,
+							locum: { name: "Dr Remplaçante", slug: "remplacante-1", student: null },
+						},
+						{
+							date: "2026-12-25",
+							weekday: 5,
+							status: "holiday",
+							ranges: [],
+							holiday: "christmas",
+							note: null,
+							locum: null,
+						},
+					],
 				},
 			],
 			newPatients: [{ siteId: 1, status: "open", asFamilyDoctor: false, statedOn: "2026-12-01" }],
@@ -276,10 +297,23 @@ describe("get_page", () => {
 			awayUntil: null,
 			changesWithDay: true,
 			newPatientsUntil: Date.parse("2027-03-01T08:00:00Z"),
+			daysUntil: Date.parse("2026-12-21T23:00:00Z"),
 		});
 		const answer = data(await run(() => getPage({ url: URL_FR })));
 		expect((answer.places as { openingHours: unknown }[])[0]?.openingHours).toMatchObject({
 			byAppointmentOnly: true,
+			nextDays: [
+				{
+					date: "2026-12-21",
+					status: "open",
+					publicHoliday: null,
+					locum: {
+						name: "Dr Remplaçante",
+						url: expect.stringMatching(/\/praticien\/remplacante-1$/),
+					},
+				},
+				{ date: "2026-12-25", status: "holiday", publicHoliday: "christmas", ranges: [] },
+			],
 		});
 		expect(JSON.stringify(answer.places)).toContain("12:30");
 		expect((answer.places as { newPatients: unknown }[])[0]?.newPatients).toEqual({

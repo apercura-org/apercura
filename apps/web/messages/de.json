@@ -4619,7 +4619,29 @@
 			"save": "Zeiten speichern",
 			"order": "Jedes Ende muss nach seinem Beginn liegen.",
 			"overlap": "Diese Zeiten überschneiden sich.",
-			"missing": "Geben Sie Beginn und Ende ein."
+			"missing": "Geben Sie Beginn und Ende ein.",
+			"kind": "Art",
+			"closesOnHolidays": "An Feiertagen geschlossen",
+			"closesOnHolidaysHint": "Ihre Seite zeigt Feiertage als geschlossen. Entfernen Sie das Häkchen, wenn Sie wie gewohnt geöffnet haben."
+		},
+		"exceptions": {
+			"heading": "Besondere Öffnungszeiten",
+			"lead": "Ein Tag mit anderen Zeiten als sonst oder geschlossen: eine Schließung, ein Feiertag, an dem Sie öffnen. Ihre Seite zeigt sie für die nächsten 14 Tage anstelle der Wochenzeiten.",
+			"empty": "Keine besonderen Öffnungszeiten geplant.",
+			"add": "Besondere Öffnungszeiten hinzufügen",
+			"editTitle": "Besondere Öffnungszeiten bearbeiten",
+			"edit": "Bearbeiten",
+			"delete": "Löschen",
+			"place": "Ort",
+			"day": "Tag",
+			"closed": "Den ganzen Tag geschlossen",
+			"save": "Besondere Öffnungszeiten speichern",
+			"saved": "Besondere Öffnungszeiten gespeichert.",
+			"deleted": "Besondere Öffnungszeiten gelöscht.",
+			"past": "Dieser Tag ist bereits vorbei.",
+			"tooFar": "Wählen Sie einen Tag innerhalb des kommenden Jahres.",
+			"overlap": "Für diesen Ort gibt es an diesem Tag bereits besondere Öffnungszeiten.",
+			"tooMany": "Es gibt zu viele besondere Öffnungszeiten. Löschen Sie zuerst welche."
 		},
 		"newPatients": {
 			"heading": "Neue Patientinnen und Patienten",
@@ -4665,7 +4687,9 @@
 			"link": "Kalender öffnen",
 			"newPatientsRefused": "Ihre Online-Terminbuchung lehnt neue Patientinnen und Patienten an diesem Ort ab.",
 			"newPatientsAccepted": "Ihre Online-Terminbuchung nimmt an diesem Ort noch neue Patientinnen und Patienten an.",
-			"newPatientsLink": "Einstellungen des Kalenders öffnen"
+			"newPatientsLink": "Einstellungen des Kalenders öffnen",
+			"exceptionsNote": "An einem hier geschlossenen Tag gibt es keine Online-Termine; besondere Öffnungszeiten ändern die Zeiten Ihres Kalenders nicht.",
+			"exceptionClosed": "Die Online-Terminbuchung bietet an diesem Tag keine Zeit an."
 		}
 	},
 	"Schedule": {
@@ -4692,7 +4716,25 @@
 		"replacedDay": "Vertretung durch <who>{name}</who> am {from}.",
 		"replacedDates": "Vertretung durch <who>{name}</who> vom {from} bis {until}.",
 		"replacedSome": "Vertretung durch <who>{name}</who> an einigen Tagen, vom {from} bis {until}.",
-		"replacedByStudent": "{name} studiert {profession, select, 10 {Medizin} 40 {Zahnmedizin} other {Hebammenkunde}}."
+		"replacedByStudent": "{name} studiert {profession, select, 10 {Medizin} 40 {Zahnmedizin} other {Hebammenkunde}}.",
+		"nextDays": "Nächste Tage",
+		"moreDays": "Die Woche danach",
+		"rangeSpoken": "von {start} bis {end}",
+		"day": {
+			"absent": "Abwesend",
+			"holiday": "Feiertag, geschlossen",
+			"holidayOpen": "Feiertag",
+			"exceptionClosed": "Ausnahmsweise geschlossen",
+			"exceptionOpen": "Besondere Öffnungszeiten",
+			"locum": "Vertretung: <who>{name}</who>",
+			"locumName": "Vertretung: {name}"
+		},
+		"kind": {
+			"appointment": "Mit Termin in der Praxis",
+			"walk_in": "Ohne Termin",
+			"home_visit": "Hausbesuche",
+			"video": "Videosprechstunde"
+		}
 	},
 	"Announcements": {
 		"public": {

@@ -1632,7 +1632,29 @@
 			"save": "Spremi radno vrijeme",
 			"order": "Svako zatvaranje mora biti nakon otvaranja.",
 			"overlap": "Ova se vremena preklapaju.",
-			"missing": "Upišite vrijeme otvaranja i vrijeme zatvaranja."
+			"missing": "Upišite vrijeme otvaranja i vrijeme zatvaranja.",
+			"kind": "vrsta",
+			"closesOnHolidays": "Zatvoreno blagdanima",
+			"closesOnHolidaysHint": "Vaša stranica prikazuje blagdane kao zatvorene. Uklonite oznaku ako radite kao i obično."
+		},
+		"exceptions": {
+			"heading": "Posebno radno vrijeme",
+			"lead": "Dan s drukčijim vremenom od uobičajenog ili zatvoreno: iznimno zatvaranje, blagdan kada radite. Vaša stranica ih prikazuje sljedećih 14 dana umjesto tjednog vremena.",
+			"empty": "Nije planirano posebno radno vrijeme.",
+			"add": "Dodaj posebno radno vrijeme",
+			"editTitle": "Uredi posebno radno vrijeme",
+			"edit": "Uredi",
+			"delete": "Izbriši",
+			"place": "Lokacija",
+			"day": "Dan",
+			"closed": "Zatvoreno cijeli dan",
+			"save": "Spremi posebno radno vrijeme",
+			"saved": "Posebno radno vrijeme spremljeno.",
+			"deleted": "Posebno radno vrijeme izbrisano.",
+			"past": "Taj je dan već prošao.",
+			"tooFar": "Odaberite dan unutar sljedeće godine.",
+			"overlap": "Ova lokacija već ima posebno radno vrijeme tog dana.",
+			"tooMany": "Previše je posebnih radnih vremena. Najprije izbrišite jedno."
 		},
 		"newPatients": {
 			"heading": "Novi pacijenti",
@@ -1688,6 +1710,24 @@
 			"waitingList": "Lista čekanja za nove pacijente",
 			"closed": "Ne prima nove pacijente",
 			"statedOn": "Navedeno {date}"
+		},
+		"nextDays": "Sljedeći dani",
+		"moreDays": "Sljedeći tjedan",
+		"rangeSpoken": "od {start} do {end}",
+		"day": {
+			"absent": "Odsutnost",
+			"holiday": "Blagdan, zatvoreno",
+			"holidayOpen": "Blagdan",
+			"exceptionClosed": "Iznimno zatvoreno",
+			"exceptionOpen": "Posebno radno vrijeme",
+			"locum": "Zamjena: <who>{name}</who>",
+			"locumName": "Zamjena: {name}"
+		},
+		"kind": {
+			"appointment": "Uz dogovor u ordinaciji",
+			"walk_in": "Bez dogovora",
+			"home_visit": "Kućni posjeti",
+			"video": "Videokonzultacija"
 		}
 	},
 	"Admin": {

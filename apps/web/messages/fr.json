@@ -4617,7 +4617,29 @@
 			"save": "Enregistrer les horaires",
 			"order": "Chaque heure de fermeture doit suivre son heure d’ouverture.",
 			"overlap": "Ces horaires se chevauchent.",
-			"missing": "Saisissez l’heure d’ouverture et l’heure de fermeture."
+			"missing": "Saisissez l’heure d’ouverture et l’heure de fermeture.",
+			"kind": "type",
+			"closesOnHolidays": "Fermé les jours fériés",
+			"closesOnHolidaysHint": "Votre page affiche les jours fériés comme fermés. Décochez si vous ouvrez comme d’habitude."
+		},
+		"exceptions": {
+			"heading": "Horaires exceptionnels",
+			"lead": "Un jour aux horaires inhabituels, ou fermé : une fermeture exceptionnelle, un jour férié où vous ouvrez. Votre page les affiche sur les 14 prochains jours, à la place des horaires de la semaine.",
+			"empty": "Aucun horaire exceptionnel prévu.",
+			"add": "Ajouter des horaires exceptionnels",
+			"editTitle": "Modifier les horaires exceptionnels",
+			"edit": "Modifier",
+			"delete": "Supprimer",
+			"place": "Lieu",
+			"day": "Jour",
+			"closed": "Fermé toute la journée",
+			"save": "Enregistrer les horaires exceptionnels",
+			"saved": "Horaires exceptionnels enregistrés.",
+			"deleted": "Horaires exceptionnels supprimés.",
+			"past": "Ce jour est déjà passé.",
+			"tooFar": "Choisissez un jour dans l’année qui vient.",
+			"overlap": "Ce lieu a déjà des horaires exceptionnels ce jour-là.",
+			"tooMany": "Il y a trop d’horaires exceptionnels. Supprimez-en d’abord."
 		},
 		"newPatients": {
 			"heading": "Nouveaux patients",
@@ -4663,7 +4685,9 @@
 			"link": "Ouvrir l’agenda",
 			"newPatientsRefused": "Votre réservation en ligne refuse les nouveaux patients dans ce lieu.",
 			"newPatientsAccepted": "Votre réservation en ligne accepte encore les nouveaux patients dans ce lieu.",
-			"newPatientsLink": "Ouvrir les réglages de l’agenda"
+			"newPatientsLink": "Ouvrir les réglages de l’agenda",
+			"exceptionsNote": "Un jour fermé ici n’offre aucun rendez-vous en ligne ; des horaires exceptionnels ne changent pas les créneaux de votre agenda.",
+			"exceptionClosed": "La prise de rendez-vous en ligne ne propose aucun créneau ce jour-là."
 		}
 	},
 	"Schedule": {
@@ -4690,7 +4714,25 @@
 		"replacedDay": "Remplacement assuré par <who>{name}</who> le {from}.",
 		"replacedDates": "Remplacement assuré par <who>{name}</who> du {from} au {until}.",
 		"replacedSome": "Remplacement assuré par <who>{name}</who> certains jours, du {from} au {until}.",
-		"replacedByStudent": "{name} fait des études {profession, select, 10 {de médecine} 40 {de chirurgie dentaire} other {de sage-femme}}."
+		"replacedByStudent": "{name} fait des études {profession, select, 10 {de médecine} 40 {de chirurgie dentaire} other {de sage-femme}}.",
+		"nextDays": "Prochains jours",
+		"moreDays": "La semaine suivante",
+		"rangeSpoken": "de {start} à {end}",
+		"day": {
+			"absent": "Absence",
+			"holiday": "Férié, fermé",
+			"holidayOpen": "Jour férié",
+			"exceptionClosed": "Fermeture exceptionnelle",
+			"exceptionOpen": "Horaires exceptionnels",
+			"locum": "Remplaçant·e : <who>{name}</who>",
+			"locumName": "Remplaçant·e : {name}"
+		},
+		"kind": {
+			"appointment": "Sur RDV au cabinet",
+			"walk_in": "Sans RDV",
+			"home_visit": "Visites à domicile",
+			"video": "Téléconsultation"
+		}
 	},
 	"Announcements": {
 		"public": {

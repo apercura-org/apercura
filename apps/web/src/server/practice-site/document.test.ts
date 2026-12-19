@@ -31,6 +31,23 @@ const VIEW: PracticeSiteView = {
 				place: "Cabinet",
 				days: [{ day: "Lundi", ranges: ["09:00–12:00", "14:00–18:00"] }],
 				notes: ["Sur rendez-vous uniquement"],
+				upcoming: {
+					heading: "Prochains jours",
+					days: [
+						{
+							date: "2026-12-25",
+							label: "ven. 25 déc.",
+							spoken: "vendredi 25 décembre",
+							lines: [{ text: "Férié, fermé" }],
+						},
+						{
+							date: "2026-12-28",
+							label: "lun. 28 déc.",
+							spoken: "lundi 28 décembre",
+							lines: [{ text: "09:00–12:00", spoken: "de 09:00 à 12:00" }],
+						},
+					],
+				},
 			},
 		],
 		fees: {
@@ -100,6 +117,16 @@ describe("the pages of a practice site", () => {
 			"presentation",
 		]);
 		expect(page).not.toContain("Consultation");
+	});
+
+	it("prints the days ahead by date, each named in full for a screen reader", async () => {
+		const page = await siteHomePage(SERVED);
+		expect(page).toContain("<h4>Prochains jours</h4>");
+		expect(page).toContain(
+			'<time datetime="2026-12-25"><span aria-hidden="true">ven. 25 déc.</span><span class="hidden">vendredi 25 décembre</span></time>',
+		);
+		expect(page).toContain("<span>Férié, fermé</span>");
+		expect(page).toContain('<span class="hidden">de 09:00 à 12:00</span>');
 	});
 
 	it("says first when the practitioner is away, then whom to call", async () => {

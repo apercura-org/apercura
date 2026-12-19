@@ -1550,7 +1550,29 @@
 			"save": "Saglabāt darba laiku",
 			"order": "Slēgšanas laikam jābūt pēc atvēršanas laika.",
 			"overlap": "Šie laiki pārklājas.",
-			"missing": "Ievadiet atvēršanas un slēgšanas laiku."
+			"missing": "Ievadiet atvēršanas un slēgšanas laiku.",
+			"kind": "veids",
+			"closesOnHolidays": "Svētku dienās slēgts",
+			"closesOnHolidaysHint": "Jūsu lapā svētku dienas redzamas kā slēgtas. Noņemiet atzīmi, ja strādājat kā parasti."
+		},
+		"exceptions": {
+			"heading": "Īpašs darba laiks",
+			"lead": "Diena ar citādu laiku nekā parasti vai slēgta: izņēmuma slēgšana, svētku diena, kad strādājat. Jūsu lapa to rāda tuvākās 14 dienas nedēļas laika vietā.",
+			"empty": "Īpašs darba laiks nav plānots.",
+			"add": "Pievienot īpašu darba laiku",
+			"editTitle": "Labot īpašo darba laiku",
+			"edit": "Labot",
+			"delete": "Dzēst",
+			"place": "Vieta",
+			"day": "Diena",
+			"closed": "Slēgts visu dienu",
+			"save": "Saglabāt īpašo darba laiku",
+			"saved": "Īpašais darba laiks saglabāts.",
+			"deleted": "Īpašais darba laiks dzēsts.",
+			"past": "Šī diena jau ir pagājusi.",
+			"tooFar": "Izvēlieties dienu nākamā gada laikā.",
+			"overlap": "Šai vietai tajā dienā jau ir īpašs darba laiks.",
+			"tooMany": "Īpašo darba laiku ir par daudz. Vispirms dzēsiet vienu."
 		},
 		"newPatients": {
 			"heading": "Jauni pacienti",
@@ -1606,6 +1628,24 @@
 			"waitingList": "Jaunu pacientu gaidīšanas saraksts",
 			"closed": "Nepieņem jaunus pacientus",
 			"statedOn": "Norādīts {date}"
+		},
+		"nextDays": "Tuvākās dienas",
+		"moreDays": "Nākamā nedēļa",
+		"rangeSpoken": "no {start} līdz {end}",
+		"day": {
+			"absent": "Prombūtne",
+			"holiday": "Svētku diena, slēgts",
+			"holidayOpen": "Svētku diena",
+			"exceptionClosed": "Izņēmuma kārtā slēgts",
+			"exceptionOpen": "Īpašs darba laiks",
+			"locum": "Aizvietotājs: <who>{name}</who>",
+			"locumName": "Aizvietotājs: {name}"
+		},
+		"kind": {
+			"appointment": "Pēc pieraksta praksē",
+			"walk_in": "Bez pieraksta",
+			"home_visit": "Mājas vizītes",
+			"video": "Videokonsultācija"
 		}
 	},
 	"Admin": {

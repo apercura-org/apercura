@@ -1,6 +1,12 @@
 "use client";
 
-import { ISO_WEEKDAYS, SCHEDULE_LIMITS } from "@apercura/core/schedule";
+import {
+	ISO_WEEKDAYS,
+	type OpeningRange,
+	RANGE_KINDS,
+	type RangeKind,
+	SCHEDULE_LIMITS,
+} from "@apercura/core/schedule";
 import type { IsoWeekday } from "@apercura/core/time";
 import {
 	Badge,
@@ -13,6 +19,8 @@ import {
 	DataTableHeaderCell,
 	DataTableRow,
 	Form,
+	ListBoxItem,
+	Select,
 	TextField,
 	TimeField,
 } from "@apercura/ui";
@@ -57,6 +65,7 @@ export function HoursEditor({
 	const save = useMutation(trpc.schedule.saveHours.mutationOptions());
 	const [week, setWeek] = useState(() => editedWeek(place.week));
 	const [byAppointmentOnly, setByAppointmentOnly] = useState(place.byAppointmentOnly);
+	const [closesOnHolidays, setClosesOnHolidays] = useState(place.closesOnHolidays);
 	const [note, setNote] = useState(place.note ?? "");
 	const [noteIssue, setNoteIssue] = useState<string | null>(null);
 	const [copying, setCopying] = useState<IsoWeekday | null>(null);
@@ -83,8 +92,9 @@ export function HoursEditor({
 		event.preventDefault();
 		const hours = {
 			siteId: place.siteId,
-			week: weekOf(week) as Record<string, { start: string; end: string }[]>,
+			week: weekOf(week) as Record<string, OpeningRange[]>,
 			byAppointmentOnly,
+			closesOnHolidays,
 			note: note || null,
 		};
 		const parsed = openingHoursSchema.safeParse(hours);
@@ -178,6 +188,11 @@ export function HoursEditor({
 																–
 															</span>
 															{field(range, index, "closes")}
+															<KindSelect
+																label={`${day}${ranges.length > 1 ? ` ${index + 1}` : ""}, ${t("kind")}`}
+																kind={range.kind}
+																onChange={(kind) => setRange(weekday, range.key, { kind })}
+															/>
 															<Button
 																intent="quiet"
 																aria-label={[tEditor("sites.remove"), day, named]
@@ -233,6 +248,18 @@ export function HoursEditor({
 				>
 					{tSchedule("byAppointment")}
 				</Checkbox>
+				{place.knowsHolidays ? (
+					<Checkbox
+						isSelected={closesOnHolidays}
+						onChange={(selected) => {
+							setResult(null);
+							setClosesOnHolidays(selected);
+						}}
+						description={t("closesOnHolidaysHint")}
+					>
+						{t("closesOnHolidays")}
+					</Checkbox>
+				) : null}
 				<TextField
 					label={t("note")}
 					description={t("noteHint", { max: SCHEDULE_LIMITS.note })}
@@ -278,5 +305,35 @@ export function HoursEditor({
 				}}
 			/>
 		</section>
+	);
+}
+
+/** What a range is for: by appointment at the place unless the owner says otherwise. */
+export function KindSelect({
+	label,
+	kind,
+	onChange,
+}: {
+	label: string;
+	kind: RangeKind;
+	onChange: (kind: RangeKind) => void;
+}) {
+	const tSchedule = useTranslations("Schedule");
+	return (
+		<Select
+			label={label}
+			selectedKey={kind}
+			onSelectionChange={(key) => {
+				const next = RANGE_KINDS.find((item) => item === key);
+				if (next) onChange(next);
+			}}
+			className="w-full sm:w-64"
+		>
+			{RANGE_KINDS.map((item) => (
+				<ListBoxItem key={item} id={item} textValue={tSchedule(`kind.${item}`)}>
+					{tSchedule(`kind.${item}`)}
+				</ListBoxItem>
+			))}
+		</Select>
 	);
 }

@@ -1,3 +1,4 @@
+import { hasOpeningHours } from "@apercura/core/schedule";
 import { Fact, FactList, MapView, PhoneIcon, Place } from "@apercura/ui";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { NewPatientAlertLink } from "~/components/new-patient-alert-link";
@@ -13,6 +14,7 @@ import type { SiteView } from "~/lib/practitioner-view";
 import { standaloneLink } from "~/lib/rhythm";
 import type { SlovenianActivity } from "~/lib/slovenian-practice";
 import type { PlaceHours, PlaceNewPatients } from "~/server/schedule/read";
+import { NextDays } from "./next-days";
 import { OpeningHours } from "./opening-hours";
 
 /**
@@ -27,6 +29,7 @@ export async function PlaceCard({
 	slovenian,
 	premises,
 	hours,
+	closes = false,
 	newPatients,
 	listingSlug,
 }: {
@@ -43,6 +46,8 @@ export async function PlaceCard({
 	 * page that says nothing of them.
 	 */
 	hours?: PlaceHours | null;
+	/** A practice's or a facility's page: its days of absence read closed, a person is away. */
+	closes?: boolean;
 	/** Whether the owner takes new patients here, while their statement is recent. */
 	newPatients?: PlaceNewPatients;
 	/** The listing the practitioner is in: who else nearby may take new patients. */
@@ -154,6 +159,12 @@ export async function PlaceCard({
 						value={hours ? <OpeningHours hours={hours} locale={locale} /> : null}
 					/>
 				)}
+				{hours && hasOpeningHours(hours.week) ? (
+					<Fact
+						label={tSchedule("nextDays")}
+						value={<NextDays hours={hours} closes={closes} locale={locale} />}
+					/>
+				) : null}
 			</FactList>
 		</Place>
 	);

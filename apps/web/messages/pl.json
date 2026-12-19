@@ -1527,7 +1527,29 @@
 			"save": "Zapisz godziny",
 			"order": "Godzina zamknięcia musi być późniejsza niż godzina otwarcia.",
 			"overlap": "Te godziny się nakładają.",
-			"missing": "Wpisz godzinę otwarcia i godzinę zamknięcia."
+			"missing": "Wpisz godzinę otwarcia i godzinę zamknięcia.",
+			"kind": "rodzaj",
+			"closesOnHolidays": "Zamknięte w święta",
+			"closesOnHolidaysHint": "Twoja strona pokazuje święta jako zamknięte. Odznacz, jeśli pracujesz jak zwykle."
+		},
+		"exceptions": {
+			"heading": "Wyjątkowe godziny",
+			"lead": "Dzień z innymi godzinami niż zwykle lub zamknięty: wyjątkowe zamknięcie, święto, w które pracujesz. Twoja strona pokazuje je przez najbliższe 14 dni zamiast godzin tygodnia.",
+			"empty": "Brak zaplanowanych wyjątkowych godzin.",
+			"add": "Dodaj wyjątkowe godziny",
+			"editTitle": "Zmień wyjątkowe godziny",
+			"edit": "Zmień",
+			"delete": "Usuń",
+			"place": "Miejsce",
+			"day": "Dzień",
+			"closed": "Zamknięte cały dzień",
+			"save": "Zapisz wyjątkowe godziny",
+			"saved": "Wyjątkowe godziny zapisane.",
+			"deleted": "Wyjątkowe godziny usunięte.",
+			"past": "Ten dzień już minął.",
+			"tooFar": "Wybierz dzień w ciągu najbliższego roku.",
+			"overlap": "To miejsce ma już wyjątkowe godziny tego dnia.",
+			"tooMany": "Wyjątkowych godzin jest za dużo. Najpierw usuń jedne."
 		},
 		"newPatients": {
 			"heading": "Nowi pacjenci",
@@ -1583,6 +1605,24 @@
 			"waitingList": "Lista oczekujących dla nowych pacjentów",
 			"closed": "Nie przyjmuje nowych pacjentów",
 			"statedOn": "Podano {date}"
+		},
+		"nextDays": "Najbliższe dni",
+		"moreDays": "Następny tydzień",
+		"rangeSpoken": "od {start} do {end}",
+		"day": {
+			"absent": "Nieobecność",
+			"holiday": "Święto, zamknięte",
+			"holidayOpen": "Święto",
+			"exceptionClosed": "Wyjątkowo zamknięte",
+			"exceptionOpen": "Wyjątkowe godziny",
+			"locum": "Zastępstwo: <who>{name}</who>",
+			"locumName": "Zastępstwo: {name}"
+		},
+		"kind": {
+			"appointment": "Po umówieniu w gabinecie",
+			"walk_in": "Bez umawiania",
+			"home_visit": "Wizyty domowe",
+			"video": "Teleporada wideo"
 		}
 	},
 	"Admin": {

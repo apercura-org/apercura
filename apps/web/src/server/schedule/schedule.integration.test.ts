@@ -47,7 +47,7 @@ describe.skipIf(!url)("opening hours and absences (database)", { timeout: 30_000
 	const { deleteAccount, exportAccount } = await import("../account/service");
 	const { memoryDriver } = await import("../storage");
 	const { getPractitionerSchedule, getResultSchedules } = await import("../queries/schedule");
-	const { ABSENCE_RETENTION_DAYS, refreshAbsences } = await import("./job");
+	const { ABSENCE_RETENTION_DAYS, refreshAbsences, refreshDatedHours } = await import("./job");
 	const { readSchedules } = await import("./read");
 
 	const router = createTRPCRouter({
@@ -483,14 +483,18 @@ describe.skipIf(!url)("opening hours and absences (database)", { timeout: 30_000
 
 		await owner.schedule.saveHours(hours(page));
 		const stated = await read();
-		expect(stated.lives).toEqual(["max"]);
+		// The days by date move on at the place's next midnight: never cached past it.
+		const [life] = stated.lives as unknown as { revalidate: number; expire: number }[];
+		expect(life?.expire).toBeGreaterThanOrEqual(3_600);
+		expect(life?.expire).toBeLessThanOrEqual(25 * 3_600);
 		expect(stated.tags).toContain(`schedule:${page.id}`);
 
 		// Away from one place, then from both.
 		const { id } = await owner.schedule.saveAbsence(
 			absence(page, { siteId: page.siteId, startsOn: day(-3), endsOn: day(3) }),
 		);
-		expect((await read()).lives).toEqual(["hours"]);
+		const [away] = (await read()).lives as unknown as { revalidate: number; expire: number }[];
+		expect(away?.revalidate).toBeLessThanOrEqual(3_600);
 		cache.tags.length = 0;
 		expect(await getResultSchedules([page.id])).toEqual({});
 		expect(cache.tags).toContain(`schedule:${page.id}`);
@@ -500,6 +504,196 @@ describe.skipIf(!url)("opening hours and absences (database)", { timeout: 30_000
 		expect(await getResultSchedules([page.id])).toEqual({
 			[page.id]: { awayUntil: day(3), newPatients: [] },
 		});
+	});
+
+	it("prints the next 14 days by date: holidays, exceptions over them, absences over both", async () => {
+		// Monday 20 December 2027, in Paris and in Strasbourg.
+		at("2027-12-20T10:00:00Z");
+		const page = await practice();
+		const alsace = await practice({ departmentCode: "67" });
+		const owner = caller(page.owner);
+		const week = Object.fromEntries(
+			["1", "2", "3", "4", "5", "6"].map((weekday) => [
+				weekday,
+				weekday === "6"
+					? [{ start: "09:00", end: "12:00", kind: "walk_in" }]
+					: [{ start: "09:00", end: "12:00" }],
+			]),
+		);
+		await owner.schedule.saveHours(hours(page, { week }));
+		await caller(alsace.owner).schedule.saveHours(hours(alsace, { week }));
+		const days = async (of: Practice) =>
+			Object.fromEntries(
+				((await schedule(of))?.hours[0]?.days ?? []).map((day) => [day.date, day]),
+			);
+
+		let shown = await days(page);
+		expect(Object.keys(shown)).toHaveLength(14);
+		expect(Object.keys(shown)[0]).toBe("2027-12-20");
+		expect(Object.keys(shown).at(-1)).toBe("2028-01-02");
+		expect(shown["2027-12-20"]).toMatchObject({ status: "open", weekday: 1 });
+		expect(shown["2027-12-25"]).toMatchObject({ status: "holiday", holiday: "christmas" });
+		expect(shown["2027-12-26"]).toMatchObject({ status: "closed", holiday: null });
+		expect(shown["2028-01-01"]).toMatchObject({ status: "holiday", holiday: "new_year" });
+		expect((await days(alsace))["2027-12-26"]).toMatchObject({
+			status: "holiday",
+			holiday: "st_stephen",
+		});
+
+		// Special hours on a holiday, a day closed, then an absence over it.
+		const exception = (values: Record<string, unknown>) => ({
+			organizationId: page.organizationId,
+			id: null,
+			siteId: page.siteId,
+			day: "",
+			ranges: [],
+			note: null,
+			...values,
+		});
+		await owner.schedule.saveException(
+			exception({
+				day: "2027-12-25",
+				ranges: [{ start: "10:00", end: "12:00", kind: "video" }],
+				note: "Garde",
+			}),
+		);
+		await owner.schedule.saveException(exception({ day: "2027-12-22", note: "Formation" }));
+		shown = await days(page);
+		expect(shown["2027-12-25"]).toMatchObject({
+			status: "exception",
+			holiday: "christmas",
+			ranges: [{ start: "10:00", end: "12:00", kind: "video" }],
+			note: "Garde",
+		});
+		expect(shown["2027-12-22"]).toMatchObject({
+			status: "exception",
+			ranges: [],
+			note: "Formation",
+		});
+		await owner.schedule.saveAbsence(
+			absence(page, { startsOn: "2027-12-22", endsOn: "2027-12-23", note: "Congés" }),
+		);
+		shown = await days(page);
+		expect(shown["2027-12-22"]).toMatchObject({ status: "absent", ranges: [], note: "Congés" });
+		expect(shown["2027-12-23"]).toMatchObject({ status: "absent" });
+
+		// Open on holidays as any other day.
+		await owner.schedule.saveHours(hours(page, { week, closesOnHolidays: false }));
+		shown = await days(page);
+		expect(shown["2028-01-01"]).toMatchObject({
+			status: "open",
+			holiday: "new_year",
+			ranges: [{ start: "09:00", end: "12:00", kind: "walk_in" }],
+		});
+
+		// The day moves on at midnight in the place's time zone, not in UTC.
+		at("2027-12-20T23:30:00Z");
+		expect(Object.keys(await days(page))[0]).toBe("2027-12-21");
+		expect((await schedule(page))?.daysUntil).toBe(Date.parse("2027-12-21T23:00:00Z"));
+	});
+
+	it("keeps special hours a day at a place, from today to a year ahead", async () => {
+		const page = await practice({ offices: 2 });
+		const other = await practice();
+		const owner = caller(page.owner);
+		const exception = (values: Record<string, unknown> = {}) => ({
+			organizationId: page.organizationId,
+			id: null,
+			siteId: page.siteId,
+			day: "2027-07-20",
+			ranges: [],
+			note: null,
+			...values,
+		});
+		const { id } = await owner.schedule.saveException(exception());
+		expect(await codeOf(owner.schedule.saveException(exception()))).toBe("OVERLAP");
+		// The same day at the other place is another exception.
+		await owner.schedule.saveException(exception({ siteId: page.siteIds[1] }));
+		expect(await codeOf(owner.schedule.saveException(exception({ day: "2027-07-14" })))).toBe(
+			"PAST",
+		);
+		expect(await codeOf(owner.schedule.saveException(exception({ day: "2028-07-20" })))).toBe(
+			"TOO_FAR",
+		);
+		expect(await codeOf(owner.schedule.saveException(exception({ siteId: other.siteId })))).toBe(
+			"NOT_FOUND",
+		);
+		expect(
+			await codeOf(
+				owner.schedule.saveException(
+					exception({
+						day: "2027-07-21",
+						ranges: [
+							{ start: "09:00", end: "12:00" },
+							{ start: "11:00", end: "13:00" },
+						],
+					}),
+				),
+			),
+		).not.toBe("OK");
+		expect(
+			await codeOf(caller(page.assistant).schedule.saveException(exception({ day: "2027-07-22" }))),
+		).toBe("FORBIDDEN");
+		expect(
+			await codeOf(
+				caller(other.owner).schedule.deleteException({
+					organizationId: other.organizationId,
+					id,
+				}),
+			),
+		).toBe("NOT_FOUND");
+
+		// Moved to another day; listed in the editor, soonest first.
+		await owner.schedule.saveException(
+			exception({ id, day: "2027-07-19", ranges: [{ start: "14:00", end: "16:00" }] }),
+		);
+		const data = await owner.schedule.get({ organizationId: page.organizationId });
+		expect(data.places[0]).toMatchObject({
+			closesOnHolidays: true,
+			knowsHolidays: true,
+			today: "2027-07-15",
+			exceptions: [{ id, day: "2027-07-19", ranges: [{ start: "14:00", end: "16:00" }] }],
+		});
+
+		// A place's hours stating nothing stay while they hold an exception, and go with them.
+		await owner.schedule.saveHours(hours(page, { week: {} }));
+		const count = async () => {
+			const [row] = await db.$client<{ n: number }[]>`SELECT count(*)::integer AS n
+				FROM directory.practitioner_opening_hours WHERE practitioner_id = ${page.id}`;
+			return row?.n;
+		};
+		expect(await count()).toBe(2);
+		await owner.schedule.deleteException({ organizationId: page.organizationId, id });
+		await owner.schedule.saveHours(hours(page, { week: {} }));
+		expect(await count()).toBe(1);
+	});
+
+	it("expires the pages that print days by date at each place's midnight, once", async () => {
+		const paris = await practice();
+		const reunion = await practice({ departmentCode: "974" });
+		for (const page of [paris, reunion]) await caller(page.owner).schedule.saveHours(hours(page));
+		const ids = [paris.id, reunion.id];
+		const tick = async (accepts = true) => {
+			const sent: string[] = [];
+			await refreshDatedHours(db, clock.now, async (tags) => {
+				sent.push(...tags.filter((tag) => ids.some((id) => tag === `schedule:${id}`)));
+				return accepts ? tags.length : tags.length - 1;
+			});
+			return sent;
+		};
+		// The first run tells every page; the next ones nothing until a day begins.
+		expect((await tick()).sort()).toEqual(
+			[`schedule:${paris.id}`, `schedule:${reunion.id}`].sort(),
+		);
+		expect(await tick()).toEqual([]);
+		// Midnight in Réunion (UTC+4), then in Paris (UTC+2).
+		at("2027-07-15T20:30:00Z");
+		expect(await tick()).toEqual([`schedule:${reunion.id}`]);
+		at("2027-07-15T22:30:00Z");
+		// An app that did not take every tag is asked again.
+		expect(await tick(false)).toEqual([`schedule:${paris.id}`]);
+		expect(await tick()).toEqual([`schedule:${paris.id}`]);
+		expect(await tick()).toEqual([]);
 	});
 
 	it("offers and accepts no appointment on the days of an absence that closes booking", async () => {
@@ -613,6 +807,28 @@ describe.skipIf(!url)("opening hours and absences (database)", { timeout: 30_000
 		await owner.schedule.deleteAbsence({ organizationId, id });
 		expect(await slots()).toEqual(before);
 		expect(await nextFree()).toBe("2027-08-02");
+
+		// A day the opening hours close leaves booking too; special hours change nothing in it.
+		const closed = await owner.schedule.saveException({
+			organizationId,
+			id: null,
+			siteId: page.siteId,
+			day: "2027-08-04",
+			ranges: [],
+			note: null,
+		});
+		expect(daysOf(await slots())).toEqual(["2027-08-02", "2027-08-03", "2027-08-05", "2027-08-06"]);
+		expect(await codeOf(hold(wednesday))).not.toBe("OK");
+		await owner.schedule.saveException({
+			organizationId,
+			id: closed.id,
+			siteId: page.siteId,
+			day: "2027-08-04",
+			ranges: [{ start: "15:00", end: "16:00" }],
+			note: null,
+		});
+		expect(await slots()).toEqual(before);
+		await owner.schedule.deleteException({ organizationId, id: closed.id });
 		expect(await hold(wednesday)).toMatchObject({ status: "held" });
 	});
 
@@ -621,9 +837,18 @@ describe.skipIf(!url)("opening hours and absences (database)", { timeout: 30_000
 		const owner = caller(page.owner);
 		await owner.schedule.saveHours(hours(page, { note: "Sonner deux fois." }));
 		await owner.schedule.saveAbsence(absence(page, { note: "Congés" }));
+		await owner.schedule.saveException({
+			organizationId: page.organizationId,
+			id: null,
+			siteId: page.siteId,
+			day: "2027-07-20",
+			ranges: [],
+			note: "Inventaire",
+		});
 		const exported = await exportAccount(db, page.owner);
 		expect(JSON.stringify(exported)).toContain("Sonner deux fois.");
 		expect(JSON.stringify(exported)).toContain("Congés");
+		expect(JSON.stringify(exported)).toContain("Inventaire");
 
 		// The colleague who typed an absence leaves; the absence stays.
 		await db.$client`UPDATE directory.practitioner_absences SET created_by = ${page.assistant}
@@ -636,7 +861,11 @@ describe.skipIf(!url)("opening hours and absences (database)", { timeout: 30_000
 			practices: { [page.organizationId]: { kind: "close" } },
 			nowMs: clock.now,
 		});
-		for (const table of ["practitioner_opening_hours", "practitioner_absences"]) {
+		for (const table of [
+			"practitioner_opening_hours",
+			"practitioner_hours_exceptions",
+			"practitioner_absences",
+		]) {
 			const [row] = await db.$client.unsafe(
 				`SELECT count(*)::integer AS n FROM directory.${table} WHERE practitioner_id = ${page.id}`,
 			);

@@ -1554,7 +1554,29 @@
 			"save": "De tijden opslaan",
 			"order": "Elke sluitingstijd moet na de openingstijd komen.",
 			"overlap": "Deze tijden overlappen elkaar.",
-			"missing": "Vul de openings- en de sluitingstijd in."
+			"missing": "Vul de openings- en de sluitingstijd in.",
+			"kind": "soort",
+			"closesOnHolidays": "Gesloten op feestdagen",
+			"closesOnHolidaysHint": "Uw pagina toont feestdagen als gesloten. Vink dit uit als u gewoon open bent."
+		},
+		"exceptions": {
+			"heading": "Afwijkende tijden",
+			"lead": "Een dag met andere tijden dan normaal, of gesloten: een uitzonderlijke sluiting, een feestdag waarop u open bent. Uw pagina toont ze de komende 14 dagen in plaats van de tijden van de week.",
+			"empty": "Geen afwijkende tijden gepland.",
+			"add": "Afwijkende tijden toevoegen",
+			"editTitle": "Afwijkende tijden wijzigen",
+			"edit": "Wijzigen",
+			"delete": "Verwijderen",
+			"place": "Locatie",
+			"day": "Dag",
+			"closed": "De hele dag gesloten",
+			"save": "Afwijkende tijden opslaan",
+			"saved": "Afwijkende tijden opgeslagen.",
+			"deleted": "Afwijkende tijden verwijderd.",
+			"past": "Deze dag is al voorbij.",
+			"tooFar": "Kies een dag binnen het komende jaar.",
+			"overlap": "Deze locatie heeft op die dag al afwijkende tijden.",
+			"tooMany": "Er zijn te veel afwijkende tijden. Verwijder er eerst een."
 		},
 		"newPatients": {
 			"heading": "Nieuwe patiënten",
@@ -1610,6 +1632,24 @@
 			"waitingList": "Wachtlijst voor nieuwe patiënten",
 			"closed": "Neemt geen nieuwe patiënten aan",
 			"statedOn": "Opgegeven op {date}"
+		},
+		"nextDays": "Komende dagen",
+		"moreDays": "De week erna",
+		"rangeSpoken": "van {start} tot {end}",
+		"day": {
+			"absent": "Afwezig",
+			"holiday": "Feestdag, gesloten",
+			"holidayOpen": "Feestdag",
+			"exceptionClosed": "Uitzonderlijk gesloten",
+			"exceptionOpen": "Afwijkende tijden",
+			"locum": "Waarnemer: <who>{name}</who>",
+			"locumName": "Waarnemer: {name}"
+		},
+		"kind": {
+			"appointment": "Op afspraak in de praktijk",
+			"walk_in": "Zonder afspraak",
+			"home_visit": "Huisbezoeken",
+			"video": "Videoconsult"
 		}
 	},
 	"Gdpr": {

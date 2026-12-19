@@ -1648,7 +1648,29 @@
 			"save": "Tallenna ajat",
 			"order": "Sulkemisajan on oltava avaamisajan jälkeen.",
 			"overlap": "Nämä ajat menevät päällekkäin.",
-			"missing": "Anna sekä avaamis- että sulkemisaika."
+			"missing": "Anna sekä avaamis- että sulkemisaika.",
+			"kind": "laji",
+			"closesOnHolidays": "Suljettu pyhäpäivinä",
+			"closesOnHolidaysHint": "Sivusi näyttää pyhäpäivät suljettuina. Poista valinta, jos olet auki tavalliseen tapaan."
+		},
+		"exceptions": {
+			"heading": "Poikkeavat ajat",
+			"lead": "Päivä, jolloin ajat poikkeavat tavallisesta tai on suljettu: poikkeuksellinen sulkeminen, pyhäpäivä, jona olet auki. Sivusi näyttää ne seuraavien 14 päivän ajan viikon aikojen sijaan.",
+			"empty": "Poikkeavia aikoja ei ole suunniteltu.",
+			"add": "Lisää poikkeavat ajat",
+			"editTitle": "Muokkaa poikkeavia aikoja",
+			"edit": "Muokkaa",
+			"delete": "Poista",
+			"place": "Paikka",
+			"day": "Päivä",
+			"closed": "Suljettu koko päivän",
+			"save": "Tallenna poikkeavat ajat",
+			"saved": "Poikkeavat ajat tallennettu.",
+			"deleted": "Poikkeavat ajat poistettu.",
+			"past": "Tämä päivä on jo mennyt.",
+			"tooFar": "Valitse päivä seuraavan vuoden ajalta.",
+			"overlap": "Tällä paikalla on jo poikkeavat ajat sinä päivänä.",
+			"tooMany": "Poikkeavia aikoja on liikaa. Poista ensin yksi."
 		},
 		"newPatients": {
 			"heading": "Uudet potilaat",
@@ -1704,6 +1726,24 @@
 			"waitingList": "Jonotuslista uusille potilaille",
 			"closed": "Ei ota uusia potilaita",
 			"statedOn": "Ilmoitettu {date}"
+		},
+		"nextDays": "Seuraavat päivät",
+		"moreDays": "Seuraava viikko",
+		"rangeSpoken": "{start}–{end}",
+		"day": {
+			"absent": "Poissa",
+			"holiday": "Pyhäpäivä, suljettu",
+			"holidayOpen": "Pyhäpäivä",
+			"exceptionClosed": "Poikkeuksellisesti suljettu",
+			"exceptionOpen": "Poikkeavat ajat",
+			"locum": "Sijainen: <who>{name}</who>",
+			"locumName": "Sijainen: {name}"
+		},
+		"kind": {
+			"appointment": "Ajanvarauksella vastaanotolla",
+			"walk_in": "Ilman ajanvarausta",
+			"home_visit": "Kotikäynnit",
+			"video": "Videovastaanotto"
 		}
 	},
 	"Admin": {

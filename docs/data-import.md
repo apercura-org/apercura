@@ -746,7 +746,7 @@ needs a registered account and is not used.
 ## Data ownership
 
 The import owns the registry columns and never touches practitioner data:
-`practitioner_profiles`, `practitioner_opening_hours`, `practitioner_absences`,
+`practitioner_profiles`, `practitioner_opening_hours`, `practitioner_hours_exceptions`, `practitioner_absences`,
 `practitioner_new_patients`, `practice_sites`, `structure_professionals`,
 `practitioner_slug_aliases`, `suppressions`, the pages of territories (`territories` and its tables),
 `practitioners.slug` (after creation), `claim_status`, `owner_org_id`,

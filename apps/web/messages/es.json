@@ -4615,7 +4615,29 @@
 			"save": "Guardar el horario",
 			"order": "Cada hora de cierre debe ser posterior a su hora de apertura.",
 			"overlap": "Estos horarios se solapan.",
-			"missing": "Indique la hora de apertura y la de cierre."
+			"missing": "Indique la hora de apertura y la de cierre.",
+			"kind": "tipo",
+			"closesOnHolidays": "Cerrado los festivos",
+			"closesOnHolidaysHint": "Su página muestra los festivos como cerrados. Desmárquelo si abre como de costumbre."
+		},
+		"exceptions": {
+			"heading": "Horario especial",
+			"lead": "Un día con otro horario o cerrado: un cierre excepcional, un festivo en que abre. Su página lo muestra en los próximos 14 días, en lugar del horario de la semana.",
+			"empty": "No hay ningún horario especial previsto.",
+			"add": "Añadir un horario especial",
+			"editTitle": "Modificar el horario especial",
+			"edit": "Modificar",
+			"delete": "Eliminar",
+			"place": "Lugar",
+			"day": "Día",
+			"closed": "Cerrado todo el día",
+			"save": "Guardar el horario especial",
+			"saved": "Horario especial guardado.",
+			"deleted": "Horario especial eliminado.",
+			"past": "Este día ya ha pasado.",
+			"tooFar": "Elija un día dentro del próximo año.",
+			"overlap": "Este lugar ya tiene un horario especial ese día.",
+			"tooMany": "Hay demasiados horarios especiales. Elimine alguno primero."
 		},
 		"newPatients": {
 			"heading": "Nuevos pacientes",
@@ -4661,7 +4683,9 @@
 			"link": "Abrir la agenda",
 			"newPatientsRefused": "Su reserva en línea rechaza a los nuevos pacientes en este lugar.",
 			"newPatientsAccepted": "Su reserva en línea todavía acepta nuevos pacientes en este lugar.",
-			"newPatientsLink": "Abrir los ajustes de la agenda"
+			"newPatientsLink": "Abrir los ajustes de la agenda",
+			"exceptionsNote": "Un día cerrado aquí no ofrece citas en línea; un horario especial no cambia las horas que ofrece su agenda.",
+			"exceptionClosed": "La reserva en línea no ofrece ninguna hora ese día."
 		}
 	},
 	"Schedule": {
@@ -4688,7 +4712,25 @@
 		"replacedDay": "Sustitución a cargo de <who>{name}</who> el {from}.",
 		"replacedDates": "Sustitución a cargo de <who>{name}</who> del {from} al {until}.",
 		"replacedSome": "Sustitución a cargo de <who>{name}</who> algunos días, del {from} al {until}.",
-		"replacedByStudent": "{name} estudia {profession, select, 10 {medicina} 40 {odontología} other {para matrona}}."
+		"replacedByStudent": "{name} estudia {profession, select, 10 {medicina} 40 {odontología} other {para matrona}}.",
+		"nextDays": "Próximos días",
+		"moreDays": "La semana siguiente",
+		"rangeSpoken": "de {start} a {end}",
+		"day": {
+			"absent": "Ausencia",
+			"holiday": "Festivo, cerrado",
+			"holidayOpen": "Festivo",
+			"exceptionClosed": "Cerrado excepcionalmente",
+			"exceptionOpen": "Horario especial",
+			"locum": "Sustituto/a: <who>{name}</who>",
+			"locumName": "Sustituto/a: {name}"
+		},
+		"kind": {
+			"appointment": "Con cita en la consulta",
+			"walk_in": "Sin cita",
+			"home_visit": "Visitas a domicilio",
+			"video": "Teleconsulta"
+		}
 	},
 	"Announcements": {
 		"public": {

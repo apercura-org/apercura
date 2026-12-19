@@ -1556,7 +1556,29 @@
 			"save": "Išsaugoti darbo laiką",
 			"order": "Uždarymo laikas turi būti vėlesnis už atidarymo laiką.",
 			"overlap": "Šie laikai persidengia.",
-			"missing": "Įrašykite atidarymo ir uždarymo laiką."
+			"missing": "Įrašykite atidarymo ir uždarymo laiką.",
+			"kind": "rūšis",
+			"closesOnHolidays": "Šventinėmis dienomis uždaryta",
+			"closesOnHolidaysHint": "Jūsų puslapyje šventinės dienos rodomos kaip uždarytos. Nuimkite žymėjimą, jei dirbate kaip įprastai."
+		},
+		"exceptions": {
+			"heading": "Ypatingas darbo laikas",
+			"lead": "Diena su kitokiu nei įprastai laiku arba uždaryta: išimtinis uždarymas, šventinė diena, kai dirbate. Jūsų puslapis jį rodo artimiausias 14 dienų vietoj savaitės laiko.",
+			"empty": "Ypatingo darbo laiko nenumatyta.",
+			"add": "Pridėti ypatingą darbo laiką",
+			"editTitle": "Keisti ypatingą darbo laiką",
+			"edit": "Keisti",
+			"delete": "Ištrinti",
+			"place": "Vieta",
+			"day": "Diena",
+			"closed": "Uždaryta visą dieną",
+			"save": "Išsaugoti ypatingą darbo laiką",
+			"saved": "Ypatingas darbo laikas išsaugotas.",
+			"deleted": "Ypatingas darbo laikas ištrintas.",
+			"past": "Ši diena jau praėjo.",
+			"tooFar": "Pasirinkite dieną per artimiausius metus.",
+			"overlap": "Šioje vietoje tą dieną jau nustatytas ypatingas darbo laikas.",
+			"tooMany": "Ypatingų darbo laikų per daug. Pirmiausia ištrinkite vieną."
 		},
 		"newPatients": {
 			"heading": "Nauji pacientai",
@@ -1612,6 +1634,24 @@
 			"waitingList": "Naujų pacientų laukiančiųjų sąrašas",
 			"closed": "Nepriima naujų pacientų",
 			"statedOn": "Nurodyta {date}"
+		},
+		"nextDays": "Artimiausios dienos",
+		"moreDays": "Kita savaitė",
+		"rangeSpoken": "nuo {start} iki {end}",
+		"day": {
+			"absent": "Nedirba",
+			"holiday": "Šventinė diena, uždaryta",
+			"holidayOpen": "Šventinė diena",
+			"exceptionClosed": "Išimtinai uždaryta",
+			"exceptionOpen": "Ypatingas darbo laikas",
+			"locum": "Pavaduojantis asmuo: <who>{name}</who>",
+			"locumName": "Pavaduojantis asmuo: {name}"
+		},
+		"kind": {
+			"appointment": "Iš anksto užsiregistravus",
+			"walk_in": "Be išankstinės registracijos",
+			"home_visit": "Vizitai į namus",
+			"video": "Vaizdo konsultacija"
 		}
 	},
 	"Admin": {
