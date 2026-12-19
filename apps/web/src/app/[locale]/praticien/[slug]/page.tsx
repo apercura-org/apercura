@@ -12,6 +12,7 @@ import { LinkColumns } from "~/components/link-columns";
 import { FeesSection, PracticalSection, PresentationSection } from "~/components/owner-sections";
 import { PageFrame } from "~/components/page-frame";
 import { AbsenceNotice } from "~/components/practitioner/absence-notice";
+import { AnnouncementBanner, AnnouncementsSection } from "~/components/practitioner/announcements";
 import { LinkRows } from "~/components/practitioner/link-rows";
 import { NextStepCard } from "~/components/practitioner/next-step-card";
 import { OwnerCard } from "~/components/practitioner/owner-card";
@@ -67,6 +68,7 @@ import {
 } from "~/lib/structured-data";
 import { databaseAvailable } from "~/server/db";
 import { practitionerOgImageOf } from "~/server/og/practitioner-image";
+import { getPractitionerAnnouncements } from "~/server/queries/announcements";
 import { getStructuresOf } from "~/server/queries/establishment";
 import {
 	getMergedPractitionerSlug,
@@ -282,6 +284,12 @@ export default async function PractitionerPage({ params }: Props) {
 	// What the owner of a claimed page states about their presence: read beside the page's facts,
 	// as it changes with the day.
 	const schedule = await getPractitionerSchedule(payload);
+	// What the owner announces today (FEATURE_ANNOUNCEMENTS, France): the urgent ones on top.
+	const announcements = await getPractitionerAnnouncements(payload);
+	const reportHref = getPathname({
+		href: { pathname: "/praticien/[slug]/signaler", params: { slug: page.slug } },
+		locale,
+	});
 	// The structures the practitioner agreed to be shown by, while they manage their page.
 	const structures =
 		payload.country === "FR" && payload.claimStatus === "claimed"
@@ -483,6 +491,10 @@ export default async function PractitionerPage({ params }: Props) {
 						locale={locale}
 					/>
 				) : null}
+				<AnnouncementBanner
+					announcements={announcements.filter((item) => item.kind === "urgent")}
+					reportHref={reportHref}
+				/>
 				<div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-16 lg:gap-y-16">
 					<div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
 						<div className="lg:sticky lg:top-8">
@@ -497,6 +509,12 @@ export default async function PractitionerPage({ params }: Props) {
 						</div>
 					</div>
 					<div className={`${rhythm.sections} lg:col-start-1 lg:row-start-1`}>
+						<AnnouncementsSection
+							announcements={announcements.filter((item) => item.kind !== "urgent")}
+							headingId="announcements-heading"
+							reportHref={reportHref}
+							headingClassName={sectionTitle}
+						/>
 						<PresentationSection bio={content.bio} headingId="presentation-heading" />
 						<section aria-labelledby="sites-heading" className={rhythm.blocks}>
 							<h2 id="sites-heading" className={sectionTitle}>

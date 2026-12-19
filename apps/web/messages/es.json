@@ -4663,6 +4663,84 @@
 		"replacedSome": "Sustitución a cargo de <who>{name}</who> algunos días, del {from} al {until}.",
 		"replacedByStudent": "{name} estudia {profession, select, 10 {medicina} 40 {odontología} other {para matrona}}."
 	},
+	"Announcements": {
+		"public": {
+			"heading": "Información de la consulta",
+			"urgentLabel": "Información urgente de la consulta",
+			"byOwner": "Publicada por la consulta, bajo su responsabilidad.",
+			"report": "Señalar esta información",
+			"external": "abre otro sitio",
+			"until": "Hasta el {end}",
+			"period": "Del {start} al {end}",
+			"day": "El {day}"
+		},
+		"editor": {
+			"heading": "Información para los pacientes",
+			"lead": "Avisos prácticos breves que se muestran en su página y en el sitio de su consulta, de su primer a su último día: un traslado, cómo dejar un mensaje, un cierre. {max} como máximo a la vez.",
+			"rules": "Solo información práctica: ni publicidad ni consejo médico. Usted es responsable de lo que publica, y los pacientes pueden señalar un aviso.",
+			"empty": "Ninguna información mostrada o prevista.",
+			"add": "Añadir una información",
+			"edit": "Modificar",
+			"editTitle": "Modificar la información",
+			"delete": "Eliminar",
+			"save": "Guardar la información",
+			"saved": "Información guardada. Su página pública está al día.",
+			"deleted": "Información eliminada.",
+			"limitReached": "{max} como máximo a la vez: elimine una para añadir otra.",
+			"template": "Partir de una plantilla",
+			"templateHint": "Rellena el formulario: puede modificarlo todo.",
+			"templateNone": "Ninguna plantilla",
+			"kind": "Tipo",
+			"kinds": {
+				"info": "Información",
+				"closure": "Cierre",
+				"urgent": "Urgente: un aviso destacado en la parte superior de la página"
+			},
+			"title": "Título",
+			"body": "Texto",
+			"bodyHint": "**texto en negrita**, [un enlace](https://…). Ningún otro formato.",
+			"from": "Primer día de publicación",
+			"until": "Último día de publicación",
+			"untilHint": "Seis meses como máximo después del primer día.",
+			"pinned": "Mostrar antes que las demás",
+			"preview": "Vista previa",
+			"previewHint": "Tal como la verán los pacientes en su página.",
+			"previewEmpty": "Rellene el título y el texto para ver la vista previa.",
+			"order": "El último día no puede ser anterior al primero.",
+			"tooLong": "Una información se muestra seis meses como máximo.",
+			"past": "El último día ya ha pasado.",
+			"tooMany": "Ya hay {max} informaciones mostradas o previstas. Elimine una primero.",
+			"link": "Un enlace debe empezar por https:// o llevar a una página de este sitio.",
+			"markup": "Sin HTML: solo **texto en negrita** y enlaces entre corchetes.",
+			"status": {
+				"shown": "Mostrada en su página",
+				"scheduled": "Mostrada a partir del {date}",
+				"pinned": "Mostrada en primer lugar"
+			}
+		},
+		"templates": {
+			"moving": {
+				"label": "La consulta se traslada",
+				"title": "La consulta se traslada",
+				"body": "A partir del [fecha], la consulta se instala en la **2.ª planta** del mismo edificio. La entrada y el número de teléfono no cambian."
+			},
+			"messages": {
+				"label": "Dejar un mensaje",
+				"title": "Para dejar un mensaje",
+				"body": "Si no podemos responder, deje un mensaje con su **nombre**, su **fecha de nacimiento** y un **número de teléfono** donde podamos llamarle."
+			},
+			"heatwave": {
+				"label": "Ola de calor",
+				"title": "Ola de calor",
+				"body": "Durante la ola de calor, beba agua con regularidad, permanezca en un lugar fresco e interésese por las personas frágiles o que viven solas.\n\nEn caso de urgencia vital, llame al **15**."
+			},
+			"emergency": {
+				"label": "Urgencias",
+				"title": "En caso de urgencia",
+				"body": "En caso de urgencia vital, llame al **15** (SAMU) o al **112**. Personas sordas o con dificultades auditivas: el **114**, por SMS.\n\nLa consulta no puede atender urgencias por teléfono ni por mensaje."
+			}
+		}
+	},
 	"PracticeSite": {
 		"skip": "Ir al contenido",
 		"preview": "Vista previa: solo usted puede ver esta página.",

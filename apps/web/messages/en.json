@@ -4665,6 +4665,84 @@
 		"replacedSome": "Replaced by <who>{name}</who> on some days, from {from} to {until}.",
 		"replacedByStudent": "{name} is {profession, select, 10 {a medical} 40 {a dental} other {a midwifery}} student."
 	},
+	"Announcements": {
+		"public": {
+			"heading": "Information from the practice",
+			"urgentLabel": "Urgent information from the practice",
+			"byOwner": "Published by the practice, which is responsible for it.",
+			"report": "Report this information",
+			"external": "opens another site",
+			"until": "Until {end}",
+			"period": "From {start} to {end}",
+			"day": "On {day}"
+		},
+		"editor": {
+			"heading": "Information for patients",
+			"lead": "Short practical notices shown on your page and on your practice site, from their first day to their last: a move, how to leave a message, a closure. {max} at most at a time.",
+			"rules": "Practical information only: no advertising, no medical advice. You are responsible for what you publish, and patients can report a notice.",
+			"empty": "No information shown or planned.",
+			"add": "Add information",
+			"edit": "Edit",
+			"editTitle": "Edit the information",
+			"delete": "Delete",
+			"save": "Save the information",
+			"saved": "Information saved. Your public page is up to date.",
+			"deleted": "Information deleted.",
+			"limitReached": "{max} at most at a time: delete one to add another.",
+			"template": "Start from a template",
+			"templateHint": "Fills in the form: you can change everything.",
+			"templateNone": "No template",
+			"kind": "Kind",
+			"kinds": {
+				"info": "Information",
+				"closure": "Closure",
+				"urgent": "Urgent: a banner at the top of the page"
+			},
+			"title": "Title",
+			"body": "Text",
+			"bodyHint": "**bold text**, [a link](https://…). No other formatting.",
+			"from": "First day shown",
+			"until": "Last day shown",
+			"untilHint": "Six months at most after the first day.",
+			"pinned": "Show above the others",
+			"preview": "Preview",
+			"previewHint": "As patients will see it on your page.",
+			"previewEmpty": "Fill in the title and the text to see the preview.",
+			"order": "The last day cannot be before the first day.",
+			"tooLong": "Information is shown for six months at most.",
+			"past": "The last day is already past.",
+			"tooMany": "There are already {max} pieces of information shown or planned. Delete one first.",
+			"link": "A link must start with https:// or lead to a page of this site.",
+			"markup": "No HTML: only **bold text** and links in brackets.",
+			"status": {
+				"shown": "Shown on your page",
+				"scheduled": "Shown from {date}",
+				"pinned": "Shown first"
+			}
+		},
+		"templates": {
+			"moving": {
+				"label": "The practice is moving",
+				"title": "The practice is moving",
+				"body": "From [date], the practice moves to the **2nd floor** of the same building. The entrance and the phone number stay the same."
+			},
+			"messages": {
+				"label": "How to leave a message",
+				"title": "Leaving a message",
+				"body": "If we cannot answer, leave a message with your **name**, your **date of birth** and a **phone number** where we can call you back."
+			},
+			"heatwave": {
+				"label": "Heat wave",
+				"title": "Heat wave",
+				"body": "During the heat wave, drink water regularly, stay in a cool place and keep in touch with people who are frail or live alone.\n\nIn a life-threatening emergency, call **15**."
+			},
+			"emergency": {
+				"label": "Emergencies",
+				"title": "In an emergency",
+				"body": "In a life-threatening emergency, call **15** (SAMU) or **112**. Deaf or hard of hearing: **114**, by text message.\n\nThe practice cannot handle emergencies by phone or by message."
+			}
+		}
+	},
 	"PracticeSite": {
 		"skip": "Skip to content",
 		"preview": "Preview: only you can see this page.",

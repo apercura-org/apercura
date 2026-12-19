@@ -4665,6 +4665,84 @@
 		"replacedSome": "Remplacement assuré par <who>{name}</who> certains jours, du {from} au {until}.",
 		"replacedByStudent": "{name} fait des études {profession, select, 10 {de médecine} 40 {de chirurgie dentaire} other {de sage-femme}}."
 	},
+	"Announcements": {
+		"public": {
+			"heading": "Informations du cabinet",
+			"urgentLabel": "Informations urgentes du cabinet",
+			"byOwner": "Publiées par le cabinet, sous sa responsabilité.",
+			"report": "Signaler ces informations",
+			"external": "ouvre un autre site",
+			"until": "Jusqu’au {end}",
+			"period": "Du {start} au {end}",
+			"day": "Le {day}"
+		},
+		"editor": {
+			"heading": "Informations aux patients",
+			"lead": "De courtes informations pratiques affichées sur votre page et sur le site de votre cabinet, de leur premier à leur dernier jour : un déménagement, la façon de laisser un message, une fermeture. {max} au plus à la fois.",
+			"rules": "Des informations pratiques uniquement : ni publicité, ni conseil médical. Vous êtes responsable de ce que vous publiez, et les patients peuvent signaler une information.",
+			"empty": "Aucune information affichée ou prévue.",
+			"add": "Ajouter une information",
+			"edit": "Modifier",
+			"editTitle": "Modifier l’information",
+			"delete": "Supprimer",
+			"save": "Enregistrer l’information",
+			"saved": "Information enregistrée. Votre page publique est à jour.",
+			"deleted": "Information supprimée.",
+			"limitReached": "{max} au plus à la fois : supprimez-en une pour en ajouter une autre.",
+			"template": "Partir d’un modèle",
+			"templateHint": "Remplit le formulaire : vous pouvez tout modifier.",
+			"templateNone": "Aucun modèle",
+			"kind": "Type",
+			"kinds": {
+				"info": "Information",
+				"closure": "Fermeture",
+				"urgent": "Urgent : un bandeau en haut de la page"
+			},
+			"title": "Titre",
+			"body": "Texte",
+			"bodyHint": "**texte en gras**, [un lien](https://…). Aucune autre mise en forme.",
+			"from": "Premier jour d’affichage",
+			"until": "Dernier jour d’affichage",
+			"untilHint": "Six mois au plus après le premier jour.",
+			"pinned": "Afficher avant les autres",
+			"preview": "Aperçu",
+			"previewHint": "Telle que les patients la verront sur votre page.",
+			"previewEmpty": "Remplissez le titre et le texte pour voir l’aperçu.",
+			"order": "Le dernier jour ne peut pas précéder le premier.",
+			"tooLong": "Une information s’affiche six mois au plus.",
+			"past": "Le dernier jour est déjà passé.",
+			"tooMany": "Il y a déjà {max} informations affichées ou prévues. Supprimez-en une d’abord.",
+			"link": "Un lien doit commencer par https:// ou mener à une page de ce site.",
+			"markup": "Pas de HTML : seulement du **texte en gras** et des liens entre crochets.",
+			"status": {
+				"shown": "Affichée sur votre page",
+				"scheduled": "Affichée à partir du {date}",
+				"pinned": "Affichée en premier"
+			}
+		},
+		"templates": {
+			"moving": {
+				"label": "Le cabinet déménage",
+				"title": "Le cabinet déménage",
+				"body": "À partir du [date], le cabinet s’installe au **2e étage** du même immeuble. L’entrée et le numéro de téléphone ne changent pas."
+			},
+			"messages": {
+				"label": "Laisser un message",
+				"title": "Pour laisser un message",
+				"body": "Si nous ne pouvons pas répondre, laissez un message avec votre **nom**, votre **date de naissance** et un **numéro de téléphone** où vous rappeler."
+			},
+			"heatwave": {
+				"label": "Canicule",
+				"title": "Canicule",
+				"body": "Pendant la canicule, buvez de l’eau régulièrement, restez au frais et prenez des nouvelles des personnes fragiles ou isolées.\n\nEn cas d’urgence vitale, appelez le **15**."
+			},
+			"emergency": {
+				"label": "Urgences",
+				"title": "En cas d’urgence",
+				"body": "En cas d’urgence vitale, appelez le **15** (SAMU) ou le **112**. Personnes sourdes ou malentendantes : le **114**, par SMS.\n\nLe cabinet ne peut pas prendre en charge les urgences par téléphone ni par message."
+			}
+		}
+	},
 	"PracticeSite": {
 		"skip": "Aller au contenu",
 		"preview": "Aperçu : personne d’autre que vous ne voit cette page.",

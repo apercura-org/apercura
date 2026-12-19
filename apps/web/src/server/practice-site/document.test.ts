@@ -20,6 +20,7 @@ const VIEW: PracticeSiteView = {
 	phone: { e164: "+33100000000", display: "01 00 00 00 00" },
 	welcome: "Bienvenue.\n\nÀ bientôt.",
 	absences: [{ text: "Absence du 2 au 20 août 2027", note: "Remplacement assuré." }],
+	announcements: null,
 	emergency: "En cas d’urgence vitale, appelez le 15 ou 112.",
 	order: [...PRACTICE_SITE_SECTIONS],
 	content: {
@@ -108,6 +109,54 @@ describe("the pages of a practice site", () => {
 		expect(await siteHomePage({ ...SERVED, view: { ...VIEW, absences: [] } })).toContain(
 			"appelez le 15",
 		);
+	});
+
+	it("puts an urgent announcement first, the others in a section, every text escaped", async () => {
+		const announcements: PracticeSiteView["announcements"] = {
+			urgent: [
+				{
+					title: "Canicule",
+					dates: "Jusqu’au 31 juillet 2027",
+					body: [
+						[
+							[
+								{ type: "text", text: "Buvez de l’eau. " },
+								{ type: "strong", text: "Appelez le 15" },
+							],
+						],
+					],
+				},
+			],
+			others: [
+				{
+					title: "<b>Déménagement</b>",
+					dates: null,
+					body: [
+						[
+							[
+								{ type: "text", text: "Voir " },
+								{ type: "link", text: "le plan", href: "https://example.org/plan" },
+							],
+							[{ type: "text", text: "<script>alert(1)</script>" }],
+						],
+					],
+				},
+			],
+			heading: "Informations du cabinet",
+			byOwner: "Publiées par le cabinet, sous sa responsabilité.",
+			report: { text: "Signaler", href: "https://apercura.example/fr/praticien/x/signaler" },
+		};
+		const page = await siteHomePage({ ...SERVED, view: { ...VIEW, announcements } });
+		expect(page.indexOf("Canicule")).toBeLessThan(page.indexOf("Absence du 2"));
+		expect(page).toContain("<strong>Appelez le 15</strong>");
+		expect(page.indexOf("Bienvenue.")).toBeLessThan(page.indexOf('<h2 id="announcements"'));
+		expect(page).toContain("&lt;b&gt;Déménagement&lt;/b&gt;");
+		expect(page).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+		expect(page).toContain(
+			'<a href="https://example.org/plan" rel="ugc nofollow noopener noreferrer">le plan</a>',
+		);
+		expect(page).toContain('href="https://apercura.example/fr/praticien/x/signaler"');
+		expect(await siteHomePage(SERVED)).not.toContain('id="announcements"');
 	});
 
 	it("stays out of search engines on the app's host, and names itself on its own", async () => {

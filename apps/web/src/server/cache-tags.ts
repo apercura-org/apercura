@@ -6,6 +6,7 @@ import {
 } from "@apercura/core/revalidation";
 
 const SCHEDULE_TAG_PREFIX = "schedule:";
+const ANNOUNCEMENTS_TAG_PREFIX = "announcements:";
 
 /**
  * Cache tags shared with the import (`packages/etl`), which enqueues them in
@@ -48,6 +49,12 @@ export const cacheTags = {
 	 * new patients goes. The import never sends it.
 	 */
 	schedule: (practitionerId: number) => `${SCHEDULE_TAG_PREFIX}${practitionerId}`,
+	/**
+	 * A practitioner's announcements (`getPractitionerAnnouncements`): the app expires it on an
+	 * edit, `jobs:tick announcements` on the day one starts and the day after one ends. The import
+	 * never sends it.
+	 */
+	announcements: (practitionerId: number) => `${ANNOUNCEMENTS_TAG_PREFIX}${practitionerId}`,
 	/** The facts of a territory's page: the app expires it when an administrator changes its places. */
 	territory: (id: string) => `territory:${id}`,
 	/**
@@ -73,13 +80,14 @@ export const cacheTags = {
  * at once (`expire: 0`): the next request reads the new data. A crawler rarely comes back
  * for them, and the copy it would get otherwise is the one from before the import. So are the
  * pharmacies on duty: an old copy would send someone to a pharmacy that is closed tonight, and
- * a practitioner's absences, for the same reason.
+ * a practitioner's absences and announcements, for the same reason.
  */
 export function revalidationProfile(tag: string): "max" | { expire: number } {
 	return tag === cacheTags.sitemap ||
 		tag === REGISTRY_CACHE_TAG ||
 		isDutyCacheTag(tag) ||
-		tag.startsWith(SCHEDULE_TAG_PREFIX)
+		tag.startsWith(SCHEDULE_TAG_PREFIX) ||
+		tag.startsWith(ANNOUNCEMENTS_TAG_PREFIX)
 		? { expire: 0 }
 		: "max";
 }

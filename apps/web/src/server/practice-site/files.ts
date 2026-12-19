@@ -120,7 +120,12 @@ export async function practiceSiteFile(
 			return image ? answer(image, "image/webp", "private, max-age=3600") : practiceSiteNotFound();
 		}
 		default: {
-			const view = await practiceSiteView(site.settings, site.page, site.schedule);
+			const view = await practiceSiteView(
+				site.settings,
+				site.page,
+				site.schedule,
+				site.announcements,
+			);
 			const document = {
 				view,
 				links: servedLinks(site, base),
@@ -142,7 +147,7 @@ export async function practiceSiteArchive(
 	site: LoadedPracticeSite,
 ): Promise<Uint8Array<ArrayBuffer>> {
 	const [view, image, t] = await Promise.all([
-		practiceSiteView(site.settings, site.page, site.schedule),
+		practiceSiteView(site.settings, site.page, site.schedule, site.announcements),
 		photo(site),
 		getTranslations({ locale: PRACTICE_SITE_LOCALE, namespace: "PracticeSite.readme" }),
 	]);

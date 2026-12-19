@@ -918,6 +918,15 @@ to let a patient in France ask to be told when a practitioner nearby starts to t
 and needs `ENCRYPTION_KEYS`, `BLIND_INDEX_KEY`, `ALTCHA_HMAC_KEY` and a mail server. Turning it off
 stops the messages at once, and the scheduler goes on erasing the addresses in time.
 
+## Announcements
+
+Set `FEATURE_ANNOUNCEMENTS=true` and recreate the app (`apercura-compose up -d`) to let the owners
+of claimed pages in France post short practical notices on their page and practice site
+([public-site.md](./public-site.md#announcements)). It is off by default and needs nothing else.
+Turning it off hides them at once and closes the editor; the rows stay, and the scheduler goes on
+deleting them 90 days after their last day. They never reach search results, the widget or the MCP
+server.
+
 ## Territory pages
 
 Set `FEATURE_TERRITORIES=true` and recreate the app to give a department, an intercommunal body or a

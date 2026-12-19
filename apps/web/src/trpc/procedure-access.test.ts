@@ -194,6 +194,11 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"schedule.saveAbsence": anyTeam({ page: ["update"] }),
 	"schedule.deleteAbsence": anyTeam({ page: ["update"] }),
 
+	// A practice's page alone, as the statement about new patients (FEATURE_ANNOUNCEMENTS).
+	"announcements.get": PAGE_READ,
+	"announcements.save": PAGE_WRITE,
+	"announcements.delete": PAGE_WRITE,
+
 	// Pages managed by their structure: its claim, then what its team may do, then the answers of
 	// the practitioners it invites, for the page they own.
 	"structures.preview": MFA,

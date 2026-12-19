@@ -169,6 +169,8 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	Sms: ["FR"],
 	// The alerts about new patients, offered on France's pages only (`newPatientAlertsOffered`).
 	NewPatientAlerts: ["FR"],
+	// Announcements, printed on France's pages and edited in its space only (`announcementsShown`).
+	Announcements: ["FR"],
 	Territories: ["FR"],
 	// The files given back as open data are France's.
 	OpenDataPage: ["FR"],

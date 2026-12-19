@@ -122,6 +122,7 @@ describe.skipIf(!url)("minimisation of removed practitioners (database)", async 
 			"practitioner_profiles",
 			"practitioner_opening_hours",
 			"practitioner_absences",
+			"practitioner_announcements",
 			"practitioner_new_patients",
 			"practice_sites",
 			"structure_professionals",
@@ -146,6 +147,7 @@ describe.skipIf(!url)("minimisation of removed practitioners (database)", async 
 		practitioner_profiles: 0,
 		practitioner_opening_hours: 0,
 		practitioner_absences: 0,
+		practitioner_announcements: 0,
 		practitioner_new_patients: 0,
 		practice_sites: 0,
 		structure_professionals: 0,
@@ -215,6 +217,12 @@ describe.skipIf(!url)("minimisation of removed practitioners (database)", async 
 		await sql`
 			INSERT INTO directory.practitioner_absences (practitioner_id, starts_on, ends_on)
 			VALUES (${page.id}, '2027-08-02', '2027-08-20')
+		`;
+		await sql`
+			INSERT INTO directory.practitioner_announcements (practitioner_id, kind, title, body,
+				starts_on, ends_on)
+			VALUES (${page.id}, 'info', 'Déménagement', 'Le cabinet passe au 2e étage.', '2027-08-02',
+				'2027-08-20')
 		`;
 		await sql`
 			INSERT INTO directory.practitioner_new_patients (practitioner_id, site_id, status,

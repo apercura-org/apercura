@@ -2,6 +2,7 @@ import { createTRPCRouter } from "../init";
 import { accountRouter } from "./account";
 import { adminRouter } from "./admin";
 import { agendaRouter } from "./agenda";
+import { announcementsRouter } from "./announcements";
 import { auditRouter } from "./audit";
 import { billingRouter } from "./billing";
 import { bookingRouter } from "./booking";
@@ -52,6 +53,7 @@ export const appRouter = createTRPCRouter({
 	profile: profileRouter,
 	practiceSite: practiceSiteRouter,
 	schedule: scheduleRouter,
+	announcements: announcementsRouter,
 	structures: structuresRouter,
 	structureAgendas: structureAgendasRouter,
 	gdpr: gdprRouter,

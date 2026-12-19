@@ -54,6 +54,7 @@ main>*+*{margin-top:clamp(2.5rem,6vw,4rem)}
 .notice{padding:1.25rem 1.5rem;border-radius:.75rem;background:var(--notice)}
 .notice li+li,.notice ul+p{margin-top:.75rem}
 .notice strong{display:block;font-weight:600}
+.notice .text strong{display:inline}
 .welcome{max-width:46rem;font-size:1.25rem;line-height:1.6}
 .text{white-space:pre-line;max-width:65ch}
 .text+.text{margin-top:1rem}

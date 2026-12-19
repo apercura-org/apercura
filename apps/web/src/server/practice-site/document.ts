@@ -6,7 +6,7 @@ import { CONTENT_LANGUAGES } from "~/lib/seo";
 import { siteOrigin } from "~/lib/site-url";
 import { PRACTICE_SITE_LOCALE } from "./config";
 import { type Html, html, paragraphs, trustedHtml } from "./html";
-import type { Phone, PracticeSiteView } from "./view";
+import type { Phone, PracticeSiteView, SiteAnnouncement } from "./view";
 
 /**
  * Where a site's own files are, as its pages link them: under `/site/{slug}`, at the root of its
@@ -95,6 +95,51 @@ const facts = (rows: readonly { label: string; value: string | readonly string[]
 			html`<div><dt>${label}</dt>${[value].flat().map((line) => html`<dd>${line}</dd>`)}</div>`,
 	)}</dl>`;
 
+/**
+ * An announcement's body: its paragraphs, line breaks, bold text and links, every string escaped.
+ * Links to other sites say so to search engines (`ugc nofollow`) and send no referrer.
+ */
+const announcementBody = (body: SiteAnnouncement["body"]) =>
+	body.map(
+		(paragraph) =>
+			html`<p class="text">${paragraph.map(
+				(line, index) =>
+					html`${index > 0 ? html`<br>` : null}${line.map((piece) =>
+						piece.type === "strong"
+							? html`<strong>${piece.text}</strong>`
+							: piece.type === "link"
+								? html`<a href="${piece.href}" rel="ugc nofollow noopener noreferrer">${piece.text}</a>`
+								: piece.text,
+					)}`,
+			)}</p>`,
+	);
+
+/** The urgent announcements, first of all, and the others in a section of their own. */
+function announcementBlocks(view: PracticeSiteView): { banner: Html | null; section: Html | null } {
+	const block = view.announcements;
+	if (!block) return { banner: null, section: null };
+	const report = html`<a href="${block.report.href}">${block.report.text}</a>`;
+	return {
+		banner:
+			block.urgent.length > 0
+				? html`<div class="notice"><ul>${block.urgent.map(
+						({ title, dates, body }) =>
+							html`<li><strong>${title}</strong>${dates ? html`<p>${dates}</p>` : null}${announcementBody(body)}</li>`,
+					)}</ul><p class="quiet">${report}</p></div>
+`
+				: null,
+		section:
+			block.others.length > 0
+				? html`<section class="section" aria-labelledby="announcements"><h2 id="announcements">${block.heading}</h2>
+<div class="stack">${block.others.map(
+						({ title, dates, body }) =>
+							html`<div><h3>${title}</h3>${dates ? html`<p class="quiet">${dates}</p>` : null}${announcementBody(body)}</div>`,
+					)}<p class="quiet">${block.byOwner} ${report}</p></div></section>
+`
+				: null,
+	};
+}
+
 /** What each section prints, under its heading. Only asked for those the view keeps. */
 const SECTIONS: Record<
 	PracticeSiteSectionKind,
@@ -155,6 +200,7 @@ const SECTIONS: Record<
 export async function siteHomePage(options: SiteDocumentOptions): Promise<string> {
 	const t = await texts();
 	const { view, links } = options;
+	const announcements = announcementBlocks(view);
 	return siteDocument(t, options, {
 		title: `${view.name}, ${view.occupation}`,
 		description: t("description", {
@@ -177,13 +223,13 @@ ${view.town ? html`<p class="town">${view.town}</p>\n` : null}${
 			}</div>`
 		: null
 }`,
-		main: html`${
+		main: html`${announcements.banner}${
 			view.absences.length > 0
 				? html`<div class="notice"><ul>${view.absences.map(
 						({ text, note }) => html`<li><strong>${text}</strong>${note}</li>`,
 					)}</ul><p>${view.emergency}</p></div>\n`
 				: null
-		}${view.welcome ? html`<div class="welcome">${paragraphs(view.welcome)}</div>\n` : null}${view.order.map(
+		}${view.welcome ? html`<div class="welcome">${paragraphs(view.welcome)}</div>\n` : null}${announcements.section}${view.order.map(
 			(
 				kind,
 			) => html`<section class="section" aria-labelledby="${kind}"><h2 id="${kind}">${t(`sections.${kind}`)}</h2>

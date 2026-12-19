@@ -624,6 +624,13 @@
       "when": 1798062630000,
       "tag": "0088_structure_agendas",
       "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1798062690000,
+      "tag": "0089_practitioner_announcements",
+      "breakpoints": true
     }
   ]
 }

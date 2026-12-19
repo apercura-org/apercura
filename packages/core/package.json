@@ -10,6 +10,7 @@
 		"./api": "./src/api/index.ts",
 		"./billing": "./src/billing/index.ts",
 		"./booking": "./src/booking/index.ts",
+		"./announcements": "./src/announcements.ts",
 		"./claims": "./src/claims.ts",
 		"./claim-letter": "./src/claim-letter.ts",
 		"./country": "./src/country/index.ts",

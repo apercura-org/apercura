@@ -43,7 +43,10 @@ export type AuditAction =
 	| "territory.editor_add"
 	| "territory.editor_remove"
 	| "territory.approve"
-	| "territory.refuse";
+	| "territory.refuse"
+	| "announcement.create"
+	| "announcement.update"
+	| "announcement.delete";
 
 /**
  * Appends to the platform audit log (append-only for the app role). The IP is

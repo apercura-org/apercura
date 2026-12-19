@@ -91,11 +91,15 @@ export function normalizePlainText(value: string, options: { multiline?: boolean
  * Markdown link or image. Owner texts are refused, not silently rewritten.
  */
 export function hasMarkup(value: string): boolean {
-	return (
-		hasHtmlTag(value) ||
-		/&(?:#\d{1,8}|#x[\da-f]{1,8}|[a-z]{1,32});/i.test(value) ||
-		hasMarkdownLink(value)
-	);
+	return hasHtml(value) || hasMarkdownLink(value);
+}
+
+/**
+ * True when a text holds an HTML tag or an HTML entity: what a text that allows a little Markdown
+ * (the announcements, `./announcements`) still refuses.
+ */
+export function hasHtml(value: string): boolean {
+	return hasHtmlTag(value) || /&(?:#\d{1,8}|#x[\da-f]{1,8}|[a-z]{1,32});/i.test(value);
 }
 
 /** `<tag`, `</tag`, `<!…` or `<?…` with optional spaces after `<` — a linear scan, no backtracking. */
