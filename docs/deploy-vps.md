@@ -1,21 +1,30 @@
 # Deploy on a single VPS
 
 The cheapest way to put Apercura online: one generic Linux server, the
-[self-hosting](./self-hosting.md) Compose stack, a Caddy on the host for TLS,
-and a deploy after every green CI run on `main`. Production runs it under
-[Coolify](#under-coolify), which GitHub Actions asks to deploy through its API;
-without Coolify, the same deploy goes [over SSH](#deploy-over-ssh-without-coolify).
-Either way the image is built on the server, so the environment file (secrets,
-the legal facts of the publisher and the host) never leaves it and never goes
-through GitHub.
+[self-hosting](./self-hosting.md) Compose stack behind a reverse proxy, and a
+deploy after every green CI run on `main`. Production deploys it this way:
+GitHub Actions builds the image of the exact commit CI tested and publishes it
+to GitHub Container Registry (GHCR), then asks the server over SSH, through a
+key restricted to one forced command, to deploy that commit. The server pulls
+the image and restarts the stack with `docker/compose.registry.yml`: no
+Next.js build ever runs on it ([Deploys gated on CI](#deploys-gated-on-ci)).
+Only the public build-time facts (the URL, the legal facts of the publisher
+and the host, analytics) are set in GitHub; the runtime environment
+(database, mail and S3 credentials, encryption keys) stays on the server and
+never goes through GitHub.
 
-| File                           | Role                                                                                    |
-| ------------------------------ | --------------------------------------------------------------------------------------- |
-| `docker/compose.selfhost.yml`  | The whole stack (see [self-hosting](./self-hosting.md)): the application stack + data   |
-| `docker/compose.app.yml`       | The application stack alone, against an external database and S3 (what Coolify deploys) |
-| `docker/compose.vps.yml`       | Override: the public host name resolved to the host for the scheduler, log rotation     |
-| `docker/deploy-vps.sh`         | Without Coolify: checks a commit of `main`, checks it out, builds, restarts, health     |
-| `.github/workflows/deploy.yml` | After CI passes on a push to `main`: a Coolify deployment, followed to the end          |
+Other operators can still build on their own server instead, over the same SSH
+deploy with [`docker/deploy-vps.sh`](#alternative-build-on-the-server), or run
+the stack [under Coolify](#under-coolify).
+
+| File                           | Role                                                                                  |
+| ------------------------------ | ------------------------------------------------------------------------------------- |
+| `docker/compose.selfhost.yml`  | The whole stack (see [self-hosting](./self-hosting.md)): the application stack + data |
+| `docker/compose.app.yml`       | The application stack alone, against an external database and S3, built from source   |
+| `docker/compose.registry.yml`  | The same stack, pulling a published image (`APERCURA_IMAGE`), no build: production    |
+| `docker/compose.vps.yml`       | Override: the public host name resolved to the host for the scheduler, log rotation   |
+| `docker/deploy-vps.sh`         | Alternative server side: checks a commit of `main`, checks it out, builds, restarts   |
+| `.github/workflows/deploy.yml` | After CI passes on a push to `main`: build and publish the image, deploy it over SSH  |
 
 ## Who it is for
 
@@ -35,10 +44,14 @@ backups and alerts below are not optional.
   published for amd64 only).
 - Docker Engine and the Compose plugin v2.24 or later, from
   [Docker's apt repository](https://docs.docker.com/engine/install/).
-- [Caddy](https://caddyserver.com/docs/install#debian-ubuntu-raspbian) from its
-  apt repository, on the host (not in a container), plus `git` and `curl`.
-- 4 vCPU and **8 GB of RAM recommended**: `next build` runs on the server at
-  every deploy, next to the running stack. With 4 GB, add swap; add some
+- A reverse proxy terminating TLS: below, [Caddy](https://caddyserver.com/docs/install#debian-ubuntu-raspbian)
+  from its apt repository, on the host (not in a container); any other proxy
+  (Traefik, nginx) works the same. Plus `git` and `curl`.
+- Memory: with the default deploy, the image is built in GitHub Actions and the
+  server only pulls and runs it, so it needs room for the running stack and the
+  import, not for a build. If you [build on the server](#alternative-build-on-the-server)
+  instead, 4 vCPU and **8 GB of RAM are recommended**: `next build` then runs
+  at every deploy, next to the running stack. With 4 GB, add swap; add some
   anyway, a build that runs out of memory fails the deploy:
 
   ```sh
@@ -182,13 +195,165 @@ curl -s http://127.0.0.1:3000/api/health      # {"status":"ok"}
 
 Then the [first import](./self-hosting.md#first-import) and the
 [first administrator](./self-hosting.md#first-administrator), as in the
-self-hosting guide. Later deploys go through Coolify or, without it,
-`docker/deploy-vps.sh`.
+self-hosting guide. Later deploys go through the
+[GitHub workflow](#deploys-gated-on-ci).
+
+## Deploys gated on CI
+
+`.github/workflows/deploy.yml` runs after every successful `CI` run on a push
+to `main` (a merged pull request), one deploy at a time (concurrency group
+`deploy-production`, never cancelled midway). It has two jobs:
+
+1. **Build and publish the tested image.** It checks that the head of `main`
+   is the commit CI tested; if `main` has moved on, it does nothing: the newer
+   commit's own CI run deploys it, once green. Otherwise it checks out that
+   exact commit, builds `docker/Dockerfile` for Linux amd64 on the runner, with
+   the public build arguments of the `production` environment, and pushes
+   `ghcr.io/<owner>/<repo>:sha-<full commit>` (revision label and
+   `SOURCE_COMMIT` set to the commit). Only if `main` still points at the
+   tested commit after the push does it move the `production` tag to it and go
+   on to the deploy. No registry or deployment credential enters the build, and
+   this is the only job allowed to write packages.
+2. **Deploy over SSH.** It connects as the deploy user with a key the server
+   restricts to one forced command, passing only the tested sha. The server
+   checks the sha, pulls the image, restarts the stack and checks its health
+   ([The server side](#the-server-side)). Then the job checks
+   `PRODUCTION_URL/api/health` for a 200; should the health payload ever
+   report the running commit, it must be the deployed one.
+
+**Actions > Deploy > Run workflow** deploys by hand: the head of `main`, only
+if CI passed on it. There is no deploy of an older commit and no automatic
+rollback: migrations only go forward; going back is a revert on `main` (or a
+[restore](./self-hosting.md#backups-and-restore)).
+
+## GitHub settings
+
+In **Settings > Environments**, create `production` (optionally limited to the
+`main` branch). Both jobs use it: with required reviewers, each job waits for
+its own approval. Then:
+
+| Kind                 | Name                       | Value                                                                        |
+| -------------------- | -------------------------- | ---------------------------------------------------------------------------- |
+| Environment secret   | `DEPLOY_HOST`              | The server's host name or address                                            |
+| Environment secret   | `DEPLOY_SSH_KEY`           | The private deploy key (below)                                               |
+| Environment secret   | `DEPLOY_KNOWN_HOSTS`       | The server's `known_hosts` lines (below)                                     |
+| Environment variable | `DEPLOY_USER`              | Optional, default `deploy`                                                   |
+| Environment variable | `DEPLOY_PORT`              | Optional, default `22`                                                       |
+| Repository variable  | `PRODUCTION_URL`           | `https://example.org`: the image's `APP_URL`, the health check, `uptime.yml` |
+| Environment variable | Public build arguments     | Below                                                                        |
+| Repository variable  | `UPTIME_PRACTITIONER_PATH` | Optional, e.g. `/fr/praticien/<slug>`                                        |
+
+The public build arguments are the facts the Dockerfile bakes into static
+pages and headers: `PUBLIC_HDS_HOST`, `NEXT_PUBLIC_MAP_STYLE_URL`,
+`LEGAL_PUBLISHER_NAME`, `LEGAL_PUBLISHER_LEGAL_FORM`,
+`LEGAL_PUBLISHER_ADDRESS`, `LEGAL_PUBLISHER_PHONE`,
+`LEGAL_PUBLISHER_REGISTRATION`, `LEGAL_PUBLICATION_DIRECTOR`,
+`LEGAL_PUBLISHER_VAT_ID`, `LEGAL_CONTACT_EMAIL`, `LEGAL_DPO_CONTACT`,
+`LEGAL_HOST_NAME`, `LEGAL_HOST_ADDRESS`, `LEGAL_HOST_PHONE`,
+`LEGAL_SMTP_PROVIDER`, `LEGAL_EFFECTIVE_DATE`, `GOOGLE_SITE_VERIFICATION`,
+`BING_SITE_VERIFICATION`, `HSTS_PRELOAD`, `UMAMI_URL` and `UMAMI_WEBSITE_ID`.
+They are public by nature (they end up on the legal pages and in the HTML):
+set them as variables, never as secrets, and never copy a database, mail,
+S3, encryption, publisher API or archive credential into them. Changing one
+takes a new build: rerun the workflow.
+
+Without `DEPLOY_HOST` (forks) nothing is built or deployed and the workflow
+succeeds. The key never appears in the logs: it is written to a file readable
+only by the runner's user and removed at the end of the step, and GitHub masks
+secrets.
+
+## The server side
+
+Whatever runs on the server, the contract with the workflow is one SSH
+command: the client sends a full 40-character lowercase sha, the server deploys
+exactly that commit or exits non-zero. Generate a key pair for GitHub only, on
+a trusted machine, without passphrase:
+
+```sh
+ssh-keygen -t ed25519 -N "" -C apercura-deploy -f apercura-deploy
+```
+
+On the server, in the deploy user's `~/.ssh/authorized_keys`, the public key
+with a forced command: whatever the client asks, the server runs the deploy
+command with the requested command in `SSH_ORIGINAL_COMMAND`, and no shell,
+tunnel or terminal is offered.
+
+```text
+command="/path/to/deploy-command",no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty ssh-ed25519 AAAA… apercura-deploy
+```
+
+For the default, image-based deploy, the command should:
+
+1. refuse anything but a full 40-character lowercase sha in
+   `SSH_ORIGINAL_COMMAND`;
+2. fetch this public repository and refuse a sha that is not on `main`;
+3. pull `ghcr.io/<owner>/<repo>:sha-<sha>` (the package is public with the
+   repository; if it is made private, the server logs in with a credential
+   allowed to read packages only);
+4. run `docker compose -f docker/compose.registry.yml -f <server override> up -d --wait`
+   with `APERCURA_IMAGE` set to that image and the runtime environment kept on
+   the server (`migrate` runs before the app starts);
+5. check the app's health and exit non-zero if it is not healthy.
+
+`docker/compose.registry.yml` is generated from `docker/compose.app.yml` with
+`bun docker/render-image-compose.ts`; CI checks for drift and that both
+configurations are identical except for the image build and pull policy. All
+four Apercura services use the same published image; the stack contains no
+build directive. The override adds what is specific to the server (the
+proxy's network and labels, log rotation, where the database and S3 are).
+
+Record the server's host keys for the workflow, from a trusted machine, and
+compare the fingerprints with `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`
+run on the server's console:
+
+```sh
+ssh-keyscan -p 22 example.org > known_hosts
+```
+
+There is **no automatic rollback**: migrations only go forward, a failed
+deploy leaves the stack as the server's command left it, and running an older
+image needs its migrations assessed first. Going back is a revert on `main` or
+a [restore](./self-hosting.md#backups-and-restore).
+
+## Alternative: build on the server
+
+On a plain Compose VPS with enough memory (Caddy on the host,
+`docker/compose.vps.yml`), the same SSH deploy can build the image on the
+server instead: make `docker/deploy-vps.sh` the key's forced command. The
+workflow does not change (it still publishes the image, which this server
+simply does not use).
+
+`docker/deploy-vps.sh <sha>` fetches `origin/main`, refuses anything that is
+not a full 40-character sha of a commit on `main` (and a checkout with local
+changes), checks it out detached, builds the image, runs `up -d` (migrations
+first), waits up to 180 s for the app container to be healthy, checks
+`/api/health` on the host port, prunes dangling images and prints the deployed
+sha. The same rule holds: **no automatic rollback**. Paths and the timeout can
+be overridden (see the script's header). Here the whole environment file,
+build-time facts included, stays on the server.
+
+In `/home/deploy/.ssh/authorized_keys` (mode 600, owned by `deploy`):
+
+```text
+command="/srv/apps/apercura/docker/deploy-vps.sh",no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty ssh-ed25519 AAAA… apercura-deploy
+```
+
+The script runs from the checkout, so it is the version of the last deployed
+commit: whoever can merge to `main` already controls what runs there. Test it:
+
+```sh
+ssh -i apercura-deploy deploy@example.org hello    # refused: usage, exit 2
+```
+
+The script can also deploy an older commit of `main` by hand (pass its sha);
+that is only safe when no migration came in between.
 
 ## Under Coolify
 
-Production runs under [Coolify](https://coolify.io) (v4), split in three
-resources of the same project and environment, so that a deploy never touches
+Production ran under [Coolify](https://coolify.io) (v4) until it moved to the
+plain Compose deploy above; the layout still works for any operator who prefers
+Coolify. It is split in three resources of the same project and environment,
+so that a deploy never touches
 the data. Coolify stops and removes **every** container of a Docker Compose
 application at each deploy before starting the new ones; with the database and
 the storage inside the application, every deploy restarted PostgreSQL and MinIO
@@ -323,8 +488,7 @@ down for a few minutes):
 
 5. In the application: Docker Compose location `/compose.app.yml`, Connect To
    Predefined Network on, the variables of the table above (with the same
-   `APERCURA_*_DB_PASSWORD` and S3 key as before), then deploy (Actions >
-   Deploy > Run workflow). `migrate` logs `Migrations applied` and
+   `APERCURA_*_DB_PASSWORD` and S3 key as before), then deploy. `migrate` logs `Migrations applied` and
    `Role passwords applied: …`.
 6. Check `/api/health`, a practitioner page, a practitioner photo and
    `docker exec <scheduler container> apercura jobs:tick`.
@@ -332,189 +496,17 @@ down for a few minutes):
    application: remove them if Coolify left them running, but keep their
    volumes until a backup of the new database has been [verified](./self-hosting.md#verify-a-backup).
 
-### Deploys gated on CI
+### Deploys under Coolify
 
-**Turn off Coolify's own automatic deploy** on push (the application's
-"Auto Deploy" setting, or no GitHub webhook): otherwise Coolify deploys every
-push to `main` before CI has run. `.github/workflows/deploy.yml` then deploys
-instead, after every successful `CI` run on a push to `main` (a merged pull
-request), one deploy at a time (concurrency group `deploy-production`, never
-cancelled midway):
-
-1. it checks that the head of `main` is the commit CI tested. If `main` has
-   moved on, it does nothing: the newer commit's own CI run deploys it, once
-   green;
-2. it asks Coolify to deploy the application (`POST /api/v1/deploy`) and
-   follows the deployment (`GET /api/v1/deployments/<uuid>`) until it is
-   `finished`, for up to 30 minutes. Any other end (`failed`, cancelled) or the
-   timeout fails the job;
-3. Coolify cannot be given a commit, only the head of the branch: if the
-   commit it built differs from the tested one (a push in between), the job
-   summary shows a warning;
-4. it checks `PRODUCTION_URL/api/health` for a 200.
-
-**Actions > Deploy > Run workflow** deploys by hand: the head of `main`, only
-if CI passed on it. There is no deploy of an older commit and no automatic
-rollback: migrations only go forward; going back is a revert on `main` (or a
-[restore](./self-hosting.md#backups-and-restore)).
-
-The Coolify API is off by default. In Coolify:
-
-1. **Settings > Advanced**: enable the API. It is served under the public
-   Coolify URL (`https://coolify.example.org/api/v1`, through Coolify's
-   Traefik, with its UI), which is how GitHub's runners reach it; an IP
-   allowlist there would have to allow GitHub's ranges;
-2. **Keys & Tokens > API tokens**: create a token for GitHub only, with the
-   `deploy` ability (queue a deployment) and `read` (follow it). Nothing else:
-   not `write`, `read:sensitive` or root;
-3. copy the application's UUID (in its URL, or its configuration page).
-
-## GitHub settings
-
-In **Settings > Environments**, create `production` (optionally limited to the
-`main` branch, with required reviewers if every deploy should be approved),
-then:
-
-| Kind                | Name                       | Value                                                              |
-| ------------------- | -------------------------- | ------------------------------------------------------------------ |
-| Environment secret  | `COOLIFY_TOKEN`            | The API token above                                                |
-| Variable            | `COOLIFY_URL`              | `https://coolify.example.org`                                      |
-| Variable            | `COOLIFY_APP_UUID`         | The application's UUID                                             |
-| Repository variable | `PRODUCTION_URL`           | `https://example.org`: the deploy's health check, and `uptime.yml` |
-| Repository variable | `UPTIME_PRACTITIONER_PATH` | Optional, e.g. `/fr/praticien/<slug>`                              |
-
-Without `COOLIFY_TOKEN` or `COOLIFY_APP_UUID` (forks) the deploy job does
-nothing. The token never appears in the logs: it is sent through a header
-file, and GitHub masks secrets.
-
-### Optional: build the deployment image outside the production server
-
-The default deployment is unchanged. To keep the expensive Next.js build off
-the server while the scheduler imports data, the trusted deployment workflow
-can publish an image to GitHub Container Registry (GHCR). It checks out the
-exact CI-passed commit, builds for Linux amd64, publishes
-`ghcr.io/apercura-org/apercura:sha-<full-commit>`, and advances the
-`production` tag only if main still points at the tested commit. No registry
-or deployment credentials enter the Docker build.
-
-The operator can migrate in two stages:
-
-1. In the GitHub `production` environment, mirror Coolify's **public build
-   arguments**: `PUBLIC_HDS_HOST`, `NEXT_PUBLIC_MAP_STYLE_URL`, all
-   `LEGAL_*` facts used by the Dockerfile, `GOOGLE_SITE_VERIFICATION`,
-   `BING_SITE_VERIFICATION`, `HSTS_PRELOAD`, `UMAMI_URL` and `UMAMI_WEBSITE_ID`.
-   The repository's existing `PRODUCTION_URL` supplies `APP_URL`. Check the
-   public legal pages and analytics configuration before publishing: the
-   static pages bake these values. Never copy database, mail, S3, encryption,
-   publisher API, or private archive credentials into these build variables.
-   Set `PUBLISH_GHCR_IMAGE=true` and run Deploy on a CI-passed main. Verify a
-   successful push and the image's commit tag and revision label. At this
-   stage Coolify still builds as before, so the publication can be validated
-   before changing the running stack.
-2. Configure Coolify with pull-only access to the GHCR package (a credential
-   with only package-read access if the package is private). In the **existing**
-   application, select `docker/compose.registry.yml` instead of
-   `docker/compose.app.yml`, and set
-   `APERCURA_IMAGE=ghcr.io/apercura-org/apercura:production`. Keep the
-   same domains, network, application UUID, runtime variables and external
-   PostgreSQL/MinIO resources. Keep Coolify's automatic deploy disabled.
-   Redeploy and confirm health, migrations and import status. All four
-   Apercura services use the same published image; the stack contains no
-   build directive.
-
-The registry Compose file is generated from the source-built file with
-`bun docker/render-image-compose.ts`. CI checks for drift and validates that
-both Compose configurations are identical except for image build/pull policy.
-If the registry rollout fails, restore the source Compose path and the
-previous image configuration in Coolify; disable `PUBLISH_GHCR_IMAGE` if
-returning permanently to server-side builds. Do not roll back schema changes
-by running an older image without assessing migration compatibility.
-
-## Deploy over SSH (without Coolify)
-
-On a plain Compose VPS (Caddy on the host, `docker/compose.vps.yml`), the
-deploy goes over SSH instead: `.github/workflows/deploy.yml` targets Coolify,
-so replace its deploy step with the one below.
-
-`docker/deploy-vps.sh <sha>` fetches `origin/main`, refuses anything that is
-not a full 40-character sha of a commit on `main` (and a checkout with local
-changes), checks it out detached, builds the image, runs `up -d` (migrations
-first), waits up to 180 s for the app container to be healthy, checks
-`/api/health` on the host port, prunes dangling images and prints the deployed
-sha. Unlike Coolify it deploys the exact commit CI tested. There is **no
-automatic rollback**: migrations only go forward, a failed deploy leaves the
-stack as it is, and going back is a
-[restore](./self-hosting.md#backups-and-restore). Paths and the timeout can be
-overridden (see the script's header).
-
-Generate a key pair for GitHub only, on a trusted machine, without passphrase:
-
-```sh
-ssh-keygen -t ed25519 -N "" -C apercura-deploy -f apercura-deploy
-```
-
-On the server, in `/home/deploy/.ssh/authorized_keys` (mode 600, owned by
-`deploy`), the public key with a forced command: whatever the client asks,
-the server runs the deploy script with the requested command in
-`SSH_ORIGINAL_COMMAND`, and no shell, tunnel or terminal is offered.
-
-```text
-command="/srv/apps/apercura/docker/deploy-vps.sh",no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty ssh-ed25519 AAAA… apercura-deploy
-```
-
-The script runs from the checkout, so it is the version of the last deployed
-commit: whoever can merge to `main` already controls what runs there. Test it:
-
-```sh
-ssh -i apercura-deploy deploy@example.org hello    # refused: usage, exit 2
-```
-
-Record the server's host keys for the workflow, from a trusted machine, and
-compare the fingerprints with `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`
-run on the server's console:
-
-```sh
-ssh-keyscan -p 22 example.org > known_hosts
-```
-
-In the `production` environment, set the secrets `DEPLOY_HOST` (the server's
-host name or address), `DEPLOY_SSH_KEY` (the private key `apercura-deploy`)
-and `DEPLOY_KNOWN_HOSTS` (the `known_hosts` lines above), and optionally the
-variables `DEPLOY_USER` (default `deploy`) and `DEPLOY_PORT` (default `22`).
-The deploy step, with the job's `env` and skip condition changed to
-`DEPLOY_HOST` (the sha is the one CI tested, from the "Resolve the tested
-commit" step):
-
-```yaml
-- name: Deploy over SSH
-  if: env.DEPLOY_HOST != ''
-  timeout-minutes: 30
-  env:
-    DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-    DEPLOY_USER: ${{ vars.DEPLOY_USER || 'deploy' }}
-    DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '22' }}
-    DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-    DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
-    SHA: ${{ steps.sha.outputs.sha }}
-  run: |
-    set -euo pipefail
-    dir="$RUNNER_TEMP/deploy-ssh"
-    install -d -m 700 "$dir"
-    install -m 600 /dev/null "$dir/key"
-    install -m 600 /dev/null "$dir/known_hosts"
-    trap 'rm -rf "$dir"' EXIT
-    printf '%s\n' "$DEPLOY_SSH_KEY" > "$dir/key"
-    printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$dir/known_hosts"
-    # The server's forced command reads the sha from SSH_ORIGINAL_COMMAND.
-    ssh -i "$dir/key" -p "$DEPLOY_PORT" \
-      -o BatchMode=yes -o IdentitiesOnly=yes \
-      -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$dir/known_hosts" \
-      -o ConnectTimeout=20 -o ServerAliveInterval=30 -o ServerAliveCountMax=10 \
-      "${DEPLOY_USER}@${DEPLOY_HOST}" "$SHA"
-```
-
-The SSH deploy can target an older commit of `main` (pass its sha in place of
-the resolved one); that is only safe when no migration came in between.
+`.github/workflows/deploy.yml` deploys over SSH only; it does not call
+Coolify's API. Under Coolify, either let Coolify build `docker/compose.app.yml`
+from source on its own trigger (turn off its automatic deploy on push and
+deploy by hand or through its webhook once CI is green, so that an untested
+commit never ships), or select `docker/compose.registry.yml` in the same
+application with `APERCURA_IMAGE=ghcr.io/<owner>/<repo>:production` (the tag
+the workflow advances to each tested head of `main`) and redeploy after the
+workflow has published. In both cases keep the same domains, network,
+variables and external PostgreSQL and MinIO resources.
 
 ## Moving production to apercura.org
 

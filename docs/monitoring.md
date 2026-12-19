@@ -242,11 +242,12 @@ no port on the host).
 3. In the project's **Settings**, copy the **DSN**
    (`https://<key>@errors.example.org/<id>`). Its retention count (10,000 events
    by default) can stay.
-4. In the **app's** Coolify resource (`docker/compose.app.yml`), set
-   `SENTRY_DSN` to it and redeploy. The app, the scheduler and the import read
-   it; `SOURCE_COMMIT` (the commit, the release of the reports) is set by Coolify
-   when **Include Source Commit in Build** is on in the resource's settings, and
-   by `docker/deploy-vps.sh` without Coolify.
+4. In the **app's** runtime environment (on the server for the default
+   deploy, or the app's Coolify resource), set `SENTRY_DSN` to it and
+   redeploy. The app, the scheduler and the import read it; `SOURCE_COMMIT`
+   (the commit, the release of the reports) is baked into the image by the
+   deploy workflow, by `docker/deploy-vps.sh`, and by Coolify when **Include
+   Source Commit in Build** is on in the resource's settings.
 5. Check with a report such as the pages send (its stack must name the
    site's own origin, as a real one does); it shows up in the project within
    seconds, as `TEST_REPORT` on `/fr`:
