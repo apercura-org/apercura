@@ -206,6 +206,63 @@ describe("practitionerNodes", () => {
 		expect(nodeOf(nodes, "PhysiciansOffice")).toBeUndefined();
 	});
 
+	it("describes a protected title as a Person at a plain LocalBusiness, never a medical type", () => {
+		for (const [code, slug, isco] of [
+			["71", "osteopathe", "2269"],
+			["72", "psychotherapeute", "2634"],
+			["73", "chiropracteur", "2269"],
+			["93", "psychologue", "2634"],
+		] as const) {
+			const nodes = practitionerNodes({
+				...doctor,
+				professionCode: code,
+				listingSlug: slug,
+				name: "Alix Exemple",
+				givenName: "Alix",
+				familyName: "Exemple",
+				honorificPrefix: null,
+				occupation: "Ostéopathe",
+				places: [office],
+			});
+			const person = nodeOf(nodes, "Person");
+			expect(person.hasOccupation, code).toMatchObject({
+				occupationalCategory: { codeValue: isco },
+			});
+			expect(nodeOf(nodes, "LocalBusiness"), code).toBeDefined();
+			for (const medical of [
+				"IndividualPhysician",
+				"PhysiciansOffice",
+				"MedicalBusiness",
+				"MedicalClinic",
+				"MedicalOrganization",
+			]) {
+				expect(nodeOf(nodes, medical), `${code} ${medical}`).toBeUndefined();
+			}
+		}
+	});
+
+	it("keeps an occupational therapist's or a dietitian's office a MedicalBusiness", () => {
+		for (const [code, isco] of [
+			["82", "3214"],
+			["94", "2269"],
+			["95", "2265"],
+			["96", "2269"],
+		] as const) {
+			const nodes = practitionerNodes({
+				...doctor,
+				professionCode: code,
+				listingSlug: null,
+				honorificPrefix: null,
+				places: [office],
+			});
+			expect(nodeOf(nodes, "Person").hasOccupation, code).toMatchObject({
+				occupationalCategory: { codeValue: isco },
+			});
+			expect(nodeOf(nodes, "MedicalBusiness"), code).toBeDefined();
+			expect(nodeOf(nodes, "LocalBusiness"), code).toBeUndefined();
+		}
+	});
+
 	it("adds a ReserveAction only when online booking is open", () => {
 		const closed = nodeOf(practitionerNodes(doctor), "IndividualPhysician");
 		expect(closed).not.toHaveProperty("potentialAction");

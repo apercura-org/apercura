@@ -113,7 +113,7 @@
 	},
 	"HomePage": {
 		"title": "Trouvez un professionnel de santé en France",
-		"hook": "Chaque médecin, dentiste et sage-femme, et chaque infirmier, kinésithérapeute, pédicure-podologue, orthophoniste et orthoptiste libéral que le registre rattache à un lieu de soins a déjà sa page, comme chaque pharmacie, EHPAD, laboratoire, centre de santé, clinique et hôpital du répertoire des établissements.",
+		"hook": "Chaque médecin, dentiste et sage-femme, chaque infirmier, kinésithérapeute, pédicure-podologue, orthophoniste, orthoptiste, ergothérapeute, diététicien, psychomotricien et podo-orthésiste libéral, et chaque psychologue, ostéopathe, psychothérapeute et chiropracteur libéral que le registre rattache à un lieu d’exercice a déjà sa page, comme chaque pharmacie, EHPAD, laboratoire, centre de santé, clinique et hôpital du répertoire des établissements.",
 		"figure": "{count, plural, one {# fiche, gratuite pour tous.} many {# de fiches, gratuites pour tous.} other {# fiches, gratuites pour tous.}}",
 		"quickAccess": "Accès rapide",
 		"specimen": {
@@ -175,6 +175,14 @@
 			"chiropodists": "Pédicures-podologues libéraux",
 			"speechTherapists": "Orthophonistes libéraux",
 			"orthoptists": "Orthoptistes libéraux",
+			"footOrthotists": "Podo-orthésistes libéraux",
+			"occupationalTherapists": "Ergothérapeutes libéraux",
+			"dietitians": "Diététiciens libéraux",
+			"psychomotorTherapists": "Psychomotriciens libéraux",
+			"psychologists": "Psychologues libéraux",
+			"osteopaths": "Ostéopathes libéraux",
+			"psychotherapists": "Psychothérapeutes libéraux",
+			"chiropractors": "Chiropracteurs libéraux",
 			"total": "Total des fiches",
 			"withAddress": "Dont fiches avec une adresse d’exercice publique",
 			"count": "{count, number}",
@@ -187,7 +195,7 @@
 			"body": "Votre page existe déjà. La réclamer est gratuit.",
 			"cta": "Retrouver ma page"
 		},
-		"tagline": "L’annuaire ouvert et l’outil de prise de rendez-vous gratuit des médecins, dentistes et sages-femmes, et des infirmiers, kinésithérapeutes, pédicures-podologues, orthophonistes et orthoptistes libéraux de France.",
+		"tagline": "L’annuaire ouvert et l’outil de prise de rendez-vous gratuit des médecins, dentistes et sages-femmes, des paramédicaux libéraux, et des psychologues, ostéopathes, psychothérapeutes et chiropracteurs libéraux de France.",
 		"status": "Projet en cours de construction.",
 		"market": {
 			"listingsHeading": "Par spécialité",
@@ -226,7 +234,7 @@
 	},
 	"ProPage": {
 		"title": "Votre page existe déjà.",
-		"lead": "Apercura publie une page factuelle pour chaque médecin, chirurgien-dentiste et sage-femme, et pour chaque infirmier, masseur-kinésithérapeute, pédicure-podologue, orthophoniste et orthoptiste libéral, que le registre national rattache à un lieu de soins en France, à partir des données publiques. Retrouvez la vôtre, réclamez-la gratuitement et complétez-la.",
+		"lead": "Apercura publie une page factuelle pour chaque médecin, chirurgien-dentiste et sage-femme, pour chaque infirmier, masseur-kinésithérapeute, pédicure-podologue, orthophoniste, orthoptiste, ergothérapeute, diététicien, psychomotricien et podo-orthésiste libéral, et pour chaque psychologue, ostéopathe, psychothérapeute et chiropracteur libéral, que le registre national rattache à un lieu d’exercice en France, à partir des données publiques. Retrouvez la vôtre, réclamez-la gratuitement et complétez-la.",
 		"search": {
 			"label": "Retrouver votre page",
 			"field": "Nom ou numéro RPPS",
@@ -385,7 +393,7 @@
 		"unknownPlaceSuggest": "Vouliez-vous dire l’un de ces lieux ?",
 		"unknownPlaceBody": "Vérifiez l’orthographe, ou saisissez un code postal.",
 		"unlistedTitle": "« {who} » n’est pas encore dans l’annuaire",
-		"unlistedBody": "En France, l’annuaire recense pour l’instant les médecins, les chirurgiens-dentistes, les sages-femmes, et les infirmiers, masseurs-kinésithérapeutes, pédicures-podologues, orthophonistes et orthoptistes libéraux, ainsi que les pharmacies, EHPAD, laboratoires, centres de santé, cliniques et hôpitaux. Cherchez plutôt un nom, ou parcourez l’annuaire.",
+		"unlistedBody": "En France, l’annuaire recense pour l’instant les médecins, les chirurgiens-dentistes, les sages-femmes, les infirmiers, masseurs-kinésithérapeutes, pédicures-podologues, orthophonistes, orthoptistes, ergothérapeutes, diététiciens, psychomotriciens et podo-orthésistes libéraux, les psychologues, ostéopathes, psychothérapeutes et chiropracteurs libéraux, ainsi que les pharmacies, EHPAD, laboratoires, centres de santé, cliniques et hôpitaux. Cherchez plutôt un nom, ou parcourez l’annuaire.",
 		"regionalGapTitle": "{area} : zone pas encore couverte",
 		"regionalGapBody": "{listing} : les listes ouvertes dont l’annuaire est tiré ne couvrent pour l’instant que {areas}. Cherchez un lieu dans l’une de ces zones, ou voyez toutes les zones couvertes.",
 		"regionalGapBodyMany": "{listing} : les listes ouvertes dont l’annuaire est tiré ne couvrent pour l’instant que certaines zones ({count} en tout), pas encore celle-ci. Voyez toutes les zones couvertes.",
@@ -526,7 +534,8 @@
 			"midwife": "Sage-femme",
 			"physio": "Masseur-kinésithérapeute"
 		},
-		"specimen": "Exemple fictif"
+		"specimen": "Exemple fictif",
+		"protectedTitle": "{kind, select, psychologist {Titre protégé. Ce n’est pas une profession de santé au sens du code de la santé publique ; les séances ne sont pas remboursées par l’Assurance Maladie, sauf dans le dispositif Mon soutien psy.} other {Titre protégé. Ce n’est pas une profession de santé au sens du code de la santé publique ; les séances ne sont pas remboursées par l’Assurance Maladie.}}"
 	},
 	"Map": {
 		"map": "Carte",
@@ -743,8 +752,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation} {placeAt} · Apercura",
-		"metaDescription": "{name}, {occupation} : adresse, coordonnées et {fees, select, sector {secteur de conventionnement} other {conventionnement}}, d’après le registre national.",
-		"metaDescriptionPlace": "{name}, {occupation} {placeAt} : adresse, coordonnées et {fees, select, sector {secteur de conventionnement} other {conventionnement}}, d’après le registre national.",
+		"metaDescription": "{name}, {occupation} : {fees, select, sector {adresse, coordonnées et secteur de conventionnement} none {adresse et coordonnées} other {adresse, coordonnées et conventionnement}}, d’après le registre national.",
+		"metaDescriptionPlace": "{name}, {occupation} {placeAt} : {fees, select, sector {adresse, coordonnées et secteur de conventionnement} none {adresse et coordonnées} other {adresse, coordonnées et conventionnement}}, d’après le registre national.",
 		"unknownProfession": "Professionnel de santé",
 		"professionHeading": "Profession et qualifications",
 		"otherQualifications": "Autres qualifications",
@@ -798,7 +807,9 @@
 			"regulatoryNoticeAgreement": "Le conventionnement détermine les honoraires pratiqués et leur remboursement : vérifiez-les avant votre rendez-vous sur",
 			"ameliLink": "ameli.fr, l’annuaire de l’Assurance Maladie",
 			"source": "Annuaire santé, Assurance Maladie",
-			"sourceOwner": "Le praticien"
+			"sourceOwner": "Le praticien",
+			"headingOwn": "Honoraires",
+			"fromOwnerFees": "Le praticien indique lui-même ces honoraires."
 		},
 		"addressSource": "Adresse : annuaire santé de l’Assurance Maladie, faute d’adresse au registre ; le professionnel peut la corriger en revendiquant cette page, ou en demander le retrait",
 		"phoneSource": "Téléphone : annuaire santé de l’Assurance Maladie, faute de numéro au registre",
@@ -817,8 +828,8 @@
 		},
 		"photoAlt": "Photo de {name}",
 		"metaTitleName": "{name} · Apercura",
-		"metaDescriptionBookable": "{name}, {occupation} : prise de rendez-vous en ligne, adresse, coordonnées et {fees, select, sector {secteur de conventionnement} other {conventionnement}}.",
-		"metaDescriptionBookablePlace": "{name}, {occupation} {placeAt} : prise de rendez-vous en ligne, adresse, coordonnées et {fees, select, sector {secteur de conventionnement} other {conventionnement}}.",
+		"metaDescriptionBookable": "{name}, {occupation} : prise de rendez-vous en ligne, {fees, select, sector {adresse, coordonnées et secteur de conventionnement} none {adresse et coordonnées} other {adresse, coordonnées et conventionnement}}.",
+		"metaDescriptionBookablePlace": "{name}, {occupation} {placeAt} : prise de rendez-vous en ligne, {fees, select, sector {adresse, coordonnées et secteur de conventionnement} none {adresse et coordonnées} other {adresse, coordonnées et conventionnement}}.",
 		"germanFacts": {
 			"fields": "Spécialité",
 			"departments": "Services",
@@ -965,7 +976,9 @@
 			"ttskPharmacyNote": "The pharmacy’s number in the Trnava region’s register of human pharmacy (eVÚC), as of December 2024.",
 			"ttskFacilityNote": "The facility’s number in the Trnava region’s register of health facilities (eVÚC), as of August 2023."
 		},
-		"structures": "Présenté par :"
+		"structures": "Présenté par :",
+		"declaredSpecialties": "Spécialités déclarées",
+		"declaredSpecialtiesNote": "Déclarées par le praticien dans une liste fixe ; ce ne sont pas des qualifications vérifiées par un registre."
 	},
 	"Institutional": {
 		"toBeCompleted": "À compléter",
@@ -1029,12 +1042,12 @@
 		"metaTitle": "À propos · Apercura",
 		"metaDescription": "Une page factuelle, issue de données ouvertes, pour chaque médecin, dentiste, sage-femme et paramédical libéral rattaché à un lieu de soins en France.",
 		"title": "À propos d’Apercura",
-		"lead": "Un annuaire ouvert des médecins, chirurgiens-dentistes et sages-femmes, des infirmiers, kinésithérapeutes, pédicures-podologues, orthophonistes et orthoptistes libéraux, et des pharmacies, EHPAD, laboratoires, centres de santé et hôpitaux de France, et un outil de rendez-vous gratuit pour ceux qui le souhaitent.",
+		"lead": "Un annuaire ouvert des médecins, chirurgiens-dentistes et sages-femmes, des paramédicaux libéraux, des psychologues, ostéopathes, psychothérapeutes et chiropracteurs libéraux, et des pharmacies, EHPAD, laboratoires, centres de santé et hôpitaux de France, et un outil de rendez-vous gratuit pour ceux qui le souhaitent.",
 		"sections": {
 			"what": {
 				"heading": "Ce que fait Apercura",
 				"body": [
-					"Apercura publie une page pour chaque médecin, chirurgien-dentiste et sage-femme, et pour chaque infirmier, masseur-kinésithérapeute, pédicure-podologue, orthophoniste et orthoptiste libéral, que le registre national des professionnels de santé rattache à un cabinet, un centre de santé ou un hôpital, à partir de ce registre et d’autres données publiques ouvertes. Chaque établissement que les patients fréquentent ou appellent (pharmacie, EHPAD, laboratoire, centre ou maison de santé, CMP, clinique, hôpital…) a aussi sa page, d’après le répertoire national des établissements FINESS+. La page des données précise qui n’en a pas.",
+					"Apercura publie une page pour chaque médecin, chirurgien-dentiste et sage-femme, pour chaque infirmier, masseur-kinésithérapeute, pédicure-podologue, orthophoniste, orthoptiste, ergothérapeute, diététicien, psychomotricien et podo-orthésiste libéral, et pour chaque psychologue, ostéopathe, psychothérapeute et chiropracteur libéral (des titres protégés, pas des professions de santé, comme leurs pages le précisent), que le registre national rattache à un cabinet, un centre de santé ou un hôpital, à partir de ce registre et d’autres données publiques ouvertes. Chaque établissement que les patients fréquentent ou appellent (pharmacie, EHPAD, laboratoire, centre ou maison de santé, CMP, clinique, hôpital…) a aussi sa page, d’après le répertoire national des établissements FINESS+. La page des données précise qui n’en a pas.",
 					"Les patients trouvent n’importe quel professionnel, pas seulement ceux qui paient une plateforme. Les professionnels peuvent revendiquer leur page gratuitement, la vérifier et la compléter. La prise de rendez-vous en ligne, gratuite et sans compte patient, ouvrira plus tard."
 				]
 			},
@@ -1985,7 +1998,7 @@
 		"count": "{count, plural, one {# praticien} many {# praticiens} other {# praticiens}}",
 		"metaTitle": "{count, plural, one {{listing} {placeAt} : # praticien · Apercura} many {{listing} {placeAt} : # praticiens · Apercura} other {{listing} {placeAt} : # praticiens · Apercura}}",
 		"metaTitlePage": "{listing} {placeAt}, page {page} · Apercura",
-		"metaDescription": "{count, plural, one {# praticien inscrit comme {occupation} {placeAt} au registre national : adresses, coordonnées, {fees, select, sector {secteurs de conventionnement} other {conventionnement}}.} many {# praticiens inscrits comme {occupation} {placeAt} au registre national : adresses, coordonnées, {fees, select, sector {secteurs de conventionnement} other {conventionnement}}.} other {# praticiens inscrits comme {occupation} {placeAt} au registre national : adresses, coordonnées, {fees, select, sector {secteurs de conventionnement} other {conventionnement}}.}}",
+		"metaDescription": "{count, plural, one {# praticien inscrit comme {occupation} {placeAt} au registre national : {fees, select, sector {adresses, coordonnées, secteurs de conventionnement} none {adresses et coordonnées} other {adresses, coordonnées, conventionnement}}.} many {# praticiens inscrits comme {occupation} {placeAt} au registre national : {fees, select, sector {adresses, coordonnées, secteurs de conventionnement} none {adresses et coordonnées} other {adresses, coordonnées, conventionnement}}.} other {# praticiens inscrits comme {occupation} {placeAt} au registre national : {fees, select, sector {adresses, coordonnées, secteurs de conventionnement} none {adresses et coordonnées} other {adresses, coordonnées, conventionnement}}.}}",
 		"title": "{listing} {placeAt}",
 		"lead": "{count, plural, one {Le registre national compte # praticien sous cette rubrique avec un lieu d’exercice {placeAt}.} many {Le registre national compte # praticiens sous cette rubrique avec un lieu d’exercice {placeAt}.} other {Le registre national compte # praticiens sous cette rubrique avec un lieu d’exercice {placeAt}.}}",
 		"practitionersHeading": "{count, plural, one {Le praticien} many {Les # praticiens} other {Les # praticiens}}",
@@ -2021,7 +2034,7 @@
 		"establishmentsIntro": "Hôpitaux, cliniques et centres de santé où exercent des praticiens inscrits comme {occupation}.",
 		"allSpecialties": "Toutes les spécialités {placeAt}",
 		"hubMetaTitle": "{count, plural, one {{listing} en France : # praticien · Apercura} many {{listing} en France : # praticiens · Apercura} other {{listing} en France : # praticiens · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# praticien inscrit comme {occupation} au registre national, par département : adresses, coordonnées, {fees, select, sector {secteurs de conventionnement} other {conventionnement}}.} many {# praticiens inscrits comme {occupation} au registre national, par département : adresses, coordonnées, {fees, select, sector {secteurs de conventionnement} other {conventionnement}}.} other {# praticiens inscrits comme {occupation} au registre national, par département : adresses, coordonnées, {fees, select, sector {secteurs de conventionnement} other {conventionnement}}.}}",
+		"hubMetaDescription": "{count, plural, one {# praticien inscrit comme {occupation} au registre national, par département : {fees, select, sector {adresses, coordonnées, secteurs de conventionnement} none {adresses et coordonnées} other {adresses, coordonnées, conventionnement}}.} many {# praticiens inscrits comme {occupation} au registre national, par département : {fees, select, sector {adresses, coordonnées, secteurs de conventionnement} none {adresses et coordonnées} other {adresses, coordonnées, conventionnement}}.} other {# praticiens inscrits comme {occupation} au registre national, par département : {fees, select, sector {adresses, coordonnées, secteurs de conventionnement} none {adresses et coordonnées} other {adresses, coordonnées, conventionnement}}.}}",
 		"hubTitle": "{listing} en France",
 		"hubLead": "{count, plural, one {Le registre national compte # praticien sous cette rubrique avec un lieu d’exercice en France.} many {Le registre national compte # praticiens sous cette rubrique avec un lieu d’exercice en France.} other {Le registre national compte # praticiens sous cette rubrique avec un lieu d’exercice en France.}}",
 		"departmentsHeading": "{listing} par département",
@@ -4111,6 +4124,16 @@
 		"fees": {
 			"range": "de {min} à {max}",
 			"fromOwner": "Le praticien indique lui-même son secteur et ses honoraires."
+		},
+		"expertise": {
+			"neuropsychology": "Neuropsychologie",
+			"clinical": "Psychologie clinique",
+			"childAdolescent": "Enfants et adolescents",
+			"cbt": "Thérapies comportementales et cognitives (TCC)",
+			"perinatal": "Périnatalité",
+			"work": "Psychologie du travail et des organisations",
+			"paediatric": "Nourrissons et enfants",
+			"sports": "Sport"
 		}
 	},
 	"Claim": {
@@ -4566,6 +4589,10 @@
 			"website": "Cette adresse n’est pas un site web (https://…).",
 			"postcode": "Un code postal français compte 5 chiffres.",
 			"invalid": "Cette valeur n’est pas valide."
+		},
+		"specialties": {
+			"title": "Spécialités",
+			"lead": "Cochez les domaines de votre pratique. Votre page les affiche comme déclarés par vous."
 		}
 	},
 	"ScheduleEditor": {

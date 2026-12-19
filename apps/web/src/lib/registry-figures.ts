@@ -1,4 +1,4 @@
-import { FR_DEFAULT_PROFESSIONS, FR_PROFESSIONS } from "@apercura/core/taxonomy";
+import { FR_PROFESSIONS } from "@apercura/core/taxonomy";
 
 /**
  * The register figures printed on the home page: for each enabled profession, the
@@ -8,7 +8,7 @@ import { FR_DEFAULT_PROFESSIONS, FR_PROFESSIONS } from "@apercura/core/taxonomy"
  * unit-tested without a database.
  */
 
-/** The home page's label of each profession it can count, in its order. */
+/** The home page's label of each profession it can count (printed in `FIGURE_ORDER`). */
 export const FIGURE_PROFESSIONS = {
 	"10": "doctors",
 	"40": "dentists",
@@ -18,6 +18,14 @@ export const FIGURE_PROFESSIONS = {
 	"80": "chiropodists",
 	"91": "speechTherapists",
 	"92": "orthoptists",
+	"82": "footOrthotists",
+	"94": "occupationalTherapists",
+	"95": "dietitians",
+	"96": "psychomotorTherapists",
+	"93": "psychologists",
+	"71": "osteopaths",
+	"72": "psychotherapists",
+	"73": "chiropractors",
 } as const satisfies Record<string, string>;
 
 export type FigureProfessionKey = (typeof FIGURE_PROFESSIONS)[keyof typeof FIGURE_PROFESSIONS];
@@ -34,9 +42,33 @@ export type RegistryFigures = {
 	importedAt: string;
 };
 
-/** The professions the home page counts: enabled and labelled, in the default import order. */
+/**
+ * The order the home page prints them in: physicians, dental surgeons, midwives, nurses, the
+ * paramedical professions, then the protected titles, which are not health professions. (An
+ * object's numeric keys always iterate in ascending order, so the order is a list of its own.)
+ */
+const FIGURE_ORDER: readonly string[] = [
+	"10",
+	"40",
+	"50",
+	"60",
+	"70",
+	"80",
+	"91",
+	"92",
+	"82",
+	"94",
+	"95",
+	"96",
+	"93",
+	"71",
+	"72",
+	"73",
+];
+
+/** The professions the home page counts: enabled and labelled, in `FIGURE_ORDER`. */
 export function countedProfessions(): (keyof typeof FIGURE_PROFESSIONS)[] {
-	const order: readonly string[] = FR_DEFAULT_PROFESSIONS;
+	const order = FIGURE_ORDER;
 	return (Object.keys(FIGURE_PROFESSIONS) as (keyof typeof FIGURE_PROFESSIONS)[])
 		.filter((code) => FR_PROFESSIONS[code]?.enabled)
 		.sort((a, b) => order.indexOf(a) - order.indexOf(b));

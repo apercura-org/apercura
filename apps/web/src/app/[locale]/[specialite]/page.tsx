@@ -26,6 +26,7 @@ import {
 	isMarketListingSlug,
 	listingCoverageOf,
 	listingFees,
+	protectedTitleNoticeOf,
 } from "~/lib/market";
 import { phoneArg, phoneReach } from "~/lib/phone-reach";
 import { placeLabel } from "~/lib/places";
@@ -109,10 +110,14 @@ export default async function SpecialtyHub({ params }: Props) {
 	setRequestLocale(locale);
 	const t = forListing(await getTranslations({ locale, namespace: "Listing" }), listingSlug);
 	const tHome = await getTranslations({ locale, namespace: "HomePage" });
+	const tP = await getTranslations({ locale, namespace: "Practitioner" });
 	const labels = await getTaxonomyLabels(locale);
 	const listing = labels.listing(listingSlug) ?? listingSlug;
 	const count = data.landing.practitionerCount;
 	const title = t("hubTitle", { listing });
+	// France's osteopaths, psychotherapists, chiropractors and psychologists: a protected title, not
+	// a health profession of the public health code, said under the lead.
+	const protectedTitle = protectedTitleNoticeOf(locale, listingSlug);
 	// Germany's pharmacies, care homes and hospices (some Länder) and Sweden's health centres (one
 	// region): said under the title.
 	const coverage = listingCoverageOf(locale, listingSlug);
@@ -195,6 +200,11 @@ export default async function SpecialtyHub({ params }: Props) {
 										? t("healthCentreCoverage", { regions: coverage.places })
 										: t(coverage.key, { states: coverage.places })
 									: t("gpCoverage")}
+							</p>
+						) : null}
+						{protectedTitle ? (
+							<p data-protected-title className="mt-2 text-body">
+								{tP("protectedTitle", protectedTitle)}
 							</p>
 						) : null}
 					</>

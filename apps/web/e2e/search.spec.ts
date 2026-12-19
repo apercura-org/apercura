@@ -128,15 +128,17 @@ test("a misspelt specialty redirects (307) to its listing page, and is suggested
 test("a profession France does not list yet says so instead of an empty name search", async ({
 	page,
 }) => {
-	await page.goto(`/fr/recherche?quoi=${encodeURIComponent("ostéopathe")}&ou=Paris`);
+	await page.goto(`/fr/recherche?quoi=${encodeURIComponent("opticien")}&ou=Paris`);
 	await expect(
-		page.getByRole("heading", { name: "« ostéopathe » n’est pas encore dans l’annuaire" }),
+		page.getByRole("heading", { name: "« opticien » n’est pas encore dans l’annuaire" }),
 	).toBeVisible();
 	await expect(
 		page.getByRole("heading", { name: "Aucun professionnel ne correspond" }),
 	).toHaveCount(0);
-	// Physiotherapists are listed since #290.
+	// Physiotherapists are listed since #290, osteopaths and psychologists since the paramedical import.
 	await page.goto(`/fr/recherche?quoi=${encodeURIComponent("kinésithérapeute")}`);
+	await expect(page.getByRole("heading", { name: /pas encore dans l’annuaire/ })).toHaveCount(0);
+	await page.goto(`/fr/recherche?quoi=${encodeURIComponent("ostéopathe")}`);
 	await expect(page.getByRole("heading", { name: /pas encore dans l’annuaire/ })).toHaveCount(0);
 	await page.goto("/fr-en/search?quoi=optician");
 	await expect(
@@ -319,12 +321,12 @@ test.describe("suggestions lead straight to a page (#209)", () => {
 		await expect(page).toHaveURL(/\/fr\/masseur-kinesitherapeute$/);
 	});
 
-	test("“osteo” in Lyon names care France does not list, never look-alike names", async ({
+	test("“opticien” in Lyon names care France does not list, never look-alike names", async ({
 		page,
 	}) => {
-		await page.goto("/fr/recherche?quoi=osteo&ou=lyon");
+		await page.goto("/fr/recherche?quoi=opticien&ou=lyon");
 		await expect(
-			page.getByRole("heading", { name: "« osteo » n’est pas encore dans l’annuaire" }),
+			page.getByRole("heading", { name: "« opticien » n’est pas encore dans l’annuaire" }),
 		).toBeVisible();
 		await expect(page.getByRole("list", { name: "Résultats" })).toHaveCount(0);
 		await expect(
@@ -332,7 +334,7 @@ test.describe("suggestions lead straight to a page (#209)", () => {
 		).toBeVisible();
 		// Nor in the suggestions: the text names care, so no practitioner is suggested by name.
 		await searchField(page, "quoi").fill("");
-		await searchField(page, "quoi").pressSequentially("osteo");
+		await searchField(page, "quoi").pressSequentially("opticien");
 		await expect(page.getByText("Aucune suggestion.", { exact: false })).toBeVisible();
 		await expect(page.getByRole("group", { name: "Professionnels" })).toHaveCount(0);
 	});

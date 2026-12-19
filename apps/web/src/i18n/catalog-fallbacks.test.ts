@@ -125,6 +125,24 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"HomePage.registry.speechTherapists": ["FR"],
 	"HomePage.registry.orthoptists": ["FR"],
 	"HomePage.registry.total": ["FR"],
+	// The professions France imports since the protected titles were added (2026-12-19): their
+	// home figures, the protected-title notice, the fees of a profession without agreement facts
+	// and the specialties a psychologist or an osteopath declares.
+	"HomePage.registry.footOrthotists": ["FR"],
+	"HomePage.registry.occupationalTherapists": ["FR"],
+	"HomePage.registry.dietitians": ["FR"],
+	"HomePage.registry.psychomotorTherapists": ["FR"],
+	"HomePage.registry.psychologists": ["FR"],
+	"HomePage.registry.osteopaths": ["FR"],
+	"HomePage.registry.psychotherapists": ["FR"],
+	"HomePage.registry.chiropractors": ["FR"],
+	"Practitioner.protectedTitle": ["FR"],
+	"PractitionerPage.fees.headingOwn": ["FR"],
+	"PractitionerPage.fees.fromOwnerFees": ["FR"],
+	"PractitionerPage.declaredSpecialties": ["FR"],
+	"PractitionerPage.declaredSpecialtiesNote": ["FR"],
+	"Profile.expertise": ["FR"],
+	"Editor.specialties": ["FR"],
 	"PractitionerPage.phoneSource": ["FR"],
 	"PractitionerPage.addressSource": ["FR"],
 	// The practitioner landing still tells France's story (RPPS numbers, Pro Santé Connect, French

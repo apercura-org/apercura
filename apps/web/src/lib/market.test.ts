@@ -16,7 +16,10 @@ import {
 	openDataSourcesOf,
 	pageRegistryIds,
 	professionFees,
+	professionFeesWord,
 	professionSlugOf,
+	protectedTitleNoticeOf,
+	showsAgreementFacts,
 	showsBillingFacts,
 	spanishAttribution,
 	spanishSourceDate,
@@ -65,6 +68,41 @@ describe("what a market's pages show", () => {
 			{ name: "Ärzte Standorte Wien", attribution: "Datenquelle: Stadt Wien – data.wien.gv.at" },
 		]);
 		expect(austrianSourcesOf(["ans"])).toEqual([]);
+	});
+});
+
+describe("France's protected titles and professions without agreement facts", () => {
+	it("prints no agreement facts for the professions no Ameli code matches", () => {
+		for (const code of ["71", "72", "73", "82", "93", "94", "95", "96"]) {
+			expect(showsAgreementFacts("fr", code), code).toBe(false);
+			expect(professionFeesWord("fr", code), code).toBe("none");
+		}
+		for (const code of ["10", "40", "50", "60", "70", "80", "91", "92"]) {
+			expect(showsAgreementFacts("fr", code), code).toBe(true);
+		}
+		expect(professionFeesWord("fr", "10")).toBe("sector");
+		expect(professionFeesWord("fr", "70")).toBe("other");
+		expect(professionFeesWord("en", "93")).toBe("none");
+		expect(listingFees("fr", "osteopathe")).toBe("none");
+		expect(listingFees("fr", "dieteticien")).toBe("none");
+		expect(listingFees("fr", "cardiologue")).toBe("sector");
+		expect(listingFees("fr", "orthophoniste")).toBe("other");
+		// Austria's pages print no French agreement facts at all.
+		expect(showsAgreementFacts("de-AT", "93")).toBe(false);
+		expect(listingFees("de-AT", "allgemeinmedizin")).toBe("other");
+	});
+
+	it("says a protected title is one, under a French listing's lead only", () => {
+		expect(protectedTitleNoticeOf("fr", "psychologue")).toEqual({ kind: "psychologist" });
+		for (const slug of ["osteopathe", "psychotherapeute", "chiropracteur"]) {
+			expect(protectedTitleNoticeOf("fr", slug), slug).toEqual({ kind: "other" });
+			expect(protectedTitleNoticeOf("en", slug), slug).toEqual({ kind: "other" });
+		}
+		for (const slug of ["ergotherapeute", "dieteticien", "psychomotricien", "podo-orthesiste"]) {
+			expect(protectedTitleNoticeOf("fr", slug), slug).toBeNull();
+		}
+		expect(protectedTitleNoticeOf("fr", "medecin-generaliste")).toBeNull();
+		expect(protectedTitleNoticeOf("de-AT", "allgemeinmedizin")).toBeNull();
 	});
 });
 

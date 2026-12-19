@@ -41,7 +41,7 @@ export type SearchAliasLanguage =
 export type SearchAliases = {
 	/**
 	 * Words naming a listing, keyed by the listing slug they lead to. A slug of a profession the
-	 * market maps but does not import yet (`pharmacien`, `masseur-kinesitherapeute` in France)
+	 * market maps but does not import yet (`pharmacien`, `opticien-lunetier` in France)
 	 * reads as "not listed here yet" until the profession is imported, and leads to its listing
 	 * from then on.
 	 */

@@ -229,6 +229,18 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["podologue", listing("pedicure-podologue")],
 		["pédicure-podologue", listing("pedicure-podologue")],
 		["Orthoptiste", listing("orthoptiste")],
+		// The protected titles and the other paramedical professions France imports since
+		// 2026-12-19.
+		["psychologue", listing("psychologue")],
+		["psychologist", listing("psychologue")],
+		["ostéopathe", listing("osteopathe")],
+		["ostéo", listing("osteopathe")],
+		["chiropraticien", listing("chiropracteur")],
+		["psychothérapie", listing("psychotherapeute")],
+		["ergothérapeute", listing("ergotherapeute")],
+		["diététicienne", listing("dieteticien")],
+		["psychomotricien", listing("psychomotricien")],
+		["podo-orthésiste", listing("podo-orthesiste")],
 		// The establishments of FINESS+, by kind (#323).
 		["pharmacie", listing("pharmacie")],
 		["pharmacie de garde", listing("pharmacie")],
@@ -245,8 +257,8 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		// Professions France maps but does not import.
 		["pharmacien", UNLISTED],
 		["Pharmacienne", UNLISTED],
-		["psychologue", UNLISTED],
-		["ostéopathe", UNLISTED],
+		["opticien", UNLISTED],
+		["audioprothésiste", UNLISTED],
 		["maison de santé pluridisciplinaire", listing("maison-de-sante")],
 	],
 	AT: [
@@ -959,14 +971,17 @@ describe("the suggestions of “Qui ?”", () => {
 		expect(slugs("physio", "en")).toEqual(["masseur-kinesitherapeute"]);
 		expect(slugs("podolog", "fr")).toEqual(["pedicure-podologue"]);
 		expect(slugs("orthophon", "fr")).toEqual(["orthophoniste"]);
+		// The psychologists and osteopaths France imports since 2026-12-19 (and the mental health
+		// centres, #323).
+		expect(slugs("psycholog", "fr")).toContain("psychologue");
+		expect(slugs("psycholog", "fr")).toContain("centre-medico-psychologique");
+		expect(slugs("ostéo", "fr")).toEqual(["osteopathe"]);
 		expect(slugs("φαρμακ", "el-CY")).toEqual(["farmakeia"]);
 		expect(slugs("Κέντρο Υγ", "el-CY")).toEqual(["kentra-ygeias"]);
 		expect(slugs("νοσοκ", "el-CY")).toEqual(["nosokomeia"]);
 	});
 
 	it("never offer care the market does not list", () => {
-		// The psychologists, mapped but not imported: only the mental health centres (#323).
-		expect(slugs("psycholog", "fr")).toEqual(["centre-medico-psychologique"]);
 		expect(slugs("opticien", "fr")).toEqual([]);
 		expect(slugs("Apotheke", "de-AT")).toEqual([]);
 		expect(slugs("physiotherapist", "en-GB")).toEqual([]);

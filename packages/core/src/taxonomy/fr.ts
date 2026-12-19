@@ -6,7 +6,8 @@
  * (only the derived mapping is committed, never the raw files):
  * - TRE_G15 ProfessionSante (version of 2025-03-28), plus the codes 41, 71, 72
  *   and 73 the registry also publishes (social workers and the professions
- *   with a protected title: osteopaths, psychotherapists, chiropractors)
+ *   with a protected title: osteopaths, psychotherapists, chiropractors; 82 is
+ *   "Podo-Orthésiste")
  * - TRE_R38 SpecialiteOrdinale (version of 2026-11-02)
  * - TRE_R02 SecteurActivite (version of 2025-05-23)
  * - TRE_R21 Fonction (version of 2026-11-02)
@@ -33,12 +34,34 @@ import type {
 /**
  * Profession codes imported by default: physicians, dental surgeons and midwives,
  * then, for their self-employed practice only (see `activityInScope`), nurses,
- * physiotherapists, chiropodists, speech therapists and orthoptists (#290): the
+ * physiotherapists, chiropodists, speech therapists and orthoptists (#290), the
  * health professions of the public health code that patients see directly and
- * the Assurance Maladie contracts with. The other registered professions stay
- * mapped but opt-in (docs/data-import.md, "Professions").
+ * the Assurance Maladie contracts with; occupational therapists, dietitians,
+ * psychomotor therapists and foot orthotists, health professions of the code the
+ * Assurance Maladie does not contract with; and osteopaths, psychotherapists,
+ * chiropractors and psychologists, titles protected by law that are not health
+ * professions, listed with a notice saying so (owner decision of 2026-12-19). The
+ * other registered professions stay mapped but opt-in (docs/data-import.md,
+ * "Professions").
  */
-export const FR_DEFAULT_PROFESSIONS = ["10", "40", "50", "60", "70", "80", "91", "92"] as const;
+export const FR_DEFAULT_PROFESSIONS = [
+	"10",
+	"40",
+	"50",
+	"60",
+	"70",
+	"71",
+	"72",
+	"73",
+	"80",
+	"82",
+	"91",
+	"92",
+	"93",
+	"94",
+	"95",
+	"96",
+] as const;
 
 /**
  * Code 99 ("autre") is never imported: those people are not health professionals.
@@ -71,22 +94,59 @@ export const FR_PROFESSIONS: Readonly<Record<string, ProfessionEntry>> = {
 	// practice only, as nurses. Their salaried activities (hospitals, rehabilitation centres,
 	// care homes) are not booked by patients.
 	"70": { slug: "masseur-kinesitherapeute", enabled: true, liberalOnly: true },
-	"71": { slug: "osteopathe", enabled: false },
-	"72": { slug: "psychotherapeute", enabled: false },
-	"73": { slug: "chiropracteur", enabled: false },
+	// Titles protected by law, not health professions of the public health code: osteopaths
+	// (law 2002-303, art. 75), psychotherapists (law 2004-806, art. 52), chiropractors (law
+	// 2002-303, art. 75). Self-employed practice only; the Assurance Maladie does not reimburse
+	// their sessions: no agreement facts.
+	"71": {
+		slug: "osteopathe",
+		enabled: true,
+		liberalOnly: true,
+		protectedTitle: true,
+		notContracted: true,
+	},
+	"72": {
+		slug: "psychotherapeute",
+		enabled: true,
+		liberalOnly: true,
+		protectedTitle: true,
+		notContracted: true,
+	},
+	"73": {
+		slug: "chiropracteur",
+		enabled: true,
+		liberalOnly: true,
+		protectedTitle: true,
+		notContracted: true,
+	},
 	"80": { slug: "pedicure-podologue", enabled: true, liberalOnly: true },
 	"81": { slug: "orthoprothesiste", enabled: false },
-	"82": { slug: "podo-orthesiste", enabled: false },
+	// Foot orthotists (podo-orthésistes: foot orthoses and orthopaedic insoles), the one fitter
+	// of medical devices of 81-85 imported: self-employed practice only; no Ameli specialty code
+	// to match, so no agreement facts.
+	"82": { slug: "podo-orthesiste", enabled: true, liberalOnly: true, notContracted: true },
 	"83": { slug: "orthopediste-orthesiste", enabled: false },
 	"84": { slug: "oculariste", enabled: false },
 	"85": { slug: "epithesiste", enabled: false },
 	"86": { slug: "technicien-de-laboratoire-medical", enabled: false },
 	"91": { slug: "orthophoniste", enabled: true, liberalOnly: true },
 	"92": { slug: "orthoptiste", enabled: true, liberalOnly: true },
-	"93": { slug: "psychologue", enabled: false },
-	"94": { slug: "ergotherapeute", enabled: false },
-	"95": { slug: "dieteticien", enabled: false },
-	"96": { slug: "psychomotricien", enabled: false },
+	// Psychologists: a title protected by law 85-772, not a health profession of the public health
+	// code. Self-employed practice only. The Assurance Maladie reimburses some sessions with the
+	// psychologists of its Mon soutien psy scheme, which no open file lists: no agreement facts.
+	"93": {
+		slug: "psychologue",
+		enabled: true,
+		liberalOnly: true,
+		protectedTitle: true,
+		notContracted: true,
+	},
+	// Occupational therapists, dietitians and psychomotor therapists: health professions of the
+	// public health code (auxiliaires médicaux), mostly salaried; self-employed practice only. The
+	// Assurance Maladie does not contract with them for their fees: no agreement facts.
+	"94": { slug: "ergotherapeute", enabled: true, liberalOnly: true, notContracted: true },
+	"95": { slug: "dieteticien", enabled: true, liberalOnly: true, notContracted: true },
+	"96": { slug: "psychomotricien", enabled: true, liberalOnly: true, notContracted: true },
 	"98": { slug: "manipulateur-erm", enabled: false },
 };
 
@@ -499,8 +559,8 @@ export const FR_LIBERAL_MODE = "L";
 
 /**
  * True when an activity line of this profession is imported: always, except
- * for the professions imported for their self-employed practice only (nurses,
- * physiotherapists, chiropodists, speech therapists, orthoptists), whose
+ * for the professions imported for their self-employed practice only (every
+ * imported profession but physicians, dental surgeons and midwives), whose
  * salaried and voluntary activities are left out.
  */
 export function activityInScope(
@@ -509,6 +569,41 @@ export function activityInScope(
 ): boolean {
 	if (!FR_PROFESSIONS[professionCode]?.liberalOnly) return true;
 	return modeCode === FR_LIBERAL_MODE;
+}
+
+/** Profession codes of the titles protected by law that are not health professions. */
+export const FR_PROTECTED_TITLE_PROFESSIONS: readonly string[] = Object.entries(FR_PROFESSIONS)
+	.filter(([, entry]) => entry.protectedTitle)
+	.map(([code]) => code);
+
+/**
+ * True when a profession is a title protected by law, not a health profession of the
+ * public health code (osteopaths, psychotherapists, chiropractors, psychologists).
+ */
+export function isProtectedTitle(professionCode: string | null | undefined): boolean {
+	return Boolean(professionCode && FR_PROFESSIONS[professionCode]?.protectedTitle);
+}
+
+/**
+ * True when the profession's pages may print agreement, Carte Vitale and reimbursement facts
+ * (`notContracted` is unset); an unknown profession counts as one.
+ */
+export function hasAgreementFacts(professionCode: string | null | undefined): boolean {
+	return !professionCode || !FR_PROFESSIONS[professionCode]?.notContracted;
+}
+
+/** True when a French listing lists a protected title (`osteopathe`, `psychologue`…). */
+export function listingIsProtectedTitle(listingSlug: string | null | undefined): boolean {
+	return Boolean(listingSlug && isProtectedTitle(professionOfListingSlug(listingSlug)));
+}
+
+/**
+ * True when a French listing may print agreement facts: its profession is contracted with the
+ * Assurance Maladie, or the slug is unknown.
+ */
+export function listingHasAgreementFacts(listingSlug: string | null | undefined): boolean {
+	if (!listingSlug) return true;
+	return hasAgreementFacts(professionOfListingSlug(listingSlug));
 }
 
 /**
@@ -627,14 +722,25 @@ export function parseProfessionList(value: string | undefined): string[] {
 export const FR_LEGACY_DEFAULT_PROFESSIONS = ["10", "40", "50", "60"] as const;
 
 /**
- * `ETL_PROFESSIONS`: as `parseProfessionList`, except that the pre-#290 default
- * (`FR_LEGACY_DEFAULT_PROFESSIONS`, in any order) reads as today's default, so a deployment
- * that copied the old template imports the professions added since without a manual step.
- * To import exactly those four, pass `--professions 10,40,50,60` (`ETL_SCHEDULE_ARGS`).
+ * The default list from #290 until the protected titles and the other paramedical professions
+ * were added (2026-12-19), which `--professions` help and the configuration docs printed and a
+ * deployment may have copied as is.
+ */
+export const FR_290_DEFAULT_PROFESSIONS = ["10", "40", "50", "60", "70", "80", "91", "92"] as const;
+
+/**
+ * `ETL_PROFESSIONS`: as `parseProfessionList`, except that a former default
+ * (`FR_LEGACY_DEFAULT_PROFESSIONS`, `FR_290_DEFAULT_PROFESSIONS`, in any order) reads as today's
+ * default, so a deployment that copied an old template imports the professions added since
+ * without a manual step. To import exactly one of those lists, pass it as `--professions`
+ * (`ETL_SCHEDULE_ARGS`), which is taken as written.
  */
 export function parseProfessionEnv(value: string | undefined): string[] {
 	const codes = parseProfessionList(value);
-	return codes.join(",") === FR_LEGACY_DEFAULT_PROFESSIONS.join(",")
+	const list = codes.join(",");
+	return [FR_LEGACY_DEFAULT_PROFESSIONS, FR_290_DEFAULT_PROFESSIONS].some(
+		(former) => former.join(",") === list,
+	)
 		? parseProfessionList(undefined)
 		: codes;
 }

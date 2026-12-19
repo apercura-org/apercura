@@ -1,7 +1,13 @@
 import "server-only";
 
-import { feesStated, isHrDerivedScheme, withoutTrunkZero } from "@apercura/core";
+import {
+	declaredSpecialties,
+	feesStated,
+	isHrDerivedScheme,
+	withoutTrunkZero,
+} from "@apercura/core";
 import { isDutyPharmacy } from "@apercura/core/duty";
+import { isProtectedTitle } from "@apercura/core/taxonomy";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { factSourcesOf, pageSourcesOf } from "~/components/practitioner/sources";
@@ -11,7 +17,7 @@ import { establishmentKindOf, establishmentSourceKey } from "~/lib/establishment
 import { euphonic } from "~/lib/euphony";
 import { genderOf, getTaxonomyLabels } from "~/lib/labels";
 import { sourcesCheckedAt } from "~/lib/legal/checked";
-import { professionFees, showsBillingFacts } from "~/lib/market";
+import { professionFees, showsAgreementFacts, showsBillingFacts } from "~/lib/market";
 import { ownerContentOf } from "~/lib/owner-content";
 import { displayId, registerCode } from "~/lib/practitioner-key";
 import { isInstitutionPage, pageSites, professionKindSlugOf } from "~/lib/practitioner-page-facts";
@@ -126,6 +132,8 @@ export async function describePractitioner(
 	const shown = sites.slice(0, PLACES_SHOWN);
 	const url = absoluteUrl({ pathname: "/praticien/[slug]", params: { slug: page.slug } }, locale);
 	const billing = showsBillingFacts(locale);
+	// No agreement facts for the professions no Ameli code matches (osteopaths, dietitians…).
+	const agreement = showsAgreementFacts(locale, payload.professionCode);
 	const { sources, sourceDates: registryDates, croatianDates } = await pageSourcesOf(page, locale);
 	const sourceDates =
 		payload.country === "HR"
@@ -138,7 +146,7 @@ export async function describePractitioner(
 			: registryDates;
 	const factSources = factSourcesOf({
 		sources,
-		billing: billing
+		billing: agreement
 			? content.billing.source === "owner"
 				? t("fees.sourceOwner")
 				: t("fees.source")
@@ -161,6 +169,21 @@ export async function describePractitioner(
 		name,
 		profession: professionLabel,
 		specialty: listingLabel === professionLabel ? null : listingLabel,
+		// France's protected titles: not a health profession of the public health code, as the page
+		// says under the profession.
+		professionNotice:
+			payload.country === "FR" && isProtectedTitle(payload.professionCode)
+				? tP("protectedTitle", {
+						kind: payload.professionCode === "93" ? "psychologist" : "other",
+					})
+				: null,
+		// The specialties the practitioner declared, from their profession's closed list.
+		declaredSpecialties:
+			payload.country === "FR"
+				? declaredSpecialties(payload.professionCode, payload.profile?.expertises).map((code) =>
+						tProfile(`expertise.${code}`),
+					)
+				: [],
 		identifier: {
 			label: institution
 				? isHrDerivedScheme(payload.idScheme)
@@ -210,15 +233,16 @@ export async function describePractitioner(
 		accessibility: content.accessibility,
 		fees: billing
 			? {
-					sector: labels.billingSector(content.billing.sector, sectors),
-					optam: sectors
-						? content.billing.optam
-							? labels.optam(content.billing.optam)
-							: content.billing.sector
-								? t("fees.optamNo")
-								: null
-						: null,
-					carteVitale: content.billing.carteVitale,
+					sector: agreement ? labels.billingSector(content.billing.sector, sectors) : null,
+					optam:
+						agreement && sectors
+							? content.billing.optam
+								? labels.optam(content.billing.optam)
+								: content.billing.sector
+									? t("fees.optamNo")
+									: null
+							: null,
+					carteVitale: agreement ? content.billing.carteVitale : null,
 					items: (fees?.items ?? []).map((item) => ({
 						label: item.label,
 						amount: item.amount,
@@ -229,8 +253,11 @@ export async function describePractitioner(
 					paymentMethods: content.paymentMethods.map((method) =>
 						tProfile(`paymentMethods.${method}` as never),
 					),
-					source:
-						content.billing.source === "owner"
+					source: !agreement
+						? fees
+							? t("fees.fromOwnerFees")
+							: null
+						: content.billing.source === "owner"
 							? tProfile("fees.fromOwner")
 							: content.billing.source === "ameli"
 								? t("fees.fromAmeli")

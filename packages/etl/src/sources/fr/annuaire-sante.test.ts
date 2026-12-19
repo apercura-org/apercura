@@ -165,6 +165,63 @@ describe("Personne_activite lines", () => {
 		).toBe("row");
 	});
 
+	// Hand-written synthetic lines: the professions added after #290 (protected titles, the
+	// paramedical professions the Assurance Maladie does not contract, foot orthotists).
+	it.each([
+		["71", "CABINET D'OSTEOPATHIE FICTIF"],
+		["72", "CABINET DE PSYCHOTHERAPIE FICTIF"],
+		["73", "CABINET DE CHIROPRAXIE FICTIF"],
+		["82", "ATELIER DE PODO-ORTHESE FICTIF"],
+		["93", "CABINET DE PSYCHOLOGIE FICTIF"],
+		["94", "CABINET D'ERGOTHERAPIE FICTIF"],
+		["95", "CABINET DE DIETETIQUE FICTIF"],
+		["96", "CABINET DE PSYCHOMOTRICITE FICTIF"],
+	])("keeps the self-employed activities of profession %s only", (code, siteName) => {
+		const practitioner = {
+			...office,
+			"Code civilité d'exercice": "",
+			"Code profession": code,
+			"Code type savoir-faire": "",
+			"Code savoir-faire": "",
+			"Raison sociale site": siteName,
+		};
+		const scope = new Set([code]);
+		const liberal = parsePersonneActiviteLine(line(practitioner), header.length, index, scope, 10);
+		expect(liberal.kind).toBe("row");
+		if (liberal.kind === "row") {
+			expect(liberal.row.values[column("profession_code")]).toBe(code);
+			expect(liberal.row.values[column("practice_kind")]).toBe("office");
+			expect(liberal.row.unknownCodes).toEqual([]);
+		}
+		// Salaried (a hospital, a care home), voluntary or without a mode: left out.
+		for (const [mode, sector] of [
+			["S", "SA01"],
+			["S", "SA17"],
+			["B", "SA28"],
+			["", "SA07"],
+		] as const) {
+			expect(
+				parsePersonneActiviteLine(
+					line({
+						...practitioner,
+						"Code mode exercice": mode,
+						"Code secteur d'activité": sector,
+						"Code rôle": "FON-33",
+					}),
+					header.length,
+					index,
+					scope,
+					11,
+				),
+				`${mode} ${sector}`,
+			).toEqual({ kind: "skip" });
+		}
+		// Out of the run's list: skipped whatever the mode.
+		expect(
+			parsePersonneActiviteLine(line(practitioner), header.length, index, PROFESSIONS, 12),
+		).toEqual({ kind: "skip" });
+	});
+
 	it.each([
 		["field_count", line(office).slice(0, 40)],
 		["invalid_rpps", line({ ...office, "Identifiant PP": "10000000000" })],

@@ -3,6 +3,7 @@ import { countryAdapter } from "@apercura/core/country";
 import {
 	isFrEstablishmentListingSlug,
 	isHrFacilityListingSlug,
+	listingHasAgreementFacts,
 	listingHasBillingSectors,
 } from "@apercura/core/taxonomy";
 import { Fact, FactList, ProvenanceNote } from "@apercura/ui";
@@ -137,6 +138,34 @@ export async function ListingFacts({
 		/>
 	);
 	const missing = (fields: string) => tP("notProvidedList", { fields });
+	// France's professions no Ameli code matches (osteopaths, psychologists, dietitians…): no
+	// agreement or Carte Vitale facts, the register their only source.
+	if (showsBillingFacts(locale) && !listingHasAgreementFacts(listingSlug)) {
+		return (
+			<PageSection id="facts-heading" title={t("facts.heading")}>
+				<FactList missing={missing} className={grid}>
+					<Fact label={t("columns.practitioner")} value={count(payload.practitionerCount)} />
+					<Fact
+						label={tP("fields.booking")}
+						value={
+							payload.onlineBookingCount > 0
+								? count(payload.onlineBookingCount)
+								: t("facts.bookingNotOpen")
+						}
+					/>
+				</FactList>
+				<ProvenanceNote
+					locale={locale}
+					sourceLabel={tP("source.label")}
+					source={tP("source.name")}
+					updatedLabel={tP("source.updated")}
+					updatedAt={updatedAt}
+					checkedLabel={tP("source.checked")}
+					checkedAt={await sourcesCheckedAt(country)}
+				/>
+			</PageSection>
+		);
+	}
 	// Austria: the sources publish no fees or insurance facts, and the market has no booking; nor
 	// are there any for France's establishments of FINESS+ (#323), which are counted only.
 	if (!showsBillingFacts(locale) || isFrEstablishmentListingSlug(listingSlug)) {
@@ -268,7 +297,9 @@ export async function PractitionerResults({
 							statement ? (
 								<NewPatientsNote key="new-patients" locale={locale} statement={statement} />
 							) : null,
-							billing && !establishment ? (
+							billing &&
+							!establishment &&
+							listingHasAgreementFacts(row.listingSlug ?? listingSlug) ? (
 								<span key="fees" className="text-ink-muted">
 									{t(bySector ? "rowFacts" : "rowFactsAgreement", {
 										sector: sector ?? notProvided,

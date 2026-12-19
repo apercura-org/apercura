@@ -126,11 +126,11 @@ export const fakeRpps = (n: number) => withLuhn(`1999999${String(n).padStart(3, 
 
 const PROFESSIONS: Record<string, string> = {
 	"10": "Médecin",
+	"21": "Pharmacien",
 	"40": "Chirurgien-Dentiste",
 	"50": "Sage-Femme",
 	"60": "Infirmier",
 	"70": "Masseur-Kinésithérapeute",
-	"93": "Psychologue",
 	"99": "Autre",
 };
 
@@ -549,13 +549,14 @@ export const CASES: Person[] = [
 			{ structure: S.hopital13, mode: "S", sector: "SA01", role: "FON-33", genre: "GENR01" },
 		],
 	},
-	// Out of scope: a psychologist (mapped, not imported) and a non-health professional (99).
+	// Out of scope: a pharmacist (mapped, not imported: pharmacies have pages of their own) and a
+	// non-health professional (99).
 	{
 		n: 22,
 		civility: "M",
 		last: "HORS-CHAMP",
 		first: "PAUL",
-		profession: "93",
+		profession: "21",
 		activities: [office(S.cabinet15 as Structure)],
 	},
 	{ n: 17, civility: "MME", last: "AUTRE", first: "NINA", profession: "99", activities: [{}] },

@@ -13,8 +13,12 @@ import {
 	FR_ROLE_CLASSES,
 	FR_SECTOR_KINDS,
 	FR_SPECIALTIES,
+	hasAgreementFacts,
 	hasBillingSectors,
+	isProtectedTitle,
+	listingHasAgreementFacts,
 	listingHasBillingSectors,
+	listingIsProtectedTitle,
 	listingSlugFor,
 	parseProfessionEnv,
 	parseProfessionList,
@@ -24,19 +28,95 @@ import {
 import { PRACTICE_KINDS } from "./types";
 
 describe("professions", () => {
-	it("enables physicians, dental surgeons, midwives, nurses and four paramedical professions by default", () => {
+	it("enables physicians, dental surgeons, midwives, nurses, the paramedical professions and the protected titles by default", () => {
 		const enabled = Object.entries(FR_PROFESSIONS)
 			.filter(([, entry]) => entry.enabled)
 			.map(([code]) => code);
 		expect(enabled.sort()).toEqual([...FR_DEFAULT_PROFESSIONS]);
-		// #290: physiotherapists, chiropodists, speech therapists and orthoptists.
-		expect([...FR_DEFAULT_PROFESSIONS]).toEqual(["10", "40", "50", "60", "70", "80", "91", "92"]);
+		// #290: physiotherapists, chiropodists, speech therapists and orthoptists; then osteopaths,
+		// psychotherapists, chiropractors, foot orthotists, psychologists, occupational therapists,
+		// dietitians and psychomotor therapists.
+		expect([...FR_DEFAULT_PROFESSIONS]).toEqual([
+			"10",
+			"40",
+			"50",
+			"60",
+			"70",
+			"71",
+			"72",
+			"73",
+			"80",
+			"82",
+			"91",
+			"92",
+			"93",
+			"94",
+			"95",
+			"96",
+		]);
 	});
 
-	it("keeps the professions outside the public health code's patient-facing ones opt-in", () => {
-		// Pharmacists, psychologists, the protected titles, the professions Ameli does not contract.
-		for (const code of ["21", "71", "72", "73", "93", "94", "95", "96"]) {
+	it("maps the added professions to their listing slugs", () => {
+		expect(
+			Object.fromEntries(
+				["71", "72", "73", "82", "93", "94", "95", "96"].map((code) => [
+					code,
+					listingSlugFor(code, null),
+				]),
+			),
+		).toEqual({
+			"71": "osteopathe",
+			"72": "psychotherapeute",
+			"73": "chiropracteur",
+			"82": "podo-orthesiste",
+			"93": "psychologue",
+			"94": "ergotherapeute",
+			"95": "dieteticien",
+			"96": "psychomotricien",
+		});
+		// Of the fitters of medical devices (81-85), only the foot orthotists are imported.
+		for (const code of ["81", "83", "84", "85"]) {
 			expect(FR_PROFESSIONS[code]?.enabled, code).toBe(false);
+		}
+	});
+
+	it("keeps pharmacists, assistants, technicians and social workers opt-in", () => {
+		for (const code of ["21", "26", "28", "31", "35", "41", "81", "86", "98"]) {
+			expect(FR_PROFESSIONS[code]?.enabled, code).toBe(false);
+		}
+	});
+
+	it("marks the protected titles, never a health profession of the public health code", () => {
+		const titles = Object.keys(FR_PROFESSIONS).filter((code) => isProtectedTitle(code));
+		expect(titles.sort()).toEqual(["71", "72", "73", "93"]);
+		for (const code of ["10", "40", "50", "60", "70", "80", "82", "91", "92", "94", "95", "96"]) {
+			expect(isProtectedTitle(code), code).toBe(false);
+		}
+		expect(isProtectedTitle(null)).toBe(false);
+		expect(isProtectedTitle("99")).toBe(false);
+		expect(listingIsProtectedTitle("osteopathe")).toBe(true);
+		expect(listingIsProtectedTitle("psychologue")).toBe(true);
+		expect(listingIsProtectedTitle("ergotherapeute")).toBe(false);
+		expect(listingIsProtectedTitle("masseur-kinesitherapeute")).toBe(false);
+		expect(listingIsProtectedTitle(null)).toBe(false);
+	});
+
+	it("prints no agreement facts for the professions no Ameli code matches", () => {
+		for (const code of ["71", "72", "73", "82", "93", "94", "95", "96"]) {
+			expect(hasAgreementFacts(code), code).toBe(false);
+		}
+		for (const code of ["10", "40", "50", "60", "70", "80", "91", "92"]) {
+			expect(hasAgreementFacts(code), code).toBe(true);
+		}
+		expect(hasAgreementFacts(null)).toBe(true);
+		expect(listingHasAgreementFacts("dieteticien")).toBe(false);
+		expect(listingHasAgreementFacts("cardiologue")).toBe(true);
+		expect(listingHasAgreementFacts(null)).toBe(true);
+		// No Ameli code leads to them, so the strict matching never gives them Ameli facts.
+		const ameliSlugs = new Set(Object.values(FR_AMELI_SPECIALTY_SLUGS).flat());
+		for (const code of ["71", "72", "73", "82", "93", "94", "95", "96"]) {
+			const slug = FR_PROFESSIONS[code]?.slug ?? "";
+			expect(ameliSlugs.has(slug), slug).toBe(false);
 		}
 	});
 
@@ -46,12 +126,28 @@ describe("professions", () => {
 		expect(parseProfessionList("60,69")).toEqual(["60", "69"]);
 	});
 
-	it("imports nurses and paramedical professions for their self-employed activities only", () => {
-		for (const code of ["60", "70", "80", "91", "92"]) {
+	it("imports nurses, paramedical professions and protected titles for their self-employed activities only", () => {
+		const liberalOnly = [
+			"60",
+			"70",
+			"71",
+			"72",
+			"73",
+			"80",
+			"82",
+			"91",
+			"92",
+			"93",
+			"94",
+			"95",
+			"96",
+		];
+		for (const code of liberalOnly) {
+			expect(FR_PROFESSIONS[code]?.liberalOnly, code).toBe(true);
 			expect(activityInScope(code, "L"), code).toBe(true);
 		}
 		for (const mode of ["S", "B", "I", null, undefined, ""]) {
-			for (const code of ["60", "69", "70", "80", "91", "92"]) {
+			for (const code of ["69", ...liberalOnly]) {
 				expect(activityInScope(code, mode), `${code} ${String(mode)}`).toBe(false);
 			}
 		}
@@ -72,6 +168,10 @@ describe("professions", () => {
 		expect(parseProfessionEnv(" 60,50, 40,10 ")).toEqual(defaults);
 		expect(parseProfessionEnv(undefined)).toEqual(defaults);
 		expect(parseProfessionEnv("")).toEqual(defaults);
+		// The default from #290 to the protected titles reads as today's default too.
+		expect(parseProfessionEnv("10,40,50,60,70,80,91,92")).toEqual(defaults);
+		expect(parseProfessionEnv("92,91,80,70,60,50,40,10")).toEqual(defaults);
+		expect(defaults).toContain("93");
 		// Any other list is a choice, kept as is.
 		expect(parseProfessionEnv("10,40")).toEqual(["10", "40"]);
 		expect(parseProfessionEnv("10,40,50,60,69")).toEqual(["10", "40", "50", "60", "69"]);
@@ -79,16 +179,7 @@ describe("professions", () => {
 	});
 
 	it("parses, deduplicates and sorts profession lists", () => {
-		expect(parseProfessionList(undefined)).toEqual([
-			"10",
-			"40",
-			"50",
-			"60",
-			"70",
-			"80",
-			"91",
-			"92",
-		]);
+		expect(parseProfessionList(undefined)).toEqual([...FR_DEFAULT_PROFESSIONS]);
 		// A blank variable (`ETL_PROFESSIONS=`) is the default list too.
 		expect(parseProfessionList("")).toEqual(parseProfessionList(undefined));
 		expect(parseProfessionList("  ")).toEqual(parseProfessionList(undefined));

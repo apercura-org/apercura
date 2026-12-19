@@ -9,7 +9,25 @@ describe("register figures", () => {
 			.map(([code]) => code);
 		// Enabling a profession must give it a line on the home page.
 		expect(Object.keys(FIGURE_PROFESSIONS).sort()).toEqual(enabled.sort());
-		expect(countedProfessions()).toEqual(["10", "40", "50", "60", "70", "80", "91", "92"]);
+		// The health professions first, the protected titles last.
+		expect(countedProfessions()).toEqual([
+			"10",
+			"40",
+			"50",
+			"60",
+			"70",
+			"80",
+			"91",
+			"92",
+			"82",
+			"94",
+			"95",
+			"96",
+			"93",
+			"71",
+			"72",
+			"73",
+		]);
 	});
 
 	it("print the professions in order, with nurses and physiotherapists, their total and the addresses", () => {
@@ -34,6 +52,14 @@ describe("register figures", () => {
 				{ key: "chiropodists", count: 0 },
 				{ key: "speechTherapists", count: 0 },
 				{ key: "orthoptists", count: 0 },
+				{ key: "footOrthotists", count: 0 },
+				{ key: "occupationalTherapists", count: 0 },
+				{ key: "dietitians", count: 0 },
+				{ key: "psychomotorTherapists", count: 0 },
+				{ key: "psychologists", count: 0 },
+				{ key: "osteopaths", count: 0 },
+				{ key: "psychotherapists", count: 0 },
+				{ key: "chiropractors", count: 0 },
 			],
 			total: 140,
 			withAddress: 118,

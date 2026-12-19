@@ -33,6 +33,7 @@ import {
 	isMarketListingSlug,
 	listingCoverageOf,
 	listingFees,
+	protectedTitleNoticeOf,
 } from "~/lib/market";
 import { pageHrefOf } from "~/lib/page-href";
 import { rowsPhoneArg } from "~/lib/phone-reach";
@@ -246,6 +247,7 @@ export default async function LandingPage({ params }: Props) {
 	);
 	const t = euphonic(listingMessages, locale);
 	const tGap = await getTranslations({ locale, namespace: "AreaGap" });
+	const tP = await getTranslations({ locale, namespace: "Practitioner" });
 	const labels = await getTaxonomyLabels(locale);
 	const listing = labels.listing(listingSlug) ?? listingSlug;
 	const placeText = placeInText(place, locale, t);
@@ -289,8 +291,12 @@ export default async function LandingPage({ params }: Props) {
 	// lists leave out (Brussels' places of care other than the Flemish Community's, the
 	// German-speaking Community's homes in the province of Liège: #347).
 	const areaGap = listingAreaGapOf(country, place, listingSlug);
+	// France's protected titles (osteopaths, psychologists…): not health professions of the public
+	// health code, said under the lead.
+	const protectedTitle = protectedTitleNoticeOf(locale, listingSlug);
 	const note =
 		[
+			protectedTitle ? tP("protectedTitle", protectedTitle) : null,
 			coverage
 				? coverage.key === "healthCentreCoverage"
 					? t("healthCentreCoverage", { regions: coverage.places })
