@@ -1,22 +1,24 @@
 name: Deploy
 
-# Deploys main to production through the Coolify API once CI has passed on a push to main
-# (docs/deploy-vps.md, "Under Coolify"). Coolify builds and restarts the stack itself; the runner
-# only asks for a deployment, follows it, then checks the public health endpoint. No code,
-# image or environment file leaves GitHub or the server by default. Opt in to publishing a
-# tested image to GHCR before deployment with PUBLISH_GHCR_IMAGE=true (see the deploy guide).
+# Deploys main to production once CI has passed on a push to main (docs/deploy-vps.md,
+# "Deploys gated on CI"). Two jobs:
 #
-# Coolify deploys the head of the application's branch: it cannot be given a commit. So the job
-# only deploys when the head of main is the commit CI tested, and checks after the deploy which
-# commit Coolify built (a push in between shows as a warning in the job summary).
+# 1. `image` builds the exact commit CI tested on the runner, pushes
+#    ghcr.io/<owner>/<repo>:sha-<full sha> and, only if main still points at that commit,
+#    moves the `production` tag to it. Only public build-time facts (the `production`
+#    environment's variables) enter the build; runtime secrets stay on the server.
+# 2. `deploy` asks the server to deploy that sha over SSH. The server's forced command checks the
+#    sha is on main, pulls the image published above and restarts the stack with
+#    docker/compose.registry.yml; nothing is built on the server. The job then checks the public
+#    health endpoint.
 #
-# Secret (environment `production` or repository): COOLIFY_TOKEN, an API token with the `deploy`
-# and `read` abilities only. Variables: COOLIFY_URL (e.g. https://coolify.example.org),
-# COOLIFY_APP_UUID, PRODUCTION_URL (health check). Without COOLIFY_TOKEN or COOLIFY_APP_UUID
-# (forks) every step is skipped and the job succeeds.
+# Only the commit CI tested is deployed: when main has moved on, the newer commit's own CI run
+# deploys it once green.
 #
-# A plain Compose VPS without Coolify deploys over SSH instead: docs/deploy-vps.md, "Deploy
-# over SSH".
+# Environment `production`: secrets DEPLOY_HOST, DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS; variables
+# DEPLOY_USER (default deploy), DEPLOY_PORT (default 22), PRODUCTION_URL (APP_URL of the build,
+# health check) and the public build arguments listed in the build step. Without DEPLOY_HOST
+# (forks) nothing is built or deployed and the workflow succeeds.
 
 on:
   workflow_run:
@@ -27,52 +29,47 @@ on:
 
 permissions:
   contents: read
-  # To check, on a manual run, that CI passed on the head of main.
-  actions: read
 
 concurrency:
   group: deploy-production
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    name: Deploy main with Coolify
+  image:
+    name: Build and publish the tested image
     if: >-
       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
       (github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
-    # Allow for an optional runner-side build and push, then the existing Coolify deployment.
-    timeout-minutes: 65
+    timeout-minutes: 40
     permissions:
       contents: read
+      # To check, on a manual run, that CI passed on the head of main.
       actions: read
+      # To push the image to GHCR; only this job holds it.
       packages: write
     environment: production
+    outputs:
+      sha: ${{ steps.sha.outputs.sha }}
+      rollout: ${{ steps.image.outputs.rollout }}
     env:
-      COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
-      COOLIFY_URL: ${{ vars.COOLIFY_URL }}
-      COOLIFY_APP_UUID: ${{ vars.COOLIFY_APP_UUID }}
-      PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
+      DEPLOY_CONFIGURED: ${{ secrets.DEPLOY_HOST != '' }}
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
       - name: Skip without a deploy target
-        if: env.COOLIFY_TOKEN == '' || env.COOLIFY_APP_UUID == ''
+        if: env.DEPLOY_CONFIGURED != 'true'
         run: |
-          echo "COOLIFY_TOKEN or COOLIFY_APP_UUID is not set; nothing to deploy." >> "$GITHUB_STEP_SUMMARY"
+          echo "DEPLOY_HOST is not set; nothing to build or deploy." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Resolve the tested commit
         id: sha
-        if: env.COOLIFY_TOKEN != '' && env.COOLIFY_APP_UUID != ''
+        if: env.DEPLOY_CONFIGURED == 'true'
         env:
           RUN_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
-          if [ -z "$COOLIFY_URL" ]; then
-            echo "::error::COOLIFY_URL is not set"
-            exit 1
-          fi
           head=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
           if [ "$GITHUB_EVENT_NAME" = "workflow_run" ]; then
             sha="$RUN_SHA"
@@ -92,15 +89,15 @@ jobs:
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           if [ "$head" != "$sha" ]; then
             # A newer push is on its way through CI and deploys itself when it passes; deploying
-            # now would ship the head of main, which CI has not tested yet.
+            # now would ship a commit that is no longer the head of main.
             echo "skip=true" >> "$GITHUB_OUTPUT"
             echo "Skipped \`$sha\`: main has moved on to \`$head\`, whose own CI run deploys it." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Check out the tested commit for the optional image build
-        if: steps.sha.outputs.skip == 'false' && vars.PUBLISH_GHCR_IMAGE == 'true'
+      - name: Check out the tested commit
+        if: steps.sha.outputs.skip == 'false'
         uses: actions/checkout@v7
         with:
           ref: ${{ steps.sha.outputs.sha }}
@@ -108,7 +105,7 @@ jobs:
 
       - name: Publish the tested image to GHCR
         id: image
-        if: steps.sha.outputs.skip == 'false' && vars.PUBLISH_GHCR_IMAGE == 'true'
+        if: steps.sha.outputs.skip == 'false'
         timeout-minutes: 30
         env:
           SHA: ${{ steps.sha.outputs.sha }}
@@ -136,7 +133,7 @@ jobs:
           UMAMI_WEBSITE_ID: ${{ vars.UMAMI_WEBSITE_ID }}
         run: |
           set -euo pipefail
-          # Only public build-time facts enter the build; runtime secrets stay in Coolify.
+          # Only public build-time facts enter the build; runtime secrets stay on the server.
           test -n "$APP_URL" || { echo "::error::PRODUCTION_URL is not set"; exit 1; }
           test "$(git rev-parse HEAD)" = "$SHA"
           image="ghcr.io/${GH_REPO,,}"
@@ -175,79 +172,60 @@ jobs:
           echo "Published \`$image:sha-$SHA\`." >> "$GITHUB_STEP_SUMMARY"
           head=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
           if [ "$head" != "$SHA" ]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "rollout=false" >> "$GITHUB_OUTPUT"
             echo "Skipped production tag and rollout: main has advanced to \`$head\`." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           docker tag "$image:sha-$SHA" "$image:production"
           docker push "$image:production"
+          echo "rollout=true" >> "$GITHUB_OUTPUT"
 
-      - name: Deploy with Coolify
-        id: deploy
-        if: steps.sha.outputs.skip == 'false' && steps.image.outputs.skip != 'true'
-        timeout-minutes: 32
+  deploy:
+    name: Deploy over SSH
+    needs: image
+    if: needs.image.outputs.rollout == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    # No token scope needed: the server pulls the image with its own read-only credential.
+    permissions: {}
+    environment: production
+    env:
+      SHA: ${{ needs.image.outputs.sha }}
+      PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
+    steps:
+      - name: Deploy over SSH
+        timeout-minutes: 30
         env:
-          SHA: ${{ steps.sha.outputs.sha }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER || 'deploy' }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '22' }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
-          api="${COOLIFY_URL%/}/api/v1"
-          # The token goes through a header file, never on a command line or in the log.
-          headers="$RUNNER_TEMP/coolify-headers"
-          install -m 600 /dev/null "$headers"
-          printf 'Authorization: Bearer %s\n' "$COOLIFY_TOKEN" > "$headers"
-          trap 'rm -f "$headers"' EXIT
-          coolify() { curl -fsS --max-time 30 -H @"$headers" "$@"; }
-
-          body=$(jq -nc --arg uuid "$COOLIFY_APP_UUID" '{uuid: $uuid}')
-          # Not retried: a lost answer must not queue a second deployment.
-          response=$(coolify -X POST -H "Content-Type: application/json" --data "$body" "$api/deploy")
-          deployment=$(jq -r '.deployments[0].deployment_uuid // empty' <<<"$response")
-          if [ -z "$deployment" ]; then
-            echo "::error::Coolify queued no deployment: $(jq -r '[.deployments[]?.message, .message] | map(select(.)) | join("; ")' <<<"$response" | cut -c1-300)"
+          if ! [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::not a full commit sha: ${SHA:0:80}"
             exit 1
           fi
-          echo "Coolify deployment \`$deployment\` for \`$SHA\`."
-
-          # Poll until a final status, for up to 30 minutes.
-          deadline=$((SECONDS + 1800))
-          status=""
-          details="{}"
-          while [ "$SECONDS" -lt "$deadline" ]; do
-            details=$(coolify --retry 3 --retry-all-errors "$api/deployments/$deployment") || {
-              sleep 15
-              continue
-            }
-            status=$(jq -r '.status // empty' <<<"$details")
-            case "$status" in
-            "" | queued | in_progress) sleep 15 ;;
-            *) break ;;
-            esac
-          done
-          echo "Final status: ${status:-unknown}"
-          if [ "$status" != "finished" ]; then
-            echo "::error::Coolify deployment $deployment ended as '${status:-timeout}'"
-            echo "Deploy of \`$SHA\` failed in Coolify (\`${status:-timeout}\`, deployment \`$deployment\`)." >> "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
-
-          # Coolify built the head of its branch: say so when it is not the commit CI tested.
-          built=$(jq -r '.commit // empty' <<<"$details")
-          if [[ "$built" =~ ^[0-9a-f]{40}$ ]]; then
-            if [ "$built" != "$SHA" ]; then
-              echo "::warning::Coolify built $built, not the tested $SHA"
-              echo "**Warning:** Coolify built \`$built\`, not \`$SHA\`, the commit CI tested." >> "$GITHUB_STEP_SUMMARY"
-            fi
-          else
-            head=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
-            if [ "$head" != "$SHA" ]; then
-              echo "::warning::main moved to $head during the deploy of $SHA"
-              echo "**Warning:** main moved to \`$head\` during the deploy; Coolify may have built it instead of \`$SHA\`." >> "$GITHUB_STEP_SUMMARY"
-            fi
-          fi
-          echo "Coolify deployment \`$deployment\` finished (commit tested by CI: \`$SHA\`)." >> "$GITHUB_STEP_SUMMARY"
+          test -n "$DEPLOY_SSH_KEY" || { echo "::error::DEPLOY_SSH_KEY is not set"; exit 1; }
+          test -n "$DEPLOY_KNOWN_HOSTS" || { echo "::error::DEPLOY_KNOWN_HOSTS is not set"; exit 1; }
+          dir="$RUNNER_TEMP/deploy-ssh"
+          install -d -m 700 "$dir"
+          install -m 600 /dev/null "$dir/key"
+          install -m 600 /dev/null "$dir/known_hosts"
+          trap 'rm -rf "$dir"' EXIT
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$dir/key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$dir/known_hosts"
+          # The server's forced command reads the sha from SSH_ORIGINAL_COMMAND and runs nothing
+          # else; it pulls ghcr.io/<owner>/<repo>:sha-<sha>, restarts the stack and checks health.
+          ssh -i "$dir/key" -p "$DEPLOY_PORT" \
+            -o BatchMode=yes -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$dir/known_hosts" \
+            -o ConnectTimeout=20 -o ServerAliveInterval=30 -o ServerAliveCountMax=10 \
+            "${DEPLOY_USER}@${DEPLOY_HOST}" "$SHA"
+          echo "Deployed \`$SHA\` over SSH." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Health check
-        if: steps.deploy.outcome == 'success'
         run: |
           set -euo pipefail
           if [ -z "$PRODUCTION_URL" ]; then
@@ -255,14 +233,25 @@ jobs:
             exit 0
           fi
           url="${PRODUCTION_URL%/}/api/health"
+          body="$RUNNER_TEMP/health.json"
           # The new containers may take a moment to answer behind the proxy.
+          code=""
           for _ in $(seq 1 12); do
-            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "$url" || true)
+            code=$(curl -sS -o "$body" -w '%{http_code}' --max-time 15 "$url" || true)
             if [ "$code" = "200" ]; then
-              echo "$url answers 200."
-              exit 0
+              break
             fi
             sleep 10
           done
-          echo "::error::$url answered ${code:-nothing}, not 200"
-          exit 1
+          if [ "$code" != "200" ]; then
+            echo "::error::$url answered ${code:-nothing}, not 200"
+            exit 1
+          fi
+          # Today the payload is only {"status":"ok"}; should it ever expose the running commit,
+          # it must be the one just deployed.
+          commit=$(jq -r 'if type == "object" then (.commit // .sourceCommit // empty) else empty end' "$body" 2>/dev/null || true)
+          if [ -n "$commit" ] && [ "$commit" != "$SHA" ]; then
+            echo "::error::$url reports commit $commit, not the deployed $SHA"
+            exit 1
+          fi
+          echo "$url answers 200${commit:+ (commit $commit)}." | tee -a "$GITHUB_STEP_SUMMARY"

@@ -40,7 +40,7 @@
 # the search engine verification tokens, HSTS_PRELOAD and the audience measurement's UMAMI_URL
 # and UMAMI_WEBSITE_ID (whether pages load /pulse.js) are read at build time: static pages and
 # headers bake them. Rebuild the image when they change. SOURCE_COMMIT (the git commit, set by
-# Coolify and docker/deploy-vps.sh) tags the error reports' release.
+# the deploy workflow, Coolify and docker/deploy-vps.sh) tags the error reports' release.
 
 ARG NODE_VERSION=26.13.1
 ARG BUN_VERSION=1.4.5

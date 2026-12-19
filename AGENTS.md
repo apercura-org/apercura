@@ -125,11 +125,13 @@ curl -s https://apercura.org/api/status/imports | jq '.releaseTasks[] | select(.
 
 ### Deploys
 
-CI green on a push to `main` triggers [`deploy.yml`](./.github/workflows/deploy.yml), which asks
-Coolify to deploy the head of `main` and checks `/api/health`. By hand:
-`gh workflow run deploy.yml --ref main` (only if CI passed on that head). Coolify builds the image
-on the production server itself (about 20 minutes): a build during a heavy import has caused a short
-outage. Details: [docs/deploy-vps.md, "Deploys gated on CI"](./docs/deploy-vps.md#deploys-gated-on-ci).
+CI green on a push to `main` triggers [`deploy.yml`](./.github/workflows/deploy.yml): it builds the
+tested commit's image on the GitHub runner, pushes `ghcr.io/apercura-org/apercura:sha-<sha>` (and
+the `production` tag), then asks the server over SSH, through a forced-command key, to pull and
+deploy that sha with `docker/compose.registry.yml`, and checks `/api/health`. No Next.js build runs
+on the production server. By hand: `gh workflow run deploy.yml --ref main` (only if CI passed on
+that head). Public build-time facts are variables of the `production` environment: changing one
+needs a new build. Details: [docs/deploy-vps.md, "Deploys gated on CI"](./docs/deploy-vps.md#deploys-gated-on-ci).
 
 ### Licences and data requests
 
