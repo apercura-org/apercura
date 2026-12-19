@@ -1,0 +1,38 @@
+{
+  "locale": "hr-HR",
+  "kind": "guide",
+  "slug": "gubitak-iskaznice-promjena-podataka-hzzo",
+  "title": "Gubitak iskaznice ili promjena prezimena – kome se javiti u HZZO-u?",
+  "description": "Saznajte gdje prijaviti gubitak iskaznice zdravstvenog osiguranja i kada možete sami zatražiti promjenu podataka.",
+  "publishedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "sources": [
+    {
+      "title": "Iskaznica zdravstveno osigurane osobe",
+      "publisher": "Hrvatski zavod za zdravstveno osiguranje",
+      "url": "https://hzzo.hr/pitanja-i-odgovori/16",
+      "checkedAt": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Ako ste izgubili iskaznicu",
+      "paragraphs": [
+        "Gubitak iskaznice morate prijaviti najbližem područnom uredu HZZO-a ili njegovoj ispostavi. Ako gubitak ne prijavite, snosite troškove koji nastanu ako druga osoba zloupotrijebi vašu iskaznicu."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Ako ste promijenili prezime ili adresu",
+      "paragraphs": [
+        "Promjenu prezimena ili adrese stanovanja možete zatražiti sami. Obratite se najbližem područnom uredu HZZO-a ili njegovoj ispostavi.",
+        "Promjenu podataka može zatražiti i poslodavac putem aplikacije e-Zdravstveno."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

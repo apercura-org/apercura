@@ -1,0 +1,38 @@
+{
+  "locale": "lv-LV",
+  "kind": "guide",
+  "slug": "gimenes-arsta-aizvietosana-prakse",
+  "title": "Kur meklēt informāciju par ģimenes ārsta aizvietošanu?",
+  "description": "Ģimenes ārsta praksē jābūt publiski pieejamai informācijai par aizvietošanu. Noskaidrojiet arī pieņemšanas un pieraksta kārtību.",
+  "publishedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "sources": [
+    {
+      "title": "Ģimenes ārsta prakses darba laiks",
+      "publisher": "Nacionālais veselības dienests",
+      "url": "https://www.vmnvd.gov.lv/lv/gimenes-arsta-prakses-darba-laiks",
+      "checkedAt": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Sāciet ar sava ģimenes ārsta praksi",
+      "paragraphs": [
+        "Informāciju par aizvietošanu meklējiet ģimenes ārsta darba vietā. Ārstam jānodrošina, lai šī informācija tur būtu publiski pieejama."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Ko noskaidrot pirms došanās uz praksi?",
+      "paragraphs": [
+        "Pajautājiet, kā saņemt pakalpojumus aizvietošanas laikā un kur vērsties ārpus ģimenes ārsta darba laika. Ģimenes ārstam pacienti jāinformē par abām situācijām.",
+        "Noskaidrojiet, kad ārsts pieņem pacientus ar iepriekšēju pierakstu. Praksē ir arī atsevišķs laiks pacientiem ar akūtām saslimšanām, un arī tad iepriekš jāpierakstās."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

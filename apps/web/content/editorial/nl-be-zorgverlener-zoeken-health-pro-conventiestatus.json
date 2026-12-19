@@ -1,0 +1,38 @@
+{
+  "locale": "nl-BE",
+  "kind": "guide",
+  "slug": "zorgverlener-zoeken-health-pro-conventiestatus",
+  "title": "Hoe vindt u een arts in de buurt en controleert u de conventiestatus?",
+  "description": "Zoek met Health Pro op locatie en gebruik de RIZIV-zoekfunctie om na te gaan of een arts de officiële tarieven toepast.",
+  "publishedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "sources": [
+    {
+      "title": "Een zorgverlener zoeken",
+      "publisher": "RIZIV",
+      "url": "https://www.riziv.fgov.be/nl/webtoepassingen/een-zorgverlener-zoeken",
+      "checkedAt": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Zoeken op locatie met Health Pro",
+      "paragraphs": [
+        "Met Health Pro kunt u via uw locatie actieve zorgverleners in de buurt vinden en hun contactgegevens bekijken. U kunt ook zoeken zonder het RIZIV-nummer van de arts."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "De conventiestatus van een arts opzoeken",
+      "paragraphs": [
+        "Kent u de naam of het RIZIV-nummer van de arts? Vul die naam of dat nummer in de zoekfunctie op de RIZIV-pagina ‘Een zorgverlener zoeken’ in. Bij de resultaten ziet u ook het beroep en de kwalificatie.",
+        "Een geconventioneerde arts past de officiële tarieven toe. Bij een gedeeltelijk geconventioneerde arts geldt dat op bepaalde uren. Vraag dan voor uw afspraak of het officiële tarief op het gekozen tijdstip geldt. Een niet-geconventioneerde arts bepaalt het honorarium zelf."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

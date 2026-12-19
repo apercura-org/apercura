@@ -1,0 +1,40 @@
+{
+  "locale": "lv-LV",
+  "kind": "news",
+  "slug": "regionalo-slimnicu-ambulatorie-pakalpojumi-2027",
+  "title": "Reģionu slimnīcām 2027. gadā plāno papildu finansējumu ambulatorajai aprūpei",
+  "description": "NVD ar slimnīcām pārrunāja, kā sadalīt finansējumu speciālistu konsultācijām, izmeklējumiem un dienas stacionāra pakalpojumiem.",
+  "publishedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "eventDate": "2026-12-17",
+  "sources": [
+    {
+      "title": "NVD un VM ar slimnīcu pārstāvjiem pārrunā 2027. gada veselības aprūpes pakalpojumu plānošanu",
+      "publisher": "Nacionālais veselības dienests",
+      "url": "https://www.vmnvd.gov.lv/lv/jaunums/nvd-un-vm-ar-slimnicu-parstavjiem-parruna-2027-gada-veselibas-aprupes-pakalpojumu-planosanu",
+      "checkedAt": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Kādiem pakalpojumiem paredzēti līdzekļi?",
+      "paragraphs": [
+        "Latvijas reģionu slimnīcās 2027. gadā plānots papildus finansēt speciālistu konsultācijas, diagnostiskos izmeklējumus un dienas stacionāra pakalpojumus.",
+        "Nacionālais veselības dienests (NVD) un Veselības ministrija 17. decembrī ar ārstniecības iestāžu pārstāvjiem pārrunāja, kā plānot valsts apmaksātos pakalpojumus."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Ko tas nozīmē pacientiem reģionos?",
+      "paragraphs": [
+        "Ambulatorajai aprūpei finansējumu plānots sadalīt pa iestāžu filiālēm un pakalpojumu programmām. Vajadzības gadījumā līdzekļus paredzēts pārdalīt.",
+        "Vēl jāvērtē, cik papildu konsultāciju un izmeklējumu iedzīvotājiem būs pieejami un kā mainīsies gaidīšanas laiks."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
