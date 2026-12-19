@@ -435,14 +435,14 @@ and every document or message they decrypt is written to
 
 ## Open data import (`packages/etl`)
 
-| Variable                                                                                                              | Role                                                                                                |
-| --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `DATABASE_URL_ETL`                                                                                                    | Connection of the `apercura_etl` role (falls back to `DATABASE_URL`).                               |
+| Variable                                                                                                              | Role                                                                                                                                                            |
+| --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL_ETL`                                                                                                    | Connection of the `apercura_etl` role (falls back to `DATABASE_URL`).                                                                                           |
 | `ETL_PROFESSIONS`                                                                                                     | Profession codes to import (unset, empty, the pre-#290 `10,40,50,60` or the #290 `10,40,50,60,70,80,91,92`: `10,40,50,60,70,71,72,73,80,82,91,92,93,94,95,96`). |
-| `ETL_WORK_DIR`                                                                                                        | Temporary directory for downloads (about 1.2 GB).                                                   |
-| `ETL_SOURCE_DIR`                                                                                                      | Read the source files from a directory instead of downloading them (fixtures).                      |
-| `ETL_ANS_URLS`, `ETL_AMELI_URL`, `ETL_AMELI_CDS_URL`, `ETL_FINESS_DATASET_URL`, `ETL_GEO_API_URL`, `ETL_GEOCODER_URL` | Override the source URLs (see `docs/data-import.md`).                                               |
-| `APP_URL`, `REVALIDATE_SECRET`                                                                                        | Where and how the import sends its cache tags after a run.                                          |
+| `ETL_WORK_DIR`                                                                                                        | Temporary directory for downloads (about 1.2 GB).                                                                                                               |
+| `ETL_SOURCE_DIR`                                                                                                      | Read the source files from a directory instead of downloading them (fixtures).                                                                                  |
+| `ETL_ANS_URLS`, `ETL_AMELI_URL`, `ETL_AMELI_CDS_URL`, `ETL_FINESS_DATASET_URL`, `ETL_GEO_API_URL`, `ETL_GEOCODER_URL` | Override the source URLs (see `docs/data-import.md`).                                                                                                           |
+| `APP_URL`, `REVALIDATE_SECRET`                                                                                        | Where and how the import sends its cache tags after a run.                                                                                                      |
 
 ## Tests and tooling
 

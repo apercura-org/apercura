@@ -239,16 +239,16 @@ self-employed activity only, like physiotherapists: their self-employed
 practitioners are the directory's intended paying users, and patients book
 them directly. Self-employed with a structure in the extract of 29/11/2026:
 
-| Code | Profession                | Self-employed with a structure | How it is presented                                                                         |
-| ---- | ------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------- |
-| `93` | Psychologists             | 40,118                         | Protected title (law 85-772), with the notice below; no fees facts.                         |
-| `71` | Osteopaths                | 34,116                         | Protected title (law 2002-303, art. 75), with the notice below; no fees facts.              |
-| `72` | Psychotherapists          | 11,404                         | Protected title (law 2004-806, art. 52), with the notice below; no fees facts.              |
-| `73` | Chiropractors             | 1,747                          | Protected title (law 2002-303, art. 75), with the notice below; no fees facts.              |
-| `94` | Occupational therapists   | 4,368                          | Labelled as their profession; no fees facts.                                                |
-| `95` | Dietitians                | 8,485                          | Labelled as their profession; no fees facts.                                                |
-| `96` | Psychomotor therapists    | 7,577                          | Labelled as their profession; no fees facts.                                                |
-| `82` | Foot orthotists           | not measured separately        | Labelled as their profession; no fees facts. Part of the 1,340 of codes `81` to `85` below. |
+| Code | Profession              | Self-employed with a structure | How it is presented                                                                         |
+| ---- | ----------------------- | ------------------------------ | ------------------------------------------------------------------------------------------- |
+| `93` | Psychologists           | 40,118                         | Protected title (law 85-772), with the notice below; no fees facts.                         |
+| `71` | Osteopaths              | 34,116                         | Protected title (law 2002-303, art. 75), with the notice below; no fees facts.              |
+| `72` | Psychotherapists        | 11,404                         | Protected title (law 2004-806, art. 52), with the notice below; no fees facts.              |
+| `73` | Chiropractors           | 1,747                          | Protected title (law 2002-303, art. 75), with the notice below; no fees facts.              |
+| `94` | Occupational therapists | 4,368                          | Labelled as their profession; no fees facts.                                                |
+| `95` | Dietitians              | 8,485                          | Labelled as their profession; no fees facts.                                                |
+| `96` | Psychomotor therapists  | 7,577                          | Labelled as their profession; no fees facts.                                                |
+| `82` | Foot orthotists         | not measured separately        | Labelled as their profession; no fees facts. Part of the 1,340 of codes `81` to `85` below. |
 
 - **Protected titles (`protectedTitle` on the entry: `71`, `72`, `73`, `93`).**
   These titles are protected by law but are not health professions of the
@@ -286,11 +286,11 @@ measured share is added only from that measurement.
 
 The professions left out, and why:
 
-| Code                                    | Profession                                            | Self-employed with a structure | Why not imported                                                                                                                                                                                                                       |
-| --------------------------------------- | ----------------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `21`                                    | Pharmacists                                           | 27,134                         | A pharmacy is a place, not a practitioner's practice: the pharmacies have pages of their own since #323 ([FINESS establishments](#finess-establishments-323)), as in the other markets.                                                |
-| `26`, `28`, `81`, `83`–`85`             | Hearing aid specialists, opticians, orthotists…       | 2,256, 9,703, 1,340 (`81`–`85`, `82` included) | Shops and fitters of medical devices, listed as businesses by Ameli; out of the directory's scope.                                                                                                                                     |
-| `31`, `32`, `35`–`39`, `41`, `86`, `98` | Assistants, technicians, social workers               | under 400 each                 | Salaried support roles patients do not book.                                                                                                                                                                                           |
+| Code                                    | Profession                                      | Self-employed with a structure                 | Why not imported                                                                                                                                                                        |
+| --------------------------------------- | ----------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `21`                                    | Pharmacists                                     | 27,134                                         | A pharmacy is a place, not a practitioner's practice: the pharmacies have pages of their own since #323 ([FINESS establishments](#finess-establishments-323)), as in the other markets. |
+| `26`, `28`, `81`, `83`–`85`             | Hearing aid specialists, opticians, orthotists… | 2,256, 9,703, 1,340 (`81`–`85`, `82` included) | Shops and fitters of medical devices, listed as businesses by Ameli; out of the directory's scope.                                                                                      |
+| `31`, `32`, `35`–`39`, `41`, `86`, `98` | Assistants, technicians, social workers         | under 400 each                                 | Salaried support roles patients do not book.                                                                                                                                            |
 
 `stats.taxonomy.outOfScopeLines` counts the skipped lines of mapped
 professions outside the list (by code), and `stats.taxonomy.notLiberalLines`
