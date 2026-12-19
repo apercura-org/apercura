@@ -39,14 +39,22 @@ export function rangeText({ start, end }: OpeningRange, locale: string): string 
 export const isWholeDay = (ranges: readonly OpeningRange[]): boolean =>
 	ranges.length === 1 && ranges[0]?.start === "00:00" && ranges[0].end === "24:00";
 
-/** A civil date in full ("3 August 2027"), or without its year. */
+/**
+ * A civil date in full ("3 August 2027"), or without its year. French writes the first day of a
+ * month as an ordinal ("1er janvier 2027"), which `Intl` does not.
+ */
 export function civilDateText(date: string, locale: string, withYear = true): string {
-	return new Intl.DateTimeFormat(localeTag(locale), {
+	const tag = localeTag(locale);
+	const parts = new Intl.DateTimeFormat(tag, {
 		timeZone: "UTC",
 		day: "numeric",
 		month: "long",
 		...(withYear ? { year: "numeric" } : {}),
-	}).format(Date.parse(`${date}T12:00:00Z`));
+	}).formatToParts(Date.parse(`${date}T12:00:00Z`));
+	const french = new Intl.Locale(tag).language === "fr";
+	return parts
+		.map(({ type, value }) => (french && type === "day" && value === "1" ? "1er" : value))
+		.join("");
 }
 
 /** The message of an absence's dates (`Schedule`), and its arguments. */
