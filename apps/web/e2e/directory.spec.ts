@@ -365,7 +365,7 @@ test("the home page's register figures come from the directory, nurses included"
 			.textContent();
 		return Number((text ?? "").replace(/\D/g, ""));
 	};
-	// One row per imported profession, in the default list's order (#290), each counted.
+	// One row per imported profession, in the figures' order (#290, then the paramedical import), each counted.
 	const labels = await figures.locator("dt").allTextContents();
 	expect(labels).toEqual([
 		"Médecins",
@@ -376,6 +376,14 @@ test("the home page's register figures come from the directory, nurses included"
 		"Pédicures-podologues libéraux",
 		"Orthophonistes libéraux",
 		"Orthoptistes libéraux",
+		"Podo-orthésistes libéraux",
+		"Ergothérapeutes libéraux",
+		"Diététiciens libéraux",
+		"Psychomotriciens libéraux",
+		"Psychologues libéraux",
+		"Ostéopathes libéraux",
+		"Psychothérapeutes libéraux",
+		"Chiropracteurs libéraux",
 		"Total des fiches",
 		"Dont fiches avec une adresse d’exercice publique",
 	]);
