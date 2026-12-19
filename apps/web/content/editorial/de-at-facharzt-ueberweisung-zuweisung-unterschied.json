@@ -1,0 +1,38 @@
+{
+  "locale": "de-AT",
+  "kind": "guide",
+  "slug": "facharzt-ueberweisung-zuweisung-unterschied",
+  "title": "Zum Facharzt mit der e-card oder mit Zuweisung?",
+  "description": "Für einen Facharztbesuch kann die e-card genügen. Für einzelne Untersuchungen wie Röntgen gelten andere Voraussetzungen.",
+  "publishedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "sources": [
+    {
+      "title": "Facharztüberweisung",
+      "publisher": "Gesundheitsportal Österreich",
+      "url": "https://www.gesundheit.gv.at/gesundheitsleistungen/arztbesuch/ueberweisung-facharzt1.html",
+      "checkedAt": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Wenn Sie eine Facharztpraxis aufsuchen",
+      "paragraphs": [
+        "Sie können mit der e-card auch direkt zu einer Fachärztin oder einem Facharzt gehen. Eine Überweisung dient dazu, die weitere Behandlung an die Fachärztin oder den Facharzt zu übergeben.",
+        "Haben Sie einen Überweisungsschein erhalten, legen Sie ihn dort zusammen mit der e-card vor."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Wenn eine bestimmte Untersuchung geplant ist",
+      "paragraphs": [
+        "Bei einer Zuweisung gibt Ihre Ärztin oder Ihr Arzt einen konkreten Untersuchungsauftrag an eine andere Praxis weiter. Für Röntgenaufnahmen oder Laboruntersuchungen brauchen Sie fast immer eine solche ärztliche Zuweisung."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

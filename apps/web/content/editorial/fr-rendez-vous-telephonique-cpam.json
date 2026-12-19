@@ -1,0 +1,38 @@
+{
+  "locale": "fr",
+  "kind": "guide",
+  "slug": "rendez-vous-telephonique-cpam",
+  "title": "Rendez-vous téléphonique avec la CPAM, qui appelle qui ?",
+  "description": "La CPAM vous appelle au numéro enregistré dans votre compte ameli. Voici comment vérifier vos coordonnées et choisir un créneau.",
+  "publishedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "sources": [
+    {
+      "title": "Prendre un rendez-vous téléphonique avec sa CPAM pour éviter de se déplacer",
+      "publisher": "Assurance Maladie",
+      "url": "https://www.ameli.fr/assure/remboursements/suivre-remboursements/rdv-telephonique-cpam-compte-ameli-conseiller",
+      "checkedAt": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Vérifiez le numéro avant de réserver",
+      "paragraphs": [
+        "À l’heure convenue, un conseiller de l’Assurance Maladie vous appelle pour faire le point sur votre dossier. Il utilise le numéro indiqué dans votre compte ameli. Vérifiez donc ce numéro avant de choisir une date."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Choisissez le motif, puis le mode de rendez-vous",
+      "paragraphs": [
+        "Sur la page d’accueil du compte ameli, sélectionnez « Prendre un rendez-vous », puis le motif de votre demande.",
+        "Parmi les options proposées pour ce motif, choisissez le téléphone si cette possibilité apparaît. Sélectionnez ensuite le jour et l’heure de l’appel."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

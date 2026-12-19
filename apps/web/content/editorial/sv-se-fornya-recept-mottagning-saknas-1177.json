@@ -1,0 +1,39 @@
+{
+  "locale": "sv-SE",
+  "kind": "guide",
+  "slug": "fornya-recept-mottagning-saknas-1177",
+  "title": "Saknas mottagningen när du vill förnya recept på 1177?",
+  "description": "Så lägger du till en mottagning i listan, skickar en förfrågan och får veta om du behöver komma på besök.",
+  "publishedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "sources": [
+    {
+      "title": "Förnya recept",
+      "publisher": "1177",
+      "url": "https://www.1177.se/om-1177/nar-du-loggar-in-pa-1177.se/det-har-kan-du-gora-nar-du-loggat-in/fornya-recept-och-hall-koll-pa-dina-lakemedel/fornya-recept-pa-natet/",
+      "checkedAt": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Lägg till mottagningen i listan",
+      "paragraphs": [
+        "Om mottagningen saknas i listan för receptförnyelse kan du söka efter den längst ner på sidan. Logga in med e-legitimation på 1177.se och välj Förnya recept under Läkemedelstjänster.",
+        "Välj Hitta och lägg till mottagning. Välj sedan mottagningen i listan och tryck på Förnya recept. Fyll i formuläret och skicka din förfrågan."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "När behöver du kontakta mottagningen direkt?",
+      "paragraphs": [
+        "Alla mottagningar erbjuder inte receptförnyelse på 1177.se. Om din mottagning saknar tjänsten kan du till exempel ringa dit.",
+        "Om du har skickat en förfrågan får du besked i ett meddelande. Där står det om receptet har förnyats eller om du behöver komma på besök."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "locale": "fi-FI",
+  "kind": "guide",
+  "slug": "laakekorvaus-jalkikateen-omakela",
+  "title": "Jäikö lääkekorvaus saamatta apteekissa? Näin haet sen OmaKelassa",
+  "description": "Voit yhdistää useita Suomessa tehtyjä lääkeostoja samaan hakemukseen. Lähetä ensin lomake SV 178 ja sen jälkeen liitteet.",
+  "publishedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "sources": [
+    {
+      "title": "Näin haet lääkekorvausta",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/laakkeet-nain-haet",
+      "checkedAt": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Milloin haet korvausta itse?",
+      "paragraphs": [
+        "Jos et saanut apteekissa sinulle kuuluvaa korvausta, hae sitä jälkikäteen Kelasta. Voit hakea samalla kertaa korvausta useasta ostosta."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Tallenna lomake ennen täyttämistä",
+      "paragraphs": [
+        "Lataa Suomessa tehtyjä lääkeostoja varten lomake SV 178 laitteellesi. Avaa se Adobe Readerissa, täytä ja tallenna PDF-tiedostona. Selaimessa täytetyn lomakkeen tiedot voivat tallentua vain osittain."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Lähetä hakemus ja liitteet erikseen",
+      "paragraphs": [
+        "Valitse OmaKelassa ensin Tee hakemus, sitten Sairaanhoito ja lääkkeet ja lopuksi Hae sairaanhoito- tai lääkekorvausta. Lisää tallentamasi tiedosto ja lähetä hakemus.",
+        "Lähetä liitteet sen jälkeen OmaKelassa. Paperiset liitteet voit kuvata tai skannata. Voit seurata OmaKelassa, onko hakemus ratkaistu."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
