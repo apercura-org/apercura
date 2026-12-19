@@ -294,11 +294,11 @@ describe.skipIf(!url)("alerts about new patients (database)", { timeout: 30_000 
 		for (const said of [
 			other.lastName,
 			"Sage-femme · Exempleville",
-			"Accepte de nouveaux patients · Indiqué le 1 mars 2027",
+			"Accepte de nouveaux patients · Indiqué le 1er mars 2027",
 			`https://apercura.example/fr/praticien/${other.slug}`,
 			"ni une recommandation ni un palmarès",
 		]) {
-			expect(message?.text.replace(/1er mars/, "1 mars"), said).toContain(said);
+			expect(message?.text, said).toContain(said);
 		}
 		expect(message?.text).not.toContain(doctor.lastName);
 		expect(message?.text).not.toContain(justBefore.lastName);

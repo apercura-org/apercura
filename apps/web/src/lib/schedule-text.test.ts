@@ -73,6 +73,19 @@ describe("an absence in words", () => {
 		expect(civilDateText("2027-03-28", "en")).toContain("28");
 		expect(civilDateText("2027-12-31", "en")).toContain("31");
 	});
+
+	it("writes the first day of a month as an ordinal in French, and only there", () => {
+		// 1 January of the next year, as an expiry 13 days after 19 December reads.
+		expect(civilDateText("2027-01-01", "fr")).toBe("1er janvier 2027");
+		expect(civilDateText("2027-03-01", "fr")).toBe("1er mars 2027");
+		expect(civilDateText("2027-08-01", "fr", false)).toBe("1er août");
+		expect(civilDateText("2027-10-01", "fr-BE")).toBe("1er octobre 2027");
+		expect(civilDateText("2027-06-01", "fr-CH")).toBe("1er juin 2027");
+		expect(civilDateText("2027-01-11", "fr")).toBe("11 janvier 2027");
+		expect(civilDateText("2027-01-21", "fr")).toBe("21 janvier 2027");
+		expect(civilDateText("2027-01-01", "en")).toBe("1 January 2027");
+		expect(civilDateText("2027-01-01", "de")).toBe("1. Januar 2027");
+	});
 });
 
 describe("the emergency numbers beside an absence", () => {
